@@ -1,0 +1,1200 @@
+{
+ "topic": {
+  "zener": {
+   "zh": {
+    "summary": "齐纳击穿是重掺杂 p-n 结在强反向电场下通过带间量子隧穿产生的可逆电流剧增效应，常与雪崩击穿共同用于构成精密稳压与电压基准二极管。",
+    "analogy": "可以把重掺杂 p-n 结的禁带想象成一道又高又窄的防洪堤：普通反向偏压下电子翻不过堤顶，但当堤坝薄到十几纳米时，电子不必翻越，而是像穿墙术一样直接从一侧“渗漏”到另一侧，电压稍超阈值水流就急剧放大。这个类比的局限在于：水流渗漏依赖孔隙和经典压力差，而齐纳击穿是电子波函数在完美晶格禁带中指数衰减穿透的纯量子效应，且并不破坏晶体结构。",
+    "principle": [
+     "在重掺杂 p-n 结（$N_A, N_D \\sim 10^{18}\\text{--}10^{19}\\,\\text{cm}^{-3}$）中，耗尽层宽度 $W$ 被压缩至数十纳米量级。施加仅数伏的反向偏压 $V_R$ 即可在结区产生高达 $\\mathcal{E}_{\\max} \\sim 10^6\\,\\text{V/cm}$ 的峰值电场。强电场使能带剧烈倾斜，令 p 侧价带顶的能量与 n 侧导带底在空间上仅隔 $d_t \\approx E_g/(q\\mathcal{E})$（约 $10\\,\\text{nm}$）的距离对齐。",
+     "此时，p 侧价带中的满带电子只需穿过一个高度为 $E_g$、厚度为 $d_t$ 的近似三角形势垒，即可通过带间量子隧穿（band-to-band tunneling, BTBT）直接跃迁至 n 侧导带的空态中，形成反向电流并在 p 侧留下空穴。在突变结与耗尽近似、WKB 三角势垒近似下，隧穿概率 $T_t$ 对电场呈极敏感的指数依赖：峰值电场仅增加 $10\\%$，反向电流就能飙升一个数量级以上，从而在 I-V 曲线上呈现出极其陡峭的击穿拐点。",
+     "需要严格区分齐纳击穿与雪崩击穿（avalanche breakdown）。在 $300\\,\\text{K}$ 的硅器件中，击穿电压 $V_Z \\lesssim 4E_g/q \\approx 4.5\\,\\text{V}$ 时几乎完全由齐纳隧穿主导；$V_Z \\gtrsim 6E_g/q \\approx 6.7\\,\\text{V}$ 时由载流子碰撞电离（雪崩）主导；$4.5\\text{--}6.5\\,\\text{V}$ 区间则是两种机制并存。二者的温度系数截然相反：温度升高使硅禁带宽度 $E_g$ 收缩（$dE_g/dT \\approx -0.24\\,\\text{mV/K}$），降低隧穿势垒，因此齐纳击穿具有负温度系数（$dV_Z/dT < 0$）；而升温加剧晶格声子散射、缩短平均自由程，雪崩击穿需要更高电场，故呈正温度系数（$dV_{\\text{BR}}/dT > 0$）。",
+     "在交互动画中，当你调高掺杂浓度 $N_D$ 时，耗尽区迅速变窄、能带坡度变陡，击穿电压 $V_Z$ 明显左移；继续增大反向偏压超过 $V_Z$，流经结区的隧穿箭头密集暴增，但结两端电压几乎被“钳位”在 $V_Z$ 附近（仅以很小的动态电阻 $r_z = dV_R/dI_R$ 微升）。若拖动温度滑块，你会观察到 $3\\text{--}4\\,\\text{V}$ 齐纳管的击穿电压随升温减小，而 $8\\,\\text{V}$ 以上雪崩稳压管则随升温增大，约 $5.6\\,\\text{V}$ 附近两者正负抵消、曲线几乎不动。"
+    ],
+    "equations": [
+     {
+      "name": "单边突变结齐纳击穿电压",
+      "tex": "V_Z \\approx \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} - V_{bi}",
+      "meaning": "在 $p^+\\text{-}n$ 单边突变结与耗尽近似下，给出峰值电场达到临界齐纳隧穿场强 $\\mathcal{E}_Z \\approx 10^6\\,\\text{V/cm}$ 时的击穿电压；$N_D$ 越高则 $V_Z$ 越低。",
+      "vars": [
+       [
+        "V_Z",
+        "齐纳击穿电压",
+        "V"
+       ],
+       [
+        "\\varepsilon_s",
+        "半导体介电常数（Si 为 $11.7\\varepsilon_0$）",
+        "F/cm"
+       ],
+       [
+        "\\mathcal{E}_Z",
+        "齐纳临界峰值电场",
+        "V/cm"
+       ],
+       [
+        "q",
+        "基本电荷",
+        "C"
+       ],
+       [
+        "N_D",
+        "轻掺杂侧施主浓度",
+        "cm^{-3}"
+       ],
+       [
+        "V_{bi}",
+        "内建电势",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "WKB 三角势垒带间隧穿概率",
+      "tex": "T_t \\approx \\exp\\!\\left(-\\frac{4\\sqrt{2 m_r^*}\\, E_g^{3/2}}{3 q \\hbar \\mathcal{E}}\\right)",
+      "meaning": "在 WKB 近似与恒定电场三角势垒假设下，电子穿过禁带 $E_g$ 的隧穿概率（硅等间接带隙材料还需声子参与动量守恒）；说明隧穿电流对电场 $\\mathcal{E}$ 与禁带宽度 $E_g$ 极度敏感。",
+      "vars": [
+       [
+        "T_t",
+        "带间量子隧穿概率",
+        "1"
+       ],
+       [
+        "m_r^*",
+        "电子-空穴约化有效质量",
+        "kg"
+       ],
+       [
+        "E_g",
+        "半导体禁带宽度（Si 300 K 为 1.12 eV）",
+        "J"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "J\\cdot s"
+       ],
+       [
+        "\\mathcal{E}",
+        "结区局域电场强度",
+        "V/cm"
+       ]
+      ]
+     },
+     {
+      "name": "稳压区动态电阻与线性模型",
+      "tex": "V_R = V_{Z0} + I_R r_z, \\quad r_z = \\left.\\frac{dV_R}{dI_R}\\right|_{I_R}",
+      "meaning": "描述二极管进入反向击穿工作区后的分段线性稳压特性，适用于电流处于膝点电流 $I_{ZK}$ 与最大允许电流 $I_{ZM}$ 之间的热稳定工作区。",
+      "vars": [
+       [
+        "V_R",
+        "实际反向端电压",
+        "V"
+       ],
+       [
+        "V_{Z0}",
+        "击穿区切线截距电压",
+        "V"
+       ],
+       [
+        "I_R",
+        "反向工作电流",
+        "A"
+       ],
+       [
+        "r_z",
+        "齐纳动态（微分）电阻",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从单边突变 $p^+\\text{-}n$ 结的耗尽近似出发，泊松方程给出 n 侧耗尽区内的线性电场分布，其最大电场位于冶金结处：$\\mathcal{E}_{\\max} = \\frac{q N_D W}{\\varepsilon_s}$。",
+     "耗尽区总压降为三角形电场面积 $V_{bi} + V_R = \\frac{1}{2} \\mathcal{E}_{\\max} W$，消去耗尽宽度 $W$ 得 $\\mathcal{E}_{\\max}^2 = \\frac{2 q N_D}{\\varepsilon_s}(V_{bi} + V_R)$。",
+     "当电子沿 $x$ 方向穿过禁带时，其有效势垒近似为三角形 $U(x) = E_g - q\\mathcal{E}x$（$0 \\le x \\le d_t$），由此得势垒厚度（隧穿距离）$d_t = \\frac{E_g}{q\\mathcal{E}}$。",
+     "将三角形势垒代入 WKB 隧穿积分 $T_t \\approx \\exp\\!\\left(-2\\int_0^{d_t} \\sqrt{\\frac{2 m_r^*}{\\hbar^2} U(x)}\\,dx\\right)$，利用 $\\int_0^{d_t} (E_g - q\\mathcal{E}x)^{1/2}\\,dx = \\frac{2 E_g^{3/2}}{3 q\\mathcal{E}}$，即得 $T_t \\approx \\exp\\!\\left(-\\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q\\hbar \\mathcal{E}}\\right)$。",
+     "结合价带电子入射通量（Kane 带间隧穿模型 $J_t \\propto \\mathcal{E}^2 T_t$），在硅中当 $\\mathcal{E}_{\\max}$ 逼近临界值 $\\mathcal{E}_Z \\approx 1.0\\times 10^6\\,\\text{V/cm}$ 时，$J_t$ 在极窄电压窗口内急剧攀升至毫安级，定义此时的反向偏压为 $V_Z \\approx \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} - V_{bi}$。"
+    ],
+    "example": "已知 $300\\,\\text{K}$ 下一个硅单边突变 $p^+\\text{-}n$ 齐纳二极管，n 侧掺杂 $N_D = 8.0\\times 10^{17}\\,\\text{cm}^{-3}$，$p^+$ 侧重掺杂近简并（$E_{Fp} \\approx E_v$），硅相对介电常数 $\\varepsilon_r = 11.7$（$\\varepsilon_s = 1.036\\times 10^{-12}\\,\\text{F/cm}$），$N_c = 2.8\\times 10^{19}\\,\\text{cm}^{-3}$，$E_g = 1.12\\,\\text{eV}$，取齐纳临界峰值电场 $\\mathcal{E}_Z = 1.0\\times 10^6\\,\\text{V/cm}$。\\n1）估算内建电势：n 侧 $E_c - E_{Fn} = k_B T \\ln(N_c/N_D) = 0.02585\\times\\ln(35) = 0.092\\,\\text{eV}$，故 $V_{bi} \\approx (1.12 - 0.09)/q = 1.03\\,\\text{V}$。\\n2）求击穿电压：$V_{bi} + V_Z = \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} = \\frac{1.036\\times 10^{-12}\\times (1.0\\times 10^6)^2}{2\\times 1.602\\times 10^{-19}\\times 8.0\\times 10^{17}} = 4.04\\,\\text{V}$，因此 $V_Z = 4.04 - 1.03 = 3.01\\,\\text{V} \\approx 3.0\\,\\text{V}$。\\n3）求击穿时的耗尽层宽度与隧穿距离：$W = \\frac{2(V_{bi}+V_Z)}{\\mathcal{E}_Z} = \\frac{2\\times 4.04}{1.0\\times 10^6} = 8.08\\times 10^{-6}\\,\\text{cm} = 80.8\\,\\text{nm}$，而峰值电场处跨越禁带的实际隧穿厚度仅 $d_t \\approx \\frac{E_g}{q\\mathcal{E}_Z} = \\frac{1.12}{1.0\\times 10^6} = 11.2\\,\\text{nm}$。因 $V_Z \\approx 3.0\\,\\text{V} < 4.5\\,\\text{V}$，该器件属于纯齐纳击穿，具有负温度系数。",
+    "numbers": "硅齐纳临界场强 $\\mathcal{E}_Z \\approx 1\\times 10^6\\,\\text{V/cm}$；隧穿距离 $d_t \\approx 10\\,\\text{nm}$；纯齐纳区 $V_Z \\lesssim 4.5\\,\\text{V}$，零温漂交叉点约 $5.1\\text{--}5.6\\,\\text{V}$；典型稳压管动态电阻 $r_z \\approx 1\\text{--}50\\,\\Omega$，静态膝点电流 $I_{ZK} \\sim 0.1\\text{--}5\\,\\text{mA}$。",
+    "history": "1934 年，物理学家 Clarence Zener 首次从理论上提出强电场下电介质与半导体中电子直接跨越禁带的量子隧穿击穿机制。1950 年代初，贝尔实验室的 McAfee 等人在锗和硅 p-n 结中实验验证了带间隧穿，随后研究人员澄清了高电压击穿实际上多为雪崩机制；尽管如此，“齐纳二极管”这一称呼仍沿用至今，成为最经典的固态稳压与基准元件。",
+    "applications": "广泛用于并联稳压电路、精密电压基准（特别是利用 $5.6\\,\\text{V}$ 或串联正向二极管实现零温度漂移的基准管）、浪涌与静电放电（ESD）电压钳位以及电平移位。",
+    "misconceptions": [
+     "“所有标称‘齐纳二极管’的稳压管都靠齐纳击穿工作。”纠正：在硅器件中，只有 $V_Z \\lesssim 4.5\\,\\text{V}$ 的低电压型号以齐纳隧穿为主，$V_Z \\gtrsim 6.7\\,\\text{V}$ 的型号实际上依靠雪崩击穿工作，商业上只是习惯统称为齐纳/稳压二极管。",
+     "“齐纳击穿发生后二极管就永久烧毁了。”纠正：齐纳击穿本身是完全可逆的电子隧穿过程；只要外电路串联限流电阻、使耗散功率 $P = V_Z I_R$ 不超过器件额定最大值避免热击穿，器件可长期稳定工作在击穿区。",
+     "“击穿时整个耗尽层宽度就是电子隧穿的距离。”纠正：耗尽层总宽 $W$ 通常在 $50\\text{--}100\\,\\text{nm}$ 量级，但电子只需在能带斜率最陡处跨越 $E_g$ 高度对应的区间 $d_t \\approx E_g/(q\\mathcal{E}) \\approx 10\\,\\text{nm}$ 即可完成带间隧穿。"
+    ],
+    "quiz": [
+     {
+      "q": "在 $300\\,\\text{K}$ 的硅稳压二极管中，将环境温度升高 $50\\,\\text{K}$，以下哪种击穿电压变化趋势最符合实际？",
+      "options": [
+       "$3.3\\,\\text{V}$ 管电压升高，$12\\,\\text{V}$ 管电压降低",
+       "$3.3\\,\\text{V}$ 管电压降低，$12\\,\\text{V}$ 管电压升高",
+       "两者击穿电压均升高",
+       "两者击穿电压均降低"
+      ],
+      "answer": 1,
+      "explain": "$3.3\\,\\text{V}$ 管以齐纳击穿为主，升温使禁带变窄、隧穿更易发生，故 $dV_Z/dT < 0$；$12\\,\\text{V}$ 管以雪崩击穿为主，升温加剧声子散射，需要更高电场才能碰撞电离，故 $dV_{\\text{BR}}/dT > 0$。"
+     },
+     {
+      "q": "若将单边突变 $p^+\\text{-}n$ 硅齐纳二极管的 n 侧掺杂浓度 $N_D$ 提高一倍，其齐纳击穿电压 $V_Z$ 会如何变化？",
+      "options": [
+       "大约增大一倍",
+       "基本保持不变",
+       "显著降低（近似减半，计及 $V_{bi}$）",
+       "从齐纳击穿转变为雪崩击穿"
+      ],
+      "answer": 2,
+      "explain": "由 $V_Z + V_{bi} = \\varepsilon_s \\mathcal{E}_Z^2 / (2 q N_D)$ 可知，提高掺杂浓度会使耗尽层更薄，在更小的反向偏压下即可达到临界隧穿电场 $\\mathcal{E}_Z$，因此 $V_Z$ 显著降低。"
+     },
+     {
+      "q": "工程上常选用标称值约 $5.6\\,\\text{V}$ 的硅稳压管作为低漂移电压基准，最核心的物理原因是？",
+      "options": [
+       "$5.6\\,\\text{V}$ 时硅的禁带宽度恰好不随温度变化",
+       "此时齐纳击穿的负温度系数与雪崩击穿的正温度系数近似抵消",
+       "此时二极管的串联电阻降为零",
+       "此时载流子迁移率达到最大值"
+      ],
+      "answer": 1,
+      "explain": "在 $5\\text{--}6\\,\\text{V}$ 过渡区，齐纳隧穿（负温度系数）与雪崩倍增（正温度系数）共同起作用，二者对温度的敏感度相互抵消，使总温度系数接近零。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Zener breakdown is a reversible surge in reverse current caused by band-to-band quantum tunneling across a heavily doped p-n junction under high electric field, forming the basis of low-voltage regulator and reference diodes.",
+    "analogy": "Picture the forbidden bandgap of a heavily doped p-n junction as a tall but razor-thin floodwall: under normal reverse bias, electrons cannot climb over the top, yet once the wall narrows to around ten nanometers, they leak straight through it quantum-mechanically, producing a torrent of current as soon as the voltage crosses threshold. The analogy breaks down because water leaks through physical pores driven by classical pressure, whereas Zener tunneling is the exponential decay of an electron wavefunction through a pristine crystal bandgap without damaging the lattice.",
+    "principle": [
+     "In a heavily doped p-n junction ($N_A, N_D \\sim 10^{18}\\text{--}10^{19}\\,\\text{cm}^{-3}$), the depletion width $W$ shrinks to a few tens of nanometers. Applying only a few volts of reverse bias $V_R$ creates a peak electric field $\\mathcal{E}_{\\max} \\sim 10^6\\,\\text{V/cm}$, bending the energy bands so steeply that the filled valence band on the p-side aligns in energy with the empty conduction band on the n-side across a spatial separation of only $d_t \\approx E_g/(q\\mathcal{E}) \\approx 10\\,\\text{nm}$.",
+     "Valence electrons on the p-side can then cross this roughly triangular forbidden-gap barrier of height $E_g$ by band-to-band tunneling (BTBT), emerging directly as free electrons in the n-side conduction band and leaving behind holes on the p-side. Under the abrupt-junction, depletion, and WKB triangular-barrier approximations, the tunneling probability $T_t$ depends exponentially on $-1/\\mathcal{E}$: raising the field by just $10\\%$ multiplies the current by more than an order of magnitude, producing the sharp voltage-clamping knee on the reverse I-V curve.",
+     "Zener breakdown must be distinguished from avalanche breakdown. In silicon at $300\\,\\text{K}$, breakdown voltages $V_Z \\lesssim 4E_g/q \\approx 4.5\\,\\text{V}$ are dominated by Zener tunneling, $V_Z \\gtrsim 6E_g/q \\approx 6.7\\,\\text{V}$ are dominated by avalanche impact ionization, and $4.5\\text{--}6.5\\,\\text{V}$ exhibit a mixture of both. Crucially, their temperature coefficients have opposite signs: warming silicon narrows $E_g$ ($dE_g/dT \\approx -0.24\\,\\text{mV/K}$), lowering the tunneling barrier so Zener breakdown has a negative temperature coefficient ($dV_Z/dT < 0$); warming also increases phonon scattering and shortens mean free paths, so avalanche breakdown requires a higher field and has a positive temperature coefficient ($dV_{\\text{BR}}/dT > 0$).",
+     "In the interactive animation, increasing doping $N_D$ compresses the depletion region, steepens the band slope, and shifts $V_Z$ to lower reverse voltages. Pushing reverse bias past $V_Z$ unleashes dense tunneling arrows while the terminal voltage remains nearly pinned at $V_Z$ (rising only with a small dynamic resistance $r_z = dV_R/dI_R$). Dragging the temperature slider shifts a $3\\text{--}4\\,\\text{V}$ Zener diode downward in breakdown voltage, pushes a $>7\\,\\text{V}$ avalanche diode upward, and leaves a $\\sim 5.6\\,\\text{V}$ device nearly stationary where the two effects cancel."
+    ],
+    "equations": [
+     {
+      "name": "One-Sided Abrupt Zener Breakdown Voltage",
+      "tex": "V_Z \\approx \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} - V_{bi}",
+      "meaning": "Reverse voltage at which the peak field of a one-sided $p^+\\text{-}n$ abrupt junction (depletion approximation) reaches the critical Zener tunneling field $\\mathcal{E}_Z \\approx 10^6\\,\\text{V/cm}$; heavier doping lowers $V_Z$.",
+      "vars": [
+       [
+        "V_Z",
+        "Zener breakdown voltage",
+        "V"
+       ],
+       [
+        "\\varepsilon_s",
+        "Semiconductor permittivity ($11.7\\varepsilon_0$ for Si)",
+        "F/cm"
+       ],
+       [
+        "\\mathcal{E}_Z",
+        "Critical Zener peak electric field",
+        "V/cm"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "C"
+       ],
+       [
+        "N_D",
+        "Lightly doped side donor concentration",
+        "cm^{-3}"
+       ],
+       [
+        "V_{bi}",
+        "Built-in potential",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "WKB Triangular-Barrier Tunneling Probability",
+      "tex": "T_t \\approx \\exp\\!\\left(-\\frac{4\\sqrt{2 m_r^*}\\, E_g^{3/2}}{3 q \\hbar \\mathcal{E}}\\right)",
+      "meaning": "Band-to-band tunneling transmission across a uniform-field triangular barrier of height $E_g$ (WKB approximation; indirect-gap Si additionally requires phonon assistance for momentum conservation).",
+      "vars": [
+       [
+        "T_t",
+        "Band-to-band tunneling probability",
+        "1"
+       ],
+       [
+        "m_r^*",
+        "Reduced electron-hole effective mass",
+        "kg"
+       ],
+       [
+        "E_g",
+        "Bandgap energy (1.12 eV for Si at 300 K)",
+        "J"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "J\\cdot s"
+       ],
+       [
+        "\\mathcal{E}",
+        "Local electric field in the tunneling window",
+        "V/cm"
+       ]
+      ]
+     },
+     {
+      "name": "Piecewise-Linear Regulator Model",
+      "tex": "V_R = V_{Z0} + I_R r_z, \\quad r_z = \\left.\\frac{dV_R}{dI_R}\\right|_{I_R}",
+      "meaning": "Small-signal / piecewise-linear voltage-clamping model valid between the knee current $I_{ZK}$ and the thermal-limit maximum current $I_{ZM}$.",
+      "vars": [
+       [
+        "V_R",
+        "Reverse terminal voltage",
+        "V"
+       ],
+       [
+        "V_{Z0}",
+        "Linearized breakdown intercept voltage",
+        "V"
+       ],
+       [
+        "I_R",
+        "Reverse operating current",
+        "A"
+       ],
+       [
+        "r_z",
+        "Zener dynamic (differential) resistance",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "From Poisson's equation under the depletion approximation for a one-sided abrupt $p^+\\text{-}n$ junction, the electric field peaks at the metallurgical junction with $\\mathcal{E}_{\\max} = \\frac{q N_D W}{\\varepsilon_s}$.",
+     "Integrating the triangular field profile gives total potential drop $V_{bi} + V_R = \\frac{1}{2}\\mathcal{E}_{\\max} W$; eliminating $W$ yields $\\mathcal{E}_{\\max}^2 = \\frac{2 q N_D}{\\varepsilon_s}(V_{bi} + V_R)$.",
+     "Near the peak field, a tunneling electron sees an approximately triangular barrier $U(x) = E_g - q\\mathcal{E}x$ across a tunneling distance $d_t = \\frac{E_g}{q\\mathcal{E}}$.",
+     "Evaluating the WKB exponent $T_t \\approx \\exp\\!\\left(-2\\int_0^{d_t}\\sqrt{\\frac{2m_r^*}{\\hbar^2}U(x)}\\,dx\\right)$ using $\\int_0^{d_t}(E_g - q\\mathcal{E}x)^{1/2}\\,dx = \\frac{2E_g^{3/2}}{3q\\mathcal{E}}$ produces $T_t \\approx \\exp\\!\\left(-\\frac{4\\sqrt{2m_r^*}E_g^{3/2}}{3q\\hbar\\mathcal{E}}\\right)$.",
+     "Combining $T_t$ with the valence-band attempt flux (Kane's BTBT model, $J_t \\propto \\mathcal{E}^2 T_t$), current surges to milliampere levels in Si once $\\mathcal{E}_{\\max}$ reaches $\\mathcal{E}_Z \\approx 1.0\\times 10^6\\,\\text{V/cm}$, defining $V_Z \\approx \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} - V_{bi}$."
+    ],
+    "example": "Consider a one-sided abrupt Si $p^+\\text{-}n$ Zener diode at $300\\,\\text{K}$ with $N_D = 8.0\\times 10^{17}\\,\\text{cm}^{-3}$, nearly degenerate $p^+$ side ($E_{Fp} \\approx E_v$), $\\varepsilon_s = 11.7\\varepsilon_0 = 1.036\\times 10^{-12}\\,\\text{F/cm}$, $N_c = 2.8\\times 10^{19}\\,\\text{cm}^{-3}$, $E_g = 1.12\\,\\text{eV}$, and critical Zener field $\\mathcal{E}_Z = 1.0\\times 10^6\\,\\text{V/cm}$.\\n1) Built-in potential: on the n-side, $E_c - E_{Fn} = k_B T \\ln(N_c/N_D) = 0.02585\\times\\ln(35) = 0.092\\,\\text{eV}$, giving $V_{bi} \\approx (1.12 - 0.09)/q = 1.03\\,\\text{V}$.\\n2) Breakdown voltage: $V_{bi} + V_Z = \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} = \\frac{1.036\\times 10^{-12}\\times (1.0\\times 10^6)^2}{2\\times 1.602\\times 10^{-19}\\times 8.0\\times 10^{17}} = 4.04\\,\\text{V}$, so $V_Z = 4.04 - 1.03 = 3.01\\,\\text{V} \\approx 3.0\\,\\text{V}$.\\n3) Depletion vs. tunneling width at breakdown: $W = \\frac{2(V_{bi}+V_Z)}{\\mathcal{E}_Z} = \\frac{2\\times 4.04}{1.0\\times 10^6} = 8.08\\times 10^{-6}\\,\\text{cm} = 80.8\\,\\text{nm}$, whereas the actual tunneling barrier thickness across $E_g$ at peak field is only $d_t \\approx \\frac{E_g}{q\\mathcal{E}_Z} = 11.2\\,\\text{nm}$. Because $V_Z \\approx 3.0\\,\\text{V} < 4.5\\,\\text{V}$, this diode operates purely in the Zener regime with a negative temperature coefficient.",
+    "numbers": "Critical Si Zener field $\\mathcal{E}_Z \\approx 1\\times 10^6\\,\\text{V/cm}$; tunneling distance $d_t \\approx 10\\,\\text{nm}$; pure Zener below $\\sim 4.5\\,\\text{V}$, near-zero TC crossover around $5.1\\text{--}5.6\\,\\text{V}$; typical dynamic resistance $r_z \\approx 1\\text{--}50\\,\\Omega$ and knee current $I_{ZK} \\sim 0.1\\text{--}5\\,\\text{mA}$.",
+    "history": "Clarence Zener first predicted field-induced band-to-band quantum tunneling breakdown in dielectrics and semiconductors in 1934. In the early 1950s, McAfee and colleagues at Bell Labs observed tunneling in Ge and Si p-n junctions, shortly before McKay showed that higher-voltage diodes actually break down by avalanche multiplication; despite this distinction, the name \"Zener diode\" stuck across electronics for all reverse-breakdown regulator diodes.",
+    "applications": "Used in shunt voltage regulators, precision voltage references (especially temperature-compensated $\\sim 5.6\\,\\text{V}$ or buried-Zener references), overvoltage/ESD clamping, and DC level shifting.",
+    "misconceptions": [
+     "\"Every commercial Zener diode breaks down by the Zener tunneling mechanism.\" Correction: In silicon, only devices below $\\sim 4.5\\,\\text{V}$ are predominantly Zener; diodes rated above $\\sim 6.7\\,\\text{V}$ actually operate by avalanche breakdown, though industry still calls them Zener diodes.",
+     "\"Reverse breakdown permanently destroys the diode.\" Correction: Zener breakdown is a completely reversible electronic tunneling process; as long as an external resistor limits current so power dissipation $P = V_Z I_R$ stays below thermal limits, the diode operates indefinitely without damage.",
+     "\"The tunneling barrier thickness equals the full depletion width $W$.\" Correction: While $W$ is typically $50\\text{--}100\\,\\text{nm}$, an electron only tunnels across the narrow high-field slice where the band bends by $E_g$, which is $d_t \\approx E_g/(q\\mathcal{E}) \\approx 10\\,\\text{nm}$."
+    ],
+    "quiz": [
+     {
+      "q": "If the ambient temperature of silicon regulator diodes increases by $50\\,\\text{K}$ above $300\\,\\text{K}$, how do their breakdown voltages shift?",
+      "options": [
+       "A $3.3\\,\\text{V}$ diode increases and a $12\\,\\text{V}$ diode decreases",
+       "A $3.3\\,\\text{V}$ diode decreases and a $12\\,\\text{V}$ diode increases",
+       "Both breakdown voltages increase",
+       "Both breakdown voltages decrease"
+      ],
+      "answer": 1,
+      "explain": "A $3.3\\,\\text{V}$ Si diode is Zener-dominated (bandgap narrows with temperature, easing tunneling, so $dV_Z/dT < 0$), whereas a $12\\,\\text{V}$ diode is avalanche-dominated (stronger phonon scattering requires higher field, so $dV_{\\text{BR}}/dT > 0$)."
+     },
+     {
+      "q": "Doubling the n-side donor concentration $N_D$ in a one-sided abrupt $p^+\\text{-}n$ Si Zener diode will cause its breakdown voltage $V_Z$ to:",
+      "options": [
+       "Roughly double",
+       "Remain unchanged",
+       "Drop significantly (roughly halve, accounting for $V_{bi}$)",
+       "Switch from Zener to avalanche breakdown"
+      ],
+      "answer": 2,
+      "explain": "Since $V_Z + V_{bi} = \\varepsilon_s \\mathcal{E}_Z^2 / (2 q N_D)$, heavier doping thins the depletion layer so the critical tunneling field $\\mathcal{E}_Z$ is reached at a substantially lower reverse bias."
+     },
+     {
+      "q": "Why is a $\\sim 5.6\\,\\text{V}$ silicon Zener diode prized for low-drift voltage references?",
+      "options": [
+       "Silicon's bandgap stops varying with temperature at $5.6\\,\\text{V}$",
+       "The negative Zener temperature coefficient and positive avalanche temperature coefficient nearly cancel",
+       "Its dynamic resistance drops to exactly zero",
+       "Carrier mobility reaches a local maximum"
+      ],
+      "answer": 1,
+      "explain": "Around $5\\text{--}6\\,\\text{V}$ in Si, Zener tunneling and avalanche ionization contribute comparably, so their opposite temperature coefficients nearly cancel to give $dV_Z/dT \\approx 0$."
+     }
+    ]
+   }
+  },
+  "diode_switching": {
+   "zh": {
+    "summary": "当正向导通的 p-n 结二极管突然切换至反向偏压时，准中性区内存储的非平衡少数载流子无法瞬间消失，导致二极管在一段反向恢复时间 $t_{rr}$ 内仍短暂维持大反向电流，之后才能恢复阻断能力。",
+    "analogy": "正向导通的 p-n 结就像一条灌满水的消防水带：当你突然把阀门切到反向抽水，水带并不会立刻变干关断，而是先有一大股倒流的水被抽出来（存储阶段），直到管口水位见底、管内余水排净（下降阶段），水流才真正停止。这个类比的不足在于：水不会在管内自行凭空消失，而半导体中的少数载流子除了被反向电流抽出外，还时刻在通过电子-空穴复合自行消亡。",
+    "principle": [
+     "在正向稳态导通（电流 $I_F$）时，以单边 $p^+\\text{-}n$ 结为例，大量空穴被注入 n 侧准中性区，在小注入（low-level injection）与准中性近似下形成指数衰减的过剩少子分布 $p'_n(x) = p'_n(0) e^{-x/L_p}$，存储总少子电荷 $Q_S = I_F \\tau_p$（$\\tau_p$ 为少子寿命）。这正是二极管扩散电容的物理来源。",
+     "若在 $t = 0$ 时刻通过串联电阻 $R$ 将外加电源由正向骤切至反向 $-V_R$，二极管并不会立即截止，而是经历两个清晰阶段。第一阶段为存储延迟时间（storage delay time）$t_s$：由于耗尽层边界处的过剩少子浓度 $p'_n(0,t)$ 仍大于零，由结律 $p_n(0) = p_{n0} e^{qV_j/(k_B T)}$ 可知结两端电压 $V_j$ 依然维持约 $0.6\\text{--}0.7\\,\\text{V}$ 的正向压降！二极管几乎毫无阻断能力，反向电流完全由外回路限制，保持恒定平台值 $I_R \\approx (V_R + V_j)/R \\approx V_R/R$。此期间存储电荷同时通过反向电流抽取与体内复合不断减少，直到 $t = t_s$ 时边界浓度 $p'_n(0,t_s)$ 恰好归零。",
+     "第二阶段为下降时间（fall / recovery time）$t_f$：一旦 $p'_n(0)$ 降为零，结压迅速反转并承受 $-V_R$，耗尽区展宽（对势垒电容 $C_j$ 充电），而深藏在 n 区内部的剩余过剩少子继续向结区扩散或复合，使反向电流从 $-I_R$ 逐渐衰减至接近反向饱和电流 $-I_0$。总反向恢复时间定义为 $t_{rr} = t_s + t_f$（工程手册常以反向电流衰减至峰值 $10\\%$ 或 $25\\%$ 处截断）。在感性开关电源中，反向恢复电荷 $Q_{rr}$ 不仅造成开关损耗，若下降过陡（软度因子 $S = t_f/t_s \\ll 1$，称“硬恢复”），急剧的 $L\\,di/dt$ 还会激起危险的电压尖峰与电磁干扰（EMI）。",
+     "在交互动画中，增大正向电流 $I_F$ 会抬高少子分布曲线下面积，显著拉长恒流倒灌的存储时间 $t_s$；增大反向抽取电流 $I_R$（减小 $R$ 或加大 $V_R$）会令边界处的浓度梯度变陡，更快抽空边界少子从而缩短 $t_s$，但反向电流尖峰更高；调小少子寿命 $\\tau_p$（对应器件工艺中的掺金/铂或电子辐照“寿命控制”）则会等比例压缩整个 $t_{rr}$。"
+    ],
+    "equations": [
+     {
+      "name": "准中性区电荷控制方程",
+      "tex": "\\frac{dQ_S}{dt} = i(t) - \\frac{Q_S}{\\tau_p}",
+      "meaning": "将整个 n 区存储少子电荷视为集总变量 $Q_S$ 的一阶守恒方程（小注入、忽略界面复合与势垒电容电流），稳态时给出 $Q_S = I_F \\tau_p$。",
+      "vars": [
+       [
+        "Q_S",
+        "准中性区存储的过剩少子总电荷",
+        "C"
+       ],
+       [
+        "i(t)",
+        "流经二极管的瞬时电流",
+        "A"
+       ],
+       [
+        "\\tau_p",
+        "n 区少数载流子（空穴）寿命",
+        "s"
+       ]
+      ]
+     },
+     {
+      "name": "存储延迟时间精确解（Kingston 方程）",
+      "tex": "\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t_s}{\\tau_p}}\\right) = \\frac{I_F}{I_F + I_R}",
+      "meaning": "由一维含时少子扩散方程在突变结、半无限长 n 区、小注入与恒流抽取条件下求得的精确存储时间公式。",
+      "vars": [
+       [
+        "t_s",
+        "存储延迟时间",
+        "s"
+       ],
+       [
+        "\\tau_p",
+        "少数载流子寿命",
+        "s"
+       ],
+       [
+        "I_F",
+        "切换前稳态正向导通电流",
+        "A"
+       ],
+       [
+        "I_R",
+        "存储阶段恒定反向抽取电流幅度",
+        "A"
+       ]
+      ]
+     },
+     {
+      "name": "电荷控制近似与总恢复时间",
+      "tex": "t_{s,\\text{cc}} = \\tau_p \\ln\\!\\left(1 + \\frac{I_F}{I_R}\\right), \\quad t_{rr} = t_s + t_f",
+      "meaning": "令集总电荷 $Q_S(t)=0$ 所得的简洁近似式；因真实结在 $p'_n(0)=0$ 时体内仍有余量电荷，$t_{s,\\text{cc}}$ 会高估 $t_s$，但常与总反向恢复时间 $t_{rr}$ 量级相近。",
+      "vars": [
+       [
+        "t_{s,\\text{cc}}",
+        "电荷控制模型估算的存储时间",
+        "s"
+       ],
+       [
+        "t_{rr}",
+        "总反向恢复时间",
+        "s"
+       ],
+       [
+        "t_f",
+        "反向电流下降时间",
+        "s"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在单边 $p^+\\text{-}n$ 结与小注入近似下，n 区过剩空穴浓度 $p'_n(x,t)$ 满足一维含时连续性方程：$\\frac{\\partial p'_n}{\\partial t} = D_p \\frac{\\partial^2 p'_n}{\\partial x^2} - \\frac{p'_n}{\\tau_p}$。",
+     "对空间 $x \\in [0, \\infty)$ 积分并乘以 $qA$，利用边界电流 $i(t) = -q A D_p \\left.\\frac{\\partial p'_n}{\\partial x}\\right|_{x=0}$ 及无穷远处梯度为零，立即得到电荷控制方程 $\\frac{dQ_S}{dt} = i(t) - \\frac{Q_S}{\\tau_p}$。",
+     "稳态正向导通时 $\\frac{dQ_S}{dt} = 0$，得初始存储电荷 $Q_S(0) = I_F \\tau_p$。",
+     "在 $t > 0$ 的存储阶段施加恒定反向电流 $i(t) = -I_R$，解一阶线性常微分方程得 $Q_S(t) = \\tau_p \\left[-I_R + (I_F + I_R) e^{-t/\\tau_p}\\right]$；若粗略令 $Q_S(t_{s,\\text{cc}}) = 0$，即得 $t_{s,\\text{cc}} = \\tau_p \\ln\\!\\left(1 + \\frac{I_F}{I_R}\\right)$。",
+     "若不作集总近似，而是对含时扩散方程在初值 $p'_n(x,0) = \\frac{I_F L_p}{q A D_p} e^{-x/L_p}$ 和边值 $\\left.\\frac{\\partial p'_n}{\\partial x}\\right|_{x=0} = \\frac{I_R}{q A D_p}$ 下作拉普拉斯变换求解，可得边界浓度 $p'_n(0,t) = \\frac{L_p}{q A D_p}\\left[I_F - (I_F + I_R)\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t}{\\tau_p}}\\right)\\right]$。",
+     "令边界浓度归零 $p'_n(0, t_s) = 0$，即得到精确的存储延迟时间方程 $\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t_s}{\\tau_p}}\\right) = \\frac{I_F}{I_F + I_R}$。"
+    ],
+    "example": "某硅 $p^+\\text{-}n$ 开关二极管的 n 区空穴寿命 $\\tau_p = 100\\,\\text{ns}$。稳态正向导通电流 $I_F = 10\\,\\text{mA}$，在 $t = 0$ 时骤切至反向电路，外回路限制反向抽取电流 $I_R = 10\\,\\text{mA}$（即 $I_F/I_R = 1$）。\\n1）初始存储少子电荷：$Q_S(0) = I_F \\tau_p = (10\\times 10^{-3}\\,\\text{A})(100\\times 10^{-9}\\,\\text{s}) = 1.0\\,\\text{nC}$。\\n2）由精确解求存储时间：$\\operatorname{erf}\\!\\left(\\sqrt{t_s/\\tau_p}\\right) = \\frac{10}{10+10} = 0.50$。查误差函数表得 $\\operatorname{erf}(0.4769) = 0.50$，故 $t_s/\\tau_p = (0.4769)^2 = 0.2275$，算得 $t_s = 22.8\\,\\text{ns}$。\\n3）对比电荷控制估算：$t_{s,\\text{cc}} = 100\\,\\text{ns}\\times\\ln(1 + 1) = 69.3\\,\\text{ns}$。两者相差约 3 倍，因为 $t = 22.8\\,\\text{ns}$ 时仅耗尽层边界处少子归零、结开始建立反压，n 区深处仍存有大量少子，它们会在随后的下降时间 $t_f$ 内继续排出，所以 $69.3\\,\\text{ns}$ 反而更接近总恢复时间 $t_{rr}$。若通过掺金将 $\\tau_p$ 降至 $5\\,\\text{ns}$，则 $t_s$ 同步缩短至 $1.1\\,\\text{ns}$。",
+    "numbers": "普通硅工频整流管 $t_{rr} \\sim 1\\text{--}10\\,\\mu\\text{s}$；快恢复二极管（FRD）$t_{rr} \\sim 30\\text{--}200\\,\\text{ns}$；超快小信号开关管（如 1N4148）$t_{rr} \\approx 4\\,\\text{ns}$；SiC 肖特基二极管无少子存储，$t_s \\approx 0$（仅受结电容充放电限制，数纳秒内完成）。",
+    "history": "1954 年，R. H. Kingston 与 B. Lax、S. F. Neustadter 分别在《Proceedings of the IRE》与《Journal of Applied Physics》发表了 p-n 结反向瞬态扩散的经典解析解，为数字脉冲电路的开关速度建模奠定了基础。1950 年代末至 1960 年代，工程师引入金/铂重金属掺杂与电子辐照调控少子寿命，并发展出肖特基二极管和阶跃恢复二极管，直接推动了高速计算机与高频开关电源的兴起。",
+    "applications": "是开关电源（SMPS）续流二极管、逆变器功率模块与高速数字逻辑设计的核心选型指标，也反向催生了利用极短下降时间产生高次谐波的阶跃恢复二极管（SRD）。",
+    "misconceptions": [
+     "“加上反向电压的瞬间，二极管两端电压就会立即变负、电流归零。”纠正：在存储时间 $t_s$ 内，只要结边界还残留过剩少子，结电压就依然保持约 $+0.6\\text{--}0.7\\,\\text{V}$ 的正偏状态，反向大电流会一直持续到边界少子清空。",
+     "“减小少子寿命 $\\tau_p$ 可以毫无代价地提升开关速度。”纠正：引入深能级复合中心缩短 $\\tau_p$ 会同时减小扩散长度 $L_p$，在功率二极管中导致正向导通压降 $V_F$ 升高（导通损耗增大）且反向漏电流 $I_R$ 显著上升，存在经典的 $V_F\\text{--}t_{rr}$ 折中。",
+     "“电荷控制公式 $t_s = \\tau_p \\ln(1 + I_F/I_R)$ 就是精确的存储时间。”纠正：该式假设全部存储电荷清零后结才恢复反压，因而显著高估 $t_s$；精确的存储延迟时间由误差函数方程 $\\operatorname{erf}(\\sqrt{t_s/\\tau_p}) = I_F/(I_F+I_R)$ 决定。"
+    ],
+    "quiz": [
+     {
+      "q": "在正向导通的 p-n 结突然切换为反向偏压后的存储延迟阶段（$0 < t < t_s$）内，结两端电压 $V_j$ 与流过电流呈现什么状态？",
+      "options": [
+       "$V_j$ 立即跳变为 $-V_R$，电流瞬间归零",
+       "$V_j$ 仍维持正向导通压降（约 $0.6\\text{--}0.7\\,\\text{V}$），反向电流维持近似恒定的大值 $I_R$",
+       "$V_j$ 为零，电流按指数规律衰减",
+       "$V_j$ 超过击穿电压进入雪崩区"
+      ],
+      "answer": 1,
+      "explain": "在 $0 < t < t_s$ 内，耗尽层边缘的过剩少子浓度 $p'_n(0,t) > 0$，决定了结依然处于正偏，电压几乎不变，反向电流由外电路限流电阻决定。"
+     },
+     {
+      "q": "在相同外电路条件下，下列哪种措施能最直接地缩短普通 p-n 结二极管的存储延迟时间 $t_s$？",
+      "options": [
+       "增大正向导通电流 $I_F$",
+       "增大反向串联限流电阻 $R$（减小 $I_R$）",
+       "通过掺金或电子辐照降低少数载流子寿命 $\\tau_p$",
+       "增大结面积以增加势垒电容 $C_j$"
+      ],
+      "answer": 2,
+      "explain": "$t_s$ 与少数载流子寿命 $\\tau_p$ 成正比；降低 $\\tau_p$ 直接减少存储电荷 $Q_S = I_F \\tau_p$ 并加快复合。增大 $I_F$ 或减小 $I_R$ 反而会延长 $t_s$。"
+     },
+     {
+      "q": "为什么肖特基二极管（金属-半导体结）几乎不存在反向恢复存储时间 $t_s$？",
+      "options": [
+       "它的禁带宽度远大于硅 p-n 结",
+       "它主要依靠多数载流子导电，正向导通时几乎没有少数载流子注入与存储",
+       "它的势垒电容严格为零",
+       "它的反向击穿电压极高"
+      ],
+      "answer": 1,
+      "explain": "肖特基二极管是多数载流子器件，导通电流来自热电子越过势垒，不存在准中性区的少子电荷存储，其开关速度仅受结电容充放电的 RC 时间常数限制。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "When a forward-conducting p-n junction diode is abruptly switched to reverse bias, excess minority carriers stored in the quasi-neutral regions cannot vanish instantly, forcing a large reverse current for a reverse recovery time $t_{rr}$ before the junction blocks voltage.",
+    "analogy": "A forward-biased p-n junction acts like a firehose filled with water: reversing the pump does not shut off flow immediately; instead, a strong reverse surge rushes out until the nozzle empties (storage phase), followed by a tapering trickle as water farther down the hose drains (fall phase). The analogy breaks down because water cannot vanish inside the pipe, whereas minority carriers disappear both by reverse current extraction and by internal electron-hole recombination.",
+    "principle": [
+     "Under steady forward bias with current $I_F$, a one-sided $p^+\\text{-}n$ junction injects excess holes into the quasi-neutral n-region. Under low-level injection and quasi-neutrality, their concentration decays as $p'_n(x) = p'_n(0)e^{-x/L_p}$, storing a total minority charge $Q_S = I_F \\tau_p$ (where $\\tau_p$ is the hole lifetime)—the same stored charge responsible for diffusion capacitance.",
+     "When the external supply is abruptly flipped to $-V_R$ through a series resistor $R$ at $t = 0$, turn-off unfolds in two phases. First comes the storage delay time $t_s$: because the excess concentration right at the depletion edge $p'_n(0,t)$ is still positive, the law of the junction $p_n(0) = p_{n0}e^{qV_j/(k_B T)}$ keeps the junction voltage forward-biased at $V_j \\approx 0.6\\text{--}0.7\\,\\text{V}$. Unable to block reverse voltage yet, the diode conducts a constant reverse current plateau set solely by the external loop, $I_R \\approx (V_R + V_j)/R \\approx V_R/R$, while extraction and recombination deplete the stored charge until $p'_n(0, t_s)$ hits zero.",
+     "Second comes the fall (transition) time $t_f$: once $p'_n(0) = 0$, the junction voltage swings negative toward $-V_R$, the depletion region widens (charging $C_j$), and remaining minority carriers deeper inside the n-region diffuse back or recombine, so reverse current decays from $-I_R$ toward $-I_0$. The total reverse recovery time is $t_{rr} = t_s + t_f$ (often measured to $10\\%$ or $25\\%$ of peak reverse current). In inductive power converters, recovered charge $Q_{rr}$ drives switching loss, and an overly abrupt snap-off (low softness factor $S = t_f/t_s \\ll 1$) triggers destructive $L\\,di/dt$ voltage spikes and EMI.",
+     "In the interactive animation, raising $I_F$ inflates the area under the minority-carrier profile and lengthens the flat reverse-current plateau $t_s$. Raising $I_R$ (smaller $R$ or larger $V_R$) steepens the concentration gradient at the junction edge, sweeping out boundary carriers sooner and shortening $t_s$ at the cost of a higher reverse peak. Lowering minority lifetime $\\tau_p$ (mirroring gold/platinum doping or electron irradiation) compresses the entire $t_{rr}$ transient proportionally."
+    ],
+    "equations": [
+     {
+      "name": "Charge-Control Continuity Equation",
+      "tex": "\\frac{dQ_S}{dt} = i(t) - \\frac{Q_S}{\\tau_p}",
+      "meaning": "Lumped minority-carrier conservation in the quasi-neutral n-region (low-level injection, neglecting junction-capacitance current and surface recombination); yields $Q_S = I_F \\tau_p$ in steady state.",
+      "vars": [
+       [
+        "Q_S",
+        "Total stored excess minority-carrier charge",
+        "C"
+       ],
+       [
+        "i(t)",
+        "Instantaneous diode current",
+        "A"
+       ],
+       [
+        "\\tau_p",
+        "Minority-carrier (hole) lifetime in the n-region",
+        "s"
+       ]
+      ]
+     },
+     {
+      "name": "Exact Storage Delay Time (Kingston's Equation)",
+      "tex": "\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t_s}{\\tau_p}}\\right) = \\frac{I_F}{I_F + I_R}",
+      "meaning": "Exact solution of the 1D time-dependent minority-carrier diffusion equation for a long-base abrupt $p^+\\text{-}n$ diode under low injection switched from $I_F$ to constant reverse extraction current $-I_R$.",
+      "vars": [
+       [
+        "t_s",
+        "Storage delay time",
+        "s"
+       ],
+       [
+        "\\tau_p",
+        "Minority-carrier lifetime",
+        "s"
+       ],
+       [
+        "I_F",
+        "Initial steady-state forward current",
+        "A"
+       ],
+       [
+        "I_R",
+        "Constant reverse current magnitude during storage",
+        "A"
+       ]
+      ]
+     },
+     {
+      "name": "Charge-Control Estimate & Total Recovery Time",
+      "tex": "t_{s,\\text{cc}} = \\tau_p \\ln\\!\\left(1 + \\frac{I_F}{I_R}\\right), \\quad t_{rr} = t_s + t_f",
+      "meaning": "Setting lumped $Q_S(t) = 0$ yields a simple closed-form estimate; because residual charge remains deep in the base when $p'_n(0)$ reaches zero, $t_{s,\\text{cc}}$ overestimates $t_s$ and often tracks $t_{rr}$ more closely.",
+      "vars": [
+       [
+        "t_{s,\\text{cc}}",
+        "Charge-control estimate of storage time",
+        "s"
+       ],
+       [
+        "t_{rr}",
+        "Total reverse recovery time",
+        "s"
+       ],
+       [
+        "t_f",
+        "Reverse-current fall time",
+        "s"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under low-level injection in a one-sided abrupt $p^+\\text{-}n$ diode, excess holes in the n-region obey the 1D time-dependent diffusion equation $\\frac{\\partial p'_n}{\\partial t} = D_p \\frac{\\partial^2 p'_n}{\\partial x^2} - \\frac{p'_n}{\\tau_p}$.",
+     "Integrating over $x \\in [0,\\infty)$, multiplying by $qA$, and using the boundary diffusion current $i(t) = -q A D_p \\left.\\frac{\\partial p'_n}{\\partial x}\\right|_{x=0}$ gives the charge-control equation $\\frac{dQ_S}{dt} = i(t) - \\frac{Q_S}{\\tau_p}$.",
+     "In forward steady state ($\\frac{dQ_S}{dt} = 0$), the initial stored charge is $Q_S(0) = I_F \\tau_p$.",
+     "During constant reverse extraction $i(t) = -I_R$ ($t > 0$), solving the first-order ODE gives $Q_S(t) = \\tau_p\\left[-I_R + (I_F + I_R)e^{-t/\\tau_p}\\right]$; setting $Q_S(t_{s,\\text{cc}}) = 0$ yields the lumped estimate $t_{s,\\text{cc}} = \\tau_p \\ln\\!\\left(1 + \\frac{I_F}{I_R}\\right)$.",
+     "Solving the full diffusion PDE via Laplace transform with initial profile $p'_n(x,0) = \\frac{I_F L_p}{q A D_p}e^{-x/L_p}$ and reverse-current slope $\\left.\\frac{\\partial p'_n}{\\partial x}\\right|_{x=0} = \\frac{I_R}{q A D_p}$ yields the edge concentration $p'_n(0,t) = \\frac{L_p}{q A D_p}\\left[I_F - (I_F + I_R)\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t}{\\tau_p}}\\right)\\right]$.",
+     "Setting $p'_n(0, t_s) = 0$ gives the exact storage delay relation $\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t_s}{\\tau_p}}\\right) = \\frac{I_F}{I_F + I_R}$."
+    ],
+    "example": "A silicon $p^+\\text{-}n$ switching diode has n-region hole lifetime $\\tau_p = 100\\,\\text{ns}$. It conducts steady forward current $I_F = 10\\,\\text{mA}$ and is switched at $t = 0$ to a reverse loop setting $I_R = 10\\,\\text{mA}$ ($I_F/I_R = 1$).\\n1) Initial stored minority charge: $Q_S(0) = I_F \\tau_p = (10\\times 10^{-3}\\,\\text{A})(100\\times 10^{-9}\\,\\text{s}) = 1.0\\,\\text{nC}$.\\n2) Exact storage delay time: $\\operatorname{erf}\\!\\left(\\sqrt{t_s/\\tau_p}\\right) = \\frac{10}{10+10} = 0.50$. Since $\\operatorname{erf}(0.4769) = 0.50$, we get $t_s/\\tau_p = (0.4769)^2 = 0.2275$, so $t_s = 22.8\\,\\text{ns}$.\\n3) Comparison with charge-control estimate: $t_{s,\\text{cc}} = 100\\,\\text{ns}\\times\\ln(2) = 69.3\\,\\text{ns}$. The lumped model is $\\sim 3\\times$ larger because the junction already begins blocking reverse voltage at $22.8\\,\\text{ns}$ once $p'_n(0)$ reaches zero, even though substantial charge remains deeper in the n-region and drains out during $t_f$—making $69.3\\,\\text{ns}$ closer to total $t_{rr}$. Reducing $\\tau_p$ to $5\\,\\text{ns}$ via gold doping shrinks $t_s$ proportionally to $1.1\\,\\text{ns}$.",
+    "numbers": "Standard Si line rectifiers: $t_{rr} \\sim 1\\text{--}10\\,\\mu\\text{s}$; fast-recovery diodes (FRDs): $t_{rr} \\sim 30\\text{--}200\\,\\text{ns}$; small-signal switching diodes (e.g., 1N4148): $t_{rr} \\approx 4\\,\\text{ns}$; SiC Schottky diodes: $t_s \\approx 0$ (majority-carrier only, limited by $C_j$ charging).",
+    "history": "In 1954, R. H. Kingston (Proc. IRE) and B. Lax & S. F. Neustadter (J. Appl. Phys.) independently derived the exact diffusion theory of p-n diode reverse recovery, giving engineers quantitative tools for pulse and computer switching circuits. By the late 1950s and 1960s, gold/platinum lifetime killing, electron irradiation, and Schottky barrier diodes revolutionized high-frequency switching power supplies and digital logic.",
+    "applications": "Critical in choosing freewheeling rectifiers for switched-mode power supplies (SMPS), motor inverters, and high-speed logic clamps, and deliberately exploited in step-recovery diodes (SRDs) for microwave comb generation.",
+    "misconceptions": [
+     "\"The diode voltage jumps negative and current stops the instant reverse bias is applied.\" Correction: Throughout the storage time $t_s$, residual excess minority carriers at the depletion edge keep the junction forward-biased ($\\sim 0.6\\text{--}0.7\\,\\text{V}$), allowing full circuit-limited reverse current to flow.",
+     "\"Cutting minority lifetime $\\tau_p$ speeds up a diode for free.\" Correction: Lifetime-killing recombination centers shorten diffusion length $L_p$, increasing forward voltage drop $V_F$ (higher conduction loss) and reverse leakage current—creating a fundamental $V_F\\text{--}t_{rr}$ trade-off.",
+     "\"The charge-control formula $t_s = \\tau_p \\ln(1+I_F/I_R)$ gives the exact storage time.\" Correction: It assumes all stored charge vanishes before the junction blocks voltage, thus overestimating $t_s$; the exact boundary-value solution is $\\operatorname{erf}(\\sqrt{t_s/\\tau_p}) = I_F/(I_F+I_R)$."
+    ],
+    "quiz": [
+     {
+      "q": "During the storage delay phase ($0 < t < t_s$) right after switching a forward-biased p-n diode to reverse bias, what are the junction voltage $V_j$ and current?",
+      "options": [
+       "$V_j$ immediately jumps to $-V_R$ and current drops to zero",
+       "$V_j$ stays forward-biased ($\\sim 0.6\\text{--}0.7\\,\\text{V}$) while a nearly constant reverse current $I_R$ flows",
+       "$V_j = 0$ and current decays exponentially",
+       "The diode enters avalanche breakdown"
+      ],
+      "answer": 1,
+      "explain": "As long as $p'_n(0,t) > 0$, the junction remains forward-biased and cannot block reverse voltage; reverse current stays clamped at the external circuit limit $I_R \\approx (V_R+V_j)/R$."
+     },
+     {
+      "q": "Under fixed external circuit conditions, which change most directly shortens the storage delay time $t_s$ of a p-n junction diode?",
+      "options": [
+       "Increasing the initial forward current $I_F$",
+       "Increasing the series resistor $R$ (lowering $I_R$)",
+       "Reducing minority-carrier lifetime $\\tau_p$ via gold doping or irradiation",
+       "Increasing junction area to raise depletion capacitance $C_j$"
+      ],
+      "answer": 2,
+      "explain": "$t_s$ scales linearly with $\\tau_p$; shortening $\\tau_p$ directly reduces stored charge $Q_S = I_F \\tau_p$ and speeds recombination, whereas larger $I_F$ or smaller $I_R$ increases $t_s$."
+     },
+     {
+      "q": "Why does a Schottky diode exhibit virtually zero minority-carrier storage delay time $t_s$?",
+      "options": [
+       "Its bandgap is far wider than silicon",
+       "It is a majority-carrier device with negligible minority-carrier injection and storage",
+       "Its junction capacitance is strictly zero",
+       "Its breakdown voltage is much higher"
+      ],
+      "answer": 1,
+      "explain": "Forward conduction in a Schottky diode relies on thermionic emission of majority carriers over a metal-semiconductor barrier, so there is no quasi-neutral minority-carrier cloud to sweep out upon turn-off."
+     }
+    ]
+   }
+  },
+  "tunnel_diode": {
+   "zh": {
+    "summary": "隧道二极管（江崎二极管）是两侧均高度简并重掺杂的 p-n 结器件，依靠极薄势垒中的弹性带间量子隧穿在正向低偏压区产生显著的 N 形负微分电阻（NDR）特性，可用于超高频振荡与皮秒级开关。",
+    "analogy": "可以想象两列平行停靠、车门错位移动的地铁：一侧车厢挤满乘客（n 区导带填充电子），另一侧车厢前半截空着（p 区价带空态），两车间距极窄允许乘客一步跨过去。当列车微微前移，满车厢正对空车厢时，换乘人流达到高峰；继续前移，满车厢逐渐对准对面封闭的墙壁（禁带），人流不升反降（负阻）；直到移动很远后乘客只能改走天桥（热发射扩散）。这个类比的局限在于：经典乘客无法穿墙，而实际隧道二极管在“墙壁对齐”的谷值区仍存在通过缺陷能级隧穿的过剩电流，且电子跃迁还受动量守恒与波函数相干性约束。",
+    "principle": [
+     "与普通二极管不同，隧道二极管的 p 侧和 n 侧均处于极高浓度的简并掺杂状态（$N_A, N_D \\gtrsim 10^{19}\\text{--}10^{20}\\,\\text{cm}^{-3}$，超过有效态密度 $N_v, N_c$）。在此条件下玻尔兹曼近似彻底失效，必须使用费米-狄拉克统计：p 侧费米能级深陷价带内部（简并深度 $V_p = (E_{vp}-E_{Fp})/q$），n 侧费米能级进入导带内部（$V_n = (E_{Fn}-E_{cn})/q$），而零偏耗尽层宽度被压缩至 $W_0 \\lesssim 5\\text{--}10\\,\\text{nm}$，电子无需高反压即可在零偏压附近自由进行带间量子隧穿。",
+     "随正向偏压 $V$ 从零增大，器件呈现标志性的 N 形 I-V 曲线：（1）$V = 0$ 时 $E_{Fp}=E_{Fn}$，左右隧穿流抵消，$I = 0$；（2）小正偏（$0 < V < V_P$，$V_P \\sim 0.05\\text{--}0.15\\,\\text{V}$）时，n 侧导带中占据态正对 p 侧价带空态，弹性隧穿电流迅速飙升至峰值电流 $I_P$；（3）负微分电阻（NDR）区（$V_P < V < V_V$）：继续抬高正偏，n 侧导带底上移，与 p 侧价带顶的能量重叠窗口迅速收窄，当 $V \\ge V_n + V_p$ 时直接带间重叠完全消失，导致电流随电压增大反而下降（$dI/dV < 0$）；（4）谷值 $V_V$（约 $0.3\\text{--}0.5\\,\\text{V}$）以上，传统少数载流子热扩散注入接管，电流再度指数上升。而在反向偏压（$V < 0$）下，p 侧满价带直接正对 n 侧空导带，反向电流从零伏起便迅速激增，没有常规反向截止区。",
+     "理想弹性带间隧穿理论预言在 $V = V_n + V_p$ 处电流应降至零，但实测谷值电流 $I_V$ 总是大于零。这部分多出来的“过剩电流（excess current）”主要来自重掺杂引入的带尾态与禁带深能级陷阱辅助隧穿。因此峰谷电流比（$\\text{PVCR} = I_P / I_V$）是衡量器件品质的核心指标：直接带隙的 GaAs（$\\text{PVCR} \\sim 10\\text{--}20$）与有效质量小的 Ge（$\\sim 5\\text{--}15$）远优于间接带隙的 Si（仅 $\\sim 3\\text{--}4$，因间接隧穿需声子辅助而削弱峰流）。",
+     "由于带间隧穿是亚皮秒级的量子过程、无少子存储效应，其高频上限主要由结电容 $C_j$、串联电阻 $R_s$ 与负阻幅值 $|R_n|$ 决定的阻性截止频率 $f_{r0}$ 制约，可达数十至上百 GHz。在交互动画中，缓慢向右拖动正向偏压滑块，你能直观看到 n 侧填充态与 p 侧空态的重叠色带先变宽（电流冲上峰顶 $I_P$）、再逐渐错开闭合（电流滑落形成 NDR 坡面），最终在 $V > V_V$ 时转变为越过势垒的热扩散箭流。"
+    ],
+    "equations": [
+     {
+      "name": "简并突变结零偏耗尽层宽度",
+      "tex": "W_0 = \\sqrt{\\frac{2\\varepsilon_s}{q}\\left(\\frac{1}{N_A}+\\frac{1}{N_D}\\right)V_{bi}}, \\quad V_{bi} = \\frac{E_g}{q} + V_n + V_p",
+      "meaning": "在突变结与耗尽近似下计算极重掺杂结的零偏宽度；需满足 $W_0 \\lesssim 10\\,\\text{nm}$ 才能产生显著的零偏带间隧穿（重掺杂时的禁带变窄效应会略微减小实际 $E_g$）。",
+      "vars": [
+       [
+        "W_0",
+        "零偏耗尽层宽度",
+        "cm"
+       ],
+       [
+        "\\varepsilon_s",
+        "半导体介电常数",
+        "F/cm"
+       ],
+       [
+        "N_A, N_D",
+        "两侧简并掺杂浓度",
+        "cm^{-3}"
+       ],
+       [
+        "V_{bi}",
+        "简并结内建电势",
+        "V"
+       ],
+       [
+        "V_n, V_p",
+        "导带与价带费米简并深度",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "总电流分量（带间隧穿 + 过剩 + 扩散）",
+      "tex": "I(V) = I_P \\frac{V}{V_P}\\exp\\!\\left(1 - \\frac{V}{V_P}\\right) + I_V \\exp\\!\\left[A_2(V - V_V)\\right] + I_0\\!\\left[\\exp\\!\\left(\\frac{qV}{\\eta k_B T}\\right) - 1\\right]",
+      "meaning": "工程常用的半经验分段合成模型（Demassa/Sze 形式）：第一项近似主带间隧穿峰与 NDR 区，第二项描述陷阱辅助过剩电流，第三项为常规热扩散电流。",
+      "vars": [
+       [
+        "I_P, V_P",
+        "峰值电流与峰值电压",
+        "A, V"
+       ],
+       [
+        "I_V, V_V",
+        "谷值电流与谷值电压",
+        "A, V"
+       ],
+       [
+        "A_2",
+        "过剩电流指数系数",
+        "V^{-1}"
+       ],
+       [
+        "I_0, \\eta",
+        "反向饱和电流与理想因子",
+        "A, 1"
+       ]
+      ]
+     },
+     {
+      "name": "阻性截止频率（高频振荡极限）",
+      "tex": "f_{r0} = \\frac{1}{2\\pi R_n C_j}\\sqrt{\\frac{R_n}{R_s} - 1}",
+      "meaning": "由小信号等效电路（$R_s$ 串联 $-R_n \\parallel C_j$）令总输入实部 $\\operatorname{Re}(Z)=0$ 导出；频率超过 $f_{r0}$ 后器件失去负阻增益，无法继续放大或起振（要求 $R_n > R_s$）。",
+      "vars": [
+       [
+        "f_{r0}",
+        "阻性截止频率",
+        "Hz"
+       ],
+       [
+        "R_n",
+        "NDR 区最小负微分电阻幅值 $|dV/dI|$",
+        "\\Omega"
+       ],
+       [
+        "C_j",
+        "工作点结电容",
+        "F"
+       ],
+       [
+        "R_s",
+        "欧姆接触与体区串联电阻",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在双侧简并掺杂条件下，取弹性带间隧穿模型，净隧穿电流正比于能量重叠区间内占据态与空态的乘积积分：$I_t \\propto \\int_{E_{cn}}^{E_{vp}} T_t(E)\\,g_c(E)\\,g_v(E)\\left[f_n(E) - f_p(E)\\right] dE$。",
+     "当 $V = 0$ 时，$f_n(E) = f_p(E)$，积分严格为零；施加微小正偏 $V > 0$ 使 $E_{Fn} - E_{Fp} = qV$，重叠区间宽度从最大值 $E_{vp} - E_{cn} = q(V_n + V_p)$ 随 $V$ 线性收缩为 $q(V_n + V_p - V)$。",
+     "在 $0 < V < V_P$ 内，$f_n(E) - f_p(E)$ 的增幅主导积分，电流升至峰值 $I_P$；而在 $V_P < V < V_n + V_p$ 内，积分区间长度 $q(V_n + V_p - V)$ 趋向零并占据主导，使 $I_t$ 单调下降，形成负微分电阻 $R_d = dV/dI < 0$。",
+     "对 NDR 区偏置点建立小信号等效电路：串联电阻 $R_s$ 接并联的负阻 $-R_n$（$R_n = |R_d| > 0$）与结电容 $C_j$，其总阻抗为 $Z(\\omega) = R_s + \\frac{-R_n}{1 - j\\omega R_n C_j}$。",
+     "分离实部得 $\\operatorname{Re}[Z(\\omega)] = R_s - \\frac{R_n}{1 + \\omega^2 R_n^2 C_j^2}$。",
+     "令 $\\operatorname{Re}[Z(\\omega_{r0})] = 0$，解得阻性截止频率 $f_{r0} = \\frac{\\omega_{r0}}{2\\pi} = \\frac{1}{2\\pi R_n C_j}\\sqrt{\\frac{R_n}{R_s} - 1}$。"
+    ],
+    "example": "1）计算简并硅隧道二极管的零偏耗尽层宽度：设 $300\\,\\text{K}$ 下硅对称突变结 $N_A = N_D = 8.0\\times 10^{19}\\,\\text{cm}^{-3}$，计及简并费米渗透与重掺杂禁带变窄后取 $V_{bi} \\approx 1.20\\,\\text{V}$，$\\varepsilon_s = 1.036\\times 10^{-12}\\,\\text{F/cm}$。则 $W_0 = \\sqrt{\\frac{2\\times 1.036\\times 10^{-12}}{1.602\\times 10^{-19}}\\left(\\frac{2}{8.0\\times 10^{19}}\\right)\\times 1.20} = \\sqrt{3.88\\times 10^{-13}} = 6.23\\times 10^{-7}\\,\\text{cm} = 6.23\\,\\text{nm}$，零偏峰值电场已达 $\\mathcal{E}_{\\max} = 2 V_{bi}/W_0 = 3.85\\times 10^6\\,\\text{V/cm}$，足以在零偏压附近直接引发带间隧穿。\\n2）估算微波高频上限：某 GaAs 隧道二极管在 NDR 拐点处具有最小负阻幅值 $R_n = 40\\,\\Omega$、结电容 $C_j = 0.50\\,\\text{pF}$、串联电阻 $R_s = 2.0\\,\\Omega$。代入得 $2\\pi R_n C_j = 1.257\\times 10^{-10}\\,\\text{s}$，$\\sqrt{R_n/R_s - 1} = \\sqrt{19} = 4.359$，故 $f_{r0} = \\frac{4.359}{1.257\\times 10^{-10}} = 34.7\\,\\text{GHz}$。",
+    "numbers": "简并掺杂浓度 $N_A, N_D \\sim 10^{19}\\text{--}10^{20}\\,\\text{cm}^{-3}$；耗尽宽度 $W_0 \\approx 5\\text{--}10\\,\\text{nm}$；峰值电压 $V_P \\approx 0.05\\text{--}0.15\\,\\text{V}$，谷值电压 $V_V \\approx 0.3\\text{--}0.5\\,\\text{V}$；峰谷比 $\\text{PVCR}$ 约 3–4（Si）、5–15（Ge）、10–20（GaAs）；截止频率 $f_{r0}$ 可达 $10\\text{--}100\\,\\text{GHz}$ 以上。",
+    "history": "1957 年，日本索尼公司的江崎玲于奈（Leo Esaki）在研究重掺杂锗 p-n 结的异常 I-V 曲线时，发现了正向负微分电阻并首次以固体中的量子隧穿给出严密解释，由此荣获 1973 年诺贝尔物理学奖。江崎二极管不仅是首个纯粹依赖量子隧穿原理工作的实用半导体器件，也开启了共振隧穿二极管（RTD）与隧道场效应晶体管（TFET）等量子器件的研究大门。",
+    "applications": "用于微波/毫米波本振振荡器、皮秒级脉冲触发器与高速采样电路、低噪声空间抗辐照放大器，其微调变体“反向二极管（backward diode）”则广泛用作零偏压微波检波器。",
+    "misconceptions": [
+     "“隧道二极管和普通齐纳二极管的区别只是电压不同。”纠正：齐纳二极管虽也重掺杂，但通常未达到双侧强简并，反向才发生隧穿且正向无 NDR；隧道二极管要求双侧深度简并，费米能级进入导/价带内部，在正向低偏压即出现显著 N 形负阻，且反向从 $0\\,\\text{V}$ 起就直接大电流导通。",
+     "“负微分电阻意味着二极管违反能量守恒、可以无源发电。”纠正：负微分电阻（$dV/dI < 0$）只是局部斜率为负，任何工作点上的静态直流功率 $P = V \\cdot I > 0$ 始终为正，振荡器输出的交流能量完全来自直流偏置电源。",
+     "“因为硅工艺最成熟，所以硅隧道二极管的峰谷比最高。”纠正：硅是间接带隙半导体，带间隧穿需要声子参与动量守恒，峰流较弱且带尾过剩电流较大，因此 Si 的 PVCR 仅约 3–4，远不如直接带隙的 GaAs 或小有效质量的 Ge。"
+    ],
+    "quiz": [
+     {
+      "q": "隧道二极管在正向偏压区间 $V_P < V < V_V$ 出现负微分电阻（$dI/dV < 0$）的直接物理原因是？",
+      "options": [
+       "正向偏压增大导致耗尽层宽度急剧变厚，完全阻断热扩散",
+       "n 侧导带中的占据电子态与 p 侧价带中的空态在能量上的重叠窗口逐渐缩小直至错开",
+       "少子复合寿命随电压升高而急剧变短",
+       "器件发热导致串联电阻增大"
+      ],
+      "answer": 1,
+      "explain": "正偏升高使 n 侧导带相对 p 侧价带向上平移，两者可供弹性隧穿对齐的能量重叠区间 $q(V_n + V_p - V)$ 不断减小，因而带间隧穿电流随电压升高反而下降。"
+     },
+     {
+      "q": "在隧道二极管的谷值电压 $V_V$ 处，为什么实测谷值电流 $I_V$ 明显大于理想弹性带间隧穿预言的零电流？",
+      "options": [
+       "此时反向雪崩倍增已经开始",
+       "重掺杂引发的带尾态与禁带缺陷陷阱提供了多步辅助隧穿（过剩电流）通道",
+       "玻尔兹曼统计预测了无穷大电流",
+       "金属电极发生了熔融短路"
+      ],
+      "answer": 1,
+      "explain": "极高掺杂会在禁带中引入带尾态与深能级缺陷，电子可通过这些中间态完成非弹性陷阱辅助隧穿，形成显著的过剩电流并抬高 $I_V$、降低峰谷比。"
+     },
+     {
+      "q": "为什么隧道二极管的反向 I-V 特性几乎没有“反向截止区”，刚加微小反向偏压就有很大电流？",
+      "options": [
+       "反向偏压下热扩散电流很大",
+       "两侧简并使 p 侧满价带在零偏时就紧邻 n 侧空导带，任意微小反偏立即打开宽阔的带间隧穿窗口",
+       "其内建电势为零",
+       "它实质上是一段纯金属电阻"
+      ],
+      "answer": 1,
+      "explain": "由于 $E_{Fp}$ 在价带内、$E_{Fn}$ 在导带内且耗尽层不足 $10\\,\\text{nm}$，施加任意小反向偏压都会使 p 侧满带电子正对 n 侧空导带态，能量重叠窗口随反压单调拓宽，产生强反向隧穿电流。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The tunnel (Esaki) diode is a heavily, degenerately doped p-n junction whose ultrathin depletion barrier enables elastic band-to-band quantum tunneling at low forward bias, producing an N-shaped negative differential resistance (NDR) ideal for ultrafast oscillation and switching.",
+    "analogy": "Imagine two parallel subway cars pulled side-by-side with a tiny gap: one car is packed with passengers (filled n-side conduction states) and the other has an empty front section (empty p-side valence states). As one train slides slightly forward, full seats align with empty seats and passengers hop across at peak flow; sliding farther brings the packed section opposite a solid wall (the forbidden bandgap), so flow drops even though motion continues (negative resistance), until eventually passengers must climb an overpass (thermal diffusion). The analogy fails because real tunnel diodes still leak \"excess current\" through gap-state defects even when bands uncross, and quantum tunneling obeys strict energy and momentum conservation.",
+    "principle": [
+     "Unlike ordinary diodes, both sides of a tunnel diode are degenerately doped ($N_A, N_D \\gtrsim 10^{19}\\text{--}10^{20}\\,\\text{cm}^{-3}$, exceeding $N_v$ and $N_c$). Boltzmann statistics fail completely here and Fermi-Dirac statistics are mandatory: the Fermi level sits inside the valence band on the p-side (degeneracy depth $V_p = (E_{vp}-E_{Fp})/q$) and inside the conduction band on the n-side ($V_n = (E_{Fn}-E_{cn})/q$), squeezing the zero-bias depletion width to $W_0 \\lesssim 5\\text{--}10\\,\\text{nm}$ so band-to-band tunneling turns on right at zero bias.",
+     "Sweeping forward bias $V$ traces the classic N-shaped I-V curve: (1) At $V = 0$, $E_{Fp} = E_{Fn}$ so opposing tunneling fluxes cancel ($I = 0$). (2) At small forward bias ($0 < V < V_P$, typically $V_P \\sim 0.05\\text{--}0.15\\,\\text{V}$), filled n-side conduction states align with empty p-side valence states and elastic tunneling surges to peak current $I_P$. (3) In the negative differential resistance (NDR) window ($V_P < V < V_V$), rising bias lifts the n-side conduction band above the p-side valence band edge, shrinking the overlap window until direct overlap vanishes at $V = V_n + V_p$, causing current to fall as voltage rises ($dI/dV < 0$). (4) Above the valley $V_V$ ($\\sim 0.3\\text{--}0.5\\,\\text{V}$), conventional thermal diffusion over the lowered barrier takes over exponentially. Under reverse bias ($V < 0$), filled p-side valence states face empty n-side conduction states immediately from zero volts, producing large reverse current with no blocking region.",
+     "Ideal elastic BTBT predicts zero current at $V = V_n + V_p$, yet real devices show a nonzero valley current $I_V$ dominated by excess current—inelastic tunneling via heavy-doping band tails and mid-gap defect traps. The peak-to-valley current ratio ($\\text{PVCR} = I_P / I_V$) is therefore a key metric: direct-gap GaAs ($\\text{PVCR} \\sim 10\\text{--}20$) and low-mass Ge ($\\sim 5\\text{--}15$) strongly outperform indirect-gap Si ($\\sim 3\\text{--}4$, where phonon-assisted tunneling weakens $I_P$).",
+     "Because quantum tunneling traverses the nanometer barrier on sub-picosecond timescales with no minority-carrier storage, speed is bounded mainly by junction capacitance $C_j$, series resistance $R_s$, and negative resistance magnitude $R_n$, yielding resistive cutoff frequencies $f_{r0}$ in the tens to hundreds of GHz. In the interactive animation, dragging the forward-bias slider lets you watch the overlapping band-state ribbon widen to $I_P$, pinch closed through the NDR slope, and finally yield to over-the-barrier diffusion above $V_V$."
+    ],
+    "equations": [
+     {
+      "name": "Zero-Bias Degenerate Depletion Width",
+      "tex": "W_0 = \\sqrt{\\frac{2\\varepsilon_s}{q}\\left(\\frac{1}{N_A}+\\frac{1}{N_D}\\right)V_{bi}}, \\quad V_{bi} = \\frac{E_g}{q} + V_n + V_p",
+      "meaning": "Abrupt-junction depletion-approximation estimate showing why degenerate doping ($W_0 \\lesssim 10\\,\\text{nm}$) is required for zero-bias tunneling (heavy-doping bandgap narrowing slightly lowers effective $E_g$).",
+      "vars": [
+       [
+        "W_0",
+        "Zero-bias depletion width",
+        "cm"
+       ],
+       [
+        "\\varepsilon_s",
+        "Semiconductor permittivity",
+        "F/cm"
+       ],
+       [
+        "N_A, N_D",
+        "Degenerate acceptor and donor concentrations",
+        "cm^{-3}"
+       ],
+       [
+        "V_{bi}",
+        "Degenerate built-in potential",
+        "V"
+       ],
+       [
+        "V_n, V_p",
+        "Conduction- and valence-band degeneracy depths",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Composite Tunnel-Diode Current Model",
+      "tex": "I(V) = I_P \\frac{V}{V_P}\\exp\\!\\left(1 - \\frac{V}{V_P}\\right) + I_V \\exp\\!\\left[A_2(V - V_V)\\right] + I_0\\!\\left[\\exp\\!\\left(\\frac{qV}{\\eta k_B T}\\right) - 1\\right]",
+      "meaning": "Widely used semi-empirical sum capturing the elastic BTBT peak and NDR region (term 1), trap-assisted excess current around the valley (term 2), and normal minority-carrier diffusion (term 3).",
+      "vars": [
+       [
+        "I_P, V_P",
+        "Peak current and peak voltage",
+        "A, V"
+       ],
+       [
+        "I_V, V_V",
+        "Valley current and valley voltage",
+        "A, V"
+       ],
+       [
+        "A_2",
+        "Excess-current exponential factor",
+        "V^{-1}"
+       ],
+       [
+        "I_0, \\eta",
+        "Reverse saturation current and ideality factor",
+        "A, 1"
+       ]
+      ]
+     },
+     {
+      "name": "Resistive Cutoff Frequency",
+      "tex": "f_{r0} = \\frac{1}{2\\pi R_n C_j}\\sqrt{\\frac{R_n}{R_s} - 1}",
+      "meaning": "Derived from the small-signal NDR circuit ($R_s$ in series with $-R_n \\parallel C_j$) by setting $\\operatorname{Re}(Z) = 0$; above $f_{r0}$ the net resistance turns positive and oscillation or gain ceases (requires $R_n > R_s$).",
+      "vars": [
+       [
+        "f_{r0}",
+        "Resistive cutoff frequency",
+        "Hz"
+       ],
+       [
+        "R_n",
+        "Minimum negative differential resistance magnitude $|dV/dI|$",
+        "\\Omega"
+       ],
+       [
+        "C_j",
+        "Junction capacitance at bias point",
+        "F"
+       ],
+       [
+        "R_s",
+        "Series contact and bulk resistance",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "For elastic band-to-band tunneling across a degenerate junction, the net tunneling current scales with the energy overlap integral $I_t \\propto \\int_{E_{cn}}^{E_{vp}} T_t(E)\\,g_c(E)\\,g_v(E)\\left[f_n(E) - f_p(E)\\right] dE$.",
+     "At $V = 0$, $f_n(E) = f_p(E)$ so $I_t = 0$. Under forward bias $V > 0$, $E_{Fn} - E_{Fp} = qV$, while the overlap energy window shrinks linearly as $E_{vp} - E_{cn} = q(V_n + V_p - V)$.",
+     "For $0 < V < V_P$, the growing occupancy difference $f_n - f_p$ drives current up to $I_P$; for $V_P < V < V_n + V_p$, the collapsing window $q(V_n + V_p - V) \\to 0$ dominates, pulling $I_t$ down to create negative differential resistance $R_d = dV/dI < 0$.",
+     "At an NDR operating point, the small-signal impedance of $R_s$ in series with $(-R_n \\parallel C_j)$ (where $R_n = |R_d| > 0$) is $Z(\\omega) = R_s + \\frac{-R_n}{1 - j\\omega R_n C_j}$.",
+     "Taking the real part yields $\\operatorname{Re}[Z(\\omega)] = R_s - \\frac{R_n}{1 + \\omega^2 R_n^2 C_j^2}$.",
+     "Setting $\\operatorname{Re}[Z(\\omega_{r0})] = 0$ solves directly for the maximum oscillation frequency $f_{r0} = \\frac{\\omega_{r0}}{2\\pi} = \\frac{1}{2\\pi R_n C_j}\\sqrt{\\frac{R_n}{R_s} - 1}$."
+    ],
+    "example": "1) Zero-bias depletion width in degenerate Si: take a symmetric abrupt Si tunnel diode at $300\\,\\text{K}$ with $N_A = N_D = 8.0\\times 10^{19}\\,\\text{cm}^{-3}$, effective $V_{bi} \\approx 1.20\\,\\text{V}$ (accounting for degeneracy and heavy-doping bandgap narrowing), and $\\varepsilon_s = 1.036\\times 10^{-12}\\,\\text{F/cm}$. Then $W_0 = \\sqrt{\\frac{2\\times 1.036\\times 10^{-12}}{1.602\\times 10^{-19}}\\left(\\frac{2}{8.0\\times 10^{19}}\\right)\\times 1.20} = \\sqrt{3.88\\times 10^{-13}} = 6.23\\times 10^{-7}\\,\\text{cm} = 6.23\\,\\text{nm}$, giving a zero-bias peak field $\\mathcal{E}_{\\max} = 2V_{bi}/W_0 = 3.85\\times 10^6\\,\\text{V/cm}$—strong enough for immediate tunneling.\\n2) Microwave cutoff frequency: a GaAs tunnel diode with minimum negative resistance $R_n = 40\\,\\Omega$, $C_j = 0.50\\,\\text{pF}$, and $R_s = 2.0\\,\\Omega$ has $2\\pi R_n C_j = 1.257\\times 10^{-10}\\,\\text{s}$ and $\\sqrt{R_n/R_s - 1} = \\sqrt{19} = 4.359$, yielding $f_{r0} = \\frac{4.359}{1.257\\times 10^{-10}} = 34.7\\,\\text{GHz}$.",
+    "numbers": "Degenerate doping $N_A, N_D \\sim 10^{19}\\text{--}10^{20}\\,\\text{cm}^{-3}$; zero-bias depletion width $W_0 \\approx 5\\text{--}10\\,\\text{nm}$; $V_P \\approx 0.05\\text{--}0.15\\,\\text{V}$, $V_V \\approx 0.3\\text{--}0.5\\,\\text{V}$; typical $\\text{PVCR}$: 3–4 (Si), 5–15 (Ge), 10–20 (GaAs); cutoff frequency $f_{r0} \\sim 10\\text{--}100+\\,\\text{GHz}$.",
+    "history": "In 1957, Leo Esaki at Sony discovered anomalous forward negative resistance in heavily doped germanium p-n junctions and explained it via band-to-band quantum tunneling—work that earned him the 1973 Nobel Prize in Physics. As the first practical semiconductor device built squarely on quantum tunneling, the Esaki diode paved the way for resonant tunneling diodes (RTDs) and tunnel FETs (TFETs).",
+    "applications": "Employed in microwave/millimeter-wave local oscillators, picosecond pulse triggers and high-speed sampling circuits, radiation-hardened low-noise amplifiers, and (as the slightly less degenerate \"backward diode\") zero-bias microwave detectors.",
+    "misconceptions": [
+     "\"A tunnel diode is just a lower-voltage Zener diode.\" Correction: Zener diodes are typically not deeply degenerate on both sides, show no forward NDR, and tunnel only under reverse bias; tunnel diodes require bilateral degeneracy so Fermi levels lie inside the bands, yielding forward NDR and immediate reverse conduction from $0\\,\\text{V}$.",
+     "\"Negative differential resistance violates conservation of energy by generating power from nothing.\" Correction: Only the local slope $dV/dI$ is negative; total DC power $P = V\\cdot I$ remains strictly positive everywhere, and AC oscillation power comes from the DC bias supply.",
+     "\"Silicon tunnel diodes achieve the highest peak-to-valley ratio thanks to mature processing.\" Correction: Silicon's indirect bandgap requires phonon assistance for tunneling, suppressing $I_P$ relative to trap-assisted excess current and limiting Si PVCR to $\\sim 3\\text{--}4$, well below direct-gap GaAs or low-mass Ge."
+    ],
+    "quiz": [
+     {
+      "q": "What directly causes the negative differential resistance ($dI/dV < 0$) of a tunnel diode between $V_P$ and $V_V$?",
+      "options": [
+       "Depletion width expands rapidly under forward bias and blocks diffusion",
+       "The energy overlap between filled n-side conduction states and empty p-side valence states shrinks and uncrosses",
+       "Minority-carrier lifetime drops abruptly with voltage",
+       "Self-heating increases series resistance"
+      ],
+      "answer": 1,
+      "explain": "Increasing forward bias shifts the n-side conduction band upward relative to the p-side valence band, collapsing the elastic-tunneling energy window $q(V_n + V_p - V)$ until direct overlap disappears."
+     },
+     {
+      "q": "Why does the measured valley current $I_V$ exceed the zero current predicted by ideal elastic band-to-band tunneling?",
+      "options": [
+       "Avalanche multiplication has already started at $V_V$",
+       "Heavy-doping band tails and mid-gap defect states enable trap-assisted excess tunneling current",
+       "Boltzmann statistics predict infinite current",
+       "Ohmic contacts melt under low bias"
+      ],
+      "answer": 1,
+      "explain": "Heavy doping introduces band-tail and defect states inside the forbidden gap, allowing electrons to tunnel inelastically through intermediate states and creating the excess valley current."
+     },
+     {
+      "q": "Why does a tunnel diode conduct strongly even at tiny reverse voltages with no reverse blocking region?",
+      "options": [
+       "Reverse thermal diffusion current is huge",
+       "Degeneracy places filled p-side valence states right beside empty n-side conduction states across a $<10\\,\\text{nm}$ barrier, so any reverse bias opens a wide tunneling window",
+       "Its built-in potential is zero",
+       "It behaves purely as a metallic resistor"
+      ],
+      "answer": 1,
+      "explain": "With $E_{Fp}$ inside the valence band and $E_{Fn}$ inside the conduction band, any reverse bias immediately aligns occupied p-side valence states with empty n-side conduction states, widening the tunneling window monotonically."
+     }
+    ]
+   }
+  },
+  "varactor": {
+   "zh": {
+    "summary": "变容二极管是专门工作在反向偏压区的 p-n 结器件，利用耗尽层势垒电容随反偏电压单调变化的特性充当压控电容器，并通过掺杂分布工程（如超突变结）定制频率调谐范围与线性度。",
+    "analogy": "变容二极管就像一只不用手拧、靠电压拉动极板的平行板电容器：耗尽区两端导电的中性 p 区与 n 区就是两块极板，中间耗尽了自由载流子的空间电荷区则是绝缘介质；反向电压越大，电场把两块“极板”拉得越远，电容量就越小。这个类比的局限在于：经典平行板电容的极板间距与电压无关、且无内部电阻；而变容二极管的间距是非线性随电压变化的，且受中性体区串联电阻 $R_s$ 限制品质因数，大交流摆幅还会调制自身电容引起谐波失真。",
+    "principle": [
+     "在反向偏压 $V_R > 0$ 且远未达到击穿电压时，p-n 结的导通电流与扩散电容 $C_d$ 均可忽略，器件电抗几乎完全由耗尽层势垒电容 $C_j(V_R) = \\varepsilon_s A / W(V_R)$ 主导。反偏增大时，空间电荷区宽度 $W(V_R)$ 展宽，单位面积电容随之单调下降。",
+     "变容二极管设计的核心在于掺杂分布工程（doping profile engineering）。对单边 $p^+\\text{-}n$ 结，设 n 侧掺杂按幂律分布 $N_D(x) = B x^m$，在耗尽近似与小信号交流假设（$v_{ac} \\ll V_{bi} + V_R$）下，结电容服从幂次定律 $C_j(V_R) = C_{j0}(1 + V_R/V_{bi})^{-\\gamma}$，其中梯度指数（电容灵敏度指数）$\\gamma = \\frac{1}{m + 2}$。线性缓变结（$m = 1$）的 $\\gamma = 1/3$，突变结（$m = 0$）的 $\\gamma = 1/2$，调谐比相对温和；而将掺杂设计为远离结面递减（$m < 0$）的“超突变结（hyperabrupt junction）”可使 $\\gamma$ 达到 $1\\text{--}2$。特别地，当 $m = -3/2$ 时 $\\gamma = 2$，将其接入 LC 谐振回路后，谐振频率 $f_0 = \\frac{1}{2\\pi\\sqrt{L C_j}} \\propto (V_{bi}+V_R)^{\\gamma/2} = (V_{bi}+V_R)^1$，恰好实现频率随调谐电压严格线性变化！",
+     "在射频与微波电路中，决定变容二极管损耗的关键优值是品质因数 $Q$ 和截止频率 $f_c$。由于准中性外延层、衬底和欧姆接触存在寄生串联电阻 $R_s$，在工作频率 $f$ 下的品质因数为 $Q(f, V_R) = \\frac{1}{2\\pi f R_s C_j(V_R)} = f_c/f$。这带来一个根本的器件权衡：超突变结虽能提供高达 $10\\text{--}20$ 倍的电容调谐比，但较宽的轻掺杂漂移区会增大 $R_s$、拉低 $Q$ 值；因此在毫米波段往往采用电子迁移率更高的 GaAs 变容管来同时获得低 $R_s$ 与高 $Q$。此外，若高频交流信号幅度过大，信号自身会调制 $C_j(V)$ 产生非线性谐波（在倍频器中是有益效应，在压控振荡器中则需用背靠背反串联双变容管抵消失真）。",
+     "在交互动画中，向右拉动反向偏压滑块 $V_R$，可以看到耗尽区边界向外推移、电容读数 $C_j$ 沿曲线下降，同时右侧 LC 谐振峰迅速向高频移动；切换掺杂剖面参数 $m$（从线性缓变、突变到超突变），你会直观看到 $C(V)$ 曲线变得更陡峭、$f_0(V_R)$ 曲线由弯曲逐渐拉直为一条直线；而调高工作频率 $f$ 或串联电阻 $R_s$，则会看到谐振峰变矮变宽（$Q$ 值下降）。"
+    ],
+    "equations": [
+     {
+      "name": "变容二极管电容-电压（C-V）幂律关系",
+      "tex": "C_j(V_R) = \\frac{C_{j0}}{\\left(1 + \\dfrac{V_R}{V_{bi}}\\right)^{\\gamma}}, \\quad \\gamma = \\frac{1}{m + 2}",
+      "meaning": "在反向偏压、耗尽近似、小信号交流条件（$v_{ac} \\ll V_{bi}+V_R$）及幂律掺杂 $N_D(x)=Bx^m$ 下成立（$m=1$ 得 $\\gamma=1/3$，$m=0$ 得 $\\gamma=1/2$，$m=-3/2$ 得超突变 $\\gamma=2$）。",
+      "vars": [
+       [
+        "C_j(V_R)",
+        "反偏 $V_R$ 下的小信号结电容",
+        "F"
+       ],
+       [
+        "C_{j0}",
+        "零偏结电容",
+        "F"
+       ],
+       [
+        "V_R",
+        "反向调谐电压",
+        "V"
+       ],
+       [
+        "V_{bi}",
+        "结内建电势",
+        "V"
+       ],
+       [
+        "\\gamma",
+        "电容梯度（灵敏度）指数",
+        "1"
+       ],
+       [
+        "m",
+        "掺杂分布幂指数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "LC 调谐谐振频率与线性度",
+      "tex": "f_0(V_R) = \\frac{1}{2\\pi\\sqrt{L\\,C_j(V_R)}} \\propto \\left(V_{bi} + V_R\\right)^{\\gamma / 2}",
+      "meaning": "展示变容管驱动固定电感 $L$ 时的谐振频率规律（忽略寄生电容）；当超突变结满足 $\\gamma = 2$ 时，$f_0$ 与 $V_{bi}+V_R$ 呈线性正比。",
+      "vars": [
+       [
+        "f_0",
+        "LC 回路谐振频率",
+        "Hz"
+       ],
+       [
+        "L",
+        "谐振回路电感值",
+        "H"
+       ],
+       [
+        "C_j(V_R)",
+        "变容管结电容",
+        "F"
+       ]
+      ]
+     },
+     {
+      "name": "射频品质因数与截止频率",
+      "tex": "Q(f, V_R) = \\frac{1}{2\\pi f R_s C_j(V_R)} = \\frac{f_c(V_R)}{f}, \\quad f_c(V_R) = \\frac{1}{2\\pi R_s C_j(V_R)}",
+      "meaning": "在射频/微波频段忽略极大并联漏阻 $R_p$ 后的串联 RC 等效损耗指标；$Q$ 越高，振荡器相位噪声越低、滤波器插损越小。",
+      "vars": [
+       [
+        "Q",
+        "变容二极管品质因数",
+        "1"
+       ],
+       [
+        "f",
+        "工作信号频率",
+        "Hz"
+       ],
+       [
+        "R_s",
+        "寄生串联电阻",
+        "\\Omega"
+       ],
+       [
+        "f_c",
+        "截止频率（$Q=1$ 时的频率）",
+        "Hz"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑单边 $p^+\\text{-}n$ 结，设 n 侧耗尽区内的施主掺杂分布为 $N_D(x) = B x^m$（$0 \\le x \\le W$），由一维泊松方程得 $\\frac{d\\mathcal{E}}{dx} = \\frac{q B}{\\varepsilon_s} x^m$。",
+     "在耗尽区边缘 $\\mathcal{E}(W) = 0$ 处积分，得电场分布 $\\mathcal{E}(x) = -\\frac{q B}{\\varepsilon_s(m+1)}\\left(W^{m+1} - x^{m+1}\\right)$（要求 $m > -1$ 或在有限内边界截断超突变剖面）。",
+     "再积分求耗尽区总压降：$V_{bi} + V_R = -\\int_0^W \\mathcal{E}(x)\\,dx = \\frac{q B}{\\varepsilon_s(m+1)}\\left(W^{m+2} - \\frac{W^{m+2}}{m+2}\\right) = \\frac{q B}{\\varepsilon_s(m+2)} W^{m+2}$。",
+     "由此解出耗尽宽度与反偏电压的幂次关系：$W(V_R) = \\left[\\frac{\\varepsilon_s (m+2)}{q B}(V_{bi} + V_R)\\right]^{\\frac{1}{m+2}} \\propto (V_{bi} + V_R)^{\\gamma}$，其中 $\\gamma = \\frac{1}{m+2}$。",
+     "将 $W(V_R)$ 代入小信号势垒电容公式 $C_j = \\frac{dQ_j}{dV_R} = \\frac{\\varepsilon_s A}{W(V_R)}$，并以零偏电容 $C_{j0} = C_j(0)$ 归一化，即得 $C_j(V_R) = C_{j0}\\left(1 + \\frac{V_R}{V_{bi}}\\right)^{-\\gamma}$。",
+     "代入 LC 谐振频率 $f_0 = \\frac{1}{2\\pi\\sqrt{L C_j}}$，可见 $f_0 \\propto (V_{bi}+V_R)^{\\gamma/2}$，故仅当 $\\gamma = 2$（对应局域幂指数 $m = -3/2$ 的超突变分布）时可实现电压-频率线性调谐。"
+    ],
+    "example": "某 $300\\,\\text{K}$ 硅突变结变容二极管（$\\gamma = 0.5$）参数为 $V_{bi} = 0.75\\,\\text{V}$、$C_{j0} = 40\\,\\text{pF}$、$R_s = 1.5\\,\\Omega$，与 $L = 100\\,\\text{nH}$ 组成 LC 谐振回路，调谐电压 $V_R$ 在 $1.0\\,\\text{V}$ 至 $12.0\\,\\text{V}$ 间变化。\\n1）计算两端电容：$C_j(1\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 1.0/0.75}} = \\frac{40}{1.5275} = 26.2\\,\\text{pF}$；$C_j(12\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 12.0/0.75}} = \\frac{40}{\\sqrt{17}} = 9.70\\,\\text{pF}$，电容调谐比为 $26.2 / 9.70 = 2.70$。\\n2）计算频率覆盖范围：$f_{0,\\min} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 26.2\\times 10^{-12}}} = 98.4\\,\\text{MHz}$；$f_{0,\\max} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 9.70\\times 10^{-12}}} = 161.6\\,\\text{MHz}$，频率调谐比 $\\sqrt{2.70} = 1.64$，正好覆盖整个 FM/VHF 频段。\\n3）计算 $V_R = 12\\,\\text{V}$、$f = 161.6\\,\\text{MHz}$ 处的品质因数：$f_c = \\frac{1}{2\\pi\\times 1.5\\times 9.70\\times 10^{-12}} = 10.9\\,\\text{GHz}$，故 $Q = \\frac{f_c}{f} = \\frac{10.9\\,\\text{GHz}}{161.6\\,\\text{MHz}} \\approx 68$。",
+    "numbers": "典型变容范围 $C_j \\sim 0.5\\text{--}500\\,\\text{pF}$；突变结调谐比约 $2\\text{--}4$，超突变结可达 $5\\text{--}20+$；串联电阻 $R_s \\sim 0.3\\text{--}3\\,\\Omega$；硅变容管截止频率 $f_c \\sim 10\\text{--}100\\,\\text{GHz}$，GaAs 毫米波变容管 $f_c$ 可达 $500\\,\\text{GHz}\\text{--}1\\,\\text{THz}$ 以上。",
+    "history": "1950 年代后期，随着半导体外延与扩散工艺成熟，贝尔实验室与 Pacific Semiconductors（1958–1959 年注册“Varicap”商标）推出了首批商用变容二极管，取代了笨重的机械可变空气电容。1960 年代初超突变结外延与离子注入技术的问世，进一步实现了宽带线性电调谐，推动了锁相环（PLL）、电视调谐器与现代无线通信射频前端的发展。",
+    "applications": "广泛用于压控振荡器（VCO）、锁相环频率合成器、电调射频带通滤波器、相控阵移相器，以及利用其强非线性电容实现微波倍频器与低噪声参量放大器。",
+    "misconceptions": [
+     "“变容二极管靠正向偏压下的扩散电容来调谐，因为扩散电容更大。”纠正：正向偏压下扩散电容虽然大，但伴随巨大的正向电导（低并联电阻），导致品质因数 $Q$ 暴跌且消耗大量直流功率；实际变容二极管必须严格工作在反向偏压区以利用高 $Q$ 的势垒电容。",
+     "“只要反向电压越高，电容就能无限减小。”纠正：一方面外延层耗尽穿通（punch-through）到重掺杂 $n^+$ 衬底后耗尽宽度几乎不再增加，电容进入平坦区；另一方面反偏不能超过雪崩击穿电压 $V_{\\text{BR}}$，且封装寄生电容会给出下限。",
+     "“超突变结在所有指标上都全面优于突变结。”纠正：超突变结虽具有更高的调谐比和更好的频率线性度（$\\gamma \\approx 1\\text{--}2$），但为此引入的轻掺杂厚漂移区会显著增加串联电阻 $R_s$、降低品质因数 $Q$，高频低相噪应用仍常选用突变结或 GaAs 变容管。"
+    ],
+    "quiz": [
+     {
+      "q": "在单边 $p^+\\text{-}n$ 变容二极管接入固定电感 $L$ 的 LC 振荡器中，哪种电容梯度指数 $\\gamma$ 理论上能使谐振频率 $f_0$ 与 $(V_{bi}+V_R)$ 成严格线性关系？",
+      "options": [
+       "$\\gamma = 1/3$（线性缓变结）",
+       "$\\gamma = 1/2$（突变结）",
+       "$\\gamma = 1$",
+       "$\\gamma = 2$（超突变结，$m = -3/2$）"
+      ],
+      "answer": 3,
+      "explain": "谐振频率 $f_0 \\propto C_j^{-1/2} \\propto (V_{bi}+V_R)^{\\gamma/2}$；令指数 $\\gamma/2 = 1$ 得 $\\gamma = 2$，对应掺杂分布幂指数 $m = -3/2$ 的超突变结。"
+     },
+     {
+      "q": "增大变容二极管的反向偏压 $V_R$（仍在击穿电压以下且未穿通）时，其耗尽层宽度 $W$、结电容 $C_j$ 以及在固定射频频率 $f$ 下的品质因数 $Q$ 将如何变化？",
+      "options": [
+       "$W$ 变宽，$C_j$ 减小，$Q$ 升高",
+       "$W$ 变窄，$C_j$ 增大，$Q$ 升高",
+       "$W$ 变宽，$C_j$ 减小，$Q$ 降低",
+       "$W$ 不变，$C_j$ 减小，$Q$ 不变"
+      ],
+      "answer": 0,
+      "explain": "反偏增大使耗尽层展宽、$C_j = \\varepsilon_s A/W$ 减小；同时耗尽区吞并部分轻掺杂中性区还会略微减小 $R_s$，由 $Q = 1/(2\\pi f R_s C_j)$ 可知 $Q$ 随反偏升高而明显提高。"
+     },
+     {
+      "q": "为了抑制大信号射频电压摆幅引起变容管电容调制及偶次谐波失真，射频 VCO 中常采用哪种接法？",
+      "options": [
+       "将变容管正向偏置使用",
+       "将两只匹配变容管背靠背反串联（共阴极或共阳极），在中间节点施加直流调谐电压",
+       "在变容管两端直接并联一只小电阻",
+       "改用普通工频大电流整流管"
+      ],
+      "answer": 1,
+      "explain": "两只匹配变容管反串联后，射频交流电压使一只管子反偏增大、另一只反偏减小，二者电容的一阶电压变化量相互抵消，从而大幅降低偶次谐波与调幅-调相失真。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A varactor (varicap) diode is a reverse-biased p-n junction engineered to act as a voltage-controlled capacitor using its bias-dependent depletion capacitance, with tailored doping profiles such as hyperabrupt junctions optimizing tuning range and linearity.",
+    "analogy": "Picture a varactor as a parallel-plate capacitor whose plates are pulled apart by voltage instead of a mechanical shaft: the conductive quasi-neutral p and n regions serve as the two plates, and the carrier-free depletion layer acts as the dielectric; increasing reverse bias widens the gap and shrinks the capacitance. The analogy breaks down because real varactors have a nonlinear gap-versus-voltage law, suffer RF loss from bulk series resistance $R_s$, and exhibit self-modulation distortion if the AC signal swing rivals the DC tuning bias.",
+    "principle": [
+     "Under reverse bias $V_R > 0$ well below breakdown, conduction current and diffusion capacitance $C_d$ are negligible, so the diode behaves nearly purely as a voltage-variable depletion capacitance $C_j(V_R) = \\varepsilon_s A / W(V_R)$. Raising $V_R$ expands the space-charge width $W(V_R)$ and monotonically reduces $C_j$.",
+     "The heart of varactor design is doping-profile engineering. For a one-sided $p^+\\text{-}n$ junction with power-law donor profile $N_D(x) = B x^m$, the depletion approximation and small-signal AC assumption ($v_{ac} \\ll V_{bi} + V_R$) yield $C_j(V_R) = C_{j0}(1 + V_R/V_{bi})^{-\\gamma}$, where the grading (sensitivity) exponent is $\\gamma = \\frac{1}{m+2}$. Linearly graded junctions ($m = 1$) give $\\gamma = 1/3$ and abrupt junctions ($m = 0$) give $\\gamma = 1/2$, offering modest tuning ratios. By instead making the doping decrease away from the junction ($m < 0$) in a hyperabrupt junction, engineers achieve $\\gamma \\approx 1\\text{--}2$. Remarkably, when $m = -3/2$ ($\\gamma = 2$), placing the varactor in an LC tank yields $f_0 = \\frac{1}{2\\pi\\sqrt{L C_j}} \\propto (V_{bi} + V_R)^{\\gamma/2} = (V_{bi} + V_R)^1$—perfectly linear frequency tuning with voltage.",
+     "At RF and microwave frequencies, performance is governed by quality factor $Q$ and cutoff frequency $f_c$. Parasitic resistance $R_s$ from the undepleted epitaxial layer, substrate, and contacts limits quality factor to $Q(f, V_R) = \\frac{1}{2\\pi f R_s C_j(V_R)} = f_c/f$. This creates a classic trade-off: hyperabrupt profiles deliver wide capacitance tuning ratios ($5\\text{--}20\\times$), but their lightly doped drift layers raise $R_s$ and lower $Q$ compared to abrupt junctions. For millimeter-wave systems, GaAs varactors are favored over silicon because higher electron mobility slashes $R_s$. Under large RF swings, nonlinear modulation of $C_j(V)$ generates harmonics—harnessed intentionally in frequency multipliers and suppressed in VCOs via anti-series back-to-back varactor pairs.",
+     "In the interactive animation, sliding reverse bias $V_R$ higher widens the depletion zone, slides $C_j$ down the $C(V)$ curve, and sweeps the LC resonance peak rightward to higher frequency. Switching the doping profile $m$ from graded to abrupt to hyperabrupt steepens $C(V)$ and straightens $f_0(V_R)$ toward a linear ramp, while raising $f$ or $R_s$ flattens and broadens the resonance peak as $Q$ falls."
+    ],
+    "equations": [
+     {
+      "name": "Power-Law Varactor C-V Relation",
+      "tex": "C_j(V_R) = \\frac{C_{j0}}{\\left(1 + \\dfrac{V_R}{V_{bi}}\\right)^{\\gamma}}, \\quad \\gamma = \\frac{1}{m + 2}",
+      "meaning": "Small-signal depletion capacitance under reverse bias ($v_{ac} \\ll V_{bi}+V_R$, depletion approximation) for a one-sided doping profile $N_D(x) = B x^m$: graded ($\\gamma=1/3$), abrupt ($\\gamma=1/2$), hyperabrupt ($\\gamma \\approx 1\\text{--}2$).",
+      "vars": [
+       [
+        "C_j(V_R)",
+        "Small-signal depletion capacitance at bias $V_R$",
+        "F"
+       ],
+       [
+        "C_{j0}",
+        "Zero-bias junction capacitance",
+        "F"
+       ],
+       [
+        "V_R",
+        "Reverse tuning voltage",
+        "V"
+       ],
+       [
+        "V_{bi}",
+        "Built-in potential",
+        "V"
+       ],
+       [
+        "\\gamma",
+        "Capacitance grading (sensitivity) exponent",
+        "1"
+       ],
+       [
+        "m",
+        "Doping-profile power-law exponent",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "LC Tank Resonant Frequency",
+      "tex": "f_0(V_R) = \\frac{1}{2\\pi\\sqrt{L\\,C_j(V_R)}} \\propto \\left(V_{bi} + V_R\\right)^{\\gamma / 2}",
+      "meaning": "Resonant tuning law for an ideal LC tank (ignoring strays); $\\gamma = 2$ ($m = -3/2$) produces linear frequency-versus-voltage tuning.",
+      "vars": [
+       [
+        "f_0",
+        "LC resonant frequency",
+        "Hz"
+       ],
+       [
+        "L",
+        "Tank inductance",
+        "H"
+       ],
+       [
+        "C_j(V_R)",
+        "Varactor junction capacitance",
+        "F"
+       ]
+      ]
+     },
+     {
+      "name": "RF Quality Factor & Cutoff Frequency",
+      "tex": "Q(f, V_R) = \\frac{1}{2\\pi f R_s C_j(V_R)} = \\frac{f_c(V_R)}{f}, \\quad f_c(V_R) = \\frac{1}{2\\pi R_s C_j(V_R)}",
+      "meaning": "Series-RC loss figure of merit at RF/microwave frequencies where parallel leakage resistance $R_p$ is negligible; higher $Q$ reduces oscillator phase noise and filter insertion loss.",
+      "vars": [
+       [
+        "Q",
+        "Varactor quality factor",
+        "1"
+       ],
+       [
+        "f",
+        "Operating RF frequency",
+        "Hz"
+       ],
+       [
+        "R_s",
+        "Parasitic series resistance",
+        "\\Omega"
+       ],
+       [
+        "f_c",
+        "Cutoff frequency (where $Q = 1$)",
+        "Hz"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "For a one-sided $p^+\\text{-}n$ junction with donor profile $N_D(x) = B x^m$ across $0 \\le x \\le W$, 1D Poisson's equation gives $\\frac{d\\mathcal{E}}{dx} = \\frac{q B}{\\varepsilon_s} x^m$.",
+     "Integrating with boundary condition $\\mathcal{E}(W) = 0$ yields $\\mathcal{E}(x) = -\\frac{q B}{\\varepsilon_s(m+1)}(W^{m+1} - x^{m+1})$ (assuming $m > -1$, or a finite inner cutoff for practical hyperabrupt implants).",
+     "Integrating again gives the total potential drop $V_{bi} + V_R = -\\int_0^W \\mathcal{E}(x)\\,dx = \\frac{q B}{\\varepsilon_s(m+1)}\\left(W^{m+2} - \\frac{W^{m+2}}{m+2}\\right) = \\frac{q B}{\\varepsilon_s(m+2)} W^{m+2}$.",
+     "Solving for depletion width yields $W(V_R) = \\left[\\frac{\\varepsilon_s(m+2)}{q B}(V_{bi}+V_R)\\right]^{\\frac{1}{m+2}} \\propto (V_{bi}+V_R)^{\\gamma}$ with $\\gamma = \\frac{1}{m+2}$.",
+     "Substituting into $C_j = \\frac{dQ_j}{dV_R} = \\frac{\\varepsilon_s A}{W(V_R)}$ and normalizing to $C_{j0} = C_j(0)$ gives $C_j(V_R) = C_{j0}\\left(1 + \\frac{V_R}{V_{bi}}\\right)^{-\\gamma}$.",
+     "Inserting $C_j(V_R)$ into $f_0 = \\frac{1}{2\\pi\\sqrt{L C_j}}$ gives $f_0 \\propto (V_{bi}+V_R)^{\\gamma/2}$, showing that $\\gamma = 2$ ($m = -3/2$) achieves linear frequency tuning."
+    ],
+    "example": "An abrupt silicon varactor ($\\gamma = 0.5$) at $300\\,\\text{K}$ has $V_{bi} = 0.75\\,\\text{V}$, $C_{j0} = 40\\,\\text{pF}$, and $R_s = 1.5\\,\\Omega$, tuning an $L = 100\\,\\text{nH}$ tank from $V_R = 1.0\\,\\text{V}$ to $12.0\\,\\text{V}$.\\n1) Capacitance endpoints: $C_j(1\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 1.0/0.75}} = \\frac{40}{1.5275} = 26.2\\,\\text{pF}$; $C_j(12\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 12.0/0.75}} = \\frac{40}{\\sqrt{17}} = 9.70\\,\\text{pF}$, giving a capacitance ratio of $26.2 / 9.70 = 2.70$.\\n2) Resonant frequency sweep: $f_{0,\\min} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 26.2\\times 10^{-12}}} = 98.4\\,\\text{MHz}$; $f_{0,\\max} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 9.70\\times 10^{-12}}} = 161.6\\,\\text{MHz}$ (frequency ratio $\\sqrt{2.70} = 1.64$, spanning the FM/VHF band).\\n3) Quality factor at $V_R = 12\\,\\text{V}$ and $f = 161.6\\,\\text{MHz}$: $f_c = \\frac{1}{2\\pi(1.5)(9.70\\times 10^{-12})} = 10.9\\,\\text{GHz}$, yielding $Q = f_c / f = 10.9\\,\\text{GHz} / 161.6\\,\\text{MHz} \\approx 68$.",
+    "numbers": "Typical capacitance $C_j \\sim 0.5\\text{--}500\\,\\text{pF}$; tuning ratio $2\\text{--}4\\times$ (abrupt) vs. $5\\text{--}20+\\times$ (hyperabrupt); series resistance $R_s \\sim 0.3\\text{--}3\\,\\Omega$; cutoff frequency $f_c \\sim 10\\text{--}100\\,\\text{GHz}$ (Si) and $500\\,\\text{GHz}\\text{--}1+\\,\\text{THz}$ (GaAs millimeter-wave).",
+    "history": "In the late 1950s, Bell Labs and Pacific Semiconductors (which trademarked \"Varicap\" in 1958–1959) commercialized epitaxial and diffused varactor diodes to replace bulky mechanical air-variable capacitors. The introduction of hyperabrupt epitaxial and ion-implanted profiles in the early 1960s unlocked broadband linear electronic tuning, powering phase-locked loops, television tuners, and modern wireless RF front-ends.",
+    "applications": "Core tuning elements in voltage-controlled oscillators (VCOs), PLL frequency synthesizers, electronically tunable RF filters, and phase shifters, as well as nonlinear elements in microwave frequency multipliers and low-noise parametric amplifiers.",
+    "misconceptions": [
+     "\"Varactors use forward-bias diffusion capacitance because it is much larger.\" Correction: Forward bias brings large parallel conductance that destroys quality factor $Q$ and wastes DC power; varactors must stay strictly reverse-biased to exploit low-loss depletion capacitance.",
+     "\"Increasing reverse bias lowers capacitance indefinitely.\" Correction: Once the depletion region punches through the epitaxial layer into the heavily doped $n^+$ substrate, $W$ stops growing and $C_j$ flattens out—well before avalanche breakdown $V_{\\text{BR}}$ sets a hard voltage ceiling, while package capacitance adds a fixed floor.",
+     "\"Hyperabrupt varactors outperform abrupt varactors in every respect.\" Correction: While hyperabrupt profiles offer wider tuning ratios and linear frequency control ($\\gamma \\approx 1\\text{--}2$), their lightly doped drift region increases $R_s$ and degrades $Q$, so low-phase-noise microwave designs often prefer abrupt or GaAs varactors."
+    ],
+    "quiz": [
+     {
+      "q": "In an LC tank with fixed inductance $L$, which capacitance grading exponent $\\gamma$ theoretically yields a strictly linear relation between resonant frequency $f_0$ and $(V_{bi} + V_R)$?",
+      "options": [
+       "$\\gamma = 1/3$ (linearly graded)",
+       "$\\gamma = 1/2$ (abrupt)",
+       "$\\gamma = 1$",
+       "$\\gamma = 2$ (hyperabrupt, $m = -3/2$)"
+      ],
+      "answer": 3,
+      "explain": "Since $f_0 \\propto C_j^{-1/2} \\propto (V_{bi} + V_R)^{\\gamma/2}$, linear tuning requires $\\gamma/2 = 1$, i.e., $\\gamma = 2$ ($m = -3/2$)."
+     },
+     {
+      "q": "As reverse bias $V_R$ is increased on a varactor (below breakdown and prior to punch-through) at a fixed RF frequency $f$, how do $W$, $C_j$, and $Q$ change?",
+      "options": [
+       "$W$ widens, $C_j$ decreases, and $Q$ increases",
+       "$W$ narrows, $C_j$ increases, and $Q$ increases",
+       "$W$ widens, $C_j$ decreases, and $Q$ decreases",
+       "$W$ is constant, $C_j$ decreases, and $Q$ is constant"
+      ],
+      "answer": 0,
+      "explain": "Higher reverse bias widens $W$ and lowers $C_j = \\varepsilon_s A/W$ (and slightly reduces $R_s$ by depleting more of the lightly doped epi layer), so $Q = 1/(2\\pi f R_s C_j)$ rises significantly."
+     },
+     {
+      "q": "How do RF VCO designers suppress capacitance self-modulation and even-order harmonic distortion caused by large AC voltage swings across a varactor?",
+      "options": [
+       "Forward-bias the varactor into conduction",
+       "Connect two matched varactors back-to-back in anti-series with the DC tuning bias applied to the center node",
+       "Shunt the varactor with a small resistor",
+       "Replace the varactor with a slow power rectifier"
+      ],
+      "answer": 1,
+      "explain": "In an anti-series back-to-back pair, an RF swing raises the reverse bias on one diode while lowering it equally on the other, canceling first-order capacitance modulation and even-order distortion."
+     }
+    ]
+   }
+  }
+ }
+}

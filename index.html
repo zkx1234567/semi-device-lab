@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>芯理 DeviceLab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a id="skip" class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" id="home" href="#/" aria-label="芯理 DeviceLab">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>芯理 <b>DeviceLab</b></span>
+      </a>
+      <div class="language segmented" role="group" data-label="language">
+        <button type="button" lang="zh-CN" data-lang="zh">中文</button>
+        <button type="button" lang="en" data-lang="en">English</button>
+      </div>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="library" aria-labelledby="library-heading">
+      <div class="library-head">
+        <div class="library-title">
+          <h2 id="library-heading" data-i18n="library">主题库</h2>
+          <span id="count" role="status"></span>
+        </div>
+        <input type="search" id="search" autocomplete="off" data-label="search">
+        <div class="sort segmented" role="group" aria-labelledby="library-heading">
+          <button type="button" data-mode="category" data-i18n="category">按类别</button>
+          <button type="button" data-mode="timeline" data-i18n="timeline">按年代</button>
+          <button type="button" data-mode="learning" data-i18n="learning">学习路径</button>
+        </div>
+      </div>
+      <nav id="library-list" aria-labelledby="library-heading"></nav>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <footer class="footer"><span data-i18n="credits">动画 Claude · 代码 Codex · 文字 Antigravity</span><a href="LICENSE">MIT</a></footer>
+
+  <script src="data/catalog.js"></script>
+  <script src="data/text.zh.js"></script>
+  <script src="data/text.en.js"></script>
+  <script src="js/ui-strings.js"></script>
+  <script src="js/math.js"></script>
+  <script src="js/phys.js"></script>
+  <script src="js/anim/core.js"></script>
+  <script src="js/anim/plot.js"></script>
+  <script src="js/anim/physx.js"></script>
+  <script src="js/anim/labs-basics.js"></script>
+  <script src="js/anim/labs-pn.js"></script>
+  <script src="js/anim/labs-ms.js"></script>
+  <script src="js/anim/labs-bjt.js"></script>
+  <script src="js/anim/labs-mos.js"></script>
+  <script src="js/anim/labs-scaling.js"></script>
+  <script src="js/anim/labs-power.js"></script>
+  <script src="js/anim/labs-opto.js"></script>
+  <script src="js/anim/labs-memory.js"></script>
+  <script src="js/anim/labs-reliab.js"></script>
+  <script src="js/anim/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1194 @@
+{
+ "topic": {
+  "schottky": {
+   "zh": {
+    "summary": "肖特基势垒二极管（Schottky Barrier Diode，SBD）是由金属与半导体直接接触形成的多数载流子整流结，依靠热电子发射越过界面势垒导电，兼具低压降与皮秒级超快开关特性。",
+    "analogy": "可以把肖特基势垒想象成连接低洼水库（n型半导体导带）与大海（金属费米海）的一道固定高度的堤坝。施加正向偏压就像抬高水库水位，大量水（多数载流子电子）越过堤坝奔涌入海；施加反向偏压则拉低水位，只剩极少量因热起伏越过堤坝的回流。不过这个类比有两个失效之处：一是载流子能量服从指数衰减的玻尔兹曼分布而非整齐的水面，因此电流随偏压呈指数增长；二是电子在半导体中移动时会形成随偏压展宽或收缩的耗尽区，且实际势垒高度还会受到界面态钉扎与镜像力降低的调制。",
+    "principle": [
+     "当功函数为 $q\\phi_m$ 的金属与电子亲和势为 $q\\chi$、功函数为 $q\\phi_s$ 的n型半导体接触时，若 $\\phi_m > \\phi_s$，电子会从半导体流向金属直至两侧费米能级 $E_F$ 对齐。电子流失在半导体一侧留下带正电的电离施主耗尽区（宽度 $W_d$），在金属表面形成极薄的负电荷层（屏蔽长度 $< 0.1\\text{ nm}$），从而使半导体能带向上弯曲，产生内建电势 $V_{bi} = \\phi_{Bn} - \\phi_n$。在忽略界面态的理想肖特基–莫特（Schottky–Mott）极限下，电子从金属侧看到的肖特基势垒高度仅由材料本身决定：$q\\phi_{Bn} = q(\\phi_m - \\chi)$。",
+     "在正向偏压 $V_A > 0$（金属接正、n型半导体接负）下，半导体能带弯曲减小为 $q(V_{bi} - V_A)$，导带电子越过势垒进入金属的净电流急剧增大；而金属侧看到的势垒 $q\\phi_{Bn}$ 基本不变（忽略镜像力效应），因此反向偏压下反向饱和电流主要由金属向半导体的热发射决定。对于硅、砷化镓等高迁移率半导体，当耗尽区中电子平均自由程远大于势垒顶部 $k_B T$ 能量降对应的距离时，输运由贝特（Bethe）热电子发射（Thermionic Emission，TE）理论主导，电流密度满足 $J = J_S [\\exp(qV_A / n k_B T) - 1]$。",
+     "与依赖少数载流子扩散与复合的PN结不同，肖特基二极管是典型的多数载流子器件：正向导通时电子直接注入金属并迅速热化，几乎不产生少数载流子电荷存储。因此在由正偏切换至反偏时，不存在PN结的反向恢复电荷拖尾，开关速度仅受结电容 $C_j$ 充放电限制。此外，由于其饱和电流密度 $J_S$ 比同面积硅PN结高出 $10^5\\text{–}10^7$ 倍，在相同正向电流密度下，硅肖特基二极管的正向压降仅约 $0.2\\text{–}0.4\\text{ V}$（远低于PN结的 $0.6\\text{–}0.7\\text{ V}$），代价则是反向漏电流偏大且反向击穿电压相对较低。",
+     "拖动交互动画中的旋钮时，你可以直观验证上述物理图像：增大金属功函数 $\\phi_m$ 会抬高界面势垒 $q\\phi_{Bn}$ 并压低反向漏电；提高掺杂浓度 $N_D$ 会压缩耗尽区宽度 $W_d \\propto N_D^{-1/2}$ 并加大界面最大电场；施加正偏 $V_A$ 使半导体侧势垒降低、热电子发射箭流暴涨，反偏则使耗尽区展宽；升高温度 $T$ 会通过 $T^2 \\exp(-q\\phi_{Bn}/k_B T)$ 使饱和电流与反向漏电呈指数级攀升。"
+    ],
+    "equations": [
+     {
+      "name": "肖特基–莫特势垒高度",
+      "tex": "q\\phi_{Bn} = q(\\phi_m - \\chi)",
+      "meaning": "理想无界面态金属–n型半导体接触的电子势垒高度；若为p型半导体则 $q\\phi_{Bp} = E_g - q(\\phi_m - \\chi)$，满足 $q(\\phi_{Bn}+\\phi_{Bp})=E_g$。仅在界面态密度极低的理想肖特基–莫特极限下严格成立。",
+      "vars": [
+       [
+        "q\\phi_{Bn}",
+        "n型半导体肖特基势垒高度",
+        "\\text{eV}"
+       ],
+       [
+        "q\\phi_m",
+        "金属功函数",
+        "\\text{eV}"
+       ],
+       [
+        "q\\chi",
+        "半导体电子亲和势",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "内建电势与耗尽区宽度",
+      "tex": "V_{bi} = \\phi_{Bn} - \\frac{k_B T}{q}\\ln\\left(\\frac{N_C}{N_D}\\right), \\quad W_d = \\sqrt{\\frac{2\\varepsilon_s (V_{bi} - V_A)}{q N_D}}",
+      "meaning": "给出热平衡内建电势以及偏压 $V_A$ 下的单边耗尽区宽度。成立前提：突变结、完全耗尽近似（忽略边缘 $k_B T/q$ 多数载流子拖尾）、非简并玻尔兹曼统计及施主完全电离。",
+      "vars": [
+       [
+        "V_{bi}",
+        "内建电势",
+        "\\text{V}"
+       ],
+       [
+        "N_C",
+        "导带有效状态密度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_D",
+        "施主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "W_d",
+        "耗尽区宽度",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_s",
+        "半导体介电常数",
+        "\\text{F}\\cdot\\text{cm}^{-1}"
+       ],
+       [
+        "V_A",
+        "外加偏压（正偏为正）",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "热电子发射电流–电压特性",
+      "tex": "J = J_S \\left[\\exp\\left(\\frac{q V_A}{n k_B T}\\right) - 1\\right], \\quad J_S = A^* T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)",
+      "meaning": "贝特热电子发射方程，描述高迁移率半导体肖特基二极管的整流特性。假设条件：势垒高度 $q\\phi_{Bn} \\gg k_B T$、热平衡分布不被净电流显著破坏、忽略隧穿（中等或较低掺杂）；理想因子 $n$ 接近 $1.0$（考虑镜像力降低或界面层时约为 $1.02\\text{–}1.15$）。",
+      "vars": [
+       [
+        "J",
+        "正向电流密度",
+        "\\text{A}\\cdot\\text{cm}^{-2}"
+       ],
+       [
+        "J_S",
+        "反向饱和电流密度",
+        "\\text{A}\\cdot\\text{cm}^{-2}"
+       ],
+       [
+        "A^*",
+        "有效理查森常数（n-Si 约 $110$）",
+        "\\text{A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ],
+       [
+        "n",
+        "理想因子",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在理想无界面态接触中，对齐金属与n型半导体的真空能级与费米能级，界面处导带底相对费米能级的高度即为 $q\\phi_{Bn} = q(\\phi_m - \\chi)$，而半导体体内 $E_C - E_F = q\\phi_n = k_B T \\ln(N_C / N_D)$，故内建电势 $V_{bi} = \\phi_{Bn} - \\phi_n$。",
+     "采用完全耗尽近似解一维泊松方程 $\\frac{d^2\\psi}{dx^2} = -\\frac{q N_D}{\\varepsilon_s}$（$0 < x < W_d$），边界条件 $\\mathcal{E}(W_d) = 0$ 与电势降 $V_{bi} - V_A$，积分两次即得耗尽区宽度 $W_d = \\sqrt{\\frac{2\\varepsilon_s (V_{bi} - V_A)}{q N_D}}$ 与最大电场 $\\mathcal{E}_m = \\frac{q N_D W_d}{\\varepsilon_s}$。",
+     "计算从半导体热发射进入金属的电子电流密度 $J_{s\\to m}$：仅当电子沿垂直界面方向的动能满足 $\\frac{1}{2}m^* v_x^2 \\ge q(V_{bi} - V_A)$ 时才能越过势垒。",
+     "在玻尔兹曼近似下，半导体导带电子按速度的分布为 $dn = 2\\left(\\frac{m^*}{h}\\right)^3 \\exp\\left(-\\frac{E_C - E_F + \\frac{1}{2}m^* v^2}{k_B T}\\right) dv_x dv_y dv_z$，对 $v_x \\ge v_{x0} = \\sqrt{2q(V_{bi}-V_A)/m^*}$ 及全部 $v_y, v_z$ 积分 $J_{s\\to m} = \\int q v_x\\,dn$。",
+     "横向速度积分给出 $\\frac{2\\pi k_B T}{m^*}$，纵向积分给出 $\\frac{k_B T}{m^*}\\exp\\left[-\\frac{q(V_{bi}-V_A)}{k_B T}\\right]$，合并并利用 $\\phi_n + V_{bi} = \\phi_{Bn}$ 得 $J_{s\\to m} = \\left(\\frac{4\\pi q m^* k_B^2}{h^3}\\right) T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)\\exp\\left(\\frac{q V_A}{k_B T}\\right) = A^* T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)\\exp\\left(\\frac{q V_A}{k_B T}\\right)$。",
+     "由热平衡条件（$V_A = 0$ 时净电流为零），金属向半导体的反向发射电流必为 $J_{m\\to s} = J_S = A^* T^2 \\exp(-q\\phi_{Bn}/k_B T)$，且近似不随偏压变化。两者相减即得热电子发射方程 $J = J_{s\\to m} - J_{m\\to s} = J_S [\\exp(qV_A / k_B T) - 1]$。"
+    ],
+    "example": "考虑 $T = 300\\text{ K}$ 下的硅（Si，$E_g = 1.12\\text{ eV}$，$\\varepsilon_r = 11.7$，$N_C = 2.8\\times 10^{19}\\text{ cm}^{-3}$，$A^* = 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$）n型肖特基二极管，已知 $q\\phi_{Bn} = 0.70\\text{ eV}$，$N_D = 1\\times 10^{16}\\text{ cm}^{-3}$，理想因子 $n = 1.0$。首先计算热电压 $k_B T/q = 0.02585\\text{ V}$，费米势差 $\\phi_n = 0.02585 \\times \\ln(2.8\\times 10^{19}/10^{16}) = 0.02585 \\times 7.937 = 0.205\\text{ V}$，故内建电势 $V_{bi} = 0.70 - 0.205 = 0.495\\text{ V}$。利用 $\\varepsilon_s = 11.7 \\times 8.854\\times 10^{-14} = 1.036\\times 10^{-12}\\text{ F/cm}$，零偏耗尽区宽度 $W_d(0) = \\sqrt{\\frac{2 \\times 1.036\\times 10^{-12} \\times 0.495}{1.602\\times 10^{-19} \\times 10^{16}}} = 2.53\\times 10^{-5}\\text{ cm} = 253\\text{ nm}$。饱和电流密度 $J_S = 110 \\times 300^2 \\times \\exp(-0.70 / 0.02585) = 9.9\\times 10^6 \\times 1.736\\times 10^{-12} = 1.72\\times 10^{-5}\\text{ A/cm}^2$（即 $17.2\\ \\mu\\text{A/cm}^2$）。当正向电流密度达到 $J = 10\\text{ A/cm}^2$ 时，所需正向压降 $V_F \\approx 0.02585 \\times \\ln(10 / 1.72\\times 10^{-5}) = 0.02585 \\times 13.27 = 0.343\\text{ V}$，比同电流密度下的硅PN结（约 $0.71\\text{ V}$）低约 $0.37\\text{ V}$。",
+    "numbers": "Si 肖特基势垒 $q\\phi_{Bn} \\approx 0.5\\text{–}0.85\\text{ eV}$；SiC 肖特基势垒约 $1.0\\text{–}1.5\\text{ eV}$；Si SBD 正向压降 $V_F \\approx 0.2\\text{–}0.45\\text{ V}$，$J_S \\sim 10^{-7}\\text{–}10^{-4}\\text{ A/cm}^2$；反向恢复时间 $t_{rr}$ 无少子存储分量（仅结电容充放电，典型皮秒至纳秒级）；有效理查森常数 $A^* \\approx 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$（n-Si）、$30\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$（p-Si）。",
+    "history": "1874年布劳恩（Ferdinand Braun）首次在金属–硫化物接触中发现单向导电性；1938年沃尔特·肖特基（Walter Schottky）与莫特（Nevill Mott）分别独立提出空间电荷耗尽层势垒模型；1942年汉斯·贝特（Hans Bethe）建立了高迁移率半导体的热电子发射电流理论。这些奠基性工作不仅催生了雷达微波检波器和现代高速功率二极管，也为整个金属–半导体界面物理确立了理论框架。",
+    "applications": "广泛用于开关电源高频整流与续流二极管、射频/微波混频器与检波器、低功耗电路防反接与钳位保护（如肖特基钳位晶体管），以及碳化硅（SiC）高压新能源逆变器与充电桩功率器件。",
+    "misconceptions": [
+     "误区：「肖特基二极管没有反向恢复电流，所以开关损耗绝对为零。」纠正：它确实几乎没有少数载流子存储引发的反向恢复电荷，但仍存在势垒结电容 $C_j$ 随反偏电压变化引起的位移充放电电流，高频下仍会带来容性开关损耗。",
+     "误区：「只需随意更换不同功函数的金属，就能把硅肖特基势垒自由调节到 $0.1\\text{ eV}$ 或 $1.1\\text{ eV}$。」纠正：实际硅与砷化镓界面存在高密度界面态导致费米能级钉扎，大多数金属在n型硅上的势垒高度集中在 $0.6\\text{–}0.8\\text{ eV}$ 附近，远不如理想肖特基–莫特公式敏感。",
+     "误区：「肖特基二极管正向压降低，因此在所有高压高温场景都优于PN结。」纠正：较低的势垒高度使 $J_S$ 随温度呈指数暴涨，硅肖特基二极管在高温高压下反向漏电流大且易热失控；因此传统硅SBD耐压多限于 $100\\text{–}200\\text{ V}$ 以下，高压应用需转向宽禁带 SiC SBD。"
+    ],
+    "quiz": [
+     {
+      "q": "与同面积、同正向电流的硅PN结二极管相比，硅肖特基二极管开关速度快且正向压降低，其根本物理原因是什么？",
+      "options": [
+       "它是多数载流子热电子发射器件，几乎无少子存储电荷，且饱和电流密度 $J_S$ 远高于PN结",
+       "其耗尽区宽度为零，因而结电容和串联电阻完全消失",
+       "金属中的空穴大量注入半导体，提高了电导率调制效应",
+       "硅的禁带宽度在金属接触后缩小了一半"
+      ],
+      "answer": 0,
+      "explain": "肖特基二极管依靠多数载流子越过较低势垒 $q\\phi_{Bn} < E_g$ 的热发射导电，因此 $J_S$ 比PN结高 $5\\text{–}7$ 个数量级（导通压降低），同时不依赖少子注入与复合，消除了少子存储导致的反向恢复延迟。"
+     },
+     {
+      "q": "若某n型硅肖特基二极管在 $300\\text{ K}$ 下的势垒高度 $q\\phi_{Bn}$ 从 $0.70\\text{ eV}$ 提高到 $0.80\\text{ eV}$（其余参数不变），其反向饱和电流密度 $J_S$ 大约如何变化？",
+      "options": [
+       "减小约 $48$ 倍",
+       "增大约 $48$ 倍",
+       "减小约 $10$ 倍",
+       "基本保持不变"
+      ],
+      "answer": 0,
+      "explain": "由 $J_S = A^* T^2 \\exp(-q\\phi_{Bn}/k_B T)$，势垒增加 $\\Delta(q\\phi_{Bn}) = 0.10\\text{ eV}$，在 $300\\text{ K}$ 下 $k_B T = 0.02585\\text{ eV}$，故 $J_S$ 变为原来的 $\\exp(-0.10/0.02585) = \\exp(-3.87) \\approx 1/48$。"
+     },
+     {
+      "q": "在理想肖特基–莫特模型中，将n型硅（$N_D = 10^{16}\\text{ cm}^{-3}$）上的肖特基二极管掺杂浓度提高到 $10^{17}\\text{ cm}^{-3}$（金属种类与偏压不变），下列哪项变化正确？",
+      "options": [
+       "势垒高度 $q\\phi_{Bn}$ 基本不变，内建电势 $V_{bi}$ 略增大，耗尽区宽度 $W_d$ 显著变窄",
+       "势垒高度 $q\\phi_{Bn}$ 显著降低，耗尽区宽度 $W_d$ 显著变宽",
+       "势垒高度 $q\\phi_{Bn}$ 显著升高，内建电势 $V_{bi}$ 减小",
+       "内建电势 $V_{bi}$ 与耗尽区宽度 $W_d$ 均保持不变"
+      ],
+      "answer": 0,
+      "explain": "理想势垒 $q\\phi_{Bn} = q(\\phi_m - \\chi)$ 与掺杂无关；增大 $N_D$ 使 $\\phi_n = (k_B T/q)\\ln(N_C/N_D)$ 减小，因此 $V_{bi} = \\phi_{Bn} - \\phi_n$ 略增大，但 $W_d \\propto \\sqrt{V_{bi}/N_D}$ 因分母增大 $10$ 倍而显著收缩（约缩至原来的 $1/3$）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A Schottky barrier diode (SBD) is a majority-carrier rectifying metal–semiconductor junction governed by thermionic emission over an interfacial energy barrier, combining low forward voltage drop with picosecond-class switching speed.",
+    "analogy": "Picture a Schottky barrier as a fixed-height dam separating a reservoir (the n-type semiconductor conduction band) from the ocean (the metal Fermi sea). Forward bias raises the reservoir level so abundant majority-carrier electrons spill over the dam into the metal, while reverse bias lowers it, leaving only a tiny thermal trickle coming back from the sea. The analogy breaks down in two key ways: electron energies follow an exponentially decaying Boltzmann tail rather than a flat water surface—producing an exponential $I\\text{–}V$ law—and the barrier width lives inside a bias-dependent depletion region whose effective height is further perturbed by interface-state pinning and image-force lowering.",
+    "principle": [
+     "When a metal of work function $q\\phi_m$ contacts an n-type semiconductor with electron affinity $q\\chi$ and work function $q\\phi_s$ (with $\\phi_m > \\phi_s$), electrons flow into the metal until the Fermi levels $E_F$ align. This leaves behind a positively charged depletion region of ionized donors of width $W_d$ in the semiconductor and a sheet of negative charge within $< 0.1\\text{ nm}$ at the metal surface, bending the semiconductor bands upward by a built-in potential $V_{bi} = \\phi_{Bn} - \\phi_n$. In the ideal, trap-free Schottky–Mott limit, the barrier seen from the metal is fixed solely by bulk material constants: $q\\phi_{Bn} = q(\\phi_m - \\chi)$.",
+     "Under forward bias $V_A > 0$ (metal positive relative to n-type semiconductor), the semiconductor-side barrier drops to $q(V_{bi} - V_A)$, allowing exponentially more conduction-band electrons to surmount the peak, while the metal-side barrier $q\\phi_{Bn}$ remains nearly constant (neglecting image-force lowering). In high-mobility semiconductors such as Si and GaAs—where the electron mean free path greatly exceeds the distance over which the barrier drops by $k_B T$ near its peak—transport is controlled by Bethe's thermionic emission (TE) theory: $J = J_S [\\exp(qV_A / n k_B T) - 1]$.",
+     "Unlike a PN junction that conducts via minority-carrier diffusion and recombination, a Schottky diode is a majority-carrier device: electrons injected into the metal thermalize instantaneously as majority carriers, storing virtually no minority-carrier charge. Switching from forward to reverse bias therefore avoids minority-carrier reverse-recovery tails and is limited mainly by depletion capacitance $C_j$. Because $q\\phi_{Bn}$ is typically much smaller than $E_g$, the saturation current density $J_S$ is $10^5\\text{–}10^7$ times larger than in a Si PN diode of equal area, cutting forward voltage drop to $0.2\\text{–}0.4\\text{ V}$ (versus $0.6\\text{–}0.7\\text{ V}$ for Si PN) at the trade-off of higher reverse leakage and lower breakdown voltage.",
+     "Moving the interactive sliders reveals each mechanism directly: raising the metal work function $\\phi_m$ increases $q\\phi_{Bn}$ and suppresses leakage; raising doping $N_D$ compresses $W_d \\propto N_D^{-1/2}$ and intensifies the interface electric field; forward bias $V_A$ flattens the semiconductor band bending and floods thermionic carriers across the junction, whereas reverse bias widens $W_d$; and raising temperature $T$ drives an exponential surge in $J_S$ via $T^2 \\exp(-q\\phi_{Bn}/k_B T)$."
+    ],
+    "equations": [
+     {
+      "name": "Schottky–Mott Barrier Height",
+      "tex": "q\\phi_{Bn} = q(\\phi_m - \\chi)",
+      "meaning": "Ideal electron barrier height for a metal on an n-type semiconductor; for p-type, $q\\phi_{Bp} = E_g - q(\\phi_m - \\chi)$ so $q(\\phi_{Bn} + \\phi_{Bp}) = E_g$. Valid only in the ideal interface limit with negligible interface states and zero image-force lowering.",
+      "vars": [
+       [
+        "q\\phi_{Bn}",
+        "Schottky barrier height (n-type)",
+        "\\text{eV}"
+       ],
+       [
+        "q\\phi_m",
+        "Metal work function",
+        "\\text{eV}"
+       ],
+       [
+        "q\\chi",
+        "Semiconductor electron affinity",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Built-in Potential & Depletion Width",
+      "tex": "V_{bi} = \\phi_{Bn} - \\frac{k_B T}{q}\\ln\\left(\\frac{N_C}{N_D}\\right), \\quad W_d = \\sqrt{\\frac{2\\varepsilon_s (V_{bi} - V_A)}{q N_D}}",
+      "meaning": "Equilibrium band bending and bias-dependent one-sided depletion width. Assumes an abrupt junction, full-depletion approximation (neglecting the $k_B T/q$ majority-carrier tail), non-degenerate Boltzmann statistics, and complete donor ionization.",
+      "vars": [
+       [
+        "V_{bi}",
+        "Built-in potential",
+        "\\text{V}"
+       ],
+       [
+        "N_C",
+        "Effective conduction-band density of states",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_D",
+        "Donor doping concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "W_d",
+        "Depletion region width",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Semiconductor permittivity",
+        "\\text{F}\\cdot\\text{cm}^{-1}"
+       ],
+       [
+        "V_A",
+        "Applied bias (forward positive)",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Thermionic Emission Current–Voltage Law",
+      "tex": "J = J_S \\left[\\exp\\left(\\frac{q V_A}{n k_B T}\\right) - 1\\right], \\quad J_S = A^* T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)",
+      "meaning": "Bethe thermionic emission law governing high-mobility Schottky diodes. Valid when $q\\phi_{Bn} \\gg k_B T$, carrier thermal equilibrium near the barrier peak holds, and tunneling is negligible (low to moderate doping); the ideality factor $n \\approx 1.0$ (typically $1.02\\text{–}1.15$ with image-force lowering or interfacial layers).",
+      "vars": [
+       [
+        "J",
+        "Forward current density",
+        "\\text{A}\\cdot\\text{cm}^{-2}"
+       ],
+       [
+        "J_S",
+        "Reverse saturation current density",
+        "\\text{A}\\cdot\\text{cm}^{-2}"
+       ],
+       [
+        "A^*",
+        "Effective Richardson constant ($\\approx 110$ for n-Si)",
+        "\\text{A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\text{K}"
+       ],
+       [
+        "n",
+        "Ideality factor",
+        "\\text{dimensionless}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Align the vacuum and Fermi levels of an ideal trap-free metal and n-type semiconductor: the interfacial barrier is $q\\phi_{Bn} = q(\\phi_m - \\chi)$, while in the bulk $E_C - E_F = q\\phi_n = k_B T \\ln(N_C/N_D)$, giving $V_{bi} = \\phi_{Bn} - \\phi_n$.",
+     "Under the full-depletion approximation, solve Poisson's equation $\\frac{d^2\\psi}{dx^2} = -\\frac{q N_D}{\\varepsilon_s}$ for $0 < x < W_d$ with $\\mathcal{E}(W_d) = 0$ and total potential drop $V_{bi} - V_A$ to obtain $W_d = \\sqrt{\\frac{2\\varepsilon_s (V_{bi} - V_A)}{q N_D}}$ and peak field $\\mathcal{E}_m = \\frac{q N_D W_d}{\\varepsilon_s}$.",
+     "To find the semiconductor-to-metal thermionic current density $J_{s\\to m}$, note that only electrons whose normal kinetic energy satisfies $\\frac{1}{2} m^* v_x^2 \\ge q(V_{bi} - V_A)$ can surmount the barrier.",
+     "Using Boltzmann statistics, the electron density in velocity space is $dn = 2\\left(\\frac{m^*}{h}\\right)^3 \\exp\\left(-\\frac{E_C - E_F + \\frac{1}{2}m^* v^2}{k_B T}\\right) dv_x dv_y dv_z$; integrate $J_{s\\to m} = \\int q v_x\\,dn$ over $v_x \\ge v_{x0} = \\sqrt{2q(V_{bi}-V_A)/m^*}$ and all $v_y, v_z$.",
+     "The transverse integrals yield $\\frac{2\\pi k_B T}{m^*}$ and the normal integral yields $\\frac{k_B T}{m^*}\\exp\\left[-\\frac{q(V_{bi}-V_A)}{k_B T}\\right]$. Substituting $\\phi_n + V_{bi} = \\phi_{Bn}$ gives $J_{s\\to m} = \\left(\\frac{4\\pi q m^* k_B^2}{h^3}\\right) T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)\\exp\\left(\\frac{qV_A}{k_B T}\\right) = A^* T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)\\exp\\left(\\frac{qV_A}{k_B T}\\right)$.",
+     "At thermal equilibrium ($V_A = 0$), net current vanishes, so the bias-independent metal-to-semiconductor flux must equal $J_{m\\to s} = J_S = A^* T^2 \\exp(-q\\phi_{Bn}/k_B T)$. Taking $J = J_{s\\to m} - J_{m\\to s}$ produces $J = J_S[\\exp(qV_A/k_B T) - 1]$."
+    ],
+    "example": "Consider an n-Si Schottky diode at $T = 300\\text{ K}$ ($E_g = 1.12\\text{ eV}$, $\\varepsilon_r = 11.7$, $N_C = 2.8\\times 10^{19}\\text{ cm}^{-3}$, $A^* = 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$) with $q\\phi_{Bn} = 0.70\\text{ eV}$, $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$, and $n = 1.0$. At $300\\text{ K}$, $k_B T/q = 0.02585\\text{ V}$, giving $\\phi_n = 0.02585 \\times \\ln(2.8\\times 10^{19}/10^{16}) = 0.205\\text{ V}$ and $V_{bi} = 0.70 - 0.205 = 0.495\\text{ V}$. With $\\varepsilon_s = 11.7 \\times 8.854\\times 10^{-14} = 1.036\\times 10^{-12}\\text{ F/cm}$, the zero-bias depletion width is $W_d(0) = \\sqrt{\\frac{2 \\times 1.036\\times 10^{-12} \\times 0.495}{1.602\\times 10^{-19} \\times 10^{16}}} = 2.53\\times 10^{-5}\\text{ cm} = 253\\text{ nm}$. The saturation current density is $J_S = 110 \\times 300^2 \\times \\exp(-0.70/0.02585) = 9.9\\times 10^6 \\times 1.736\\times 10^{-12} = 1.72\\times 10^{-5}\\text{ A/cm}^2$ ($17.2\\ \\mu\\text{A/cm}^2$). To reach a forward current density of $J = 10\\text{ A/cm}^2$, the required forward drop is $V_F \\approx 0.02585 \\times \\ln(10 / 1.72\\times 10^{-5}) = 0.343\\text{ V}$—roughly $0.37\\text{ V}$ lower than a comparable Si PN diode ($\\approx 0.71\\text{ V}$).",
+    "numbers": "Si barrier heights $q\\phi_{Bn} \\approx 0.5\\text{–}0.85\\text{ eV}$; SiC barriers $1.0\\text{–}1.5\\text{ eV}$; Si SBD forward drop $V_F \\approx 0.2\\text{–}0.45\\text{ V}$ with $J_S \\sim 10^{-7}\\text{–}10^{-4}\\text{ A/cm}^2$; negligible minority-carrier reverse recovery ($t_{rr}$ limited only by $C_j$, ps–ns); $A^* \\approx 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$ (n-Si), $30\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$ (p-Si).",
+    "history": "Ferdinand Braun observed metal–semiconductor rectification in 1874, but its physical basis awaited Walter Schottky and Nevill Mott's independent depletion-barrier models in 1938 and Hans Bethe's thermionic emission theory in 1942. These breakthroughs enabled wartime radar microwave detectors and remain the cornerstone of modern power rectification and RF semiconductor electronics.",
+    "applications": "Used extensively as high-frequency rectifiers and freewheeling diodes in switch-mode power supplies, RF/microwave mixers and detectors, low-drop clamping and reverse-polarity protection, and high-voltage SiC power modules for electric vehicles and solar inverters.",
+    "misconceptions": [
+     "Misconception: 'A Schottky diode has zero reverse-recovery current and therefore zero switching loss.' Correction: While minority-carrier storage charge is virtually absent, the junction depletion capacitance $C_j$ still charges and discharges during voltage swings, producing capacitive switching current and loss.",
+     "Misconception: 'Choosing any metal lets you tune a Si Schottky barrier freely from $0.1\\text{ eV}$ to $1.1\\text{ eV}$.' Correction: High interface-state densities on covalent semiconductors like Si and GaAs pin the Fermi level, clustering most n-Si barriers around $0.6\\text{–}0.8\\text{ eV}$ despite wide metal work-function swings.",
+     "Misconception: 'Lower forward drop makes Si Schottky diodes strictly superior to PN diodes at high voltage and high temperature.' Correction: A smaller barrier causes $J_S$ to explode exponentially with temperature, risking thermal runaway; Si SBDs are typically capped below $100\\text{–}200\\text{ V}$, whereas higher voltages require wide-bandgap SiC SBDs."
+    ],
+    "quiz": [
+     {
+      "q": "Why does a Si Schottky diode switch faster and turn on at a lower forward voltage than a Si PN diode of the same area and current?",
+      "options": [
+       "It conducts via majority-carrier thermionic emission with virtually no minority-carrier charge storage and a much higher $J_S$",
+       "Its depletion width is identically zero, eliminating both capacitance and series resistance",
+       "Heavy hole injection from the metal enhances conductivity modulation in the drift region",
+       "Contact with a metal cuts the silicon bandgap in half"
+      ],
+      "answer": 0,
+      "explain": "Majority-carrier thermionic emission over a barrier $q\\phi_{Bn} < E_g$ yields a $J_S$ that is $10^5\\text{–}10^7$ times higher than in a Si PN junction (lowering $V_F$) and eliminates minority-carrier storage delay during turn-off."
+     },
+     {
+      "q": "If an n-Si Schottky barrier height $q\\phi_{Bn}$ is raised from $0.70\\text{ eV}$ to $0.80\\text{ eV}$ at $300\\text{ K}$ with all else fixed, how does $J_S$ change?",
+      "options": [
+       "It decreases by roughly a factor of $48$",
+       "It increases by roughly a factor of $48$",
+       "It decreases by roughly a factor of $10$",
+       "It remains virtually unchanged"
+      ],
+      "answer": 0,
+      "explain": "From $J_S = A^* T^2 \\exp(-q\\phi_{Bn}/k_B T)$, increasing $q\\phi_{Bn}$ by $0.10\\text{ eV}$ at $k_B T = 0.02585\\text{ eV}$ scales $J_S$ by $\\exp(-0.10/0.02585) = \\exp(-3.87) \\approx 1/48$."
+     },
+     {
+      "q": "In the ideal Schottky–Mott model, raising n-Si doping from $10^{16}\\text{ cm}^{-3}$ to $10^{17}\\text{ cm}^{-3}$ at fixed metal and bias causes which change?",
+      "options": [
+       "$q\\phi_{Bn}$ is unchanged, $V_{bi}$ increases slightly, and $W_d$ shrinks significantly",
+       "$q\\phi_{Bn}$ drops sharply and $W_d$ widens significantly",
+       "$q\\phi_{Bn}$ increases sharply while $V_{bi}$ decreases",
+       "Both $V_{bi}$ and $W_d$ remain unchanged"
+      ],
+      "answer": 0,
+      "explain": "Ideal $q\\phi_{Bn} = q(\\phi_m - \\chi)$ does not depend on doping; higher $N_D$ shrinks $\\phi_n = (k_B T/q)\\ln(N_C/N_D)$ so $V_{bi}$ rises slightly, while $W_d \\propto \\sqrt{V_{bi}/N_D}$ shrinks by roughly a factor of $3$."
+     }
+    ]
+   }
+  },
+  "fermi_pinning": {
+   "zh": {
+    "summary": "费米能级钉扎使肖特基势垒高度几乎不再随金属功函数变化，而镜像力降低则在界面强电场下削低并圆滑势垒峰值，是决定真实金属–半导体接触偏离理想模型并引发反向漏电攀升的两大核心非理想效应。",
+    "analogy": "费米能级钉扎就像在门轴上装了一根极其粗壮的弹簧：无论你换多大的推力（更换不同功函数的金属），门扇（界面费米能级）总被弹簧死死拉回中性位置附近。而镜像力降低则像一块磁铁靠近铁板：电子刚想离开金属，金属表面感应出的正「像电荷」就拼命把它往回吸，与外加电场叠加后把尖锐的势垒山顶硬生生「削平」了一截。这个类比的局限在于：钉扎本质上是界面态（或金属诱导带隙态 MIGS）充放电形成原子级界面偶极层的量子静电结果，且镜像力公式在距界面小于原子间距（约 $0.2\\text{ nm}$）处会发散失效，必须用量子多体交换关联势替代。",
+    "principle": [
+     "按照理想肖特基–莫特公式 $\\phi_{Bn} = \\phi_m - \\chi$，在n型硅（$\\chi \\approx 4.05\\text{ V}$）上使用铝（$\\phi_m \\approx 4.28\\text{ V}$）与金（$\\phi_m \\approx 5.10\\text{ V}$），势垒应相差超过 $0.8\\text{ eV}$；然而实验测得的差值仅有约 $0.1\\text{ eV}$。1947年巴丁（Bardeen）指出，半导体表面存在高密度带隙内界面态 $D_{it}$（后续海涅与特索夫进一步揭示，即使原子级洁净的金属–半导体界面，金属电子波函数也会以指数衰减渗入半导体禁带，形成本征的「金属诱导带隙态」MIGS）。这些界面态存在一个电荷中性点能级（CNL，距价带顶 $q\\phi_0$）：当 $E_F$ 高于 CNL 时界面态带负电，低于 CNL 时带正电。",
+     "在考利–施敏（Cowley–Sze）界面层模型中，假设金属与半导体之间存在原子级厚度 $\\delta$（约 $0.5\\text{ nm}$）、介电常数 $\\varepsilon_i$ 的等效界面过渡层。金属与半导体之间的功函数差一部分落在界面偶极层上，导致实际势垒遵循线性插值规律 $\\phi_{Bn} = S(\\phi_m - \\chi) + (1 - S)(E_g/q - \\phi_0)$，其中钉扎因子 $S = [1 + q^2 \\delta D_{it}/\\varepsilon_i]^{-1}$（此处 $D_{it}$ 以 $\\text{cm}^{-2}\\cdot\\text{J}^{-1}$ 计，若以 $\\text{cm}^{-2}\\cdot\\text{eV}^{-1}$ 计则分子写作 $q\\delta D_{it}$）。当 $D_{it} \\to 0$ 时 $S \\to 1$ 回到理想肖特基–莫特极限；当 $D_{it} \\gtrsim 10^{14}\\text{ cm}^{-2}\\cdot\\text{eV}^{-1}$ 时 $S \\to 0$，进入强钉扎的巴丁极限，$E_F$ 被牢牢锁定在 CNL 附近（对 Si 约在价带顶上方 $E_g/3$ 处，故 $q\\phi_{Bn} \\approx \\frac{2}{3}E_g \\approx 0.7\\text{ eV}$）。",
+     "除静态钉扎外，动态输运还受镜像力降低（Image-Force Lowering，又称肖特基效应）调制。当电子位于距金属表面 $x$ 处时，它在导体内部感应出一个距离 $-x$ 处的正镜像电荷 $+q$，产生吸引势能 $-\\frac{q^2}{16\\pi\\varepsilon_s x}$（更严格地应使用高频介电常数 $\\varepsilon_s'$；对非极性的硅 $\\varepsilon_s' \\approx \\varepsilon_s = 11.7\\varepsilon_0$）。将其与耗尽区界面附近近似恒定的最大电场 $\\mathcal{E}_m$ 的线性势 $-q\\mathcal{E}_m x$ 叠加，原本在 $x=0$ 处的尖锐势垒峰值被拉低 $\\Delta\\phi_B = \\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$，且峰位向半导体内部移动至 $x_m = \\sqrt{\\frac{q}{16\\pi\\varepsilon_s \\mathcal{E}_m}}$（典型值 $1\\text{–}3\\text{ nm}$）。",
+     "镜像力降低具有直接的器件后果：在反向偏压 $V_R$ 增大时，界面电场 $\\mathcal{E}_m \\propto (V_{bi}+V_R)^{1/2}$ 增强，势垒降低量 $\\Delta\\phi_B \\propto (V_{bi}+V_R)^{1/4}$ 随之增加，导致实际反向漏电流 $J_R \\propto \\exp(q\\Delta\\phi_B / k_B T)$ 随反偏持续爬升，而不会像理想二极管那样拉平饱和。同时在正偏下，$\\Delta\\phi_B$ 随 $V_A$ 略有减小，会使理想因子 $n$ 略微偏离 $1.0$（如 $1.02\\text{–}1.05$）。",
+     "调节交互动画中的旋钮可以清楚观察这两种效应：提高界面态密度 $D_{it}$，你会看到 $\\phi_{Bn}$ 随金属功函数 $\\phi_m$ 变化的直线斜率 $S$ 迅速变平并向 $E_g/q - \\phi_0$ 收拢；增大反向偏压 $V_R$ 或提高掺杂浓度 $N_D$，则会看到势垒顶部明显圆滑下沉 $\\Delta\\phi_B$、峰位 $x_m$ 贴近金属表面，同时反向电流曲线显著翘起。"
+    ],
+    "equations": [
+     {
+      "name": "考利–施敏钉扎公式",
+      "tex": "\\phi_{Bn} = S(\\phi_m - \\chi) + (1 - S)\\left(\\frac{E_g}{q} - \\phi_0\\right), \\quad S = \\frac{1}{1 + \\frac{q \\delta D_{it}}{\\varepsilon_i}}",
+      "meaning": "统一描述从理想肖特基–莫特极限（$S=1$）到强钉扎巴丁极限（$S=0$）的势垒高度。假设界面态在禁带中能量分布近似均匀，界面层厚度 $\\delta$ 处于原子尺度（约 $0.5\\text{ nm}$）且电子可直接隧穿穿过该薄层；式中 $D_{it}$ 的单位取 $\\text{cm}^{-2}\\cdot\\text{eV}^{-1}$。",
+      "vars": [
+       [
+        "S",
+        "钉扎因子（斜率参数 $\\partial\\phi_{Bn}/\\partial\\phi_m$）",
+        "无量纲"
+       ],
+       [
+        "\\phi_0",
+        "电荷中性点能级相对价带顶的高度",
+        "\\text{V}"
+       ],
+       [
+        "D_{it}",
+        "界面态密度",
+        "\\text{cm}^{-2}\\cdot\\text{eV}^{-1}"
+       ],
+       [
+        "\\delta",
+        "等效界面层厚度（典型 $0.5\\text{ nm}$）",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_i",
+        "界面层介电常数",
+        "\\text{F}\\cdot\\text{cm}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "镜像力势垒降低量与峰位",
+      "tex": "\\Delta\\phi_B = \\sqrt{\\frac{q \\mathcal{E}_m}{4\\pi \\varepsilon_s}}, \\quad x_m = \\sqrt{\\frac{q}{16\\pi \\varepsilon_s \\mathcal{E}_m}}",
+      "meaning": "描述镜像电荷与界面最大电场 $\\mathcal{E}_m$ 叠加引起的有效势垒降低和势垒峰值位置。成立前提：耗尽区宽度 $W_d \\gg x_m$ 从而电场在 $x \\sim x_m$ 处近似恒定，且 $x_m$ 远大于晶格常数（$x_m \\gtrsim 0.5\\text{ nm}$）；对极性半导体应采用光学介电常数 $\\varepsilon_s'$。",
+      "vars": [
+       [
+        "\\Delta\\phi_B",
+        "镜像力引起的势垒降低量",
+        "\\text{V}"
+       ],
+       [
+        "x_m",
+        "势垒峰值距金属表面的位置",
+        "\\text{cm}"
+       ],
+       [
+        "\\mathcal{E}_m",
+        "界面处耗尽区最大电场",
+        "\\text{V}\\cdot\\text{cm}^{-1}"
+       ],
+       [
+        "\\varepsilon_s",
+        "半导体高频/静介电常数",
+        "\\text{F}\\cdot\\text{cm}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "计入镜像力的有效势垒与反向电流",
+      "tex": "\\phi_{Bn,\\text{eff}} = \\phi_{Bn0} - \\Delta\\phi_B, \\quad J_R \\approx A^* T^2 \\exp\\left[-\\frac{q(\\phi_{Bn0} - \\Delta\\phi_B)}{k_B T}\\right]",
+      "meaning": "给出反偏 $|V_R| \\gg k_B T/q$ 时的热电子发射反向漏电流密度，解释了为何实测反向电流随反偏电压呈 $\\ln J_R \\propto (V_{bi}+V_R)^{1/4}$ 上升（在击穿与显著隧穿之前）。",
+      "vars": [
+       [
+        "\\phi_{Bn,\\text{eff}}",
+        "有效肖特基势垒高度",
+        "\\text{V}"
+       ],
+       [
+        "\\phi_{Bn0}",
+        "零场（平带）肖特基势垒高度",
+        "\\text{V}"
+       ],
+       [
+        "J_R",
+        "反向漏电流密度",
+        "\\text{A}\\cdot\\text{cm}^{-2}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "对于费米能级钉扎，设金属与半导体间隔厚度为 $\\delta$ 的界面层，根据静电高斯定理，金属表面电荷 $Q_m$、半导体耗尽区正电荷 $Q_{sc}$ 与界面态电荷 $Q_{it} = -q D_{it}[E_g - q\\phi_0 - q\\phi_{Bn}]$ 满足电中性 $Q_m + Q_{it} + Q_{sc} = 0$。",
+     "界面层上的电势降为 $\\Delta = -\\frac{Q_m \\delta}{\\varepsilon_i} = \\frac{(Q_{it}+Q_{sc})\\delta}{\\varepsilon_i}$，而绕界面一周的能量守恒要求 $\\phi_m - \\chi = \\phi_{Bn} + \\Delta$。忽略中等掺杂下相对微小的 $Q_{sc}$ 项，整理即得 $\\phi_{Bn} = S(\\phi_m - \\chi) + (1-S)(E_g/q - \\phi_0)$，其中 $S = (1 + q\\delta D_{it}/\\varepsilon_i)^{-1}$。",
+     "对于镜像力降低，距金属表面 $x$ 处的电子受 $-x$ 处正像电荷 $+q$ 吸引，库仑力为 $F(x) = -\\frac{q^2}{4\\pi\\varepsilon_s (2x)^2} = -\\frac{q^2}{16\\pi\\varepsilon_s x^2}$。",
+     "从无穷远积分至 $x$ 得镜像势能 $U_{\\text{img}}(x) = -\\frac{q^2}{16\\pi\\varepsilon_s x}$；在 $x \\ll W_d$ 范围内将耗尽区电场视为常数 $\\mathcal{E}_m$，电子总势能为 $U(x) = q\\phi_{Bn0} - q\\mathcal{E}_m x - \\frac{q^2}{16\\pi\\varepsilon_s x}$。",
+     "令势能导数 $\\frac{dU}{dx} = -q\\mathcal{E}_m + \\frac{q^2}{16\\pi\\varepsilon_s x^2} = 0$，解得势垒最高点位置 $x_m = \\sqrt{\\frac{q}{16\\pi\\varepsilon_s \\mathcal{E}_m}}$。",
+     "将 $x_m$ 代回 $U(x)$，得最大势垒降低量 $q\\Delta\\phi_B = q\\mathcal{E}_m x_m + \\frac{q^2}{16\\pi\\varepsilon_s x_m} = 2q\\mathcal{E}_m x_m = q\\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$，故 $\\Delta\\phi_B = \\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$。"
+    ],
+    "example": "（1）钉扎估算：取n型Si（$E_g = 1.12\\text{ eV}$，$\\chi = 4.05\\text{ V}$，$\\phi_0 = 0.35\\text{ V}$），界面层 $\\delta = 0.5\\text{ nm} = 5\\times 10^{-8}\\text{ cm}$，$\\varepsilon_i = \\varepsilon_0 = 8.854\\times 10^{-14}\\text{ F/cm}$，$D_{it} = 5\\times 10^{13}\\text{ cm}^{-2}\\cdot\\text{eV}^{-1}$。计算得 $q\\delta D_{it}/\\varepsilon_i = (1.602\\times 10^{-19} \\times 5\\times 10^{-8} \\times 5\\times 10^{13}) / (8.854\\times 10^{-14}) = 4.52$，故钉扎因子 $S = 1/(1+4.52) = 0.181$。对金（$\\phi_m = 5.10\\text{ V}$）和铝（$\\phi_m = 4.28\\text{ V}$），理想模型预言势垒分别为 $1.05\\text{ V}$ 与 $0.23\\text{ V}$（相差 $0.82\\text{ V}$）；而计入钉扎后，Au/n-Si 得 $\\phi_{Bn} = 0.181(1.05) + 0.819(0.77) = 0.82\\text{ V}$，Al/n-Si 得 $0.181(0.23) + 0.819(0.77) = 0.67\\text{ V}$，差值被压缩至仅 $0.15\\text{ V}$。（2）镜像力降低：取 $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$、$V_{bi} = 0.50\\text{ V}$、反偏 $V_R = 10\\text{ V}$、$\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$。最大电场 $\\mathcal{E}_m = \\sqrt{\\frac{2\\times 1.602\\times 10^{-19}\\times 10^{16}\\times 10.5}{1.036\\times 10^{-12}}} = 1.80\\times 10^5\\text{ V/cm}$，于是 $\\Delta\\phi_B = \\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.80\\times 10^5}{4\\pi \\times 1.036\\times 10^{-12}}} = 0.0471\\text{ V}$（$47.1\\text{ mV}$），峰位 $x_m = \\Delta\\phi_B/(2\\mathcal{E}_m) = 1.31\\text{ nm}$。在 $300\\text{ K}$ 下，仅这 $47.1\\text{ mV}$ 的势垒降低就使反向漏电放大 $\\exp(0.0471/0.02585) = 6.2$ 倍！",
+    "numbers": "钉扎因子 $S$：Si 约 $0.1\\text{–}0.2$，GaAs 约 $0.05\\text{–}0.1$，宽禁带离子性材料（如 ZnO、SiO$_2$）可达 $0.6\\text{–}1.0$；镜像力降低量 $\\Delta\\phi_B$ 在 $\\mathcal{E}_m = 10^4\\text{–}10^6\\text{ V/cm}$ 时约 $10\\text{–}110\\text{ mV}$，峰位 $x_m \\approx 0.5\\text{–}5\\text{ nm}$。",
+    "history": "1947年约翰·巴丁（John Bardeen）为解释硅和锗整流器势垒对金属种类不敏感的难题，提出了表面态导致费米能级钉扎的理论，这一洞见也直接引向同年年底点接触晶体管的发明；1965年考利与施敏（Cowley & Sze）给出了定量的界面层钉扎模型，而海涅（1965）与特索夫（1984）用金属诱导带隙态（MIGS）阐明了本征钉扎的量子起源。镜像力效应则早在1914年便由肖特基在真空热电子发射中预言，后被引入金属–半导体结解释反偏非饱和行为。",
+    "applications": "在先进CMOS工艺中，工程师通过界面偶极层（如超薄 $\\text{TiO}_2/\\text{LaO}_x$ 插层）或二维范德华金属接触来「去钉扎（depinning）」，从而大幅降低源漏接触电阻；在功率肖特基二极管设计中，则必须通过场板、保护环或结势垒肖特基（JBS）结构限制界面电场 $\\mathcal{E}_m$，抑制镜像力引发的反偏漏电。",
+    "misconceptions": [
+     "误区：「只要把半导体表面清洗到原子级洁净、完全消除氧化层和悬挂键，费米能级钉扎就会彻底消失。」纠正：即使在超高真空下形成完美无缺陷的金属–半导体界面，金属自由电子波函数仍会隧穿渗入半导体禁带形成本征的金属诱导带隙态（MIGS），共价半导体依然会出现强钉扎；需要插入超薄绝缘/偶极层或采用范德华弱键合才能有效去钉扎。",
+     "误区：「镜像力降低只在反向偏压下存在，正向偏压下 $\\Delta\\phi_B = 0$。」纠正：只要界面存在耗尽区电场 $\\mathcal{E}_m > 0$（包括零偏和未达平带的正偏），镜像力降低就一直存在，只不过反偏时 $\\mathcal{E}_m$ 更大、$\\Delta\\phi_B$ 更显著，且正偏下 $d\\Delta\\phi_B/dV_A$ 还会使理想因子 $n$ 略大于 $1$。",
+     "误区：「金属–半导体界面上的势垒最高点永远精确位于几何界面 $x = 0$ 处。」纠正：在镜像力与外电场的共同作用下，实际势垒峰值位于半导体内部距界面 $x_m \\approx 1\\text{–}3\\text{ nm}$ 处，且在 $x = 0$ 处经典镜像势被金属表面屏蔽截断。"
+    ],
+    "quiz": [
+     {
+      "q": "在考利–施敏模型中，若两种半导体具有相同的界面层参数，但材料A的界面态密度 $D_{it}$ 远大于材料B，则哪种材料的肖特基势垒对金属功函数 $\\phi_m$ 更不敏感？",
+      "options": [
+       "材料A，因为其钉扎因子 $S$ 更接近 $0$",
+       "材料B，因为其钉扎因子 $S$ 更接近 $0$",
+       "两者相同，因为 $\\phi_{Bn}$ 仅由 $\\phi_m - \\chi$ 决定",
+       "材料A，因为其钉扎因子 $S$ 更接近 $1$"
+      ],
+      "answer": 0,
+      "explain": "由 $S = (1 + q\\delta D_{it}/\\varepsilon_i)^{-1}$ 可知，$D_{it}$ 越大，$S$ 越趋近于 $0$，从而 $\\phi_{Bn} \\to E_g/q - \\phi_0$，对金属功函数 $\\phi_m$ 越不敏感。"
+     },
+     {
+      "q": "为什么真实硅肖特基二极管在反向偏压增大（尚未击穿）时，反向漏电流不会像理想热电子发射公式预言那样保持水平常数？",
+      "options": [
+       "反偏增大使界面最大电场 $\\mathcal{E}_m$ 增强，镜像力势垒降低量 $\\Delta\\phi_B \\propto \\sqrt{\\mathcal{E}_m}$ 增大，导致有效势垒下降",
+       "反偏时金属功函数 $q\\phi_m$ 随电压线性减小",
+       "反偏会在半导体中注入大量少数载流子从而引发扩散电流暴增",
+       "反偏使半导体禁带宽度 $E_g$ 显著变窄"
+      ],
+      "answer": 0,
+      "explain": "反偏增强界面最大电场 $\\mathcal{E}_m \\propto (V_{bi}+V_R)^{1/2}$，使镜像力势垒降低量 $\\Delta\\phi_B \\propto (V_{bi}+V_R)^{1/4}$ 增大，反向漏电流按 $\\exp(q\\Delta\\phi_B/k_B T)$ 持续上升（在更高电场下还会叠加隧穿漏电）。"
+     },
+     {
+      "q": "若将肖特基二极管的界面最大电场 $\\mathcal{E}_m$ 提高为原来的 $4$ 倍（保持材料不变），镜像力势垒降低量 $\\Delta\\phi_B$ 和峰位 $x_m$ 分别变为原来的多少倍？",
+      "options": [
+       "$\\Delta\\phi_B$ 变为 $2$ 倍，$x_m$ 变为 $1/2$ 倍",
+       "$\\Delta\\phi_B$ 变为 $4$ 倍，$x_m$ 变为 $1/4$ 倍",
+       "$\\Delta\\phi_B$ 变为 $2$ 倍，$x_m$ 变为 $2$ 倍",
+       "$\\Delta\\phi_B$ 变为 $1/2$ 倍，$x_m$ 变为 $2$ 倍"
+      ],
+      "answer": 0,
+      "explain": "由 $\\Delta\\phi_B = \\sqrt{q\\mathcal{E}_m/(4\\pi\\varepsilon_s)} \\propto \\mathcal{E}_m^{1/2}$ 和 $x_m = \\sqrt{q/(16\\pi\\varepsilon_s\\mathcal{E}_m)} \\propto \\mathcal{E}_m^{-1/2}$，当 $\\mathcal{E}_m$ 增为 $4$ 倍时，$\\Delta\\phi_B$ 增为 $2$ 倍，$x_m$ 缩为原来的 $1/2$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Fermi-level pinning locks the Schottky barrier height against metal work-function changes, while image-force lowering rounds down the barrier peak under high electric fields—the two dominant non-ideal effects governing real metal–semiconductor junctions.",
+    "analogy": "Fermi-level pinning acts like a stiff centering spring on a door hinge: no matter how hard you push with a different metal work function, the interface Fermi level snaps back near its neutral position. Image-force lowering is like holding a magnet near a steel plate: as an electron pulls away from the metal, its induced positive 'image charge' tugs it back, and combining that pull with the depletion field shaves down and rounds the sharp barrier peak. The analogy breaks down because pinning stems from quantum interface states (including metal-induced gap states, MIGS) forming an atomic-scale dipole, and the classical image potential diverges unphysically within an atomic spacing ($\\lesssim 0.2\\text{ nm}$) of the metal where many-body exchange-correlation physics takes over.",
+    "principle": [
+     "The ideal Schottky–Mott rule $\\phi_{Bn} = \\phi_m - \\chi$ predicts a $> 0.8\\text{ V}$ barrier swing on n-Si ($\\chi \\approx 4.05\\text{ V}$) between Al ($\\phi_m \\approx 4.28\\text{ V}$) and Au ($\\phi_m \\approx 5.10\\text{ V}$), yet experiments measure only $\\sim 0.1\\text{ V}$. In 1947 John Bardeen explained this insensitivity through high-density gap states $D_{it}$ at the semiconductor surface. Later, Heine and Tersoff showed that even an atomically pristine metal–semiconductor interface harbors intrinsic metal-induced gap states (MIGS)—the exponentially decaying tails of metal wavefunctions inside the semiconductor bandgap. These states share a charge neutrality level (CNL) at energy $q\\phi_0$ above $E_V$: pushing $E_F$ above the CNL charges the interface negatively, while pulling it below charges it positively, opposing the shift.",
+     "In the Cowley–Sze interfacial-layer model, an ultrathin transition layer of thickness $\\delta \\approx 0.5\\text{ nm}$ and permittivity $\\varepsilon_i$ absorbs part of the work-function difference via an interface dipole. The resulting barrier interpolates linearly as $\\phi_{Bn} = S(\\phi_m - \\chi) + (1-S)(E_g/q - \\phi_0)$, with pinning factor $S = (1 + q\\delta D_{it}/\\varepsilon_i)^{-1}$ (for $D_{it}$ in $\\text{cm}^{-2}\\cdot\\text{eV}^{-1}$). As $D_{it} \\to 0$, $S \\to 1$ recovers the Schottky–Mott limit; as $D_{it} \\gtrsim 10^{14}\\text{ cm}^{-2}\\cdot\\text{eV}^{-1}$, $S \\to 0$ enters the strongly pinned Bardeen limit, locking $q\\phi_{Bn} \\approx E_g - q\\phi_0$ (roughly $\\frac{2}{3} E_g \\approx 0.7\\text{ eV}$ for n-Si).",
+     "Even for a fixed zero-field barrier $\\phi_{Bn0}$, an electron at distance $x$ from a metal surface induces a positive image charge $+q$ at $-x$, generating an attractive potential energy $-\\frac{q^2}{16\\pi\\varepsilon_s x}$ (strictly using the high-frequency permittivity $\\varepsilon_s'$, which equals $\\varepsilon_s = 11.7\\varepsilon_0$ for non-polar Si). Superposing this image potential with the nearly uniform interfacial depletion field $\\mathcal{E}_m$ shifts the barrier peak inside the semiconductor to $x_m = \\sqrt{\\frac{q}{16\\pi\\varepsilon_s \\mathcal{E}_m}}$ (typically $1\\text{–}3\\text{ nm}$) and lowers its height by $\\Delta\\phi_B = \\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$.",
+     "Image-force lowering directly reshapes device $I\\text{–}V$ curves: as reverse bias $V_R$ increases, $\\mathcal{E}_m \\propto (V_{bi}+V_R)^{1/2}$ grows, so $\\Delta\\phi_B \\propto (V_{bi}+V_R)^{1/4}$ lowers the barrier continuously and causes reverse leakage $J_R \\propto \\exp(q\\Delta\\phi_B/k_B T)$ to climb instead of saturating flat. Under forward bias, the weak voltage dependence of $\\Delta\\phi_B$ also nudges the ideality factor slightly above unity ($n \\approx 1.02\\text{–}1.05$).",
+     "In the interactive visualization, increasing the interface-state density $D_{it}$ flattens the $\\phi_{Bn}$ vs. $\\phi_m$ slope $S$ toward the horizontal Bardeen pinning line; raising reverse bias $V_R$ or doping $N_D$ visibly rounds and depresses the barrier crest by $\\Delta\\phi_B$, pulls $x_m$ closer to the metal, and lifts the reverse-leakage curve."
+    ],
+    "equations": [
+     {
+      "name": "Cowley–Sze Pinning Relation",
+      "tex": "\\phi_{Bn} = S(\\phi_m - \\chi) + (1 - S)\\left(\\frac{E_g}{q} - \\phi_0\\right), \\quad S = \\frac{1}{1 + \\frac{q \\delta D_{it}}{\\varepsilon_i}}",
+      "meaning": "Interpolates between the ideal Schottky–Mott limit ($S=1$) and the strongly pinned Bardeen limit ($S=0$). Assumes uniform interface-state density across the gap and an electron-transparent atomic interfacial layer $\\delta \\approx 0.5\\text{ nm}$; $D_{it}$ is expressed in $\\text{cm}^{-2}\\cdot\\text{eV}^{-1}$.",
+      "vars": [
+       [
+        "S",
+        "Pinning factor ($\\partial\\phi_{Bn}/\\partial\\phi_m$)",
+        "\\text{dimensionless}"
+       ],
+       [
+        "\\phi_0",
+        "Charge neutrality level above $E_V$",
+        "\\text{V}"
+       ],
+       [
+        "D_{it}",
+        "Interface-state density",
+        "\\text{cm}^{-2}\\cdot\\text{eV}^{-1}"
+       ],
+       [
+        "\\delta",
+        "Interfacial layer thickness ($\\sim 0.5\\text{ nm}$)",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_i",
+        "Interfacial layer permittivity",
+        "\\text{F}\\cdot\\text{cm}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Image-Force Lowering & Peak Position",
+      "tex": "\\Delta\\phi_B = \\sqrt{\\frac{q \\mathcal{E}_m}{4\\pi \\varepsilon_s}}, \\quad x_m = \\sqrt{\\frac{q}{16\\pi \\varepsilon_s \\mathcal{E}_m}}",
+      "meaning": "Barrier reduction and peak offset from combining image attraction with interfacial field $\\mathcal{E}_m$. Valid when $W_d \\gg x_m$ (nearly constant field near the interface) and $x_m$ exceeds lattice spacing ($\\gtrsim 0.5\\text{ nm}$); use the optical permittivity $\\varepsilon_s'$ in polar semiconductors.",
+      "vars": [
+       [
+        "\\Delta\\phi_B",
+        "Image-force barrier lowering",
+        "\\text{V}"
+       ],
+       [
+        "x_m",
+        "Distance of barrier maximum from metal",
+        "\\text{cm}"
+       ],
+       [
+        "\\mathcal{E}_m",
+        "Peak depletion electric field at interface",
+        "\\text{V}\\cdot\\text{cm}^{-1}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Semiconductor high-frequency permittivity",
+        "\\text{F}\\cdot\\text{cm}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Effective Barrier & Reverse Leakage",
+      "tex": "\\phi_{Bn,\\text{eff}} = \\phi_{Bn0} - \\Delta\\phi_B, \\quad J_R \\approx A^* T^2 \\exp\\left[-\\frac{q(\\phi_{Bn0} - \\Delta\\phi_B)}{k_B T}\\right]",
+      "meaning": "Reverse thermionic leakage density for $|V_R| \\gg k_B T/q$, explaining the non-saturating rise $\\ln J_R \\propto (V_{bi}+V_R)^{1/4}$ before tunneling or avalanche breakdown sets in.",
+      "vars": [
+       [
+        "\\phi_{Bn,\\text{eff}}",
+        "Effective Schottky barrier height",
+        "\\text{V}"
+       ],
+       [
+        "\\phi_{Bn0}",
+        "Zero-field (flat-band) barrier height",
+        "\\text{V}"
+       ],
+       [
+        "J_R",
+        "Reverse leakage current density",
+        "\\text{A}\\cdot\\text{cm}^{-2}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "For Fermi-level pinning across an interfacial layer of thickness $\\delta$, charge neutrality links the metal charge $Q_m$, semiconductor depletion charge $Q_{sc}$, and interface-state charge $Q_{it} = -q D_{it}(E_g/q - \\phi_0 - \\phi_{Bn})$ via $Q_m + Q_{it} + Q_{sc} = 0$.",
+     "The dipole voltage across the layer is $\\Delta = -\\frac{Q_m \\delta}{\\varepsilon_i} = \\frac{(Q_{it}+Q_{sc})\\delta}{\\varepsilon_i}$, while energy conservation requires $\\phi_m - \\chi = \\phi_{Bn} + \\Delta$. Neglecting the smaller $Q_{sc}$ term at moderate doping and solving for $\\phi_{Bn}$ yields $\\phi_{Bn} = S(\\phi_m - \\chi) + (1-S)(E_g/q - \\phi_0)$ with $S = (1 + q\\delta D_{it}/\\varepsilon_i)^{-1}$.",
+     "For image-force lowering, an electron at position $x > 0$ experiences an attractive Coulomb force from its $+q$ image at $-x$: $F(x) = -\\frac{q^2}{4\\pi\\varepsilon_s(2x)^2} = -\\frac{q^2}{16\\pi\\varepsilon_s x^2}$.",
+     "Integrating from $\\infty$ to $x$ gives the image potential energy $U_{\\text{img}}(x) = -\\frac{q^2}{16\\pi\\varepsilon_s x}$. Adding the linear potential of the interfacial field $\\mathcal{E}_m$ (approximately constant for $x \\ll W_d$) yields $U(x) = q\\phi_{Bn0} - q\\mathcal{E}_m x - \\frac{q^2}{16\\pi\\varepsilon_s x}$.",
+     "Setting the derivative $\\frac{dU}{dx} = -q\\mathcal{E}_m + \\frac{q^2}{16\\pi\\varepsilon_s x^2} = 0$ locates the rounded barrier maximum at $x_m = \\sqrt{\\frac{q}{16\\pi\\varepsilon_s \\mathcal{E}_m}}$.",
+     "Substituting $x_m$ back into $U(x)$ gives the barrier reduction $q\\Delta\\phi_B = q\\mathcal{E}_m x_m + \\frac{q^2}{16\\pi\\varepsilon_s x_m} = 2q\\mathcal{E}_m x_m = q\\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$, hence $\\Delta\\phi_B = \\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$."
+    ],
+    "example": "(1) Pinning: Take n-Si ($E_g = 1.12\\text{ eV}$, $\\chi = 4.05\\text{ V}$, $\\phi_0 = 0.35\\text{ V}$) with $\\delta = 0.5\\text{ nm} = 5\\times 10^{-8}\\text{ cm}$, $\\varepsilon_i = \\varepsilon_0 = 8.854\\times 10^{-14}\\text{ F/cm}$, and $D_{it} = 5\\times 10^{13}\\text{ cm}^{-2}\\cdot\\text{eV}^{-1}$. Then $q\\delta D_{it}/\\varepsilon_i = (1.602\\times 10^{-19} \\times 5\\times 10^{-8} \\times 5\\times 10^{13})/(8.854\\times 10^{-14}) = 4.52$, yielding $S = 1/(1+4.52) = 0.181$. Whereas the ideal rule predicts $1.05\\text{ V}$ for Au ($\\phi_m = 5.10\\text{ V}$) and $0.23\\text{ V}$ for Al ($\\phi_m = 4.28\\text{ V}$)—a $0.82\\text{ V}$ spread—pinning compresses them to $\\phi_{Bn}(\\text{Au}) = 0.181(1.05) + 0.819(0.77) = 0.82\\text{ V}$ and $\\phi_{Bn}(\\text{Al}) = 0.181(0.23) + 0.819(0.77) = 0.67\\text{ V}$, a spread of only $0.15\\text{ V}$. (2) Image-force lowering: For $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$, $V_{bi} = 0.50\\text{ V}$, $V_R = 10\\text{ V}$, and $\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$, the peak field is $\\mathcal{E}_m = \\sqrt{\\frac{2 \\times 1.602\\times 10^{-19} \\times 10^{16} \\times 10.5}{1.036\\times 10^{-12}}} = 1.80\\times 10^5\\text{ V/cm}$. Thus $\\Delta\\phi_B = \\sqrt{\\frac{1.602\\times 10^{-19} \\times 1.80\\times 10^5}{4\\pi \\times 1.036\\times 10^{-12}}} = 0.0471\\text{ V}$ ($47.1\\text{ mV}$) at $x_m = \\Delta\\phi_B/(2\\mathcal{E}_m) = 1.31\\text{ nm}$. At $300\\text{ K}$, this $47.1\\text{ mV}$ drop multiplies reverse leakage by $\\exp(0.0471/0.02585) = 6.2\\times$.",
+    "numbers": "Pinning factor $S$: $\\approx 0.1\\text{–}0.2$ (Si), $\\approx 0.05\\text{–}0.1$ (GaAs), up to $0.6\\text{–}1.0$ (ionic wide-gap materials like ZnO, SiO$_2$); image-force lowering $\\Delta\\phi_B \\approx 10\\text{–}110\\text{ mV}$ for $\\mathcal{E}_m = 10^4\\text{–}10^6\\text{ V/cm}$, with $x_m \\approx 0.5\\text{–}5\\text{ nm}$.",
+    "history": "In 1947 John Bardeen proposed surface-state pinning to explain why Si and Ge point-contact rectifiers barely responded to changing metals—an insight that catalyzed the invention of the transistor later that year. Cowley and Sze (1965) formalized the interfacial-layer pinning model, while Heine (1965) and Tersoff (1984) established intrinsic MIGS theory; Schottky had predicted the image-force effect back in 1914 for vacuum emission before its application to solid-state junctions.",
+    "applications": "In advanced CMOS and 2D-material transistors, engineers insert ultrathin dipole interlayers (e.g., $\\text{TiO}_2$) or van der Waals contacts to 'depin' the Fermi level and slash contact resistance; in high-voltage power Schottky diodes, guard rings and junction-barrier Schottky (JBS) structures shield the interface from high $\\mathcal{E}_m$ to suppress image-force leakage.",
+    "misconceptions": [
+     "Misconception: 'Cleaning a Si surface to atomic perfection in ultrahigh vacuum completely eliminates Fermi-level pinning.' Correction: Even at an ideal defect-free metal–semiconductor interface, metal wavefunctions decay into the semiconductor bandgap to create intrinsic metal-induced gap states (MIGS), keeping covalent semiconductors strongly pinned unless decoupled by a thin interlayer or van der Waals gap.",
+     "Misconception: 'Image-force lowering only happens under reverse bias.' Correction: It operates whenever a nonzero depletion field $\\mathcal{E}_m$ exists—including zero bias and forward bias below flat-band—though it is largest at high reverse bias and causes a slight forward ideality-factor increase ($n > 1$).",
+     "Misconception: 'The Schottky barrier peak sits exactly at the geometric interface $x = 0$.' Correction: Image attraction shifts the true barrier maximum $x_m \\approx 1\\text{–}3\\text{ nm}$ inside the semiconductor, while the classical $1/x$ divergence at $x = 0$ is cut off by metallic screening."
+    ],
+    "quiz": [
+     {
+      "q": "In the Cowley–Sze model, if semiconductor A has a much higher interface-state density $D_{it}$ than semiconductor B (same interfacial layer), which barrier is less sensitive to the metal work function $\\phi_m$?",
+      "options": [
+       "Semiconductor A, because its pinning factor $S$ is closer to $0$",
+       "Semiconductor B, because its pinning factor $S$ is closer to $0$",
+       "Both are equally sensitive since $\\phi_{Bn}$ depends only on $\\phi_m - \\chi$",
+       "Semiconductor A, because its pinning factor $S$ is closer to $1$"
+      ],
+      "answer": 0,
+      "explain": "Because $S = (1 + q\\delta D_{it}/\\varepsilon_i)^{-1}$, a much larger $D_{it}$ drives $S \\to 0$, locking $\\phi_{Bn}$ near $E_g/q - \\phi_0$ regardless of $\\phi_m$."
+     },
+     {
+      "q": "Why does the reverse leakage current of a real Si Schottky diode keep rising with reverse voltage well below breakdown instead of saturating flat?",
+      "options": [
+       "Higher reverse bias increases $\\mathcal{E}_m$, enlarging image-force lowering $\\Delta\\phi_B \\propto \\sqrt{\\mathcal{E}_m}$ and exponentially boosting $J_R$",
+       "Reverse bias linearly lowers the metal work function $q\\phi_m$",
+       "Reverse bias injects high concentrations of minority carriers across the junction",
+       "Reverse bias narrows the silicon bandgap $E_g$"
+      ],
+      "answer": 0,
+      "explain": "Rising reverse voltage raises $\\mathcal{E}_m \\propto (V_{bi}+V_R)^{1/2}$, increasing $\\Delta\\phi_B \\propto (V_{bi}+V_R)^{1/4}$ so $J_R \\propto \\exp(q\\Delta\\phi_B/k_B T)$ climbs steadily (with tunneling adding further leakage at very high fields)."
+     },
+     {
+      "q": "If the interfacial peak electric field $\\mathcal{E}_m$ increases by a factor of $4$ in the same semiconductor, how do $\\Delta\\phi_B$ and $x_m$ change?",
+      "options": [
+       "$\\Delta\\phi_B$ doubles and $x_m$ halves",
+       "$\\Delta\\phi_B$ quadruples and $x_m$ quarters",
+       "$\\Delta\\phi_B$ doubles and $x_m$ doubles",
+       "$\\Delta\\phi_B$ halves and $x_m$ doubles"
+      ],
+      "answer": 0,
+      "explain": "Since $\\Delta\\phi_B \\propto \\mathcal{E}_m^{1/2}$ and $x_m \\propto \\mathcal{E}_m^{-1/2}$, a $4\\times$ larger field doubles $\\Delta\\phi_B$ and moves the barrier peak $x_m$ twice as close to the metal."
+     }
+    ]
+   }
+  },
+  "ohmic_contact": {
+   "zh": {
+    "summary": "欧姆接触是具有低阻、线性且双向对称 $I\\text{–}V$ 特性的金属–半导体接触；由于真实界面存在费米能级钉扎，现代芯片几乎都依靠在接触区重掺杂将势垒压缩至数纳米，使载流子通过量子隧穿自由进出半导体。",
+    "analogy": "如果把肖特基势垒比作一堵高墙，那么制造欧姆接触本来有两种思路：要么找一扇「没有墙」的门（理想无势垒接触），要么把墙刨薄到纸一样，让电子像幽灵一样直接「穿墙而过」（量子隧穿）。在硅和砷化镓中，费米能级钉扎让任何金属面前都竖着一堵 $0.6\\text{–}0.8\\text{ eV}$ 的高墙，因此工程师选择通过超高浓度掺杂把墙削薄到 $2\\text{–}3\\text{ nm}$。这个类比的失效之处在于：宏观穿墙并不存在，电子隧穿是纯粹的波动量子现象，其透射概率随势垒厚度与高度的平方根呈指数衰减，哪怕掺杂浓度少半个数量级，接触电阻也可能暴涨几个数量级。",
+    "principle": [
+     "任何半导体器件都必须通过金属互连与外部电路交换电流，这就要求电极接触的压降远小于器件有源区压降，且在正反两个方向上都呈现线性电阻特性——即欧姆接触（Ohmic Contact）。衡量其优劣的核心指标是比接触电阻率（Specific Contact Resistivity）$\\rho_c = (\\partial J / \\partial V)^{-1}|_{V=0}$（单位 $\\Omega\\cdot\\text{cm}^2$），理想值越小越好。",
+     "在没有费米能级钉扎的理想世界里，只要对n型半导体选用 $\\phi_m < \\phi_s$ 的低功函数金属（或对p型选用 $\\phi_m > \\phi_s$ 的高功函数金属），界面就会形成多数载流子积累层而非耗尽层，不存在势垒，天然成为欧姆接触。然而在硅、砷化镓等共价半导体中，强费米能级钉扎使绝大多数金属都会形成 $0.5\\text{–}0.8\\text{ eV}$ 的肖特基势垒，仅靠挑选金属极难消除势垒。",
+     "工业界通用的解决方案是「重掺杂隧穿接触」：在金属下方的半导体表层注入极高浓度杂质（$n^+$ 或 $p^+$，典型 $N_D \\gtrsim 10^{19}\\text{–}10^{20}\\text{ cm}^{-3}$），使耗尽区宽度 $W_d \\propto N_D^{-1/2}$ 急剧收缩到仅 $2\\text{–}5\\text{ nm}$。此时尽管势垒高度 $q\\phi_{Bn}$ 依然存在，电子却可以直接以量子隧穿方式双向穿过这一极薄的势垒，使整条 $I\\text{–}V$ 曲线在零偏附近化直且对称。在CMOS中，还常通过金属硅化物（如 TiSi$_2$、CoSi$_2$、NiSi）与硅反应，把界面推进到无损伤的洁净硅内部并微调势垒高度。",
+     "帕多瓦尼与斯特拉顿（Padovani & Stratton）引入特征隧穿能量 $E_{00} = \\frac{q\\hbar}{2}\\sqrt{\\frac{N_D}{m^* \\varepsilon_s}}$ 来定量划分三种输运机制：当 $k_B T \\gg E_{00}$（低掺杂）时，热电子发射（TE）主导，接触呈整流性且 $\\rho_c \\propto \\exp(q\\phi_{Bn}/k_B T)$ 极高；当 $k_B T \\sim E_{00}$（中高掺杂）时，电子先热激发到势垒较薄的中上部再隧穿，称为热电子–场发射（TFE）；当 $k_B T \\ll E_{00}$（简并重掺杂）时，纯场发射（FE，即直接隧穿）主导，在WKB近似下 $\\rho_c \\propto \\exp(q\\phi_{Bn}/E_{00}) = \\exp\\left(\\frac{2\\sqrt{m^*\\varepsilon_s}}{\\hbar}\\frac{\\phi_{Bn}}{\\sqrt{N_D}}\\right)$，且由于不再依赖热激发，其接触电阻对温度的依赖远弱于TE区。",
+     "在交互动画中把掺杂浓度 $N_D$ 从 $10^{16}$ 一路推到 $10^{20}\\text{ cm}^{-3}$ 时，你会看到最震撼的转变：界面势垒高度几乎不动，但势垒宽度从几百纳米骤缩至不足 $3\\text{ nm}$，电子波函数透射概率从几乎为零跃升到可观水平，$I\\text{–}V$ 曲线也从单向导通的指数弯折平滑演变为穿过原点的陡峭直线。"
+    ],
+    "equations": [
+     {
+      "name": "比接触电阻率与接触电阻",
+      "tex": "\\rho_c = \\left.\\left(\\frac{\\partial J}{\\partial V}\\right)^{-1}\\right|_{V=0}, \\quad R_c = \\frac{\\rho_c}{A_c}",
+      "meaning": "定义衡量欧姆接触质量的面积归一化参数 $\\rho_c$；$R_c = \\rho_c/A_c$ 在电流垂直均匀流过接触面积 $A_c$ 时成立（对平面横向接触，若接触长度大于传输长度 $L_T = \\sqrt{\\rho_c / R_{sh}}$，电流会集中在接触前缘发生电流拥挤）。",
+      "vars": [
+       [
+        "\\rho_c",
+        "比接触电阻率",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "J",
+        "通过界面的电流密度",
+        "\\text{A}\\cdot\\text{cm}^{-2}"
+       ],
+       [
+        "R_c",
+        "总接触电阻",
+        "\\Omega"
+       ],
+       [
+        "A_c",
+        "有效接触面积",
+        "\\text{cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "特征隧穿能量",
+      "tex": "E_{00} = \\frac{q\\hbar}{2}\\sqrt{\\frac{N_D}{m^* \\varepsilon_s}}",
+      "meaning": "表征耗尽区势垒量子隧穿难易程度的特征能量，通过 $E_{00}/(k_B T)$ 判别 TE（$\\ll 1$）、TFE（$\\sim 1$）与 FE（$\\gg 1$）输运区间。基于抛物线能带与完全耗尽近似，忽略了重掺杂引起的带隙变窄与势垒起伏。",
+      "vars": [
+       [
+        "E_{00}",
+        "特征隧穿能量",
+        "\\text{J}\\text{（常换算为 eV）}"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "m^*",
+        "垂直界面方向的隧穿有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "N_D",
+        "电离施主浓度",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "\\varepsilon_s",
+        "半导体介电常数",
+        "\\text{F}\\cdot\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "场发射（隧穿）比接触电阻率标度律",
+      "tex": "\\rho_c \\propto \\exp\\left(\\frac{q\\phi_{Bn}}{E_{00}}\\right) = \\exp\\left(\\frac{2\\sqrt{m^* \\varepsilon_s}}{\\hbar}\\frac{\\phi_{Bn}}{\\sqrt{N_D}}\\right)",
+      "meaning": "简并重掺杂（$E_{00} \\gg k_B T$）下WKB近似给出的隧穿接触电阻核心指数因子，说明同时降低势垒高度 $\\phi_{Bn}$ 与提高活性掺杂浓度 $N_D$ 对压低 $\\rho_c$ 具有指数级杠杆效应。",
+      "vars": [
+       [
+        "\\rho_c",
+        "比接触电阻率",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "\\phi_{Bn}",
+        "肖特基势垒高度",
+        "\\text{V}"
+       ],
+       [
+        "E_{00}",
+        "特征隧穿能量",
+        "\\text{J}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在重掺杂n型半导体中，费米能级接近导带底（$E_F \\approx E_C$），采用完全耗尽近似，耗尽区内的势垒分布为抛物线形 $U(x) = q\\phi_{Bn}\\left(1 - \\frac{x}{W_d}\\right)^2$（$0 \\le x \\le W_d$），其中耗尽区宽度 $W_d = \\sqrt{\\frac{2\\varepsilon_s \\phi_{Bn}}{q N_D}}$。",
+     "对能量处于费米能级（$E = 0$）的电子，利用一维WKB近似写出穿过整个耗尽势垒的量子隧穿透射概率：$T \\approx \\exp\\left(-2\\int_0^{W_d} \\sqrt{\\frac{2m^*}{\\hbar^2}\\,U(x)}\\,dx\\right)$。",
+     "将抛物线势能 $U(x)$ 代入被积函数，平方项恰好与根号抵消：$\\sqrt{U(x)} = \\sqrt{q\\phi_{Bn}}\\left(1 - \\frac{x}{W_d}\\right)$。",
+     "直接对 $x$ 从 $0$ 积到 $W_d$，得 $\\int_0^{W_d}\\left(1 - \\frac{x}{W_d}\\right)dx = \\frac{W_d}{2}$，因此指数变为 $2\\sqrt{\\frac{2m^* q\\phi_{Bn}}{\\hbar^2}} \\cdot \\frac{W_d}{2} = \\sqrt{\\frac{2m^* q\\phi_{Bn}}{\\hbar^2}}\\,W_d$。",
+     "把 $W_d = \\sqrt{\\frac{2\\varepsilon_s \\phi_{Bn}}{q N_D}}$ 代入并消去因子 $q$，得到隧穿指数为 $\\frac{2\\phi_{Bn}\\sqrt{m^*\\varepsilon_s}}{\\hbar\\sqrt{N_D}} = \\frac{q\\phi_{Bn}}{E_{00}}$，其中自然引出特征能量 $E_{00} = \\frac{q\\hbar}{2}\\sqrt{\\frac{N_D}{m^*\\varepsilon_s}}$。",
+     "由于零偏附近的净隧穿电流密度 $J \\propto T \\cdot V$，取导数倒数即得比接触电阻率的指数标度律 $\\rho_c = (\\partial J/\\partial V)^{-1}_{V=0} \\propto T^{-1} \\propto \\exp(q\\phi_{Bn}/E_{00})$。"
+    ],
+    "example": "对比 $T = 300\\text{ K}$ 下金属与 $\\langle 100\\rangle$ n型硅（$q\\phi_{Bn} = 0.65\\text{ eV}$，$\\varepsilon_r = 11.7$，隧穿有效质量 $m^* = 0.19\\,m_0$）接触在低掺杂与重掺杂下的表现。利用实用换算式 $E_{00} = 1.857\\times 10^{-11}\\sqrt{\\frac{N_D(\\text{cm}^{-3})}{(m^*/m_0)\\varepsilon_r}}\\text{ eV}$，先算 $\\sqrt{0.19 \\times 11.7} = 1.491$，得 $E_{00} = 1.245\\times 10^{-11}\\sqrt{N_D}\\text{ eV}$。（1）当 $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$ 时，$E_{00} = 1.25\\text{ meV} \\ll k_B T = 25.9\\text{ meV}$，处于纯热电子发射区，耗尽区宽约 $240\\text{ nm}$，表现为整流肖特基结；（2）当重掺杂至 $N_D = 1\\times 10^{20}\\text{ cm}^{-3}$ 时，$E_{00} = 124.5\\text{ meV} \\approx 4.8\\,k_B T$，进入场发射隧穿区！此时 $W_d = \\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times 0.65}{1.602\\times 10^{-19}\\times 10^{20}}} = 2.90\\times 10^{-7}\\text{ cm} = 2.90\\text{ nm}$，WKB隧穿指数 $q\\phi_{Bn}/E_{00} = 0.65/0.1245 = 5.22$，透射率 $T \\sim \\exp(-5.22) = 5.4\\times 10^{-3}$，比热电子因子 $\\exp(-0.65/0.02585) = 1.2\\times 10^{-11}$ 高出近 $9$ 个数量级。该工艺典型比接触电阻率 $\\rho_c \\approx 1\\times 10^{-7}\\ \\Omega\\cdot\\text{cm}^2$：对于 $1\\ \\mu\\text{m}\\times 1\\ \\mu\\text{m}$（$10^{-8}\\text{ cm}^2$）接触孔，接触电阻 $R_c = 10\\ \\Omega$；而缩小到先进节点 $50\\text{ nm}\\times 50\\text{ nm}$（$2.5\\times 10^{-11}\\text{ cm}^2$）时，$R_c$ 会飙升至 $4\\text{ k}\\Omega$，因此纳米级晶体管必须把 $\\rho_c$ 进一步压低至 $10^{-9}\\ \\Omega\\cdot\\text{cm}^2$ 量级。",
+    "numbers": "重掺杂欧姆接触区浓度 $N_D, N_A \\sim 10^{19}\\text{–}3\\times 10^{20}\\text{ cm}^{-3}$；耗尽势垒厚度 $W_d \\approx 1.5\\text{–}4\\text{ nm}$；常规硅化物接触 $\\rho_c \\sim 10^{-7}\\text{–}10^{-6}\\ \\Omega\\cdot\\text{cm}^2$，先进 FinFET/GAAFET 源漏接触要求 $\\rho_c \\lesssim 10^{-9}\\ \\Omega\\cdot\\text{cm}^2$。",
+    "history": "20世纪60年代，随着平面集成电路诞生，如何用同一套金属布线同时可靠接触硅片上的n区与p区成为关键瓶颈。帕多瓦尼与斯特拉顿（1966）及于（A. Y. C. Yu，1970）系统建立了重掺杂肖特基势垒的场发射/热电子–场发射隧穿理论，并由此确立了离子注入重掺杂叠加自对准硅化物（Salicide）的现代欧姆接触标准工艺。",
+    "applications": "几乎所有半导体器件的电极引出都依赖欧姆接触，包括先进CMOS的源漏硅化物接触、太阳能电池栅线电极、LED与激光器的p/n电极以及射频GaAs/GaN HEMT的合金化欧姆接触。",
+    "misconceptions": [
+     "误区：「欧姆接触意味着金属和半导体界面之间完全没有肖特基势垒。」纠正：绝大多数硅和砷化镓欧姆接触界面处仍存在 $0.5\\text{–}0.8\\text{ eV}$ 的势垒，它们呈现线性低阻特性是因为重掺杂把势垒压薄到数纳米，电子依靠量子隧穿轻松双向穿过。",
+     "误区：「既然掺杂浓度越高接触电阻越低，就可以把杂质浓度无限提高来获得零电阻。」纠正：半导体存在固溶度极限（如磷在硅中电激活上限约 $3\\text{–}5\\times 10^{20}\\text{ cm}^{-3}$），过量杂质会析出形成电中性团簇，反而降低迁移率并产生缺陷；先进节点因此还需结合降低势垒高度（偶极层、低势垒金属或外延SiGe/InGaAs）来突破瓶颈。",
+     "误区：「接触电阻只取决于界面电阻率，把接触金属长度做得很长就能无限降低总电阻。」纠正：对平面横向接触，电流会集中在靠近沟道一侧的传输长度 $L_T = \\sqrt{\\rho_c / R_{sh}}$ 范围内流入半导体；当接触长度 $L_c > 2 L_T$ 后，继续加长几乎不再降低总接触电阻。"
+    ],
+    "quiz": [
+     {
+      "q": "在硅芯片制造中，形成n型区欧姆接触最常用的工程方法是什么？",
+      "options": [
+       "在金属下方进行 $n^+$ 重掺杂（$N_D \\gtrsim 10^{19}\\text{–}10^{20}\\text{ cm}^{-3}$），使耗尽势垒缩至数纳米以便电子量子隧穿",
+       "将接触区改为本征硅以消除杂质散射",
+       "在金属与硅之间生长 $50\\text{ nm}$ 厚的热氧化层",
+       "刻意降低硅表面掺杂浓度以增大耗尽区宽度"
+      ],
+      "answer": 0,
+      "explain": "由于硅界面存在费米能级钉扎，难以靠选金属消除势垒；工业界通过 $n^+$ 重掺杂将势垒宽度压缩至 $2\\text{–}4\\text{ nm}$，使电子通过场发射隧穿实现低阻双向导通。"
+     },
+     {
+      "q": "根据场发射比接触电阻率标度律 $\\rho_c \\propto \\exp\\left(\\frac{2\\sqrt{m^*\\varepsilon_s}}{\\hbar}\\frac{\\phi_{Bn}}{\\sqrt{N_D}}\\right)$，下列哪项操作最能大幅降低 $\\rho_c$？",
+      "options": [
+       "同时降低肖特基势垒高度 $\\phi_{Bn}$ 并提高电激活掺杂浓度 $N_D$",
+       "保持 $N_D$ 不变，升高环境温度 $T$ 至 $400\\text{ K}$",
+       "选用隧穿有效质量 $m^*$ 更大的晶向",
+       "降低掺杂浓度 $N_D$ 以扩大耗尽区"
+      ],
+      "answer": 0,
+      "explain": "$\\rho_c$ 指数敏感地依赖于 $\\phi_{Bn}/\\sqrt{N_D}$：降低势垒高度 $\\phi_{Bn}$ 与提高电激活掺杂 $N_D$ 都会直接缩小WKB隧穿指数，从而使 $\\rho_c$ 呈数量级下降；而纯场发射区对温度变化不敏感。"
+     },
+     {
+      "q": "若一个先进晶体管源极接触孔面积从 $100\\text{ nm}\\times 100\\text{ nm}$ 缩小到 $25\\text{ nm}\\times 25\\text{ nm}$，为维持接触电阻 $R_c = \\rho_c/A_c$ 不上升，比接触电阻率 $\\rho_c$ 必须降低为原来的多少？",
+      "options": [
+       "$1/16$",
+       "$1/4$",
+       "$1/2$",
+       "保持不变"
+      ],
+      "answer": 0,
+      "explain": "边长缩至 $1/4$ 时接触面积 $A_c$ 缩至 $1/16$，为保持 $R_c = \\rho_c/A_c$ 不变，$\\rho_c$ 必须同步降至原来的 $1/16$，这正是先进制程中接触电阻成为主要寄生瓶颈的根源。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "An ohmic contact is a low-resistance, linear, symmetric metal–semiconductor junction; because Fermi-level pinning prevents barrier-free metals on most semiconductors, practical chips rely on heavy interface doping to thin the barrier to a few nanometers for quantum tunneling.",
+    "analogy": "If a Schottky barrier is a tall wall, there are two ways to let traffic flow freely: find a door with no wall at all (an ideal zero-barrier metal), or shave the wall paper-thin so electrons slip straight through it like ghosts (quantum tunneling). Because Fermi-level pinning keeps a $0.6\\text{–}0.8\\text{ eV}$ wall standing for almost any metal on Si or GaAs, chipmakers heavily dope the surface to thin the wall down to $2\\text{–}3\\text{ nm}$. The analogy fails because tunneling is purely wave-mechanical—its transmission decays exponentially with barrier thickness and the square root of barrier height—so losing even half a decade of active doping can send contact resistance soaring by orders of magnitude.",
+    "principle": [
+     "Every semiconductor device needs metal electrodes whose voltage drop is negligible compared to the active region and whose $I\\text{–}V$ curve is linear and symmetric in both polarities—an ohmic contact. Its figure of merit is the specific contact resistivity $\\rho_c = (\\partial J / \\partial V)^{-1}|_{V=0}$ (in $\\Omega\\cdot\\text{cm}^2$), which should be as small as possible.",
+     "In an ideal unpinned semiconductor, choosing a metal with $\\phi_m < \\phi_s$ on n-type (or $\\phi_m > \\phi_s$ on p-type) creates a majority-carrier accumulation layer with zero barrier and effortless ohmic conduction. In real covalent semiconductors such as Si and GaAs, strong Fermi-level pinning locks $q\\phi_{Bn}$ around $0.5\\text{–}0.8\\text{ eV}$ for almost every metal, making barrier-free selection impractical.",
+     "Modern fabrication solves this with a tunneling ohmic contact: heavily doping the surface layer beneath the metal ($n^+$ or $p^+$, $N_D \\gtrsim 10^{19}\\text{–}10^{20}\\text{ cm}^{-3}$) shrinks the depletion width $W_d \\propto N_D^{-1/2}$ to just $2\\text{–}5\\text{ nm}$. Even though $q\\phi_{Bn}$ remains tall, electrons readily tunnel bidirectionally through the razor-thin barrier, turning a rectifying diode into a linear resistor. In CMOS, reacting a metal with Si to form a silicide (TiSi$_2$, CoSi$_2$, NiSi) further consumes surface damage to create a clean, uniform interface.",
+     "Padovani and Stratton quantified the transition across transport regimes using the characteristic tunneling energy $E_{00} = \\frac{q\\hbar}{2}\\sqrt{\\frac{N_D}{m^*\\varepsilon_s}}$. For $k_B T \\gg E_{00}$ (low doping), thermionic emission (TE) dominates with rectifying behavior and high $\\rho_c \\propto \\exp(q\\phi_{Bn}/k_B T)$. For $k_B T \\sim E_{00}$, carriers thermally excite part-way up the barrier and tunnel through the narrower tip—thermionic-field emission (TFE). For $k_B T \\ll E_{00}$ (degenerate heavy doping), pure field emission (FE, direct tunneling) dominates; under the WKB approximation, $\\rho_c \\propto \\exp(q\\phi_{Bn}/E_{00}) = \\exp\\left(\\frac{2\\sqrt{m^*\\varepsilon_s}}{\\hbar}\\frac{\\phi_{Bn}}{\\sqrt{N_D}}\\right)$, with weak temperature sensitivity.",
+     "In the interactive simulation, cranking the doping slider $N_D$ from $10^{16}$ to $10^{20}\\text{ cm}^{-3}$ dramatically shows the mechanism: the barrier height barely moves, yet its width collapses from hundreds of nanometers to under $3\\text{ nm}$, the tunneling transmission surges, and the $I\\text{–}V$ plot morphs from an asymmetric diode knee into a steep straight line through the origin."
+    ],
+    "equations": [
+     {
+      "name": "Specific Contact Resistivity & Contact Resistance",
+      "tex": "\\rho_c = \\left.\\left(\\frac{\\partial J}{\\partial V}\\right)^{-1}\\right|_{V=0}, \\quad R_c = \\frac{\\rho_c}{A_c}",
+      "meaning": "Area-normalized figure of merit for an ohmic contact. $R_c = \\rho_c/A_c$ holds for uniform vertical current flow across contact area $A_c$; in planar lateral contacts longer than the transfer length $L_T = \\sqrt{\\rho_c / R_{sh}}$, current crowds near the leading edge.",
+      "vars": [
+       [
+        "\\rho_c",
+        "Specific contact resistivity",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "J",
+        "Interface current density",
+        "\\text{A}\\cdot\\text{cm}^{-2}"
+       ],
+       [
+        "R_c",
+        "Total contact resistance",
+        "\\Omega"
+       ],
+       [
+        "A_c",
+        "Effective contact area",
+        "\\text{cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Characteristic Tunneling Energy",
+      "tex": "E_{00} = \\frac{q\\hbar}{2}\\sqrt{\\frac{N_D}{m^* \\varepsilon_s}}",
+      "meaning": "Sets the tunneling scale compared against thermal energy $k_B T$: $E_{00} \\ll k_B T$ (TE), $E_{00} \\sim k_B T$ (TFE), and $E_{00} \\gg k_B T$ (FE). Assumes parabolic bands and the full-depletion approximation, neglecting heavy-doping bandgap narrowing and potential fluctuations.",
+      "vars": [
+       [
+        "E_{00}",
+        "Characteristic tunneling energy",
+        "\\text{J}\\text{ (often in eV)}"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "m^*",
+        "Tunneling effective mass normal to interface",
+        "\\text{kg}"
+       ],
+       [
+        "N_D",
+        "Ionized donor density",
+        "\\text{m}^{-3}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Semiconductor permittivity",
+        "\\text{F}\\cdot\\text{m}^{-1}"
+       ]
+      ]
+     },
+     {
+      "name": "Field-Emission Specific Contact Resistivity Scaling",
+      "tex": "\\rho_c \\propto \\exp\\left(\\frac{q\\phi_{Bn}}{E_{00}}\\right) = \\exp\\left(\\frac{2\\sqrt{m^* \\varepsilon_s}}{\\hbar}\\frac{\\phi_{Bn}}{\\sqrt{N_D}}\\right)",
+      "meaning": "WKB exponential scaling of tunneling contact resistivity in the degenerate field-emission regime ($E_{00} \\gg k_B T$), highlighting why lowering $\\phi_{Bn}$ and raising active doping $N_D$ are the two exponential levers for ultra-low $\\rho_c$.",
+      "vars": [
+       [
+        "\\rho_c",
+        "Specific contact resistivity",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "\\phi_{Bn}",
+        "Schottky barrier height",
+        "\\text{V}"
+       ],
+       [
+        "E_{00}",
+        "Characteristic tunneling energy",
+        "\\text{J}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In degenerately doped $n^+$ semiconductor ($E_F \\approx E_C$), the full-depletion approximation yields a parabolic barrier profile $U(x) = q\\phi_{Bn}\\left(1 - \\frac{x}{W_d}\\right)^2$ for $0 \\le x \\le W_d$, with $W_d = \\sqrt{\\frac{2\\varepsilon_s \\phi_{Bn}}{q N_D}}$.",
+     "For an electron at the Fermi level ($E = 0$), the 1D WKB tunneling transmission probability across the full barrier is $T \\approx \\exp\\left(-2\\int_0^{W_d} \\sqrt{\\frac{2m^*}{\\hbar^2}\\,U(x)}\\,dx\\right)$.",
+     "Substituting the parabolic $U(x)$ cleanly cancels the square root: $\\sqrt{U(x)} = \\sqrt{q\\phi_{Bn}}\\left(1 - \\frac{x}{W_d}\\right)$.",
+     "Integrating from $0$ to $W_d$ gives $\\int_0^{W_d}\\left(1 - \\frac{x}{W_d}\\right)dx = \\frac{W_d}{2}$, so the WKB exponent reduces to $2\\sqrt{\\frac{2m^* q\\phi_{Bn}}{\\hbar^2}}\\cdot\\frac{W_d}{2} = \\sqrt{\\frac{2m^* q\\phi_{Bn}}{\\hbar^2}}\\,W_d$.",
+     "Inserting $W_d = \\sqrt{\\frac{2\\varepsilon_s \\phi_{Bn}}{q N_D}}$ cancels $q$ and yields the dimensionless exponent $\\frac{2\\phi_{Bn}\\sqrt{m^*\\varepsilon_s}}{\\hbar\\sqrt{N_D}} = \\frac{q\\phi_{Bn}}{E_{00}}$, directly defining $E_{00} = \\frac{q\\hbar}{2}\\sqrt{\\frac{N_D}{m^*\\varepsilon_s}}$.",
+     "Near $V = 0$, net tunneling current scales linearly with bias and transmission ($J \\propto T \\cdot V$), so $\\rho_c = (\\partial J/\\partial V)^{-1}_{V=0} \\propto T^{-1} \\propto \\exp(q\\phi_{Bn}/E_{00})$."
+    ],
+    "example": "Compare low-doped and heavily doped contacts to $\\langle 100\\rangle$ n-Si at $T = 300\\text{ K}$ ($q\\phi_{Bn} = 0.65\\text{ eV}$, $\\varepsilon_r = 11.7$, tunneling mass $m^* = 0.19\\,m_0$). Using $E_{00} = 1.857\\times 10^{-11}\\sqrt{\\frac{N_D(\\text{cm}^{-3})}{(m^*/m_0)\\varepsilon_r}}\\text{ eV}$ with $\\sqrt{0.19 \\times 11.7} = 1.491$, we get $E_{00} = 1.245\\times 10^{-11}\\sqrt{N_D}\\text{ eV}$. (1) At $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$, $E_{00} = 1.25\\text{ meV} \\ll k_B T = 25.9\\text{ meV}$: pure thermionic emission over a $\\sim 240\\text{ nm}$ barrier (rectifying Schottky diode). (2) At $N_D = 1\\times 10^{20}\\text{ cm}^{-3}$, $E_{00} = 124.5\\text{ meV} \\approx 4.8\\,k_B T$, placing transport firmly in field emission. The depletion width collapses to $W_d = \\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times 0.65}{1.602\\times 10^{-19}\\times 10^{20}}} = 2.90\\text{ nm}$, giving $q\\phi_{Bn}/E_{00} = 0.65/0.1245 = 5.22$ and tunneling probability $T \\sim \\exp(-5.22) = 5.4\\times 10^{-3}$—nearly $9$ orders of magnitude above the thermionic factor $\\exp(-0.65/0.02585) = 1.2\\times 10^{-11}$. With a typical $\\rho_c \\approx 1\\times 10^{-7}\\ \\Omega\\cdot\\text{cm}^2$, a $1\\ \\mu\\text{m}\\times 1\\ \\mu\\text{m}$ ($10^{-8}\\text{ cm}^2$) contact has $R_c = 10\\ \\Omega$, whereas a scaled $50\\text{ nm}\\times 50\\text{ nm}$ ($2.5\\times 10^{-11}\\text{ cm}^2$) contact would suffer $R_c = 4\\text{ k}\\Omega$, illustrating why leading-edge CMOS targets $\\rho_c \\lesssim 10^{-9}\\ \\Omega\\cdot\\text{cm}^2$.",
+    "numbers": "Heavy contact doping $N_D, N_A \\sim 10^{19}\\text{–}3\\times 10^{20}\\text{ cm}^{-3}$; tunneling barrier width $W_d \\approx 1.5\\text{–}4\\text{ nm}$; conventional silicide $\\rho_c \\sim 10^{-7}\\text{–}10^{-6}\\ \\Omega\\cdot\\text{cm}^2$; advanced FinFET/GAAFET target $\\rho_c \\lesssim 10^{-9}\\ \\Omega\\cdot\\text{cm}^2$.",
+    "history": "As planar integrated circuits emerged in the 1960s, forming reliable low-resistance contacts to both n- and p-type regions with a single metallization became critical. Padovani and Stratton (1966) and A. Y. C. Yu (1970) established the field- and thermionic-field-emission models of heavily doped contacts, underpinning the modern ion-implanted $n^+/p^+$ plus self-aligned silicide (salicide) process.",
+    "applications": "Essential to virtually every semiconductor device—including source/drain silicide contacts in nanoscale CMOS, front-grid metallization on solar cells, electrodes on LEDs and diode lasers, and alloyed contacts on RF GaAs/GaN HEMTs.",
+    "misconceptions": [
+     "Misconception: 'An ohmic contact has zero Schottky barrier at the interface.' Correction: Most Si and GaAs ohmic contacts still carry a $0.5\\text{–}0.8\\text{ eV}$ barrier; they behave linearly because heavy doping thins the barrier to a few nanometers so electrons tunnel freely in both directions.",
+     "Misconception: 'You can keep raising doping indefinitely to push contact resistance to zero.' Correction: Dopants hit solid-solubility and electrical-activation limits (e.g., $\\sim 3\\text{–}5\\times 10^{20}\\text{ cm}^{-3}$ for P in Si), beyond which precipitates degrade mobility; advanced nodes must also reduce $\\phi_{Bn}$ using dipole layers or narrow-gap epitaxial stressors.",
+     "Misconception: 'Making a planar contact strip longer always lowers its total resistance proportionally.' Correction: Lateral current crowds into the leading edge within the transfer length $L_T = \\sqrt{\\rho_c / R_{sh}}$; once contact length $L_c > 2 L_T$, extra length contributes almost no reduction in resistance."
+    ],
+    "quiz": [
+     {
+      "q": "What is the standard industrial method for making an ohmic contact to n-type silicon?",
+      "options": [
+       "Heavily dope the surface $n^+$ ($N_D \\gtrsim 10^{19}\\text{–}10^{20}\\text{ cm}^{-3}$) beneath the metal so the depletion barrier thins to a few nanometers for tunneling",
+       "Use intrinsic silicon at the interface to eliminate impurity scattering",
+       "Grow a $50\\text{ nm}$ thermal oxide layer between the metal and silicon",
+       "Lightly dope the contact region to widen the depletion layer"
+      ],
+      "answer": 0,
+      "explain": "Because Fermi-level pinning prevents barrier-free metals on Si, industry heavily dopes the contact surface to compress $W_d$ to $2\\text{–}4\\text{ nm}$, enabling low-resistance bidirectional field-emission tunneling."
+     },
+     {
+      "q": "From the field-emission scaling law $\\rho_c \\propto \\exp\\left(\\frac{2\\sqrt{m^*\\varepsilon_s}}{\\hbar}\\frac{\\phi_{Bn}}{\\sqrt{N_D}}\\right)$, which change most strongly lowers $\\rho_c$?",
+      "options": [
+       "Simultaneously reducing the barrier height $\\phi_{Bn}$ and increasing active doping $N_D$",
+       "Raising temperature to $400\\text{ K}$ at fixed $N_D$",
+       "Choosing a crystal orientation with a larger tunneling mass $m^*$",
+       "Lowering $N_D$ to widen the depletion region"
+      ],
+      "answer": 0,
+      "explain": "$\\rho_c$ depends exponentially on $\\phi_{Bn}/\\sqrt{N_D}$, so lowering $\\phi_{Bn}$ and raising active $N_D$ rapidly shrink the WKB tunneling exponent, whereas pure field emission is weakly sensitive to temperature."
+     },
+     {
+      "q": "If a transistor contact hole shrinks from $100\\text{ nm}\\times 100\\text{ nm}$ to $25\\text{ nm}\\times 25\\text{ nm}$, how must $\\rho_c$ change to keep contact resistance $R_c = \\rho_c/A_c$ constant?",
+      "options": [
+       "Decrease by a factor of $16$",
+       "Decrease by a factor of $4$",
+       "Decrease by a factor of $2$",
+       "Stay unchanged"
+      ],
+      "answer": 0,
+      "explain": "Shrinking each side by $4\\times$ cuts contact area $A_c$ by $16\\times$, so $\\rho_c$ must also drop by $16\\times$ to avoid rising parasitic resistance—a central bottleneck in advanced CMOS scaling."
+     }
+    ]
+   }
+  },
+  "heterojunction": {
+   "zh": {
+    "summary": "异质结是由两种不同禁带宽度和电子亲和势的半导体构成的单晶结，界面处的导带与价带不连续台阶（能带偏移 $\\Delta E_C, \\Delta E_V$）赋予了工程师分别精准调控电子与空穴势垒的「能带工程」自由度。",
+    "analogy": "同质PN结就像把同一条河流的上游与下游用闸门隔开，两岸堤高相同；而异质结则是把海拔与河床深度都不同的两条河直接拼在一起，交界处自然出现「台阶瀑布」——既可能把鱼（电子）和虾（空穴）同时困在低洼水潭（I型量子阱）里，也可能让鱼游向一边、虾滑向另一边（II型分离）。这个类比的局限在于：真实异质结不仅要求「拼接」，更受晶格常数匹配与应变制约（晶格失配过大时会产生大量位错缺陷），而且界面原子成键重构形成的微观偶极层会使实际台阶高度明显偏离简单的电子亲和势相减。",
+    "principle": [
+     "将两种化学成分不同、禁带宽度分别为 $E_{g1}$ 和 $E_{g2}$、电子亲和势分别为 $q\\chi_1$ 和 $q\\chi_2$ 的半导体外延生长成单一晶格（如晶格高度匹配的 $\\text{Al}_x\\text{Ga}_{1-x}\\text{As}/\\text{GaAs}$ 或相干应变的 $\\text{SiGe}/\\text{Si}$），就形成异质结（Heterojunction）。由于两种材料在界面处的导带底和价带顶能量不同，即使在热平衡下，能带也不再平滑连续，而是在冶金结处出现突变的导带偏移 $\\Delta E_C$ 与价带偏移 $\\Delta E_V$。",
+     "预测能带偏移最经典的起点是安德森（Anderson，1962）电子亲和势定则：假设突变界面不存在界面偶极层，令两侧真空能级 $E_{\\text{vac}}$ 连续对齐，则（设材料2为宽禁带 $E_{g2} > E_{g1}$）导带偏移 $\\Delta E_C = q(\\chi_1 - \\chi_2)$，价带偏移 $\\Delta E_V = (E_{g2} - E_{g1}) - \\Delta E_C$，满足 $\\Delta E_C + \\Delta E_V = \\Delta E_g$。根据两侧导带底与价带顶的相对位置，异质结分为三类：I型（跨越型，Straddling，如 $\\text{AlGaAs/GaAs}$、$\\text{InGaN/GaN}$），窄禁带完全落入宽禁带内部，可同时限域电子与空穴；II型（交错型，Staggered，如 $\\text{InP/AlInAs}$），电子与空穴分别被束缚在界面两侧；III型（破缺型，Broken-gap，如 $\\text{InAs/GaSb}$），一侧导带底甚至低于另一侧价带顶，可直接发生带间隧穿。",
+     "在静电平衡分析中（突变结、完全耗尽近似、忽略界面电荷），两侧耗尽电荷仍满足电中性 $N_1 x_1 = N_2 x_2$，但因两种材料介电常数 $\\varepsilon_1 \\neq \\varepsilon_2$，界面处必须满足电位移矢量连续 $\\varepsilon_1 \\mathcal{E}_1(0^-) = \\varepsilon_2 \\mathcal{E}_2(0^+)$，电场在界面处发生跳变。由此推出内建电势在两侧的分配比例为 $V_{bi1}/V_{bi2} = (\\varepsilon_2 N_2)/(\\varepsilon_1 N_1)$。更重要的是，导带台阶 $\\Delta E_C$ 与能带弯曲叠加，常在宽禁带侧形成「尖峰（spike）」，在窄禁带侧形成三角形量子阱「凹槽（notch）」：在调制掺杂 $\\text{AlGaAs/GaAs}$ 中，电子从宽禁带施主落入未掺杂的窄禁带凹槽，形成与电离杂质空间分离的高迁移率二维电子气（2DEG）；而在异质结双极晶体管（HBT）中，价带偏移 $\\Delta E_V$ 专门阻挡基区空穴向发射区反向注入，使电流增益呈 $\\exp(\\Delta E_V/k_B T)$ 倍飙升。",
+     "必须明确安德森定则的局限：它忽略了界面原子重新成键产生的界面偶极矩以及晶格失配应变引起的形变势。例如在 $\\text{Al}_{0.3}\\text{Ga}_{0.7}\\text{As}/\\text{GaAs}$ 中，安德森定则预言 $\\Delta E_C : \\Delta E_V \\approx 85:15$，而大量光谱与电容实验表明实际比例约为 $65:35$（$\\Delta E_C \\approx 0.25\\text{ eV}$，$\\Delta E_V \\approx 0.13\\text{ eV}$）。因此工程设计通常以实测偏移或第一性原理分支点理论为准。",
+     "拨动交互动画中的组分/亲和势、掺杂浓度与外加偏压旋钮时，你可以亲眼看到能带对准在I型、II型与III型之间切换；观察导带界面处的尖峰与三角形凹槽如何随掺杂和偏压加深或拉平；并验证电压降与耗尽区宽度如何按 $\\varepsilon_2 N_2 / (\\varepsilon_1 N_1)$ 在异质两侧重新分配。"
+    ],
+    "equations": [
+     {
+      "name": "安德森电子亲和势定则",
+      "tex": "\\Delta E_C = q(\\chi_1 - \\chi_2), \\quad \\Delta E_V = (E_{g2} - E_{g1}) - \\Delta E_C",
+      "meaning": "理想无界面偶极突变异质结的导带与价带不连续量（设 $E_{g2} > E_{g1}$，对I型结两者均为正且 $\\Delta E_C + \\Delta E_V = \\Delta E_g$）。忽略了界面化学偶极与应变效应，实际精密设计需以实验偏移值为准。",
+      "vars": [
+       [
+        "\\Delta E_C",
+        "导带偏移（$E_{C2} - E_{C1}$）",
+        "\\text{eV}"
+       ],
+       [
+        "\\Delta E_V",
+        "价带偏移（$E_{V1} - E_{V2}$）",
+        "\\text{eV}"
+       ],
+       [
+        "q\\chi_1, q\\chi_2",
+        "两侧半导体的电子亲和势",
+        "\\text{eV}"
+       ],
+       [
+        "E_{g1}, E_{g2}",
+        "两侧半导体的禁带宽度",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "异质结内建电势（宽禁带N / 窄禁带p）",
+      "tex": "q V_{bi} = E_{g1} + \\Delta E_C - (E_{C2} - E_{F2}) - (E_{F1} - E_{V1})",
+      "meaning": "由热平衡费米能级对齐导出的总内建能带弯曲，等价于两侧功函数差 $q(\\phi_{s1} - \\phi_{s2})$。适用于非简并突变异质结（简并时须用费米–狄拉克积分修正 $E_C - E_F$）。",
+      "vars": [
+       [
+        "V_{bi}",
+        "总内建电势",
+        "\\text{V}"
+       ],
+       [
+        "E_{C2}-E_{F2}",
+        "宽禁带N侧导带底到费米能级距离",
+        "\\text{eV}"
+       ],
+       [
+        "E_{F1}-E_{V1}",
+        "窄禁带p侧费米能级到价带顶距离",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "异质结耗尽电势与宽度分配",
+      "tex": "\\frac{V_{bi1}}{V_{bi2}} = \\frac{\\varepsilon_2 N_2}{\\varepsilon_1 N_1}, \\quad x_1 = \\sqrt{\\frac{2\\varepsilon_1 \\varepsilon_2 N_2 (V_{bi}-V_A)}{q N_1 (\\varepsilon_1 N_1 + \\varepsilon_2 N_2)}}",
+      "meaning": "由泊松方程、电中性 $N_1 x_1 = N_2 x_2$ 与界面电位移连续 $\\varepsilon_1 \\mathcal{E}_1 = \\varepsilon_2 \\mathcal{E}_2$ 导出（$x_2$ 只需互换下标 $1,2$）。成立前提：突变结、完全耗尽近似、界面无固定电荷。",
+      "vars": [
+       [
+        "V_{bi1}, V_{bi2}",
+        "两侧分担的内建电势",
+        "\\text{V}"
+       ],
+       [
+        "\\varepsilon_1, \\varepsilon_2",
+        "两侧半导体介电常数",
+        "\\text{F}\\cdot\\text{cm}^{-1}"
+       ],
+       [
+        "N_1, N_2",
+        "两侧净掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "x_1",
+        "材料1侧耗尽区宽度",
+        "\\text{cm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在未接触的平带状态下，令两种半导体的真空能级处于同一高度；比较导带底与价带顶能量，直接写出安德森能带偏移 $\\Delta E_C = E_{C2} - E_{C1} = q(\\chi_1 - \\chi_2)$ 与 $\\Delta E_V = E_{V1} - E_{V2} = (E_{g2} - E_{g1}) - \\Delta E_C$。",
+     "接触达到热平衡后两侧费米能级对齐，总内建能带弯曲等于初始费米能级差：对宽禁带N（材料2）与窄禁带p（材料1）结，$qV_{bi} = E_{g1} + \\Delta E_C - k_B T\\ln(N_{C2}/N_D) - k_B T\\ln(N_{V1}/N_A)$。",
+     "在完全耗尽近似下，设无界面电荷，由整体电中性得 $N_1 x_1 = N_2 x_2$。",
+     "分别对两侧求解一维泊松方程，界面两侧最大电场为 $\\mathcal{E}_1 = \\frac{q N_1 x_1}{\\varepsilon_1}$、$\\mathcal{E}_2 = \\frac{q N_2 x_2}{\\varepsilon_2}$，自动满足电位移连续 $\\varepsilon_1 \\mathcal{E}_1 = \\varepsilon_2 \\mathcal{E}_2$。",
+     "两侧分担的电势降分别为 $V_{bi1} = \\frac{1}{2}\\mathcal{E}_1 x_1 = \\frac{q N_1 x_1^2}{2\\varepsilon_1}$ 与 $V_{bi2} = \\frac{q N_2 x_2^2}{2\\varepsilon_2}$；两式相除并代入 $x_1/x_2 = N_2/N_1$，立即得到 $\\frac{V_{bi1}}{V_{bi2}} = \\frac{\\varepsilon_2 N_2}{\\varepsilon_1 N_1}$。",
+     "结合 $V_{bi1} + V_{bi2} = V_{bi} - V_A$，解出 $V_{bi1} = \\frac{\\varepsilon_2 N_2}{\\varepsilon_1 N_1 + \\varepsilon_2 N_2}(V_{bi} - V_A)$，代回即得 $x_1 = \\sqrt{\\frac{2\\varepsilon_1\\varepsilon_2 N_2 (V_{bi}-V_A)}{q N_1(\\varepsilon_1 N_1 + \\varepsilon_2 N_2)}}$。"
+    ],
+    "example": "分析 $300\\text{ K}$ 下的 $\\text{N-Al}_{0.3}\\text{Ga}_{0.7}\\text{As} / \\text{p-GaAs}$ 突变I型异质结。已知窄禁带 p-GaAs（材料1）：$E_{g1} = 1.42\\text{ eV}$，$\\varepsilon_{r1} = 12.9$，$N_A = 1\\times 10^{17}\\text{ cm}^{-3}$，$N_{V1} = 9.0\\times 10^{18}\\text{ cm}^{-3}$；宽禁带 $\\text{N-Al}_{0.3}\\text{Ga}_{0.7}\\text{As}$（材料2）：$E_{g2} = 1.80\\text{ eV}$，$\\varepsilon_{r2} = 12.0$，$N_D = 5\\times 10^{16}\\text{ cm}^{-3}$，$N_{C2} = 7.0\\times 10^{17}\\text{ cm}^{-3}$。采用公认实验偏移 $\\Delta E_C = 0.25\\text{ eV}$、$\\Delta E_V = 0.13\\text{ eV}$（注：理想安德森定则取 $\\chi_1=4.07\\text{ V}, \\chi_2=3.74\\text{ V}$ 会给出 $\\Delta E_C = 0.33\\text{ eV}$）。先算两侧费米距离：$E_{F1}-E_{V1} = 0.02585\\ln(90) = 0.116\\text{ eV}$，$E_{C2}-E_{F2} = 0.02585\\ln(14) = 0.068\\text{ eV}$。故总内建电势 $qV_{bi} = 1.42 + 0.25 - 0.068 - 0.116 = 1.486\\text{ eV}$（$V_{bi} \\approx 1.49\\text{ V}$）。电势分配比 $V_{bi1}/V_{bi2} = (12.0 \\times 5\\times 10^{16})/(12.9 \\times 1\\times 10^{17}) = 0.465$，因此较轻掺杂的 AlGaAs 侧承担 $V_{bi2} = 1.486/1.465 = 1.01\\text{ V}$，GaAs 侧承担 $V_{bi1} = 0.47\\text{ V}$。零偏耗尽区宽度 $x_2 = \\sqrt{\\frac{2\\times 12.0\\times 8.854\\times 10^{-14}\\times 1.014}{1.602\\times 10^{-19}\\times 5\\times 10^{16}}} = 164\\text{ nm}$，$x_1 = (N_D/N_A)x_2 = 82\\text{ nm}$。此外，这 $0.13\\text{ eV}$ 的价带台阶在 HBT 中可将基区空穴向发射区的无用反注入压低 $\\exp(0.13/0.02585) \\approx 153$ 倍！",
+    "numbers": "常见异质结偏移：$\\text{Al}_{0.3}\\text{Ga}_{0.7}\\text{As/GaAs}$（I型）：$\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.13\\text{ eV}$；$\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As/InP}$（I型）：$\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.35\\text{ eV}$；$\\text{InAs/GaSb}$（III型）：$E_V(\\text{GaSb}) - E_C(\\text{InAs}) \\approx 0.15\\text{ eV}$；晶格失配一般需控制在 $\\lesssim 1\\%$ 以内以维持高质量外延。",
+    "history": "1957年赫伯特·克勒默（Herbert Kroemer）提出宽禁带发射区异质结晶体管理念，1963年他与若列斯·阿尔费罗夫（Zhores Alferov）分别独立提出双异质结半导体激光器构想，实现了室温连续激射；两人因开拓异质结构半导体物理与器件共同荣获2000年诺贝尔物理学奖。1962年安德森（R. L. Anderson）给出了首个异质结能带对准模型，奠定了「能带工程」的教科书起点。",
+    "applications": "异质结是现代光电子与高速微电子的基石，驱动着量子阱激光器（光纤通信）、高亮蓝光/白光 InGaN LED、射频基站与雷达用的 GaAs/GaN HEMT、高速手机功放 SiGe/InGaP HBT，以及高效多结太阳电池。",
+    "misconceptions": [
+     "误区：「安德森电子亲和势定则能精确预测所有异质结的 $\\Delta E_C$ 和 $\\Delta E_V$。」纠正：安德森定则忽略了真实界面处的电荷转移偶极与晶格应变，误差常达 $0.1\\text{–}0.3\\text{ eV}$（如 AlGaAs/GaAs），它是最重要的定性物理起点，但定量器件仿真必须采用实测偏移值。",
+     "误区：「异质结界面处电场 $\\mathcal{E}$ 一定像同质PN结那样是连续的。」纠正：在无界面电荷的理想异质结中，连续的是电位移矢量 $D = \\varepsilon \\mathcal{E}$ 而非电场 $\\mathcal{E}$；只要两侧介电常数 $\\varepsilon_1 \\neq \\varepsilon_2$，电场就会在冶金结处发生 $\\mathcal{E}_1/\\mathcal{E}_2 = \\varepsilon_2/\\varepsilon_1$ 的跳变。",
+     "误区：「只要把任意两种半导体贴在一起就能做成高性能异质结。」纠正：若两种晶体晶格常数失配过大且外延厚度超过临界厚度，界面会产生高密度失配位错，成为强烈的非辐射复合中心和漏电通道，彻底破坏激光器或晶体管性能。"
+    ],
+    "quiz": [
+     {
+      "q": "在量子阱发光二极管（LED）与半导体激光器中，为了将注入的电子和空穴同时高效束缚在同一有源层内复合发光，应优先选择哪类异质结能带对准？",
+      "options": [
+       "I型（跨越型，Straddling）",
+       "II型（交错型，Staggered）",
+       "III型（破缺型，Broken-gap）",
+       "金属–半导体欧姆接触"
+      ],
+      "answer": 0,
+      "explain": "I型异质结中窄禁带材料的导带底更低、价带顶更高，能同时为电子和空穴提供势阱，大幅提高载流子波函数交叠与辐射复合效率。"
+     },
+     {
+      "q": "在无界面电荷的突变异质结中，若材料1的介电常数 $\\varepsilon_1$ 小于材料2的 $\\varepsilon_2$，则在界面 $x = 0$ 处电场大小满足什么关系？",
+      "options": [
+       "$\\mathcal{E}_1 > \\mathcal{E}_2$，因为电位移矢量 $\\varepsilon_1 \\mathcal{E}_1 = \\varepsilon_2 \\mathcal{E}_2$ 连续",
+       "$\\mathcal{E}_1 < \\mathcal{E}_2$，因为介电常数大的一侧电场更强",
+       "$\\mathcal{E}_1 = \\mathcal{E}_2$，因为高斯定理要求电场处处连续",
+       "两侧电场方向必然相反"
+      ],
+      "answer": 0,
+      "explain": "无界面面电荷时，电磁学边界条件要求法向电位移矢量连续 $D_1 = D_2$，即 $\\varepsilon_1 \\mathcal{E}_1 = \\varepsilon_2 \\mathcal{E}_2$，因此介电常数较小的材料1一侧电场更大。"
+     },
+     {
+      "q": "宽禁带发射区异质结双极晶体管（Npn HBT）利用界面价带偏移 $\\Delta E_V$ 大幅提高发射极注入效率，其核心机制是什么？",
+      "options": [
+       "$\\Delta E_V$ 额外提高了基区空穴向发射区反向注入的势垒，同时不增加发射区电子注入基区的势垒",
+       "使基区掺杂浓度被迫降到极低水平",
+       "消除了集电结的耗尽区宽度",
+       "让电子和空穴都无需跨越任何势垒"
+      ],
+      "answer": 0,
+      "explain": "在宽禁带N发射区/窄禁带p基区HBT中，空穴反注入势垒比电子正注入势垒高出 $\\Delta E_g$（即使消除导带尖峰后仍高出 $\\Delta E_V$），按 $\\exp(\\Delta E_V/k_B T)$ 抑制无用空穴反注入，从而允许基区重掺杂以降低基区电阻而仍保持高增益。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A heterojunction joins two chemically distinct single-crystal semiconductors with different bandgaps and electron affinities, producing abrupt conduction- and valence-band offsets ($\\Delta E_C, \\Delta E_V$) that let engineers tailor electron and hole barriers independently.",
+    "analogy": "A homojunction PN diode is like placing a sluice gate across one river with identical banks on both sides; a heterojunction splices together two rivers at different elevations and riverbed depths, creating built-in waterfalls at the seam—either trapping both fish (electrons) and crabs (holes) in a single deep pool (Type-I quantum well) or separating them onto opposite sides (Type-II). The analogy breaks down because real crystals must maintain coherent atomic registry (excessive lattice mismatch spawns performance-killing misfit dislocations), and interfacial chemical bond dipoles shift actual band offsets away from a simple subtraction of bulk electron affinities.",
+    "principle": [
+     "Growing two different single-crystal semiconductors epitaxially on top of one another—lattice-matched (such as $\\text{Al}_x\\text{Ga}_{1-x}\\text{As}/\\text{GaAs}$ or $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As}/\\text{InP}$) or coherently strained (such as $\\text{SiGe}/\\text{Si}$)—forms a heterojunction. Because their bandgaps ($E_{g1}, E_{g2}$) and electron affinities ($q\\chi_1, q\\chi_2$) differ, the conduction and valence bands exhibit abrupt discontinuities $\\Delta E_C$ and $\\Delta E_V$ right at the metallurgical interface even in thermal equilibrium.",
+     "The textbook starting point for predicting these offsets is Anderson's electron affinity rule (1962): assuming an abrupt, dipole-free interface where the vacuum level $E_{\\text{vac}}$ stays continuous, the offsets (taking material 2 as wider gap, $E_{g2} > E_{g1}$) are $\\Delta E_C = q(\\chi_1 - \\chi_2)$ and $\\Delta E_V = (E_{g2} - E_{g1}) - \\Delta E_C$, so $\\Delta E_C + \\Delta E_V = \\Delta E_g$. Band lineups fall into three archetypes: Type I (straddling, e.g., $\\text{AlGaAs/GaAs}$, $\\text{InGaN/GaN}$), where the narrow gap sits entirely inside the wide gap to confine both electrons and holes together; Type II (staggered, e.g., $\\text{InP/AlInAs}$), which spatially separates electrons and holes across the junction; and Type III (broken-gap, e.g., $\\text{InAs/GaSb}$), where one conduction band lies below the other's valence band, enabling direct band-to-band tunneling.",
+     "In electrostatics (abrupt junction, full-depletion approximation, zero interface charge), charge neutrality still enforces $N_1 x_1 = N_2 x_2$, but unequal permittivities ($\\varepsilon_1 \\neq \\varepsilon_2$) mean electric displacement $D = \\varepsilon\\mathcal{E}$—not $\\mathcal{E}$ itself—is continuous across the interface, partitioning the built-in potential as $V_{bi1}/V_{bi2} = (\\varepsilon_2 N_2)/(\\varepsilon_1 N_1)$. Combining the abrupt offset $\\Delta E_C$ with smooth band bending creates a 'spike' on the wide-gap side and a triangular 'notch' on the narrow-gap side: in modulation-doped $\\text{AlGaAs/GaAs}$, electrons spill from doped AlGaAs into the undoped GaAs notch to form a high-mobility two-dimensional electron gas (2DEG) separated from ionized donors. In heterojunction bipolar transistors (HBTs), the valence-band offset $\\Delta E_V$ selectively blocks hole back-injection from base to emitter by $\\exp(\\Delta E_V / k_B T)$.",
+     "Anderson's rule is an idealized approximation that neglects interfacial bond dipoles and strain-induced deformation potentials. For $\\text{Al}_{0.3}\\text{Ga}_{0.7}\\text{As}/\\text{GaAs}$, Anderson's rule predicts a $\\Delta E_C : \\Delta E_V \\approx 85:15$ split, whereas experiments establish $\\approx 65:35$ ($\\Delta E_C \\approx 0.25\\text{ eV}$, $\\Delta E_V \\approx 0.13\\text{ eV}$). Real device modeling therefore relies on measured offsets or first-principles branch-point alignment.",
+     "Adjusting the interactive controls for alloy composition/affinity, doping, and applied bias lets you watch the lineup transition among Type I, II, and III, see the conduction-band spike and 2DEG notch sharpen or flatten under bias, and observe how depletion voltage and width redistribute according to $\\varepsilon_2 N_2 / (\\varepsilon_1 N_1)$."
+    ],
+    "equations": [
+     {
+      "name": "Anderson's Electron Affinity Rule",
+      "tex": "\\Delta E_C = q(\\chi_1 - \\chi_2), \\quad \\Delta E_V = (E_{g2} - E_{g1}) - \\Delta E_C",
+      "meaning": "Ideal abrupt, dipole-free conduction- and valence-band offsets (taking $E_{g2} > E_{g1}$; both are positive for Type I with $\\Delta E_C + \\Delta E_V = \\Delta E_g$). Neglects interfacial dipoles and strain; treat as a qualitative baseline and use measured offsets for precision design.",
+      "vars": [
+       [
+        "\\Delta E_C",
+        "Conduction-band offset ($E_{C2} - E_{C1}$)",
+        "\\text{eV}"
+       ],
+       [
+        "\\Delta E_V",
+        "Valence-band offset ($E_{V1} - E_{V2}$)",
+        "\\text{eV}"
+       ],
+       [
+        "q\\chi_1, q\\chi_2",
+        "Electron affinities of materials 1 and 2",
+        "\\text{eV}"
+       ],
+       [
+        "E_{g1}, E_{g2}",
+        "Bandgaps of materials 1 and 2",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Built-in Potential (Wide-Gap N / Narrow-Gap p)",
+      "tex": "q V_{bi} = E_{g1} + \\Delta E_C - (E_{C2} - E_{F2}) - (E_{F1} - E_{V1})",
+      "meaning": "Total equilibrium band bending required to align Fermi levels across an anisotype heterojunction (equivalent to work-function difference $q(\\phi_{s1} - \\phi_{s2})$). Valid for non-degenerate abrupt junctions; degenerate doping requires Fermi–Dirac statistics.",
+      "vars": [
+       [
+        "V_{bi}",
+        "Total built-in potential",
+        "\\text{V}"
+       ],
+       [
+        "E_{C2}-E_{F2}",
+        "Conduction-band to Fermi-level spacing in wide-gap N side",
+        "\\text{eV}"
+       ],
+       [
+        "E_{F1}-E_{V1}",
+        "Fermi-level to valence-band spacing in narrow-gap p side",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Depletion Voltage & Width Partition",
+      "tex": "\\frac{V_{bi1}}{V_{bi2}} = \\frac{\\varepsilon_2 N_2}{\\varepsilon_1 N_1}, \\quad x_1 = \\sqrt{\\frac{2\\varepsilon_1 \\varepsilon_2 N_2 (V_{bi}-V_A)}{q N_1 (\\varepsilon_1 N_1 + \\varepsilon_2 N_2)}}",
+      "meaning": "Follows from Poisson's equation, charge neutrality $N_1 x_1 = N_2 x_2$, and continuous electric displacement $\\varepsilon_1\\mathcal{E}_1 = \\varepsilon_2\\mathcal{E}_2$ (swap indices $1,2$ for $x_2$). Assumes an abrupt, trap-free interface and full depletion.",
+      "vars": [
+       [
+        "V_{bi1}, V_{bi2}",
+        "Built-in potential dropped in materials 1 and 2",
+        "\\text{V}"
+       ],
+       [
+        "\\varepsilon_1, \\varepsilon_2",
+        "Semiconductor permittivities",
+        "\\text{F}\\cdot\\text{cm}^{-1}"
+       ],
+       [
+        "N_1, N_2",
+        "Net doping densities",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "x_1",
+        "Depletion width in material 1",
+        "\\text{cm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Before contact, align the vacuum levels of materials 1 and 2 to obtain the ideal Anderson band discontinuities $\\Delta E_C = E_{C2} - E_{C1} = q(\\chi_1 - \\chi_2)$ and $\\Delta E_V = E_{V1} - E_{V2} = (E_{g2} - E_{g1}) - \\Delta E_C$.",
+     "In thermal equilibrium the Fermi levels align, so the total built-in band bending equals the initial Fermi-level mismatch: for a wide-gap N (material 2) / narrow-gap p (material 1) junction, $qV_{bi} = E_{g1} + \\Delta E_C - k_B T\\ln(N_{C2}/N_D) - k_B T\\ln(N_{V1}/N_A)$.",
+     "Under the full-depletion approximation with no interface charge, global charge neutrality gives $N_1 x_1 = N_2 x_2$.",
+     "Integrating Poisson's equation on each side yields interfacial fields $\\mathcal{E}_1 = \\frac{q N_1 x_1}{\\varepsilon_1}$ and $\\mathcal{E}_2 = \\frac{q N_2 x_2}{\\varepsilon_2}$, automatically satisfying continuous displacement $\\varepsilon_1\\mathcal{E}_1 = \\varepsilon_2\\mathcal{E}_2$.",
+     "The potential drops on each side are $V_{bi1} = \\frac{1}{2}\\mathcal{E}_1 x_1 = \\frac{q N_1 x_1^2}{2\\varepsilon_1}$ and $V_{bi2} = \\frac{q N_2 x_2^2}{2\\varepsilon_2}$. Dividing them and substituting $x_1/x_2 = N_2/N_1$ gives $\\frac{V_{bi1}}{V_{bi2}} = \\frac{\\varepsilon_2 N_2}{\\varepsilon_1 N_1}$.",
+     "Combining this ratio with $V_{bi1} + V_{bi2} = V_{bi} - V_A$ yields $V_{bi1} = \\frac{\\varepsilon_2 N_2}{\\varepsilon_1 N_1 + \\varepsilon_2 N_2}(V_{bi} - V_A)$, and substituting back produces $x_1 = \\sqrt{\\frac{2\\varepsilon_1\\varepsilon_2 N_2 (V_{bi}-V_A)}{q N_1(\\varepsilon_1 N_1 + \\varepsilon_2 N_2)}}$."
+    ],
+    "example": "Analyze an abrupt Type-I $\\text{N-Al}_{0.3}\\text{Ga}_{0.7}\\text{As} / \\text{p-GaAs}$ heterojunction at $300\\text{ K}$. Material 1 (p-GaAs): $E_{g1} = 1.42\\text{ eV}$, $\\varepsilon_{r1} = 12.9$, $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$, $N_{V1} = 9.0\\times 10^{18}\\text{ cm}^{-3}$. Material 2 ($\\text{N-Al}_{0.3}\\text{Ga}_{0.7}\\text{As}$): $E_{g2} = 1.80\\text{ eV}$, $\\varepsilon_{r2} = 12.0$, $N_D = 5\\times 10^{16}\\text{ cm}^{-3}$, $N_{C2} = 7.0\\times 10^{17}\\text{ cm}^{-3}$. Using the experimental offsets $\\Delta E_C = 0.25\\text{ eV}$ and $\\Delta E_V = 0.13\\text{ eV}$ (noting Anderson's rule with $\\chi_1=4.07\\text{ V}, \\chi_2=3.74\\text{ V}$ would predict $\\Delta E_C = 0.33\\text{ eV}$): first find $E_{F1}-E_{V1} = 0.02585\\ln(90) = 0.116\\text{ eV}$ and $E_{C2}-E_{F2} = 0.02585\\ln(14) = 0.068\\text{ eV}$. Thus $qV_{bi} = 1.42 + 0.25 - 0.068 - 0.116 = 1.486\\text{ eV}$ ($V_{bi} \\approx 1.49\\text{ V}$). The voltage partition is $V_{bi1}/V_{bi2} = (12.0 \\times 5\\times 10^{16})/(12.9 \\times 1\\times 10^{17}) = 0.465$, so the lighter-doped AlGaAs drops $V_{bi2} = 1.486/1.465 = 1.01\\text{ V}$ and p-GaAs drops $V_{bi1} = 0.47\\text{ V}$. Zero-bias depletion widths are $x_2 = \\sqrt{\\frac{2\\times 12.0\\times 8.854\\times 10^{-14}\\times 1.014}{1.602\\times 10^{-19}\\times 5\\times 10^{16}}} = 164\\text{ nm}$ and $x_1 = (N_D/N_A)x_2 = 82\\text{ nm}$. In an HBT, that $0.13\\text{ eV}$ valence-band step suppresses unwanted hole back-injection by $\\exp(0.13/0.02585) \\approx 153\\times$.",
+    "numbers": "Typical offsets: $\\text{Al}_{0.3}\\text{Ga}_{0.7}\\text{As/GaAs}$ (Type I): $\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.13\\text{ eV}$; $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As/InP}$ (Type I): $\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.35\\text{ eV}$; $\\text{InAs/GaSb}$ (Type III): $E_V(\\text{GaSb}) - E_C(\\text{InAs}) \\approx 0.15\\text{ eV}$; epitaxial lattice mismatch typically kept $\\lesssim 1\\%$ for defect-free layers.",
+    "history": "Herbert Kroemer proposed the wide-gap emitter heterojunction transistor in 1957 and—independently with Zhores Alferov in 1963—conceived the double-heterostructure laser that enabled room-temperature continuous-wave lasing, earning both the 2000 Nobel Prize in Physics. R. L. Anderson's 1962 electron affinity rule provided the first analytical band-alignment framework and launched modern bandgap engineering.",
+    "applications": "Heterojunctions power modern optoelectronics and RF electronics: quantum-well fiber-optic lasers, high-brightness InGaN LEDs, GaAs and GaN HEMTs for 5G base stations and radar, SiGe/InGaP HBTs in smartphone power amplifiers, and multi-junction solar cells.",
+    "misconceptions": [
+     "Misconception: 'Anderson's electron affinity rule accurately predicts $\\Delta E_C$ and $\\Delta E_V$ for all heterojunctions.' Correction: Neglecting interfacial bond dipoles and lattice strain often introduces $0.1\\text{–}0.3\\text{ eV}$ errors (as in AlGaAs/GaAs); Anderson's rule is a conceptual starting point, while quantitative design relies on measured offsets.",
+     "Misconception: 'The electric field $\\mathcal{E}$ is continuous across a trap-free heterojunction just like in a homojunction.' Correction: Electric displacement $D = \\varepsilon\\mathcal{E}$ is continuous when interface charge is zero; whenever $\\varepsilon_1 \\neq \\varepsilon_2$, the electric field jumps by the ratio $\\mathcal{E}_1/\\mathcal{E}_2 = \\varepsilon_2/\\varepsilon_1$.",
+     "Misconception: 'Any two semiconductors can be stacked to make a high-performance heterojunction.' Correction: Large lattice-constant mismatch beyond the critical thickness generates misfit dislocations that act as severe recombination centers and leakage paths, ruining optical and electronic performance."
+    ],
+    "quiz": [
+     {
+      "q": "Which band alignment is preferred for quantum-well LEDs and diode lasers to confine both electrons and holes in the same active layer for efficient radiative recombination?",
+      "options": [
+       "Type I (straddling gap)",
+       "Type II (staggered gap)",
+       "Type III (broken gap)",
+       "An ohmic metal–semiconductor contact"
+      ],
+      "answer": 0,
+      "explain": "In a Type-I heterojunction, the narrow-gap material has both a lower conduction band and a higher valence band than the cladding, trapping electrons and holes in the same quantum well to maximize recombination."
+     },
+     {
+      "q": "Across an abrupt, charge-free heterojunction where material 1 has a smaller permittivity ($\\varepsilon_1 < \\varepsilon_2$) than material 2, how do the interfacial electric fields compare?",
+      "options": [
+       "$\\mathcal{E}_1 > \\mathcal{E}_2$, because electric displacement $\\varepsilon_1\\mathcal{E}_1 = \\varepsilon_2\\mathcal{E}_2$ is continuous",
+       "$\\mathcal{E}_1 < \\mathcal{E}_2$, because higher permittivity produces a stronger field",
+       "$\\mathcal{E}_1 = \\mathcal{E}_2$, because Gauss's law makes $\\mathcal{E}$ continuous everywhere",
+       "The fields must point in opposite directions"
+      ],
+      "answer": 0,
+      "explain": "With no interfacial sheet charge, normal electric displacement is continuous ($\\varepsilon_1\\mathcal{E}_1 = \\varepsilon_2\\mathcal{E}_2$), so the lower-permittivity side carries the higher electric field."
+     },
+     {
+      "q": "How does the valence-band offset $\\Delta E_V$ in a wide-gap-emitter Npn HBT boost emitter injection efficiency?",
+      "options": [
+       "It adds an extra energy barrier specifically opposing hole back-injection from base to emitter without raising the electron forward-injection barrier",
+       "It forces the base doping to be extremely light",
+       "It eliminates the collector–base depletion region",
+       "It removes all energy barriers for both electrons and holes"
+      ],
+      "answer": 0,
+      "explain": "The wide-gap emitter creates a larger barrier for holes flowing back from the base than for electrons injected into the base, suppressing unwanted hole current by $\\exp(\\Delta E_V/k_B T)$ and allowing heavy base doping for low base resistance."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "ms": {
+   "zh": "当半导体不再只是与同种材料相连，而是与金属或另一种半导体相遇时，界面物理便打开了全新的器件设计维度。金属–半导体接触既能通过热电子发射形成超快低压降的肖特基整流结，也能在费米能级钉扎的现实约束下借助重掺杂量子隧穿成为芯片不可或缺的欧姆电极；而异质结则利用两种半导体间的能带偏移实施「能带工程」，奠定了量子阱激光器、LED、HEMT 与 HBT 等现代光电子与高速器件的物理根基。",
+   "en": "When a semiconductor meets a metal or a dissimilar semiconductor, interfacial band physics opens an entirely new design space beyond homojunctions. Metal–semiconductor contacts yield either ultrafast, low-drop Schottky rectifiers or—overcoming Fermi-level pinning via heavy-doping tunneling—the low-resistance ohmic contacts every chip depends on; meanwhile, heterojunctions harness engineered band offsets to unlock quantum-well lasers, LEDs, high-mobility HEMTs, and HBTs."
+  }
+ }
+}

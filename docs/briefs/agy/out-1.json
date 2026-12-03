@@ -1,0 +1,1382 @@
+{
+ "topic": {
+  "drift_mobility": {
+   "zh": {
+    "summary": "漂移是载流子在外加电场驱动下叠加于无规热运动之上的定向运动，而迁移率量化了载流子在晶格与杂质散射阻力下响应电场的敏捷程度。",
+    "analogy": "把半导体里的电子想象成在一片密布立柱的弹球桌上受重力斜坡牵引滚落的弹珠：每撞一次立柱就损失定向动量，最终以稳定的平均下滑速度前进，坡度越陡（电场越强）滚得越快，立柱越密（散射越强）滚得越慢。但这个类比会在高电场与量子层面失效：现实中热运动速率（约 $10^7\\text{ cm/s}$）远大于低场漂移速率，散射来自量子化的声子与库仑势场而非硬球碰撞，且当电场高到足以激发光学声子时，漂移速度会饱和而不再随“坡度”增大。",
+    "principle": [
+     "在无外加电场的热平衡状态下，半导体中的自由电子与空穴以约 $10^7\\text{ cm/s}$ 的热运动速率 $v_{\\text{th}}$ 做各向同性的无规碰撞，宏观平均速度为零。一旦施加电场 $\\mathcal{E}$，电子受电场力 $-q\\mathcal{E}$、空穴受 $+q\\mathcal{E}$ 加速，在相邻两次散射（平均自由时间 $\\tau_c$）之间获得定向增量，从而在宏观上表现为与电场成正比的平均漂移速度：$v_{dn}=-\\mu_n\\mathcal{E}$、$v_{dp}=\\mu_p\\mathcal{E}$。在低电场欧姆区（硅中 $\\mathcal{E}\\lesssim 10^3\\text{ V/cm}$），迁移率 $\\mu=q\\tau_c/m^*$ 为常数，漂移电流密度与电场呈线性关系，这正是宏观欧姆定律 $J=\\sigma\\mathcal{E}$ 的微观来源。由于硅中电子的电导有效质量 $m_{cn}^*\\approx 0.26\\,m_0$ 小于空穴的 $m_{cp}^*\\approx 0.38\\,m_0$，本征或轻掺杂硅的电子迁移率约为 $1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，接近空穴（约 $450\\text{--}480\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$）的三倍。",
+     "迁移率的大小受多种散射机制共同制约，在各散射过程相互独立且采用恒定弛豫时间近似时，可由马西森定则（Matthiessen's rule）合成：$1/\\mu\\approx 1/\\mu_L+1/\\mu_I$。其一为晶格（声子）散射，温度升高使原子热振动加剧，理论上 $\\mu_L\\propto T^{-3/2}$（实际硅在 $300\\text{ K}$ 附近因谷间散射与光学声子参与，表现为 $\\mu_n\\propto T^{-2.4}$、$\\mu_p\\propto T^{-2.2}$）；其二为电离杂质散射，带电施主或受主离子的库仑场使载流子偏转，$\\mu_I\\propto T^{3/2}/N_I$，温度越高、载流子热速率越快，掠过离子时偏转越小。当你拖动交互界面上的“掺杂浓度”滑块向上调高时，电离杂质增多，迁移率曲线整体下移；而拖动“温度”滑块时，低温区因电离杂质散射减弱而迁移率先升，室温及以上则因晶格散射主导而单调下降。",
+     "随着“外加电场”滑块继续增大，载流子在两次碰撞间从电场获得的能量不再远小于热能 $k_B T$，成为热载流子并开始频繁发射光学声子，迁移率随电场升高而下降。在硅中当 $\\mathcal{E}\\gtrsim 10^4\\text{ V/cm}$ 时，漂移速度逐渐偏离直线并趋于饱和速度 $v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$（室温），可用经验的 Caughey-Thomas 公式描述。需要明确，上述经典漂移模型建立在德鲁德弛豫时间近似、抛物线能带、非简并玻尔兹曼统计以及均匀体材料假设之上；在现代纳米 MOSFET 的强垂直电场反型层中，还必须叠加界面粗糙度散射与极短沟道下的弹道/准弹道输运修正。"
+    ],
+    "equations": [
+     {
+      "name": "低场漂移速度与迁移率",
+      "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=\\frac{q\\tau_c}{m^*}",
+      "meaning": "低电场欧姆区（硅中 $\\mathcal{E}\\ll 10^4\\text{ V/cm}$）载流子平均漂移速度与电场的线性关系，以及迁移率的微观表达式；假设恒定弛豫时间与标量电导有效质量。",
+      "vars": [
+       [
+        "v_{dn}, v_{dp}",
+        "电子与空穴平均漂移速度",
+        "cm/s"
+       ],
+       [
+        "\\mu_n, \\mu_p",
+        "电子与空穴迁移率",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\mathcal{E}",
+        "电场强度",
+        "V/cm"
+       ],
+       [
+        "\\tau_c",
+        "平均自由碰撞时间",
+        "s"
+       ],
+       [
+        "m^*",
+        "电导有效质量",
+        "kg"
+       ]
+      ]
+     },
+     {
+      "name": "漂移电流密度与电导率",
+      "tex": "J_{\\text{drift}}=q(n\\mu_n+p\\mu_p)\\mathcal{E}=\\sigma\\mathcal{E}=\\frac{\\mathcal{E}}{\\rho}",
+      "meaning": "总漂移电流密度等于电子与空穴漂移分量之和，给出半导体电导率 $\\sigma$ 与电阻率 $\\rho$；适用于均匀、非简并低电场区域。",
+      "vars": [
+       [
+        "J_{\\text{drift}}",
+        "总漂移电流密度",
+        "A/cm²"
+       ],
+       [
+        "q",
+        "元电荷（$1.602\\times 10^{-19}$）",
+        "C"
+       ],
+       [
+        "n, p",
+        "电子与空穴浓度",
+        "cm⁻³"
+       ],
+       [
+        "\\sigma",
+        "电导率",
+        "S/cm"
+       ],
+       [
+        "\\rho",
+        "电阻率",
+        "Ω·cm"
+       ]
+      ]
+     },
+     {
+      "name": "马西森定则（散射合成）",
+      "tex": "\\frac{1}{\\mu}\\approx\\frac{1}{\\mu_L}+\\frac{1}{\\mu_I}",
+      "meaning": "晶格散射迁移率 $\\mu_L$ 与电离杂质散射迁移率 $\\mu_I$ 并联合成总迁移率；要求各散射机制相互独立且弛豫时间与能量依赖关系近似一致（严格计算需对能量积分）。",
+      "vars": [
+       [
+        "\\mu",
+        "总有效迁移率",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\mu_L",
+        "晶格（声子）散射限制迁移率",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\mu_I",
+        "电离杂质散射限制迁移率",
+        "cm²/(V·s)"
+       ]
+      ]
+     },
+     {
+      "name": "高场速度饱和模型",
+      "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+(\\mu_0\\mathcal{E}/v_{\\text{sat}})^\\beta\\right]^{1/\\beta}}",
+      "meaning": "Caughey-Thomas 经验公式，平滑连接低场线性区与高场饱和平台；$300\\text{ K}$ 硅中电子取 $\\beta\\approx 2$、空穴取 $\\beta\\approx 1$，$v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$。",
+      "vars": [
+       [
+        "v_d",
+        "场相关漂移速度大小",
+        "cm/s"
+       ],
+       [
+        "\\mu_0",
+        "低场迁移率",
+        "cm²/(V·s)"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "饱和漂移速度",
+        "cm/s"
+       ],
+       [
+        "\\beta",
+        "拟合指数（硅电子约 2，空穴约 1）",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "设在无规散射背景下，电子在两次碰撞之间的平均自由时间为 $\\tau_c$，每次碰撞后其定向动量完全随机化归零（德鲁德完全随机化近似）。",
+     "在恒定电场 $\\mathcal{E}$ 中，电子加速度为 $a=-q\\mathcal{E}/m_{cn}^*$，因此在时间 $t$ 内获得的定向速度为 $v(t)=a\\,t$。",
+     "根据泊松碰撞统计，自由飞行时间服从指数分布 $P(t)=\\tau_c^{-1}e^{-t/\\tau_c}$，对时间求期望得到平均漂移速度 $v_{dn}=\\int_0^\\infty (a\\,t)\\tau_c^{-1}e^{-t/\\tau_c}\\,dt=a\\tau_c=-\\frac{q\\tau_c}{m_{cn}^*}\\mathcal{E}$。",
+     "定义电子迁移率 $\\mu_n\\equiv q\\tau_c/m_{cn}^*$，即得 $v_{dn}=-\\mu_n\\mathcal{E}$；同理对空穴（电荷 $+q$）得 $v_{dp}=+\\mu_p\\mathcal{E}$。",
+     "电流密度等于电荷密度乘以漂移速度：$J_{n,\\text{drift}}=(-q)n v_{dn}=q n \\mu_n \\mathcal{E}$，$J_{p,\\text{drift}}=(+q)p v_{dp}=q p \\mu_p \\mathcal{E}$，两者方向一致（均沿 $\\mathcal{E}$），相加即得 $J_{\\text{drift}}=q(n\\mu_n+p\\mu_p)\\mathcal{E}=\\sigma\\mathcal{E}$。"
+    ],
+    "example": "已知 $300\\text{ K}$ 下 n 型硅掺杂 $N_D=1.0\\times 10^{16}\\text{ cm}^{-3}$（完全电离，$n\\approx 1.0\\times 10^{16}\\text{ cm}^{-3}$，$p=n_i^2/n\\approx 10^4\\text{ cm}^{-3}\\ll n$），查迁移率曲线得 $\\mu_n\\approx 1200\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。在长 $L=100\\,\\mu\\text{m}=0.01\\text{ cm}$ 的硅条两端施加 $V=2.0\\text{ V}$ 电压：第一步，电场 $\\mathcal{E}=V/L=2.0/0.01=200\\text{ V/cm}$，远低于饱和临界场（$\\sim 10^4\\text{ V/cm}$），处于线性欧姆区；第二步，电子漂移速率 $|v_{dn}|=\\mu_n\\mathcal{E}=1200\\times 200=2.4\\times 10^5\\text{ cm/s}$（约 $v_{\\text{sat}}$ 的 $2.4\\%$）；第三步，电导率 $\\sigma\\approx q n\\mu_n=1.602\\times 10^{-19}\\times 10^{16}\\times 1200=1.92\\text{ S/cm}$，电阻率 $\\rho=1/\\sigma=0.520\\,\\Omega\\cdot\\text{cm}$；第四步，漂移电流密度 $J_n=\\sigma\\mathcal{E}=1.92\\times 200=384\\text{ A/cm}^2$（与 $q n |v_{dn}|=384.5\\text{ A/cm}^2$ 一致）。",
+    "numbers": "$300\\text{ K}$ 轻掺杂硅：$\\mu_n\\approx 1350\\text{--}1450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$\\mu_p\\approx 450\\text{--}480\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$；当 $N_D=10^{19}\\text{ cm}^{-3}$ 时 $\\mu_n$ 降至约 $100\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$；室温饱和速度 $v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$，热速率 $v_{\\text{th}}\\approx 10^7\\text{ cm/s}$，平均自由时间 $\\tau_c\\sim 0.1\\text{--}0.2\\text{ ps}$。",
+    "history": "1900 年保罗·德鲁德（Paul Drude）提出金属自由电子碰撞电导模型；1949—1951 年，肖克利（William Shockley）、海恩斯（J. R. Haynes）、巴丁（John Bardeen）与康威尔（Esther Conwell）在锗和硅中直接测出少数载流子漂移迁移率并建立了声子形变势与电离杂质散射理论，使迁移率成为晶体管设计的核心定量指标。",
+    "applications": "迁移率直接决定 MOSFET 跨导、互连与衬底串联电阻以及 CMOS 中 NMOS/PMOS 尺寸比（因 $\\mu_n\\approx 2\\text{--}3\\,\\mu_p$），推动了应变硅（strained Si）与 III-V 族高迁移率沟道工程。",
+    "misconceptions": [
+     "误区：“加了电场后，电子就沿着电场线笔直飞向正极。” 纠正：室温下电子热运动速率约 $10^7\\text{ cm/s}$，低场漂移速率通常只有 $10^4\\text{--}10^5\\text{ cm/s}$，电子实际仍在剧烈折返碰撞，只是整体重心缓慢向反电场方向偏移。",
+     "误区：“掺杂越多，载流子越多，电阻率一定按严格反比下降。” 纠正：掺杂浓度升高会同时增强电离杂质散射并拉低迁移率，例如硅中 $N_D$ 从 $10^{15}$ 增至 $10^{18}\\text{ cm}^{-3}$（$1000$ 倍），$\\mu_n$ 从约 $1350$ 降至约 $280\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，电导率增幅明显小于 $1000$ 倍。",
+     "误区：“电子向反电场方向运动，空穴沿电场方向运动，所以两种漂移电流会互相抵消。” 纠正：电子带负电，反电场运动产生的电流方向与电场同向；空穴带正电，沿电场运动产生的电流也与电场同向，二者漂移电流同向相加。"
+    ],
+    "quiz": [
+     {
+      "q": "在 $300\\text{ K}$ 附近的轻掺杂硅中，升高温度时电子迁移率 $\\mu_n$ 如何变化？",
+      "options": [
+       "升高，因为载流子热运动速率加快",
+       "降低，因为晶格声子散射增强、平均自由时间缩短",
+       "严格保持不变",
+       "在 $350\\text{ K}$ 处突然归零"
+      ],
+      "answer": 1,
+      "explain": "室温附近轻掺杂硅由晶格（声子）散射主导，升温使晶格振动加剧、散射更频繁，实际硅中 $\\mu_n\\propto T^{-2.4}$，因此迁移率明显下降。"
+     },
+     {
+      "q": "在硅中当电场超过约 $10^4\\text{ V/cm}$ 时，漂移速度趋于饱和（$v_{\\text{sat}}\\approx 10^7\\text{ cm/s}$）的主要物理原因是什么？",
+      "options": [
+       "载流子浓度降为零",
+       "掺杂原子重新中性化",
+       "高能载流子频繁发射光学声子，将电场赋予的能量迅速交还晶格",
+       "有效质量在该电场下发散为无穷大"
+      ],
+      "answer": 2,
+      "explain": "高场下热载流子获得足够能量持续发射光学声子，能量输入与声子耗散达到动态平衡，使平均漂移速度封顶于饱和速度。"
+     },
+     {
+      "q": "将 n 型硅的施主浓度从 $10^{16}\\text{ cm}^{-3}$ 翻倍至 $2\\times 10^{16}\\text{ cm}^{-3}$ 时，为何电导率 $\\sigma$ 的增幅略小于 $2$ 倍？",
+      "options": [
+       "元电荷 $q$ 随掺杂减小",
+       "电离杂质浓度升高增强了散射，使 $\\mu_n$ 略有下降",
+       "硅的禁带宽度翻倍",
+       "空穴开始主导导电"
+      ],
+      "answer": 1,
+      "explain": "$\\sigma\\approx q N_D\\mu_n$，虽然 $N_D$ 翻倍，但电离杂质散射同时轻微降低了 $\\mu_n$，因此 $\\sigma$ 增幅略小于两倍。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Drift is the net directional motion of charge carriers driven by an electric field atop their random thermal agitation, and mobility quantifies how swiftly carriers respond against lattice and impurity scattering.",
+    "analogy": "Picture electrons as marbles rolling down a tilted pinball board dense with pegs: each collision wipes out forward momentum, so the marbles settle into a steady average speed down the slope—steeper tilt (stronger field) means faster drift, while denser pegs (stronger scattering) slow them down. The analogy breaks down at high fields and in quantum transport: thermal speeds ($\\sim 10^7\\text{ cm/s}$) dwarf low-field drift speeds, scattering occurs off quantized phonons and Coulomb potentials rather than hard pegs, and at high fields optical-phonon emission caps the drift speed at a flat plateau instead of rising indefinitely with tilt.",
+    "principle": [
+     "In thermal equilibrium with zero electric field, free electrons and holes bounce randomly at thermal speeds $v_{\\text{th}}\\approx 10^7\\text{ cm/s}$, yielding zero net velocity. Applying an electric field $\\mathcal{E}$ accelerates electrons opposite to $\\mathcal{E}$ and holes along $\\mathcal{E}$ between collisions separated by a mean free time $\\tau_c$, producing a steady average drift velocity $v_{dn}=-\\mu_n\\mathcal{E}$ and $v_{dp}=\\mu_p\\mathcal{E}$. In the low-field ohmic regime ($\\mathcal{E}\\lesssim 10^3\\text{ V/cm}$ in Si), the mobility $\\mu=q\\tau_c/m^*$ is field-independent, giving the microscopic origin of Ohm's law $J=\\sigma\\mathcal{E}$. Because electrons in silicon have a lighter conductivity effective mass ($m_{cn}^*\\approx 0.26\\,m_0$) than holes ($m_{cp}^*\\approx 0.38\\,m_0$), lightly doped Si exhibits $\\mu_n\\approx 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, roughly triple $\\mu_p\\approx 450\\text{--}480\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$.",
+     "Total mobility is set by competing scattering mechanisms, approximated via Matthiessen's rule as $1/\\mu\\approx 1/\\mu_L+1/\\mu_I$ under independent-scattering and constant-relaxation-time assumptions. Lattice (phonon) scattering intensifies with temperature: ideally $\\mu_L\\propto T^{-3/2}$, while real Si near $300\\text{ K}$ shows $\\mu_n\\propto T^{-2.4}$ and $\\mu_p\\propto T^{-2.2}$ due to intervalley and optical phonons. Ionized-impurity scattering deflects carriers via dopant Coulomb fields, scaling as $\\mu_I\\propto T^{3/2}/N_I$ because faster thermal carriers spend less time near each ion. As you raise the doping slider in the animation, $N_I$ grows and pulls mobility downward; sweeping the temperature slider up raises mobility at cryogenic $T$ (weaker impurity deflection) before lattice vibrations take over and push mobility down above room temperature.",
+     "Pushing the electric-field slider higher heats carriers above the lattice temperature $T$ until rapid optical-phonon emission dissipates field energy as fast as it is gained. Beyond $\\mathcal{E}\\sim 10^4\\text{ V/cm}$ in Si at $300\\text{ K}$, $v_d(\\mathcal{E})$ bends away from the low-field line and flattens onto the saturation velocity $v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$, captured empirically by the Caughey-Thomas relation. Keep in mind the underlying assumptions: Drude constant-relaxation-time kinetics, parabolic bands, non-degenerate Boltzmann statistics, and uniform bulk crystal; nanometer MOSFET inversion layers additionally suffer surface-roughness scattering and quasi-ballistic effects."
+    ],
+    "equations": [
+     {
+      "name": "Low-Field Drift Velocity & Mobility",
+      "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=\\frac{q\\tau_c}{m^*}",
+      "meaning": "Linear relation between average drift velocity and field in the low-field ohmic regime ($\\mathcal{E}\\ll 10^4\\text{ V/cm}$ in Si), with microscopic Drude expression assuming constant $\\tau_c$ and scalar conductivity effective mass.",
+      "vars": [
+       [
+        "v_{dn}, v_{dp}",
+        "electron and hole average drift velocities",
+        "cm/s"
+       ],
+       [
+        "\\mu_n, \\mu_p",
+        "electron and hole mobilities",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\mathcal{E}",
+        "electric field",
+        "V/cm"
+       ],
+       [
+        "\\tau_c",
+        "mean free time between collisions",
+        "s"
+       ],
+       [
+        "m^*",
+        "conductivity effective mass",
+        "kg"
+       ]
+      ]
+     },
+     {
+      "name": "Drift Current Density & Conductivity",
+      "tex": "J_{\\text{drift}}=q(n\\mu_n+p\\mu_p)\\mathcal{E}=\\sigma\\mathcal{E}=\\frac{\\mathcal{E}}{\\rho}",
+      "meaning": "Total drift current density summing electron and hole contributions, defining bulk conductivity $\\sigma$ and resistivity $\\rho$; valid for uniform, non-degenerate low-field regions.",
+      "vars": [
+       [
+        "J_{\\text{drift}}",
+        "total drift current density",
+        "A/cm²"
+       ],
+       [
+        "q",
+        "elementary charge ($1.602\\times 10^{-19}$)",
+        "C"
+       ],
+       [
+        "n, p",
+        "electron and hole concentrations",
+        "cm⁻³"
+       ],
+       [
+        "\\sigma",
+        "electrical conductivity",
+        "S/cm"
+       ],
+       [
+        "\\rho",
+        "electrical resistivity",
+        "Ω·cm"
+       ]
+      ]
+     },
+     {
+      "name": "Matthiessen's Rule",
+      "tex": "\\frac{1}{\\mu}\\approx\\frac{1}{\\mu_L}+\\frac{1}{\\mu_I}",
+      "meaning": "Combines lattice-scattering mobility $\\mu_L$ and ionized-impurity-scattering mobility $\\mu_I$ in parallel; assumes independent scattering processes with similar energy dependence.",
+      "vars": [
+       [
+        "\\mu",
+        "net effective mobility",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\mu_L",
+        "lattice (phonon)-limited mobility",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\mu_I",
+        "ionized-impurity-limited mobility",
+        "cm²/(V·s)"
+       ]
+      ]
+     },
+     {
+      "name": "High-Field Velocity Saturation",
+      "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+(\\mu_0\\mathcal{E}/v_{\\text{sat}})^\\beta\\right]^{1/\\beta}}",
+      "meaning": "Empirical Caughey-Thomas model bridging linear low-field drift and high-field velocity saturation; in $300\\text{ K}$ Si, $\\beta\\approx 2$ for electrons, $\\beta\\approx 1$ for holes, and $v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$.",
+      "vars": [
+       [
+        "v_d",
+        "field-dependent drift speed",
+        "cm/s"
+       ],
+       [
+        "\\mu_0",
+        "low-field mobility",
+        "cm²/(V·s)"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "saturation velocity",
+        "cm/s"
+       ],
+       [
+        "\\beta",
+        "empirical curvature exponent (~2 for e⁻, ~1 for h⁺ in Si)",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Assume carriers scatter randomly with mean free time $\\tau_c$, completely randomizing their directed momentum after each collision (Drude approximation).",
+     "Under a uniform field $\\mathcal{E}$, an electron accelerates at $a=-q\\mathcal{E}/m_{cn}^*$, gaining directed velocity $v(t)=a\\,t$ over a free flight of duration $t$.",
+     "For Poissonian collisions, free-flight times follow $P(t)=\\tau_c^{-1}e^{-t/\\tau_c}$, so the average drift velocity is $v_{dn}=\\int_0^\\infty (a\\,t)\\tau_c^{-1}e^{-t/\\tau_c}\\,dt=a\\tau_c=-\\frac{q\\tau_c}{m_{cn}^*}\\mathcal{E}$.",
+     "Defining electron mobility as $\\mu_n\\equiv q\\tau_c/m_{cn}^*$ yields $v_{dn}=-\\mu_n\\mathcal{E}$; repeating for holes (charge $+q$) yields $v_{dp}=+\\mu_p\\mathcal{E}$.",
+     "Multiplying charge density by drift velocity gives $J_{n,\\text{drift}}=(-q)n v_{dn}=q n\\mu_n\\mathcal{E}$ and $J_{p,\\text{drift}}=(+q)p v_{dp}=q p\\mu_p\\mathcal{E}$. Both currents point along $\\mathcal{E}$ and add: $J_{\\text{drift}}=q(n\\mu_n+p\\mu_p)\\mathcal{E}=\\sigma\\mathcal{E}$."
+    ],
+    "example": "Consider n-type Si at $300\\text{ K}$ with $N_D=1.0\\times 10^{16}\\text{ cm}^{-3}$ (complete ionization: $n\\approx 1.0\\times 10^{16}\\text{ cm}^{-3}$, $p=n_i^2/n\\approx 10^4\\text{ cm}^{-3}\\ll n$), where $\\mu_n\\approx 1200\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$. Apply $V=2.0\\text{ V}$ across a bar of length $L=100\\,\\mu\\text{m}=0.01\\text{ cm}$: (1) Electric field $\\mathcal{E}=V/L=2.0/0.01=200\\text{ V/cm}$, well inside the low-field linear regime ($\\ll 10^4\\text{ V/cm}$). (2) Electron drift speed $|v_{dn}|=\\mu_n\\mathcal{E}=1200\\times 200=2.4\\times 10^5\\text{ cm/s}$ (only $2.4\\%$ of $v_{\\text{sat}}$). (3) Conductivity $\\sigma\\approx q n\\mu_n=1.602\\times 10^{-19}\\times 10^{16}\\times 1200=1.92\\text{ S/cm}$, so resistivity $\\rho=1/\\sigma=0.520\\,\\Omega\\cdot\\text{cm}$. (4) Drift current density $J_n=\\sigma\\mathcal{E}=1.92\\times 200=384\\text{ A/cm}^2$ (matching $q n |v_{dn}|=384.5\\text{ A/cm}^2$).",
+    "numbers": "Lightly doped Si at $300\\text{ K}$: $\\mu_n\\approx 1350\\text{--}1450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $\\mu_p\\approx 450\\text{--}480\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$; at $N_D=10^{19}\\text{ cm}^{-3}$, $\\mu_n$ drops to $\\sim 100\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$; $v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$, $v_{\\text{th}}\\approx 10^7\\text{ cm/s}$, $\\tau_c\\sim 0.1\\text{--}0.2\\text{ ps}$.",
+    "history": "Paul Drude introduced the free-electron collision model of conduction in 1900. Between 1949 and 1951, William Shockley, J. R. Haynes, John Bardeen, and Esther Conwell directly measured drift mobility in Ge and Si and formulated deformation-potential phonon and ionized-impurity scattering theory, turning mobility into a core transistor design metric.",
+    "applications": "Mobility directly sets MOSFET transconductance, series resistance, and CMOS NMOS/PMOS sizing ratios (since $\\mu_n\\approx 2\\text{--}3\\,\\mu_p$), motivating strained-silicon engineering and high-mobility III-V channels.",
+    "misconceptions": [
+     "Misconception: \"Under an electric field, electrons zip straight toward the positive terminal.\" Correction: Thermal velocity ($\\sim 10^7\\text{ cm/s}$) vastly exceeds typical low-field drift speeds ($10^4\\text{--}10^5\\text{ cm/s}$), so electrons still zig-zag violently while their center of mass slowly drifts opposite to the field.",
+     "Misconception: \"Doubling doping always halves resistivity.\" Correction: Extra dopant ions add ionized-impurity scattering that lowers mobility, so resistivity drops less than proportionally—raising $N_D$ from $10^{15}$ to $10^{18}\\text{ cm}^{-3}$ ($1000\\times$) cuts $\\mu_n$ from $\\sim 1350$ to $\\sim 280\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$.",
+     "Misconception: \"Electrons and holes drift in opposite directions, so their currents cancel.\" Correction: Electrons carry negative charge while moving opposite to $\\mathcal{E}$, and holes carry positive charge while moving along $\\mathcal{E}$; both produce conventional current in the exact same direction (along $\\mathcal{E}$)."
+    ],
+    "quiz": [
+     {
+      "q": "In lightly doped silicon near $300\\text{ K}$, how does electron mobility $\\mu_n$ behave as temperature rises?",
+      "options": [
+       "It increases because thermal velocity grows",
+       "It decreases because stronger lattice (phonon) scattering shortens mean free time",
+       "It remains strictly constant",
+       "It drops abruptly to zero at $350\\text{ K}$"
+      ],
+      "answer": 1,
+      "explain": "Near room temperature in lightly doped Si, lattice (phonon) scattering dominates; raising temperature intensifies lattice vibrations, lowering $\\mu_n$ roughly as $T^{-2.4}$."
+     },
+     {
+      "q": "Why does carrier drift velocity saturate near $v_{\\text{sat}}\\approx 10^7\\text{ cm/s}$ above $\\sim 10^4\\text{ V/cm}$ in silicon?",
+      "options": [
+       "Carrier concentration drops to zero",
+       "Dopant atoms freeze out",
+       "Hot carriers emit optical phonons rapidly, balancing energy gained from the field",
+       "Effective mass diverges to infinity at $10^4\\text{ V/cm}$"
+      ],
+      "answer": 2,
+      "explain": "At high fields, carriers gain enough kinetic energy to emit optical phonons continuously, capping their average drift speed at $v_{\\text{sat}}$."
+     },
+     {
+      "q": "When donor doping $N_D$ in n-type Si doubles from $10^{16}$ to $2\\times 10^{16}\\text{ cm}^{-3}$, why does conductivity $\\sigma$ slightly less than double?",
+      "options": [
+       "Elementary charge $q$ decreases",
+       "Added ionized-impurity scattering slightly lowers $\\mu_n$",
+       "The bandgap $E_g$ doubles",
+       "Holes begin to dominate conduction"
+      ],
+      "answer": 1,
+      "explain": "Because $\\sigma\\approx q N_D\\mu_n$, doubling $N_D$ also increases ionized-impurity scattering, slightly reducing $\\mu_n$ so $\\sigma$ grows by slightly less than a factor of two."
+     }
+    ]
+   }
+  },
+  "diffusion_einstein": {
+   "zh": {
+    "summary": "扩散是载流子因浓度梯度与无规热运动产生的净输运，而爱因斯坦关系将扩散系数与迁移率通过热电压 $k_B T/q$ 牢牢绑定在一起。",
+    "analogy": "就像在静止清水中滴入一滴墨水，即便没有任何水流推动，每个分子随机热撞击的统计结果也会让墨水从浓处向淡处铺开。但墨水分子不带电，类比在半导体中会于两处失效：第一，载流子携带正负电荷，电子从高浓度向低浓度扩散时，习惯电流方向反而指向电子浓度升高的方向；第二，只要电子与空穴扩散速率不同或留下电离杂质，局部净电荷就会立刻建立内建电场，反向触发漂移电流来对抗扩散。",
+    "principle": [
+     "即使半导体内部电场完全为零，只要载流子浓度在空间上不均匀，高浓度一侧每秒随机越过假想截面的载流子数目就必然多于低浓度一侧，从而形成从高浓度指向低浓度的净粒子通量——这就是菲克第一定律：$F_n=-D_n\\frac{dn}{dx}$、$F_p=-D_p\\frac{dp}{dx}$。将粒子通量乘以各自电荷量得到扩散电流密度：空穴带 $+q$，故 $J_{p,\\text{diff}}=-q D_p\\frac{dp}{dx}$；电子带 $-q$，负负得正，故 $J_{n,\\text{diff}}=+q D_n\\frac{dn}{dx}$。将漂移与扩散合并，便得到半导体器件分析中最核心的漂移-扩散（drift-diffusion）电流方程。",
+     "扩散系数 $D$ 与迁移率 $\\mu$ 看似描述两种截然不同的输运，但本质上受制于同一套晶格与杂质散射过程以及相同的热运动背景。在非简并半导体（满足麦克斯韦-玻尔兹曼统计，$E_c-E_F\\gg k_B T$ 且 $E_F-E_v\\gg k_B T$）中，二者精确满足爱因斯坦关系：$D_n/\\mu_n=D_p/\\mu_p=k_B T/q\\equiv V_T$，在 $300\\text{ K}$ 下热电压 $V_T\\approx 25.85\\text{ mV}$（常取 $25.9\\text{ mV}$）。这意味着轻掺杂硅中 $\\mu_n\\approx 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ 对应 $D_n\\approx 36.2\\text{ cm}^2/\\text{s}$，而 $\\mu_p\\approx 450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ 对应 $D_p\\approx 11.6\\text{ cm}^2/\\text{s}$。",
+     "在交互动画中，当你拉大“浓度梯度”滑块时，电子与空穴的扩散电流箭头线性增长；调高“掺杂浓度”会因电离杂质散射降低 $\\mu$，同时通过爱因斯坦关系成比例压低 $D$；而调高“温度”滑块时，比值 $D/\\mu=k_B T/q$ 线性上升，体现热搅动增强，但 $D$ 本身的变化取决于 $T$ 升高与声子散射压低 $\\mu(T)$ 的竞争结果。需要强调适用边界：在重掺杂简并半导体（$n\\gtrsim N_c$）中，玻尔兹曼近似失效，须改用含费米-狄拉克积分的广义爱因斯坦关系，$D/\\mu$ 会大于 $k_B T/q$；在高电场热载流子状态下，简单平衡态爱因斯坦关系也不再成立。"
+    ],
+    "equations": [
+     {
+      "name": "菲克定律与扩散电流密度",
+      "tex": "J_{n,\\text{diff}}=q D_n\\frac{dn}{dx},\\quad J_{p,\\text{diff}}=-q D_p\\frac{dp}{dx}",
+      "meaning": "由载流子浓度梯度驱动的扩散电流密度；注意电子因带负电而取正号（电流指向浓度增高方向），空穴取负号。",
+      "vars": [
+       [
+        "J_{n,\\text{diff}}, J_{p,\\text{diff}}",
+        "电子与空穴扩散电流密度",
+        "A/cm²"
+       ],
+       [
+        "D_n, D_p",
+        "电子与空穴扩散系数",
+        "cm²/s"
+       ],
+       [
+        "\\frac{dn}{dx}, \\frac{dp}{dx}",
+        "电子与空穴浓度空间梯度",
+        "cm⁻⁴"
+       ]
+      ]
+     },
+     {
+      "name": "总漂移-扩散电流方程",
+      "tex": "J_n=q\\mu_n n\\mathcal{E}+q D_n\\frac{dn}{dx},\\quad J_p=q\\mu_p p\\mathcal{E}-q D_p\\frac{dp}{dx}",
+      "meaning": "描述绝大多数常规半导体器件内载流子输运的基本方程；假设准平衡局域分布、非简并统计与弱场线性迁移率。",
+      "vars": [
+       [
+        "J_n, J_p",
+        "电子与空穴总电流密度",
+        "A/cm²"
+       ],
+       [
+        "\\mu_n, \\mu_p",
+        "电子与空穴迁移率",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\mathcal{E}",
+        "局部电场强度",
+        "V/cm"
+       ]
+      ]
+     },
+     {
+      "name": "爱因斯坦关系",
+      "tex": "\\frac{D_n}{\\mu_n}=\\frac{D_p}{\\mu_p}=\\frac{k_B T}{q}=V_T",
+      "meaning": "将扩散系数与迁移率通过热电压 $V_T$ 联系起来；严格适用于非简并半导体（玻尔兹曼统计）且载流子与晶格处于同一温度 $T$。",
+      "vars": [
+       [
+        "k_B",
+        "玻尔兹曼常数（$1.381\\times 10^{-23}$）",
+        "J/K"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
+       ],
+       [
+        "V_T",
+        "热电压（$300\\text{ K}$ 时约 $0.02585$）",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑一块掺杂不均匀、但处于热平衡（无外加偏压、无光照）的一维非简并 n 型半导体：热平衡下费米能级 $E_F$ 处处水平，净电流处处为零（$J_n=0$）。",
+     "由于浓度分布不均引起内建电场 $\\mathcal{E}=-\\frac{d\\phi}{dx}=\\frac{1}{q}\\frac{dE_i}{dx}$，其中 $E_i(x)$ 为本征能级位置。",
+     "由玻尔兹曼统计，电子浓度为 $n(x)=n_i\\exp\\!\\left(\\frac{E_F-E_i(x)}{k_B T}\\right)$，对 $x$ 求导得 $\\frac{dn}{dx}=-\\frac{n}{k_B T}\\frac{dE_i}{dx}=-\\frac{q n\\mathcal{E}}{k_B T}$。",
+     "将其代入总电子电流方程并令热平衡条件 $J_n=0$：$0=q\\mu_n n\\mathcal{E}+q D_n\\left(-\\frac{q n\\mathcal{E}}{k_B T}\\right)$。",
+     "约去公因子 $q n\\mathcal{E}$ 即得爱因斯坦关系 $\\frac{D_n}{\\mu_n}=\\frac{k_B T}{q}$；对空穴重复同样步骤可得 $\\frac{D_p}{\\mu_p}=\\frac{k_B T}{q}$。"
+    ],
+    "example": "$300\\text{ K}$ 下轻掺杂硅的 $\\mu_n=1350\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$、$\\mu_p=480\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。第一步，计算热电压：$V_T=k_B T/q=(1.381\\times 10^{-23}\\times 300)/(1.602\\times 10^{-19})=0.02585\\text{ V}\\approx 25.9\\text{ mV}$；第二步，由爱因斯坦关系得 $D_n=\\mu_n V_T=1350\\times 0.02585=34.9\\text{ cm}^2/\\text{s}$，$D_p=\\mu_p V_T=480\\times 0.02585=12.4\\text{ cm}^2/\\text{s}$；第三步，若零电场区域内电子浓度在 $\\Delta x=10\\,\\mu\\text{m}=1.0\\times 10^{-3}\\text{ cm}$ 距离内由 $1.0\\times 10^{15}\\text{ cm}^{-3}$ 线性降至 $0$，则 $dn/dx=-1.0\\times 10^{18}\\text{ cm}^{-4}$；第四步，电子扩散电流密度 $J_{n,\\text{diff}}=q D_n\\frac{dn}{dx}=1.602\\times 10^{-19}\\times 34.9\\times(-1.0\\times 10^{18})=-5.59\\text{ A/cm}^2$（负号表示电子向 $+x$ 扩散，习惯电流指向 $-x$）。",
+    "numbers": "$300\\text{ K}$ 下 $V_T=k_B T/q\\approx 25.85\\text{ mV}$；轻掺杂硅中 $D_n\\approx 35\\text{--}37\\text{ cm}^2/\\text{s}$，$D_p\\approx 11.6\\text{--}12.4\\text{ cm}^2/\\text{s}$；重掺杂（$10^{19}\\text{ cm}^{-3}$）硅中 $D_n$ 降至约 $2.5\\text{ cm}^2/\\text{s}$。",
+    "history": "1855 年阿道夫·菲克（Adolf Fick）提出扩散定律；1905 年阿尔伯特·爱因斯坦（Albert Einstein）在布朗运动论文中（1906 年斯莫卢霍夫斯基独立得出）揭示扩散与迁移率源于同一微观热涨落机制。1949 年肖克利将其引入半导体载流子输运，使 p-n 结与双极晶体管理论得以闭合。",
+    "applications": "少数载流子扩散是正向 p-n 结二极管电流、双极晶体管（BJT）基区输运、MOSFET 亚阈值漏电流以及太阳电池光生载流子收集的主导机制。",
+    "misconceptions": [
+     "误区：“没有电场就不可能有电流。” 纠正：只要存在载流子浓度梯度，即便 $\\mathcal{E}=0$ 也会产生显著扩散电流；例如 BJT 的准中性基区几乎无电场，却承载着全部集电极电流。",
+     "误区：“电子从高浓度往低浓度扩散，所以电子扩散电流方向与电子运动方向相同。” 纠正：电子带负电，习惯电流方向与电子粒子流方向相反，因此 $J_{n,\\text{diff}}=+q D_n\\frac{dn}{dx}$ 指向电子浓度升高的方向。",
+     "误区：“爱因斯坦关系 $D/\\mu=k_B T/q$ 在所有掺杂浓度下都严格成立。” 纠正：该式依赖非简并玻尔兹曼统计；当掺杂高到简并区（如重掺杂发射区）时，费米-狄拉克统计使 $D/\\mu$ 显著大于 $k_B T/q$。"
+    ],
+    "quiz": [
+     {
+      "q": "若某区域电子浓度从左向右递减（$dn/dx<0$），则电子扩散方向与电子扩散电流 $J_{n,\\text{diff}}$ 的方向分别是？",
+      "options": [
+       "电子向右（$+x$），$J_{n,\\text{diff}}$ 向右（$+x$）",
+       "电子向右（$+x$），$J_{n,\\text{diff}}$ 向左（$-x$）",
+       "电子向左（$-x$），$J_{n,\\text{diff}}$ 向右（$+x$）",
+       "电子向左（$-x$），$J_{n,\\text{diff}}$ 向左（$-x$）"
+      ],
+      "answer": 1,
+      "explain": "电子总是从高浓度向低浓度（$+x$）扩散；因电子带负电荷，对应的习惯电流 $J_{n,\\text{diff}}=q D_n(dn/dx)<0$ 指向 $-x$。"
+     },
+     {
+      "q": "在 $300\\text{ K}$ 的非简并硅中，若空穴迁移率 $\\mu_p=400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，由爱因斯坦关系算得空穴扩散系数 $D_p$ 约为多少？",
+      "options": [
+       "$1.03\\text{ cm}^2/\\text{s}$",
+       "$10.3\\text{ cm}^2/\\text{s}$",
+       "$103\\text{ cm}^2/\\text{s}$",
+       "$15500\\text{ cm}^2/\\text{s}$"
+      ],
+      "answer": 1,
+      "explain": "$D_p=\\mu_p(k_B T/q)=400\\times 0.02585\\approx 10.34\\text{ cm}^2/\\text{s}$。"
+     },
+     {
+      "q": "下列哪种情形下经典爱因斯坦关系 $D/\\mu=k_B T/q$ 会失效？",
+      "options": [
+       "$300\\text{ K}$ 轻掺杂硅中存在平缓浓度梯度",
+       "中等掺杂（$10^{16}\\text{ cm}^{-3}$）硅处于热平衡",
+       "重掺杂简并半导体（$n\\gtrsim N_c$），必须改用费米-狄拉克统计",
+       "$300\\text{ K}$ 本征硅"
+      ],
+      "answer": 2,
+      "explain": "经典爱因斯坦关系由玻尔兹曼分布导出；在简并半导体中，泡利不相容原理增强了有效扩散压力，需用费米积分给出大于 $k_B T/q$ 的比值。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Diffusion is the net spreading of carriers down a concentration gradient by random thermal motion, and the Einstein relation rigidly links diffusivity to mobility via the thermal voltage $k_B T/q$.",
+    "analogy": "Think of a drop of ink spreading through still water: even with no current pushing it, random molecular jostling moves more particles out of dense regions than into them until the concentration evens out. Unlike neutral ink, semiconductor carriers break the analogy in two crucial ways: electrons carry negative charge, so their conventional diffusion current points *up* their concentration gradient, and any imbalance between diffusing electrons, holes, and fixed dopant ions immediately builds an internal electric field that triggers opposing drift.",
+    "principle": [
+     "Even where the electric field is strictly zero, a spatial concentration gradient means more carriers randomly cross any imaginary plane from the crowded side than from the sparse side. Fick's first law quantifies this particle flux as $F_n=-D_n\\frac{dn}{dx}$ and $F_p=-D_p\\frac{dp}{dx}$. Multiplying flux by carrier charge gives the diffusion current densities: holes carry $+q$, yielding $J_{p,\\text{diff}}=-q D_p\\frac{dp}{dx}$, while electrons carry $-q$, flipping the sign to $J_{n,\\text{diff}}=+q D_n\\frac{dn}{dx}$. Combining drift and diffusion produces the drift-diffusion equations that govern nearly all classical semiconductor devices.",
+     "Although drift responds to an electric field and diffusion responds to a concentration gradient, both are impeded by the exact same phonon and impurity collisions and fueled by the same thermal bath. In a non-degenerate semiconductor obeying Maxwell-Boltzmann statistics ($E_c-E_F\\gg k_B T$, $E_F-E_v\\gg k_B T$), the two coefficients obey the Einstein relation: $D_n/\\mu_n=D_p/\\mu_p=k_B T/q\\equiv V_T$, where $V_T\\approx 25.85\\text{ mV}$ at $300\\text{ K}$. Consequently, lightly doped Si with $\\mu_n\\approx 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ has $D_n\\approx 36.2\\text{ cm}^2/\\text{s}$, while $\\mu_p\\approx 450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ gives $D_p\\approx 11.6\\text{ cm}^2/\\text{s}$.",
+     "In the interactive visual, steepening the concentration-gradient slider scales the diffusion current arrows proportionally. Increasing the doping slider lowers $\\mu$ via ionized-impurity scattering and therefore lowers $D$ in lockstep. Raising the temperature slider expands the ratio $D/\\mu=k_B T/q$ linearly, while $D$ itself reflects the tug-of-war between rising thermal energy $T$ and falling lattice-limited $\\mu(T)$. Watch the limits of the simple relation: in degenerate semiconductors ($n\\gtrsim N_c$), Fermi-Dirac statistics replace Boltzmann statistics and boost $D/\\mu$ above $k_B T/q$; likewise, hot carriers in strong electric fields depart from the equilibrium Einstein ratio."
+    ],
+    "equations": [
+     {
+      "name": "Fick's Law & Diffusion Current Density",
+      "tex": "J_{n,\\text{diff}}=q D_n\\frac{dn}{dx},\\quad J_{p,\\text{diff}}=-q D_p\\frac{dp}{dx}",
+      "meaning": "Current density driven by carrier concentration gradients; note the plus sign for negatively charged electrons (conventional current points up $dn/dx$) and minus sign for holes.",
+      "vars": [
+       [
+        "J_{n,\\text{diff}}, J_{p,\\text{diff}}",
+        "electron and hole diffusion current densities",
+        "A/cm²"
+       ],
+       [
+        "D_n, D_p",
+        "electron and hole diffusion coefficients",
+        "cm²/s"
+       ],
+       [
+        "\\frac{dn}{dx}, \\frac{dp}{dx}",
+        "spatial concentration gradients",
+        "cm⁻⁴"
+       ]
+      ]
+     },
+     {
+      "name": "Drift-Diffusion Current Equations",
+      "tex": "J_n=q\\mu_n n\\mathcal{E}+q D_n\\frac{dn}{dx},\\quad J_p=q\\mu_p p\\mathcal{E}-q D_p\\frac{dp}{dx}",
+      "meaning": "Combined transport equations for electrons and holes; valid under near-equilibrium local distributions, non-degenerate statistics, and low-field linear mobility.",
+      "vars": [
+       [
+        "J_n, J_p",
+        "total electron and hole current densities",
+        "A/cm²"
+       ],
+       [
+        "\\mu_n, \\mu_p",
+        "electron and hole mobilities",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\mathcal{E}",
+        "local electric field",
+        "V/cm"
+       ]
+      ]
+     },
+     {
+      "name": "Einstein Relation",
+      "tex": "\\frac{D_n}{\\mu_n}=\\frac{D_p}{\\mu_p}=\\frac{k_B T}{q}=V_T",
+      "meaning": "Links diffusivity and mobility through the thermal voltage $V_T$; valid for non-degenerate semiconductors (Boltzmann statistics) when carriers share the lattice temperature $T$.",
+      "vars": [
+       [
+        "k_B",
+        "Boltzmann constant ($1.381\\times 10^{-23}$)",
+        "J/K"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "K"
+       ],
+       [
+        "V_T",
+        "thermal voltage ($\\approx 0.02585$ at $300\\text{ K}$)",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Consider a non-uniformly doped, non-degenerate n-type semiconductor in thermal equilibrium (zero bias, no light): the Fermi level $E_F$ is spatially flat and net electron current vanishes everywhere ($J_n=0$).",
+     "The doping gradient produces a built-in electric field $\\mathcal{E}=-\\frac{d\\phi}{dx}=\\frac{1}{q}\\frac{dE_i}{dx}$, where $E_i(x)$ is the intrinsic energy level.",
+     "From Boltzmann statistics, $n(x)=n_i\\exp\\!\\left(\\frac{E_F-E_i(x)}{k_B T}\\right)$; differentiating with respect to $x$ gives $\\frac{dn}{dx}=-\\frac{n}{k_B T}\\frac{dE_i}{dx}=-\\frac{q n\\mathcal{E}}{k_B T}$.",
+     "Substitute this gradient into the total electron current equation and enforce equilibrium $J_n=0$: $0=q\\mu_n n\\mathcal{E}+q D_n\\left(-\\frac{q n\\mathcal{E}}{k_B T}\\right)$.",
+     "Canceling the common factor $q n\\mathcal{E}$ directly yields $\\frac{D_n}{\\mu_n}=\\frac{k_B T}{q}$; repeating the derivation for holes gives $\\frac{D_p}{\\mu_p}=\\frac{k_B T}{q}$."
+    ],
+    "example": "Take lightly doped Si at $300\\text{ K}$ with $\\mu_n=1350\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ and $\\mu_p=480\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$. (1) Thermal voltage: $V_T=k_B T/q=(1.381\\times 10^{-23}\\times 300)/(1.602\\times 10^{-19})=0.02585\\text{ V}\\approx 25.9\\text{ mV}$. (2) Diffusivities via Einstein's relation: $D_n=\\mu_n V_T=1350\\times 0.02585=34.9\\text{ cm}^2/\\text{s}$ and $D_p=\\mu_p V_T=480\\times 0.02585=12.4\\text{ cm}^2/\\text{s}$. (3) Suppose an electron profile in a field-free region drops linearly from $1.0\\times 10^{15}\\text{ cm}^{-3}$ to $0$ over $\\Delta x=10\\,\\mu\\text{m}=1.0\\times 10^{-3}\\text{ cm}$, so $dn/dx=-1.0\\times 10^{18}\\text{ cm}^{-4}$. (4) Electron diffusion current density: $J_{n,\\text{diff}}=q D_n\\frac{dn}{dx}=1.602\\times 10^{-19}\\times 34.9\\times(-1.0\\times 10^{18})=-5.59\\text{ A/cm}^2$ (electrons diffuse along $+x$, so conventional current points along $-x$).",
+    "numbers": "At $300\\text{ K}$, $V_T=k_B T/q\\approx 25.85\\text{ mV}$; lightly doped Si has $D_n\\approx 35\\text{--}37\\text{ cm}^2/\\text{s}$ and $D_p\\approx 11.6\\text{--}12.4\\text{ cm}^2/\\text{s}$, falling to $D_n\\approx 2.5\\text{ cm}^2/\\text{s}$ at $10^{19}\\text{ cm}^{-3}$.",
+    "history": "Adolf Fick formulated the laws of diffusion in 1855; Albert Einstein (1905) and Marian Smoluchowski (1906) proved that diffusion and mobility spring from the same thermal fluctuations in Brownian motion. William Shockley adapted the Einstein relation to semiconductor carriers in 1949, uniting drift and diffusion into modern device physics.",
+    "applications": "Minority-carrier diffusion dominates forward-biased p-n diode current, bipolar transistor (BJT) base transport, subthreshold MOSFET leakage, and photocarrier collection in solar cells.",
+    "misconceptions": [
+     "Misconception: \"No electric field means no current can flow.\" Correction: A steep concentration gradient drives strong diffusion current even at $\\mathcal{E}=0$—for example, across the nearly field-free base of a BJT.",
+     "Misconception: \"Because electrons diffuse from high to low concentration, electron diffusion current points the same way.\" Correction: Electrons carry negative charge, so conventional current points opposite to particle flow, giving $J_{n,\\text{diff}}=+q D_n\\frac{dn}{dx}$ (pointing up the gradient).",
+     "Misconception: \"$D/\\mu=k_B T/q$ holds at every doping level.\" Correction: It assumes non-degenerate Boltzmann statistics; in degenerate regions (like heavily doped emitters), Pauli exclusion raises $D/\\mu$ above $k_B T/q$ via Fermi-Dirac integrals."
+    ],
+    "quiz": [
+     {
+      "q": "If electron concentration $n(x)$ decreases from left to right ($dn/dx<0$), which way do electrons diffuse and which way does $J_{n,\\text{diff}}$ point?",
+      "options": [
+       "Electrons diffuse right ($+x$); $J_{n,\\text{diff}}$ points right ($+x$)",
+       "Electrons diffuse right ($+x$); $J_{n,\\text{diff}}$ points left ($-x$)",
+       "Electrons diffuse left ($-x$); $J_{n,\\text{diff}}$ points right ($+x$)",
+       "Electrons diffuse left ($-x$); $J_{n,\\text{diff}}$ points left ($-x$)"
+      ],
+      "answer": 1,
+      "explain": "Electrons diffuse down the gradient toward $+x$; because they are negatively charged, conventional current $J_{n,\\text{diff}}=q D_n(dn/dx)<0$ points toward $-x$."
+     },
+     {
+      "q": "Using the Einstein relation in non-degenerate Si at $300\\text{ K}$, if $\\mu_p=400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, what is $D_p$ approximately?",
+      "options": [
+       "$1.03\\text{ cm}^2/\\text{s}$",
+       "$10.3\\text{ cm}^2/\\text{s}$",
+       "$103\\text{ cm}^2/\\text{s}$",
+       "$15500\\text{ cm}^2/\\text{s}$"
+      ],
+      "answer": 1,
+      "explain": "$D_p=\\mu_p(k_B T/q)=400\\times 0.02585\\approx 10.34\\text{ cm}^2/\\text{s}$."
+     },
+     {
+      "q": "Under which condition does the standard Einstein relation $D/\\mu=k_B T/q$ break down?",
+      "options": [
+       "Lightly doped Si at $300\\text{ K}$ with a gentle gradient",
+       "Moderately doped Si ($10^{16}\\text{ cm}^{-3}$) in thermal equilibrium",
+       "Degenerate semiconductors ($n\\gtrsim N_c$) governed by Fermi-Dirac statistics",
+       "Intrinsic Si at $300\\text{ K}$"
+      ],
+      "answer": 2,
+      "explain": "The simple $k_B T/q$ ratio relies on Maxwell-Boltzmann statistics; degenerate carrier populations require Fermi-Dirac integrals, making $D/\\mu > k_B T/q$."
+     }
+    ]
+   }
+  },
+  "generation_recomb": {
+   "zh": {
+    "summary": "产生与复合通过 SRH 陷阱、带间辐射与三体俄歇三条并行通道，把偏离热平衡（$np\\neq n_i^2$）的载流子浓度拉回平衡态。",
+    "analogy": "可以把导带和价带想象成上下两层楼：辐射复合是直接从二楼跳回一楼并闪出一束光；SRH 复合是踩着楼梯中间的台阶（禁带陷阱）分两步下楼，台阶正好在正中间时上下最顺畅；俄歇复合则像在拥挤的楼道里，一人跳下时把动能撞给了旁边的第三个人。这个类比在量子守恒律处会失效：实际半导体中还受晶格动量守恒（直接与间接带隙之别）严格约束，且“产生”与“复合”永远同时发生，宏观上只看二者的净差值 $U=R-G$。",
+    "principle": [
+     "热平衡并非死寂，而是热产生率 $G_0$ 与复合率 $R_0$ 精确相等的动态平衡，此时满足 $np=n_i^2$（$300\\text{ K}$ 硅教材常取 $n_i\\approx 1\\times 10^{10}\\text{ cm}^{-3}$，现代精密值为 $9.65\\times 10^9\\text{ cm}^{-3}$）。当光照或正向偏压注入过剩载流子使 $np>n_i^2$ 时，净复合率 $U=R-G>0$；相反，在反偏 p-n 结耗尽区内 $np<n_i^2$，此时 $U<0$，表现为净热产生，成为反向漏电流的重要来源。半导体体材料中存在三条主要并联通道：SRH 陷阱复合、辐射复合与俄歇复合，总有效寿命满足倒数相加 $1/\\tau_{\\text{eff}}=1/\\tau_{\\text{SRH}}+1/\\tau_{\\text{rad}}+1/\\tau_{\\text{Auger}}$。",
+     "硅和锗是间接带隙半导体，导带底与价带顶在波矢空间错位，直接带间跃迁需要声子协助以守恒晶格动量，因此辐射复合系数极小（硅中 $B\\approx 1.1\\times 10^{-14}\\text{ cm}^3/\\text{s}$，而直接带隙 GaAs 中 $B\\sim 10^{-10}\\text{ cm}^3/\\text{s}$）。在常规掺杂的硅器件中，主导机制是肖克利-里德-霍尔（SRH）陷阱辅助复合：禁带内的缺陷或重金属杂质（如 Au、Fe）形成深能级 $E_t$，依次俘获一个电子和一个空穴完成复合，能量以多声子热形式释放。由 SRH 公式可见，越靠近禁带中央（$E_t\\approx E_i$）的深陷阱，$n_1+p_1$ 最小，复合与产生效率最高；在低注入 n 型硅（$n\\approx N_D\\gg p,n_1,p_1$）中，净复合率简化为 $U_{\\text{SRH}}\\approx\\Delta p/\\tau_{p0}$。",
+     "当掺杂浓度超过约 $10^{18}\\text{--}10^{19}\\text{ cm}^{-3}$ 或大注入下过剩载流子极高时，三体俄歇（Auger）复合迅速接管主导权：一对电子-空穴复合释放的能量不再发光或直接发声子，而是传递给第三个电子（eeh）或第三个空穴（ehh），使其跃迁到能带深处后再通过声子热弛豫。由于需要三个载流子同时相遇，$U_{\\text{Auger}}=(C_n n+C_p p)(np-n_i^2)$，低注入重掺杂 n 区寿命按 $\\tau_{\\text{Auger}}=1/(C_n N_D^2)$ 陡降。在交互面板中，拖动“掺杂/注入浓度”滑块可以看到寿命曲线先在低浓度区呈 SRH 平台，越过约 $10^{18}\\text{ cm}^{-3}$ 后因俄歇复合急剧跳水；拖动“陷阱能级 $E_t$”靠近 $E_i$ 会让 SRH 速率急剧飙升；切换为直接带隙材料（如 GaAs）时辐射分支瞬间跃居主导。上述公式基于单一非相互作用陷阱、陷阱中存储过剩电荷可忽略（$\\Delta n\\approx\\Delta p$）、非简并玻尔兹曼统计以及均匀体材料假设（表面复合需单独用表面复合速度 $S$ 处理）。"
+    ],
+    "equations": [
+     {
+      "name": "SRH 净复合率",
+      "tex": "U_{\\text{SRH}}=\\frac{np-n_i^2}{\\tau_{p0}(n+n_1)+\\tau_{n0}(p+p_1)},\\quad n_1=n_i e^{\\frac{E_t-E_i}{k_B T}},\\; p_1=n_i e^{\\frac{E_i-E_t}{k_B T}}",
+      "meaning": "单能级陷阱辅助的稳态净复合率；$E_t\\approx E_i$ 时 $n_1=p_1=n_i$，复合/产生效率最高。假设准稳态陷阱占据与非简并统计。",
+      "vars": [
+       [
+        "U_{\\text{SRH}}",
+        "SRH 净复合率（$<0$ 为净产生）",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "\\tau_{n0}, \\tau_{p0}",
+        "电子与空穴 SRH 特征寿命 $(v_{\\text{th}}\\sigma_{n,p}N_t)^{-1}$",
+        "s"
+       ],
+       [
+        "E_t",
+        "陷阱能级位置",
+        "eV"
+       ],
+       [
+        "n_1, p_1",
+        "费米能级位于 $E_t$ 时的特征电子/空穴浓度",
+        "cm⁻³"
+       ]
+      ]
+     },
+     {
+      "name": "辐射复合率",
+      "tex": "U_{\\text{rad}}=B(np-n_i^2)",
+      "meaning": "带间直接跃迁发出光子的净复合率；直接带隙半导体（GaAs、GaN）中 $B$ 极大，间接带隙硅中 $B$ 极小。",
+      "vars": [
+       [
+        "U_{\\text{rad}}",
+        "净辐射复合率",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "B",
+        "辐射复合系数（Si 约 $1.1\\times 10^{-14}$，GaAs 约 $10^{-10}$）",
+        "cm³/s"
+       ]
+      ]
+     },
+     {
+      "name": "俄歇复合率",
+      "tex": "U_{\\text{Auger}}=(C_n n+C_p p)(np-n_i^2)",
+      "meaning": "三载流子碰撞复合率，在重掺杂（$\\gtrsim 10^{18}\\text{ cm}^{-3}$）或强注入下占主导，是硅发射区与太阳电池效率的本征上限来源。",
+      "vars": [
+       [
+        "U_{\\text{Auger}}",
+        "净俄歇复合率",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "C_n, C_p",
+        "eeh 与 ehh 俄歇系数（Si 中约 $2.8\\times 10^{-31}$、$9.9\\times 10^{-32}$）",
+        "cm⁶/s"
+       ]
+      ]
+     },
+     {
+      "name": "总有效少子寿命",
+      "tex": "\\frac{1}{\\tau_{\\text{eff}}}=\\frac{1}{\\tau_{\\text{SRH}}}+\\frac{1}{\\tau_{\\text{rad}}}+\\frac{1}{\\tau_{\\text{Auger}}}",
+      "meaning": "三种并联复合通道合成的总少子寿命（忽略表面复合时），最短的单项寿命决定整体寿命。",
+      "vars": [
+       [
+        "\\tau_{\\text{eff}}",
+        "总有效体寿命",
+        "s"
+       ],
+       [
+        "\\tau_{\\text{SRH}}, \\tau_{\\text{rad}}, \\tau_{\\text{Auger}}",
+        "各单机制对应的少子寿命",
+        "s"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "对浓度为 $N_t$、占据几率为 $f_t$ 的单一深能级 $E_t$，写出四个微观过程速率：电子俘获 $r_1=c_n n N_t(1-f_t)$、电子热发射 $r_2=e_n N_t f_t$、空穴俘获 $r_3=c_p p N_t f_t$、空穴热发射 $r_4=e_p N_t(1-f_t)$，其中 $c_{n,p}=v_{\\text{th}}\\sigma_{n,p}$。",
+     "利用热平衡细致平衡条件（$r_1=r_2$ 且 $r_3=r_4$）以及平衡态 $f_{t0}=[1+e^{(E_t-E_F)/k_B T}]^{-1}$，消去发射系数得 $e_n=c_n n_1$、$e_p=c_p p_1$。",
+     "在稳态下陷阱占据几率不变，净电子俘获率等于净空穴俘获率：$r_1-r_2=r_3-r_4$，由此解出稳态占据几率 $f_t=\\frac{c_n n+c_p p_1}{c_n(n+n_1)+c_p(p+p_1)}$。",
+     "将 $f_t$ 代回 $U_{\\text{SRH}}=r_1-r_2$，并利用 $n_1 p_1=n_i^2$ 与 $\\tau_{n0}=(c_n N_t)^{-1}$、$\\tau_{p0}=(c_p N_t)^{-1}$，整理即得 $U_{\\text{SRH}}=\\frac{np-n_i^2}{\\tau_{p0}(n+n_1)+\\tau_{n0}(p+p_1)}$。",
+     "在低注入 n 型区（$n\\approx N_D\\gg p,n_1,p_1$），$np-n_i^2\\approx N_D\\Delta p$ 且分母简化为 $\\tau_{p0}N_D$，于是 $U_{\\text{SRH}}\\approx\\Delta p/\\tau_{p0}$；而在耗尽区（$n,p\\ll n_i$ 且 $E_t=E_i$），则得净热产生率 $U_{\\text{SRH}}\\approx -n_i/(\\tau_{p0}+\\tau_{n0})\\equiv -n_i/\\tau_g$。"
+    ],
+    "example": "比较 $300\\text{ K}$ 下重掺杂 n 型硅（$N_D=1.0\\times 10^{19}\\text{ cm}^{-3}$，低注入 $\\Delta p\\ll N_D$）中三种复合寿命。取 $\\tau_{p0}=10\\,\\mu\\text{s}$、$B=1.1\\times 10^{-14}\\text{ cm}^3/\\text{s}$、$C_n=2.8\\times 10^{-31}\\text{ cm}^6/\\text{s}$：第一步，SRH 寿命 $\\tau_{\\text{SRH}}\\approx\\tau_{p0}=10\\,\\mu\\text{s}$；第二步，辐射寿命 $\\tau_{\\text{rad}}=1/(B N_D)=1/(1.1\\times 10^{-14}\\times 10^{19})=9.09\\,\\mu\\text{s}$；第三步，俄歇寿命 $\\tau_{\\text{Auger}}=1/(C_n N_D^2)=1/(2.8\\times 10^{-31}\\times 10^{38})=3.57\\times 10^{-8}\\text{ s}=35.7\\text{ ns}$；第四步，总有效寿命 $\\tau_{\\text{eff}}=(10^5+1.1\\times 10^5+2.8\\times 10^7)^{-1}=35.4\\text{ ns}$。可见在此重掺杂发射区中，俄歇复合贡献了超过 $99\\%$ 的复合率。",
+    "numbers": "$300\\text{ K}$ 硅中 $\\tau_{\\text{SRH}}$ 跨度极大：掺金高速开关器件约 $1\\text{ ns}$，器件级硅约 $1\\text{--}100\\,\\mu\\text{s}$，超纯区熔硅可达 $>1\\text{ ms}$；硅 $B\\approx 1.1\\times 10^{-14}\\text{ cm}^3/\\text{s}$、$C_n\\approx 2.8\\times 10^{-31}\\text{ cm}^6/\\text{s}$、$C_p\\approx 9.9\\times 10^{-32}\\text{ cm}^6/\\text{s}$；GaAs 中 $B\\approx 1\\text{--}7\\times 10^{-10}\\text{ cm}^3/\\text{s}$。",
+    "history": "1952 年肖克利与里德（W. T. Read）以及罗伯特·霍尔（Robert N. Hall）各自独立建立了深能级陷阱复合的 SRH 统计理论；1925 年皮埃尔·俄歇在原子中发现俄歇效应，后由 Beattie 与 Landsberg（1959）及 Dziewior 与 Schmid（1977）定量确立了硅中俄歇系数，奠定了太阳电池与功率器件效率极限的物理基石。",
+    "applications": "直接带隙的辐射复合驱动了 LED 与半导体激光器；硅中故意引入深陷阱（Au/Pt 或电子辐照）可缩短开关二极管的反向恢复时间，而光伏与图像传感器则竭力钝化缺陷以抑制 SRH 并靠结构优化规避俄歇损失。",
+    "misconceptions": [
+     "误区：“硅是半导体，所以通电后也能像 LED 一样高效发光。” 纠正：硅是间接带隙，辐射复合系数比 GaAs 低约四个数量级，绝大多数电子-空穴通过 SRH 或俄歇机制将能量变成晶格热（声子），发光效率极低。",
+     "误区：“浅施主/受主掺杂能级离带边最近，因此是最强的 SRH 复合中心。” 纠正：浅能级离导带或价带太近，俘获的载流子极易被热激发重新发射回去，难以完成与另一类载流子的复合；位于禁带正中（$E_t\\approx E_i$）的深能级才是最致命的复合中心。",
+     "误区：“反向偏置耗尽区里几乎没有自由载流子，所以 SRH 公式算出速率为零。” 纠正：当 $n,p\\ll n_i$ 时，$np-n_i^2\\approx -n_i^2<0$，SRH 机制反转为空穴与电子的净热产生（$U_{\\text{SRH}}\\approx -n_i/\\tau_g$），在电场扫出下形成硅二极管的反偏漏电流。"
+    ],
+    "quiz": [
+     {
+      "q": "在硅的禁带中，哪一位置的缺陷陷阱能级 $E_t$ 是最高效的 SRH 复合与热产生中心？",
+      "options": [
+       "紧贴导带底 $E_c$",
+       "紧贴价带顶 $E_v$",
+       "位于禁带中央附近（$E_t\\approx E_i$）",
+       "位于导带内部 $E_c$ 之上"
+      ],
+      "answer": 2,
+      "explain": "当 $E_t\\approx E_i$ 时，SRH 分母中的 $n_1+p_1$ 达到最小值 $2n_i$，陷阱对电子和空穴的俘获与发射最均衡，因此复合和耗尽区热产生效率最高。"
+     },
+     {
+      "q": "为何在 $N_D=10^{19}\\text{ cm}^{-3}$ 的重掺杂硅发射区中，俄歇复合会压倒 SRH 与辐射复合？",
+      "options": [
+       "重掺杂使硅变成直接带隙",
+       "俄歇是三体过程，其寿命按 $1/(C_n N_D^2)$ 随浓度平方急剧缩短",
+       "高掺杂下晶格缺陷全部消失",
+       "光子无法穿透重掺杂硅"
+      ],
+      "answer": 1,
+      "explain": "低注入重掺杂 n 型硅中，$\\tau_{\\text{SRH}}$ 基本与 $N_D$ 无关，$\\tau_{\\text{rad}}\\propto 1/N_D$，而俄歇寿命 $\\tau_{\\text{Auger}}=1/(C_n N_D^2)$ 下降最快，在 $10^{19}\\text{ cm}^{-3}$ 降至数十纳秒级。"
+     },
+     {
+      "q": "在反偏 p-n 结耗尽区中（$n,p\\ll n_i$），SRH 净复合率 $U_{\\text{SRH}}=R-G$ 的符号与物理含义是？",
+      "options": [
+       "等于零，因为没有载流子",
+       "大于零，表示净复合",
+       "小于零，表示净热产生，贡献反向漏电流",
+       "趋于正无穷"
+      ],
+      "answer": 2,
+      "explain": "耗尽区中 $np\\ll n_i^2$，使 $U_{\\text{SRH}}\\approx -n_i/\\tau_g<0$，即陷阱不断热产生电子-空穴对并被强电场扫出，形成产生电流。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Generation and recombination restore out-of-equilibrium carrier densities ($np\\neq n_i^2$) toward balance through three parallel channels: trap-assisted SRH, band-to-band radiative, and three-carrier Auger processes.",
+    "analogy": "Imagine the conduction and valence bands as the second and first floors of a building: radiative recombination is jumping straight down while flashing a burst of light; SRH recombination is taking a mid-level stair landing (a trap in the bandgap) in two easy steps, fastest when the landing sits halfway; Auger recombination is jumping into a crowd so your fall energy kicks a third person higher up the stairs. The analogy stops at quantum conservation rules: crystal momentum conservation separates direct from indirect bandgaps, and generation and recombination run simultaneously at all times—only their net difference $U=R-G$ matters macroscopically.",
+    "principle": [
+     "Thermal equilibrium is a dynamic balance where thermal generation equals recombination ($G_0=R_0$), locking $np=n_i^2$ (textbook value $n_i\\approx 1\\times 10^{10}\\text{ cm}^{-3}$ in $300\\text{ K}$ Si; modern value $9.65\\times 10^9\\text{ cm}^{-3}$). Injecting excess carriers by light or forward bias gives $np>n_i^2$ and net recombination $U=R-G>0$, whereas depleting carriers under reverse bias yields $np<n_i^2$ and net thermal generation $U<0$ (producing leakage current). Three bulk mechanisms act in parallel, so inverse lifetimes add: $1/\\tau_{\\text{eff}}=1/\\tau_{\\text{SRH}}+1/\\tau_{\\text{rad}}+1/\\tau_{\\text{Auger}}$.",
+     "Because silicon and germanium have indirect bandgaps, band-to-band transitions require a phonon to conserve crystal momentum, making radiative recombination exceedingly weak ($B\\approx 1.1\\times 10^{-14}\\text{ cm}^3/\\text{s}$ in Si versus $\\sim 10^{-10}\\text{ cm}^3/\\text{s}$ in direct-gap GaAs). At low-to-moderate doping, Shockley-Read-Hall (SRH) recombination through defect or deep-impurity levels $E_t$ (such as Au or Fe) dominates in Si, capturing an electron and hole sequentially and releasing energy as phonons. The SRH formula shows that traps near midgap ($E_t\\approx E_i$) minimize $n_1+p_1$ and act as the most efficient recombination-generation centers. Under low-level injection in n-type Si ($n\\approx N_D\\gg p,n_1,p_1$), SRH reduces simply to $U_{\\text{SRH}}\\approx\\Delta p/\\tau_{p0}$.",
+     "Above $\\sim 10^{18}\\text{--}10^{19}\\text{ cm}^{-3}$ doping or under intense high-level injection, three-carrier Auger recombination takes over: the energy released by an electron-hole pair excites a third electron (eeh) or hole (ehh) deep into its band, which then thermalizes via phonons. Because three particles must meet, $U_{\\text{Auger}}=(C_n n+C_p p)(np-n_i^2)$, causing the lifetime in heavily doped n-type Si to plunge as $1/(C_n N_D^2)$. In the interactive view, sweeping the doping or injection slider reveals a flat SRH plateau at low density followed by a steep Auger cliff at high density; moving the trap-level slider $E_t$ toward $E_i$ sharply spikes the SRH rate; switching from indirect Si to direct GaAs elevates the radiative channel to dominance. These expressions assume a single non-interacting trap level, negligible excess charge stored on traps ($\\Delta n\\approx\\Delta p$), non-degenerate Boltzmann statistics, and uniform bulk material (surface recombination is treated separately via surface recombination velocity $S$)."
+    ],
+    "equations": [
+     {
+      "name": "SRH Net Recombination Rate",
+      "tex": "U_{\\text{SRH}}=\\frac{np-n_i^2}{\\tau_{p0}(n+n_1)+\\tau_{n0}(p+p_1)},\\quad n_1=n_i e^{\\frac{E_t-E_i}{k_B T}},\\; p_1=n_i e^{\\frac{E_i-E_t}{k_B T}}",
+      "meaning": "Steady-state net trap-assisted recombination rate; peaks when $E_t\\approx E_i$ ($n_1=p_1=n_i$). Assumes quasi-steady trap occupancy and non-degenerate Boltzmann statistics.",
+      "vars": [
+       [
+        "U_{\\text{SRH}}",
+        "net SRH recombination rate ($<0$ for net generation)",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "\\tau_{n0}, \\tau_{p0}",
+        "electron and hole SRH lifetimes $(v_{\\text{th}}\\sigma_{n,p}N_t)^{-1}$",
+        "s"
+       ],
+       [
+        "E_t",
+        "trap energy level in the bandgap",
+        "eV"
+       ],
+       [
+        "n_1, p_1",
+        "characteristic densities when $E_F=E_t$",
+        "cm⁻³"
+       ]
+      ]
+     },
+     {
+      "name": "Radiative Recombination Rate",
+      "tex": "U_{\\text{rad}}=B(np-n_i^2)",
+      "meaning": "Net band-to-band photon-emitting recombination rate; huge in direct-bandgap materials (GaAs, GaN) and tiny in indirect-bandgap Si.",
+      "vars": [
+       [
+        "U_{\\text{rad}}",
+        "net radiative recombination rate",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "B",
+        "radiative coefficient ($\\sim 1.1\\times 10^{-14}$ in Si; $\\sim 10^{-10}$ in GaAs)",
+        "cm³/s"
+       ]
+      ]
+     },
+     {
+      "name": "Auger Recombination Rate",
+      "tex": "U_{\\text{Auger}}=(C_n n+C_p p)(np-n_i^2)",
+      "meaning": "Three-carrier recombination rate dominating at heavy doping ($\\gtrsim 10^{18}\\text{ cm}^{-3}$) or high injection; sets intrinsic efficiency limits in Si emitters and solar cells.",
+      "vars": [
+       [
+        "U_{\\text{Auger}}",
+        "net Auger recombination rate",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "C_n, C_p",
+        "eeh and ehh Auger coefficients ($\\sim 2.8\\times 10^{-31}$, $9.9\\times 10^{-32}$ in Si)",
+        "cm⁶/s"
+       ]
+      ]
+     },
+     {
+      "name": "Effective Bulk Minority Lifetime",
+      "tex": "\\frac{1}{\\tau_{\\text{eff}}}=\\frac{1}{\\tau_{\\text{SRH}}}+\\frac{1}{\\tau_{\\text{rad}}}+\\frac{1}{\\tau_{\\text{Auger}}}",
+      "meaning": "Combined bulk minority-carrier lifetime from parallel recombination channels (excluding surface recombination); the shortest single lifetime dominates.",
+      "vars": [
+       [
+        "\\tau_{\\text{eff}}",
+        "effective bulk carrier lifetime",
+        "s"
+       ],
+       [
+        "\\tau_{\\text{SRH}}, \\tau_{\\text{rad}}, \\tau_{\\text{Auger}}",
+        "individual channel lifetimes",
+        "s"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "For a single trap level $E_t$ with density $N_t$ and electron occupancy $f_t$, write the four transition rates: electron capture $r_1=c_n n N_t(1-f_t)$, electron emission $r_2=e_n N_t f_t$, hole capture $r_3=c_p p N_t f_t$, and hole emission $r_4=e_p N_t(1-f_t)$, where $c_{n,p}=v_{\\text{th}}\\sigma_{n,p}$.",
+     "Enforce detailed balance at thermal equilibrium ($r_1=r_2$ and $r_3=r_4$) with $f_{t0}=[1+e^{(E_t-E_F)/k_B T}]^{-1}$ to obtain $e_n=c_n n_1$ and $e_p=c_p p_1$.",
+     "In steady state, trap occupancy is constant, so net electron capture equals net hole capture ($r_1-r_2=r_3-r_4$), giving $f_t=\\frac{c_n n+c_p p_1}{c_n(n+n_1)+c_p(p+p_1)}$.",
+     "Substitute $f_t$ back into $U_{\\text{SRH}}=r_1-r_2$ and use $n_1 p_1=n_i^2$ with $\\tau_{n0}=(c_n N_t)^{-1}$, $\\tau_{p0}=(c_p N_t)^{-1}$ to arrive at $U_{\\text{SRH}}=\\frac{np-n_i^2}{\\tau_{p0}(n+n_1)+\\tau_{n0}(p+p_1)}$.",
+     "Under low-level injection in n-type material ($n\\approx N_D\\gg p,n_1,p_1$), $U_{\\text{SRH}}\\approx\\Delta p/\\tau_{p0}$; in a depleted reverse-biased region ($n,p\\ll n_i$, $E_t=E_i$), it reduces to net thermal generation $U_{\\text{SRH}}\\approx -n_i/(\\tau_{p0}+\\tau_{n0})\\equiv -n_i/\\tau_g$."
+    ],
+    "example": "Compare the three lifetimes in heavily doped n-type Si at $300\\text{ K}$ with $N_D=1.0\\times 10^{19}\\text{ cm}^{-3}$ under low-level injection ($\\Delta p\\ll N_D$), taking $\\tau_{p0}=10\\,\\mu\\text{s}$, $B=1.1\\times 10^{-14}\\text{ cm}^3/\\text{s}$, and $C_n=2.8\\times 10^{-31}\\text{ cm}^6/\\text{s}$. (1) SRH lifetime: $\\tau_{\\text{SRH}}\\approx\\tau_{p0}=10\\,\\mu\\text{s}$. (2) Radiative lifetime: $\\tau_{\\text{rad}}=1/(B N_D)=1/(1.1\\times 10^{-14}\\times 10^{19})=9.09\\,\\mu\\text{s}$. (3) Auger lifetime: $\\tau_{\\text{Auger}}=1/(C_n N_D^2)=1/(2.8\\times 10^{-31}\\times 10^{38})=3.57\\times 10^{-8}\\text{ s}=35.7\\text{ ns}$. (4) Effective lifetime: $\\tau_{\\text{eff}}=(10^5+1.1\\times 10^5+2.8\\times 10^7)^{-1}=35.4\\text{ ns}$. Auger accounts for over $99\\%$ of recombination in this emitter.",
+    "numbers": "In $300\\text{ K}$ Si, $\\tau_{\\text{SRH}}$ spans $\\sim 1\\text{ ns}$ (Au-doped fast switches), $1\\text{--}100\\,\\mu\\text{s}$ (device-grade Si), to $>1\\text{ ms}$ (ultra-pure float-zone Si); Si $B\\approx 1.1\\times 10^{-14}\\text{ cm}^3/\\text{s}$, $C_n\\approx 2.8\\times 10^{-31}\\text{ cm}^6/\\text{s}$, $C_p\\approx 9.9\\times 10^{-32}\\text{ cm}^6/\\text{s}$; GaAs $B\\approx 1\\text{--}7\\times 10^{-10}\\text{ cm}^3/\\text{s}$.",
+    "history": "William Shockley and W. T. Read Jr., and independently Robert N. Hall, published the SRH trap-recombination statistics in 1952. Building on Pierre Auger's 1925 atomic effect, Beattie & Landsberg (1959) and Dziewior & Schmid (1977) quantified semiconductor Auger recombination, defining the fundamental efficiency limits of silicon solar cells and heavily doped emitters.",
+    "applications": "Radiative recombination in direct-gap semiconductors powers LEDs and diode lasers; controlled SRH lifetime killing (Au/Pt or irradiation) speeds up silicon power switches, whereas solar cells and image sensors rely on ultra-low defect density and optimized doping to suppress both SRH and Auger losses.",
+    "misconceptions": [
+     "Misconception: \"Silicon should emit light efficiently when forward biased, just like an LED.\" Correction: Silicon has an indirect bandgap, so its radiative coefficient $B$ is roughly four orders of magnitude smaller than GaAs; nearly all recombination energy becomes heat via SRH or Auger processes.",
+     "Misconception: \"Shallow dopant levels near the band edges are the strongest SRH recombination centers.\" Correction: Carriers captured by shallow traps are almost immediately re-emitted thermally before meeting an opposite carrier; deep midgap traps ($E_t\\approx E_i$) are far more effective.",
+     "Misconception: \"With almost no free carriers in a reverse-biased depletion region, SRH rate must be zero.\" Correction: When $n,p\\ll n_i$, $np-n_i^2\\approx -n_i^2<0$, turning SRH into net thermal generation ($U_{\\text{SRH}}\\approx -n_i/\\tau_g$) that feeds reverse leakage current."
+    ],
+    "quiz": [
+     {
+      "q": "Which trap energy position $E_t$ inside the silicon bandgap makes the most efficient SRH recombination-generation center?",
+      "options": [
+       "Right next to the conduction band edge $E_c$",
+       "Right next to the valence band edge $E_v$",
+       "Near the middle of the bandgap ($E_t\\approx E_i$)",
+       "Above $E_c$ inside the conduction band"
+      ],
+      "answer": 2,
+      "explain": "At $E_t\\approx E_i$, $n_1+p_1$ hits its minimum ($2n_i$), balancing electron and hole capture/emission and maximizing the SRH rate."
+     },
+     {
+      "q": "Why does Auger recombination overpower SRH and radiative recombination in a $N_D=10^{19}\\text{ cm}^{-3}$ Si emitter?",
+      "options": [
+       "Heavy doping converts Si into a direct-bandgap semiconductor",
+       "Auger is a three-carrier process whose lifetime falls as $1/(C_n N_D^2)$",
+       "All crystal traps vanish above $10^{18}\\text{ cm}^{-3}$",
+       "Photons cannot exit heavily doped Si"
+      ],
+      "answer": 1,
+      "explain": "In heavily doped n-type Si under low injection, $\\tau_{\\text{Auger}}=1/(C_n N_D^2)$ shrinks quadratically with $N_D$, dropping to tens of nanoseconds at $10^{19}\\text{ cm}^{-3}$."
+     },
+     {
+      "q": "Inside a reverse-biased p-n junction depletion region where $n,p\\ll n_i$, what is the sign and meaning of $U_{\\text{SRH}}=R-G$?",
+      "options": [
+       "Zero, because no carriers are present",
+       "Positive, indicating net recombination",
+       "Negative, indicating net thermal generation that drives reverse leakage current",
+       "Infinite"
+      ],
+      "answer": 2,
+      "explain": "Because $np\\ll n_i^2$, $U_{\\text{SRH}}\\approx -n_i/\\tau_g<0$: traps continuously generate electron-hole pairs that the junction field sweeps out as leakage current."
+     }
+    ]
+   }
+  },
+  "continuity": {
+   "zh": {
+    "summary": "连续性方程把漂移、扩散、产生与复合统一为载流子数守恒定律，由此导出的少子扩散长度 $L=\\sqrt{D\\tau}$ 刻画了注入少子复合前能走多远。",
+    "analogy": "把半导体里的某一薄片想象成一家咖啡馆：店内人数的变化速率，等于每秒从门口净涌入的人数（电流散度），加上店里新出现的人（产生），减去离开消失的人（复合）。而扩散长度好比人群从入口散开后、在逐一离场前平均能走到大厅多深处。但这一流体类比在强注入与短尺度下会失效：大注入时多子与少子通过空间电荷电中性耦合（双极输运），不能再把少子当成独立客流；当器件尺寸缩至载流子平均自由程（数十纳米）以下时，连续介质扩散方程本身也会让位于弹道输运。",
+    "principle": [
+     "在任意微小体积元 $[x,x+dx]$ 内，载流子浓度的随时间变化率必须等于净流入粒子通量加上局部产生率减去复合率。由于空穴粒子流 $F_p=+J_p/q$，净流入率为 $-\\frac{\\partial F_p}{\\partial x}=-\\frac{1}{q}\\frac{\\partial J_p}{\\partial x}$；而电子带负电，粒子流 $F_n=-J_n/q$，净流入率为 $+\\frac{1}{q}\\frac{\\partial J_n}{\\partial x}$。这就是一维电子与空穴连续性方程——结合漂移-扩散方程与泊松方程，它们共同构成整个半导体器件物理的封闭控制方程组。",
+     "在均匀掺杂、准中性且满足低水平注入（例如 n 型区中 $\\Delta p\\ll n_0$，此时少子寿命 $\\tau_p$ 近似为常数且无需考虑多子浓度显著变化）的条件下，将漂移-扩散电流代入空穴连续性方程，便得到少数载流子扩散方程。若该区无外加光照（$G_L=0$）、电场可忽略（$\\mathcal{E}\\approx 0$）且处于稳态（$\\partial\\Delta p/\\partial t=0$），方程简化为经典二阶常微分方程 $d^2\\Delta p/dx^2-\\Delta p/L_p^2=0$，其中 $L_p=\\sqrt{D_p\\tau_p}$ 定义为空穴扩散长度（同理电子为 $L_n=\\sqrt{D_n\\tau_n}$）。在半无限长硅条边界 $x=0$ 维持过剩空穴 $\\Delta p(0)$ 时，解为纯指数衰减 $\\Delta p(x)=\\Delta p(0)e^{-x/L_p}$，扩散长度正是过剩少子衰减至 $1/e$（约 $36.8\\%$）的特征距离。",
+     "在交互仿真中，当你增大“少子寿命 $\\tau$”或“扩散系数 $D$”滑块时，指数衰减尾巴明显拉长（$L=\\sqrt{D\\tau}$ 增大）；若在时域脉冲模式（海恩斯-肖克利实验）中打开“外加电场”滑块，你会同时看到三大物理过程同台上演：整个少子脉冲以 $\\mu_p\\mathcal{E}$ 向下游漂移，宽度按 $\\sqrt{4 D_p t}$ 展宽，总面积按 $e^{-t/\\tau_p}$ 因复合而衰减。若将“区域宽度 $W$”滑块缩短到远小于 $L_p$（短基区近似，$W\\ll L_p$），原本弯曲的指数分布会拉直为近似直线，斜率变陡、扩散电流随之大幅增大——这正是双极晶体管要求超薄基区的核心原因。"
+    ],
+    "equations": [
+     {
+      "name": "一维载流子连续性方程",
+      "tex": "\\frac{\\partial n}{\\partial t}=\\frac{1}{q}\\frac{\\partial J_n}{\\partial x}+G_n-R_n,\\quad \\frac{\\partial p}{\\partial t}=-\\frac{1}{q}\\frac{\\partial J_p}{\\partial x}+G_p-R_p",
+      "meaning": "电荷与粒子数守恒的普遍一维微分形式；无需低注入或零场假设，但假设连续介质描述成立。",
+      "vars": [
+       [
+        "J_n, J_p",
+        "电子与空穴总电流密度",
+        "A/cm²"
+       ],
+       [
+        "G_n, G_p",
+        "电子与空穴总产生率",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "R_n, R_p",
+        "电子与空穴总复合率",
+        "cm⁻³·s⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "少子扩散方程（n 型区空穴）",
+      "tex": "\\frac{\\partial \\Delta p}{\\partial t}=D_p\\frac{\\partial^2 \\Delta p}{\\partial x^2}-\\mu_p\\mathcal{E}\\frac{\\partial \\Delta p}{\\partial x}-\\frac{\\Delta p}{\\tau_p}+G_L",
+      "meaning": "描述均匀 n 型准中性区内过剩空穴 $\\Delta p=p-p_0$ 的时空演化；要求低水平注入（$\\Delta p\\ll n_0$）、均匀电场 $\\mathcal{E}$ 及恒定 $D_p,\\tau_p$。",
+      "vars": [
+       [
+        "\\Delta p",
+        "过剩少数载流子（空穴）浓度",
+        "cm⁻³"
+       ],
+       [
+        "\\tau_p",
+        "少子（空穴）复合寿命",
+        "s"
+       ],
+       [
+        "G_L",
+        "外加光生/非热产生率",
+        "cm⁻³·s⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "稳态零场衰减与扩散长度",
+      "tex": "\\Delta p(x)=\\Delta p(0)\\,e^{-x/L_p},\\quad L_p=\\sqrt{D_p\\tau_p},\\quad L_n=\\sqrt{D_n\\tau_n}",
+      "meaning": "半无限长准中性区（$W\\gg L_p$）在 $\\mathcal{E}=0$、$G_L=0$ 下的稳态少子分布；扩散长度 $L$ 为少子复合前平均扩散距离。",
+      "vars": [
+       [
+        "L_p, L_n",
+        "空穴与电子扩散长度",
+        "cm"
+       ],
+       [
+        "\\Delta p(0)",
+        "$x=0$ 边界处注入的过剩空穴浓度",
+        "cm⁻³"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "取截面为 $A$、厚度为 $dx$ 的半导体微元，空穴数变化率为 $A\\,dx\\,\\frac{\\partial p}{\\partial t}=A\\left[F_p(x)-F_p(x+dx)\\right]+A\\,dx\\,(G_p-R_p)$。",
+     "将粒子流 $F_p=J_p/q$ 展开为 $F_p(x+dx)\\approx F_p(x)+\\frac{\\partial F_p}{\\partial x}dx$，消去 $A\\,dx$ 即得空穴连续性方程 $\\frac{\\partial p}{\\partial t}=-\\frac{1}{q}\\frac{\\partial J_p}{\\partial x}+G_p-R_p$。",
+     "在均匀 n 型准中性区（$p=p_0+\\Delta p$，低注入下 $R_p-G_{p,\\text{th}}=\\Delta p/\\tau_p$，外加产生 $G_L=0$），代入零电场扩散电流 $J_p=-q D_p\\frac{\\partial \\Delta p}{\\partial x}$，得 $\\frac{\\partial \\Delta p}{\\partial t}=D_p\\frac{\\partial^2 \\Delta p}{\\partial x^2}-\\frac{\\Delta p}{\\tau_p}$。",
+     "取稳态条件 $\\frac{\\partial \\Delta p}{\\partial t}=0$ 并定义扩散长度 $L_p\\equiv\\sqrt{D_p\\tau_p}$，方程化为 $\\frac{d^2\\Delta p}{dx^2}-\\frac{\\Delta p}{L_p^2}=0$。",
+     "通解为 $\\Delta p(x)=A e^{-x/L_p}+B e^{+x/L_p}$；对半无限区施加边界条件 $\\Delta p(0)=\\Delta p_0$ 且 $\\Delta p(\\infty)=0$，得 $B=0$、$A=\\Delta p_0$，即 $\\Delta p(x)=\\Delta p(0)e^{-x/L_p}$，对应入口扩散电流 $J_p(0)=-q D_p\\left.\\frac{d\\Delta p}{dx}\\right|_{x=0}=\\frac{q D_p\\Delta p(0)}{L_p}$。"
+    ],
+    "example": "$300\\text{ K}$ 下 n 型硅掺杂 $N_D=1.0\\times 10^{16}\\text{ cm}^{-3}$，少子空穴迁移率 $\\mu_p=400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，少子寿命 $\\tau_p=10\\,\\mu\\text{s}$。在半无限长零电场硅条 $x=0$ 处维持稳态注入 $\\Delta p(0)=1.0\\times 10^{13}\\text{ cm}^{-3}$：第一步，校验低注入条件 $\\Delta p(0)=10^{13}\\ll N_D=10^{16}\\text{ cm}^{-3}$，成立；第二步，由爱因斯坦关系算得 $D_p=\\mu_p V_T=400\\times 0.02585=10.34\\text{ cm}^2/\\text{s}$；第三步，空穴扩散长度 $L_p=\\sqrt{D_p\\tau_p}=\\sqrt{10.34\\times 10^{-5}}=1.017\\times 10^{-2}\\text{ cm}\\approx 102\\,\\mu\\text{m}$；第四步，在 $x=102\\,\\mu\\text{m}$ 处 $\\Delta p=10^{13}\\times e^{-1}\\approx 3.68\\times 10^{12}\\text{ cm}^{-3}$；第五步，入口空穴扩散电流密度 $J_p(0)=q D_p\\Delta p(0)/L_p=(1.602\\times 10^{-19}\\times 10.34\\times 10^{13})/0.01017\\approx 1.63\\text{ mA/cm}^2$。",
+    "numbers": "器件级硅中少子扩散长度 $L_n,L_p$ 通常在 $10\\,\\mu\\text{m}$ 至数毫米之间（高纯光伏硅片可达 $0.5\\text{--}2\\text{ mm}$，远厚于 $150\\,\\mu\\text{m}$ 硅片）；重掺杂硅发射区因俄歇复合 $L$ 可短至 $<1\\,\\mu\\text{m}$；直接带隙 GaAs 因寿命仅纳秒级，$L$ 通常为数微米。",
+    "history": "1949 年肖克利求解少子连续性方程，首次推导出理想 p-n 结二极管电流方程与双极晶体管放大原理；同年至 1951 年，海恩斯与肖克利在锗条中完成了著名的海恩斯-肖克利实验，直接观测到少子脉冲同时漂移、扩散与复合的过程。",
+    "applications": "扩散长度是 p-n 结反向饱和电流 $J_0$、双极晶体管基区输运系数（要求基区宽 $W_B\\ll L_B$）以及太阳电池量子效率（要求 $L$ 大于光吸收深度）的核心设计参数。",
+    "misconceptions": [
+     "误区：“少子注入后最多只能走到距离 $L$ 处，超过 $L$ 就彻底消失了。” 纠正：$L=\\sqrt{D\\tau}$ 是指数衰减特征长度，在 $x=L$ 处仍有 $1/e\\approx 36.8\\%$ 的过剩少子存活，在 $x=3L$ 处才降至约 $5\\%$。",
+     "误区：“稳态下只要有电流流过，少子浓度就不随位置变化。” 纠正：稳态只代表 $\\partial\\Delta p/\\partial t=0$（不随时间变化），在空间上由于沿途不断复合，扩散电流和 $\\Delta p(x)$ 仍随位置 $x$ 衰减，减少的空穴电流由多子（电子）电流接力补足，从而保持总电流 $J_n+J_p$ 处处守恒。",
+     "误区：“连续性方程里的 $\\tau_p$ 是任意注入水平下的固定常数。” 纠正：线性复合项 $\\Delta p/\\tau_p$ 仅在低水平注入（$\\Delta p\\ll n_0$）成立；大注入下需回归完整 SRH 与俄歇公式，且电子与空穴以双极扩散系数 $D_a$ 协同扩散。"
+    ],
+    "quiz": [
+     {
+      "q": "在零电场准中性 n 型硅中，若少子空穴寿命 $\\tau_p$ 增大为原来的 $4$ 倍而 $D_p$ 不变，空穴扩散长度 $L_p$ 如何变化？",
+      "options": [
+       "增大为原来的 $4$ 倍",
+       "增大为原来的 $2$ 倍",
+       "缩小为原来的 $1/2$",
+       "保持不变"
+      ],
+      "answer": 1,
+      "explain": "由 $L_p=\\sqrt{D_p\\tau_p}$ 可知，$\\tau_p$ 变为 $4$ 倍时，$L_p$ 变为 $\\sqrt{4}=2$ 倍。"
+     },
+     {
+      "q": "为什么电子连续性方程中电流导数项前是正号（$+\\frac{1}{q}\\frac{\\partial J_n}{\\partial x}$），而空穴方程中是负号（$-\\frac{1}{q}\\frac{\\partial J_p}{\\partial x}$）？",
+      "options": [
+       "电子的有效质量更小",
+       "电子带负电 $-q$，粒子通量 $F_n=-J_n/q$ 与空穴 $F_p=+J_p/q$ 符号相反",
+       "电子只发生漂移，空穴只发生扩散",
+       "电子的复合率定义为负数"
+      ],
+      "answer": 1,
+      "explain": "粒子数守恒写为 $-\\partial F/\\partial x$，代入 $F_p=+J_p/q$ 得负号，代入 $F_n=-J_n/q$ 则负负得正。"
+     },
+     {
+      "q": "在海恩斯-肖克利实验中，注入的少数载流子脉冲在均匀电场下沿半导体棒运动时，其波形随时间如何演化？",
+      "options": [
+       "保持窄脉冲且高度不变",
+       "整体以 $\\mu\\mathcal{E}$ 漂移，同时因扩散按 $\\sqrt{D t}$ 展宽、因复合按 $e^{-t/\\tau}$ 衰减面积",
+       "因复合展宽、因扩散漂移",
+       "向多子反方向漂移且面积不断增大"
+      ],
+      "answer": 1,
+      "explain": "连续性方程的三项分别对应脉冲中心漂移（$\\mu\\mathcal{E}t$）、高斯包络展宽（$\\propto\\sqrt{D t}$）以及总载流子数指数衰减（$e^{-t/\\tau}$）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The continuity equation unifies drift, diffusion, generation, and recombination into carrier conservation, yielding the minority-carrier diffusion length $L=\\sqrt{D\\tau}$ that measures how far injected carriers travel before recombining.",
+    "analogy": "Picture a thin slice of semiconductor as a café: the rate at which the headcount changes equals the net inflow through the doors (current divergence), plus anyone newly arriving inside (generation), minus anyone leaving (recombination). The diffusion length is the average depth patrons wander into the hall before exiting. This fluid analogy breaks down under high-level injection—where majority and minority carriers couple via space-charge neutrality (ambipolar transport)—and at nanoscale lengths below the mean free path, where continuum diffusion gives way to ballistic transport.",
+    "principle": [
+     "In any infinitesimal slice $[x,x+dx]$, the rate of change of carrier density equals the net particle inflow plus local generation minus recombination. Because hole particle flux is $F_p=+J_p/q$, net hole inflow is $-\\frac{\\partial F_p}{\\partial x}=-\\frac{1}{q}\\frac{\\partial J_p}{\\partial x}$; because electrons carry $-q$, $F_n=-J_n/q$, giving a plus sign $+\\frac{1}{q}\\frac{\\partial J_n}{\\partial x}$. Together with the drift-diffusion equations and Poisson's equation, these 1D continuity equations form the complete classical system governing semiconductor devices.",
+     "In a uniformly doped, quasi-neutral region under low-level injection (e.g., $\\Delta p\\ll n_0$ in n-type bulk, so $\\tau_p$ stays constant and majority perturbations are negligible), substituting drift-diffusion current into the continuity equation gives the minority-carrier diffusion equation. With zero external generation ($G_L=0$), negligible electric field ($\\mathcal{E}\\approx 0$), and steady state ($\\partial\\Delta p/\\partial t=0$), this simplifies to $d^2\\Delta p/dx^2-\\Delta p/L_p^2=0$, where $L_p=\\sqrt{D_p\\tau_p}$ is the hole diffusion length (and $L_n=\\sqrt{D_n\\tau_n}$ for electrons). In a semi-infinite bar with excess density $\\Delta p(0)$ maintained at $x=0$, the solution decays exponentially as $\\Delta p(x)=\\Delta p(0)e^{-x/L_p}$, so $L_p$ is the characteristic distance over which excess holes fall to $1/e\\approx 36.8\\%$.",
+     "In the interactive animation, raising the lifetime $\\tau$ or diffusivity $D$ slider stretches the exponential decay tail as $L=\\sqrt{D\\tau}$ grows. In the time-dependent Haynes-Shockley pulse mode, turning up the electric-field slider lets you watch all three terms act together: the pulse center drifts at $\\mu_p\\mathcal{E}$, its width spreads as $\\sqrt{4 D_p t}$, and its area shrinks as $e^{-t/\\tau_p}$. Shrinking the region-width slider $W$ well below $L_p$ (the short-base limit, $W\\ll L_p$) straightens the exponential curve into a nearly linear slope, sharpening the gradient and boosting diffusion current—the exact design principle behind thin BJT bases."
+    ],
+    "equations": [
+     {
+      "name": "1D Carrier Continuity Equations",
+      "tex": "\\frac{\\partial n}{\\partial t}=\\frac{1}{q}\\frac{\\partial J_n}{\\partial x}+G_n-R_n,\\quad \\frac{\\partial p}{\\partial t}=-\\frac{1}{q}\\frac{\\partial J_p}{\\partial x}+G_p-R_p",
+      "meaning": "General 1D particle-conservation laws for electrons and holes; valid without low-injection or zero-field assumptions wherever continuum transport holds.",
+      "vars": [
+       [
+        "J_n, J_p",
+        "total electron and hole current densities",
+        "A/cm²"
+       ],
+       [
+        "G_n, G_p",
+        "total electron and hole generation rates",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "R_n, R_p",
+        "total electron and hole recombination rates",
+        "cm⁻³·s⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "Minority-Carrier Diffusion Equation (Holes in n-Type)",
+      "tex": "\\frac{\\partial \\Delta p}{\\partial t}=D_p\\frac{\\partial^2 \\Delta p}{\\partial x^2}-\\mu_p\\mathcal{E}\\frac{\\partial \\Delta p}{\\partial x}-\\frac{\\Delta p}{\\tau_p}+G_L",
+      "meaning": "Governs excess minority holes $\\Delta p=p-p_0$ in a uniform, quasi-neutral n-type region; assumes low-level injection ($\\Delta p\\ll n_0$), uniform $\\mathcal{E}$, and constant $D_p,\\tau_p$.",
+      "vars": [
+       [
+        "\\Delta p",
+        "excess minority hole concentration",
+        "cm⁻³"
+       ],
+       [
+        "\\tau_p",
+        "minority hole lifetime",
+        "s"
+       ],
+       [
+        "G_L",
+        "external (e.g., optical) generation rate",
+        "cm⁻³·s⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "Steady-State Decay & Diffusion Length",
+      "tex": "\\Delta p(x)=\\Delta p(0)\\,e^{-x/L_p},\\quad L_p=\\sqrt{D_p\\tau_p},\\quad L_n=\\sqrt{D_n\\tau_n}",
+      "meaning": "Steady-state excess profile in a semi-infinite field-free quasi-neutral region ($W\\gg L_p$, $G_L=0$); $L$ is the mean distance a minority carrier diffuses before recombining.",
+      "vars": [
+       [
+        "L_p, L_n",
+        "hole and electron diffusion lengths",
+        "cm"
+       ],
+       [
+        "\\Delta p(0)",
+        "excess hole density maintained at $x=0$",
+        "cm⁻³"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Consider a slab of area $A$ and thickness $dx$; hole conservation reads $A\\,dx\\,\\frac{\\partial p}{\\partial t}=A\\left[F_p(x)-F_p(x+dx)\\right]+A\\,dx\\,(G_p-R_p)$.",
+     "Expand $F_p(x+dx)\\approx F_p(x)+\\frac{\\partial F_p}{\\partial x}dx$ with $F_p=J_p/q$ and divide by $A\\,dx$ to obtain $\\frac{\\partial p}{\\partial t}=-\\frac{1}{q}\\frac{\\partial J_p}{\\partial x}+G_p-R_p$.",
+     "In a uniform quasi-neutral n-type region ($p=p_0+\\Delta p$, low injection so $R_p-G_{p,\\text{th}}=\\Delta p/\\tau_p$, $G_L=0$) with $\\mathcal{E}=0$, insert $J_p=-q D_p\\frac{\\partial\\Delta p}{\\partial x}$ to get $\\frac{\\partial\\Delta p}{\\partial t}=D_p\\frac{\\partial^2\\Delta p}{\\partial x^2}-\\frac{\\Delta p}{\\tau_p}$.",
+     "Set $\\frac{\\partial\\Delta p}{\\partial t}=0$ for steady state and define $L_p\\equiv\\sqrt{D_p\\tau_p}$, reducing the PDE to $\\frac{d^2\\Delta p}{dx^2}-\\frac{\\Delta p}{L_p^2}=0$.",
+     "The general solution is $\\Delta p(x)=A e^{-x/L_p}+B e^{+x/L_p}$. Applying $\\Delta p(0)=\\Delta p_0$ and $\\Delta p(\\infty)=0$ forces $B=0$ and yields $\\Delta p(x)=\\Delta p(0)e^{-x/L_p}$, with boundary diffusion current $J_p(0)=-q D_p\\left.\\frac{d\\Delta p}{dx}\\right|_{x=0}=\\frac{q D_p\\Delta p(0)}{L_p}$."
+    ],
+    "example": "Take n-type Si at $300\\text{ K}$ with $N_D=1.0\\times 10^{16}\\text{ cm}^{-3}$, minority hole mobility $\\mu_p=400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, and $\\tau_p=10\\,\\mu\\text{s}$. Steady injection holds $\\Delta p(0)=1.0\\times 10^{13}\\text{ cm}^{-3}$ at $x=0$ of a semi-infinite, field-free bar. (1) Check low-level injection: $10^{13}\\ll 10^{16}\\text{ cm}^{-3}$ (valid). (2) Hole diffusivity via Einstein's relation: $D_p=\\mu_p V_T=400\\times 0.02585=10.34\\text{ cm}^2/\\text{s}$. (3) Hole diffusion length: $L_p=\\sqrt{D_p\\tau_p}=\\sqrt{10.34\\times 10^{-5}}=1.017\\times 10^{-2}\\text{ cm}\\approx 102\\,\\mu\\text{m}$. (4) At $x=102\\,\\mu\\text{m}$, $\\Delta p=10^{13}e^{-1}\\approx 3.68\\times 10^{12}\\text{ cm}^{-3}$. (5) Boundary hole current density: $J_p(0)=q D_p\\Delta p(0)/L_p=(1.602\\times 10^{-19}\\times 10.34\\times 10^{13})/0.01017\\approx 1.63\\text{ mA/cm}^2$.",
+    "numbers": "In device-grade Si, $L_n$ and $L_p$ typically span $10\\,\\mu\\text{m}$ to several millimeters (solar-grade wafers reach $0.5\\text{--}2\\text{ mm}$, thicker than a $150\\,\\mu\\text{m}$ wafer); heavily doped Si emitters shrink to $L<1\\,\\mu\\text{m}$ via Auger recombination, and direct-gap GaAs typically has $L\\sim 1\\text{--}10\\,\\mu\\text{m}$.",
+    "history": "In 1949, William Shockley solved the minority-carrier continuity equation to derive the ideal p-n diode law and bipolar transistor gain. Between 1949 and 1951, J. R. Haynes and Shockley visually confirmed the equation by injecting minority-carrier pulses in germanium and tracking their simultaneous drift, diffusive broadening, and recombination decay.",
+    "applications": "Diffusion length directly governs p-n diode reverse saturation current $J_0$, BJT base transport efficiency (requiring base width $W_B\\ll L_B$), and solar-cell quantum efficiency (requiring $L$ to exceed the optical absorption depth).",
+    "misconceptions": [
+     "Misconception: \"Injected minority carriers stop dead at distance $L$ and vanish beyond it.\" Correction: $L=\\sqrt{D\\tau}$ is an exponential decay length—$36.8\\%$ ($1/e$) of the excess carriers still remain at $x=L$, and about $5\\%$ survive even at $x=3L$.",
+     "Misconception: \"Steady state means carrier density cannot vary with position $x$.\" Correction: Steady state only means $\\partial\\Delta p/\\partial t=0$; $\\Delta p(x)$ and $J_p(x)$ still decay with $x$ as holes recombine, while majority electron current rises to keep total current $J_n+J_p$ spatially constant.",
+     "Misconception: \"The minority lifetime $\\tau_p$ in the continuity equation stays constant at any injection level.\" Correction: Linear decay $\\Delta p/\\tau_p$ assumes low-level injection ($\\Delta p\\ll n_0$); high injection requires full SRH/Auger rates and coupled ambipolar diffusion $D_a$."
+    ],
+    "quiz": [
+     {
+      "q": "In a field-free quasi-neutral n-type Si bar, if hole lifetime $\\tau_p$ increases by $4\\times$ while $D_p$ stays fixed, how does $L_p$ change?",
+      "options": [
+       "Increases by $4\\times$",
+       "Increases by $2\\times$",
+       "Decreases by $2\\times$",
+       "Stays unchanged"
+      ],
+      "answer": 1,
+      "explain": "Since $L_p=\\sqrt{D_p\\tau_p}$, quadrupling $\\tau_p$ doubles the diffusion length $L_p$."
+     },
+     {
+      "q": "Why does the electron continuity equation have $+\\frac{1}{q}\\frac{\\partial J_n}{\\partial x}$ while the hole equation has $-\\frac{1}{q}\\frac{\\partial J_p}{\\partial x}$?",
+      "options": [
+       "Electrons have smaller effective mass",
+       "Electrons carry negative charge $-q$, so particle flux $F_n=-J_n/q$ has the opposite sign to $F_p=+J_p/q$",
+       "Electrons only drift while holes only diffuse",
+       "Electron recombination rate is defined as negative"
+      ],
+      "answer": 1,
+      "explain": "Particle conservation always enters as $-\\partial F/\\partial x$; inserting $F_p=+J_p/q$ leaves a minus sign, whereas inserting $F_n=-J_n/q$ flips it to a plus sign."
+     },
+     {
+      "q": "In a Haynes-Shockley experiment, how does an injected minority-carrier pulse evolve over time under a uniform electric field?",
+      "options": [
+       "It stays narrow and constant in height",
+       "It drifts at $\\mu\\mathcal{E}$, widens via diffusion ($\\propto\\sqrt{D t}$), and loses area via recombination ($\\propto e^{-t/\\tau}$)",
+       "It widens due to recombination and drifts due to diffusion",
+       "It moves opposite to the field and grows in area"
+      ],
+      "answer": 1,
+      "explain": "The three terms of the continuity equation produce simultaneous drift of the pulse center, Gaussian broadening ($\\propto\\sqrt{D t}$), and exponential area decay ($e^{-t/\\tau}$)."
+     }
+    ]
+   }
+  },
+  "quasi_fermi": {
+   "zh": {
+    "summary": "准费米能级在非平衡态下分别为电子与空穴各自建立局域热平衡标尺，其分裂度直接衡量偏离平衡的程度，其空间斜率则是总电流的唯一驱动力。",
+    "analogy": "设想一座被高墙隔成两半的泳池：平时墙上阀门打开，两边水面严格齐平（单一费米能级 $E_F$）；当外接水泵抽水或持续注水（偏压或光照）时，只要两边各自内部水面很快抚平，就会形成两个不同的液面高度 $E_{Fn}$ 与 $E_{Fp}$，液面差驱动跨墙回流（复合），而同一侧液面的倾斜坡度推动水流（总电流）。类比失效于极快超短脉冲或强场热载流子情形：若载流子连在各自能带内部都来不及热化到晶格温度 $T$，就不存在平整的“液面”，准费米能级近似便不再适用。",
+    "principle": [
+     "热平衡时整个半导体共享同一条处处水平的费米能级 $E_F$，从而锁定 $np=n_i^2$ 且净电流为零。当器件受到光照或外加偏压偏离平衡时，电子和空穴总体上不再平衡（$np\\neq n_i^2$），但神奇之处在于时间尺度的巨大分离：载流子在各自能带内部通过声子与载流子碰撞达到热化的时间仅约 $10^{-13}\\text{--}10^{-12}\\text{ s}$，比跨越禁带的复合寿命（$10^{-9}\\text{--}10^{-3}\\text{ s}$）快好几个数量级。因此，导带电子和价带空穴各自内部仍近似服从费米-狄拉克（非简并下为玻尔兹曼）分布，只需引入两条独立的准费米能级 $E_{Fn}$ 和 $E_{Fp}$ 即可精确表征非平衡态载流子浓度。",
+     "在非简并玻尔兹曼近似下，$n=n_i\\exp[(E_{Fn}-E_i)/(k_B T)]$、$p=n_i\\exp[(E_i-E_{Fp})/(k_B T)]$，两式相乘立即给出广义质量作用定律：$np=n_i^2\\exp[(E_{Fn}-E_{Fp})/(k_B T)]$。当正偏或光照注入过剩载流子时，$E_{Fn}>E_{Fp}$，$np>n_i^2$；当反偏耗尽载流子时，$E_{Fn}<E_{Fp}$，$np<n_i^2$；回到平衡态则两线重合于 $E_F$。值得留意多子与少子的悬殊灵敏度：在低注入 n 型硅中，$n$ 几乎不变，所以 $E_{Fn}$ 几乎钉死在原 $E_F$ 上纹丝不动，而 $p$ 暴涨数个数量级，导致 $E_{Fp}$ 向价带方向大幅下移！",
+     "准费米能级最强大的威力在于统一漂移与扩散：结合爱因斯坦关系，繁琐的漂移加扩散电流可以紧凑地合并为 $J_n=\\mu_n n\\frac{dE_{Fn}}{dx}$ 与 $J_p=\\mu_p p\\frac{dE_{Fp}}{dx}$。也就是说，无论局部电场多强、浓度梯度多陡，只要 $E_{Fn}$ 水平（斜率为零），电子的漂移电流与扩散电流就必然精准抵消，净电流严格为零；电流的真正热力学驱动力就是准费米能级的空间梯度（电化学势梯度）。拖动交互动画中的“正/反偏压”或“光照强度”滑块，你可以直观看到 $E_{Fn}$ 与 $E_{Fp}$ 在正偏/光照下向两侧分裂（理想正偏结内分裂量等于 $qV_a$，开路太阳电池则对应 $qV_{\\text{oc}}$），在反偏下交叉反转（$E_{Fn}<E_{Fp}$），且流过电流的区域准费米能级必出现倾斜；升高“温度”滑块则会随着 $n_i$ 激增把两条线拉向禁带中央 $E_i$。需注意：指数形式要求非简并统计且载流子温度等于晶格温度 $T$；在简并区（例如激光器粒子数反转判据 $E_{Fn}-E_{Fp}>E_g$）准费米能级概念依然成立，但需改用费米-狄拉克积分计算浓度。"
+    ],
+    "equations": [
+     {
+      "name": "准费米能级与载流子浓度",
+      "tex": "n=n_i\\exp\\!\\left(\\frac{E_{Fn}-E_i}{k_B T}\\right),\\quad p=n_i\\exp\\!\\left(\\frac{E_i-E_{Fp}}{k_B T}\\right)",
+      "meaning": "用两条独立准费米能级表达非平衡态电子与空穴浓度；假设带内已热化至晶格温度 $T$ 且满足非简并玻尔兹曼统计。",
+      "vars": [
+       [
+        "E_{Fn}, E_{Fp}",
+        "电子与空穴准费米能级",
+        "eV"
+       ],
+       [
+        "E_i",
+        "本征费米能级（随电势弯曲）",
+        "eV"
+       ],
+       [
+        "n_i",
+        "本征载流子浓度（$300\\text{ K}$ 硅约 $1\\times 10^{10}$）",
+        "cm⁻³"
+       ]
+      ]
+     },
+     {
+      "name": "广义质量作用定律",
+      "tex": "np=n_i^2\\exp\\!\\left(\\frac{E_{Fn}-E_{Fp}}{k_B T}\\right)",
+      "meaning": "准费米能级分裂度 $E_{Fn}-E_{Fp}$ 指数决定 $np$ 偏离平衡的程度；$E_{Fn}>E_{Fp}$ 为过剩注入，$E_{Fn}<E_{Fp}$ 为载流子耗尽。",
+      "vars": [
+       [
+        "E_{Fn}-E_{Fp}",
+        "准费米能级分裂量",
+        "eV"
+       ],
+       [
+        "k_B T",
+        "热能（$300\\text{ K}$ 时约 $0.02585$）",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "准费米能级梯度驱动的总电流",
+      "tex": "J_n=\\mu_n n\\frac{dE_{Fn}}{dx},\\quad J_p=\\mu_p p\\frac{dE_{Fp}}{dx}",
+      "meaning": "将漂移与扩散合二为一的电化学势输运方程；要求非简并爱因斯坦关系成立且温度均匀，可见准费米能级水平即意味着净电流为零。",
+      "vars": [
+       [
+        "J_n, J_p",
+        "总电子与空穴电流密度（漂移+扩散）",
+        "A/cm²"
+       ],
+       [
+        "\\frac{dE_{Fn}}{dx}, \\frac{dE_{Fp}}{dx}",
+        "准费米能级空间梯度",
+        "eV/cm（换算为 J/cm）"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从电子漂移-扩散总电流方程出发：$J_n=q\\mu_n n\\mathcal{E}+q D_n\\frac{dn}{dx}$，其中电场与本征能级斜率满足 $\\mathcal{E}=-\\frac{d\\phi}{dx}=\\frac{1}{q}\\frac{dE_i}{dx}$（单位制统一用焦耳或按 $E=q\\cdot\\text{eV}$ 换算）。",
+     "将准费米能级定义 $n(x)=n_i\\exp\\!\\left(\\frac{E_{Fn}(x)-E_i(x)}{k_B T}\\right)$ 对位置 $x$ 求导（假设温度均匀，$n_i$ 为常数），得 $\\frac{dn}{dx}=\\frac{n}{k_B T}\\left(\\frac{dE_{Fn}}{dx}-\\frac{dE_i}{dx}\\right)$。",
+     "利用非简并爱因斯坦关系 $q D_n=\\mu_n k_B T$ 与 $\\frac{dE_i}{dx}=q\\mathcal{E}$，化简扩散项为 $q D_n\\frac{dn}{dx}=\\mu_n n\\frac{dE_{Fn}}{dx}-q\\mu_n n\\mathcal{E}$。",
+     "与漂移项 $+q\\mu_n n\\mathcal{E}$ 相加，电场显式项完全抵消，得到极其简洁的总电子电流表达式 $J_n=\\mu_n n\\frac{dE_{Fn}}{dx}$。",
+     "对空穴采用 $p=n_i\\exp\\!\\left(\\frac{E_i-E_{Fp}}{k_B T}\\right)$ 重复求导并代入 $J_p=q\\mu_p p\\mathcal{E}-q D_p\\frac{dp}{dx}$，同样消去显式电场项，得 $J_p=\\mu_p p\\frac{dE_{Fp}}{dx}$。"
+    ],
+    "example": "$300\\text{ K}$ 下 n 型硅掺杂 $N_D=1.0\\times 10^{16}\\text{ cm}^{-3}$，取教材值 $n_i=1.0\\times 10^{10}\\text{ cm}^{-3}$（用现代值 $9.65\\times 10^9\\text{ cm}^{-3}$ 时能级仅偏移不到 $1\\text{ meV}$），$k_B T=0.02585\\text{ eV}$。稳态光照产生过剩载流子 $\\Delta n=\\Delta p=1.0\\times 10^{13}\\text{ cm}^{-3}$：第一步，平衡态 $n_0=10^{16}\\text{ cm}^{-3}$、$p_0=10^4\\text{ cm}^{-3}$，$E_F-E_i=0.02585\\ln(10^6)=+0.357\\text{ eV}$；第二步，光照下多子 $n=1.001\\times 10^{16}\\text{ cm}^{-3}$，故 $E_{Fn}-E_i=0.02585\\ln(1.001\\times 10^6)=+0.3572\\text{ eV}$（相对 $E_F$ 仅上移 $0.026\\text{ meV}$，几乎不动）；第三步，少子 $p\\approx 1.0\\times 10^{13}\\text{ cm}^{-3}$（暴增 $10^9$ 倍），故 $E_{Fp}-E_i=-0.02585\\ln(10^3)=-0.179\\text{ eV}$；第四步，准费米能级分裂量 $E_{Fn}-E_{Fp}=0.3572-(-0.1786)=0.536\\text{ eV}$（校验 $k_B T\\ln(np/n_i^2)=0.536\\text{ eV}$），这也给出该注入水平下理想开路电压上限 $V_{\\text{oc}}\\approx 0.536\\text{ V}$。",
+    "numbers": "带内热化时间 $\\tau_{\\text{intra}}\\sim 0.1\\text{--}1\\text{ ps}$ 远短于带间复合寿命 $\\tau_{\\text{rec}}\\sim 1\\text{ ns--}1\\text{ ms}$；硅太阳电池 1 太阳光照下 $E_{Fn}-E_{Fp}\\approx 0.6\\text{--}0.75\\text{ eV}$；半导体激光器产生光增益需满足 Bernard-Duraffourg 条件 $E_{Fn}-E_{Fp}>E_g$。",
+    "history": "1949—1950 年，威廉·肖克利在其经典论文与专著《半导体中的电子与空穴》中正式提出准费米能级（并风趣地把 Fermi 倒拼命名为 imref）。此后它迅速成为器件物理、太阳电池肖克利-奎伊瑟效率极限（1961）、半导体激光器阈值判据（Bernard-Duraffourg，1961）以及现代 TCAD 仿真的通用语言。",
+    "applications": "在 p-n 结能带图分析、太阳电池最大开路电压评估、半导体激光器粒子数反转条件以及 TCAD 漂移-扩散数值求解中，准费米能级都是连接电压、载流子浓度与电流的核心桥梁。",
+    "misconceptions": [
+     "误区：“只要器件处于非平衡态（如加了偏压或光照），费米能级的概念就彻底失效，不能再用。” 纠正：虽然单一全局 $E_F$ 不再存在，但因带内热化远快于带间复合，电子与空穴各自仍保持带内准平衡，可用两条独立的准费米能级 $E_{Fn}$ 和 $E_{Fp}$ 精确描述。",
+     "误区：“在低注入光照下，$E_{Fn}$ 和 $E_{Fp}$ 会从原 $E_F$ 向两侧对称移开相同距离。” 纠正：多子浓度相对变化微乎其微，因此多子准费米能级几乎锚定在原 $E_F$；几乎全部的能级移动都发生在浓度呈数量级跃升的少子准费米能级上。",
+     "误区：“只要有强电场，就一定有大电流，和准费米能级是否倾斜无关。” 纠正：例如零偏 p-n 结耗尽区内建电场高达 $10^4\\text{--}10^5\\text{ V/cm}$，但因 $E_{Fn}=E_{Fp}=E_F$ 处处水平（$dE_F/dx=0$），巨大的漂移电流与扩散电流精确抵消，净电流严格为零。"
+    ],
+    "quiz": [
+     {
+      "q": "对 $N_D=10^{16}\\text{ cm}^{-3}$ 的 n 型硅施加低水平稳态光照（$\\Delta n=\\Delta p=10^{13}\\text{ cm}^{-3}$）后，$E_{Fn}$ 和 $E_{Fp}$ 相对原平衡 $E_F$ 如何移动？",
+      "options": [
+       "两者向相反方向移动完全相同的距离",
+       "$E_{Fn}$ 几乎不动，而 $E_{Fp}$ 朝价带方向大幅下移",
+       "$E_{Fp}$ 几乎不动，而 $E_{Fn}$ 朝导带方向大幅上移",
+       "两者都保持在原 $E_F$ 不变"
+      ],
+      "answer": 1,
+      "explain": "低注入下多子 $n$ 仅增加 $0.1\\%$，故 $E_{Fn}$ 仅微移约 $0.026\\text{ meV}$；少子 $p$ 暴增 $10^9$ 倍，导致 $E_{Fp}$ 大幅向下移动逾 $0.5\\text{ eV}$。"
+     },
+     {
+      "q": "若某半导体区域存在很强的内建电场，但电子准费米能级 $E_{Fn}(x)$ 在空间上完全水平（$dE_{Fn}/dx=0$），则该区净电子电流密度 $J_n$ 为？",
+      "options": [
+       "很大的纯漂移电流",
+       "很大的纯扩散电流",
+       "零，因为漂移电流与扩散电流彼此精确抵消",
+       "等于 $q n_i v_{\\text{sat}}$"
+      ],
+      "answer": 2,
+      "explain": "由 $J_n=\\mu_n n\\frac{dE_{Fn}}{dx}$ 可知，只要 $E_{Fn}$ 水平，漂移与扩散两个分量大小相等、方向相反，总电子电流为零。"
+     },
+     {
+      "q": "在非简并半导体中，准费米能级分裂量 $E_{Fn}-E_{Fp}$ 直接决定什么物理量？",
+      "options": [
+       "载流子迁移率之比 $\\mu_n/\\mu_p$",
+       "$np$ 乘积偏离热平衡的程度：$np=n_i^2\\exp[(E_{Fn}-E_{Fp})/(k_B T)]$",
+       "与温度无关的本征禁带宽度 $E_g$",
+       "电离净掺杂浓度 $N_D-N_A$"
+      ],
+      "answer": 1,
+      "explain": "由广义质量作用定律，$E_{Fn}-E_{Fp}$ 是控制 $np/n_i^2$ 指数偏离热平衡的直接热力学量。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Quasi-Fermi levels assign separate local equilibrium yardsticks to electrons and holes out of equilibrium: their splitting quantifies how far $np$ departs from $n_i^2$, and their spatial slope is the sole driving force for net current.",
+    "analogy": "Imagine a swimming pool divided by a central wall: at equilibrium a connecting valve keeps both sides at one flat water level (the single Fermi level $E_F$). When a pump or hose disturbs the pool (applied bias or light), water on each side still levels out quickly on its own, creating two distinct heights $E_{Fn}$ and $E_{Fp}$—the height difference drives overflow across the wall (recombination), while any tilt in a surface drives flow along that side (total current). The analogy breaks down under ultrafast pulses or extreme fields where hot carriers cannot even thermalize to lattice temperature $T$ within their own band, leaving no well-defined flat water level.",
+    "principle": [
+     "In thermal equilibrium, a single flat Fermi level $E_F$ governs both electrons and holes simultaneously, enforcing $np=n_i^2$ and zero net current. Under illumination or applied bias, the two populations fall out of equilibrium with each other ($np\\neq n_i^2$), yet a huge separation of timescales rescues statistical thermodynamics: carriers thermalize *within their own band* in $\\sim 10^{-13}\\text{--}10^{-12}\\text{ s}$, orders of magnitude faster than interband recombination ($\\sim 10^{-9}\\text{--}10^{-3}\\text{ s}$). Consequently, conduction electrons and valence holes each settle into their own internal quasi-equilibrium described by separate quasi-Fermi levels (imrefs), $E_{Fn}$ and $E_{Fp}$.",
+     "Within the non-degenerate Boltzmann approximation, $n=n_i\\exp[(E_{Fn}-E_i)/(k_B T)]$ and $p=n_i\\exp[(E_i-E_{Fp})/(k_B T)]$. Multiplying them yields the generalized mass-action law: $np=n_i^2\\exp[(E_{Fn}-E_{Fp})/(k_B T)]$. Excess injection (forward bias or light) splits $E_{Fn}>E_{Fp}$ ($np>n_i^2$), reverse-bias depletion flips $E_{Fn}<E_{Fp}$ ($np<n_i^2$), and equilibrium reunites them at $E_F$. Notice the stark asymmetry between majority and minority carriers: under low-level injection in n-type Si, $n$ barely budges so $E_{Fn}$ stays practically pinned to $E_F$, whereas $p$ leaps by orders of magnitude and sends $E_{Fp}$ plunging toward $E_v$.",
+     "Even more powerfully, applying the Einstein relation collapses drift and diffusion into a single unified law: $J_n=\\mu_n n\\frac{dE_{Fn}}{dx}$ and $J_p=\\mu_p p\\frac{dE_{Fp}}{dx}$. Regardless of how huge the electric field or concentration gradient may be individually, a flat $E_{Fn}$ guarantees exact drift-diffusion cancellation and zero net electron current; current flows *if and only if* a quasi-Fermi level tilts in space. Moving the bias or illumination slider in the animation splits $E_{Fn}$ and $E_{Fp}$ apart under forward bias/light (reaching $qV_a$ across an ideal junction or $qV_{\\text{oc}}$ in an open-circuit solar cell) and flips them under reverse bias, with visible slope wherever current flows; raising the temperature slider pulls both levels toward midgap $E_i$ as $n_i$ surges. Note the limits: the exponential forms require non-degenerate statistics and carrier temperature equal to lattice temperature $T$; in degenerate regimes (such as the laser population-inversion condition $E_{Fn}-E_{Fp}>E_g$), quasi-Fermi levels remain valid via Fermi-Dirac integrals."
+    ],
+    "equations": [
+     {
+      "name": "Quasi-Fermi Carrier Densities",
+      "tex": "n=n_i\\exp\\!\\left(\\frac{E_{Fn}-E_i}{k_B T}\\right),\\quad p=n_i\\exp\\!\\left(\\frac{E_i-E_{Fp}}{k_B T}\\right)",
+      "meaning": "Expresses non-equilibrium electron and hole concentrations via separate quasi-Fermi levels; assumes rapid intraband thermalization to lattice temperature $T$ and non-degenerate Boltzmann statistics.",
+      "vars": [
+       [
+        "E_{Fn}, E_{Fp}",
+        "electron and hole quasi-Fermi levels",
+        "eV"
+       ],
+       [
+        "E_i",
+        "intrinsic energy level (tracks electrostatic potential)",
+        "eV"
+       ],
+       [
+        "n_i",
+        "intrinsic carrier concentration ($\\approx 1\\times 10^{10}$ in $300\\text{ K}$ Si)",
+        "cm⁻³"
+       ]
+      ]
+     },
+     {
+      "name": "Generalized Mass-Action Law",
+      "tex": "np=n_i^2\\exp\\!\\left(\\frac{E_{Fn}-E_{Fp}}{k_B T}\\right)",
+      "meaning": "Shows how the quasi-Fermi splitting $E_{Fn}-E_{Fp}$ exponentially controls the departure of $np$ from equilibrium ($E_{Fn}>E_{Fp}$ for injection, $E_{Fn}<E_{Fp}$ for depletion).",
+      "vars": [
+       [
+        "E_{Fn}-E_{Fp}",
+        "quasi-Fermi level splitting",
+        "eV"
+       ],
+       [
+        "k_B T",
+        "thermal energy ($\\approx 0.02585$ at $300\\text{ K}$)",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "Unified Current from Quasi-Fermi Gradient",
+      "tex": "J_n=\\mu_n n\\frac{dE_{Fn}}{dx},\\quad J_p=\\mu_p p\\frac{dE_{Fp}}{dx}",
+      "meaning": "Combines drift and diffusion into one electrochemical-potential gradient; requires the non-degenerate Einstein relation and uniform temperature. Flat $E_{Fn}$ strictly implies $J_n=0$.",
+      "vars": [
+       [
+        "J_n, J_p",
+        "total electron and hole current densities (drift + diffusion)",
+        "A/cm²"
+       ],
+       [
+        "\\frac{dE_{Fn}}{dx}, \\frac{dE_{Fp}}{dx}",
+        "spatial gradient of quasi-Fermi energy",
+        "eV/cm (converted to J/cm)"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the electron drift-diffusion current $J_n=q\\mu_n n\\mathcal{E}+q D_n\\frac{dn}{dx}$, where the field relates to band bending via $\\mathcal{E}=-\\frac{d\\phi}{dx}=\\frac{1}{q}\\frac{dE_i}{dx}$ (with energies in joules, or $E=q\\cdot\\text{eV}$).",
+     "Differentiate $n(x)=n_i\\exp\\!\\left(\\frac{E_{Fn}(x)-E_i(x)}{k_B T}\\right)$ at uniform temperature (constant $n_i$) to obtain $\\frac{dn}{dx}=\\frac{n}{k_B T}\\left(\\frac{dE_{Fn}}{dx}-\\frac{dE_i}{dx}\\right)$.",
+     "Apply the non-degenerate Einstein relation $q D_n=\\mu_n k_B T$ and $\\frac{dE_i}{dx}=q\\mathcal{E}$ to rewrite the diffusion term as $q D_n\\frac{dn}{dx}=\\mu_n n\\frac{dE_{Fn}}{dx}-q\\mu_n n\\mathcal{E}$.",
+     "Add the drift term $+q\\mu_n n\\mathcal{E}$; the explicit field terms cancel identically, leaving $J_n=\\mu_n n\\frac{dE_{Fn}}{dx}$.",
+     "Repeating the exact steps with $p=n_i\\exp\\!\\left(\\frac{E_i-E_{Fp}}{k_B T}\\right)$ inside $J_p=q\\mu_p p\\mathcal{E}-q D_p\\frac{dp}{dx}$ likewise cancels the explicit field and gives $J_p=\\mu_p p\\frac{dE_{Fp}}{dx}$."
+    ],
+    "example": "Take n-type Si at $300\\text{ K}$ with $N_D=1.0\\times 10^{16}\\text{ cm}^{-3}$, textbook $n_i=1.0\\times 10^{10}\\text{ cm}^{-3}$ (the modern $9.65\\times 10^9\\text{ cm}^{-3}$ shifts levels by $<1\\text{ meV}$), and $k_B T=0.02585\\text{ eV}$. Steady illumination creates $\\Delta n=\\Delta p=1.0\\times 10^{13}\\text{ cm}^{-3}$. (1) In equilibrium, $n_0=10^{16}\\text{ cm}^{-3}$ and $p_0=10^4\\text{ cm}^{-3}$, giving $E_F-E_i=0.02585\\ln(10^6)=+0.357\\text{ eV}$. (2) Under light, $n=1.001\\times 10^{16}\\text{ cm}^{-3}$, so $E_{Fn}-E_i=0.02585\\ln(1.001\\times 10^6)=+0.3572\\text{ eV}$ (a tiny $+0.026\\text{ meV}$ shift—effectively pinned). (3) Holes surge $10^9\\times$ to $p\\approx 1.0\\times 10^{13}\\text{ cm}^{-3}$, pulling $E_{Fp}-E_i=-0.02585\\ln(10^3)=-0.179\\text{ eV}$. (4) The splitting is $E_{Fn}-E_{Fp}=0.3572-(-0.1786)=0.536\\text{ eV}$ (matching $k_B T\\ln(np/n_i^2)=0.536\\text{ eV}$), setting an ideal open-circuit voltage ceiling of $V_{\\text{oc}}\\approx 0.536\\text{ V}$.",
+    "numbers": "Intraband thermalization takes $\\sim 0.1\\text{--}1\\text{ ps}$ vs. interband recombination $\\sim 1\\text{ ns--}1\\text{ ms}$; under 1-sun illumination Si solar cells reach $E_{Fn}-E_{Fp}\\approx 0.6\\text{--}0.75\\text{ eV}$; semiconductor laser optical gain requires the Bernard-Duraffourg condition $E_{Fn}-E_{Fp}>E_g$.",
+    "history": "William Shockley introduced quasi-Fermi levels—playfully calling them \"imrefs\" (\"Fermi\" spelled backward)—in his 1949–1950 papers and book *Electrons and Holes in Semiconductors*. They quickly became indispensable across TCAD device simulation, the Shockley-Queisser solar efficiency limit (1961), and the Bernard-Duraffourg semiconductor laser threshold condition (1961).",
+    "applications": "Quasi-Fermi levels anchor band-diagram analysis of p-n junctions and transistors, cap open-circuit voltage in solar cells, define population inversion in diode lasers, and serve as primary solution variables in numerical TCAD simulators.",
+    "misconceptions": [
+     "Misconception: \"Once light or bias pushes a semiconductor out of equilibrium, the Fermi-level concept becomes useless.\" Correction: While a single global $E_F$ disappears, ultrafast intraband scattering keeps electrons and holes internally thermalized, so separate $E_{Fn}$ and $E_{Fp}$ remain quantitatively accurate.",
+     "Misconception: \"Under low-level illumination, $E_{Fn}$ and $E_{Fp}$ split symmetrically by equal distances from $E_F$.\" Correction: Majority density barely changes in percentage terms, pinning the majority quasi-Fermi level near $E_F$; nearly all the movement occurs in the minority quasi-Fermi level.",
+     "Misconception: \"A strong electric field always drives a large net current regardless of the quasi-Fermi level.\" Correction: Inside a zero-bias p-n depletion region, built-in fields reach $10^4\\text{--}10^5\\text{ V/cm}$, yet flat $E_{Fn}=E_{Fp}=E_F$ ($dE_F/dx=0$) means huge drift and diffusion currents cancel to zero."
+    ],
+    "quiz": [
+     {
+      "q": "When n-type Si ($N_D=10^{16}\\text{ cm}^{-3}$) experiences steady low-level illumination ($\\Delta n=\\Delta p=10^{13}\\text{ cm}^{-3}$), how do $E_{Fn}$ and $E_{Fp}$ shift relative to equilibrium $E_F$?",
+      "options": [
+       "Both shift by equal distances in opposite directions",
+       "$E_{Fn}$ barely moves while $E_{Fp}$ drops dramatically toward $E_v$",
+       "$E_{Fp}$ barely moves while $E_{Fn}$ rises dramatically toward $E_c$",
+       "Both remain equal to $E_F$"
+      ],
+      "answer": 1,
+      "explain": "Majority electron density rises by only $0.1\\%$, shifting $E_{Fn}$ by just $0.026\\text{ meV}$, whereas minority hole density jumps $10^9\\times$, pulling $E_{Fp}$ down by over $0.5\\text{ eV}$."
+     },
+     {
+      "q": "If $E_{Fn}(x)$ is spatially flat ($dE_{Fn}/dx=0$) across a region containing a strong built-in electric field, what is the net electron current density $J_n$?",
+      "options": [
+       "Large and purely drift",
+       "Large and purely diffusion",
+       "Zero, because drift and diffusion cancel each other exactly",
+       "Equal to $q n_i v_{\\text{sat}}$"
+      ],
+      "answer": 2,
+      "explain": "Because $J_n=\\mu_n n\\frac{dE_{Fn}}{dx}$, a flat $E_{Fn}$ guarantees exact cancellation between drift and diffusion, giving $J_n=0$."
+     },
+     {
+      "q": "What does the quasi-Fermi level splitting $E_{Fn}-E_{Fp}$ directly govern in a non-degenerate semiconductor?",
+      "options": [
+       "The mobility ratio $\\mu_n/\\mu_p$",
+       "The departure of the $np$ product from equilibrium via $np=n_i^2\\exp[(E_{Fn}-E_{Fp})/(k_B T)]$",
+       "The temperature-independent intrinsic bandgap $E_g$",
+       "The net ionized dopant density $N_D-N_A$"
+      ],
+      "answer": 1,
+      "explain": "By the generalized mass-action law, $E_{Fn}-E_{Fp}$ is the thermodynamic splitting that exponentially sets $np/n_i^2$."
+     }
+    ]
+   }
+  }
+ }
+}

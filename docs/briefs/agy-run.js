@@ -10,8 +10,36 @@ function parseOut(txt) {
   let s = txt.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
   const a = s.indexOf('{'), b = s.lastIndexOf('}');
   if (a < 0 || b < 0) throw new Error('no JSON object');
-  return JSON.parse(s.slice(a, b + 1));
+  return repairParse(s.slice(a, b + 1));
 }
+// Gemini sometimes puts bare " inside Chinese prose. On a parse error, escape the last quote before the error position and retry.
+function repairParse(s) {
+  try { return JSON.parse(s); } catch (e) { /* fall through to repair */ }
+  // Re-tokenise: inside a string, a quote only closes it if the next non-space char is , } ] or :
+  let out = '', inStr = false; const stack = [];
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (!inStr) {
+      out += c; if (c === '"') inStr = true;
+      else if (c === '{' || c === '[') stack.push(c === '{' ? '}' : ']');
+      else if (c === '}' || c === ']') stack.pop();
+      if (!stack.length && i > 0) break;
+      continue;
+    }
+    if (c === '\\') { out += c + (s[i + 1] || ''); i++; continue; }
+    if (c === '"') {
+      let j = i + 1; while (j < s.length && /\s/.test(s[j])) j++;
+      if (/[,}\]:]/.test(s[j] || '')) { out += c; inStr = false; } else out += '\\"';
+      continue;
+    }
+    if (c === '\n') { out += '\\n'; continue; }
+    out += c;
+  }
+  while (stack.length) out += stack.pop();   // truncated reply: close what is still open
+  return JSON.parse(out);
+}
+module.exports = { parseOut };
+if (require.main !== module) return;
 function valid(i) {
   try { const j = parseOut(fs.readFileSync(`${DIR}/out-${i}.json`, 'utf8')); return !!j.topic; } catch (e) { return false; }
 }
@@ -41,7 +69,17 @@ function runOne(i, attempt) {
   });
 }
 (async () => {
-  const n = JSON.parse(fs.readFileSync(`${DIR}/batches.json`, 'utf8')).length;
+  const all = JSON.parse(fs.readFileSync(`${DIR}/batches.json`, 'utf8')), n = all.length;
+  // salvage earlier raw replies that only failed on JSON syntax
+  for (let i = 0; i < n; i++) {
+    if (valid(i)) continue;
+    for (const f of fs.readdirSync(DIR).filter((f) => f.startsWith(`raw-${i}-`))) {
+      try {
+        const j = parseOut(fs.readFileSync(`${DIR}/${f}`, 'utf8'));
+        if (all[i].every((id) => j.topic && j.topic[id] && j.topic[id].zh && j.topic[id].en)) { fs.writeFileSync(`${DIR}/out-${i}.json`, JSON.stringify(j, null, 1)); console.log(`batch ${i} salvaged from ${f}`); break; }
+      } catch (e) { /* not usable */ }
+    }
+  }
   let todo = process.argv[2] ? process.argv[2].split(',').map(Number) : [...Array(n).keys()].filter((i) => !valid(i));
   console.log('todo', todo.join(' '));
   const q = todo.slice();

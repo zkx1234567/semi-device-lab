@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>DeviceLab lab gallery (dev)</title>
+<link rel="stylesheet" href="../css/anim.css">
+<style>body{background:#0b0f14;color:#d7e0ea;font:14px system-ui;margin:0;padding:12px}#nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}#nav a{color:#8ab4f8;padding:2px 6px;border:1px solid #253141;border-radius:4px;text-decoration:none;font-size:12px}#nav a.on{background:#24486e;color:#fff}#lab{max-width:1100px}</style>
+</head><body>
+<div id="nav"></div><div id="lab"></div>
+<script src="../data/catalog.js"></script>
+<script src="../js/phys.js"></script>
+<script src="../js/anim/core.js"></script>
+<script src="../js/anim/physx.js"></script>
+<script src="../js/anim/labs-basics.js"></script>
+<script src="../js/anim/labs-pn.js"></script>
+<script src="../js/anim/labs-bjt.js"></script>
+<script src="../js/anim/labs-mos.js"></script>
+<script src="../js/anim/labs-scaling.js"></script>
+<script src="../js/anim/labs-power.js"></script>
+<script src="../js/anim/labs-opto.js"></script>
+<script src="../js/anim/labs-memory.js"></script>
+<script src="../js/anim/labs-reliab.js"></script>
+<script src="../js/anim/api.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), lang = q.get('lang') || 'zh';
+  const ids = DevCatalog.TOPICS.map((t) => t.id), cur = q.get('id') || ids.find((i) => DevAnim.has(i));
+  const nav = document.getElementById('nav');
+  ids.forEach((id) => { const a = document.createElement('a'); a.href = '?id=' + id + '&lang=' + lang; a.textContent = (DevAnim.has(id) ? '' : '· ') + id; if (id === cur) a.className = 'on'; if (!DevAnim.has(id)) a.style.opacity = 0.4; nav.appendChild(a); });
+  DevAnim.setLang(lang);
+  if (DevAnim.has(cur)) window.lab = DevAnim.createLab(document.getElementById('lab'), cur, { lang });
+</script>
+</body></html>

@@ -1,0 +1,73 @@
+﻿# DeviceLab review and handoff
+
+## Implementation
+
+- `js/phys.js` exposes the complete Architecture §3 API as a browser global and a CommonJS module. Models are DOM-free. Input guards keep teaching plots finite outside their useful ranges.
+- `index.html`, `css/style.css`, `js/app.js`, and `js/ui-strings.js` provide the bilingual topic library and detail page, including hash navigation, bilingual search, category/timeline/prerequisite browsing, localized reading sections, and quiz feedback. Links preserve the display language. A query or bare fragment can set the initial language.
+- `js/math.js` uses local KaTeX if loaded and renders the supported subset directly with DOM nodes otherwise. It supports nested fractions, scripts and radicals, common symbols and operators, accents, and escaped inline dollar signs. Extended LaTeX environments need a KaTeX bundle.
+- `dev/serve.py` serves the repository on loopback, defaults to port 8941, and sends `Cache-Control: no-store`. Opening `index.html` directly also works.
+- The catalog has 89 topics, all prerequisite and related IDs resolve, and prerequisites can be topologically ordered. No ID changes proposed. The timeline currently places `cfet` in 2030, a future research marker that differs from the catalog's stated first-demonstration convention. Claude can decide whether to label it as projected.
+
+## Model reference and limitations
+
+Public units follow Architecture §2. Mobility is cm²/(V·s), permittivity F/cm, thermal conductivity W/(cm·K), and masses are in units of m₀. `T = 300 K` and Si are the defaults. Current density is A/cm² for diodes/solar and current is A for BJT/MOSFET. Numerical guards permit extreme slider values; the assumptions below determine physical validity.
+
+| API | Model and range | Useful topic IDs |
+| --- | --- | --- |
+| `C, mat, dopants, Eg, Nc, Nv, ni` | CODATA constants, representative near-300 K bulk material parameters, Varshni gap and parabolic-band DOS ∝ T³ᐟ². Effective nondegenerate Si intrinsic density normalized at 300 K. Other transport and impact coefficients illustrate trends and depend on orientation, composition, and fit range. `mat.mn/mp` are DOS masses. Dielectrics provide permittivity, gap, affinity and thermal conductivity. | `carrier_stats`, `direct_indirect`, `heterojunction`, `eot`, `wide_bandgap`, `self_heating` |
+| `fd, equilibrium` | Fermi occupation for an individual state. Charge neutrality with Boltzmann carriers and isolated dopants (degeneracy 2 donors, 4 acceptors). Suitable for dilute nondegenerate bulk from freeze-out to the intrinsic regime. Impurity bands, band-gap narrowing and degenerate Fermi-integral densities are outside this solver. | `carrier_stats`, `doping`, `freeze_out` |
+| `mobility, vdrift, D` | Caughey–Thomas impurity curve and power-law lattice term, best near 250–450 K and 10¹⁴–10²⁰ cm⁻³. Empirical bulk drift saturation excludes intervalley negative differential mobility. Einstein relation assumes nondegenerate carriers. | `drift_mobility`, `diffusion_einstein`, `continuity`, `velocity_sat` |
+| `srh, radiative, auger` | Single isolated SRH trap; fixed lifetimes, radiative coefficient, and Auger coefficients at the chosen material/temperature. Net generation gives a negative value. Densities and rates are cm⁻³ and cm⁻³s⁻¹. | `generation_recomb`, `continuity`, `quasi_fermi` |
+| `pn.eq, pn.profile` | Abrupt 1D depletion approximation, full ionization, Boltzmann statistics. Profile joins Poisson solution with low-injection, exponential minority-carrier tails. Forward bias near flat band and strong injection are outside the depletion approximation. | `pn_equilibrium`, `pn_iv`, `junction_cap`, `quasi_fermi` |
+| `pn.iv, pn.cj, pn.cdiff` | Shockley diffusion, optional midgap SCR recombination, high-injection slope transition, lumped series resistance, and empirical avalanche multiplication. `cj` assumes depletion; `cdiff` uses quasi-static charge storage. The knee and forward flat-band capacitance have finite plotting bounds. | `pn_iv`, `pn_nonideal`, `junction_cap`, `varactor`, `diode_switching`, `pin_diode` |
+| `pn.breakdown, impact.alpha` | Chynoweth local ionization rates at room temperature integrated through a 1D abrupt junction. Si coefficients from van Overstraeten–de Man; other materials are illustrative. `BV` is the avalanche result. `Vz` applies a rough tunnelling-field marker (1 MV/cm in Si) and the Zener flag uses the lower of `BV` and `Vz` against 4.5 times the gap numerically in volts. That flag indicates a possible tunnelling regime. | `avalanche`, `zener`, `apd`, `wide_bandgap`, `hot_carrier` |
+| `schottky` | Ideal n-type Schottky–Mott barrier plus image-force correction and thermionic transport. Valid for planar, thermionic-dominated junctions. `J0` is the Richardson density at the specified barrier, `J0eff` includes image lowering. | `schottky`, `fermi_pinning`, `ohmic_contact` |
+| `tunnel.rect, tunnel.wkb, tunnel.fn` | Exact equal-mass coherent rectangular transmission; leading WKB exponent for a linear barrier; ideal Fowler–Nordheim field emission for a triangular barrier. WKB is useful at large action, while the rectangular solution also resolves above-barrier reflection/resonance. FN omits image rounding and trap-assisted emission. | `quantum_tunneling`, `gate_leakage`, `flash`, `tfet`, `ohmic_contact` |
+| `mos.surface, mos.profile` | Classical 1D Poisson–Boltzmann MOS on a uniformly doped p-type substrate. `Qs` and `psis` follow self-consistent electrostatics. `Qdep` is a majority-only sheet-charge proxy, and `Qinv` is the difference from total `Qs` for positive surface potential. Band profile extends into the bulk. Scope excludes traps, quantum confinement, and poly depletion. | `mos_cap`, `threshold`, `mos_cv`, `eot` |
+| `mos.cv, mos.vt` | LF differentiates the equilibrium sheet charge. HF uses majority response and the textbook maximum depletion capacitance in strong inversion. Threshold uses the depletion approximation, fixed oxide charge, and reverse substrate bias. Returns capacitance per area; no transient deep depletion or interface-trap correction. | `mos_cv`, `threshold`, `body_effect`, `eot`, `dram` |
+| `mosfet.id, mosfet.scl` | Smooth EKV-like charge interpolation with velocity limiting, CLM, body effect and optional DIBL, plus a planar natural-length threshold roll-off estimate. Classical, static, gradual-channel teaching model. Extreme nanoscale geometries, ballistic transport, and quantum electrostatics require separate models. | `mosfet_iv`, `subthreshold`, `clm`, `body_effect`, `velocity_sat`, `vt_rolloff`, `dibl`, `finfet`, `gaa` |
+| `bjt.ic` | Ebers–Moll transport with Early multiplier and simplified Gummel–Poon high-injection base charge. Empirical low-bias recombination current reduces beta. Quasi-static isothermal bipolar model without breakdown. | `bjt_basic`, `bjt_modes`, `ebers_moll`, `early_effect`, `kirk_effect`, `hbt` |
+| `cmos.vtc` | Static unloaded inverter solved by drain-current balance. Returns input and output voltage arrays, switching voltage `VM`, and signed gain there. Curve defaults use matched n/p strengths and matched saturation velocity so symmetry is visible. | `cmos_inverter`, `sram` |
+| `solar.iv, solar.metrics` | Uniform-illumination single diode with area-normalized series and shunt resistance. Input `Jsc` is the photocurrent before parasitics (matches short-circuit current when `Rs=0`). Returns actual terminal `Jsc`, `Voc`, MPP, FF and eta under steady light. Default `Pin=0.1 W/cm²`. | `solar_cell`, `photodiode` |
+| `opto.alpha, opto.ledLI, opto.laserLI` | Near-edge 300 K direct/phonon-assisted absorption (cm⁻¹), linear fixed-EQE LED and fixed-slope above-threshold laser (optical W). Absorption is illustrative; no measured spectral fit, LED droop, or laser gain compression. | `direct_indirect`, `optical_absorption`, `led`, `laser_diode`, `image_sensor` |
+| `bands.kp` | Equal-mass 1D square periodic potential. Roots of the transfer-matrix half trace give four reduced-zone bands. In a nearly isolated well a numerically unresolved narrow band can appear flat. `a` is period, `b` is barrier width inside it, and `k` is cm⁻¹. | `crystal_bands` |
+| `hall` | Uniform low-field single-carrier Hall bar. `B` in tesla, thickness in cm, RH in cm³/C, Vh in V; conventional negative electron and positive hole sign at positive I and B. | `hall_effect` |
+
+## Benchmark results
+
+`tests/phys.test.js` prints all 35 numeric comparisons, then checks invariants and 180 seeded parameter sets. Representative results from the local Node run:
+
+| Case | Reference or acceptance range | Calculated |
+| --- | --- | --- |
+| Si at 300 K | nᵢ 9.0–11 × 10⁹ cm⁻³; Eg 1.12 ± 0.01 eV; Nc 2.8–3.2 × 10¹⁹ cm⁻³; Nv 1.0–1.9 × 10¹⁹ cm⁻³ | 9.65 × 10⁹; 1.1245; 2.86 × 10¹⁹; 1.04 × 10¹⁹ |
+| Si Nd=10¹⁶ cm⁻³ at 300 K | n close to 10¹⁶ cm⁻³; EF−Ei 0.35–0.36 eV | 9.975 × 10¹⁵ cm⁻³; 0.3580 eV |
+| Si at 50 K and at 700 K | P donor ionization <50% at 50 K; n≈nᵢ at 700 K for Nd=10¹⁴ cm⁻³ | 6.43%; n/nᵢ=1.002 |
+| Si mobilities and drift | 1350–1450 / 250–350 (electrons, dilute / 10¹⁸ cm⁻³); 450–500 (holes, dilute); drift ≈10⁷ cm/s | 1417 / 284; 486; 1.047 × 10⁷ cm/s at 10⁵ V/cm |
+| Si abrupt PN, Na/Nd=10¹⁷/10¹⁶ cm⁻³ | Vbi 0.75–0.78 V; W 0.30–0.34 µm | 0.77569 V; 0.33217 µm; charge balance passes |
+| Si PN I–V at 300 K | ≈60 / 120 / 120 mV/dec in diffusion / SCR / high injection | 59.53 / 117.90 / 118.99 mV/dec |
+| One-sided Si PN avalanche | 50–65 V at Nd=10¹⁶; 10–15 V at Nd=10¹⁷ cm⁻³ | 51.68 V; 13.94 V |
+| Si Schottky J0 at 300 K, φB=0.7 eV | Richardson A*=112 A/(cm²·K²) | 1.754 × 10⁻⁵ A/cm² before image lowering |
+| Coherent rectangular tunnelling | At E=V0/2, thick limit 4 exp(−2κd); transmission 1 at a resonance above the barrier | Prefactor 4.000; resonant transmission 1 |
+| MOS, Na=10¹⁷ cm⁻³, tox=10 nm | psiₛ=0 at flat band; psiₛ≈2φF at threshold; HF series plateau; LF approaches Cox | Flat band exactly 0; psiₛ≈0.8352 V; HF plateau matches; LF C/Cox=0.9923 at Vg=7 V |
+| MOS threshold for the same body and oxide | Requested 0.5–0.9 V with a gate/work-function or charge shift | 0.5174 V at Vfb=−0.80 V. Ideal n⁺ poly with EF at Ec, Qox=0 gives Vfb≈−0.993 V and Vt≈0.3245 V. |
+| MOSFET | 60–100 mV/dec; overdrive ×2 gives Id ratio ≈4 long-channel and ≈2 velocity-limited | 77.42 mV/dec; ratios 3.995 and 2.009; derivative and DIBL checks pass |
+| BJT and symmetric CMOS | β≈100 mid-range, drops at both ends; CMOS VM=Vdd/2 and gain magnitude >10 | β=100.13; Early slope passes; VM=0.600 V for Vdd=1.2 V |
+| Solar Jsc=40 mA/cm², J0=10⁻¹² A/cm² | Voc 0.60–0.65 V and FF 0.80–0.85 | 0.6311 V; FF=0.8337 |
+| Kronig–Penney | First Bragg gap at zone edge; gap closes at zero barrier | 1.586 eV for a=0.5 nm, b=a/4, V0=4 eV; four folded free branches at V0=0 |
+
+The default benchmark measured roughly 0.009 ms for equilibrium, 0.21 ms for avalanche, 0.003 ms for MOS surface, 0.11 ms for 400-point PN profile, 1.45 ms for 400-point CMOS VTC, and 0.68 ms for 400 total KP samples. Timings use warmed loops in local Node and vary with hardware and input.
+
+## Integration notes
+
+- **Claude.** `equilibrium.EF` is referenced to Ev=0; `EFminusEi` and `EFminusEc` are relative offsets. For p-only material pass `Na` alone or `Nd:0`. For PN profiles use `V` as the terminal voltage in `pn.iv/cj/cdiff`, and `Va` as the applied bias in `pn.eq/profile`. The returned profile's `V` is local electrostatic potential referenced to the p bulk. Its signed `E=-dV/dx` is negative through the SCR. `vdrift` follows the argument field sign for plotting; use carrier charge for the direction of a physical velocity arrow.
+- **Claude.** `mos.surface` uses p-type body conventions. `epsOx` accepts F/cm, relative permittivity, or a material ID. `mosfet.id` uses signed terminals and signed drain current. PMOS accepts a positive threshold magnitude or a negative conventional threshold. `ss` accepts 0.08 V/dec or 80 mV/dec, `lambda` is V⁻¹, `vsat` is cm/s, and `dibl` is V/V. For forward BJT outputs supply `Vce` or `Vbc=Vbe−Vce`. For expensive multi-point avalanche sweeps, recompute only if parameters that affect the sweep change.
+- **Claude.** `bands.kp` provides `bands[{ k, E, min, max }]`, `gaps[{ lo, hi }]`, and `zoneEdge`. The per-band arrays are safe to plot separately. `tunnel.wkb` supports a rectangular barrier (`V0`) or a sloping one (`V1` or `Eox`); `rect` takes `width` in cm.
+- **Antigravity.** State the effective Si value nᵢ=9.65×10⁹ cm⁻³ at 300 K. Textbook rounded values 1.0×10¹⁰ and older 1.5×10¹⁰ shift Vbi and phiF slightly. Use `Vfb = −0.80 V` explicitly for the 0.52 V MOS example, or use the ideal-poly value and keep the assumptions attached. The intrinsic normalization preserves the DOS ratio but is an independent calibration of the reduced Boltzmann model.
+- **Antigravity.** Equations may use the §5 schema directly. Variable symbols and units accept bare LaTeX; use dollar delimiters in prose and `\$` for literal currency. The topic page renders content as text and equation nodes. A missing topic entry shows a localized pending message.
+- Live Chrome verification covered `file://`, bilingual search, all 89 topics in each sorting mode, browser history, language switching, a lab slider, topic lab cleanup, math, quiz, and 768 px width. Verified the actual crystal and PN labs present during the run and used fixtures for both missing-animation cases and for complete reading sections while the text bundles were pending. The server independently returned HTTP 200 and `no-store`. Pending contributor scripts can produce console resource-load messages when absent. The app falls back for the corresponding topics.
+
+## References
+
+- [Sze & Ng, *Physics of Semiconductor Devices*, 3rd ed.](https://doi.org/10.1002/0470068329) chs. 1–6, 8, 11–13. Pierret, *Semiconductor Device Fundamentals*, for equilibrium, transport and 1D electrostatics. Taur & Ning, *Fundamentals of Modern VLSI Devices*, for long-channel MOS and scaling. Baliga, *Fundamentals of Power Semiconductor Devices*, for avalanche in power junctions.
+- [Varshni, Physica 34, 149–154](https://doi.org/10.1016/0031-8914%2867%2990062-6), [Altermatt et al., J. Appl. Phys. 93, 1598–1604](https://doi.org/10.1063/1.1529297), and [Ioffe NSM material-property index](https://www.ioffe.ru/SVA/NSM/Semicond/). Ioffe's archive did not open in the verification browser; most non-Si values should be treated as representative rather than source-matched fits.
+- [Caughey & Thomas, Proc. IEEE 55, 2192–2193](https://doi.org/10.1109/PROC.1967.6123) and [van Overstraeten & de Man, Solid-State Electronics 13, 583–608](https://doi.org/10.1016/0038-1101%2870%2990139-5).

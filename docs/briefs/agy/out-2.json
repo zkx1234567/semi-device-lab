@@ -1,0 +1,1132 @@
+{
+ "topic": {
+  "hall_effect": {
+   "zh": {
+    "summary": "霍尔效应是指载流电流的半导体置于垂直磁场中时，洛伦兹力使载流子向侧边偏转并在横向建立稳态霍尔电场的现象，它是测定半导体导电类型、多数载流子浓度与迁移率的标准方法。",
+    "analogy": "想象一条笔直的河道里有顺流而下的船只，突然刮起一阵垂直于河岸的侧风，把船都吹向南岸。船只不断在南岸堆积使南岸水位升高，直到南北岸的水位差产生的推力恰好抵消侧风，后续船只便重新沿直线前进。但这个类比有一个关键失效点：它无法体现电荷正负号的差异——在半导体中，当电流方向和磁场方向固定时，电子和空穴实际上被磁场推向同一侧边缘，只是因为它们所带电荷相反，才会建立方向相反的横向电场与霍尔电压。",
+    "principle": [
+     "在均匀掺杂的长方体半导体样品中，令电流 $I_x$ 沿 $+x$ 方向流动、外加匀强磁场 $B_z$ 沿 $+z$ 方向垂直穿过样品。运动载流子受到洛伦兹力 $\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})$ 的作用。若样品为 p 型（空穴主导，电荷 $+q$，漂移速度沿 $+x$），磁力 $-q v_{dx} B_z \\hat{y}$ 将空穴推向 $-y$ 侧面；若为 n 型（电子主导，电荷 $-q$，漂移速度沿 $-x$），磁力 $(-q)(- |v_{dx}| \\hat{x} \\times B_z \\hat{z}) = -q |v_{dx}| B_z \\hat{y}$ 同样将电子推向 $-y$ 侧面。",
+     "载流子在 $-y$ 侧表面迅速积累（时间尺度为介电弛豫时间，约皮秒至纳秒级），在样品宽度 $W$ 方向建立起横向霍尔电场 $E_y$。当电场力与洛伦兹磁力达到平衡、横向净电流为零（开路边界条件）时，稳态霍尔电场满足 $E_y = R_H J_x B_z$，并在宽度方向测得霍尔电压 $V_H = E_y W = R_H I_x B_z / t$。由于电子与空穴电性相反，n 型样品的 $R_H < 0$、$V_H < 0$，p 型样品的 $R_H > 0$、$V_H > 0$，因此仅凭 $V_H$ 的符号即可直接判别导电类型。",
+     "在交互动画中拖动控制滑块时，可以直观看到物理量的定量响应：增大磁场 $B_z$ 或电流 $I_x$ 会使偏转加剧，$V_H$ 线性增大；减薄样品厚度 $t$ 会提高电流密度 $J_x = I_x/(Wt)$，使 $V_H$ 成反比增大；切换 n/p 导电类型时，粒子仍偏往同一侧，但侧面电荷极性与电压表正负号立即翻转；提高掺杂浓度 $N_D$ 或 $N_A$ 会降低单个载流子的漂移速度 $v_d = J/(qn)$，因此 $|V_H|$ 与载流子浓度成反比减小。",
+     "上述简洁的单载流子公式依赖于若干近似：样品均匀、弱磁场近似（$\\mu B \\ll 1$）、一种载流子占绝对优势（如 $n \\gg p$）以及简化霍尔散射因子 $r_H \\approx 1$。严格计入载流子能量分布与散射机制时，$r_H = \\langle \\tau^2 \\rangle / \\langle \\tau \\rangle^2$（声学声子散射为 $3\\pi/8 \\approx 1.18$，电离杂质散射可达 $315\\pi/512 \\approx 1.93$，简并半导体或强磁场极限下趋于 $1$）。若拖动温度滑块进入高温本征区，电子和空穴同时参与导电，需采用双载流子表达式 $R_H = r_H(p\\mu_p^2 - n\\mu_n^2)/[q(p\\mu_p + n\\mu_n)^2]$；对轻掺杂 p 型硅，由于 $\\mu_n > \\mu_p$，升温甚至会导致 $V_H$ 由正翻负。"
+    ],
+    "equations": [
+     {
+      "name": "洛伦兹力平衡方程",
+      "tex": "\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v}_d \\times \\mathbf{B}) = 0",
+      "meaning": "稳态下横向静电力与磁场洛伦兹力抵消，横向净电流为零；适用于单载流子、稳态开路边界与弱磁场近似（$\\mu B \\ll 1$）。",
+      "vars": [
+       [
+        "\\mathbf{F}",
+        "作用在载流子上的总电磁力",
+        "N"
+       ],
+       [
+        "q",
+        "载流子电荷量（空穴 $+q$，电子 $-q$）",
+        "C"
+       ],
+       [
+        "\\mathbf{E}",
+        "样品内部电场（横向分量为 $E_y$）",
+        "V/m"
+       ],
+       [
+        "\\mathbf{v}_d",
+        "载流子平均漂移速度",
+        "m/s"
+       ],
+       [
+        "\\mathbf{B}",
+        "外加磁感应强度",
+        "T"
+       ]
+      ]
+     },
+     {
+      "name": "霍尔电压",
+      "tex": "V_H = \\frac{R_H I_x B_z}{t}",
+      "meaning": "横向测得的霍尔电压与电流 $I_x$、磁场 $B_z$ 和霍尔系数 $R_H$ 成正比，与样品厚度 $t$ 成反比，且与宽度 $W$ 无关（忽略长宽比带来的接触短接几何效应）。",
+      "vars": [
+       [
+        "V_H",
+        "霍尔电压（$V(y=0) - V(y=W)$）",
+        "V"
+       ],
+       [
+        "R_H",
+        "霍尔系数",
+        "cm³/C"
+       ],
+       [
+        "I_x",
+        "沿 $x$ 方向流过的总电流",
+        "A"
+       ],
+       [
+        "B_z",
+        "沿 $z$ 方向的垂直磁感应强度",
+        "T"
+       ],
+       [
+        "t",
+        "样品沿磁场方向的厚度",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "单载流子霍尔系数",
+      "tex": "R_H = -\\frac{r_H}{q n} \\quad (\\text{n 型}), \\qquad R_H = +\\frac{r_H}{q p} \\quad (\\text{p 型})",
+      "meaning": "在非本征单载流子主导区（$n \\gg p$ 或 $p \\gg n$），霍尔系数直接反比于多数载流子浓度；入门计算常近似取散射因子 $r_H \\approx 1$。",
+      "vars": [
+       [
+        "R_H",
+        "霍尔系数",
+        "cm³/C"
+       ],
+       [
+        "r_H",
+        "霍尔散射因子 $\\langle \\tau^2 \\rangle / \\langle \\tau \\rangle^2$（通常 $1\\text{–}2$）",
+        "无量纲"
+       ],
+       [
+        "q",
+        "基本电荷 $1.602 \\times 10^{-19}$",
+        "C"
+       ],
+       [
+        "n, p",
+        "电子、空穴稳态浓度",
+        "cm⁻³"
+       ]
+      ]
+     },
+     {
+      "name": "双载流子霍尔系数",
+      "tex": "R_H = \\frac{r_H (p \\mu_p^2 - n \\mu_n^2)}{q (p \\mu_p + n \\mu_n)^2}",
+      "meaning": "当电子和空穴浓度可比（如本征半导体或高温区）时适用；迁移率以平方加权，因此在硅（$\\mu_n > \\mu_p$）的本征区 $R_H$ 为负值。假设电子与空穴散射因子相同且处于弱磁场区。",
+      "vars": [
+       [
+        "n, p",
+        "电子与空穴浓度",
+        "cm⁻³"
+       ],
+       [
+        "\\mu_n, \\mu_p",
+        "电子与空穴漂移迁移率",
+        "cm²/(V·s)"
+       ],
+       [
+        "r_H",
+        "霍尔散射因子",
+        "无量纲"
+       ],
+       [
+        "q",
+        "基本电荷",
+        "C"
+       ]
+      ]
+     },
+     {
+      "name": "霍尔迁移率",
+      "tex": "\\mu_H = |R_H| \\sigma = r_H \\mu",
+      "meaning": "结合霍尔系数 $R_H$ 与纵向电导率 $\\sigma = 1/\\rho$ 即可求得霍尔迁移率 $\\mu_H$，它与漂移迁移率 $\\mu$ 相差一个散射因子 $r_H$。",
+      "vars": [
+       [
+        "\\mu_H",
+        "霍尔迁移率",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\sigma",
+        "样品电导率",
+        "S/cm"
+       ],
+       [
+        "\\mu",
+        "载流子漂移迁移率",
+        "cm²/(V·s)"
+       ],
+       [
+        "r_H",
+        "霍尔散射因子",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑厚 $t$、宽 $W$、长 $L$ 的 n 型均匀半导体长条，沿 $+x$ 方向通电流 $I_x$（电流密度 $J_x = I_x / (Wt)$），沿 $+z$ 方向施加匀强磁场 $B_z$。",
+     "电子带负电 $-q$，为产生 $+x$ 方向电流，其平均漂移速度沿 $-x$ 方向：$v_{dx} = -\\frac{J_x}{q n}$。",
+     "电子所受横向（$y$ 方向）洛伦兹力为 $F_y = (-q)(E_y - v_{dx} B_z) = -q E_y - q |v_{dx}| B_z$（利用 $\\hat{x} \\times \\hat{z} = -\\hat{y}$）。",
+     "在侧面开路稳态下横向净力为零（$F_y = 0$），解得霍尔电场 $E_y = -|v_{dx}| B_z = -\\frac{J_x B_z}{q n}$。定义霍尔系数 $R_H = E_y / (J_x B_z)$，在单弛豫时间近似（$r_H = 1$）下得到 $R_H = -\\frac{1}{q n}$；计入散射能量分布后乘以 $r_H = \\langle \\tau^2 \\rangle / \\langle \\tau \\rangle^2$。",
+     "沿宽度 $W$ 积分得到霍尔电压 $V_H = V(y=0) - V(y=W) = E_y W = R_H J_x B_z W = \\frac{R_H I_x B_z}{t}$。再与纵向测得的电导率 $\\sigma = q n \\mu_n$ 联立，消去 $q n$ 即得霍尔迁移率 $\\mu_H = |R_H| \\sigma = r_H \\mu_n$。"
+    ],
+    "example": "室温（$300\\text{ K}$）下测一块硅条，尺寸为长 $L = 1.0\\text{ cm}$、宽 $W = 0.20\\text{ cm}$、厚 $t = 50\\ \\mu\\text{m} = 5.0\\times 10^{-3}\\text{ cm}$。通入电流 $I_x = 1.0\\text{ mA}$、垂直磁场 $B_z = 0.50\\text{ T}$，测得霍尔电压 $V_H = -6.25\\text{ mV}$，纵向压降 $V_x = 0.50\\text{ V}$。求导电类型、载流子浓度与霍尔迁移率（近似取 $r_H = 1$）。解：① 因 $V_H < 0$，霍尔系数为负，样品为 n 型。② 用国际单位制求霍尔系数：$R_H = \\frac{V_H t}{I_x B_z} = \\frac{(-6.25\\times 10^{-3}\\text{ V})(5.0\\times 10^{-5}\\text{ m})}{(1.0\\times 10^{-3}\\text{ A})(0.50\\text{ T})} = -6.25\\times 10^{-4}\\text{ m}^3/\\text{C} = -625\\text{ cm}^3/\\text{C}$。③ 电子浓度：$n = \\frac{1}{q |R_H|} = \\frac{1}{(1.60\\times 10^{-19}\\text{ C})(625\\text{ cm}^3/\\text{C})} = 1.0\\times 10^{16}\\text{ cm}^{-3}$。④ 电导率：$\\sigma = \\frac{I_x L}{V_x W t} = \\frac{(1.0\\times 10^{-3}\\text{ A})(1.0\\text{ cm})}{(0.50\\text{ V})(0.20\\text{ cm})(5.0\\times 10^{-3}\\text{ cm})} = 2.0\\text{ S/cm}$（电阻率 $\\rho = 0.50\\ \\Omega\\cdot\\text{cm}$）。⑤ 霍尔迁移率：$\\mu_H = |R_H|\\sigma = (625\\text{ cm}^3/\\text{C})(2.0\\text{ S/cm}) = 1250\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。验证弱磁场条件：$\\mu_H B_z = (0.125\\text{ m}^2/(\\text{V}\\cdot\\text{s}))(0.50\\text{ T}) = 0.0625 \\ll 1$，近似成立。",
+    "numbers": "室温下金属（如铜，$n \\approx 8.5\\times 10^{22}\\text{ cm}^{-3}$）的 $|R_H| \\sim 10^{-4}\\text{ cm}^3/\\text{C}$，霍尔电压仅纳伏级；掺杂硅（$10^{15}\\text{–}10^{18}\\text{ cm}^{-3}$）的 $|R_H| \\sim 6\\text{–}6000\\text{ cm}^3/\\text{C}$，霍尔电压达毫伏级；室温硅迁移率约 $\\mu_n \\approx 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$、$\\mu_p \\approx 450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，高迁移率 InSb 霍尔传感器可达 $\\mu_n \\approx 7.7\\times 10^4\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。",
+    "history": "1879 年，美国约翰斯·霍普金斯大学研究生埃德温·霍尔（Edwin Hall）在金箔实验中首次测得横向霍尔电压，比电子本身的发现还早了 18 年。二十世纪中叶半导体物理学兴起后，霍尔测试凭借直观区分正负载流子（直接证实了“空穴”的等效正电荷行为）与测定载流子浓度的能力，与范德堡（van der Pauw）法共同成为材料表征的基石。",
+    "applications": "在芯片研发与产线中，霍尔测试仪广泛用于外延片与离子注入层的掺杂浓度和迁移率表征；作为传感器件，高灵敏度半导体霍尔元件被大量用于无刷直流电机换相、汽车轮速与电流检测以及智能手机磁强计中。",
+    "misconceptions": [
+     "误区：“相同电流和磁场下，电子和空穴会被磁力偏转到样品相反的两侧。”纠正：电流方向相同时，电子和空穴的漂移速度方向相反且电荷符号也相反，两者相乘后洛伦兹磁力指向同一侧边；霍尔电压符号反转是因为同一侧积累的电荷电性相反。",
+     "误区：“霍尔测试测出的载流子浓度永远等于掺杂浓度 $N_D$ 或 $N_A$。”纠正：霍尔效应测得的是自由载流子浓度；在低温杂质未完全电离区、补偿掺杂样品（$n \\approx N_D - N_A$）或高温本征激发出大量电子-空穴对时，表观浓度都会偏离名义掺杂浓度，且 $r_H \\neq 1$ 也会引入系统系数。",
+     "误区：“本征半导体的电子和空穴浓度相等，所以霍尔电压为零。”纠正：双载流子霍尔系数按迁移率平方加权（$R_H \\propto p\\mu_p^2 - n\\mu_n^2$），硅中 $\\mu_n \\approx 3\\mu_p$，因此本征硅的 $R_H$ 明显为负，而非零。"
+    ],
+    "quiz": [
+     {
+      "q": "同一电流方向 $I_x$ 与磁场方向 $B_z$ 下，将一块 n 型硅换成 p 型硅，多数载流子在磁力作用下偏转的方向以及霍尔电压极性如何变化？",
+      "options": [
+       "偏转方向相反，霍尔电压极性相反",
+       "偏转方向相同，霍尔电压极性相反",
+       "偏转方向相同，霍尔电压极性相同",
+       "偏转方向相反，霍尔电压极性相同"
+      ],
+      "answer": 1,
+      "explain": "电流方向不变时，电子与空穴漂移速度反向且电荷反号，故洛伦兹磁力 $q(\\mathbf{v}_d \\times \\mathbf{B})$ 方向相同，载流子偏往同一侧面；但积累的电荷一负一正，导致霍尔电压极性相反。"
+     },
+     {
+      "q": "保持外加电流 $I_x$、磁场 $B_z$ 与样品几何尺寸不变，若将 n 型硅的施主掺杂浓度从 $10^{16}\\text{ cm}^{-3}$ 提高到 $10^{17}\\text{ cm}^{-3}$（室温完全电离，单载流子主导），霍尔电压幅值 $|V_H|$ 近似如何变化？",
+      "options": [
+       "增大到原来的 10 倍",
+       "基本不变",
+       "减小到原来的 1/10",
+       "先增大后减小"
+      ],
+      "answer": 2,
+      "explain": "在单载流子非本征区，$|V_H| = \\frac{r_H I_x B_z}{q n t}$ 与电子浓度 $n$ 成反比；掺杂提高 10 倍后，维持相同电流所需的漂移速度降至 $1/10$，磁力与平衡霍尔电压均降至约 $1/10$（忽略 $r_H$ 随散射机制的微弱变化）。"
+     },
+     {
+      "q": "对一块轻掺杂 p 型硅（室温 $p \\approx N_A = 10^{14}\\text{ cm}^{-3}$）持续加热，直至进入高温本征区（$n \\approx p \\approx n_i \\gg N_A$），其霍尔系数 $R_H$ 的符号将如何变化？",
+      "options": [
+       "始终为正且单调增大",
+       "始终为正但趋近于零",
+       "由正变为负",
+       "先变负再变回正"
+      ],
+      "answer": 2,
+      "explain": "室温下空穴主导，$R_H > 0$；进入本征区后 $n \\approx p$，由双载流子公式 $R_H \\propto p\\mu_p^2 - n\\mu_n^2$，由于硅中 $\\mu_n > \\mu_p$，电子贡献占优，导致 $R_H$ 由正翻转为负。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Hall effect occurs when a perpendicular magnetic field deflects charge carriers in a current-carrying semiconductor to one side, establishing a transverse Hall electric field that directly reveals carrier polarity, concentration, and mobility.",
+    "analogy": "Picture boats motoring straight down a canal when a steady crosswind pushes them toward the south bank. As boats pile up against the south bank, the water level rises there until the resulting downhill slope pushes back just hard enough to cancel the crosswind, letting incoming boats travel straight again. Where this picture breaks down is charge sign: for a fixed current and magnetic field in a semiconductor, electrons and holes are actually pushed toward the exact same edge, and it is their opposite electric charge—not opposite deflection—that flips the sign of the Hall voltage.",
+    "principle": [
+     "Consider a uniformly doped rectangular semiconductor bar carrying current $I_x$ along $+x$ in a uniform magnetic field $B_z$ along $+z$. Each moving carrier experiences the Lorentz force $\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})$. In a p-type bar (holes of charge $+q$ drifting in $+x$), the magnetic force $-q v_{dx} B_z \\hat{y}$ pushes holes toward the $-y$ face. In an n-type bar (electrons of charge $-q$ drifting in $-x$), both the charge sign and the velocity reverse, so the magnetic force $(-q)(-|v_{dx}|\\hat{x} \\times B_z\\hat{z}) = -q|v_{dx}|B_z\\hat{y}$ pushes electrons toward the exact same $-y$ face.",
+     "Charge accumulates on the $-y$ face within a dielectric relaxation time (picoseconds to nanoseconds), creating a transverse Hall electric field $E_y$ across the bar width $W$. Under open-circuit transverse boundary conditions, steady state is reached when the electric force balances the magnetic force and no net transverse current flows, giving $E_y = R_H J_x B_z$ and a measurable Hall voltage $V_H = E_y W = R_H I_x B_z / t$. Because electrons and holes deposit opposite charge on that same face, $R_H < 0$ ($V_H < 0$) identifies n-type material while $R_H > 0$ ($V_H > 0$) identifies p-type material.",
+     "Moving the sliders in the interactive animation illustrates these dependencies directly: increasing magnetic field $B_z$ or drive current $I_x$ increases the deflection and scales $V_H$ linearly; reducing sample thickness $t$ raises current density $J_x = I_x/(Wt)$ and boosts $V_H$ inversely; switching between n-type and p-type keeps carriers piling onto the same edge while immediately reversing the edge polarity and voltmeter sign; raising doping $N_D$ or $N_A$ lowers the drift velocity $v_d = J/(qn)$ needed to carry the same current, shrinking $|V_H|$ inversely with carrier density.",
+     "The simple single-carrier expression relies on explicit approximations: uniform doping, weak magnetic field ($\\mu B \\ll 1$), strong majority-carrier dominance ($n \\gg p$ or $p \\gg n$), and a unity Hall scattering factor ($r_H \\approx 1$). Accounting for energy-dependent scattering gives $r_H = \\langle \\tau^2 \\rangle / \\langle \\tau \\rangle^2$ ($3\\pi/8 \\approx 1.18$ for acoustic phonon scattering, up to $315\\pi/512 \\approx 1.93$ for ionized impurity scattering, and $1$ in degenerate semiconductors or the high-field limit). If you raise the temperature slider into the intrinsic regime, both electrons and holes conduct simultaneously and the two-carrier expression $R_H = r_H(p\\mu_p^2 - n\\mu_n^2)/[q(p\\mu_p + n\\mu_n)^2]$ governs the signal—causing a lightly doped p-type Si bar to flip from positive to negative $V_H$ because $\\mu_n > \\mu_p$."
+    ],
+    "equations": [
+     {
+      "name": "Steady-State Lorentz Force Balance",
+      "tex": "\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v}_d \\times \\mathbf{B}) = 0",
+      "meaning": "In transverse open-circuit steady state, the Hall electric force cancels the magnetic Lorentz force; valid for single-carrier conduction and weak magnetic fields ($\\mu B \\ll 1$).",
+      "vars": [
+       [
+        "\\mathbf{F}",
+        "Net electromagnetic force on a carrier",
+        "N"
+       ],
+       [
+        "q",
+        "Carrier charge ($+q$ for holes, $-q$ for electrons)",
+        "C"
+       ],
+       [
+        "\\mathbf{E}",
+        "Internal electric field (transverse component $E_y$)",
+        "V/m"
+       ],
+       [
+        "\\mathbf{v}_d",
+        "Average carrier drift velocity",
+        "m/s"
+       ],
+       [
+        "\\mathbf{B}",
+        "Applied magnetic flux density",
+        "T"
+       ]
+      ]
+     },
+     {
+      "name": "Hall Voltage",
+      "tex": "V_H = \\frac{R_H I_x B_z}{t}",
+      "meaning": "Transverse Hall voltage scales linearly with current $I_x$, field $B_z$, and Hall coefficient $R_H$, and inversely with thickness $t$ (independent of width $W$ for long bars with $L \\gg W$).",
+      "vars": [
+       [
+        "V_H",
+        "Hall voltage, $V(y=0) - V(y=W)$",
+        "V"
+       ],
+       [
+        "R_H",
+        "Hall coefficient",
+        "cm³/C"
+       ],
+       [
+        "I_x",
+        "Longitudinal current along $x$",
+        "A"
+       ],
+       [
+        "B_z",
+        "Perpendicular magnetic field along $z$",
+        "T"
+       ],
+       [
+        "t",
+        "Sample thickness along the magnetic field",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "Single-Carrier Hall Coefficient",
+      "tex": "R_H = -\\frac{r_H}{q n} \\quad (\\text{n-type}), \\qquad R_H = +\\frac{r_H}{q p} \\quad (\\text{p-type})",
+      "meaning": "In extrinsic single-carrier material ($n \\gg p$ or $p \\gg n$), $R_H$ is inversely proportional to the majority carrier density; introductory estimates often approximate $r_H \\approx 1$.",
+      "vars": [
+       [
+        "R_H",
+        "Hall coefficient",
+        "cm³/C"
+       ],
+       [
+        "r_H",
+        "Hall scattering factor $\\langle \\tau^2 \\rangle / \\langle \\tau \\rangle^2$ (typically $1\\text{–}2$)",
+        "dimensionless"
+       ],
+       [
+        "q",
+        "Elementary charge, $1.602 \\times 10^{-19}$",
+        "C"
+       ],
+       [
+        "n, p",
+        "Electron and hole concentrations",
+        "cm⁻³"
+       ]
+      ]
+     },
+     {
+      "name": "Two-Carrier Hall Coefficient",
+      "tex": "R_H = \\frac{r_H (p \\mu_p^2 - n \\mu_n^2)}{q (p \\mu_p + n \\mu_n)^2}",
+      "meaning": "Required when electrons and holes both contribute (near-intrinsic or high-temperature regime). Mobilities enter squared, making intrinsic Si ($\\mu_n > \\mu_p$) appear n-type; assumes equal $r_H$ and $\\mu B \\ll 1$.",
+      "vars": [
+       [
+        "n, p",
+        "Electron and hole concentrations",
+        "cm⁻³"
+       ],
+       [
+        "\\mu_n, \\mu_p",
+        "Electron and hole drift mobilities",
+        "cm²/(V·s)"
+       ],
+       [
+        "r_H",
+        "Hall scattering factor",
+        "dimensionless"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "C"
+       ]
+      ]
+     },
+     {
+      "name": "Hall Mobility",
+      "tex": "\\mu_H = |R_H| \\sigma = r_H \\mu",
+      "meaning": "Combining $R_H$ with the longitudinal conductivity $\\sigma = 1/\\rho$ yields the Hall mobility $\\mu_H$, which equals the drift mobility $\\mu$ scaled by $r_H$.",
+      "vars": [
+       [
+        "\\mu_H",
+        "Hall mobility",
+        "cm²/(V·s)"
+       ],
+       [
+        "\\sigma",
+        "Electrical conductivity",
+        "S/cm"
+       ],
+       [
+        "\\mu",
+        "Carrier drift mobility",
+        "cm²/(V·s)"
+       ],
+       [
+        "r_H",
+        "Hall scattering factor",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Take a uniform n-type bar of length $L$, width $W$, and thickness $t$ carrying current $I_x$ along $+x$ (current density $J_x = I_x/(Wt)$) in a magnetic field $B_z$ along $+z$.",
+     "Electrons carry charge $-q$, so to produce $+x$ conventional current they drift along $-x$ with $v_{dx} = -\\frac{J_x}{q n}$.",
+     "Using $\\hat{x} \\times \\hat{z} = -\\hat{y}$, the $y$-component of the Lorentz force on an electron is $F_y = (-q)(E_y - v_{dx} B_z) = -q E_y - q |v_{dx}| B_z$.",
+     "Setting $F_y = 0$ in open-circuit steady state gives the Hall field $E_y = -|v_{dx}| B_z = -\\frac{J_x B_z}{q n}$. Defining $R_H = E_y / (J_x B_z)$ yields $R_H = -\\frac{1}{qn}$ for a single relaxation time, or $R_H = -\\frac{r_H}{qn}$ after averaging over carrier energies.",
+     "Integrating across the width gives $V_H = V(y=0) - V(y=W) = E_y W = R_H J_x B_z W = \\frac{R_H I_x B_z}{t}$. Pairing $|R_H|$ with longitudinal conductivity $\\sigma = q n \\mu_n$ cancels $qn$ and yields $\\mu_H = |R_H|\\sigma = r_H \\mu_n$."
+    ],
+    "example": "A silicon bar at $300\\text{ K}$ has length $L = 1.0\\text{ cm}$, width $W = 0.20\\text{ cm}$, and thickness $t = 50\\ \\mu\\text{m} = 5.0\\times 10^{-3}\\text{ cm}$. With $I_x = 1.0\\text{ mA}$ and $B_z = 0.50\\text{ T}$, measurements give $V_H = -6.25\\text{ mV}$ and longitudinal drop $V_x = 0.50\\text{ V}$. Assume $r_H = 1$. Step 1: Since $V_H < 0$, $R_H < 0$ and the sample is n-type. Step 2: In SI units, $R_H = \\frac{V_H t}{I_x B_z} = \\frac{(-6.25\\times 10^{-3}\\text{ V})(5.0\\times 10^{-5}\\text{ m})}{(1.0\\times 10^{-3}\\text{ A})(0.50\\text{ T})} = -6.25\\times 10^{-4}\\text{ m}^3/\\text{C} = -625\\text{ cm}^3/\\text{C}$. Step 3: $n = \\frac{1}{q |R_H|} = \\frac{1}{(1.60\\times 10^{-19}\\text{ C})(625\\text{ cm}^3/\\text{C})} = 1.0\\times 10^{16}\\text{ cm}^{-3}$. Step 4: Conductivity $\\sigma = \\frac{I_x L}{V_x W t} = \\frac{(1.0\\times 10^{-3}\\text{ A})(1.0\\text{ cm})}{(0.50\\text{ V})(0.20\\text{ cm})(5.0\\times 10^{-3}\\text{ cm})} = 2.0\\text{ S/cm}$ ($\\rho = 0.50\\ \\Omega\\cdot\\text{cm}$). Step 5: Hall mobility $\\mu_H = |R_H|\\sigma = (625\\text{ cm}^3/\\text{C})(2.0\\text{ S/cm}) = 1250\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$. Consistency check: $\\mu_H B_z = (0.125\\text{ m}^2/(\\text{V}\\cdot\\text{s}))(0.50\\text{ T}) = 0.0625 \\ll 1$, confirming the weak-field regime.",
+    "numbers": "Metals such as Cu ($n \\approx 8.5\\times 10^{22}\\text{ cm}^{-3}$) have tiny $|R_H| \\sim 10^{-4}\\text{ cm}^3/\\text{C}$ and nanovolt signals, whereas doped Si ($10^{15}\\text{–}10^{18}\\text{ cm}^{-3}$) gives $|R_H| \\sim 6\\text{–}6000\\text{ cm}^3/\\text{C}$ and millivolt signals. At $300\\text{ K}$, lightly doped Si has $\\mu_n \\approx 1400$ and $\\mu_p \\approx 450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, while high-mobility InSb Hall sensors reach $\\mu_n \\approx 7.7\\times 10^4\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$.",
+    "history": "Edwin Hall discovered the effect in thin gold leaf in 1879 while a PhD student at Johns Hopkins University—eighteen years before J. J. Thomson identified the electron. In the mid-20th century, Hall measurements became indispensable to semiconductor physics because they directly proved the positive-charge behavior of holes and, paired with the van der Pauw geometry, enabled rapid wafer-level characterization.",
+    "applications": "In semiconductor R&D and fabs, Hall-effect systems routinely quantify carrier density and mobility in epitaxial and implanted layers. As magnetic sensors, semiconductor Hall elements drive brushless DC motor commutation, automotive wheel-speed and current sensing, and smartphone compasses.",
+    "misconceptions": [
+     "Misconception: \"Under the same current and magnetic field, electrons and holes deflect to opposite edges of the bar.\" Correction: Because both charge and drift velocity reverse between electrons and holes at fixed $I_x$, the magnetic force $q(\\mathbf{v}_d \\times \\mathbf{B})$ pushes both to the same edge; only the sign of the accumulated charge reverses $V_H$.",
+     "Misconception: \"Hall measurements always return the exact dopant concentration $N_D$ or $N_A$.\" Correction: Hall measurements probe free carriers, which differ from total dopant density under freeze-out, compensation ($n \\approx N_D - N_A$), or high-temperature intrinsic excitation, and are scaled by $r_H \\neq 1$.",
+     "Misconception: \"An intrinsic semiconductor has $n = p$, so its Hall voltage must be zero.\" Correction: Mobilities enter the two-carrier Hall coefficient squared ($R_H \\propto p\\mu_p^2 - n\\mu_n^2$); because $\\mu_n \\approx 3\\mu_p$ in Si, intrinsic Si exhibits a distinctly negative Hall voltage."
+    ],
+    "quiz": [
+     {
+      "q": "If you replace an n-type Si bar with a p-type Si bar while keeping current $I_x$ and magnetic field $B_z$ in the same directions, what happens to the carrier deflection side and Hall voltage polarity?",
+      "options": [
+       "Opposite deflection side and opposite Hall voltage polarity",
+       "Same deflection side and opposite Hall voltage polarity",
+       "Same deflection side and same Hall voltage polarity",
+       "Opposite deflection side and same Hall voltage polarity"
+      ],
+      "answer": 1,
+      "explain": "Keeping $I_x$ fixed reverses the drift velocity when switching from electrons to holes, and the charge sign also reverses, so $q(\\mathbf{v}_d \\times \\mathbf{B})$ points to the same edge; accumulating opposite charge there flips the sign of $V_H$."
+     },
+     {
+      "q": "At $300\\text{ K}$ with fixed $I_x$, $B_z$, and bar dimensions, raising the donor doping of an n-type Si sample from $10^{16}\\text{ cm}^{-3}$ to $10^{17}\\text{ cm}^{-3}$ (complete ionization, single-carrier regime) changes $|V_H|$ approximately by what factor?",
+      "options": [
+       "Increases by 10x",
+       "Remains unchanged",
+       "Decreases by 10x",
+       "Increases first, then decreases"
+      ],
+      "answer": 2,
+      "explain": "In the extrinsic single-carrier regime, $|V_H| = r_H I_x B_z / (q n t)$ scales inversely with $n$. Ten times more electrons carry the same current at one-tenth the drift velocity, cutting the magnetic deflection and Hall voltage to roughly one-tenth."
+     },
+     {
+      "q": "A lightly doped p-type Si sample ($N_A = 10^{14}\\text{ cm}^{-3}$) is heated continuously from $300\\text{ K}$ well into the intrinsic regime ($n \\approx p \\approx n_i \\gg N_A$). How does the sign of its Hall coefficient $R_H$ evolve?",
+      "options": [
+       "Remains positive and grows larger",
+       "Remains positive and approaches zero",
+       "Switches from positive to negative",
+       "Switches from negative to positive"
+      ],
+      "answer": 2,
+      "explain": "At $300\\text{ K}$ holes dominate ($R_H > 0$). Once $n_i \\gg N_A$, $n \\approx p$ and $R_H \\propto p\\mu_p^2 - n\\mu_n^2 < 0$ because $\\mu_n > \\mu_p$ in Si, so the Hall coefficient crosses zero and turns negative."
+     }
+    ]
+   }
+  },
+  "direct_indirect": {
+   "zh": {
+    "summary": "直接带隙半导体的导带底与价带顶位于相同的波矢 $\\mathbf{k}$，电子仅靠光子即可高效垂直跃迁；而间接带隙半导体的导带底与价带顶位于不同的 $\\mathbf{k}$，光跃迁必须借助声子提供晶格动量，因而发光极弱、近带边光吸收也更平缓。",
+    "analogy": "把价带顶和导带底想象成两层楼的走廊，电子跃迁就像从一楼跳到二楼。在直接带隙半导体中，二楼的入口正好在一楼起跳点的正上方，光子就像一台只提供垂直升力的电梯，把电子直接送上去；在间接带隙半导体中，二楼入口错开在走廊远端，仅靠垂直电梯到不了，必须同时搭上一辆提供水平推力的“滑板车”（声子）。这个类比的局限在于，晶体动量 $\\hbar\\mathbf{k}$ 并非真空中的真实机械动量，而是周期势场中布洛赫波的准动量，它只在差一个倒格矢的范围内守恒。",
+    "principle": [
+     "在晶体的能带色散图 $E(\\mathbf{k})$ 中，电子同时受能量守恒与晶体动量守恒（准动量 $\\mathbf{p}_c = \\hbar\\mathbf{k}$）约束。若导带底（CBM）与价带顶（VBM）处于布里渊区中同一波矢位置（通常在中心 $\\Gamma$ 点，$\\mathbf{k} = 0$），则称为**直接带隙半导体**（如 GaAs、InP、GaN）；若两者处于不同波矢（例如硅的价带顶在 $\\Gamma$ 点，而 6 个等效导带底位于沿 $\\langle 100 \\rangle$ 方向的 $\\Delta$ 点，$k_0 \\approx 0.85\\,(2\\pi/a)$；锗的导带底在 $\\langle 111 \\rangle$ 方向的 $L$ 点），则称为**间接带隙半导体**。",
+     "带隙附近的可见光或近红外光子虽然携带足够的能量（$h\\nu \\sim 1\\text{–}3\\text{ eV}$），但其波矢 $k_{\\text{ph}} = 2\\pi n_r / \\lambda_0 \\sim 10^7\\text{ m}^{-1}$ 比布里渊区边界波矢 $2\\pi/a \\sim 10^{10}\\text{ m}^{-1}$ 小了约三个数量级。因此在 $E$-$k$ 图上，纯光子引起的跃迁几乎是一条严格竖直的线（$\\Delta k \\approx 0$）。对直接带隙半导体，电子吸收或发射单个光子即可完成一阶带间跃迁，跃迁概率极高，在抛物线能带与忽略激子效应的近似下，吸收系数在带边陡峭上升：$\\alpha(h\\nu) \\propto \\sqrt{h\\nu - E_g}$。",
+     "对间接带隙半导体，带边跃迁需要很大的波矢变化 $\\Delta \\mathbf{k} \\approx \\mathbf{k}_0$，单个光子无法满足动量守恒，必须由晶格振动量子——声子（能量 $E_p = \\hbar\\omega_p \\sim 0.02\\text{–}0.06\\text{ eV}$，波矢 $q_p \\sim 10^{10}\\text{ m}^{-1}$）协同参与。这是一种“电子-光子-声子”三体二阶微扰过程，包含吸收声子（$h\\nu \\ge E_g - E_p$）与发射声子（$h\\nu \\ge E_g + E_p$）两条通道。由于二阶过程概率低得多，硅在带边附近的吸收系数仅为 $10\\text{–}10^3\\text{ cm}^{-1}$（比 GaAs 低 1–3 个数量级），辐射复合系数 $B_{\\text{rad}}$ 更是比 GaAs 低约 4–5 个数量级。",
+     "在交互动画中调节参数时，可以清晰对比两类材料的差异：切换 GaAs 与 Si 模型，可观察导带底是否与价带顶对齐；拖动光子能量 $h\\nu$ 滑块跨过 $E_g$，直接带隙的垂直箭头立刻点亮、吸收曲线陡升，而间接带隙则需在 $E_g - E_p$ 和 $E_g + E_p$ 处出现折线状的声子辅助跃迁（倾斜虚线代表声子动量补偿）；升高温度 $T$ 滑块时，声子玻色-爱因斯坦占据数 $N_p = [\\exp(E_p/k_B T) - 1]^{-1}$ 迅速增加，你会看到“吸收声子”通道的跃迁强度显著增强，而接近 $0\\text{ K}$ 时该通道几乎消失。"
+    ],
+    "equations": [
+     {
+      "name": "跃迁能量与准动量守恒",
+      "tex": "E_f - E_i = h\\nu \\pm E_p, \\qquad \\mathbf{k}_f - \\mathbf{k}_i = \\mathbf{k}_{\\text{ph}} \\pm \\mathbf{q}_p \\approx \\pm \\mathbf{q}_p",
+      "meaning": "带间光吸收（或复合）必须同时守恒能量与晶体准动量；直接跃迁不含声子项（$E_p = 0, \\mathbf{q}_p = 0$），且因 $k_{\\text{ph}} \\ll 2\\pi/a$ 可忽略光子动量。",
+      "vars": [
+       [
+        "E_i, E_f",
+        "电子初态与末态能量",
+        "eV"
+       ],
+       [
+        "h\\nu",
+        "光子能量",
+        "eV"
+       ],
+       [
+        "E_p",
+        "参与跃迁的声子能量 $\\hbar\\omega_p$",
+        "eV"
+       ],
+       [
+        "\\mathbf{k}_i, \\mathbf{k}_f",
+        "电子初态与末态波矢",
+        "m⁻¹"
+       ],
+       [
+        "\\mathbf{q}_p",
+        "声子波矢",
+        "m⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "光子波矢与布里渊区尺度比",
+      "tex": "\\frac{k_{\\text{ph}}}{k_{\\text{ZB}}} = \\frac{2\\pi n_r / \\lambda_0}{2\\pi / a} = \\frac{n_r a}{\\lambda_0} \\ll 1",
+      "meaning": "定量说明为何在 $E$-$k$ 图上纯光学跃迁可视为垂直跃迁：晶格常数 $a \\sim 0.5\\text{ nm}$ 远小于光波长 $\\lambda_0 \\sim 1\\ \\mu\\text{m}$。",
+      "vars": [
+       [
+        "k_{\\text{ph}}",
+        "介质内光子波矢",
+        "m⁻¹"
+       ],
+       [
+        "k_{\\text{ZB}}",
+        "金刚石/闪锌矿沿 $\\langle 100 \\rangle$ 方向的布里渊区边界波矢 $2\\pi/a$",
+        "m⁻¹"
+       ],
+       [
+        "n_r",
+        "半导体折射率",
+        "无量纲"
+       ],
+       [
+        "a",
+        "立方晶格常数",
+        "nm"
+       ],
+       [
+        "\\lambda_0",
+        "真空光波长",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "直接带隙吸收系数",
+      "tex": "\\alpha_{\\text{dir}}(h\\nu) = A (h\\nu - E_g)^{1/2} \\quad (h\\nu \\ge E_g)",
+      "meaning": "反映直接允许跃迁的三维联合态密度（JDOS）平方根依赖关系，吸收边极为陡峭；假设抛物线各向同性能带、常量动量矩阵元且忽略激子吸收与能带填充效应。",
+      "vars": [
+       [
+        "\\alpha_{\\text{dir}}",
+        "直接带隙光吸收系数",
+        "cm⁻¹"
+       ],
+       [
+        "A",
+        "与有效质量和跃迁矩阵元有关的材料常数",
+        "cm⁻¹·eV⁻¹/²"
+       ],
+       [
+        "h\\nu",
+        "入射光子能量",
+        "eV"
+       ],
+       [
+        "E_g",
+        "直接禁带宽度",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "间接带隙吸收系数",
+      "tex": "\\alpha_{\\text{ind}}(h\\nu) = C \\left[ \\frac{(h\\nu - E_g + E_p)^2}{\\exp(E_p / k_B T) - 1} + \\frac{(h\\nu - E_g - E_p)^2}{1 - \\exp(-E_p / k_B T)} \\right]",
+      "meaning": "第一项为吸收声子通道（仅在 $h\\nu \\ge E_g - E_p$ 时生效，低温趋零），第二项为发射声子通道（仅在 $h\\nu \\ge E_g + E_p$ 时生效）；抛物线能带二阶微扰近似下呈平方律缓慢上升。",
+      "vars": [
+       [
+        "\\alpha_{\\text{ind}}",
+        "间接带隙光吸收系数",
+        "cm⁻¹"
+       ],
+       [
+        "C",
+        "与电子-光子及电子-声子耦合强度有关的常数",
+        "cm⁻¹·eV⁻²"
+       ],
+       [
+        "E_p",
+        "特征声子能量",
+        "eV"
+       ],
+       [
+        "k_B T",
+        "热能（$300\\text{ K}$ 时约 $0.0259\\text{ eV}$）",
+        "eV"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在周期晶格中，电子态由布洛赫波矢 $\\mathbf{k}$ 标记。电子吸收光子从价带 $|v, \\mathbf{k}_i\\rangle$ 跃迁到导带 $|c, \\mathbf{k}_f\\rangle$ 时，由平移对称性得出选择定则 $\\mathbf{k}_f = \\mathbf{k}_i + \\mathbf{k}_{\\text{ph}}$。",
+     "计算带边光子波矢 $k_{\\text{ph}} = 2\\pi n_r / \\lambda_0 \\sim 10^7\\text{ m}^{-1}$，远小于布里渊区尺度 $2\\pi/a \\sim 10^{10}\\text{ m}^{-1}$，因此一阶光跃迁强制要求 $\\mathbf{k}_f \\approx \\mathbf{k}_i$（垂直跃迁）。",
+     "在直接带隙半导体中，导带与价带在 $\\mathbf{k} = 0$ 处上下对齐，抛物线近似下 $E_c(k) - E_v(k) = E_g + \\frac{\\hbar^2 k^2}{2 m_r^*}$（$m_r^*$ 为约化有效质量）。由费米黄金定则，吸收系数正比于三维联合态密度 $g_J(h\\nu) \\propto \\sqrt{h\\nu - E_g}$。",
+     "在间接带隙半导体中，导带底位于 $\\mathbf{k}_0 \\neq 0$，一阶垂直跃迁在带边被禁止。电子必须通过中间虚态完成二阶微扰跃迁：吸收一个光子同时吸收或发射一个波矢 $\\mathbf{q}_p \\approx \\pm\\mathbf{k}_0$ 的声子。",
+     "由于声子可以提供任意所需的 $\\Delta\\mathbf{k}$，价带任意能量 $E_i$ 都可跃迁到导带任意满足能量守恒的 $E_f$；对初态与末态三维态密度（各为平方根分布）作卷积积分，得到吸收系数按能量余量的平方 $(h\\nu - E_g \\pm E_p)^2$ 增长，并分别乘以声子数因子 $N_p$ 与 $N_p + 1$。"
+    ],
+    "example": "在 $300\\text{ K}$ 下对比间接带隙硅（$E_g = 1.12\\text{ eV}$，$a = 0.543\\text{ nm}$，$n_r \\approx 3.5$，导带底 $k_0 \\approx 0.85\\times 2\\pi/a$）与直接带隙砷化镓（$E_g = 1.42\\text{ eV}$）：① 动量对比：硅带边光子的真空波长 $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$，硅内光子波矢 $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$；而导带底偏离 $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$。两者之比 $k_0 / k_{\\text{ph}} \\approx 500$，光子仅能提供所需动量的 $0.2\\%$，必须借助声子。② 吸收厚度对比：对波长 $\\lambda_0 = 800\\text{ nm}$（$h\\nu = 1.55\\text{ eV}$，均高于两者带隙）的近红外光，GaAs 吸收系数约 $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$，吸收 $90\\%$ 入射光（$1 - e^{-\\alpha d} = 0.90$）仅需厚度 $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$；而硅在 $800\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$，需 $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$（厚 16 倍以上），在更靠近带边的 $1000\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$，甚至需要 $360\\ \\mu\\text{m}$。",
+    "numbers": "$300\\text{ K}$ 典型带隙：直接带隙 GaAs $1.42\\text{ eV}$、InP $1.34\\text{ eV}$、GaN $3.4\\text{ eV}$；间接带隙 Si $1.12\\text{ eV}$（直接跃迁阈在 $\\Gamma$ 点约 $3.4\\text{ eV}$）、Ge $0.66\\text{ eV}$、4H-SiC $3.26\\text{ eV}$。辐射复合系数 $B_{\\text{rad}}$：GaAs 约 $10^{-10}\\text{ cm}^3/\\text{s}$，Si 仅约 $10^{-14}\\text{–}10^{-15}\\text{ cm}^3/\\text{s}$。",
+    "history": "1954–1956 年间，巴丁（J. Bardeen）、布拉特（F. J. Blatt）与霍尔（L. H. Hall）建立了声子辅助间接光跃迁理论，麦克法兰（G. G. Macfarlane）与罗伯茨（V. Roberts）则在 1955 年通过锗和硅的低温吸收谱实验清晰观测到声子吸收与发射双台阶结构。这一发现从根本上解释了为何硅难以做成高效发光器件，直接推动了以 GaAs、GaN 等 III-V 族直接带隙化合物为核心的光电子产业。",
+    "applications": "LED、半导体激光器与高速光通信发射端必须依赖直接带隙材料（GaAs、InP、InGaN 等）以实现高内量子效率；间接带隙硅虽不适合发光，但凭借极弱的辐射复合获得微秒至毫秒级少数载流子寿命，反而成就了晶体硅太阳电池（约 $150\\text{–}200\\ \\mu\\text{m}$ 吸收层）与双极/功率电子器件的主导地位。",
+    "misconceptions": [
+     "误区：“间接带隙半导体完全不能发光，也不能吸收光子。”纠正：间接带隙半导体借助声子仍能吸收和发射光子，只是概率低了数个数量级；硅太阳电池和硅光电二极管正是利用了硅的光吸收，只是需要更厚的吸收层。",
+     "误区：“硅不能做 LED 是因为它的禁带宽度 $1.12\\text{ eV}$ 太小。”纠正：带隙大小决定的是发光波长（$1.12\\text{ eV}$ 对应近红外 $1.1\\ \\mu\\text{m}$，而带隙仅 $0.75\\text{ eV}$ 的直接带隙 InGaAs 却是光纤通信主力激光器）；硅发光效率极低的真正原因是间接带隙导致辐射复合速度远慢于缺陷（SRH）与俄歇非辐射复合。",
+     "误区：“间接带隙材料永远只发生间接跃迁，光子能量再高也一样。”纠正：只要入射光子能量达到更高的直接带隙阈值（例如硅在 $\\Gamma$ 点约 $3.4\\text{ eV}$ 的紫外光），电子同样可以在同一 $\\mathbf{k}$ 处发生极强的直接垂直吸收，这也是紫外光在硅表面几十纳米内就被完全吸收的原因。"
+    ],
+    "quiz": [
+     {
+      "q": "在半导体 $E$-$k$ 能带图中，为何纯光子引起的带间电子跃迁几乎总是垂直的（$\\Delta k \\approx 0$）？",
+      "options": [
+       "因为光子没有质量，所以能量也为零",
+       "因为可见光与近红外光子的波矢比晶体布里渊区尺寸小约三个数量级",
+       "因为电子在导带中不能改变运动方向",
+       "因为泡利不相容原理禁止水平跃迁"
+      ],
+      "answer": 1,
+      "explain": "晶格常数 $a \\sim 0.5\\text{ nm}$ 对应的布里渊区波矢约 $10^{10}\\text{ m}^{-1}$，而 $1\\ \\mu\\text{m}$ 光子波矢仅约 $10^7\\text{ m}^{-1}$，动量贡献可忽略，故纯光学跃迁近似垂直。"
+     },
+     {
+      "q": "在间接带隙硅中，若入射光子能量 $h\\nu$ 略小于禁带宽度 $E_g$（即 $E_g - E_p < h\\nu < E_g$），且逐步将样品温度从 $300\\text{ K}$ 降至接近 $0\\text{ K}$，这部分微弱吸收会如何变化？",
+      "options": [
+       "显著增强，因为低温下声子散射变弱",
+       "基本不变，只取决于带隙宽度",
+       "迅速消失，因为该通道需要吸收晶格中已有的热声子",
+       "变为直接跃迁"
+      ],
+      "answer": 2,
+      "explain": "$h\\nu < E_g$ 时，电子必须同时吸收一个声子补足能量差与动量差；低温下声子占据数 $N_p = [\\exp(E_p/k_B T) - 1]^{-1} \\to 0$，缺少可吸收的热声子，该通道因而消失。"
+     },
+     {
+      "q": "为什么高效率单结 GaAs 太阳电池的吸收层只需约 $2\\ \\mu\\text{m}$ 厚，而主流晶体硅太阳电池通常需要 $150\\text{–}200\\ \\mu\\text{m}$ 厚？",
+      "options": [
+       "GaAs 的禁带宽度比硅小得多，能吸收更多红外光",
+       "GaAs 是直接带隙材料，带边以上光吸收系数比间接带隙的硅高 1–2 个数量级",
+       "硅的折射率太低，光无法进入硅内部",
+       "硅中无法形成内建电场"
+      ],
+      "answer": 1,
+      "explain": "GaAs 为直接带隙，一阶垂直吸收使 $\\alpha > 10^4\\text{ cm}^{-1}$，几微米即可吸收绝大部分太阳光；硅为间接带隙，近红外部段 $\\alpha$ 仅数十至数百 $\\text{cm}^{-1}$，需要百微米级厚度配合陷光结构才能充分吸收。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In a direct-bandgap semiconductor the conduction band minimum and valence band maximum align at the same wavevector $\\mathbf{k}$, allowing fast vertical photon transitions, whereas an indirect bandgap separates them in $\\mathbf{k}$-space so optical transitions require a phonon to conserve crystal momentum.",
+    "analogy": "Imagine jumping from the ground floor to an upper walkway. In a direct-bandgap crystal, the opening on the second floor sits straight overhead, so a photon acts like a vertical lift carrying an electron straight up. In an indirect-bandgap crystal, the opening is shifted far down the hallway, so the electron needs a vertical lift (photon) plus a horizontal skateboard push (phonon) at the same time. The analogy breaks down because crystal momentum $\\hbar\\mathbf{k}$ is not true mechanical momentum in vacuum—it is a Bloch-wave quasi-momentum conserved only up to a reciprocal lattice vector.",
+    "principle": [
+     "On a crystal's $E(\\mathbf{k})$ dispersion diagram, every interband transition must conserve both energy and crystal momentum ($\\hbar\\mathbf{k}$). When the conduction band minimum (CBM) and valence band maximum (VBM) lie at the same wavevector (usually the zone center $\\Gamma$, $\\mathbf{k} = 0$), the material has a **direct bandgap** (e.g., GaAs, InP, GaN). When they sit at different wavevectors—such as Si, whose VBM is at $\\Gamma$ while its six equivalent CBM valleys sit along $\\langle 100 \\rangle$ at $k_0 \\approx 0.85\\,(2\\pi/a)$, or Ge with CBM at the $L$ point—the material has an **indirect bandgap**.",
+     "A visible or near-infrared photon carries plenty of energy ($h\\nu \\sim 1\\text{–}3\\text{ eV}$) to cross the bandgap, yet its wavevector $k_{\\text{ph}} = 2\\pi n_r / \\lambda_0 \\sim 10^7\\text{ m}^{-1}$ is roughly three orders of magnitude smaller than the Brillouin zone boundary $2\\pi/a \\sim 10^{10}\\text{ m}^{-1}$. Optical transitions on an $E$-$k$ plot are therefore virtually vertical ($\\Delta k \\approx 0$). In a direct-bandgap semiconductor, a single photon completes a first-order transition cleanly, yielding a steep absorption onset $\\alpha(h\\nu) \\propto \\sqrt{h\\nu - E_g}$ (under the parabolic-band, allowed-transition approximation, neglecting excitons) and fast radiative recombination.",
+     "In an indirect-bandgap semiconductor, bridging the momentum gap $\\Delta\\mathbf{k} \\approx \\mathbf{k}_0$ near the band edge requires simultaneous interaction with a lattice vibration quantum—a phonon of energy $E_p = \\hbar\\omega_p \\sim 0.02\\text{–}0.06\\text{ eV}$ and wavevector $q_p \\sim 10^{10}\\text{ m}^{-1}$. This three-particle (electron–photon–phonon) second-order process proceeds via phonon absorption ($h\\nu \\ge E_g - E_p$) or phonon emission ($h\\nu \\ge E_g + E_p$). Because second-order probabilities are much lower, silicon's near-bandgap absorption coefficient is only $10\\text{–}10^3\\text{ cm}^{-1}$ (1–3 orders of magnitude below GaAs) and its radiative recombination coefficient $B_{\\text{rad}}$ is 4–5 orders of magnitude smaller.",
+     "In the interactive animation, toggling between GaAs and Si lets you see the CBM shift away from $\\Gamma$. As you sweep photon energy $h\\nu$ across $E_g$, the direct material turns on sharply with vertical arrows and a steep square-root absorption edge, whereas the indirect material shows gentler quadratic thresholds at $E_g - E_p$ and $E_g + E_p$ bridged by slanted phonon arrows. Raising the temperature slider $T$ boosts the Bose–Einstein phonon occupation $N_p = [\\exp(E_p/k_B T) - 1]^{-1}$, visibly strengthening the phonon-absorption branch below $E_g$, which freezes out as $T \\to 0$."
+    ],
+    "equations": [
+     {
+      "name": "Energy and Crystal Momentum Conservation",
+      "tex": "E_f - E_i = h\\nu \\pm E_p, \\qquad \\mathbf{k}_f - \\mathbf{k}_i = \\mathbf{k}_{\\text{ph}} \\pm \\mathbf{q}_p \\approx \\pm \\mathbf{q}_p",
+      "meaning": "Interband optical transitions must satisfy both conservation laws simultaneously; direct transitions omit the phonon terms ($E_p = 0, \\mathbf{q}_p = 0$), and $k_{\\text{ph}}$ is negligible compared to Brillouin-zone wavevectors.",
+      "vars": [
+       [
+        "E_i, E_f",
+        "Initial and final electron energies",
+        "eV"
+       ],
+       [
+        "h\\nu",
+        "Photon energy",
+        "eV"
+       ],
+       [
+        "E_p",
+        "Phonon energy $\\hbar\\omega_p$",
+        "eV"
+       ],
+       [
+        "\\mathbf{k}_i, \\mathbf{k}_f",
+        "Initial and final electron wavevectors",
+        "m⁻¹"
+       ],
+       [
+        "\\mathbf{q}_p",
+        "Phonon wavevector",
+        "m⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "Photon vs. Zone-Boundary Wavevector Ratio",
+      "tex": "\\frac{k_{\\text{ph}}}{k_{\\text{ZB}}} = \\frac{2\\pi n_r / \\lambda_0}{2\\pi / a} = \\frac{n_r a}{\\lambda_0} \\ll 1",
+      "meaning": "Shows why photon momentum is negligible on an $E$-$k$ diagram: the lattice constant $a \\sim 0.5\\text{ nm}$ is three orders of magnitude smaller than the optical wavelength $\\lambda_0 \\sim 1\\ \\mu\\text{m}$.",
+      "vars": [
+       [
+        "k_{\\text{ph}}",
+        "Photon wavevector inside the semiconductor",
+        "m⁻¹"
+       ],
+       [
+        "k_{\\text{ZB}}",
+        "Zone-boundary wavevector $2\\pi/a$ along $\\langle 100 \\rangle$",
+        "m⁻¹"
+       ],
+       [
+        "n_r",
+        "Refractive index",
+        "dimensionless"
+       ],
+       [
+        "a",
+        "Cubic lattice constant",
+        "nm"
+       ],
+       [
+        "\\lambda_0",
+        "Free-space optical wavelength",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "Direct-Bandgap Absorption Coefficient",
+      "tex": "\\alpha_{\\text{dir}}(h\\nu) = A (h\\nu - E_g)^{1/2} \\quad (h\\nu \\ge E_g)",
+      "meaning": "Follows the square-root 3D joint density of states for dipole-allowed vertical transitions; assumes parabolic isotropic bands, constant momentum matrix element, and neglects excitons and band filling.",
+      "vars": [
+       [
+        "\\alpha_{\\text{dir}}",
+        "Direct absorption coefficient",
+        "cm⁻¹"
+       ],
+       [
+        "A",
+        "Material constant depending on reduced mass and matrix element",
+        "cm⁻¹·eV⁻¹/²"
+       ],
+       [
+        "h\\nu",
+        "Incident photon energy",
+        "eV"
+       ],
+       [
+        "E_g",
+        "Direct bandgap energy",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "Indirect-Bandgap Absorption Coefficient",
+      "tex": "\\alpha_{\\text{ind}}(h\\nu) = C \\left[ \\frac{(h\\nu - E_g + E_p)^2}{\\exp(E_p / k_B T) - 1} + \\frac{(h\\nu - E_g - E_p)^2}{1 - \\exp(-E_p / k_B T)} \\right]",
+      "meaning": "The first term represents phonon absorption (active for $h\\nu \\ge E_g - E_p$, vanishing as $T \\to 0$) and the second represents phonon emission (active for $h\\nu \\ge E_g + E_p$); derived from second-order perturbation theory with parabolic bands.",
+      "vars": [
+       [
+        "\\alpha_{\\text{ind}}",
+        "Indirect absorption coefficient",
+        "cm⁻¹"
+       ],
+       [
+        "C",
+        "Coupling constant for electron–photon and electron–phonon interactions",
+        "cm⁻¹·eV⁻²"
+       ],
+       [
+        "E_p",
+        "Characteristic phonon energy",
+        "eV"
+       ],
+       [
+        "k_B T",
+        "Thermal energy ($\\approx 0.0259\\text{ eV}$ at $300\\text{ K}$)",
+        "eV"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In a periodic crystal, Bloch's theorem labels electron states by wavevector $\\mathbf{k}$. Absorbing a photon from $|v, \\mathbf{k}_i\\rangle$ to $|c, \\mathbf{k}_f\\rangle$ enforces crystal momentum conservation $\\mathbf{k}_f = \\mathbf{k}_i + \\mathbf{k}_{\\text{ph}}$.",
+     "Since a near-bandgap photon has $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 \\sim 10^7\\text{ m}^{-1} \\ll 2\\pi/a \\sim 10^{10}\\text{ m}^{-1}$, first-order optical transitions are effectively vertical ($\\mathbf{k}_f \\approx \\mathbf{k}_i$).",
+     "For a direct bandgap aligned at $\\mathbf{k} = 0$, parabolic bands give $E_c(k) - E_v(k) = E_g + \\hbar^2 k^2 / (2 m_r^*)$, where $m_r^*$ is the reduced effective mass. By Fermi's golden rule, $\\alpha(h\\nu)$ tracks the 3D joint density of states $g_J(h\\nu) \\propto \\sqrt{h\\nu - E_g}$.",
+     "For an indirect bandgap with CBM at $\\mathbf{k}_0 \\neq 0$, vertical transitions at $h\\nu \\approx E_g$ are forbidden. The electron must transition via a virtual intermediate state in second-order perturbation theory, exchanging a phonon of wavevector $\\mathbf{q}_p \\approx \\pm\\mathbf{k}_0$ and energy $E_p$.",
+     "Because the phonon relaxes the $\\mathbf{k}$-matching constraint, all initial valence states can couple to all energy-conserving final conduction states; convolving the two square-root 3D densities of states yields the quadratic threshold $(h\\nu - E_g \\pm E_p)^2$, weighted by the phonon occupation factors $N_p$ (absorption) and $N_p + 1$ (emission)."
+    ],
+    "example": "Compare indirect Si ($E_g = 1.12\\text{ eV}$, $a = 0.543\\text{ nm}$, $n_r \\approx 3.5$, CBM at $k_0 \\approx 0.85\\times 2\\pi/a$) with direct GaAs ($E_g = 1.42\\text{ eV}$) at $300\\text{ K}$. Part 1 (Momentum gap): A bandgap photon in Si has $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$, giving an internal wavevector $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$. The CBM offset is $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$, so $k_0/k_{\\text{ph}} \\approx 500$—the photon supplies only $0.2\\%$ of the required momentum, proving a phonon is essential. Part 2 (Absorption depth): At $\\lambda_0 = 800\\text{ nm}$ ($h\\nu = 1.55\\text{ eV}$, above both bandgaps), $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$, so $90\\%$ absorption ($1 - e^{-\\alpha d} = 0.90$) requires $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$. In Si at $800\\text{ nm}$, $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$, requiring $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$ ($>16\\times$ thicker), and near Si's band edge at $1000\\text{ nm}$ ($\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$), $d_{90}$ reaches $360\\ \\mu\\text{m}$.",
+    "numbers": "Bandgaps at $300\\text{ K}$: direct GaAs $1.42\\text{ eV}$, InP $1.34\\text{ eV}$, GaN $3.4\\text{ eV}$; indirect Si $1.12\\text{ eV}$ (direct gap at $\\Gamma$ is $\\sim 3.4\\text{ eV}$), Ge $0.66\\text{ eV}$, 4H-SiC $3.26\\text{ eV}$. Radiative coefficient $B_{\\text{rad}}$: $\\sim 10^{-10}\\text{ cm}^3/\\text{s}$ in GaAs vs. $\\sim 10^{-14}\\text{–}10^{-15}\\text{ cm}^3/\\text{s}$ in Si.",
+    "history": "Between 1954 and 1956, John Bardeen, Frank Blatt, and L. H. Hall formulated the theory of phonon-assisted indirect transitions, while G. G. Macfarlane and V. Roberts (1955) experimentally resolved the dual phonon-absorption and phonon-emission thresholds in Ge and Si. Understanding this distinction explained why silicon is an inherently poor light emitter and launched III-V direct-bandgap optoelectronics.",
+    "applications": "LEDs, laser diodes, and optical communication emitters rely on direct-bandgap III-V alloys (GaAs, InP, InGaN) for high internal quantum efficiency. Conversely, silicon's weak radiative recombination yields microsecond-to-millisecond minority carrier lifetimes that benefit bipolar/power devices and crystalline Si solar cells (which use $150\\text{–}200\\ \\mu\\text{m}$ wafers with light trapping to compensate for weaker near-IR absorption).",
+    "misconceptions": [
+     "Misconception: \"Indirect-bandgap semiconductors cannot absorb or emit light at all.\" Correction: They do both via phonon assistance, just far more weakly near the band edge; Si photodiodes and solar cells work precisely through indirect absorption, requiring thicker absorbing regions.",
+     "Misconception: \"Silicon makes a poor LED because its $1.12\\text{ eV}$ bandgap is too small.\" Correction: Bandgap size sets wavelength, not efficiency—direct-bandgap InGaAs ($E_g \\approx 0.75\\text{ eV}$) powers fiber-optic lasers. Silicon emits poorly because its indirect radiative rate loses out to non-radiative SRH and Auger recombination.",
+     "Misconception: \"An indirect-bandgap semiconductor can never undergo direct optical transitions.\" Correction: Once photon energy exceeds the higher direct gap at the same $\\mathbf{k}$ (about $3.4\\text{ eV}$ in Si at $\\Gamma$), vertical direct absorption turns on strongly, absorbing UV light within tens of nanometers."
+    ],
+    "quiz": [
+     {
+      "q": "Why are pure photon-induced interband transitions essentially vertical ($\\Delta k \\approx 0$) on a semiconductor $E$-$k$ diagram?",
+      "options": [
+       "Photons have zero rest mass and therefore zero energy",
+       "Visible/near-IR photon wavevectors are roughly three orders of magnitude smaller than the Brillouin zone width",
+       "Electrons in the conduction band cannot change velocity",
+       "The Pauli exclusion principle forbids horizontal transitions"
+      ],
+      "answer": 1,
+      "explain": "A near-bandgap photon has wavevector $k_{\\text{ph}} \\sim 10^7\\text{ m}^{-1}$ compared to the Brillouin zone scale $2\\pi/a \\sim 10^{10}\\text{ m}^{-1}$, so it transfers energy without appreciable crystal momentum."
+     },
+     {
+      "q": "Suppose indirect-bandgap Si is illuminated with sub-bandgap photons of energy $E_g - E_p < h\\nu < E_g$, and the sample is cooled from $300\\text{ K}$ toward $0\\text{ K}$. What happens to this weak absorption?",
+      "options": [
+       "It increases sharply because lattice scattering drops",
+       "It stays constant because $E_g$ barely changes",
+       "It disappears because thermal phonons required for phonon absorption freeze out",
+       "It converts into a direct transition"
+      ],
+      "answer": 2,
+      "explain": "Transitions with $h\\nu < E_g$ require absorbing an existing lattice phonon; as $T \\to 0$, the Bose–Einstein phonon occupation $N_p = [\\exp(E_p/k_B T) - 1]^{-1} \\to 0$, shutting off this channel."
+     },
+     {
+      "q": "Why does a single-junction GaAs solar cell need only $\\sim 2\\ \\mu\\text{m}$ of absorber material, whereas a conventional crystalline Si cell uses $150\\text{–}200\\ \\mu\\text{m}$?",
+      "options": [
+       "GaAs has a much smaller bandgap than Si and captures more infrared light",
+       "GaAs has a direct bandgap, giving 1–2 orders of magnitude higher absorption coefficient above $E_g$ than indirect Si",
+       "Silicon's refractive index is too low to couple sunlight in",
+       "Silicon cannot support a built-in pn-junction field"
+      ],
+      "answer": 1,
+      "explain": "First-order vertical transitions in direct-bandgap GaAs yield $\\alpha > 10^4\\text{ cm}^{-1}$, absorbing $>90\\%$ of above-bandgap light in $\\sim 2\\ \\mu\\text{m}$, whereas indirect Si has much lower $\\alpha$ in the red and near-IR."
+     }
+    ]
+   }
+  },
+  "quantum_tunneling": {
+   "zh": {
+    "summary": "量子隧穿是指能量低于势垒高度的电子凭借波动性以指数衰减波函数穿透纳米级势垒、在另一侧出现非零透射概率的量子力学效应，它既是超薄栅氧漏电的瓶颈，也是闪存、齐纳二极管和隧穿器件的工作基础。",
+    "analogy": "经典世界里，把一颗滚球推向一座比球动能更高的山坡，球必然半路停下并原路滚回；但在量子世界，电子更像一束遇到极薄不透明玻璃墙的声波或光波（受抑全内反射中的倏逝波），只要墙足够薄，波的振幅在墙内虽按指数迅速衰减，但尚未归零便触及背面，从而渗出一小股透射波。这个类比的失效之处在于：经典波的能量可以连续分割成极小的“一小股”，而电子是不可分割的粒子——透射率 $T$ 表示的是单个电子整体穿过势垒的概率，而不是半个电子穿过去。",
+    "principle": [
+     "按照经典力学，能量为 $E$ 的电子遇到高度为 $U_0 > E$ 的势垒时会被 $100\\%$ 反射。但在有效质量近似下，半导体中的电子由一维定态薛定谔方程 $-\\frac{\\hbar^2}{2m^*}\\frac{d^2\\psi}{dx^2} + U(x)\\psi(x) = E\\psi(x)$ 描述。在经典禁区（$U(x) > E$）内，波函数并非突变归零，而是按 $\\psi(x) \\propto e^{-\\kappa x}$ 指数衰减，其中衰减常数 $\\kappa = \\sqrt{2m^*(U_0 - E)}/\\hbar$。当势垒厚度 $d$ 缩小至纳米量级、可与 $1/\\kappa$ 比拟时，衰减波的尾部就能抵达势垒另一侧并重新恢复为振荡的行波，产生有限的透射概率 $T$。",
+     "对任意缓慢变化的势垒 $U(x)$，在 WKB 近似（势垒在单个德布罗意波长内变化平缓且 $T \\ll 1$）下，透射概率由经典转折点 $x_1, x_2$ 间的势垒面积积分决定：$T_{\\text{WKB}} \\approx \\exp\\!\\left(-2\\int_{x_1}^{x_2} \\sqrt{\\frac{2m^*[U(x)-E]}{\\hbar^2}}\\,dx\\right)$。这一指数形式决定了隧穿电流对势垒厚度 $d$、势垒高度 $\\Phi_B$ 以及隧穿有效质量 $m^*$ 极端敏感——例如在 $\\text{Si/SiO}_2$ 体系中，栅氧每减薄约 $0.2\\text{ nm}$（不到一个原子层），直接隧穿漏电流就会暴增近一个数量级。",
+     "根据势垒形状，半导体器件中最常见三类隧穿机制：（1）**直接隧穿**（低偏压矩形或梯形势垒，电子从势垒一端直接穿透至另一端，是 $t_{\\text{ox}} < 3\\text{ nm}$ MOSFET 栅极漏电的主因）；（2）**福勒-诺德海姆（Fowler-Nordheim, FN）隧穿**（高电场下势垒倾斜成三角形，当 $q V_{\\text{ox}} > \\Phi_B$ 时电子仅需穿透部分厚度即可进入氧化层导带，电流满足 $J_{\\text{FN}} = A\\mathcal{E}^2\\exp(-B/\\mathcal{E})$，是 NAND 闪存编程/擦除的核心机制）；（3）**带间隧穿（BTBT / 齐纳隧穿）**（重掺杂 pn 结在强电场下价带与导带直接对齐，电子跨越禁带势垒 $E_g$，用于齐纳二极管、江崎隧穿二极管与 TFET）。",
+     "在交互动画中调节滑块，可以清晰验证上述规律：把势垒厚度 $d$ 略微减薄，势垒内指数衰减的波函数尾部立刻抬升，右侧透射波幅与电流呈数量级飙升；提高势垒高度 $\\Phi_B$ 或有效质量 $m^*$ 会增大衰减常数 $\\kappa$，迅速压制透射率；持续增大外加电压或电场 $\\mathcal{E}$ 滑块，矩形势垒会逐渐倾斜为梯形乃至三角形，进入 FN 隧穿区后有效隧穿距离 $x_2 = \\Phi_B/(q\\mathcal{E})$ 随电场增大而缩短，透射概率急剧上升。与热电子发射不同，纯量子隧穿本身几乎不直接依赖温度 $T$（仅通过 $E_g(T)$ 或费米尾微弱影响），这是实验上区分隧穿电流与热激发电流的关键判据。"
+    ],
+    "equations": [
+     {
+      "name": "一维有效质量定态薛定谔方程",
+      "tex": "-\\frac{\\hbar^2}{2 m^*} \\frac{d^2 \\psi(x)}{dx^2} + U(x) \\psi(x) = E \\psi(x)",
+      "meaning": "描述半导体势垒中电子波函数的空间演化；采用单带抛物线有效质量近似，忽略势垒内非弹性散射。",
+      "vars": [
+       [
+        "\\hbar",
+        "约化普朗克常数 $1.055\\times 10^{-34}$",
+        "J·s"
+       ],
+       [
+        "m^*",
+        "势垒中载流子隧穿有效质量",
+        "kg"
+       ],
+       [
+        "\\psi(x)",
+        "电子稳态波函数",
+        "m⁻¹/²"
+       ],
+       [
+        "U(x)",
+        "势能剖面",
+        "J 或 eV"
+       ],
+       [
+        "E",
+        "入射电子能量",
+        "J 或 eV"
+       ]
+      ]
+     },
+     {
+      "name": "WKB 隧穿透射概率",
+      "tex": "T_{\\text{WKB}} \\approx \\exp\\!\\left( -2 \\int_{x_1}^{x_2} \\sqrt{\\frac{2 m^* [U(x) - E]}{\\hbar^2}}\\, dx \\right)",
+      "meaning": "适用于任意形状一维势垒的半经典近似公式，要求势垒变化缓慢且透射率 $T \\ll 1$（忽略前置因子）。",
+      "vars": [
+       [
+        "T_{\\text{WKB}}",
+        "隧穿透射概率",
+        "无量纲"
+       ],
+       [
+        "x_1, x_2",
+        "经典转折点（满足 $U(x) = E$）",
+        "m"
+       ],
+       [
+        "U(x) - E",
+        "局域势垒高度",
+        "J"
+       ]
+      ]
+     },
+     {
+      "name": "矩形势垒直接隧穿（厚势垒近似）",
+      "tex": "T \\approx \\frac{16 E (U_0 - E)}{U_0^2} e^{-2 \\kappa d}, \\qquad \\kappa = \\frac{\\sqrt{2 m^* \\Phi_B}}{\\hbar}",
+      "meaning": "当矩形势垒满足 $\\kappa d \\gg 1$ 时成立，透射率随厚度 $d$ 严格指数衰减，其中 $\\Phi_B = U_0 - E$ 为有效势垒高度。",
+      "vars": [
+       [
+        "d",
+        "矩形势垒物理厚度",
+        "m 或 nm"
+       ],
+       [
+        "\\kappa",
+        "禁区内波函数衰减常数",
+        "m⁻¹ 或 nm⁻¹"
+       ],
+       [
+        "\\Phi_B",
+        "势垒高度 $U_0 - E$",
+        "eV"
+       ],
+       [
+        "U_0",
+        "势垒总势能高度",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "福勒-诺德海姆（FN）隧穿电流密度",
+      "tex": "J_{\\text{FN}} = A \\mathcal{E}^2 \\exp\\!\\left( -\\frac{B}{\\mathcal{E}} \\right), \\qquad B = \\frac{4 \\sqrt{2 m^*} \\Phi_B^{3/2}}{3 q \\hbar}",
+      "meaning": "高电场三角形势垒（$q V_{\\text{ox}} > \\Phi_B$）下的隧穿电流公式，实验上作 $\\ln(J/\\mathcal{E}^2)$ 对 $1/\\mathcal{E}$ 的直线即可拟合势垒高度；假设零温费米分布且忽略镜像力势垒降低。",
+      "vars": [
+       [
+        "J_{\\text{FN}}",
+        "FN 隧穿电流密度",
+        "A/cm²"
+       ],
+       [
+        "\\mathcal{E}",
+        "势垒（氧化层）内部电场强度",
+        "V/cm 或 MV/cm"
+       ],
+       [
+        "A, B",
+        "FN 系数（与 $m^*$ 和 $\\Phi_B$ 相关）",
+        "A/V², V/cm"
+       ],
+       [
+        "\\Phi_B",
+        "发射界面势垒高度",
+        "eV"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在矩形势垒区（$0 < x < d$，$U(x) = U_0 > E$）内，定态薛定谔方程化为 $\\frac{d^2\\psi}{dx^2} = \\kappa^2 \\psi$，其中 $\\kappa = \\frac{\\sqrt{2m^*(U_0 - E)}}{\\hbar}$，通解为指数衰减与增长项的线性组合 $C e^{-\\kappa x} + D e^{+\\kappa x}$。",
+     "在 $x = 0$ 与 $x = d$ 处匹配波函数 $\\psi$ 及其概率流（$\\frac{1}{m^*}\\frac{d\\psi}{dx}$）的连续性，并在厚势垒极限（$\\kappa d \\gg 1$）下略去次主导项，得到矩形势垒透射率 $T \\approx \\frac{16 E(U_0 - E)}{U_0^2} e^{-2\\kappa d}$。",
+     "将任意缓变势垒 $U(x)$ 拆分为无数极薄矩形切片的串联，各切片的衰减因子相乘化为指数上的积分，即得 WKB 透射率 $T_{\\text{WKB}} \\approx \\exp\\!\\left(-2\\int_{x_1}^{x_2} \\kappa(x)\\,dx\\right)$。",
+     "对高电场下的三角形势垒（FN 隧穿），势能剖面为 $U(x) - E = \\Phi_B - q\\mathcal{E} x$，经典转折点位于 $x_1 = 0$ 与 $x_2 = \\Phi_B / (q\\mathcal{E})$。",
+     "计算积分 $\\int_0^{\\Phi_B/(q\\mathcal{E})} \\sqrt{\\Phi_B - q\\mathcal{E} x}\\,dx = \\frac{2}{3 q\\mathcal{E}} \\Phi_B^{3/2}$，代入 WKB 指数即得 $T_{\\text{FN}} \\approx \\exp\\!\\left(-\\frac{4\\sqrt{2m^*}\\Phi_B^{3/2}}{3 q\\hbar\\mathcal{E}}\\right)$。",
+     "再结合入射到界面的电子供给函数在能量上积分，即可得到完整的福勒-诺德海姆电流公式 $J_{\\text{FN}} = A\\mathcal{E}^2\\exp(-B/\\mathcal{E})$。"
+    ],
+    "example": "估算低偏压下硅沟道电子通过超薄 $\\text{SiO}_2$ 栅氧发生直接隧穿的透射率变化：取 $\\text{Si/SiO}_2$ 导带势垒 $\\Phi_B = 3.1\\text{ eV} = 4.97\\times 10^{-19}\\text{ J}$，氧化层隧穿有效质量 $m^* = 0.50\\,m_0 = 4.55\\times 10^{-31}\\text{ kg}$，$\\hbar = 1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$。① 先求衰减常数：$\\kappa = \\frac{\\sqrt{2 m^* \\Phi_B}}{\\hbar} = \\frac{\\sqrt{2(4.55\\times 10^{-31}\\text{ kg})(4.97\\times 10^{-19}\\text{ J})}}{1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}} = \\frac{6.73\\times 10^{-25}}{1.055\\times 10^{-34}} \\approx 6.38\\times 10^9\\text{ m}^{-1} = 6.38\\text{ nm}^{-1}$，故 $2\\kappa \\approx 12.76\\text{ nm}^{-1}$。② 采用 WKB 指数近似 $T \\approx e^{-2\\kappa d}$：当 $d_1 = 2.0\\text{ nm}$ 时，$T_1 \\approx e^{-12.76\\times 2.0} = e^{-25.51} \\approx 8.3\\times 10^{-12}$；当氧化层减半至 $d_2 = 1.0\\text{ nm}$ 时，$T_2 \\approx e^{-12.76\\times 1.0} = e^{-12.76} \\approx 2.9\\times 10^{-6}$。③ 比值 $T_2 / T_1 = e^{12.76} \\approx 3.5\\times 10^5$！仅将栅氧减薄 $1.0\\text{ nm}$，隧穿概率就猛增逾 35 万倍（每减薄 $0.18\\text{ nm}$ 即增大约 10 倍），这正是先进 CMOS 在 $45\\text{ nm}$ 节点不得不以高 $k$ 介质 $\\text{HfO}_2$ 替代超薄 $\\text{SiO}_2$ 的物理根源。",
+    "numbers": "$\\text{Si/SiO}_2$ 势垒高度 $\\Phi_B \\approx 3.1\\text{ eV}$，衰减常数 $\\kappa \\approx 6.4\\text{ nm}^{-1}$；当 $t_{\\text{ox}} < 1.5\\text{ nm}$ 时直接隧穿栅漏电可超过 $1\\text{–}100\\text{ A/cm}^2$；NAND 闪存 FN 隧穿通常工作在氧化层电场 $\\mathcal{E} \\approx 8\\text{–}12\\text{ MV/cm}$、氧化层厚约 $7\\text{–}9\\text{ nm}$。",
+    "history": "1928 年，伽莫夫（G. Gamow）及格尼-康登（R. W. Gurney & E. U. Condon）用量子隧穿解释了原子核 $\\alpha$ 衰变，同年福勒（R. H. Fowler）和诺德海姆（L. Nordheim）解释了金属的冷场致电子发射。此后齐纳（C. Zener，1934）提出固体带间隧穿理论，江崎玲于奈（Leo Esaki，1957，1973 年诺贝尔奖）则在重掺杂锗 pn 结中做出具有负阻特性的隧穿二极管，将隧穿效应正式带入半导体器件工程。",
+    "applications": "在数字集成电路中，工程师通过高 $k$ 金属栅（HKMG）增厚物理介质层来抑制栅氧直接隧穿漏电；同时，隧穿效应被主动用于 NAND 闪存浮栅/电荷俘获单元的编程擦除（FN 隧穿）、齐纳稳压二极管（带间隧穿）、金属-重掺杂半导体欧姆接触以及自旋电子磁隧道结（MTJ / MRAM）。",
+    "misconceptions": [
+     "误区：“发生量子隧穿时，电子是瞬间借来能量翻过势垒顶再还回去的。”纠正：定态隧穿中电子的能量 $E$ 始终严格守恒，并未“翻越”势垒顶，而是作为物质波在禁区以实指数衰减形式直接穿透势垒，且未发生能量损耗时为弹性隧穿。",
+     "误区：“只要升高温度，量子隧穿电流就会像热电子发射一样呈指数暴增。”纠正：纯粹的量子隧穿概率仅由势垒几何与有效质量决定，不显含温度 $T$；实验中若测得漏电流随温度几乎不变，往往恰恰是量子隧穿主导而非热激发主导的直接证据。",
+     "误区：“高 $k$ 介质（如 $\\text{HfO}_2$）之所以能降低栅极隧穿漏电，是因为它的势垒高度比 $\\text{SiO}_2$ 更高。”纠正：恰恰相反，$\\text{HfO}_2$ 对硅导带的势垒高度（约 $1.5\\text{–}2.0\\text{ eV}$）低于 $\\text{SiO}_2$（约 $3.1\\text{ eV}$）；它大幅压低漏电的关键在于高介电常数（$\\varepsilon_r \\approx 20\\text{–}25$ vs. $\\text{SiO}_2$ 的 $3.9$）允许在同等等效氧化层厚度（EOT）下使用物理厚度 $d$ 大得多的介质层，在指数因子 $e^{-2\\kappa d}$ 中占绝对优势。"
+    ],
+    "quiz": [
+     {
+      "q": "保持势垒高度 $\\Phi_B$ 与有效质量 $m^*$ 不变，根据矩形势垒厚势垒近似，将势垒厚度 $d$ 减小一半（$d \\to d/2$），隧穿透射率 $T$ 的主要指数因子 $e^{-2\\kappa d}$ 会如何变化？",
+      "options": [
+       "增大为原来的 2 倍",
+       "变为原来的平方根 $\\sqrt{T_0}$（即大幅增大）",
+       "减小为原来的 $1/2$",
+       "保持不变"
+      ],
+      "answer": 1,
+      "explain": "原透射率 $T_0 \\approx e^{-2\\kappa d}$，厚度减半后 $T = e^{-\\kappa d} = \\sqrt{T_0}$。由于 $T_0 \\ll 1$（例如 $10^{-12}$），取平方根（$10^{-6}$）意味着透射率暴增多个数量级。"
+     },
+     {
+      "q": "在重掺杂硅 pn 结（齐纳二极管，击穿电压 $< 4\\text{ V}$）和超薄栅氧 MOSFET 中，实验上区分“量子隧穿电流”与“热电子发射/热生电流”最经典的方法是观察其对哪个参数的依赖性？",
+      "options": [
+       "温度依赖性：隧穿电流对温度很不敏感，而热发射电流随温度指数剧增",
+       "光照依赖性：隧穿电流只存在于光照下",
+       "磁场依赖性：隧穿电流与磁场成正比",
+       "频率依赖性：直流下不可能发生隧穿"
+      ],
+      "answer": 0,
+      "explain": "热发射电流含玻尔兹曼因子 $\\exp(-\\Phi_B/k_B T)$，对温度极其敏感；而纯量子隧穿透射率不显含温度，仅受带隙随温度微弱变化的影响，因此弱温度依赖性是隧穿的典型指纹。"
+     },
+     {
+      "q": "在 45 nm 及更先进 CMOS 工艺中，用高 $k$ 介质 $\\text{HfO}_2$ 替代超薄 $\\text{SiO}_2$ 栅氧大幅降低直接隧穿漏电，其最核心的物理机制是什么？",
+      "options": [
+       "$\\text{HfO}_2$ 的势垒高度比 $\\text{SiO}_2$ 高一倍",
+       "在保持相同栅电容（相同 EOT）的前提下，高 $k$ 材料允许使用大得多的物理厚度 $d$，从而指数级压低隧穿概率",
+       "$\\text{HfO}_2$ 完全阻止电子波函数进入介质内部",
+       "$\\text{HfO}_2$ 提高了沟道电子的动能"
+      ],
+      "answer": 1,
+      "explain": "电容 $C = \\varepsilon_0 \\varepsilon_r / d$，更高的 $\\varepsilon_r$ 允许在相同电容下成比例增加物理厚度 $d$；尽管 $\\text{HfO}_2$ 势垒略低，增大的 $d$ 仍使指数项 $\\exp(-2\\kappa d)$ 降低数个数量级。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Quantum tunneling is the wave-mechanical penetration of an electron through a nanometer-scale potential barrier taller than its energy, acting simultaneously as a severe leakage bottleneck in scaled MOSFETs and the enabling mechanism of Flash memory, Zener diodes, and tunnel devices.",
+    "analogy": "In classical mechanics, a ball rolled toward a hill taller than its kinetic energy always stops and rolls back. In quantum mechanics, an electron behaves more like a light wave hitting a thin opaque gap (frustrated total internal reflection): inside the gap the wave amplitude decays exponentially, yet if the wall is thin enough it reaches the far side before vanishing and emerges as a weaker transmitted wave. The analogy breaks down because a classical wave splits its energy continuously, whereas an electron is indivisible—the transmission probability $T$ gives the odds that the entire electron appears on the far side, never a fraction of an electron.",
+    "principle": [
+     "Classically, an electron with energy $E$ below a potential barrier $U_0$ ($E < U_0$) reflects with $100\\%$ certainty. Within the single-band effective-mass approximation, however, the electron obeys the 1D time-independent Schrödinger equation $-\\frac{\\hbar^2}{2m^*}\\frac{d^2\\psi}{dx^2} + U(x)\\psi(x) = E\\psi(x)$. Inside the classically forbidden barrier ($U(x) > E$), the wavefunction decays exponentially as $\\psi(x) \\propto e^{-\\kappa x}$ with decay constant $\\kappa = \\sqrt{2m^*(U_0 - E)}/\\hbar$. When the barrier thickness $d$ shrinks to the nanometer scale—comparable to $1/\\kappa$—this evanescent tail reaches the far boundary and resumes propagating as an oscillating wave with a nonzero transmission probability $T$.",
+     "For an arbitrary smoothly varying barrier $U(x)$ in the WKB approximation (slowly varying potential on the scale of the de Broglie wavelength and $T \\ll 1$), transmission is governed exponentially by the barrier area between classical turning points $x_1$ and $x_2$: $T_{\\text{WKB}} \\approx \\exp\\!\\left(-2\\int_{x_1}^{x_2}\\sqrt{\\frac{2m^*[U(x)-E]}{\\hbar^2}}\\,dx\\right)$. This exponential sensitivity makes tunneling current extraordinarily responsive to thickness $d$, barrier height $\\Phi_B$, and tunneling effective mass $m^*$—in $\\text{Si/SiO}_2$, thinning the gate oxide by just $\\sim 0.2\\text{ nm}$ (less than one atomic monolayer) raises direct-tunneling leakage by roughly an order of magnitude.",
+     "Three tunneling regimes dominate semiconductor devices: (1) **Direct tunneling** across a rectangular or trapezoidal barrier at low bias ($qV_{\\text{ox}} < \\Phi_B$), which drives gate leakage in sub-$3\\text{ nm}$ $\\text{SiO}_2$ MOSFETs; (2) **Fowler–Nordheim (FN) tunneling** through a high-field triangular barrier ($qV_{\\text{ox}} > \\Phi_B$) where electrons tunnel into the oxide conduction band, obeying $J_{\\text{FN}} = A\\mathcal{E}^2\\exp(-B/\\mathcal{E})$ and powering NAND Flash program/erase; and (3) **Band-to-band tunneling (BTBT / Zener tunneling)** across a heavily doped pn junction where strong fields align valence and conduction bands across the bandgap barrier $E_g$ (Zener diodes, Esaki tunnel diodes, and TFETs).",
+     "Moving the sliders in the interactive animation makes each effect unmistakable: narrowing the barrier thickness $d$ slightly lifts the evanescent tail dramatically and sends transmitted amplitude and current soaring by orders of magnitude; raising barrier height $\\Phi_B$ or effective mass $m^*$ steepens the decay constant $\\kappa$ and suppresses leakage; increasing the electric-field or bias slider tilts a rectangular barrier into a trapezoid and then a triangle, shortening the effective tunneling distance $x_2 = \\Phi_B/(q\\mathcal{E})$ as FN tunneling takes over. Unlike thermionic emission, pure tunneling has very weak intrinsic temperature dependence (entering only indirectly through $E_g(T)$ or Fermi-tail broadening), a key experimental fingerprint in device diagnostics."
+    ],
+    "equations": [
+     {
+      "name": "1D Effective-Mass Schrödinger Equation",
+      "tex": "-\\frac{\\hbar^2}{2 m^*} \\frac{d^2 \\psi(x)}{dx^2} + U(x) \\psi(x) = E \\psi(x)",
+      "meaning": "Governs the stationary electron wavefunction across a semiconductor barrier under the parabolic effective-mass approximation, assuming elastic (scattering-free) transport.",
+      "vars": [
+       [
+        "\\hbar",
+        "Reduced Planck constant, $1.055\\times 10^{-34}$",
+        "J·s"
+       ],
+       [
+        "m^*",
+        "Tunneling effective mass inside the barrier",
+        "kg"
+       ],
+       [
+        "\\psi(x)",
+        "Stationary electron wavefunction",
+        "m⁻¹/²"
+       ],
+       [
+        "U(x)",
+        "Potential energy profile",
+        "J or eV"
+       ],
+       [
+        "E",
+        "Incident electron energy",
+        "J or eV"
+       ]
+      ]
+     },
+     {
+      "name": "WKB Tunneling Transmission Probability",
+      "tex": "T_{\\text{WKB}} \\approx \\exp\\!\\left( -2 \\int_{x_1}^{x_2} \\sqrt{\\frac{2 m^* [U(x) - E]}{\\hbar^2}}\\, dx \\right)",
+      "meaning": "Semiclassical estimate for any 1D barrier shape, valid when $U(x)$ varies smoothly and transmission is small ($T \\ll 1$, omitting the pre-exponential factor).",
+      "vars": [
+       [
+        "T_{\\text{WKB}}",
+        "Tunneling transmission probability",
+        "dimensionless"
+       ],
+       [
+        "x_1, x_2",
+        "Classical turning points where $U(x) = E$",
+        "m"
+       ],
+       [
+        "U(x) - E",
+        "Local barrier height above electron energy",
+        "J"
+       ]
+      ]
+     },
+     {
+      "name": "Rectangular-Barrier Direct Tunneling",
+      "tex": "T \\approx \\frac{16 E (U_0 - E)}{U_0^2} e^{-2 \\kappa d}, \\qquad \\kappa = \\frac{\\sqrt{2 m^* \\Phi_B}}{\\hbar}",
+      "meaning": "Valid in the thick-barrier limit ($\\kappa d \\gg 1$) for a flat barrier of height $\\Phi_B = U_0 - E$ and thickness $d$, showing pure exponential decay with thickness.",
+      "vars": [
+       [
+        "d",
+        "Physical thickness of the rectangular barrier",
+        "m or nm"
+       ],
+       [
+        "\\kappa",
+        "Wavefunction decay constant inside the barrier",
+        "m⁻¹ or nm⁻¹"
+       ],
+       [
+        "\\Phi_B",
+        "Effective barrier height $U_0 - E$",
+        "eV"
+       ],
+       [
+        "U_0",
+        "Total barrier potential height",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "Fowler–Nordheim Tunneling Current Density",
+      "tex": "J_{\\text{FN}} = A \\mathcal{E}^2 \\exp\\!\\left( -\\frac{B}{\\mathcal{E}} \\right), \\qquad B = \\frac{4 \\sqrt{2 m^*} \\Phi_B^{3/2}}{3 q \\hbar}",
+      "meaning": "Describes high-field triangular-barrier tunneling ($qV_{\\text{ox}} > \\Phi_B$); plotting $\\ln(J/\\mathcal{E}^2)$ vs. $1/\\mathcal{E}$ yields a straight line whose slope extracts $\\Phi_B$. Assumes $T = 0\\text{ K}$ Fermi statistics and neglects image-force barrier lowering.",
+      "vars": [
+       [
+        "J_{\\text{FN}}",
+        "Fowler–Nordheim current density",
+        "A/cm²"
+       ],
+       [
+        "\\mathcal{E}",
+        "Electric field inside the barrier/oxide",
+        "V/cm or MV/cm"
+       ],
+       [
+        "A, B",
+        "FN parameters determined by $m^*$ and $\\Phi_B$",
+        "A/V², V/cm"
+       ],
+       [
+        "\\Phi_B",
+        "Injection interface barrier height",
+        "eV"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Inside a rectangular barrier ($0 < x < d$, $U(x) = U_0 > E$), the Schrödinger equation becomes $\\frac{d^2\\psi}{dx^2} = \\kappa^2\\psi$ with $\\kappa = \\frac{\\sqrt{2m^*(U_0-E)}}{\\hbar}$, yielding real exponentials $C e^{-\\kappa x} + D e^{+\\kappa x}$.",
+     "Matching continuity of $\\psi$ and probability current ($\\frac{1}{m^*}\\frac{d\\psi}{dx}$) at $x = 0$ and $x = d$ and applying the thick-barrier limit ($\\kappa d \\gg 1$) gives $T \\approx \\frac{16E(U_0-E)}{U_0^2}e^{-2\\kappa d}$.",
+     "Treating an arbitrary smoothly varying barrier $U(x)$ as a cascade of thin rectangular slices multiplies their attenuation factors into a single exponential integral, yielding the WKB formula $T_{\\text{WKB}} \\approx \\exp\\!\\left(-2\\int_{x_1}^{x_2}\\kappa(x)\\,dx\\right)$.",
+     "For a high-field triangular barrier (FN tunneling), the potential profile is $U(x) - E = \\Phi_B - q\\mathcal{E}x$, with turning points $x_1 = 0$ and $x_2 = \\Phi_B/(q\\mathcal{E})$.",
+     "Evaluating the integral $\\int_0^{\\Phi_B/(q\\mathcal{E})}\\sqrt{\\Phi_B - q\\mathcal{E}x}\\,dx = \\frac{2}{3q\\mathcal{E}}\\Phi_B^{3/2}$ and substituting into $T_{\\text{WKB}}$ gives $T_{\\text{FN}} \\approx \\exp\\!\\left(-\\frac{4\\sqrt{2m^*}\\Phi_B^{3/2}}{3q\\hbar\\mathcal{E}}\\right)$.",
+     "Integrating this transmission probability over the incident electron supply function from the cathode yields the Fowler–Nordheim current law $J_{\\text{FN}} = A\\mathcal{E}^2\\exp(-B/\\mathcal{E})$."
+    ],
+    "example": "Estimate direct-tunneling transmission of Si channel electrons through an ultrathin $\\text{SiO}_2$ gate oxide at low bias, using barrier height $\\Phi_B = 3.1\\text{ eV} = 4.97\\times 10^{-19}\\text{ J}$, tunneling effective mass $m^* = 0.50\\,m_0 = 4.55\\times 10^{-31}\\text{ kg}$, and $\\hbar = 1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$. Step 1: Decay constant $\\kappa = \\frac{\\sqrt{2m^*\\Phi_B}}{\\hbar} = \\frac{\\sqrt{2(4.55\\times 10^{-31}\\text{ kg})(4.97\\times 10^{-19}\\text{ J})}}{1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}} = \\frac{6.73\\times 10^{-25}}{1.055\\times 10^{-34}} \\approx 6.38\\times 10^9\\text{ m}^{-1} = 6.38\\text{ nm}^{-1}$, so $2\\kappa \\approx 12.76\\text{ nm}^{-1}$. Step 2: Using the WKB exponential $T \\approx e^{-2\\kappa d}$, at $d_1 = 2.0\\text{ nm}$ we get $T_1 \\approx e^{-12.76\\times 2.0} = e^{-25.51} \\approx 8.3\\times 10^{-12}$. Step 3: Halving the thickness to $d_2 = 1.0\\text{ nm}$ yields $T_2 \\approx e^{-12.76\\times 1.0} = e^{-12.76} \\approx 2.9\\times 10^{-6}$. Step 4: The ratio is $T_2/T_1 = e^{12.76} \\approx 3.5\\times 10^5$—cutting oxide thickness by $1.0\\text{ nm}$ amplifies tunneling by over 350,000 times ($\\sim 10\\times$ per $0.18\\text{ nm}$), explaining why CMOS had to adopt physically thicker high-$k$ $\\text{HfO}_2$ gate dielectrics at the $45\\text{ nm}$ node.",
+    "numbers": "For $\\text{Si/SiO}_2$, $\\Phi_B \\approx 3.1\\text{ eV}$ and $\\kappa \\approx 6.4\\text{ nm}^{-1}$; direct-tunneling gate leakage exceeds $1\\text{–}100\\text{ A/cm}^2$ once $t_{\\text{ox}} < 1.5\\text{ nm}$. NAND Flash FN programming typically operates at oxide fields of $8\\text{–}12\\text{ MV/cm}$ across $7\\text{–}9\\text{ nm}$ tunnel oxides.",
+    "history": "In 1928, George Gamow (and independently Ronald Gurney and Edward Condon) explained nuclear alpha decay via tunneling, while Ralph Fowler and Lothar Nordheim explained cold field emission from metals in the same year. Clarence Zener proposed interband tunneling in 1934, and Leo Esaki's 1957 tunnel diode in heavily doped Ge (1973 Nobel Prize) transformed tunneling into an engineered semiconductor device mechanism.",
+    "applications": "Advanced logic MOSFETs deploy high-$k$/metal-gate stacks to keep gate dielectrics physically thick and suppress unwanted direct tunneling. Meanwhile, engineered tunneling drives NAND Flash program/erase (FN tunneling), Zener voltage references (BTBT), low-resistance ohmic contacts to heavily doped semiconductors, and magnetic tunnel junctions (MTJs) in MRAM.",
+    "misconceptions": [
+     "Misconception: \"A tunneling electron temporarily borrows energy to hop over the top of the barrier and pays it back afterward.\" Correction: In stationary elastic tunneling, electron energy $E$ is conserved throughout; the electron penetrates through the classically forbidden region as an exponentially decaying matter wave rather than climbing over the barrier.",
+     "Misconception: \"Heating a device makes pure quantum tunneling shoot up exponentially, just like thermionic emission.\" Correction: The tunneling probability itself contains no explicit temperature factor; weak temperature sensitivity is in fact a primary diagnostic separating tunneling leakage from thermally activated leakage.",
+     "Misconception: \"High-$k$ dielectrics like $\\text{HfO}_2$ cut gate leakage because they present a taller energy barrier than $\\text{SiO}_2$.\" Correction: $\\text{HfO}_2$ actually has a lower conduction-band offset to Si ($\\sim 1.5\\text{–}2.0\\text{ eV}$ vs. $3.1\\text{ eV}$ for $\\text{SiO}_2$); it slashes leakage because its high permittivity ($\\varepsilon_r \\approx 20\\text{–}25$ vs. $3.9$) allows a much larger physical thickness $d$ for the same capacitance (EOT), winning decisively in the exponent $e^{-2\\kappa d}$."
+    ],
+    "quiz": [
+     {
+      "q": "Holding barrier height $\\Phi_B$ and effective mass $m^*$ constant in the thick rectangular-barrier limit, if you cut barrier thickness $d$ in half ($d \\to d/2$), how does the leading exponential factor $T_0 = e^{-2\\kappa d}$ change?",
+      "options": [
+       "Doubles to $2 T_0$",
+       "Increases dramatically to $\\sqrt{T_0}$",
+       "Drops to $T_0 / 2$",
+       "Remains unchanged"
+      ],
+      "answer": 1,
+      "explain": "Halving $d$ turns $e^{-2\\kappa d}$ into $e^{-\\kappa d} = \\sqrt{T_0}$. Because $T_0 \\ll 1$ (e.g., $10^{-12}$), taking the square root ($10^{-6}$) increases transmission by many orders of magnitude."
+     },
+     {
+      "q": "What is the classic experimental signature used to distinguish quantum tunneling current from thermionic emission or thermal generation current in a diode or gate oxide?",
+      "options": [
+       "Temperature dependence: tunneling is nearly temperature-insensitive, whereas thermionic current grows exponentially with $T$",
+       "Illumination dependence: tunneling occurs only under light",
+       "Magnetic-field dependence: tunneling scales linearly with $B$",
+       "Frequency dependence: tunneling cannot occur under DC bias"
+      ],
+      "answer": 0,
+      "explain": "Thermionic currents contain the Boltzmann factor $\\exp(-\\Phi_B/k_B T)$ and vary steeply with temperature, whereas pure tunneling probability has no explicit $T$ dependence and shifts only weakly via $E_g(T)$."
+     },
+     {
+      "q": "Why did replacing ultrathin $\\text{SiO}_2$ with high-$k$ $\\text{HfO}_2$ at the 45 nm CMOS node dramatically reduce direct-tunneling gate leakage?",
+      "options": [
+       "$\\text{HfO}_2$ has double the barrier height of $\\text{SiO}_2$",
+       "Its higher dielectric constant lets engineers use a much thicker physical film $d$ for the same gate capacitance (EOT), suppressing $e^{-2\\kappa d}$ by orders of magnitude",
+       "$\\text{HfO}_2$ prevents electron wavefunctions from entering the dielectric",
+       "It increases the kinetic energy of channel electrons"
+      ],
+      "answer": 1,
+      "explain": "Since gate capacitance scales as $C = \\varepsilon_0\\varepsilon_r/d$, a higher $\\varepsilon_r$ permits a proportionally larger physical thickness $d$ at fixed EOT; despite a lower barrier height, the larger $d$ reduces $\\exp(-2\\kappa d)$ by orders of magnitude."
+     }
+    ]
+   }
+  }
+ }
+}
