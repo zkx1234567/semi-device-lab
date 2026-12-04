@@ -16,6 +16,11 @@ range('Si intrinsic concentration', p.ni('si', 300), 9e9, 1.1e10, 'cm^-3');
 range('Si gap', p.Eg('si'), 1.11, 1.13, 'eV');
 range('Si conduction DOS', p.Nc('si'), 2.8e19, 3.2e19, 'cm^-3');
 range('Si valence DOS', p.Nv('si'), 1e19, 1.9e19, 'cm^-3');
+// Green (2008), Table 1. Intrinsic Si absorption at 300 K in cm^-1.
+for (const [wavelength, expected] of [[800, 850], [850, 534], [1000, 64]]) {
+  close(p.opto.alpha('si', wavelength), expected, 1e-10);
+}
+close(p.opto.alpha('si', 855), Math.sqrt(534 * 479), 1e-10);
 close(p.Nc('ge', 600) / p.Nc('ge'), 2 ** 1.5, 1e-14);
 close(p.fd(0.2, 0.2), 0.5, 0);
 assert.equal(p.dopants.si.As, 0.054);

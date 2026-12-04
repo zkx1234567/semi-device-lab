@@ -12,8 +12,8 @@
     "equations": [
      {
       "name": "低场漂移速度与迁移率",
-      "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=\\frac{q\\tau_c}{m^*}",
-      "meaning": "低电场欧姆区（硅中 $\\mathcal{E}\\ll 10^4\\text{ V/cm}$）载流子平均漂移速度与电场的线性关系，以及迁移率的微观表达式；假设恒定弛豫时间与标量电导有效质量。",
+      "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=10^4\\frac{q\\tau_c}{m^*}",
+      "meaning": "低电场欧姆区（硅中 $\\mathcal{E}\\ll 10^4\\text{ V/cm}$）载流子平均漂移速度与电场的线性关系，以及迁移率的微观表达式；假设恒定弛豫时间与标量电导有效质量。 系数将 SI 迁移率换算为平方厘米每伏秒。",
       "vars": [
        [
         "v_{dn}, v_{dp}",
@@ -39,6 +39,11 @@
         "m^*",
         "电导有效质量",
         "kg"
+       ],
+       [
+        "q",
+        "元电荷",
+        "C"
        ]
       ]
      },
@@ -98,12 +103,12 @@
      },
      {
       "name": "高场速度饱和模型",
-      "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+(\\mu_0\\mathcal{E}/v_{\\text{sat}})^\\beta\\right]^{1/\\beta}}",
+      "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+\\left|\\mu_0\\mathcal{E}/v_{\\text{sat}}\\right|^\\beta\\right]^{1/\\beta}}",
       "meaning": "Caughey-Thomas 经验公式，平滑连接低场线性区与高场饱和平台；$300\\text{ K}$ 硅中电子取 $\\beta\\approx 2$、空穴取 $\\beta\\approx 1$，$v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$。",
       "vars": [
        [
         "v_d",
-        "场相关漂移速度大小",
+        "沿电场方向定义的有符号漂移速度（电子实际漂移方向相反）",
         "cm/s"
        ],
        [
@@ -187,8 +192,8 @@
     "equations": [
      {
       "name": "Low-Field Drift Velocity & Mobility",
-      "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=\\frac{q\\tau_c}{m^*}",
-      "meaning": "Linear relation between average drift velocity and field in the low-field ohmic regime ($\\mathcal{E}\\ll 10^4\\text{ V/cm}$ in Si), with microscopic Drude expression assuming constant $\\tau_c$ and scalar conductivity effective mass.",
+      "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=10^4\\frac{q\\tau_c}{m^*}",
+      "meaning": "Linear relation between average drift velocity and field in the low-field ohmic regime ($\\mathcal{E}\\ll 10^4\\text{ V/cm}$ in Si), with microscopic Drude expression assuming constant $\\tau_c$ and scalar conductivity effective mass. The factor converts the SI mobility to square centimetres per volt-second.",
       "vars": [
        [
         "v_{dn}, v_{dp}",
@@ -214,6 +219,11 @@
         "m^*",
         "conductivity effective mass",
         "kg"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "C"
        ]
       ]
      },
@@ -273,12 +283,12 @@
      },
      {
       "name": "High-Field Velocity Saturation",
-      "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+(\\mu_0\\mathcal{E}/v_{\\text{sat}})^\\beta\\right]^{1/\\beta}}",
+      "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+\\left|\\mu_0\\mathcal{E}/v_{\\text{sat}}\\right|^\\beta\\right]^{1/\\beta}}",
       "meaning": "Empirical Caughey-Thomas model bridging linear low-field drift and high-field velocity saturation; in $300\\text{ K}$ Si, $\\beta\\approx 2$ for electrons, $\\beta\\approx 1$ for holes, and $v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$.",
       "vars": [
        [
         "v_d",
-        "field-dependent drift speed",
+        "Signed drift velocity in the field-direction convention (electron drift has the opposite sign)",
         "cm/s"
        ],
        [
@@ -717,7 +727,7 @@
     ],
     "quiz": [
      {
-      "q": "在硅的禁带中，哪一位置的缺陷陷阱能级 $E_t$ 是最高效的 SRH 复合与热产生中心？",
+      "q": "在反偏耗尽区，电子与空穴捕获截面和热速度相近时，哪种陷阱能级 $E_t$ 最有利于 SRH 产生？",
       "options": [
        "紧贴导带底 $E_c$",
        "紧贴价带顶 $E_v$",
@@ -725,7 +735,7 @@
        "位于导带内部 $E_c$ 之上"
       ],
       "answer": 2,
-      "explain": "当 $E_t\\approx E_i$ 时，SRH 分母中的 $n_1+p_1$ 达到最小值 $2n_i$，陷阱对电子和空穴的俘获与发射最均衡，因此复合和耗尽区热产生效率最高。"
+      "explain": "在耗尽近似下，产生率在 $E_t-E_i=(k_BT/2)\\ln(\\tau_{n0}/\\tau_{p0})$ 时最大。两种俘获寿命相近时，最佳能级接近 $E_i$。"
      },
      {
       "q": "为何在 $N_D=10^{19}\\text{ cm}^{-3}$ 的重掺杂硅发射区中，俄歇复合会压倒 SRH 与辐射复合？",
@@ -857,7 +867,7 @@
     ],
     "quiz": [
      {
-      "q": "Which trap energy position $E_t$ inside the silicon bandgap makes the most efficient SRH recombination-generation center?",
+      "q": "Which trap energy $E_t$ maximizes SRH generation in a reverse-biased depletion region when electron and hole capture cross sections and thermal speeds are comparable?",
       "options": [
        "Right next to the conduction band edge $E_c$",
        "Right next to the valence band edge $E_v$",
@@ -865,7 +875,7 @@
        "Above $E_c$ inside the conduction band"
       ],
       "answer": 2,
-      "explain": "At $E_t\\approx E_i$, $n_1+p_1$ hits its minimum ($2n_i$), balancing electron and hole capture/emission and maximizing the SRH rate."
+      "explain": "In the depleted limit, the rate is maximized at $E_t-E_i=(k_BT/2)\\ln(\\tau_{n0}/\\tau_{p0})$. Comparable capture lifetimes put the optimum near $E_i$."
      },
      {
       "q": "Why does Auger recombination overpower SRH and radiative recombination in a $N_D=10^{19}\\text{ cm}^{-3}$ Si emitter?",
@@ -972,7 +982,7 @@
      "通解为 $\\Delta p(x)=A e^{-x/L_p}+B e^{+x/L_p}$；对半无限区施加边界条件 $\\Delta p(0)=\\Delta p_0$ 且 $\\Delta p(\\infty)=0$，得 $B=0$、$A=\\Delta p_0$，即 $\\Delta p(x)=\\Delta p(0)e^{-x/L_p}$，对应入口扩散电流 $J_p(0)=-q D_p\\left.\\frac{d\\Delta p}{dx}\\right|_{x=0}=\\frac{q D_p\\Delta p(0)}{L_p}$。"
     ],
     "example": "$300\\text{ K}$ 下 n 型硅掺杂 $N_D=1.0\\times 10^{16}\\text{ cm}^{-3}$，少子空穴迁移率 $\\mu_p=400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，少子寿命 $\\tau_p=10\\,\\mu\\text{s}$。在半无限长零电场硅条 $x=0$ 处维持稳态注入 $\\Delta p(0)=1.0\\times 10^{13}\\text{ cm}^{-3}$：第一步，校验低注入条件 $\\Delta p(0)=10^{13}\\ll N_D=10^{16}\\text{ cm}^{-3}$，成立；第二步，由爱因斯坦关系算得 $D_p=\\mu_p V_T=400\\times 0.02585=10.34\\text{ cm}^2/\\text{s}$；第三步，空穴扩散长度 $L_p=\\sqrt{D_p\\tau_p}=\\sqrt{10.34\\times 10^{-5}}=1.017\\times 10^{-2}\\text{ cm}\\approx 102\\,\\mu\\text{m}$；第四步，在 $x=102\\,\\mu\\text{m}$ 处 $\\Delta p=10^{13}\\times e^{-1}\\approx 3.68\\times 10^{12}\\text{ cm}^{-3}$；第五步，入口空穴扩散电流密度 $J_p(0)=q D_p\\Delta p(0)/L_p=(1.602\\times 10^{-19}\\times 10.34\\times 10^{13})/0.01017\\approx 1.63\\text{ mA/cm}^2$。",
-    "numbers": "器件级硅中少子扩散长度 $L_n,L_p$ 通常在 $10\\,\\mu\\text{m}$ 至数毫米之间（高纯光伏硅片可达 $0.5\\text{--}2\\text{ mm}$，远厚于 $150\\,\\mu\\text{m}$ 硅片）；重掺杂硅发射区因俄歇复合 $L$ 可短至 $<1\\,\\mu\\text{m}$；直接带隙 GaAs 因寿命仅纳秒级，$L$ 通常为数微米。",
+    "numbers": "器件级硅中少子扩散长度 $L_n,L_p$ 通常在 $10\\,\\mu\\text{m}$ 至数毫米之间（高纯光伏硅片可达 $0.5\\text{--}2\\text{ mm}$，远厚于 $150\\,\\mu\\text{m}$ 硅片）；重掺杂硅发射区因俄歇复合 $L$ 可短至 $<1\\,\\mu\\text{m}$；直接带隙 GaAs 因寿命仅纳秒级，$L$ 通常为数微米。 直接带隙 GaAs 器件的扩散长度常在 $1\\text{–}10\\,\\mu\\text{m}$ 的量级，具体值取决于掺杂与复合寿命。",
     "history": "1949 年肖克利求解少子连续性方程，首次推导出理想 p-n 结二极管电流方程与双极晶体管放大原理；同年至 1951 年，海恩斯与肖克利在锗条中完成了著名的海恩斯-肖克利实验，直接观测到少子脉冲同时漂移、扩散与复合的过程。",
     "applications": "扩散长度是 p-n 结反向饱和电流 $J_0$、双极晶体管基区输运系数（要求基区宽 $W_B\\ll L_B$）以及太阳电池量子效率（要求 $L$ 大于光吸收深度）的核心设计参数。",
     "misconceptions": [
@@ -1191,7 +1201,7 @@
      },
      {
       "name": "准费米能级梯度驱动的总电流",
-      "tex": "J_n=\\mu_n n\\frac{dE_{Fn}}{dx},\\quad J_p=\\mu_p p\\frac{dE_{Fp}}{dx}",
+      "tex": "J_n=q\\mu_n n\\frac{d(E_{Fn}/q)}{dx},\\qquad J_p=q\\mu_p p\\frac{d(E_{Fp}/q)}{dx}",
       "meaning": "将漂移与扩散合二为一的电化学势输运方程；要求非简并爱因斯坦关系成立且温度均匀，可见准费米能级水平即意味着净电流为零。",
       "vars": [
        [
@@ -1200,9 +1210,24 @@
         "A/cm²"
        ],
        [
-        "\\frac{dE_{Fn}}{dx}, \\frac{dE_{Fp}}{dx}",
-        "准费米能级空间梯度",
-        "eV/cm（换算为 J/cm）"
+        "\\frac{d(E_{Fn}/q)}{dx},\\ \\frac{d(E_{Fp}/q)}{dx}",
+        "准费米电势沿以 cm 计的坐标的梯度",
+        "V/cm"
+       ],
+       [
+        "q",
+        "元电荷",
+        "C"
+       ],
+       [
+        "\\mu_n,\\mu_p",
+        "电子、空穴迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "n,p",
+        "载流子浓度",
+        "\\text{cm}^{-3}"
        ]
       ]
      }
@@ -1309,7 +1334,7 @@
      },
      {
       "name": "Unified Current from Quasi-Fermi Gradient",
-      "tex": "J_n=\\mu_n n\\frac{dE_{Fn}}{dx},\\quad J_p=\\mu_p p\\frac{dE_{Fp}}{dx}",
+      "tex": "J_n=q\\mu_n n\\frac{d(E_{Fn}/q)}{dx},\\qquad J_p=q\\mu_p p\\frac{d(E_{Fp}/q)}{dx}",
       "meaning": "Combines drift and diffusion into one electrochemical-potential gradient; requires the non-degenerate Einstein relation and uniform temperature. Flat $E_{Fn}$ strictly implies $J_n=0$.",
       "vars": [
        [
@@ -1318,9 +1343,24 @@
         "A/cm²"
        ],
        [
-        "\\frac{dE_{Fn}}{dx}, \\frac{dE_{Fp}}{dx}",
-        "spatial gradient of quasi-Fermi energy",
-        "eV/cm (converted to J/cm)"
+        "\\frac{d(E_{Fn}/q)}{dx},\\ \\frac{d(E_{Fp}/q)}{dx}",
+        "Gradients of quasi-Fermi potentials in volts along the coordinate in cm",
+        "V/cm"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "C"
+       ],
+       [
+        "\\mu_n,\\mu_p",
+        "Electron and hole mobilities",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "n,p",
+        "Carrier concentrations",
+        "\\text{cm}^{-3}"
        ]
       ]
      }

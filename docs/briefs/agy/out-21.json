@@ -70,8 +70,8 @@
        ],
        [
         "\\phi_i",
-        "电子碰撞电离阈值能量（硅中约 $1.3\\text{ eV}$）",
-        "\\text{eV}"
+        "电子碰撞电离阈值，Si 中约 1.3 eV，即 $2.08\\times10^{-19}\\text{ J}$",
+        "J"
        ],
        [
         "q",
@@ -87,6 +87,11 @@
         "C_1",
         "与器件几何及电离系数相关的前因子",
         "1"
+       ],
+       [
+        "E_m",
+        "峰值电场，配合以 cm 表示的自由程",
+        "V/cm"
        ]
       ]
      },
@@ -245,8 +250,8 @@
        ],
        [
         "\\phi_i",
-        "Electron impact-ionization threshold ($\\approx 1.3\\text{ eV}$ in Si)",
-        "\\text{eV}"
+        "Electron impact-ionization threshold, about 1.3 eV in Si or $2.08\\times10^{-19}\\text{ J}$",
+        "J"
        ],
        [
         "q",
@@ -262,6 +267,11 @@
         "C_1",
         "Geometry- and ionization-dependent prefactor",
         "1"
+       ],
+       [
+        "E_m",
+        "Peak field used with a mean free path in cm",
+        "V/cm"
        ]
       ]
      },
@@ -365,33 +375,23 @@
     "equations": [
      {
       "name": "陷阱电荷引起的阈值电压漂移",
-      "tex": "|\\Delta V_{th}| = \\frac{q (\\Delta N_{it} + \\Delta N_{ot})}{C_{\\text{ox}}}",
-      "meaning": "电荷片层近似（假设陷阱电荷均紧邻 $\\text{Si/SiO}_2$ 界面）下阈值电压漂移与界面态、氧化层陷阱密度的关系；对深埋在介质中的体陷阱需按质心位置加权。",
+      "tex": "|\\Delta V_{th}|=\\frac{|\\Delta Q_{\\text{it}}+\\Delta Q_{\\text{ot,eff}}|}{C_{\\text{ox}}}",
+      "meaning": "先按陷阱占据变化计算界面及氧化层的有符号面电荷，再将氧化层电荷按其深度折算为等效界面电荷，并对总和取幅值。",
       "vars": [
        [
-        "\\Delta V_{th}",
-        "阈值电压漂移量",
-        "\\text{V}"
+        "|\\Delta V_{th}|",
+        "阈值电压变化幅值",
+        "V"
        ],
        [
-        "\\Delta N_{it}",
-        "新增界面态面密度",
-        "\\text{cm}^{-2}"
-       ],
-       [
-        "\\Delta N_{ot}",
-        "新增氧化层有效陷阱电荷面密度",
-        "\\text{cm}^{-2}"
+        "\\Delta Q_{\\text{it}},\\Delta Q_{\\text{ot,eff}}",
+        "有符号界面陷阱面电荷变化和深度加权的氧化层等效面电荷变化",
+        "\\text{C/cm}^2"
        ],
        [
         "C_{\\text{ox}}",
-        "单位面积栅氧化层电容（$\\varepsilon_{\\text{ox}}\\varepsilon_0 / \\text{EOT}$）",
+        "单位面积氧化层电容",
         "\\text{F/cm}^2"
-       ],
-       [
-        "q",
-        "元电荷",
-        "\\text{C}"
        ]
       ]
      },
@@ -473,7 +473,7 @@
      "把 $N_H(0,t) \\propto 1/N_{it}$ 代入上式，立即推出 $N_{it}^3 \\propto \\sqrt{D_{\\text{H}_2} t}$，即 $N_{it}(t) \\propto (D_{\\text{H}_2} t)^{1/6}$，这与现代测量中常观测到的 $n \\approx 1/6$ 高度吻合。",
      "令 $|\\Delta V_{th}(\\tau)| = \\Delta V_{th,\\text{crit}}$ 反解器件寿命 $\\tau$，可得 $\\tau \\propto E_{\\text{ox}}^{-\\gamma/n} \\exp[E_a/(n k_B T)]$；由此可见寿命的有效激活能 $E_{a,\\tau} = E_a/n$（约 $0.6\\text{–}1.0\\text{ eV}$），比固定时间测得的表观激活能 $E_a$ 大 $1/n$ 倍。"
     ],
-    "example": "某 PMOS 器件等效氧化层厚度 $\\text{EOT} = 1.5\\text{ nm}$（$\\varepsilon_{\\text{ox}} = 3.9$），在 $T_1 = 125\\,^\\circ\\text{C}$（$398\\text{ K}$）、$E_{\\text{ox}} = 6.0\\text{ MV/cm}$ 的直流 NBTI 应力下，经 $t_1 = 1000\\text{ s}$ 后测得 $|\\Delta V_{th}| = 18\\text{ mV}$。已知幂律指数 $n = 1/6$，表观激活能 $E_a = 0.12\\text{ eV}$。求对应等效陷阱密度，并推算 $10$ 年（$3.15\\times 10^8\\text{ s}$）在 $125\\,^\\circ\\text{C}$ 与 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）下的漂移量。\\n第一步，计算栅氧电容：$C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$。\\n第二步，计算 $1000\\text{ s}$ 对应的有效陷阱电荷密度：$\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$。\\n第三步，按 $t^{1/6}$ 外推至 $10$ 年：时间比为 $3.15\\times 10^8 / 1000 = 3.15\\times 10^5$，$(3.15\\times 10^5)^{1/6} \\approx 8.25$，故 $125\\,^\\circ\\text{C}$ 直流 $10$ 年漂移为 $18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$（已远超典型 $50\\text{ mV}$ 寿命上限）。\\n第四步，计算降温至 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）的阿伦尼乌斯因子：$\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398} - \\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$，故 $85\\,^\\circ\\text{C}$ 直流 $10$ 年漂移降至约 $100\\text{ mV}$（若计入实际电路交流恢复与更低工作电压，可进一步降至允许范围内）。",
+    "example": "某 PMOS 器件等效氧化层厚度 $\\text{EOT} = 1.5\\text{ nm}$（$\\varepsilon_{\\text{ox}} = 3.9$），在 $T_1 = 125\\,^\\circ\\text{C}$（$398\\text{ K}$）、$E_{\\text{ox}} = 6.0\\text{ MV/cm}$ 的直流 NBTI 应力下，经 $t_1 = 1000\\text{ s}$ 后测得 $|\\Delta V_{th}| = 18\\text{ mV}$。已知幂律指数 $n = 1/6$，表观激活能 $E_a = 0.12\\text{ eV}$。求对应等效陷阱密度，并推算 $10$ 年（$3.15\\times 10^8\\text{ s}$）在 $125\\,^\\circ\\text{C}$ 与 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）下的漂移量。\\n第一步，计算栅氧电容：$C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$。\\n第二步，计算 $1000\\text{ s}$ 对应的有效陷阱电荷密度：$\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$。\\n第三步，按 $t^{1/6}$ 外推至 $10$ 年：时间比为 $3.15\\times 10^8 / 1000 = 3.15\\times 10^5$，$(3.15\\times 10^5)^{1/6} \\approx 8.25$，故 $125\\,^\\circ\\text{C}$ 直流 $10$ 年漂移为 $18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$（已远超典型 $50\\text{ mV}$ 寿命上限）。\\n第四步，计算降温至 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）的阿伦尼乌斯因子：$\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398} - \\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$，故 $85\\,^\\circ\\text{C}$ 直流 $10$ 年漂移降至约 $100\\text{ mV}$。这是给定直流应力和模型的外推；交流漂移需要另给出应力波形及恢复参数。",
     "numbers": "典型表观激活能 $E_a \\approx 0.1\\text{–}0.2\\text{ eV}$（对应寿命激活能 $0.6\\text{–}1.0\\text{ eV}$）；时间幂律指数 $n \\approx 0.16\\text{–}0.20$；10 年寿命判据常取 $|\\Delta V_{th}| = 30\\text{–}50\\text{ mV}$；撤压后毫秒至秒级即可恢复 $20\\%\\text{–}50\\%$。",
     "history": "早在 1966–1967 年，Y. Miura 与 B. E. Deal 等人就报道了负栅压高温下 MOS 电容平带电压漂移的现象；1977 年 K. O. Jeppson 与 C. M. Svensson 提出了经典的反应-扩散模型。2000 年代栅氧化层减薄至 $2\\text{ nm}$ 以下且引入氮化硅（SiON）后，NBTI 取代 HCI 成为 CMOS 最严峻的可靠性障碍，而 45 nm 及以下高-$\\kappa$ 金属栅的普及又让 PBTI 同步成为核心课题。",
     "applications": "芯片设计流程通过老化仿真（如 Reliability SPICE）预留 BTI 时序保护带（Guardband），SRAM 单元与模拟差分对尤为敏感；工艺上通过优化栅氧氮分布、采用氘（D）替代氢钝化以及高-$\\kappa$ 退火工艺来抑制 BTI。",
@@ -530,33 +530,23 @@
     "equations": [
      {
       "name": "Threshold-Voltage Shift from Trapped Charge",
-      "tex": "|\\Delta V_{th}| = \\frac{q (\\Delta N_{it} + \\Delta N_{ot})}{C_{\\text{ox}}}",
-      "meaning": "Relates $|\\Delta V_{th}|$ to interface-trap and effective oxide-charge densities under the sheet-charge approximation (all charge placed at the $\\text{Si/dielectric}$ interface; bulk oxide traps must be weighted by their spatial centroid).",
+      "tex": "|\\Delta V_{th}|=\\frac{|\\Delta Q_{\\text{it}}+\\Delta Q_{\\text{ot,eff}}|}{C_{\\text{ox}}}",
+      "meaning": "Compute signed interface and oxide areal charge from the change in trap occupancy. Weight oxide charge by depth to obtain its interface-equivalent contribution, then take the magnitude of the sum.",
       "vars": [
        [
-        "\\Delta V_{th}",
-        "Threshold-voltage shift",
-        "\\text{V}"
+        "|\\Delta V_{th}|",
+        "Magnitude of threshold shift",
+        "V"
        ],
        [
-        "\\Delta N_{it}",
-        "Generated interface-trap density",
-        "\\text{cm}^{-2}"
-       ],
-       [
-        "\\Delta N_{ot}",
-        "Effective trapped oxide-charge density",
-        "\\text{cm}^{-2}"
+        "\\Delta Q_{\\text{it}},\\Delta Q_{\\text{ot,eff}}",
+        "Signed changes in interface-trap charge and depth-weighted effective oxide-trap charge per area",
+        "\\text{C/cm}^2"
        ],
        [
         "C_{\\text{ox}}",
-        "Gate oxide capacitance per unit area ($\\varepsilon_{\\text{ox}}\\varepsilon_0 / \\text{EOT}$)",
+        "Oxide capacitance per unit area",
         "\\text{F/cm}^2"
-       ],
-       [
-        "q",
-        "Elementary charge",
-        "\\text{C}"
        ]
       ]
      },
@@ -638,7 +628,7 @@
      "Inserting $N_H(0,t) \\propto 1/N_{it}$ gives $N_{it}^3 \\propto \\sqrt{D_{\\text{H}_2} t}$, or $N_{it}(t) \\propto (D_{\\text{H}_2} t)^{1/6}$, matching the experimentally observed $n \\approx 1/6$ slope.",
      "Setting $|\\Delta V_{th}(\\tau)| = \\Delta V_{th,\\text{crit}}$ and solving for lifetime $\\tau$ yields $\\tau \\propto E_{\\text{ox}}^{-\\gamma/n} \\exp[E_a/(n k_B T)]$, showing that the lifetime activation energy $E_{a,\\tau} = E_a/n$ ($\\sim 0.6\\text{–}1.0\\text{ eV}$) is $1/n$ times larger than the fixed-time apparent $E_a$."
     ],
-    "example": "A PMOS transistor with equivalent oxide thickness $\\text{EOT} = 1.5\\text{ nm}$ ($\\varepsilon_{\\text{ox}} = 3.9$) is stressed under DC NBTI at $T_1 = 125\\,^\\circ\\text{C}$ ($398\\text{ K}$) and $E_{\\text{ox}} = 6.0\\text{ MV/cm}$, showing $|\\Delta V_{th}| = 18\\text{ mV}$ after $t_1 = 1000\\text{ s}$. Using $n = 1/6$ and apparent $E_a = 0.12\\text{ eV}$, find the trapped charge density and extrapolate the 10-year ($3.15\\times 10^8\\text{ s}$) shift at $125\\,^\\circ\\text{C}$ and $85\\,^\\circ\\text{C}$ ($358\\text{ K}$).\\nStep 1: Oxide capacitance $C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$.\\nStep 2: Effective areal trap density at $1000\\text{ s}$: $\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$.\\nStep 3: Extrapolating to 10 years via $t^{1/6}$: time ratio $= 3.15\\times 10^8 / 1000 = 3.15\\times 10^5$, and $(3.15\\times 10^5)^{1/6} \\approx 8.25$, so $|\\Delta V_{th}(10\\text{ yr}, 125\\,^\\circ\\text{C})| = 18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$ (far exceeding a typical $50\\text{ mV}$ budget).\\nStep 4: Cooling to $85\\,^\\circ\\text{C}$ ($358\\text{ K}$) multiplies the shift by $\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398}-\\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$, lowering the 10-year DC shift to $\\approx 100\\text{ mV}$ (with AC recovery and lower operating $V_{DD}$ cutting it further into spec).",
+    "example": "A PMOS transistor with equivalent oxide thickness $\\text{EOT} = 1.5\\text{ nm}$ ($\\varepsilon_{\\text{ox}} = 3.9$) is stressed under DC NBTI at $T_1 = 125\\,^\\circ\\text{C}$ ($398\\text{ K}$) and $E_{\\text{ox}} = 6.0\\text{ MV/cm}$, showing $|\\Delta V_{th}| = 18\\text{ mV}$ after $t_1 = 1000\\text{ s}$. Using $n = 1/6$ and apparent $E_a = 0.12\\text{ eV}$, find the trapped charge density and extrapolate the 10-year ($3.15\\times 10^8\\text{ s}$) shift at $125\\,^\\circ\\text{C}$ and $85\\,^\\circ\\text{C}$ ($358\\text{ K}$).\\nStep 1: Oxide capacitance $C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$.\\nStep 2: Effective areal trap density at $1000\\text{ s}$: $\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$.\\nStep 3: Extrapolating to 10 years via $t^{1/6}$: time ratio $= 3.15\\times 10^8 / 1000 = 3.15\\times 10^5$, and $(3.15\\times 10^5)^{1/6} \\approx 8.25$, so $|\\Delta V_{th}(10\\text{ yr}, 125\\,^\\circ\\text{C})| = 18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$ (far exceeding a typical $50\\text{ mV}$ budget).\\nStep 4: Cooling to $85\\,^\\circ\\text{C}$ ($358\\text{ K}$) multiplies the shift by $\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398}-\\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$, lowering the 10-year DC shift to $\\approx 100\\text{ mV}$ under the stated DC stress model. Evaluating AC shift requires the stress waveform and recovery parameters.",
     "numbers": "Apparent $E_a \\approx 0.1\\text{–}0.2\\text{ eV}$ (lifetime $E_{a,\\tau} \\approx 0.6\\text{–}1.0\\text{ eV}$); time exponent $n \\approx 0.16\\text{–}0.20$; typical 10-year criterion $|\\Delta V_{th}| = 30\\text{–}50\\text{ mV}$; $20\\%\\text{–}50\\%$ recovery occurs within milliseconds to seconds after stress removal.",
     "history": "Y. Miura and B. E. Deal et al. first reported negative bias-temperature flatband shifts in MOS capacitors in 1966–1967, and K. O. Jeppson and C. M. Svensson formulated the Reaction-Diffusion model in 1977. When gate oxides thinned below $2\\text{ nm}$ with nitrided oxides in the 2000s, NBTI overtook HCI as the premier CMOS aging limit, followed by PBTI rising alongside 45 nm high-$\\kappa$ metal-gate adoption.",
     "applications": "Circuit designers use aging-aware SPICE simulators to budget BTI timing guardbands—especially in SRAM cells and matched analog differential pairs—while foundries suppress BTI via nitrogen profile engineering, deuterium passivation, and high-$\\kappa$ reliability anneals.",
@@ -785,8 +775,8 @@
      "对于面积分别为 $A_1$ 和 $A_2$ 的两个器件，在相同时间 $t$ 下存活概率满足 $1 - F_2(t) = [1 - F_1(t)]^{A_2/A_1}$，即 $(t/\\eta_2)^\\beta = (A_2/A_1)(t/\\eta_1)^\\beta$。",
      "解出 $\\eta_2 = \\eta_1 (A_1/A_2)^{1/\\beta}$，再代入 $F(t)$ 反函数即得完整的面积与分位数缩放律 $t_{\\text{BD}}(A_2, F) = \\eta_1 (A_1/A_2)^{1/\\beta} [-\\ln(1-F)]^{1/\\beta}$。"
     ],
-    "example": "某可靠性工程师对面积 $A_1 = 10^{-5}\\text{ cm}^2$、厚度 $t_{\\text{ox}} = 2.5\\text{ nm}$ 的 $\\text{SiO}_2$ 电容在加速应力 $V_1 = 3.0\\text{ V}$（$E_1 = 12\\text{ MV/cm}$）下做 TDDB 测试，测得特征寿命 $\\eta_1 = 200\\text{ s}$、威布尔斜率 $\\beta = 2.0$。采用热化学 $E$ 模型（$\\gamma = 4.0\\text{ cm/MV}$），求总栅面积 $A_2 = 0.1\\text{ cm}^2$ 的整颗芯片在工作电压 $V_2 = 1.5\\text{ V}$（$E_2 = 6.0\\text{ MV/cm}$）、目标失效率 $F = 100\\text{ ppm} = 10^{-4}$ 下的寿命。\\n第一步，由加速电场外推至工作电场（面积仍为 $A_1$）：$\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$。\\n第二步，按面积比 $A_2/A_1 = 0.1 / 10^{-5} = 10^4$ 缩放到芯片级特征寿命：$\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$。\\n第三步，缩放到 $F = 10^{-4}$（$-\\ln(1 - 10^{-4}) \\approx 10^{-4}$）：$t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$。\\n第四步，换算为年（$1\\text{ 年} \\approx 3.154\\times 10^7\\text{ s}$）：$t_{0.01\\%} = 5.30\\times 10^8 / (3.154\\times 10^7) \\approx 16.8\\text{ 年}$，满足 $10$ 年可靠性要求。",
-    "numbers": "热生长 $\\text{SiO}_2$ 瞬时击穿场强 $E_{\\text{BD}} \\approx 10\\text{–}15\\text{ MV/cm}$，长期工作场强一般限制在 $\\le 5\\text{–}6\\text{ MV/cm}$；超薄氧威布尔斜率 $\\beta \\approx 1.0\\text{–}2.0$，厚氧 $\\beta > 3$；激活能 $E_a \\approx 0.6\\text{–}0.9\\text{ eV}$；工业标准常要求 10 年、全芯片面积下失效率 $< 100\\text{ ppm}$。",
+    "example": "某可靠性工程师对面积 $A_1 = 10^{-5}\\text{ cm}^2$、厚度 $t_{\\text{ox}} = 2.5\\text{ nm}$ 的 $\\text{SiO}_2$ 电容在加速应力 $V_1 = 3.0\\text{ V}$（$E_1 = 12\\text{ MV/cm}$）下做 TDDB 测试，测得特征寿命 $\\eta_1 = 200\\text{ s}$、威布尔斜率 $\\beta = 2.0$。采用热化学 $E$ 模型（$\\gamma = 4.0\\text{ cm/MV}$），求总栅面积 $A_2 = 0.1\\text{ cm}^2$ 的整颗芯片在工作电压 $V_2 = 1.5\\text{ V}$（$E_2 = 6.0\\text{ MV/cm}$）、目标失效率 $F = 100\\text{ ppm} = 10^{-4}$ 下的寿命。\\n第一步，由加速电场外推至工作电场（面积仍为 $A_1$）：$\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$。\\n第二步，按面积比 $A_2/A_1 = 0.1 / 10^{-5} = 10^4$ 缩放到芯片级特征寿命：$\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$。\\n第三步，缩放到 $F = 10^{-4}$（$-\\ln(1 - 10^{-4}) \\approx 10^{-4}$）：$t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$。\\n第四步，换算为年（$1\\text{ 年} \\approx 3.154\\times 10^7\\text{ s}$）：$t_{0.01\\%} = 5.30\\times 10^8 / (3.154\\times 10^7) \\approx 16.8\\text{ 年}$。该结果仅适用于给定电场标定、同一温度及最弱环节面积缩放假定；工艺认证还需相应测量分布来验证外推。",
+    "numbers": "部分 $\\text{SiO}_2$ 测试结构的短时击穿场量级约 10–15 MV/cm，威布尔斜率和激活能随厚度、工艺及失效机制变化。使用电场上限需由给定栅堆栈在目标温度、面积、寿命和允许失效率下的量测与加速模型确定。",
     "history": "20 世纪 70 年代初，随着 MOS 集成电路开始量产，C. M. Osburn、D. L. Crook 等人系统研究了栅氧化层的经时击穿统计规律。1985 年 I. C. Chen、S. Holland 与胡正明提出了阳极空穴注入 $1/E$ 模型，J. W. McPherson 完善了热化学 $E$ 模型；1995–1998 年 R. Degraeve 与 J. H. Stathis 建立的渗流模型则成功统一了超薄栅氧的威布尔斜率减薄效应与软击穿现象。",
     "applications": "TDDB 直接限定了先进逻辑器件的最高工作电压 $V_{\\text{max}}$、栅介质最小等效厚度，以及高压功率器件和后道低-$\\kappa$ 金属间介质（BEOL TDDB）的最小线间距规则。",
     "misconceptions": [
@@ -930,8 +920,8 @@
      "Comparing areas $A_1$ and $A_2$ at the same stress time $t$, survival scales as $1 - F_2(t) = [1 - F_1(t)]^{A_2/A_1}$, so $(t/\\eta_2)^\\beta = (A_2/A_1)(t/\\eta_1)^\\beta$.",
      "Solving gives $\\eta_2 = \\eta_1 (A_1/A_2)^{1/\\beta}$, and inverting $F(t)$ yields $t_{\\text{BD}}(A_2, F) = \\eta_1 (A_1/A_2)^{1/\\beta} [-\\ln(1-F)]^{1/\\beta}$."
     ],
-    "example": "Small $\\text{SiO}_2$ test capacitors ($A_1 = 10^{-5}\\text{ cm}^2$, $t_{\\text{ox}} = 2.5\\text{ nm}$) stressed at $V_1 = 3.0\\text{ V}$ ($E_1 = 12\\text{ MV/cm}$) exhibit $\\eta_1 = 200\\text{ s}$ and Weibull slope $\\beta = 2.0$. Using the $E$-model with $\\gamma = 4.0\\text{ cm/MV}$, project the lifetime at $F = 100\\text{ ppm}$ ($10^{-4}$) for a full chip with gate area $A_2 = 0.1\\text{ cm}^2$ operating at $V_2 = 1.5\\text{ V}$ ($E_2 = 6.0\\text{ MV/cm}$).\\nStep 1: Field extrapolation at area $A_1$: $\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$.\\nStep 2: Area scaling ($A_2/A_1 = 10^4$) with $\\beta = 2.0$: $\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$.\\nStep 3: Percentile scaling to $F = 10^{-4}$ ($-\\ln(1-10^{-4}) \\approx 10^{-4}$): $t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$.\\nStep 4: Converting to years ($3.154\\times 10^7\\text{ s/yr}$): $t_{0.01\\%} \\approx 16.8\\text{ years}$, clearing a 10-year qualification target.",
-    "numbers": "Intrinsic $\\text{SiO}_2$ breakdown field $E_{\\text{BD}} \\approx 10\\text{–}15\\text{ MV/cm}$; safe DC operating field $\\le 5\\text{–}6\\text{ MV/cm}$; Weibull slope $\\beta \\approx 1.0\\text{–}2.0$ (ultra-thin) to $> 3$ (thick); $E_a \\approx 0.6\\text{–}0.9\\text{ eV}$; typical spec $< 100\\text{ ppm}$ over 10 years at full-chip area.",
+    "example": "Small $\\text{SiO}_2$ test capacitors ($A_1 = 10^{-5}\\text{ cm}^2$, $t_{\\text{ox}} = 2.5\\text{ nm}$) stressed at $V_1 = 3.0\\text{ V}$ ($E_1 = 12\\text{ MV/cm}$) exhibit $\\eta_1 = 200\\text{ s}$ and Weibull slope $\\beta = 2.0$. Using the $E$-model with $\\gamma = 4.0\\text{ cm/MV}$, project the lifetime at $F = 100\\text{ ppm}$ ($10^{-4}$) for a full chip with gate area $A_2 = 0.1\\text{ cm}^2$ operating at $V_2 = 1.5\\text{ V}$ ($E_2 = 6.0\\text{ MV/cm}$).\\nStep 1: Field extrapolation at area $A_1$: $\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$.\\nStep 2: Area scaling ($A_2/A_1 = 10^4$) with $\\beta = 2.0$: $\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$.\\nStep 3: Percentile scaling to $F = 10^{-4}$ ($-\\ln(1-10^{-4}) \\approx 10^{-4}$): $t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$.\\nStep 4: Converting to years ($3.154\\times 10^7\\text{ s/yr}$): $t_{0.01\\%} \\approx 16.8\\text{ years}$ under the stated field calibration at the same temperature and the weakest-link area scaling assumption. Qualification requires measured distributions validating the extrapolation for the oxide technology.",
+    "numbers": "Short-time breakdown fields in some $\\text{SiO}_2$ test structures are of order 10–15 MV/cm. Weibull slope and activation energy vary with thickness, process and failure mechanism. Use-field limits require measured distributions and an acceleration model for the specific gate stack, temperature, area, lifetime and allowed failure fraction.",
     "history": "In the early 1970s, C. M. Osburn and D. L. Crook established the statistical foundations of oxide wear-out as MOS ICs entered volume production. In 1985, I. C. Chen, S. Holland, and Chenming Hu introduced the anode-hole-injection $1/E$-model while J. W. McPherson advanced the thermochemical $E$-model; in 1995–1998, R. Degraeve and J. H. Stathis unified ultra-thin oxide statistics and soft breakdown via percolation theory.",
     "applications": "TDDB sets maximum safe supply voltages ($V_{\\max}$), minimum equivalent oxide thickness in logic and memory, and minimum interconnect spacing rules for back-end low-$\\kappa$ inter-metal dielectrics (BEOL TDDB).",
     "misconceptions": [
@@ -1062,8 +1052,8 @@
      "维持点处总电源电流等于 $Q_1$ 发射极电流与 $R_w$ 分流之和：$I_H = I_{E1} + I_{R_w} = (\\beta_p + 1) I_{B1} + I_{R_w}$。",
      "代入 $I_{B1}$ 并通分：$\\frac{\\beta_n(\\beta_p+1)I_{R_s} + [(\\beta_p+1)+(\\beta_n\\beta_p-1)]I_{R_w}}{\\beta_n\\beta_p - 1} = \\frac{\\beta_n(\\beta_p+1)I_{R_s} + \\beta_p(\\beta_n+1)I_{R_w}}{\\beta_n\\beta_p - 1}$，即得含并联电阻的经典维持电流公式。"
     ],
-    "example": "某体硅 CMOS I/O 单元在 $300\\text{ K}$ 下寄生参数为 $\\beta_p = 4$、$\\beta_n = 3$、$R_w = 500\\,\\Omega$、$R_s = 200\\,\\Omega$，开启压降 $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$。求衬底触发电流与维持电流，并计算改用外延衬底与密集接触将 $R_s$ 降至 $20\\,\\Omega$ 后的变化。\\n第一步，检查环路增益：$\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$，存在自锁风险。\\n第二步，计算分流电流：$I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$（亦近似为衬底最小触发电流），$I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$。\\n第三步，计算维持电流：$I_H = \\frac{3\\times(4+1)\\times 3.5 + 4\\times(3+1)\\times 1.4}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$。\\n第四步，将 $R_s$ 减至 $20\\,\\Omega$ 后，$I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$（触发阈值提高 $10$ 倍），新维持电流 $I_H' = \\frac{15\\times 35 + 16\\times 1.4}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$，抗闩锁能力提升 $7$ 倍以上；若再通过保护环使 $\\beta_n$ 降至 $0.2$，则 $\\beta_n \\beta_p = 0.8 < 1$，实现无条件抗闩锁。",
-    "numbers": "典型寄生增益 $\\beta_p \\sim 1\\text{–}20$、$\\beta_n \\sim 0.5\\text{–}10$；维持电压 $V_H \\approx 0.9\\text{–}1.5\\text{ V}$；JEDEC 闩锁考核（JESD78）通常要求 I/O 引脚承受 $\\pm 100\\text{ mA}$ 以上注入电流与 $1.5 V_{DD}$ 过压脉冲而不触发闩锁。",
+    "example": "某体硅 CMOS I/O 单元在 $300\\text{ K}$ 下寄生参数为 $\\beta_p = 4$、$\\beta_n = 3$、$R_w = 500\\,\\Omega$、$R_s = 200\\,\\Omega$，开启压降 $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$。求衬底触发电流与维持电流，并计算改用外延衬底与密集接触将 $R_s$ 降至 $20\\,\\Omega$ 后的变化。\\n第一步，检查环路增益：$\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$，可形成再生反馈。\\n第二步，计算分流电流：$I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$（亦近似为衬底最小触发电流），$I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$。\\n第三步，计算维持电流：$I_H = \\frac{3\\times(4+1)\\times 3.5 + 4\\times(3+1)\\times 1.4}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$。\\n第四步，将 $R_s$ 减至 $20\\,\\Omega$ 后，$I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$（触发阈值提高 $10$ 倍），新维持电流 $I_H' = \\frac{15\\times 35 + 16\\times 1.4}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$，抗闩锁能力提升 $7$ 倍以上；若再通过保护环使 $\\beta_n$ 降至 $0.2$，则 $\\beta_n \\beta_p = 0.8 < 1$，该寄生路径在给定增益下无法维持再生。 自锁还要求供电负载线在导通支路上提供 $V\\ge V_H$ 且 $I\\ge I_H$ 的工作点。",
+    "numbers": "寄生增益与维持电压随工艺和布局而变。JESD78F.02 将最高工作结温测试列为 Class II。信号引脚在规定的 $V_{\\max\\mathrm{OP}}$ 等偏置下按 I-Test 或 E-Test 施加应力，并受相应电压或电流钳位限制；电源测试以 $V_{\\max\\mathrm{SUP}}$ 和最大应力电压 MSV 为依据。合格条件应注明器件类别、应力级和引脚限值。",
     "history": "20 世纪 70 年代中期，随着体硅 CMOS 从航天走向商用大规模集成电路，B. L. Gregory、B. D. Shafer（1973）与 D. B. Estreich、R. W. Dutton（1976–1978）系统建模了辐射与电脉冲诱导的 CMOS 闩锁机理。1986 年 R. R. Troutman 的经典专著奠定了保护环、外延衬底与版图设计规则的工程体系，使体硅 CMOS 得以安全迈入超大规模时代。",
     "applications": "几乎所有体硅 CMOS 芯片的版图设计规则（DRC）都包含严格的阱接触间距（Tap Rule）和 I/O 双保护环规范；在航天抗辐射芯片或高压隔离芯片中，则常直接选用 SOI 或深沟槽隔离工艺根除闩锁。",
     "misconceptions": [
@@ -1075,13 +1065,13 @@
      {
       "q": "在标准体硅 n 阱 CMOS 结构中，触发闩锁后必须满足哪项条件才能靠正反馈持续自锁？",
       "options": [
-       "寄生双极增益满足 $\\beta_n \\beta_p > 1$，且电源能提供超过 $V_H$ 与 $I_H$ 的偏置",
+       "$\\beta_n\\beta_p>1$，且供电负载线在导通支路上有 $V\\ge V_H$、$I\\ge I_H$ 的工作点。",
        "MOSFET 栅氧化层必须先发生硬击穿",
        "环境温度必须低于 $0\\,^\\circ\\text{C}$",
        "必须同时给所有输入引脚施加零电平"
       ],
       "answer": 0,
-      "explain": "只有当交叉耦合寄生 NPN 与 PNP 的环路增益满足 $\\beta_n \\beta_p > 1$，且外部供电超过维持电压 $V_H$ 和维持电流 $I_H$ 时，正反馈才能自我维持。"
+      "explain": "环路增益允许再生，电源和串联阻抗共同决定能否维持导通支路的电压与电流。"
      },
      {
       "q": "芯片版图中经常强制要求每隔一定距离插入 n 阱接触（$n^+$ tap）和 p 衬底接触（$p^+$ tap），其对抑制闩锁最直接的作用是什么？",
@@ -1192,8 +1182,8 @@
      "At the holding point, total supply current equals $Q_1$'s emitter current plus the n-well shunt current: $I_H = I_{E1} + I_{R_w} = (\\beta_p + 1) I_{B1} + I_{R_w}$.",
      "Substituting $I_{B1}$ and combining terms over $\\beta_n \\beta_p - 1$ gives $I_H = \\frac{\\beta_n(\\beta_p + 1) I_{R_s} + \\beta_p(\\beta_n + 1) I_{R_w}}{\\beta_n \\beta_p - 1}$."
     ],
-    "example": "A bulk CMOS I/O cell at $300\\text{ K}$ has parasitic parameters $\\beta_p = 4$, $\\beta_n = 3$, $R_w = 500\\,\\Omega$, $R_s = 200\\,\\Omega$, and $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$. Find its substrate trigger current and holding current, then recalculate when an epitaxial $p/p^+$ substrate and dense taps cut $R_s$ to $20\\,\\Omega$.\\nStep 1: Check loop gain: $\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$, so latch-up can be sustained.\\nStep 2: Shunt currents: $I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$ (also the approximate minimum substrate trigger current) and $I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$.\\nStep 3: Holding current: $I_H = \\frac{3(4+1)(3.5) + 4(3+1)(1.4)}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$.\\nStep 4: Reducing $R_s$ to $20\\,\\Omega$ raises $I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$ ($10\\times$ higher trigger threshold) and lifts $I_H' = \\frac{15(35) + 16(1.4)}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$ (over $7\\times$ higher holding current). Adding guard rings to push $\\beta_n$ to $0.2$ makes $\\beta_n \\beta_p = 0.8 < 1$, rendering the cell unconditionally latch-up-free.",
-    "numbers": "Typical parasitic gains $\\beta_p \\sim 1\\text{–}20$, $\\beta_n \\sim 0.5\\text{–}10$; holding voltage $V_H \\approx 0.9\\text{–}1.5\\text{ V}$; JEDEC qualification (JESD78) typically requires I/O pins to survive $\\ge \\pm 100\\text{ mA}$ current injection and $1.5 V_{DD}$ overvoltage pulses without latching.",
+    "example": "A bulk CMOS I/O cell at $300\\text{ K}$ has parasitic parameters $\\beta_p = 4$, $\\beta_n = 3$, $R_w = 500\\,\\Omega$, $R_s = 200\\,\\Omega$, and $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$. Find its substrate trigger current and holding current, then recalculate when an epitaxial $p/p^+$ substrate and dense taps cut $R_s$ to $20\\,\\Omega$.\\nStep 1: Check loop gain: $\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$, so regeneration is possible.\\nStep 2: Shunt currents: $I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$ (also the approximate minimum substrate trigger current) and $I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$.\\nStep 3: Holding current: $I_H = \\frac{3(4+1)(3.5) + 4(3+1)(1.4)}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$.\\nStep 4: Reducing $R_s$ to $20\\,\\Omega$ raises $I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$ ($10\\times$ higher trigger threshold) and lifts $I_H' = \\frac{15(35) + 16(1.4)}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$ (over $7\\times$ higher holding current). Adding guard rings to push $\\beta_n$ to $0.2$ makes $\\beta_n \\beta_p = 0.8 < 1$ so this modeled path with the assumed gains cannot sustain regeneration. Sustained latch-up also requires an on-branch load-line point with $V\\ge V_H$ and $I\\ge I_H$.",
+    "numbers": "Parasitic gains and holding voltage vary with process and layout. JESD78F.02 defines Class II at the maximum operating junction temperature. Signal-pin I-Test or E-Test uses prescribed operating biases such as $V_{\\max\\mathrm{OP}}$ and the applicable voltage or current compliance. Supply stress is based on $V_{\\max\\mathrm{SUP}}$ and maximum stress voltage (MSV). Report the device class, stress level and pin limits.",
     "history": "In the mid-1970s as bulk CMOS moved from aerospace into mainstream ICs, B. L. Gregory and B. D. Shafer (1973) along with D. B. Estreich and R. W. Dutton (1976–1978) modeled radiation- and electrically-induced latch-up. R. R. Troutman's landmark 1986 monograph codified guard-ring, epitaxial-substrate, and layout tap rules that enabled safe VLSI bulk CMOS scaling.",
     "applications": "Every bulk CMOS design-rule deck enforces maximum well/substrate tap spacing and double guard rings around I/O pads; radiation-hardened aerospace and high-voltage ICs often adopt SOI or deep-trench isolation to eliminate latch-up outright.",
     "misconceptions": [
@@ -1205,13 +1195,13 @@
      {
       "q": "What condition must hold for a triggered parasitic p-n-p-n path in bulk CMOS to remain self-latched?",
       "options": [
-       "$\\beta_n \\beta_p > 1$, with the supply exceeding both $V_H$ and $I_H$",
+       "$\\beta_n\\beta_p>1$ and the supply load line has an on-branch point with $V\\ge V_H$ and $I\\ge I_H$.",
        "The MOSFET gate oxide must first suffer hard breakdown",
        "The chip must be cooled below $0\\,^\\circ\\text{C}$",
        "All logic inputs must be grounded simultaneously"
       ],
       "answer": 0,
-      "explain": "Self-sustaining regeneration requires a parasitic loop gain above unity ($\\beta_n \\beta_p > 1$) plus a supply capable of delivering more than the holding voltage $V_H$ and holding current $I_H$."
+      "explain": "Loop gain permits regeneration. The supply and its series impedance determine whether the on-state voltage and current can be sustained."
      },
      {
       "q": "What is the primary purpose of placing frequent n-well ($n^+$) and p-substrate ($p^+$) tap contacts across a bulk CMOS layout?",
@@ -1283,8 +1273,8 @@
      },
      {
       "name": "ESD 钳位电压与设计窗口条件",
-      "tex": "V_{DD,\\max} < V_h < V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}} < V_{\\text{fail}}, \\quad I_{\\text{ESD}} < I_{t2}",
-      "meaning": "安全 ESD 保护必须同时满足的无闩锁下限、栅氧保护上限及热二次击穿电流裕量条件，适用于恒流 TLP 或 HBM 峰值评估。",
+      "tex": "V_{DD,\\max}<V_h,\\quad V_{t1}<V_{\\text{fail}},\\quad V_{\\text{peak}}<V_{\\text{fail}},\\quad V_{\\text{clamp}}=V_h+I_{\\text{ESD}}R_{\\text{on}}<V_{\\text{fail}},\\quad I_{\\text{ESD}}<I_{t2}",
+      "meaning": "分别检查正常供电时的维持电压余量、触发电压、触发瞬态的峰值过冲、导通钳位电压与热失效电流。比较时需采用和脉冲宽度、波形相符的极限。",
       "vars": [
        [
         "V_h",
@@ -1310,13 +1300,23 @@
         "I_{t2}",
         "钳位器件发生热二次击穿的极限电流",
         "\\text{A}"
+       ],
+       [
+        "V_{t1}",
+        "静态或准静态触发电压",
+        "V"
+       ],
+       [
+        "V_{\\text{peak}}",
+        "含触发过冲的实测或模拟焊盘峰值",
+        "V"
        ]
       ]
      },
      {
       "name": "Wunsch-Bell 热二次击穿定律",
-      "tex": "\\frac{P_f}{A} = \\frac{I_{t2} V_{t2}}{A} = \\sqrt{\\pi k \\rho c_p}\\,(T_{\\text{crit}} - T_0)\\, t_p^{-1/2}",
-      "meaning": "基于一维半无限大硅块瞬态热扩散方程导出的热失效功率密度公式，适用于脉宽约 $10\\text{ ns}\\text{–}10\\,\\mu\\text{s}$ 的扩散主导区；更短脉冲趋近绝热区（$\\propto t_p^{-1}$），更长脉冲趋近稳态。",
+      "tex": "\\frac{P_f}{A}=\\frac{I_{t2}V_{t2}}{A}=\\frac12\\sqrt{\\pi k\\rho c_p}(T_{\\text{crit}}-T_0)t_p^{-1/2}",
+      "meaning": "单侧半无限固体、均匀恒定表面热通量的瞬态热扩散结果。若热量均匀流入两个相同半空间，式中的功率密度系数加倍；$t_p^{-1/2}$ 缩放不变。",
       "vars": [
        [
         "P_f / A",
@@ -1349,7 +1349,7 @@
      "其表面温升解析解为 $\\Delta T(t_p) = \\frac{2 q''}{\\sqrt{\\pi k \\rho c_p}}\\sqrt{t_p}$（若热量向结区两侧双向对称扩散，则系数为 $1$ 而非 $2$）。",
      "令 $\\Delta T(t_p) = T_{\\text{crit}} - T_0$，即得双向扩散下的 Wunsch-Bell 公式 $P_f/A = \\sqrt{\\pi k \\rho c_p}(T_{\\text{crit}} - T_0) t_p^{-1/2}$，揭示失效功率与脉冲宽度的平方根成反比。"
     ],
-    "example": "某 $3.3\\text{ V}$ I/O 接口需通过 $2\\text{ kV}$ HBM 静电测试（$R_{\\text{HBM}} = 1.5\\text{ k}\\Omega$，$C_{\\text{HBM}} = 100\\text{ pF}$），被保护内部栅氧的脉冲失效电压 $V_{\\text{fail}} = 8.5\\text{ V}$。现采用多指 ggNMOS 钳位，参数为 $V_{t1} = 7.2\\text{ V}$、$V_h = 4.5\\text{ V}$、$R_{\\text{on}} = 1.8\\,\\Omega$，单位宽度二次击穿能力 $I_{t2}/W = 8\\text{ mA}/\\mu\\text{m}$（$100\\text{ ns}$ TLP 脉冲）。校验钳位电压并计算所需最小总宽度 $W_{\\min}$。\\n第一步，计算 HBM 峰值电流：$I_{\\text{ESD}} \\approx 2000\\text{ V} / 1500\\,\\Omega = 1.33\\text{ A}$。\\n第二步，校核设计窗口与钳位电压：$V_h = 4.5\\text{ V} > 3.3\\text{ V}$（满足无闩锁条件）；峰值电流下的钳位电压 $V_{\\text{clamp}} = 4.5 + 1.33 \\times 1.8 = 6.90\\text{ V} < 8.5\\text{ V}$（留有 $1.6\\text{ V}$ 栅氧安全裕量）。\\n第三步，计算最小总栅宽：$W_{\\min} = I_{\\text{ESD}} / (I_{t2}/W) = 1.33\\text{ A} / (8\\times 10^{-3}\\text{ A}/\\mu\\text{m}) \\approx 167\\,\\mu\\text{m}$；工程上通常取 $200\\text{–}250\\,\\mu\\text{m}$ 并配非硅化镇流区以保证多指均匀导通。\\n第四步，顺便估算热量：静电源总储能 $\\frac{1}{2} C_{\\text{HBM}} V_{\\text{ESD}}^2 = 200\\,\\mu\\text{J}$，但绝大部分消耗在 $1.5\\text{ k}\\Omega$ 电阻中，钳位管自身仅吸收 $V_h C V_{\\text{ESD}} + \\frac{1}{2} R_{\\text{on}} I_{\\text{ESD}}^2 \\tau \\approx 0.90 + 0.24 = 1.14\\,\\mu\\text{J}$（峰值瞬时功率约 $9.2\\text{ W}$）。",
+    "example": "某 3.3 V I/O 的内部氧化层脉冲失效电压为 8.5 V。用 $V_{t1}=7.2\\text{ V}$、$V_h=4.5\\text{ V}$、$R_{\\text{on}}=1.8\\,\\Omega$ 的 ggNMOS 钳位。简化的 2 kV HBM 源取 1.5 k$\\Omega$、100 pF，理想峰值电流 $2000/1500\\approx1.33\\text{ A}$。稳态钳位估计 $V_h+I_{\\text{ESD}}R_{\\text{on}}\\approx6.90\\text{ V}$，且 4.5 V 的维持电压高于 3.3 V。静态触发电压低于 8.5 V，触发过冲仍需用瞬态波形单独核查。若用 100 ns TLP 的 8 mA/$\\mu\\text{m}$ 强度做一阶估计，宽度约 $167\\,\\mu\\text{m}$。实验成形波形约 1.04 A，与这里的理想电阻峰值对应不同波形。",
     "numbers": "标准 HBM：$100\\text{ pF} + 1.5\\text{ k}\\Omega$（$2\\text{ kV} \\Rightarrow 1.33\\text{ A}$，$\\tau = 150\\text{ ns}$）；CDM 脉宽 $1\\text{–}5\\text{ ns}$、峰值 $5\\text{–}15\\text{ A}$；典型 ggNMOS 单位宽度耐流 $I_{t2}/W \\approx 5\\text{–}12\\text{ mA}/\\mu\\text{m}$，SCR 可达 $30\\text{–}80\\text{ mA}/\\mu\\text{m}$；芯片级通常考核 $\\ge 2\\text{ kV}$ HBM 与 $\\ge 500\\text{ V}$ CDM。",
     "history": "20 世纪 70–80 年代，随着 MOS 栅氧化层减薄至百纳米以下，静电毁伤成为电子制造中最大的隐形杀手；D. C. Wunsch 与 R. R. Bell（1968）奠定了半导体热脉冲失效模型，1985 年 T. J. Maloney 与 N. Khurana 引入的传输线脉冲（TLP）测试技术则彻底革新了片上 ESD 器件（如 ggNMOS、双二极管与 ESD-SCR）的定量表征与设计。",
     "applications": "几乎每颗现代集成电路的每个外部焊盘（I/O、电源与地）都必须配备片上 ESD 保护网络；在高速射频（RF）与 SerDes 接口中，设计者还必须在强泄放能力与极低寄生电容（几十 fF 级）之间精妙折中。",
@@ -1438,8 +1438,8 @@
      },
      {
       "name": "ESD Design Window & Clamping Voltage",
-      "tex": "V_{DD,\\max} < V_h < V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}} < V_{\\text{fail}}, \\quad I_{\\text{ESD}} < I_{t2}",
-      "meaning": "Simultaneous requirements for latch-up immunity ($V_h > V_{DD,\\max}$), core oxide protection ($V_{\\text{clamp}} < V_{\\text{fail}}$), and thermal survival ($I_{\\text{ESD}} < I_{t2}$) evaluated at peak HBM or 100 ns TLP current.",
+      "tex": "V_{DD,\\max}<V_h,\\quad V_{t1}<V_{\\text{fail}},\\quad V_{\\text{peak}}<V_{\\text{fail}},\\quad V_{\\text{clamp}}=V_h+I_{\\text{ESD}}R_{\\text{on}}<V_{\\text{fail}},\\quad I_{\\text{ESD}}<I_{t2}",
+      "meaning": "Check holding-voltage margin at normal supply, trigger voltage, dynamic peak overshoot, on-state clamp voltage and thermal failure current separately. Use limits appropriate to the pulse width and waveform.",
       "vars": [
        [
         "V_h",
@@ -1465,13 +1465,23 @@
         "I_{t2}",
         "Thermal second-breakdown current limit",
         "\\text{A}"
+       ],
+       [
+        "V_{t1}",
+        "Static or quasi-static trigger voltage",
+        "V"
+       ],
+       [
+        "V_{\\text{peak}}",
+        "Measured or simulated pad peak including trigger overshoot",
+        "V"
        ]
       ]
      },
      {
       "name": "Wunsch-Bell Thermal Breakdown Law",
-      "tex": "\\frac{P_f}{A} = \\frac{I_{t2} V_{t2}}{A} = \\sqrt{\\pi k \\rho c_p}\\,(T_{\\text{crit}} - T_0)\\, t_p^{-1/2}",
-      "meaning": "Critical failure power density from 1D transient heat diffusion into silicon, valid in the diffusive pulse regime ($10\\text{ ns} \\lesssim t_p \\lesssim 10\\,\\mu\\text{s}$); shorter pulses approach adiabatic scaling ($\\propto t_p^{-1}$).",
+      "tex": "\\frac{P_f}{A}=\\frac{I_{t2}V_{t2}}{A}=\\frac12\\sqrt{\\pi k\\rho c_p}(T_{\\text{crit}}-T_0)t_p^{-1/2}",
+      "meaning": "Transient thermal diffusion for uniform constant surface heat flux into a single semi-infinite solid. The power-density coefficient doubles for two identical heat-flow half-spaces, with the same $t_p^{-1/2}$ scaling.",
       "vars": [
        [
         "P_f / A",
@@ -1504,7 +1514,7 @@
      "The junction temperature rise at pulse end $t_p$ is $\\Delta T(t_p) = \\frac{q''}{\\sqrt{\\pi k \\rho c_p}}\\sqrt{t_p}$ for symmetric two-sided heat flow into both sides of the junction (twice as large for one-sided flow).",
      "Setting $\\Delta T(t_p) = T_{\\text{crit}} - T_0$ yields the Wunsch-Bell relation $P_f/A = \\sqrt{\\pi k \\rho c_p}(T_{\\text{crit}} - T_0) t_p^{-1/2}$, showing inverse-square-root dependence on pulse width."
     ],
-    "example": "A $3.3\\text{ V}$ I/O pad must pass a $2\\text{ kV}$ HBM test ($R_{\\text{HBM}} = 1.5\\text{ k}\\Omega$, $C_{\\text{HBM}} = 100\\text{ pF}$) while protecting an internal gate oxide with pulsed failure voltage $V_{\\text{fail}} = 8.5\\text{ V}$. A multi-finger ggNMOS clamp has $V_{t1} = 7.2\\text{ V}$, $V_h = 4.5\\text{ V}$, $R_{\\text{on}} = 1.8\\,\\Omega$, and 100 ns TLP second-breakdown strength $I_{t2}/W = 8\\text{ mA}/\\mu\\text{m}$. Verify the clamping voltage and find the minimum width $W_{\\min}$.\\nStep 1: Peak HBM current $I_{\\text{ESD}} \\approx 2000\\text{ V} / 1500\\,\\Omega = 1.33\\text{ A}$.\\nStep 2: Window check: $V_h = 4.5\\text{ V} > 3.3\\text{ V}$ (latch-up safe), and $V_{\\text{clamp}} = 4.5 + 1.33 \\times 1.8 = 6.90\\text{ V} < 8.5\\text{ V}$ ($1.6\\text{ V}$ margin below gate-oxide failure).\\nStep 3: Minimum total width $W_{\\min} = I_{\\text{ESD}} / (I_{t2}/W) = 1.33\\text{ A} / (8\\times 10^{-3}\\text{ A}/\\mu\\text{m}) \\approx 167\\,\\mu\\text{m}$ (typically sized to $200\\text{–}250\\,\\mu\\text{m}$ with silicide-blocked ballasting for uniform multi-finger turn-on).\\nStep 4: Energy check: although the HBM capacitor stores $\\frac{1}{2} C_{\\text{HBM}} V_{\\text{ESD}}^2 = 200\\,\\mu\\text{J}$, over $99\\%$ dissipates in the $1.5\\text{ k}\\Omega$ series resistor; the clamp itself absorbs only $V_h C V_{\\text{ESD}} + \\frac{1}{2} R_{\\text{on}} I_{\\text{ESD}}^2 \\tau \\approx 0.90 + 0.24 = 1.14\\,\\mu\\text{J}$ (peak power $\\approx 9.2\\text{ W}$).",
+    "example": "A 3.3 V I/O has an internal oxide pulsed failure voltage of 8.5 V. A ggNMOS clamp has $V_{t1}=7.2\\text{ V}$, $V_h=4.5\\text{ V}$ and $R_{\\text{on}}=1.8\\,\\Omega$. The ideal 2 kV HBM source (1.5 k$\\Omega$, 100 pF) gives an initial resistor-limited peak of $2000/1500\\approx1.33\\text{ A}$. The conducting clamp estimate is $V_h+I_{\\text{ESD}}R_{\\text{on}}\\approx6.90\\text{ V}$, and the 4.5 V holding voltage exceeds the 3.3 V supply. The static trigger voltage is below 8.5 V. Check trigger overshoot separately using a transient waveform. The 100 ns TLP strength of 8 mA/$\\mu\\text{m}$ gives a first-order width of about $167\\,\\mu\\text{m}$. The lab’s shaped pulse peaks at about 1.04 A and uses a different waveform from this ideal resistor estimate.",
     "numbers": "HBM: $100\\text{ pF} + 1.5\\text{ k}\\Omega$ ($1.33\\text{ A}$ at $2\\text{ kV}$, $\\tau = 150\\text{ ns}$); CDM: $1\\text{–}5\\text{ ns}$ width, $5\\text{–}15\\text{ A}$ peak; typical 100 ns $I_{t2}/W$: $5\\text{–}12\\text{ mA}/\\mu\\text{m}$ (ggNMOS), $30\\text{–}80\\text{ mA}/\\mu\\text{m}$ (SCR); common chip-level targets $\\ge 2\\text{ kV}$ HBM and $\\ge 500\\text{ V}$ CDM.",
     "history": "As MOS gate oxides thinned below $100\\text{ nm}$ in the 1970s–1980s, electrostatic damage became a leading field and manufacturing failure mechanism. Building on the D. C. Wunsch and R. R. Bell thermal failure model (1968), T. J. Maloney and N. Khurana's 1985 introduction of transmission-line pulse (TLP) testing revolutionized quantitative design of on-chip ggNMOS, diode, and SCR protection networks.",
     "applications": "Virtually every external pad (I/O, power, and ground) on modern ICs integrates an on-chip ESD clamp network; in RF and high-speed SerDes links, designers carefully co-optimize ESD robustness against ultra-low parasitic capacitance (tens of femtofarads).",

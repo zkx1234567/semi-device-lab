@@ -6,36 +6,36 @@ window.DevText.en = {
    "summary": "When a macroscopic number of atoms arrange into a periodic crystal lattice, their discrete atomic orbitals overlap and split into continuous allowed energy bands separated by forbidden bandgaps, fundamentally distinguishing metals, semiconductors, and insulators.",
    "analogy": "Coupling two identical pendulums splits their single resonant frequency into two closely spaced modes; bringing $N \\sim 10^{23}$ silicon atoms together splits each atomic level into $N$ densely packed levels forming continuous 'floors' (energy bands) separated by unreachable 'voids' (bandgaps). This classical picture breaks down in two crucial ways: classical oscillators do not obey the Pauli exclusion principle that forces electrons to fill the valence band from the bottom up, and real crystal electrons are quantum Bloch waves carrying crystal momentum $k$, which creates the distinction between direct and indirect bandgaps.",
    "principle": [
-    "In an isolated silicon atom, the four valence electrons occupy discrete $3s$ and $3p$ orbitals. When you drag the interatomic spacing slider in the interactive animation down to silicon's equilibrium lattice constant ($a = 5.43\\text{ Å}$), neighboring orbitals overlap to form $sp^3$ covalent bonds, splitting the degenerate levels into a bonding valence band and an antibonding conduction band separated by an energy gap $E_g = E_c - E_v$. At $T = 0\\text{ K}$, the Pauli exclusion principle leaves the valence band completely full and the conduction band completely empty.",
+    "An isolated Si atom has four valence electrons in discrete $3s$ and $3p$ orbitals. In the crystal, orbital overlap forms $sp^3$ bonds, and the levels broaden into bonding valence and antibonding conduction bands separated by $E_g=E_c-E_v$. The lab illustrates band formation in a one-dimensional periodic potential. Adjust the barrier height and width to see the bands and gaps change. Its first gap is about 2.23 eV at the default settings.",
     "From a wave-mechanics perspective, the periodic lattice creates a potential $V(x+a) = V(x)$. By Bloch's theorem, every electron eigenstate takes the form of a plane wave modulated by a lattice-periodic function, $\\psi_{n,k}(x) = u_{n,k}(x)e^{ikx}$. At the Brillouin zone boundaries ($k = \\pm\\pi/a$), Bragg reflection mixes counter-propagating waves into two standing waves—one concentrating electron density on the positive ion cores (lower potential energy) and the other between them (higher energy)—opening the bandgap. Note the underlying approximations: an ideal infinite periodic crystal (no defects or surfaces), the independent one-electron approximation, and the Born–Oppenheimer adiabatic separation of heavy ions from electrons.",
     "Plotting allowed energies versus wavevector yields the $E(k)$ band structure. In a direct-bandgap semiconductor such as GaAs ($E_g = 1.42\\text{ eV}$), the conduction-band minimum (CBM) and valence-band maximum (VBM) sit at the same $k$ (the $\\Gamma$ point, $k=0$), allowing efficient direct emission or absorption of photons. In silicon ($E_g = 1.12\\text{ eV}$), the VBM lies at $\\Gamma$ whereas the CBM resides in six equivalent $\\Delta$ valleys about $85\\%$ of the way along $\\langle 100\\rangle$; because a photon carries negligible momentum, band-to-band radiative recombination in Si requires a lattice vibration (phonon) to conserve crystal momentum, making Si a very poor light emitter.",
-    "As you raise the temperature slider $T$ in the animation, you will see the bandgap narrow slightly. Thermal lattice expansion and stronger electron–phonon interactions shift the band edges closer together, an effect captured accurately over normal device operating ranges by the empirical Varshni relation."
+    "The bandgap of bulk Si typically shrinks with heating as lattice expansion and electron–phonon interactions shift the band edges. The worked example calculates this material property separately with the empirical Varshni relation."
    ],
    "equations": [
     {
      "name": "Bloch's Theorem (1D)",
      "tex": "\\psi_{n,k}(x) = u_{n,k}(x)e^{ikx}, \\quad u_{n,k}(x+a) = u_{n,k}(x)",
-     "meaning": "Electron eigenstates in a periodic crystal are lattice-modulated plane waves; assumes an ideal infinite crystal and the one-electron approximation.",
+     "meaning": "Electron eigenstates in a periodic crystal are lattice-modulated plane waves; assumes an ideal infinite crystal and the one-electron approximation. The amplitude units assume a wavefunction normalized along the one-dimensional coordinate measured in cm.",
      "vars": [
       [
        "\\psi_{n,k}",
        "Electron wavefunction in band $n$ at wavevector $k$",
-       "\\text{m}^{-1/2}"
+       "\\text{cm}^{-1/2}"
       ],
       [
        "u_{n,k}",
        "Cell-periodic Bloch amplitude with period $a$",
-       "\\text{m}^{-1/2}"
+       "\\text{cm}^{-1/2}"
       ],
       [
        "k",
        "Wavevector in the first Brillouin zone (crystal momentum $\\hbar k$)",
-       "\\text{m}^{-1}"
+       "\\text{cm}^{-1}"
       ],
       [
        "a",
        "Lattice constant",
-       "\\text{m}"
+       "\\text{cm}"
       ]
      ]
     },
@@ -63,8 +63,8 @@ window.DevText.en = {
     },
     {
      "name": "Optical Absorption Cutoff Wavelength",
-     "tex": "\\lambda_c = \\frac{hc}{E_g} \\approx \\frac{1.24\\ \\mu\\text{m}\\cdot\\text{eV}}{E_g}",
-     "meaning": "Photons with wavelength $\\lambda > \\lambda_c$ carry less energy than $E_g$ and cannot drive band-to-band absorption; neglects excitonic binding and phonon assistance.",
+     "tex": "\\lambda_c = \\frac{hc}{E_g}, \\qquad hc = 1.239842\\ \\text{eV}\\cdot\\mu\\text{m}",
+     "meaning": "The ratio $hc/E_g$ gives the wavelength corresponding to the bandgap. Phonon assistance and excitonic effects can shift the actual absorption edge.",
      "vars": [
       [
        "\\lambda_c",
@@ -72,14 +72,14 @@ window.DevText.en = {
        "\\mu\\text{m}"
       ],
       [
-       "h",
-       "Planck's constant ($6.626\\times 10^{-34}$)",
-       "\\text{J}\\cdot\\text{s}"
+       "hc",
+       "Planck constant times the speed of light in vacuum",
+       "\\text{eV}\\cdot\\mu\\text{m}"
       ],
       [
-       "c",
-       "Speed of light in vacuum ($2.998\\times 10^8$)",
-       "\\text{m/s}"
+       "E_g",
+       "Bandgap energy",
+       "eV"
       ]
      ]
     },
@@ -118,7 +118,7 @@ window.DevText.en = {
     "Solving the resulting $2\\times 2$ degenerate perturbation secular equation yields two standing waves: $\\psi_+ \\propto \\cos(\\pi x/a)$ (charge piled on ion cores) and $\\psi_- \\propto \\sin(\\pi x/a)$ (charge piled between ions).",
     "Their potential-energy difference splits the energy at $k = \\pm\\pi/a$ by $E_g = 2|V_1|$, opening the forbidden bandgap between consecutive allowed bands."
    ],
-   "example": "Using Varshni's relation for silicon ($E_g(0)=1.166\\text{ eV}$, $\\alpha=4.73\\times 10^{-4}\\text{ eV/K}$, $\\beta=636\\text{ K}$), compute $E_g$ at $T=300\\text{ K}$ and $T=400\\text{ K}$, plus the 300 K optical cutoff wavelength. At $300\\text{ K}$: $E_g(300) = 1.166 - \\frac{4.73\\times 10^{-4}\\times 300^2}{300+636} = 1.166 - \\frac{42.57}{936} = 1.1205 \\approx 1.12\\text{ eV}$. At $400\\text{ K}$: $E_g(400) = 1.166 - \\frac{4.73\\times 10^{-4}\\times 400^2}{400+636} = 1.166 - \\frac{75.68}{1036} = 1.093 \\approx 1.09\\text{ eV}$. At $300\\text{ K}$, $\\lambda_c = 1.24 / 1.12 \\approx 1.11\\ \\mu\\text{m}$ (near-infrared), explaining why silicon absorbs all visible light ($0.4\\text{–}0.7\\ \\mu\\text{m}$) and looks opaque gray, yet transmits $1.55\\ \\mu\\text{m}$ telecom fiber light.",
+   "example": "Using Varshni's relation for silicon ($E_g(0)=1.166\\text{ eV}$, $\\alpha=4.73\\times 10^{-4}\\text{ eV/K}$, $\\beta=636\\text{ K}$), compute $E_g$ at $T=300\\text{ K}$ and $T=400\\text{ K}$, plus the 300 K optical cutoff wavelength. At $300\\text{ K}$: $E_g(300) = 1.166 - \\frac{4.73\\times 10^{-4}\\times 300^2}{300+636} = 1.166 - \\frac{42.57}{936} = 1.1205 \\approx 1.12\\text{ eV}$. At $400\\text{ K}$: $E_g(400) = 1.166 - \\frac{4.73\\times 10^{-4}\\times 400^2}{400+636} = 1.166 - \\frac{75.68}{1036} = 1.093 \\approx 1.09\\text{ eV}$. At $300\\text{ K}$, $\\lambda_c = 1.24 / 1.12 \\approx 1.11\\ \\mu\\text{m}$, in the near infrared. Visible photons can drive interband absorption, and a sufficiently thick Si sample is opaque in the visible.",
    "numbers": "Bandgaps at 300 K: Ge 0.66 eV (indirect), Si 1.12 eV (indirect; $a=5.43\\text{ Å}$, $\\varepsilon_r=11.7$, atomic density $5.0\\times 10^{22}\\text{ cm}^{-3}$), GaAs 1.42 eV (direct), 4H-SiC 3.26 eV (indirect), GaN 3.4 eV (direct), $\\text{SiO}_2 \\approx 9\\text{ eV}$ (insulator).",
    "history": "Felix Bloch formulated the wavefunctions of electrons in periodic crystals in 1928; Rudolf Peierls (1930) and Alan Wilson (1931) then built band-filling theory to explain why solids divide sharply into metals, semiconductors, and insulators, turning semiconductor physics into a predictive quantum discipline.",
    "applications": "Bandgap engineering sets solar-cell efficiency limits, selects emission colors in direct-gap GaAs/GaN LEDs and lasers, and enables high-voltage, high-temperature operation in SiC and GaN power electronics.",
@@ -176,7 +176,7 @@ window.DevText.en = {
     {
      "name": "Wavepacket Group Velocity",
      "tex": "v_g = \\frac{1}{\\hbar}\\frac{dE}{dk}",
-     "meaning": "Mean velocity of a Bloch electron wavepacket in a crystal; valid in the semiclassical limit of slowly varying external fields.",
+     "meaning": "Mean velocity of a Bloch electron wavepacket in a crystal; valid in the semiclassical limit of slowly varying external fields. The first three cards use SI. Multiply plotted energies in eV by $1.602176634\\times10^{-19}$ and wavevectors in $\\text{cm}^{-1}$ by $100$ to obtain J and $\\text{m}^{-1}$.",
      "vars": [
       [
        "v_g",
@@ -311,7 +311,7 @@ window.DevText.en = {
       "They are measured at different temperatures"
      ],
      "answer": 1,
-     "explain": "Six equivalent valleys multiply the available states (entering as $M_c^{2/3}$), whereas harmonic averaging for conductivity weights the smaller transverse mass $m_t^* = 0.19m_0$ most heavily."
+     "explain": "$M_c$ equivalent valleys multiply the density of states by $M_c$. Since the DOS scales as $m^{3/2}$, the equivalent DOS mass gains a factor $M_c^{2/3}$. The conductivity mass instead uses a harmonic average that gives more weight to the light transverse mass."
     },
     {
      "q": "Under a uniform electric field pointing in the $+x$ direction, which way do holes in the valence band accelerate?",
@@ -392,8 +392,8 @@ window.DevText.en = {
     },
     {
      "name": "Effective Density of States",
-     "tex": "N_c = 2\\left(\\frac{2\\pi m_{dn}^* k_B T}{h^2}\\right)^{3/2}",
-     "meaning": "Effective conduction-band density of states for a 3D parabolic band, scaling as $T^{3/2}$; $N_v$ has the identical form with $m_{dp}^*$.",
+     "tex": "N_c = 10^{-6}\\cdot 2\\left(\\frac{2\\pi m_{dn}^* k_B T}{h^2}\\right)^{3/2}",
+     "meaning": "Effective conduction-band density of states for a 3D parabolic band, scaling as $T^{3/2}$; $N_v$ has the identical form with $m_{dp}^*$. The factor converts the SI result from inverse cubic metres to inverse cubic centimetres.",
      "vars": [
       [
        "m_{dn}^*",
@@ -404,6 +404,26 @@ window.DevText.en = {
        "h",
        "Planck's constant",
        "\\text{J}\\cdot\\text{s}"
+      ],
+      [
+       "N_c,N_v",
+       "Effective densities of states",
+       "\\text{cm}^{-3}"
+      ],
+      [
+       "m_{dp}^*",
+       "Hole DOS effective mass",
+       "kg"
+      ],
+      [
+       "k_B",
+       "Boltzmann constant",
+       "\\text{J/K}"
+      ],
+      [
+       "T",
+       "Absolute temperature",
+       "K"
       ]
      ]
     },
@@ -449,8 +469,8 @@ window.DevText.en = {
     "Collect prefactors to obtain $n_0 = N_c\\exp\\left(-\\frac{E_c - E_F}{k_B T}\\right)$ with $N_c = 2(2\\pi m_{dn}^* k_B T / h^2)^{3/2}$, and analogously $p_0 = N_v\\exp\\left(-\\frac{E_F - E_v}{k_B T}\\right)$.",
     "Multiply $n_0$ and $p_0$ so $E_F$ cancels identically, yielding the mass-action law $n_0 p_0 = N_c N_v \\exp\\left(-\\frac{E_g}{k_B T}\\right) = n_i^2$; setting $n_0 = p_0$ yields $E_i$."
    ],
-   "example": "In silicon at $300\\text{ K}$ ($k_B T = 0.02585\\text{ eV}$, $N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$, textbook $n_i \\approx 1.0\\times 10^{10}\\text{ cm}^{-3}$ vs. modern precision $9.65\\times 10^9\\text{ cm}^{-3}$), suppose $E_F$ lies $0.25\\text{ eV}$ below $E_c$. Checking non-degeneracy: $(E_c - E_F)/(k_B T) = 0.25/0.02585 = 9.67 \\gg 3$, so Boltzmann statistics are highly accurate ($f(E_c) = 1/(1+e^{9.67}) = 6.31\\times 10^{-5}$). Thus $n_0 = 2.86\\times 10^{19} \\times e^{-9.67} = 2.86\\times 10^{19} \\times 6.31\\times 10^{-5} \\approx 1.80\\times 10^{15}\\text{ cm}^{-3}$. From the mass-action law, $p_0 = n_i^2 / n_0 = (1.0\\times 10^{10})^2 / (1.80\\times 10^{15}) \\approx 5.54\\times 10^4\\text{ cm}^{-3}$ (or $5.16\\times 10^4\\text{ cm}^{-3}$ using $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$).",
-   "numbers": "At 300 K: $k_B T \\approx 25.85\\text{ meV}$; Si: $N_c \\approx 2.86\\times 10^{19}\\text{ cm}^{-3}$, $N_v \\approx 3.10\\times 10^{19}\\text{ cm}^{-3}$ (older texts also list $2.8\\times 10^{19}$ and $1.04\\times 10^{19}$), $n_i \\approx 1.0\\times 10^{10}\\text{ cm}^{-3}$ (modern $9.65\\times 10^9\\text{ cm}^{-3}$); Ge: $n_i \\approx 2.0\\times 10^{13}\\text{ cm}^{-3}$; GaAs: $n_i \\approx 2.1\\times 10^6\\text{ cm}^{-3}$.",
+   "example": "For Si at 300 K, take $N_c=2.86\\times10^{19}\\text{ cm}^{-3}$, $N_v=3.10\\times10^{19}\\text{ cm}^{-3}$, $E_g=1.12\\text{ eV}$, and $k_BT=0.02585\\text{ eV}$. With $E_c-E_F=0.25\\text{ eV}$, $(E_c-E_F)/(k_BT)=9.67$, so the nondegenerate approximation gives $n_0=N_ce^{-9.67}\\approx1.81\\times10^{15}\\text{ cm}^{-3}$. The same inputs give $n_i=\\sqrt{N_cN_v}\\exp[-E_g/(2k_BT)]\\approx1.17\\times10^{10}\\text{ cm}^{-3}$ and $p_0=n_i^2/n_0\\approx7.6\\times10^4\\text{ cm}^{-3}$.",
+   "numbers": "At 300 K, $k_BT=25.85\\text{ meV}$. The Si example uses $N_c=2.86\\times10^{19}$, $N_v=3.10\\times10^{19}\\text{ cm}^{-3}$ (Green's higher valence-band DOS estimate), and $E_g=1.12\\text{ eV}$. Together they give $n_i\\approx1.17\\times10^{10}\\text{ cm}^{-3}$ in the Boltzmann model. An older textbook pair, $N_c=2.8\\times10^{19}$ and $N_v=1.04\\times10^{19}\\text{ cm}^{-3}$, gives $n_i\\approx6.7\\times10^9\\text{ cm}^{-3}$ at the same gap. Altermatt and colleagues independently estimated $9.65\\times10^9\\text{ cm}^{-3}$. Use a single consistent set of $N_c,N_v,E_g,n_i$ when combining equilibrium formulas. Typical $n_i$ for Ge and GaAs is about $2.0\\times10^{13}$ and $2.1\\times10^6\\text{ cm}^{-3}$, respectively.",
    "history": "Enrico Fermi and Paul Dirac independently derived quantum statistics for spin-1/2 particles in 1926; Arnold Sommerfeld applied them to metals in 1928, and Alan Wilson (1931) united Fermi–Dirac statistics with band theory to predict the exponential temperature dependence of semiconductor carrier densities.",
    "applications": "The mass-action law and exponential sensitivity of carrier densities to $E_F$ underlie PN-junction built-in potentials, diode saturation currents, and MOSFET threshold and subthreshold behavior.",
    "misconceptions": [
@@ -607,8 +627,8 @@ window.DevText.en = {
     "Rearrange into the quadratic equation $n_0^2 - (N_D - N_A)n_0 - n_i^2 = 0$.",
     "Take the physical positive root $n_0 = \\frac{N_D - N_A}{2} + \\sqrt{\\left(\\frac{N_D - N_A}{2}\\right)^2 + n_i^2}$; in the extrinsic limit $N_D - N_A \\gg n_i$, this simplifies to $n_0 \\approx N_D - N_A$, $p_0 \\approx n_i^2/(N_D - N_A)$, and $E_F - E_i = k_B T \\ln[(N_D - N_A)/n_i]$."
    ],
-   "example": "A silicon wafer at $300\\text{ K}$ ($n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$, $k_B T = 0.02585\\text{ eV}$) is doped with $N_D = 5.0\\times 10^{16}\\text{ cm}^{-3}$ phosphorus and compensated with $N_A = 1.0\\times 10^{16}\\text{ cm}^{-3}$ boron. The net doping is $N_D - N_A = 4.0\\times 10^{16}\\text{ cm}^{-3} \\gg n_i$, giving majority electrons $n_0 \\approx 4.0\\times 10^{16}\\text{ cm}^{-3}$ and minority holes $p_0 = n_i^2/n_0 = (1.0\\times 10^{10})^2/(4.0\\times 10^{16}) = 2.5\\times 10^3\\text{ cm}^{-3}$ ($2.33\\times 10^3\\text{ cm}^{-3}$ using $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$)—13 orders of magnitude smaller! The Fermi level sits at $E_F - E_i = 0.02585\\times \\ln(4.0\\times 10^6) = 0.02585\\times 15.202 \\approx 0.393\\text{ eV}$ above midgap, and $E_c - E_F = 0.02585\\times \\ln(2.86\\times 10^{19}/4.0\\times 10^{16}) = 0.02585\\times 6.572 \\approx 0.170\\text{ eV} \\approx 6.6 k_B T > 3k_B T$, confirming non-degeneracy.",
-   "numbers": "Si atomic density $5.0\\times 10^{22}\\text{ cm}^{-3}$; device doping spans $10^{14}\\text{–}10^{20}\\text{ cm}^{-3}$ (1 dopant per $10^8$ to $10^3$ Si atoms); shallow ionization energies in Si: P $45\\text{ meV}$, As $54\\text{ meV}$, Sb $39\\text{ meV}$, B $45\\text{ meV}$; donor Bohr radius $\\sim 2\\text{–}3\\text{ nm}$.",
+   "example": "A silicon wafer at $300\\text{ K}$ ($n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$, $k_B T = 0.02585\\text{ eV}$) is doped with $N_D = 5.0\\times 10^{16}\\text{ cm}^{-3}$ phosphorus and compensated with $N_A = 1.0\\times 10^{16}\\text{ cm}^{-3}$ boron. The net doping is $N_D - N_A = 4.0\\times 10^{16}\\text{ cm}^{-3} \\gg n_i$, giving majority electrons $n_0 \\approx 4.0\\times 10^{16}\\text{ cm}^{-3}$ and minority holes $p_0 = n_i^2/n_0 = (1.0\\times 10^{10})^2/(4.0\\times 10^{16}) = 2.5\\times 10^3\\text{ cm}^{-3}$ ($2.33\\times 10^3\\text{ cm}^{-3}$ using $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$)—13 orders of magnitude smaller! The Fermi level sits at $E_F - E_i = 0.02585\\times \\ln(4.0\\times 10^6) = 0.02585\\times 15.202 \\approx 0.393\\text{ eV}$ above the intrinsic level $E_i$, and $E_c - E_F = 0.02585\\times \\ln(2.86\\times 10^{19}/4.0\\times 10^{16}) = 0.02585\\times 6.572 \\approx 0.170\\text{ eV} \\approx 6.6 k_B T > 3k_B T$, confirming non-degeneracy.",
+   "numbers": "Si has about $5.0\\times10^{22}$ atoms per $\\text{cm}^3$. Device doping from $10^{14}$ to $10^{20}\\text{ cm}^{-3}$ corresponds to one dopant per $5\\times10^8$ to $500$ Si atoms. Approximate shallow ionization energies in Si are 45 meV for P, 54 meV for As, 39 meV for Sb, and 45 meV for B. The donor Bohr radius is about 2–3 nm.",
    "history": "In the 1940s at Bell Labs, Russell Ohl discovered accidental p/n regions in cast silicon, and Gordon Teal, Morgan Sparks, and William Shockley (1948–1951) perfected zone refining and controlled impurity doping, transforming semiconductors into reproducible transistors and integrated circuits.",
    "applications": "Tailored doping profiles build every active structure in microelectronics—PN junctions, MOSFET threshold channels, lightly doped drains (LDD), and heavily doped $n^+/p^+$ ohmic contacts—via dozens of ion-implantation steps spanning six orders of magnitude in modern CMOS.",
    "misconceptions": [
@@ -621,12 +641,12 @@ window.DevText.en = {
      "q": "Why is the ionization energy of phosphorus in silicon only $\\sim 45\\text{ meV}$ instead of $13.6\\text{ eV}$ as in an isolated hydrogen atom?",
      "options": [
       "Phosphorus atoms are lighter than hydrogen atoms",
-      "Silicon's high dielectric constant ($\\varepsilon_r = 11.7$) screens the Coulomb attraction by $\\varepsilon_r^2 \\approx 137$, and the smaller electron effective mass lowers binding energy further",
+      "Si screens the Coulomb potential by $1/\\varepsilon_r$. In the hydrogenic model, the binding energy scales as $m^*/\\varepsilon_r^2$.",
       "Phosphorus sits at interstitial sites without forming bonds",
       "The silicon lattice pushes electrons directly above $E_c$"
      ],
      "answer": 1,
-     "explain": "In the hydrogenic model $\\Delta E_D = (m^*/m_0)(1/\\varepsilon_r^2)\\cdot 13.6\\text{ eV}$, dielectric screening and small effective mass shrink the binding energy by over two orders of magnitude."
+     "explain": "In the hydrogenic model $\\Delta E_D = (m^*/m_0)(1/\\varepsilon_r^2)\\cdot 13.6\\text{ eV}$, dielectric screening and small effective mass shrink the binding energy by over two orders of magnitude. The measured 45 meV also reflects effects beyond the scalar hydrogenic model, including anisotropy and central-cell corrections."
     },
     {
      "q": "What is the net electrical charge density inside a uniform n-type silicon wafer doped with $N_D = 10^{17}\\text{ cm}^{-3}$ phosphorus in thermal equilibrium?",
@@ -738,8 +758,8 @@ window.DevText.en = {
     "In the deep freeze-out limit where the second term in brackets dominates, solve directly for $n_0 \\approx \\sqrt{\\frac{N_c N_D}{g_D}}\\exp\\left(-\\frac{\\Delta E_D}{2k_B T}\\right)$; at moderate $T$ where the second term is negligible, recover the extrinsic plateau $n_0 \\approx N_D$.",
     "At high temperature, restore $p_0 = n_i^2(T)/n_0$ so $n_0 = \\frac{N_D}{2} + \\sqrt{(N_D/2)^2 + n_i^2(T)}$, which crosses over to $n_0 \\approx p_0 \\approx n_i(T)$ once $n_i(T) \\gg N_D$."
    ],
-   "example": "Consider phosphorus-doped Si with $N_D = 1.0\\times 10^{15}\\text{ cm}^{-3}$ ($\\Delta E_D = 0.045\\text{ eV}$, $g_D = 2$, $N_c(300\\text{ K}) = 2.86\\times 10^{19}\\text{ cm}^{-3}$, $N_v(300\\text{ K}) = 3.10\\times 10^{19}\\text{ cm}^{-3}$). (1) Freeze-out at $T = 40\\text{ K}$: $k_B T = 3.447\\text{ meV}$ and $N_c(40\\text{ K}) = 2.86\\times 10^{19}\\times(40/300)^{3/2} = 1.39\\times 10^{18}\\text{ cm}^{-3}$; the deep freeze-out formula gives $n_0 \\approx \\sqrt{\\frac{1.39\\times 10^{18}\\times 10^{15}}{2}}\\exp\\left(-\\frac{0.045}{2\\times 0.003447}\\right) = 2.64\\times 10^{16}\\times 1.46\\times 10^{-3} \\approx 3.86\\times 10^{13}\\text{ cm}^{-3}$—only $\\approx 3.9\\%$ of donors remain ionized! (2) High temperature at $T = 550\\text{ K}$ ($277\\ ^\\circ\\text{C}$): Varshni gives $E_g(550\\text{ K}) = 1.045\\text{ eV}$, $k_B T = 0.0474\\text{ eV}$, and $\\sqrt{N_c N_v}(550\\text{ K}) = 2.98\\times 10^{19}\\times(550/300)^{3/2} = 7.39\\times 10^{19}\\text{ cm}^{-3}$, yielding $n_i(550\\text{ K}) = 7.39\\times 10^{19}\\times e^{-11.03} \\approx 1.20\\times 10^{15}\\text{ cm}^{-3} > N_D$. Then $n_0 = (0.5 + \\sqrt{0.5^2 + 1.2^2})\\times 10^{15} = 1.80\\times 10^{15}\\text{ cm}^{-3}$ and $p_0 = 0.80\\times 10^{15}\\text{ cm}^{-3}$—doping control is already overwhelmed.",
-   "numbers": "Si ($N_D = 10^{15}\\text{ cm}^{-3}$): freeze-out $<100\\text{ K}$, extrinsic plateau $\\sim 150\\text{–}450\\text{ K}$, intrinsic onset $T_i \\approx 543\\text{ K}$ ($270\\ ^\\circ\\text{C}$); Si ($N_D = 10^{17}\\text{ cm}^{-3}$): $T_i \\approx 750\\text{ K}$; 4H-SiC ($E_g = 3.26\\text{ eV}$): $T_i > 1200\\text{ K}$, though deep Al acceptors ($\\sim 190\\text{ meV}$) remain only partially ionized even at $300\\text{ K}$.",
+   "example": "Consider phosphorus-doped Si with $N_D = 1.0\\times 10^{15}\\text{ cm}^{-3}$ ($\\Delta E_D = 0.045\\text{ eV}$, $g_D = 2$, $N_c(300\\text{ K}) = 2.86\\times 10^{19}\\text{ cm}^{-3}$, $N_v(300\\text{ K}) = 3.10\\times 10^{19}\\text{ cm}^{-3}$). (1) Freeze-out at $T = 40\\text{ K}$: $k_B T = 3.447\\text{ meV}$ and $N_c(40\\text{ K}) = 2.86\\times 10^{19}\\times(40/300)^{3/2} = 1.39\\times 10^{18}\\text{ cm}^{-3}$; the deep freeze-out formula gives $n_0 \\approx \\sqrt{\\frac{1.39\\times 10^{18}\\times 10^{15}}{2}}\\exp\\left(-\\frac{0.045}{2\\times 0.003447}\\right) = 2.64\\times 10^{16}\\times 1.46\\times 10^{-3} \\approx 3.86\\times 10^{13}\\text{ cm}^{-3}$—only $\\approx 3.9\\%$ of donors remain ionized! (2) High temperature at $T = 550\\text{ K}$ ($277\\ ^\\circ\\text{C}$): Varshni gives $E_g(550\\text{ K}) = 1.045\\text{ eV}$, $k_B T = 0.0474\\text{ eV}$, and $\\sqrt{N_c N_v}(550\\text{ K}) = 2.98\\times 10^{19}\\times(550/300)^{3/2} = 7.39\\times 10^{19}\\text{ cm}^{-3}$, yielding $n_i(550\\text{ K}) = 7.39\\times 10^{19}\\times e^{-11.03} \\approx 1.20\\times 10^{15}\\text{ cm}^{-3} > N_D$. Then $n_0 = (0.5 + \\sqrt{0.5^2 + 1.2^2})\\times 10^{15} = 1.80\\times 10^{15}\\text{ cm}^{-3}$ and $p_0 = 0.80\\times 10^{15}\\text{ cm}^{-3}$—doping control is already overwhelmed. This high-temperature calculation uses the higher $N_v$ set and derives $n_i$ from DOS and gap. The lab uses an independently anchored $n_i(T)$ curve and gives about $1.04\\times10^{15}\\text{ cm}^{-3}$ at 550 K.",
+   "numbers": "Define the intrinsic crossover by $n_i(T_i)=N_D$. The lab's Si calibration gives about 549 K at $N_D=10^{15}\\text{ cm}^{-3}$ and 792 K at $10^{17}\\text{ cm}^{-3}$. For modeled 4H-SiC at $N_D=10^{15}\\text{ cm}^{-3}$, the crossover is above 1200 K. Deep Al acceptors (about 190 meV) can remain partly ionized at room temperature.",
    "history": "Between 1949 and 1954, Bell Labs researchers Pearson & Bardeen and Morin & Maita mapped the full three-regime $\\ln n_0$ vs. $1/T$ curves of silicon and germanium via wide-temperature Hall measurements, establishing accurate dopant ionization energies and discovering impurity-band merging at heavy doping.",
    "applications": "Carrier temperature dependence sets the thermal envelope of commercial silicon ICs (typically $-55\\ ^\\circ\\text{C}$ to $+150\\ ^\\circ\\text{C}$), guides cryogenic CMOS design at $4\\text{ K}$ for quantum computing, and drives the shift to wide-bandgap SiC and GaN in high-temperature automotive and aerospace power electronics.",
    "misconceptions": [
@@ -760,15 +780,15 @@ window.DevText.en = {
      "explain": "In the extrinsic regime $n_0 \\approx N_D$ increases $100\\times$, so $n_i(T)$ must reach a much higher temperature before overtaking $N_D$."
     },
     {
-     "q": "Why does a lightly doped silicon PN diode stop rectifying above roughly $250\\text{–}300\\ ^\\circ\\text{C}$?",
+     "q": "Why does rectification weaken in a symmetrically doped Si PN diode as $n_i(T)$ approaches or exceeds the doping concentration?",
      "options": [
       "Silicon melts at $300\\ ^\\circ\\text{C}$",
-      "Thermally generated $n_i(T)$ overwhelms the doping, turning both p- and n-regions intrinsic ($n_0 \\approx p_0 \\approx n_i$), collapsing the built-in barrier and flooding the junction with leakage",
+      "Thermal carriers become comparable to or outnumber the dopant contribution, reducing the built-in barrier and increasing reverse leakage.",
       "Phosphorus dopants evaporate instantly at $300\\ ^\\circ\\text{C}$",
       "Electron effective mass becomes infinite"
      ],
      "answer": 1,
-     "explain": "Once $n_i(T)$ exceeds doping, $E_F$ collapses to $E_i$ on both sides, erasing the junction barrier and inviting thermal runaway."
+     "explain": "As $n_i$ grows well beyond the doping, $E_F$ on each side approaches $E_i$ and the built-in potential shrinks. The crossover temperature depends on the doping."
     },
     {
      "q": "Why does the donor ionization formula $N_D^+ = N_D / [1 + g_D \\exp((E_F-E_D)/k_B T)]$ include the degeneracy factor $g_D = 2$?",
@@ -794,8 +814,8 @@ window.DevText.en = {
    "equations": [
     {
      "name": "Low-Field Drift Velocity & Mobility",
-     "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=\\frac{q\\tau_c}{m^*}",
-     "meaning": "Linear relation between average drift velocity and field in the low-field ohmic regime ($\\mathcal{E}\\ll 10^4\\text{ V/cm}$ in Si), with microscopic Drude expression assuming constant $\\tau_c$ and scalar conductivity effective mass.",
+     "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=10^4\\frac{q\\tau_c}{m^*}",
+     "meaning": "Linear relation between average drift velocity and field in the low-field ohmic regime ($\\mathcal{E}\\ll 10^4\\text{ V/cm}$ in Si), with microscopic Drude expression assuming constant $\\tau_c$ and scalar conductivity effective mass. The factor converts the SI mobility to square centimetres per volt-second.",
      "vars": [
       [
        "v_{dn}, v_{dp}",
@@ -821,6 +841,11 @@ window.DevText.en = {
        "m^*",
        "conductivity effective mass",
        "kg"
+      ],
+      [
+       "q",
+       "Elementary charge",
+       "C"
       ]
      ]
     },
@@ -880,12 +905,12 @@ window.DevText.en = {
     },
     {
      "name": "High-Field Velocity Saturation",
-     "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+(\\mu_0\\mathcal{E}/v_{\\text{sat}})^\\beta\\right]^{1/\\beta}}",
+     "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+\\left|\\mu_0\\mathcal{E}/v_{\\text{sat}}\\right|^\\beta\\right]^{1/\\beta}}",
      "meaning": "Empirical Caughey-Thomas model bridging linear low-field drift and high-field velocity saturation; in $300\\text{ K}$ Si, $\\beta\\approx 2$ for electrons, $\\beta\\approx 1$ for holes, and $v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$.",
      "vars": [
       [
        "v_d",
-       "field-dependent drift speed",
+       "Signed drift velocity in the field-direction convention (electron drift has the opposite sign)",
        "cm/s"
       ],
       [
@@ -1192,7 +1217,7 @@ window.DevText.en = {
    ],
    "quiz": [
     {
-     "q": "Which trap energy position $E_t$ inside the silicon bandgap makes the most efficient SRH recombination-generation center?",
+     "q": "Which trap energy $E_t$ maximizes SRH generation in a reverse-biased depletion region when electron and hole capture cross sections and thermal speeds are comparable?",
      "options": [
       "Right next to the conduction band edge $E_c$",
       "Right next to the valence band edge $E_v$",
@@ -1200,7 +1225,7 @@ window.DevText.en = {
       "Above $E_c$ inside the conduction band"
      ],
      "answer": 2,
-     "explain": "At $E_t\\approx E_i$, $n_1+p_1$ hits its minimum ($2n_i$), balancing electron and hole capture/emission and maximizing the SRH rate."
+     "explain": "In the depleted limit, the rate is maximized at $E_t-E_i=(k_BT/2)\\ln(\\tau_{n0}/\\tau_{p0})$. Comparable capture lifetimes put the optimum near $E_i$."
     },
     {
      "q": "Why does Auger recombination overpower SRH and radiative recombination in a $N_D=10^{19}\\text{ cm}^{-3}$ Si emitter?",
@@ -1399,7 +1424,7 @@ window.DevText.en = {
     },
     {
      "name": "Unified Current from Quasi-Fermi Gradient",
-     "tex": "J_n=\\mu_n n\\frac{dE_{Fn}}{dx},\\quad J_p=\\mu_p p\\frac{dE_{Fp}}{dx}",
+     "tex": "J_n=q\\mu_n n\\frac{d(E_{Fn}/q)}{dx},\\qquad J_p=q\\mu_p p\\frac{d(E_{Fp}/q)}{dx}",
      "meaning": "Combines drift and diffusion into one electrochemical-potential gradient; requires the non-degenerate Einstein relation and uniform temperature. Flat $E_{Fn}$ strictly implies $J_n=0$.",
      "vars": [
       [
@@ -1408,9 +1433,24 @@ window.DevText.en = {
        "A/cm²"
       ],
       [
-       "\\frac{dE_{Fn}}{dx}, \\frac{dE_{Fp}}{dx}",
-       "spatial gradient of quasi-Fermi energy",
-       "eV/cm (converted to J/cm)"
+       "\\frac{d(E_{Fn}/q)}{dx},\\ \\frac{d(E_{Fp}/q)}{dx}",
+       "Gradients of quasi-Fermi potentials in volts along the coordinate in cm",
+       "V/cm"
+      ],
+      [
+       "q",
+       "Elementary charge",
+       "C"
+      ],
+      [
+       "\\mu_n,\\mu_p",
+       "Electron and hole mobilities",
+       "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+      ],
+      [
+       "n,p",
+       "Carrier concentrations",
+       "\\text{cm}^{-3}"
       ]
      ]
     }
@@ -1479,7 +1519,7 @@ window.DevText.en = {
    "equations": [
     {
      "name": "Steady-State Lorentz Force Balance",
-     "tex": "\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v}_d \\times \\mathbf{B}) = 0",
+     "tex": "\\mathbf F=q_c(\\mathbf E+\\mathbf v_d\\times\\mathbf B)=0",
      "meaning": "In transverse open-circuit steady state, the Hall electric force cancels the magnetic Lorentz force; valid for single-carrier conduction and weak magnetic fields ($\\mu B \\ll 1$).",
      "vars": [
       [
@@ -1488,8 +1528,8 @@ window.DevText.en = {
        "N"
       ],
       [
-       "q",
-       "Carrier charge ($+q$ for holes, $-q$ for electrons)",
+       "q_c",
+       "Signed carrier charge, $-q$ for electrons and $+q$ for holes",
        "C"
       ],
       [
@@ -1511,8 +1551,8 @@ window.DevText.en = {
     },
     {
      "name": "Hall Voltage",
-     "tex": "V_H = \\frac{R_H I_x B_z}{t}",
-     "meaning": "Transverse Hall voltage scales linearly with current $I_x$, field $B_z$, and Hall coefficient $R_H$, and inversely with thickness $t$ (independent of width $W$ for long bars with $L \\gg W$).",
+     "tex": "V_H=10^{-4}\\frac{R_H I_x B_z}{t}",
+     "meaning": "Transverse Hall voltage scales linearly with current $I_x$, field $B_z$, and Hall coefficient $R_H$, and inversely with thickness $t$ (independent of width $W$ for long bars with $L \\gg W$). The factor accounts for the volume and thickness conversions from the listed centimetre units to SI.",
      "vars": [
       [
        "V_H",
@@ -1570,8 +1610,8 @@ window.DevText.en = {
     },
     {
      "name": "Two-Carrier Hall Coefficient",
-     "tex": "R_H = \\frac{r_H (p \\mu_p^2 - n \\mu_n^2)}{q (p \\mu_p + n \\mu_n)^2}",
-     "meaning": "Required when electrons and holes both contribute (near-intrinsic or high-temperature regime). Mobilities enter squared, making intrinsic Si ($\\mu_n > \\mu_p$) appear n-type; assumes equal $r_H$ and $\\mu B \\ll 1$.",
+     "tex": "R_H=\\frac{r_p p\\mu_p^2-r_n n\\mu_n^2}{q(p\\mu_p+n\\mu_n)^2}",
+     "meaning": "Use this weak-field expression when electrons and holes both conduct. The mobility weighting is quadratic, so the higher electron mobility in Si often gives an intrinsic sample a negative Hall coefficient.",
      "vars": [
       [
        "n, p",
@@ -1584,9 +1624,9 @@ window.DevText.en = {
        "cm²/(V·s)"
       ],
       [
-       "r_H",
-       "Hall scattering factor",
-       "dimensionless"
+       "r_n,r_p",
+       "Electron and hole Hall scattering factors",
+       "1"
       ],
       [
        "q",
@@ -1778,7 +1818,7 @@ window.DevText.en = {
     },
     {
      "name": "Indirect-Bandgap Absorption Coefficient",
-     "tex": "\\alpha_{\\text{ind}}(h\\nu) = C \\left[ \\frac{(h\\nu - E_g + E_p)^2}{\\exp(E_p / k_B T) - 1} + \\frac{(h\\nu - E_g - E_p)^2}{1 - \\exp(-E_p / k_B T)} \\right]",
+     "tex": "\\alpha_{\\text{ind}}(h\\nu)=C\\left[\\frac{\\max(0,h\\nu-E_g+E_p)^2}{e^{E_p/(k_BT)}-1}+\\frac{\\max(0,h\\nu-E_g-E_p)^2}{1-e^{-E_p/(k_BT)}}\\right]",
      "meaning": "The first term represents phonon absorption (active for $h\\nu \\ge E_g - E_p$, vanishing as $T \\to 0$) and the second represents phonon emission (active for $h\\nu \\ge E_g + E_p$); derived from second-order perturbation theory with parabolic bands.",
      "vars": [
       [
@@ -1811,7 +1851,7 @@ window.DevText.en = {
     "For an indirect bandgap with CBM at $\\mathbf{k}_0 \\neq 0$, vertical transitions at $h\\nu \\approx E_g$ are forbidden. The electron must transition via a virtual intermediate state in second-order perturbation theory, exchanging a phonon of wavevector $\\mathbf{q}_p \\approx \\pm\\mathbf{k}_0$ and energy $E_p$.",
     "Because the phonon relaxes the $\\mathbf{k}$-matching constraint, all initial valence states can couple to all energy-conserving final conduction states; convolving the two square-root 3D densities of states yields the quadratic threshold $(h\\nu - E_g \\pm E_p)^2$, weighted by the phonon occupation factors $N_p$ (absorption) and $N_p + 1$ (emission)."
    ],
-   "example": "Compare indirect Si ($E_g = 1.12\\text{ eV}$, $a = 0.543\\text{ nm}$, $n_r \\approx 3.5$, CBM at $k_0 \\approx 0.85\\times 2\\pi/a$) with direct GaAs ($E_g = 1.42\\text{ eV}$) at $300\\text{ K}$. Part 1 (Momentum gap): A bandgap photon in Si has $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$, giving an internal wavevector $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$. The CBM offset is $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$, so $k_0/k_{\\text{ph}} \\approx 500$—the photon supplies only $0.2\\%$ of the required momentum, proving a phonon is essential. Part 2 (Absorption depth): At $\\lambda_0 = 800\\text{ nm}$ ($h\\nu = 1.55\\text{ eV}$, above both bandgaps), $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$, so $90\\%$ absorption ($1 - e^{-\\alpha d} = 0.90$) requires $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$. In Si at $800\\text{ nm}$, $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$, requiring $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$ ($>16\\times$ thicker), and near Si's band edge at $1000\\text{ nm}$ ($\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$), $d_{90}$ reaches $360\\ \\mu\\text{m}$.",
+   "example": "Compare indirect Si ($E_g = 1.12\\text{ eV}$, $a = 0.543\\text{ nm}$, $n_r \\approx 3.5$, CBM at $k_0 \\approx 0.85\\times 2\\pi/a$) with direct GaAs ($E_g = 1.42\\text{ eV}$) at $300\\text{ K}$. Part 1 (Momentum gap): A bandgap photon in Si has $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$, giving an internal wavevector $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$. The CBM offset is $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$, so $k_0/k_{\\text{ph}} \\approx 500$—the photon supplies only $0.2\\%$ of the required momentum, proving a phonon is essential. Part 2 (Absorption depth): At $\\lambda_0 = 800\\text{ nm}$ ($h\\nu = 1.55\\text{ eV}$, above both bandgaps), $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$, so $90\\%$ absorption ($1 - e^{-\\alpha d} = 0.90$) requires $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$. In Si at $800\\text{ nm}$, $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$, requiring $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$ ($>16\\times$ thicker), and near Si's band edge at $1000\\text{ nm}$ ($\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$), $d_{90}$ reaches $360\\ \\mu\\text{m}$. The absorption fractions refer to light entering the material on a single pass. The Si coefficients are from Green’s 300 K tabulation (2008).",
    "numbers": "Bandgaps at $300\\text{ K}$: direct GaAs $1.42\\text{ eV}$, InP $1.34\\text{ eV}$, GaN $3.4\\text{ eV}$; indirect Si $1.12\\text{ eV}$ (direct gap at $\\Gamma$ is $\\sim 3.4\\text{ eV}$), Ge $0.66\\text{ eV}$, 4H-SiC $3.26\\text{ eV}$. Radiative coefficient $B_{\\text{rad}}$: $\\sim 10^{-10}\\text{ cm}^3/\\text{s}$ in GaAs vs. $\\sim 10^{-14}\\text{–}10^{-15}\\text{ cm}^3/\\text{s}$ in Si.",
    "history": "Between 1954 and 1956, John Bardeen, Frank Blatt, and L. H. Hall formulated the theory of phonon-assisted indirect transitions, while G. G. Macfarlane and V. Roberts (1955) experimentally resolved the dual phonon-absorption and phonon-emission thresholds in Ge and Si. Understanding this distinction explained why silicon is an inherently poor light emitter and launched III-V direct-bandgap optoelectronics.",
    "applications": "LEDs, laser diodes, and optical communication emitters rely on direct-bandgap III-V alloys (GaAs, InP, InGaN) for high internal quantum efficiency. Conversely, silicon's weak radiative recombination yields microsecond-to-millisecond minority carrier lifetimes that benefit bipolar/power devices and crystalline Si solar cells (which use $150\\text{–}200\\ \\mu\\text{m}$ wafers with light trapping to compensate for weaker near-IR absorption).",
@@ -1889,12 +1929,17 @@ window.DevText.en = {
       [
        "U(x)",
        "Potential energy profile",
-       "J or eV"
+       "J"
       ],
       [
        "E",
        "Incident electron energy",
-       "J or eV"
+       "J"
+      ],
+      [
+       "x",
+       "Position along the barrier",
+       "m"
       ]
      ]
     },
@@ -1928,49 +1973,64 @@ window.DevText.en = {
       [
        "d",
        "Physical thickness of the rectangular barrier",
-       "m or nm"
+       "m"
       ],
       [
        "\\kappa",
        "Wavefunction decay constant inside the barrier",
-       "m⁻¹ or nm⁻¹"
+       "\\text{m}^{-1}"
       ],
       [
        "\\Phi_B",
        "Effective barrier height $U_0 - E$",
-       "eV"
+       "J"
       ],
       [
        "U_0",
        "Total barrier potential height",
-       "eV"
+       "J"
+      ],
+      [
+       "E",
+       "Incident electron energy",
+       "J"
       ]
      ]
     },
     {
      "name": "Fowler–Nordheim Tunneling Current Density",
      "tex": "J_{\\text{FN}} = A \\mathcal{E}^2 \\exp\\!\\left( -\\frac{B}{\\mathcal{E}} \\right), \\qquad B = \\frac{4 \\sqrt{2 m^*} \\Phi_B^{3/2}}{3 q \\hbar}",
-     "meaning": "Describes high-field triangular-barrier tunneling ($qV_{\\text{ox}} > \\Phi_B$); plotting $\\ln(J/\\mathcal{E}^2)$ vs. $1/\\mathcal{E}$ yields a straight line whose slope extracts $\\Phi_B$. Assumes $T = 0\\text{ K}$ Fermi statistics and neglects image-force barrier lowering.",
+     "meaning": "Describes high-field triangular-barrier tunneling ($qV_{\\text{ox}} > \\Phi_B$); plotting $\\ln(J/\\mathcal{E}^2)$ vs. $1/\\mathcal{E}$ yields a straight line whose slope extracts $\\Phi_B$. Assumes $T = 0\\text{ K}$ Fermi statistics and neglects image-force barrier lowering. Multiply the SI current density by $10^{-4}$ to report $\\text{A/cm}^2$.",
      "vars": [
       [
        "J_{\\text{FN}}",
        "Fowler–Nordheim current density",
-       "A/cm²"
+       "\\text{A/m}^2"
       ],
       [
        "\\mathcal{E}",
        "Electric field inside the barrier/oxide",
-       "V/cm or MV/cm"
+       "V/m"
       ],
       [
        "A, B",
        "FN parameters determined by $m^*$ and $\\Phi_B$",
-       "A/V², V/cm"
+       "\\text{A/V}^2,\\ \\text{V/m}"
       ],
       [
        "\\Phi_B",
        "Injection interface barrier height",
-       "eV"
+       "J"
+      ],
+      [
+       "q",
+       "Elementary charge",
+       "C"
+      ],
+      [
+       "m^*,\\ \\hbar",
+       "Tunneling mass and reduced Planck constant",
+       "\\text{kg},\\ \\text{J}\\cdot\\text{s}"
       ]
      ]
     }
@@ -1984,7 +2044,7 @@ window.DevText.en = {
     "Integrating this transmission probability over the incident electron supply function from the cathode yields the Fowler–Nordheim current law $J_{\\text{FN}} = A\\mathcal{E}^2\\exp(-B/\\mathcal{E})$."
    ],
    "example": "Estimate direct-tunneling transmission of Si channel electrons through an ultrathin $\\text{SiO}_2$ gate oxide at low bias, using barrier height $\\Phi_B = 3.1\\text{ eV} = 4.97\\times 10^{-19}\\text{ J}$, tunneling effective mass $m^* = 0.50\\,m_0 = 4.55\\times 10^{-31}\\text{ kg}$, and $\\hbar = 1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$. Step 1: Decay constant $\\kappa = \\frac{\\sqrt{2m^*\\Phi_B}}{\\hbar} = \\frac{\\sqrt{2(4.55\\times 10^{-31}\\text{ kg})(4.97\\times 10^{-19}\\text{ J})}}{1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}} = \\frac{6.73\\times 10^{-25}}{1.055\\times 10^{-34}} \\approx 6.38\\times 10^9\\text{ m}^{-1} = 6.38\\text{ nm}^{-1}$, so $2\\kappa \\approx 12.76\\text{ nm}^{-1}$. Step 2: Using the WKB exponential $T \\approx e^{-2\\kappa d}$, at $d_1 = 2.0\\text{ nm}$ we get $T_1 \\approx e^{-12.76\\times 2.0} = e^{-25.51} \\approx 8.3\\times 10^{-12}$. Step 3: Halving the thickness to $d_2 = 1.0\\text{ nm}$ yields $T_2 \\approx e^{-12.76\\times 1.0} = e^{-12.76} \\approx 2.9\\times 10^{-6}$. Step 4: The ratio is $T_2/T_1 = e^{12.76} \\approx 3.5\\times 10^5$—cutting oxide thickness by $1.0\\text{ nm}$ amplifies tunneling by over 350,000 times ($\\sim 10\\times$ per $0.18\\text{ nm}$), explaining why CMOS had to adopt physically thicker high-$k$ $\\text{HfO}_2$ gate dielectrics at the $45\\text{ nm}$ node.",
-   "numbers": "For $\\text{Si/SiO}_2$, $\\Phi_B \\approx 3.1\\text{ eV}$ and $\\kappa \\approx 6.4\\text{ nm}^{-1}$; direct-tunneling gate leakage exceeds $1\\text{–}100\\text{ A/cm}^2$ once $t_{\\text{ox}} < 1.5\\text{ nm}$. NAND Flash FN programming typically operates at oxide fields of $8\\text{–}12\\text{ MV/cm}$ across $7\\text{–}9\\text{ nm}$ tunnel oxides.",
+   "numbers": "The electron injection barrier in Si/$\\text{SiO}_2$ is about 3.1 eV. With an oxide tunneling mass of $0.5m_0$, $\\kappa$ is about $6.4\\text{ nm}^{-1}$ at low bias. Thickness sets the exponential transmission dependence. Current density also depends on the oxide voltage, stack and carrier supply. Example NAND FN programming conditions are 8–12 MV/cm across a 7–9 nm tunnel oxide.",
    "history": "In 1928, George Gamow (and independently Ronald Gurney and Edward Condon) explained nuclear alpha decay via tunneling, while Ralph Fowler and Lothar Nordheim explained cold field emission from metals in the same year. Clarence Zener proposed interband tunneling in 1934, and Leo Esaki's 1957 tunnel diode in heavily doped Ge (1973 Nobel Prize) transformed tunneling into an engineered semiconductor device mechanism.",
    "applications": "Advanced logic MOSFETs deploy high-$k$/metal-gate stacks to keep gate dielectrics physically thick and suppress unwanted direct tunneling. Meanwhile, engineered tunneling drives NAND Flash program/erase (FN tunneling), Zener voltage references (BTBT), low-resistance ohmic contacts to heavily doped semiconductors, and magnetic tunnel junctions (MTJs) in MRAM.",
    "misconceptions": [
@@ -2314,7 +2374,7 @@ window.DevText.en = {
     "By symmetry, the electron diffusion current density at the P-side edge is $J_n(-x_p) = \\frac{q D_n n_{p0}}{L_n}(e^{V_a/V_T} - 1)$.",
     "Neglecting recombination/generation inside the depletion region makes both currents constant across it, so $I = A[J_p(x_n) + J_n(-x_p)] = I_S(e^{V_a/V_T} - 1)$, with $p_{n0} = n_i^2/N_D$ and $n_{p0} = n_i^2/N_A$."
    ],
-   "example": "Consider a long-base Si $p^+n$ diode at $300\\text{ K}$ with $A = 10^{-4}\\text{ cm}^2$, $N_A = 10^{18}\\text{ cm}^{-3} \\gg N_D = 10^{16}\\text{ cm}^{-3}$, $n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $D_p = 12\\text{ cm}^2/\\text{s}$, $\\tau_p = 1.0\\ \\mu\\text{s}$, and $V_T = 0.02585\\text{ V}$. First, $L_p = \\sqrt{12\\times 10^{-6}} = 3.46\\times 10^{-3}\\text{ cm} = 34.6\\ \\mu\\text{m}$. Since $N_A \\gg N_D$, hole injection provides $>97\\%$ of the current: $I_S \\approx q A n_i^2 \\frac{D_p}{L_p N_D} = (1.602\\times 10^{-19})(10^{-4})(10^{20}) \\frac{12}{3.464\\times 10^{-3}\\times 10^{16}} = 5.55\\times 10^{-16}\\text{ A} = 0.555\\text{ fA}$. At $V_a = 0.60\\text{ V}$, $e^{V_a/V_T} = e^{23.211} = 1.203\\times 10^{10}$, giving $I = 5.55\\times 10^{-16}\\times 1.203\\times 10^{10} = 6.68\\ \\mu\\text{A}$ (here $p_n(x_n) = 1.20\\times 10^{14}\\text{ cm}^{-3} \\ll N_D$, confirming low-level injection). Raising $V_a$ by $60\\text{ mV}$ to $0.66\\text{ V}$ increases $I$ by $10.2\\times$ to $68.0\\ \\mu\\text{A}$. Under $-5\\text{ V}$ reverse bias, the ideal formula predicts $-0.555\\text{ fA}$ (real Si diodes leak much more due to depletion-region generation).",
+   "example": "Take a long-base Si $p^+n$ diode at 300 K with $A=10^{-4}\\text{ cm}^2$, $N_A=10^{18}\\text{ cm}^{-3}$, $N_D=10^{16}\\text{ cm}^{-3}$, $n_i=10^{10}\\text{ cm}^{-3}$, $D_p=12\\text{ cm}^2/\\text{s}$, and $\\tau_p=1.0\\,\\mu\\text{s}$. Then $L_p=\\sqrt{D_p\\tau_p}=34.6\\,\\mu\\text{m}$. In the one-sided limit $D_n/(L_nN_A)\\ll D_p/(L_pN_D)$, $I_S\\approx qAn_i^2D_p/(L_pN_D)=0.555\\text{ fA}$. For example, $D_n=35\\text{ cm}^2/\\text{s}$ and $\\tau_n=1\\,\\mu\\text{s}$ give a hole share of 98.3%. With the one-sided result, $V_a=0.60\\text{ V}$ gives $I\\approx6.68\\,\\mu\\text{A}$ and a junction-edge hole density near $1.20\\times10^{14}\\text{ cm}^{-3}$. At 0.66 V the ideal Shockley extrapolation gives about $68.0\\,\\mu\\text{A}$. The edge hole density is then $1.22\\times10^{15}\\text{ cm}^{-3}$, about 12% of $N_D$, approaching the edge of low injection. At 5 V reverse bias the ideal current is $-0.555\\text{ fA}$; real devices also have depletion-region generation leakage.",
    "numbers": "Si at 300 K: ideal $I_S \\sim 10^{-16}\\text{–}10^{-12}\\text{ A}$; typical forward drop $V_F \\approx 0.6\\text{–}0.75\\text{ V}$; ideal slope $2.303 V_T \\approx 59.5\\text{ mV/dec}$; constant-current tempco $\\approx -2\\text{ mV/K}$.",
    "history": "In 1949, William Shockley coupled Boltzmann boundary conditions with minority-carrier diffusion continuity equations to derive the ideal diode equation. It provided the first quantitative explanation of semiconductor rectification and immediately underpinned the physics of the bipolar junction transistor (BJT).",
    "applications": "Used in power rectification, signal detection, clamping, and ESD protection, while the highly linear $-2\\text{ mV/K}$ forward voltage drift serves as the sensing core of integrated temperature sensors and bandgap voltage references.",
@@ -2347,7 +2407,7 @@ window.DevText.en = {
      "explain": "In a $p^+n$ diode, $I_S \\approx q A n_i^2 D_p / (L_p N_D)$; increasing $N_D$ by $10\\times$ cuts the equilibrium minority density $p_{n0} = n_i^2/N_D$ by $10\\times$, lowering $I_S$ by $10\\times$."
     },
     {
-     "q": "At a fixed forward current $I_F$, heating a silicon diode from $300\\text{ K}$ to $350\\text{ K}$ causes its forward voltage $V_F$ to:",
+     "q": "At the given forward current $I_F$, a Si diode has a forward-voltage temperature coefficient of about $-2\\text{ mV/K}$ from 300 to 350 K. How does $V_F$ change for a 50 K increase?",
      "options": [
       "Increase by about 100 mV",
       "Decrease by about 100 mV",
@@ -2355,7 +2415,7 @@ window.DevText.en = {
       "Drop first and then rise"
      ],
      "answer": 1,
-     "explain": "Higher temperature increases $I_S \\propto n_i^2$ exponentially, so maintaining constant current requires a lower $V_F$—roughly $-2\\text{ mV/K}$, or about $-100\\text{ mV}$ for a $50\\text{ K}$ rise."
+     "explain": "Multiply the specified coefficient by 50 K to obtain a drop of about 100 mV. The coefficient depends on current and diode structure."
     }
    ]
   },
@@ -2440,7 +2500,7 @@ window.DevText.en = {
       ],
       [
        "\\tau_g",
-       "Effective generation lifetime ($\\approx 2\\tau_0$ for mid-gap traps)",
+       "Effective midgap generation lifetime $\\tau_g=\\tau_{n0}+\\tau_{p0}$, equal to $2\\tau_0$ for matched capture lifetimes",
        "s"
       ]
      ]
@@ -2476,7 +2536,7 @@ window.DevText.en = {
     "Under reverse bias ($V_a \\ll -V_T$), carriers are swept out ($n, p \\ll n_i$), reducing $U$ to a uniform generation rate $U \\approx -\\frac{n_i}{2\\tau_0} = -\\frac{n_i}{\\tau_g}$, whose integral gives $I_{\\text{gen}} = \\frac{q A n_i W(V_R)}{\\tau_g}$.",
     "At high forward bias, enforcing $n_n \\approx p_n$ in $p n = n_i^2 e^{V_a/V_T}$ gives $p_n \\approx n_i e^{V_a/(2V_T)}$, and replacing $V_a$ with internal junction voltage $V_j = V_a - I R_s$ completes all four regimes."
    ],
-   "example": "Consider a $300\\text{ K}$ Si diode with ideal diffusion $I_S = 1.0\\times 10^{-15}\\text{ A}$, SCR recombination prefactor $I_{R0} = \\frac{q A n_i W}{2\\tau_0} = 1.0\\times 10^{-10}\\text{ A}$, series resistance $R_s = 10\\ \\Omega$, and $V_T = 0.02585\\text{ V}$. At low bias $V_a = 0.30\\text{ V}$, $I_{\\text{diff}} = 10^{-15} e^{11.605} = 0.11\\text{ nA}$ while $I_{\\text{rec}} = 10^{-10} e^{5.803} = 33.1\\text{ nA}$—recombination dominates by $300\\times$ ($n \\approx 2$). The two terms cross at $V_c = 2 V_T \\ln(I_{R0}/I_S) = 2\\times 0.02585\\times\\ln(10^5) = 0.595\\text{ V}$. By $V_a = 0.70\\text{ V}$, $I_{\\text{diff}} = 0.576\\text{ mA}$ exceeds $I_{\\text{rec}} = 0.076\\text{ mA}$ by $7.6\\times$ ($n \\approx 1$, with negligible $I R_s \\approx 6\\text{ mV}$). At $I = 50\\text{ mA}$, however, $I R_s = 0.050\\times 10 = 0.50\\text{ V}$, raising the terminal voltage to $V_a \\approx 0.815 + 0.50 = 1.32\\text{ V}$—nearly $40\\%$ of the applied voltage is lost across $R_s$, visibly bending the $\\ln I\\text{–}V$ curve downward.",
+   "example": "Take a Si diode at 300 K with $I_S=10^{-15}\\text{ A}$, $I_{R0}=qAn_iW/(2\\tau_0)=10^{-10}\\text{ A}$, $R_s=10\\,\\Omega$, and $V_T=0.02585\\text{ V}$. Let $V_j$ be the internal junction bias and $V_a=V_j+IR_s$ the terminal voltage. At $V_j=0.30\\text{ V}$, diffusion current is about 0.11 nA and recombination current is about 33.1 nA. The two terms cross at $V_j=2V_T\\ln(I_{R0}/I_S)\\approx0.595\\text{ V}$. At $V_j=0.70\\text{ V}$, they are 0.576 mA and 0.076 mA, respectively, so the terminal voltage is about 0.707 V. At a fixed 0.70 V terminal bias, solving with the series drop gives about 0.539 mA. At 50 mA, the series drop is 0.50 V and terminal voltage is about 1.32 V.",
    "numbers": "Si at 300 K: low-bias $n \\approx 1.8\\text{–}2.0$, mid-bias $n \\approx 1.0\\text{–}1.2$; reverse generation leakage typically $10^3\\text{–}10^6\\times$ larger than ideal $I_S$ (nA vs. fA); typical $R_s \\sim 1\\text{–}20\\ \\Omega$ (signal diodes), $0.01\\text{–}0.1\\ \\Omega$ (power diodes).",
    "history": "In 1957, C. T. Sah, R. N. Noyce, and W. Shockley published their landmark Proc. IRE paper incorporating SRH trap-assisted recombination and generation inside the depletion region, resolving why silicon diodes showed $n \\approx 2$ slopes and much higher reverse leakage than ideal theory; Webster (1954) and Fletcher (1957) similarly elucidated high-level injection.",
    "applications": "Suppressing SCR traps ($n=2$ recombination and dark current) while minimizing $R_s$ is central to achieving high fill factor in solar cells, high internal quantum efficiency in LEDs, and low noise in photodiodes.",
@@ -2588,7 +2648,7 @@ window.DevText.en = {
     {
      "name": "Low-frequency diffusion capacitance (long-base $p^+n$)",
      "tex": "C_d = \\frac{g_d \\tau_p}{2} = \\frac{\\tau_p I_F}{2 V_T}",
-     "meaning": "Small-signal minority-storage capacitance under forward bias; valid for long bases ($W_n \\gg L_p$), low injection, and $\\omega\\tau_p \\ll 1$. The factor of $1/2$ reflects AC diffusion phase lag rather than naive $dQ_p/dV$.",
+     "meaning": "Small-signal minority-storage capacitance under forward bias; valid for long bases ($W_n \\gg L_p$), low injection, and $\\omega\\tau_p \\ll 1$. The factor of $1/2$ reflects AC diffusion phase lag rather than naive $dQ_p/dV$. With current density $J$, the same model gives capacitance per unit area $C_d/A=(\\tau_p/2)dJ/dV$.",
      "vars": [
       [
        "C_d",
@@ -2649,7 +2709,7 @@ window.DevText.en = {
     "The resulting AC hole current is $\\tilde{I} = q A (D_p / L_p^*)\\tilde{p}(0) = g_d\\sqrt{1 + j\\omega\\tau_p}\\,\\tilde{v}$, giving diffusion admittance $Y_d(\\omega) = g_d\\sqrt{1 + j\\omega\\tau_p}$.",
     "Expanding for $\\omega\\tau_p \\ll 1$ gives $\\sqrt{1 + j\\omega\\tau_p} \\approx 1 + j\\omega\\tau_p/2$, so comparing with $Y_d = g_d + j\\omega C_d$ yields $C_d = \\frac{g_d \\tau_p}{2} = \\frac{\\tau_p I_F}{2 V_T}$."
    ],
-   "example": "Take a one-sided abrupt Si $p^+n$ diode at $300\\text{ K}$ with $A = 10^{-4}\\text{ cm}^2$, $N_A = 10^{18}\\text{ cm}^{-3}$, $N_D = 10^{16}\\text{ cm}^{-3}$, $n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$, and $\\tau_p = 100\\text{ ns}$. First, $V_{bi} = 0.02585\\ln(10^{34}/10^{20}) = 0.833\\text{ V}$. Second, zero-bias junction capacitance is $C_{j0} = A\\sqrt{\\frac{q\\varepsilon_s N_D}{2 V_{bi}}} = 10^{-4}\\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{16}}{2\\times 0.833}} = 3.16\\text{ pF}$. Third, at reverse bias $V_R = 5\\text{ V}$, $C_j(-5\\text{ V}) = \\frac{3.16}{\\sqrt{1 + 5/0.833}} = 1.19\\text{ pF}$; the $1/C_j^2$ slope $(1/1.194^2 - 1/3.156^2)/5 = 0.120\\text{ pF}^{-2}\\text{V}^{-1}$ recovers $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$. Fourth, at forward current $I_F = 1.0\\text{ mA}$, low-frequency diffusion capacitance is $C_d = \\frac{\\tau_p I_F}{2 V_T} = \\frac{10^{-7}\\times 10^{-3}}{2\\times 0.02585} = 1.93\\text{ nF} = 1934\\text{ pF}$—nearly $300\\times$ larger than the $\\approx 6.7\\text{ pF}$ junction capacitance at the same forward bias.",
+   "example": "Take a one-sided abrupt Si $p^+n$ diode at $300\\text{ K}$ with $A = 10^{-4}\\text{ cm}^2$, $N_A = 10^{18}\\text{ cm}^{-3}$, $N_D = 10^{16}\\text{ cm}^{-3}$, $n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$, and $\\tau_p = 100\\text{ ns}$. First, $V_{bi} = 0.02585\\ln(10^{34}/10^{20}) = 0.833\\text{ V}$. Second, zero-bias junction capacitance is $C_{j0} = A\\sqrt{\\frac{q\\varepsilon_s N_D}{2 V_{bi}}} = 10^{-4}\\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{16}}{2\\times 0.833}} = 3.16\\text{ pF}$. Third, at reverse bias $V_R = 5\\text{ V}$, $C_j(-5\\text{ V}) = \\frac{3.16}{\\sqrt{1 + 5/0.833}} = 1.19\\text{ pF}$; the $1/C_j^2$ slope $(1/1.194^2 - 1/3.156^2)/5 = 0.120\\text{ pF}^{-2}\\text{V}^{-1}$ recovers $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$. Fourth, at forward current $I_F = 1.0\\text{ mA}$, low-frequency diffusion capacitance is $C_d = \\frac{\\tau_p I_F}{2 V_T} = \\frac{10^{-7}\\times 10^{-3}}{2\\times 0.02585} = 1.93\\text{ nF} = 1934\\text{ pF}$—nearly $300\\times$ larger than the $\\approx 6.7\\text{ pF}$ junction capacitance at the same forward bias. The operating point additionally specifies $V_a\\approx0.647\\text{ V}$. Substituting that voltage into the depletion-capacitance formula gives 6.7 pF. With $I_F$ alone, determining $C_j$ also requires the diode’s forward $I$–$V$ relation.",
    "numbers": "Typical small-signal Si diode: reverse $C_j \\sim 0.5\\text{–}20\\text{ pF}$ ($10\\text{–}100\\text{ nF/cm}^2$); forward $C_d \\sim 0.1\\text{–}10\\text{ nF}$ at mA bias, exceeding $C_j$ by $10^2\\text{–}10^3\\times$.",
    "history": "William Shockley introduced both transition (junction) and diffusion capacitances along with the frequency-dependent admittance in his 1949 paper. Through the 1950s (e.g., Giacoletto & O'Connell, Hilibrand & Gold), $C\\text{–}V$ profiling became the standard non-destructive method for extracting doping profiles, while voltage-tuned junction capacitors spawned RF varactors.",
    "applications": "Reverse-biased $C_j$ powers voltage-controlled oscillators (varactors) and semiconductor fab $C\\text{–}V$ doping metrology, whereas minimizing forward $C_d$ drives fast-recovery diode design (gold lifetime-killing or majority-carrier Schottky diodes).",
@@ -2745,8 +2805,8 @@ window.DevText.en = {
     },
     {
      "name": "One-sided abrupt breakdown voltage",
-     "tex": "V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B} \\approx 60\\left(\\frac{E_g}{1.1\\text{ eV}}\\right)^{3/2}\\left(\\frac{N_B}{10^{16}\\text{ cm}^{-3}}\\right)^{-3/4}\\text{ V}",
-     "meaning": "Valid for planar non-punch-through one-sided abrupt junctions, neglecting edge-curvature field crowding; because $E_{\\text{crit}}$ increases weakly as $N_B^{1/8}$, $V_{BR}$ scales roughly as $N_B^{-3/4}$.",
+     "tex": "V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B}-V_{bi} \\approx 60\\left(\\frac{E_g}{1.1\\text{ eV}}\\right)^{3/2}\\left(\\frac{N_B}{10^{16}\\text{ cm}^{-3}}\\right)^{-3/4}\\text{ V}",
+     "meaning": "Valid for planar non-punch-through one-sided abrupt junctions, neglecting edge-curvature field crowding; because $E_{\\text{crit}}$ increases weakly as $N_B^{1/8}$, $V_{BR}$ scales roughly as $N_B^{-3/4}$. The empirical approximation applies when the breakdown voltage is large compared with the built-in potential.",
      "vars": [
       [
        "V_{BR}",
@@ -2767,6 +2827,11 @@ window.DevText.en = {
        "E_g",
        "Bandgap energy (1.12 for Si at 300 K)",
        "eV"
+      ],
+      [
+       "V_{bi}",
+       "Built-in potential",
+       "V"
       ]
      ]
     },
@@ -2801,7 +2866,7 @@ window.DevText.en = {
     "Setting $M_n \\to \\infty$ yields the exact ionization integral condition, which reduces to $\\int_0^W \\alpha\\,dx = 1$ when $\\alpha_n = \\alpha_p = \\alpha$.",
     "For a one-sided abrupt junction with triangular field $E(x) = E_m(1 - x/W)$ and $V_R = \\frac{1}{2} E_m W = \\frac{\\varepsilon_s E_m^2}{2 q N_B}$, setting $E_m = E_{\\text{crit}}$ gives $V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B}$."
    ],
-   "example": "Estimate the avalanche breakdown of a one-sided abrupt Si $p^+n$ diode at $300\\text{ K}$ with $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$ and $\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$. At this doping, $E_{\\text{crit}} \\approx 4.0\\times 10^5\\text{ V/cm}$, yielding $V_{BR} = \\frac{1.036\\times 10^{-12} \\times (4.0\\times 10^5)^2}{2 \\times 1.602\\times 10^{-19} \\times 10^{16}} = \\frac{0.1658}{3.204\\times 10^{-3}} = 51.7\\text{ V}$ (consistent with Baliga's $53\\text{ V}$ and Sze's $\\approx 60\\text{ V}$ estimates), with breakdown depletion width $W_{BR} = 2 V_{BR}/E_{\\text{crit}} = 2.59\\ \\mu\\text{m}$. Using Miller exponent $n = 4$, the multiplication factor is $M = [1 - (45/51.7)^4]^{-1} = 2.35$ at $V_R = 45\\text{ V}$, jumping to $M = 8.0$ at $V_R = 50\\text{ V}$. Lowering $N_D$ tenfold to $10^{15}\\text{ cm}^{-3}$ reduces $E_{\\text{crit}}$ only slightly (to $\\approx 3.0\\times 10^5\\text{ V/cm}$) while boosting $V_{BR}$ to $\\approx 290\\text{–}300\\text{ V}$ and widening $W_{BR}$ to $\\approx 19\\ \\mu\\text{m}$.",
+   "example": "For a one-sided abrupt Si $p^+n$ diode at 300 K, take $\\varepsilon_s=1.036\\times10^{-12}\\text{ F/cm}$, $N_D=10^{16}\\text{ cm}^{-3}$, and an estimated $E_{\\text{crit}}=400\\text{ kV/cm}$. Neglecting $V_{bi}$ gives $V_{BR}\\approx\\varepsilon_s E_{\\text{crit}}^2/(2qN_D)=51.7\\text{ V}$ and $W_{BR}\\approx2.59\\,\\mu\\text{m}$. With Miller exponent $n=4$, $M$ is about 2.35 at 45 V and 8.0 at 50 V. At $N_D=10^{15}\\text{ cm}^{-3}$, assuming a fixed critical field of 300 kV/cm gives about 291 V and $W_{BR}\\approx19.4\\,\\mu\\text{m}$. The lab solves an impact-ionization integral and gives about 51.7 V and 251 V at the two dopings, with about 279 kV/cm for the latter.",
    "numbers": "Si at 300 K: $E_{\\text{crit}} \\approx 2\\text{–}6\\times 10^5\\text{ V/cm}$ ($10^{14}\\text{–}10^{17}\\text{ cm}^{-3}$); $V_{BR} \\approx 52\\text{–}60\\text{ V}$ at $10^{16}\\text{ cm}^{-3}$ and $\\approx 1.6\\text{–}1.9\\text{ kV}$ at $10^{14}\\text{ cm}^{-3}$; SiC/GaN $E_{\\text{crit}} \\approx 2.5\\text{–}3.5\\times 10^6\\text{ V/cm}$.",
    "history": "In 1953, Kenneth G. McKay and Kenneth B. McAfee at Bell Labs experimentally discovered carrier multiplication by impact ionization in silicon and germanium junctions, followed by McKay's 1954 quantitative theory distinguishing avalanche from Zener tunneling; Stewart L. Miller (1955–1957) then introduced the empirical multiplication factor $M$.",
    "applications": "Avalanche breakdown sets the voltage rating of power MOSFETs, IGBTs, and high-voltage diodes, while controlled avalanche multiplication powers fiber-optic avalanche photodiodes (APDs), LiDAR single-photon detectors (SPADs), voltage regulators, and TVS surge protectors.",
@@ -2837,12 +2902,12 @@ window.DevText.en = {
      "q": "Why does a silicon carbide (SiC, $E_g \\approx 3.26\\text{ eV}$) PN junction achieve a vastly higher avalanche breakdown voltage than a silicon ($E_g = 1.12\\text{ eV}$) junction at the same doping concentration?",
      "options": [
       "SiC has a dielectric constant 10× larger than silicon",
-      "Its wider bandgap raises the ionization energy threshold and boosts $E_{\\text{crit}}$ by roughly 8–10×",
+      "Its wider gap raises the impact-ionization energy threshold, and SiC typically sustains a much higher critical field than Si.",
       "SiC has no phonon scattering",
       "SiC has a much higher intrinsic carrier concentration than silicon"
      ],
      "answer": 1,
-     "explain": "A wider bandgap demands greater kinetic energy for impact ionization, raising $E_{\\text{crit}}$ nearly an order of magnitude; since $V_{BR} \\propto E_{\\text{crit}}^2/N_B$, SiC supports much higher voltage per unit thickness and doping."
+     "explain": "A higher critical field raises breakdown voltage because $V_{BR}+V_{bi}\\propto E_{\\text{crit}}^2/N_B$ in the one-sided model. The field ratio depends on doping, orientation and the ionization coefficients."
     }
    ]
   },
@@ -2921,7 +2986,7 @@ window.DevText.en = {
       [
        "\\mathcal{E}",
        "Local electric field in the tunneling window",
-       "V/cm"
+       "V/m"
       ]
      ]
     },
@@ -2960,8 +3025,8 @@ window.DevText.en = {
     "Evaluating the WKB exponent $T_t \\approx \\exp\\!\\left(-2\\int_0^{d_t}\\sqrt{\\frac{2m_r^*}{\\hbar^2}U(x)}\\,dx\\right)$ using $\\int_0^{d_t}(E_g - q\\mathcal{E}x)^{1/2}\\,dx = \\frac{2E_g^{3/2}}{3q\\mathcal{E}}$ produces $T_t \\approx \\exp\\!\\left(-\\frac{4\\sqrt{2m_r^*}E_g^{3/2}}{3q\\hbar\\mathcal{E}}\\right)$.",
     "Combining $T_t$ with the valence-band attempt flux (Kane's BTBT model, $J_t \\propto \\mathcal{E}^2 T_t$), current surges to milliampere levels in Si once $\\mathcal{E}_{\\max}$ reaches $\\mathcal{E}_Z \\approx 1.0\\times 10^6\\,\\text{V/cm}$, defining $V_Z \\approx \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} - V_{bi}$."
    ],
-   "example": "Consider a one-sided abrupt Si $p^+\\text{-}n$ Zener diode at $300\\,\\text{K}$ with $N_D = 8.0\\times 10^{17}\\,\\text{cm}^{-3}$, nearly degenerate $p^+$ side ($E_{Fp} \\approx E_v$), $\\varepsilon_s = 11.7\\varepsilon_0 = 1.036\\times 10^{-12}\\,\\text{F/cm}$, $N_c = 2.8\\times 10^{19}\\,\\text{cm}^{-3}$, $E_g = 1.12\\,\\text{eV}$, and critical Zener field $\\mathcal{E}_Z = 1.0\\times 10^6\\,\\text{V/cm}$.\\n1) Built-in potential: on the n-side, $E_c - E_{Fn} = k_B T \\ln(N_c/N_D) = 0.02585\\times\\ln(35) = 0.092\\,\\text{eV}$, giving $V_{bi} \\approx (1.12 - 0.09)/q = 1.03\\,\\text{V}$.\\n2) Breakdown voltage: $V_{bi} + V_Z = \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} = \\frac{1.036\\times 10^{-12}\\times (1.0\\times 10^6)^2}{2\\times 1.602\\times 10^{-19}\\times 8.0\\times 10^{17}} = 4.04\\,\\text{V}$, so $V_Z = 4.04 - 1.03 = 3.01\\,\\text{V} \\approx 3.0\\,\\text{V}$.\\n3) Depletion vs. tunneling width at breakdown: $W = \\frac{2(V_{bi}+V_Z)}{\\mathcal{E}_Z} = \\frac{2\\times 4.04}{1.0\\times 10^6} = 8.08\\times 10^{-6}\\,\\text{cm} = 80.8\\,\\text{nm}$, whereas the actual tunneling barrier thickness across $E_g$ at peak field is only $d_t \\approx \\frac{E_g}{q\\mathcal{E}_Z} = 11.2\\,\\text{nm}$. Because $V_Z \\approx 3.0\\,\\text{V} < 4.5\\,\\text{V}$, this diode operates purely in the Zener regime with a negative temperature coefficient.",
-   "numbers": "Critical Si Zener field $\\mathcal{E}_Z \\approx 1\\times 10^6\\,\\text{V/cm}$; tunneling distance $d_t \\approx 10\\,\\text{nm}$; pure Zener below $\\sim 4.5\\,\\text{V}$, near-zero TC crossover around $5.1\\text{--}5.6\\,\\text{V}$; typical dynamic resistance $r_z \\approx 1\\text{--}50\\,\\Omega$ and knee current $I_{ZK} \\sim 0.1\\text{--}5\\,\\text{mA}$.",
+   "example": "Consider a one-sided abrupt Si $p^+\\text{-}n$ Zener diode at $300\\,\\text{K}$ with $N_D = 8.0\\times 10^{17}\\,\\text{cm}^{-3}$, nearly degenerate $p^+$ side ($E_{Fp} \\approx E_v$), $\\varepsilon_s = 11.7\\varepsilon_0 = 1.036\\times 10^{-12}\\,\\text{F/cm}$, $N_c = 2.8\\times 10^{19}\\,\\text{cm}^{-3}$, $E_g = 1.12\\,\\text{eV}$, and critical Zener field $\\mathcal{E}_Z = 1.0\\times 10^6\\,\\text{V/cm}$.\\n1) Built-in potential: on the n-side, $E_c - E_{Fn} = k_B T \\ln(N_c/N_D) = 0.02585\\times\\ln(35) = 0.092\\,\\text{eV}$, giving $V_{bi} \\approx (1.12 - 0.09)/q = 1.03\\,\\text{V}$.\\n2) Breakdown voltage: $V_{bi} + V_Z = \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} = \\frac{1.036\\times 10^{-12}\\times (1.0\\times 10^6)^2}{2\\times 1.602\\times 10^{-19}\\times 8.0\\times 10^{17}} = 4.04\\,\\text{V}$, so $V_Z = 4.04 - 1.03 = 3.01\\,\\text{V} \\approx 3.0\\,\\text{V}$.\\n3) Depletion vs. tunneling width at breakdown: $W = \\frac{2(V_{bi}+V_Z)}{\\mathcal{E}_Z} = \\frac{2\\times 4.04}{1.0\\times 10^6} = 8.08\\times 10^{-6}\\,\\text{cm} = 80.8\\,\\text{nm}$, whereas the actual tunneling barrier thickness across $E_g$ at peak field is only $d_t \\approx \\frac{E_g}{q\\mathcal{E}_Z} = 11.2\\,\\text{nm}$ A breakdown near 3 V is typically tunneling-dominated under these conditions, with a tendency toward a negative temperature coefficient. This is a one-sided junction example. The lab uses a symmetric junction at a different doping.",
+   "numbers": "Tunneling-dominated breakdown in Si can occur at fields of order $10^6\\text{ V/cm}$ with a tunneling distance near 10 nm. Tunneling often dominates below about 4.5 V. Some devices exhibit near-zero voltage temperature coefficients around 5.1–5.6 V, depending on structure and test current. Dynamic resistance and knee current are device-specific.",
    "history": "Clarence Zener first predicted field-induced band-to-band quantum tunneling breakdown in dielectrics and semiconductors in 1934. In the early 1950s, McAfee and colleagues at Bell Labs observed tunneling in Ge and Si p-n junctions, shortly before McKay showed that higher-voltage diodes actually break down by avalanche multiplication; despite this distinction, the name \"Zener diode\" stuck across electronics for all reverse-breakdown regulator diodes.",
    "applications": "Used in shunt voltage regulators, precision voltage references (especially temperature-compensated $\\sim 5.6\\,\\text{V}$ or buried-Zener references), overvoltage/ESD clamping, and DC level shifting.",
    "misconceptions": [
@@ -3095,7 +3160,7 @@ window.DevText.en = {
     "Solving the full diffusion PDE via Laplace transform with initial profile $p'_n(x,0) = \\frac{I_F L_p}{q A D_p}e^{-x/L_p}$ and reverse-current slope $\\left.\\frac{\\partial p'_n}{\\partial x}\\right|_{x=0} = \\frac{I_R}{q A D_p}$ yields the edge concentration $p'_n(0,t) = \\frac{L_p}{q A D_p}\\left[I_F - (I_F + I_R)\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t}{\\tau_p}}\\right)\\right]$.",
     "Setting $p'_n(0, t_s) = 0$ gives the exact storage delay relation $\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t_s}{\\tau_p}}\\right) = \\frac{I_F}{I_F + I_R}$."
    ],
-   "example": "A silicon $p^+\\text{-}n$ switching diode has n-region hole lifetime $\\tau_p = 100\\,\\text{ns}$. It conducts steady forward current $I_F = 10\\,\\text{mA}$ and is switched at $t = 0$ to a reverse loop setting $I_R = 10\\,\\text{mA}$ ($I_F/I_R = 1$).\\n1) Initial stored minority charge: $Q_S(0) = I_F \\tau_p = (10\\times 10^{-3}\\,\\text{A})(100\\times 10^{-9}\\,\\text{s}) = 1.0\\,\\text{nC}$.\\n2) Exact storage delay time: $\\operatorname{erf}\\!\\left(\\sqrt{t_s/\\tau_p}\\right) = \\frac{10}{10+10} = 0.50$. Since $\\operatorname{erf}(0.4769) = 0.50$, we get $t_s/\\tau_p = (0.4769)^2 = 0.2275$, so $t_s = 22.8\\,\\text{ns}$.\\n3) Comparison with charge-control estimate: $t_{s,\\text{cc}} = 100\\,\\text{ns}\\times\\ln(2) = 69.3\\,\\text{ns}$. The lumped model is $\\sim 3\\times$ larger because the junction already begins blocking reverse voltage at $22.8\\,\\text{ns}$ once $p'_n(0)$ reaches zero, even though substantial charge remains deeper in the n-region and drains out during $t_f$—making $69.3\\,\\text{ns}$ closer to total $t_{rr}$. Reducing $\\tau_p$ to $5\\,\\text{ns}$ via gold doping shrinks $t_s$ proportionally to $1.1\\,\\text{ns}$.",
+   "example": "A Si $p^+n$ diode with minority lifetime $\\tau_p=100\\text{ ns}$ conducts a steady 10 mA forward current before an ideal step to 10 mA reverse current. The initial stored charge is $Q_S(0)=I_F\\tau_p=1.0\\text{ nC}$. The distributed long-base model gives $\\operatorname{erf}(\\sqrt{t_s/\\tau_p})=0.50$, so $t_s=100(0.476936)^2\\text{ ns}=22.75\\text{ ns}$. The lumped charge-control model gives $t_{s,\\mathrm{cc}}=100\\ln(2)\\text{ ns}=69.31\\text{ ns}$ for the same drive. Total reverse recovery additionally requires the circuit’s falling waveform and the specified end-current criterion. Reducing $\\tau_p$ to 5 ns in the distributed model gives $t_s\\approx1.14\\text{ ns}$ at the same current ratio.",
    "numbers": "Standard Si line rectifiers: $t_{rr} \\sim 1\\text{--}10\\,\\mu\\text{s}$; fast-recovery diodes (FRDs): $t_{rr} \\sim 30\\text{--}200\\,\\text{ns}$; small-signal switching diodes (e.g., 1N4148): $t_{rr} \\approx 4\\,\\text{ns}$; SiC Schottky diodes: $t_s \\approx 0$ (majority-carrier only, limited by $C_j$ charging).",
    "history": "In 1954, R. H. Kingston (Proc. IRE) and B. Lax & S. F. Neustadter (J. Appl. Phys.) independently derived the exact diffusion theory of p-n diode reverse recovery, giving engineers quantitative tools for pulse and computer switching circuits. By the late 1950s and 1960s, gold/platinum lifetime killing, electron irradiation, and Schottky barrier diodes revolutionized high-frequency switching power supplies and digital logic.",
    "applications": "Critical in choosing freewheeling rectifiers for switched-mode power supplies (SMPS), motor inverters, and high-speed logic clamps, and deliberately exploited in step-recovery diodes (SRDs) for microwave comb generation.",
@@ -3109,12 +3174,12 @@ window.DevText.en = {
      "q": "During the storage delay phase ($0 < t < t_s$) right after switching a forward-biased p-n diode to reverse bias, what are the junction voltage $V_j$ and current?",
      "options": [
       "$V_j$ immediately jumps to $-V_R$ and current drops to zero",
-      "$V_j$ stays forward-biased ($\\sim 0.6\\text{--}0.7\\,\\text{V}$) while a nearly constant reverse current $I_R$ flows",
+      "The diode stays in its low-impedance storage phase. The forward junction voltage falls as carriers deplete while the drive maintains nearly constant reverse current.",
       "$V_j = 0$ and current decays exponentially",
       "The diode enters avalanche breakdown"
      ],
      "answer": 1,
-     "explain": "As long as $p'_n(0,t) > 0$, the junction remains forward-biased and cannot block reverse voltage; reverse current stays clamped at the external circuit limit $I_R \\approx (V_R+V_j)/R$."
+     "explain": "In the diffusion model, storage ends when excess minority carriers at the junction edge fall to zero. The diode then recovers reverse blocking."
     },
     {
      "q": "Under fixed external circuit conditions, which change most directly shortens the storage delay time $t_s$ of a p-n junction diode?",
@@ -3184,7 +3249,7 @@ window.DevText.en = {
     },
     {
      "name": "Composite Tunnel-Diode Current Model",
-     "tex": "I(V) = I_P \\frac{V}{V_P}\\exp\\!\\left(1 - \\frac{V}{V_P}\\right) + I_V \\exp\\!\\left[A_2(V - V_V)\\right] + I_0\\!\\left[\\exp\\!\\left(\\frac{qV}{\\eta k_B T}\\right) - 1\\right]",
+     "tex": "I(V) = I_P \\frac{V}{V_P}\\exp\\!\\left(1 - \\frac{V}{V_P}\\right) + I_V \\exp\\!\\left[A_2(V - V_V)\\right] + I_0\\!\\left[\\exp\\!\\left(\\frac{V}{\\eta V_T}\\right) - 1\\right]",
      "meaning": "Widely used semi-empirical sum capturing the elastic BTBT peak and NDR region (term 1), trap-assisted excess current around the valley (term 2), and normal minority-carrier diffusion (term 3).",
      "vars": [
       [
@@ -3206,6 +3271,11 @@ window.DevText.en = {
        "I_0, \\eta",
        "Reverse saturation current and ideality factor",
        "A, 1"
+      ],
+      [
+       "V_T",
+       "Thermal voltage $k_BT/q$",
+       "V"
       ]
      ]
     },
@@ -3295,7 +3365,7 @@ window.DevText.en = {
    "analogy": "Picture a varactor as a parallel-plate capacitor whose plates are pulled apart by voltage instead of a mechanical shaft: the conductive quasi-neutral p and n regions serve as the two plates, and the carrier-free depletion layer acts as the dielectric; increasing reverse bias widens the gap and shrinks the capacitance. The analogy breaks down because real varactors have a nonlinear gap-versus-voltage law, suffer RF loss from bulk series resistance $R_s$, and exhibit self-modulation distortion if the AC signal swing rivals the DC tuning bias.",
    "principle": [
     "Under reverse bias $V_R > 0$ well below breakdown, conduction current and diffusion capacitance $C_d$ are negligible, so the diode behaves nearly purely as a voltage-variable depletion capacitance $C_j(V_R) = \\varepsilon_s A / W(V_R)$. Raising $V_R$ expands the space-charge width $W(V_R)$ and monotonically reduces $C_j$.",
-    "The heart of varactor design is doping-profile engineering. For a one-sided $p^+\\text{-}n$ junction with power-law donor profile $N_D(x) = B x^m$, the depletion approximation and small-signal AC assumption ($v_{ac} \\ll V_{bi} + V_R$) yield $C_j(V_R) = C_{j0}(1 + V_R/V_{bi})^{-\\gamma}$, where the grading (sensitivity) exponent is $\\gamma = \\frac{1}{m+2}$. Linearly graded junctions ($m = 1$) give $\\gamma = 1/3$ and abrupt junctions ($m = 0$) give $\\gamma = 1/2$, offering modest tuning ratios. By instead making the doping decrease away from the junction ($m < 0$) in a hyperabrupt junction, engineers achieve $\\gamma \\approx 1\\text{--}2$. Remarkably, when $m = -3/2$ ($\\gamma = 2$), placing the varactor in an LC tank yields $f_0 = \\frac{1}{2\\pi\\sqrt{L C_j}} \\propto (V_{bi} + V_R)^{\\gamma/2} = (V_{bi} + V_R)^1$—perfectly linear frequency tuning with voltage.",
+    "The one-sided depletion model with an integrable profile $N_D(x)=Bx^m$ ($m>-1$) gives $C_j\\propto(V_{bi}+V_R)^{-1/(m+2)}$. Linearly graded and abrupt junctions give $\\gamma=1/3$ and 1/2. Bounded engineered hyperabrupt profiles can approximate a larger fitted $\\gamma$ over a specified bias range. For an ideal capacitance law with $\\gamma=2$, a fixed-inductance tank has frequency proportional to $V_{bi}+V_R$.",
     "At RF and microwave frequencies, performance is governed by quality factor $Q$ and cutoff frequency $f_c$. Parasitic resistance $R_s$ from the undepleted epitaxial layer, substrate, and contacts limits quality factor to $Q(f, V_R) = \\frac{1}{2\\pi f R_s C_j(V_R)} = f_c/f$. This creates a classic trade-off: hyperabrupt profiles deliver wide capacitance tuning ratios ($5\\text{--}20\\times$), but their lightly doped drift layers raise $R_s$ and lower $Q$ compared to abrupt junctions. For millimeter-wave systems, GaAs varactors are favored over silicon because higher electron mobility slashes $R_s$. Under large RF swings, nonlinear modulation of $C_j(V)$ generates harmonics—harnessed intentionally in frequency multipliers and suppressed in VCOs via anti-series back-to-back varactor pairs.",
     "In the interactive animation, sliding reverse bias $V_R$ higher widens the depletion zone, slides $C_j$ down the $C(V)$ curve, and sweeps the LC resonance peak rightward to higher frequency. Switching the doping profile $m$ from graded to abrupt to hyperabrupt steepens $C(V)$ and straightens $f_0(V_R)$ toward a linear ramp, while raising $f$ or $R_s$ flattens and broadens the resonance peak as $Q$ falls."
    ],
@@ -3303,7 +3373,7 @@ window.DevText.en = {
     {
      "name": "Power-Law Varactor C-V Relation",
      "tex": "C_j(V_R) = \\frac{C_{j0}}{\\left(1 + \\dfrac{V_R}{V_{bi}}\\right)^{\\gamma}}, \\quad \\gamma = \\frac{1}{m + 2}",
-     "meaning": "Small-signal depletion capacitance under reverse bias ($v_{ac} \\ll V_{bi}+V_R$, depletion approximation) for a one-sided doping profile $N_D(x) = B x^m$: graded ($\\gamma=1/3$), abrupt ($\\gamma=1/2$), hyperabrupt ($\\gamma \\approx 1\\text{--}2$).",
+     "meaning": "For one-sided depletion, an integrable profile $N_D(x)=Bx^m$ with $m>-1$ gives the stated exponent relation. The same $C$–$V$ law can fit engineered hyperabrupt devices over a finite tuning interval. $\\gamma=2$ is a circuit design target that a bounded profile can approximate.",
      "vars": [
       [
        "C_j(V_R)",
@@ -3340,7 +3410,7 @@ window.DevText.en = {
     {
      "name": "LC Tank Resonant Frequency",
      "tex": "f_0(V_R) = \\frac{1}{2\\pi\\sqrt{L\\,C_j(V_R)}} \\propto \\left(V_{bi} + V_R\\right)^{\\gamma / 2}",
-     "meaning": "Resonant tuning law for an ideal LC tank (ignoring strays); $\\gamma = 2$ ($m = -3/2$) produces linear frequency-versus-voltage tuning.",
+     "meaning": "With negligible stray capacitance, the ideal law with $\\gamma=2$ gives $f_0$ proportional to $V_{bi}+V_R$. Real devices can approximate this over a limited bias range.",
      "vars": [
       [
        "f_0",
@@ -3389,11 +3459,11 @@ window.DevText.en = {
    ],
    "derivation": [
     "For a one-sided $p^+\\text{-}n$ junction with donor profile $N_D(x) = B x^m$ across $0 \\le x \\le W$, 1D Poisson's equation gives $\\frac{d\\mathcal{E}}{dx} = \\frac{q B}{\\varepsilon_s} x^m$.",
-    "Integrating with boundary condition $\\mathcal{E}(W) = 0$ yields $\\mathcal{E}(x) = -\\frac{q B}{\\varepsilon_s(m+1)}(W^{m+1} - x^{m+1})$ (assuming $m > -1$, or a finite inner cutoff for practical hyperabrupt implants).",
+    "Integrating with $\\mathcal E(W)=0$ gives $\\mathcal{E}(x)=-qB(W^{m+1}-x^{m+1})/[\\varepsilon_s(m+1)]$. The power-law profile starting at the junction requires $m>-1$.",
     "Integrating again gives the total potential drop $V_{bi} + V_R = -\\int_0^W \\mathcal{E}(x)\\,dx = \\frac{q B}{\\varepsilon_s(m+1)}\\left(W^{m+2} - \\frac{W^{m+2}}{m+2}\\right) = \\frac{q B}{\\varepsilon_s(m+2)} W^{m+2}$.",
     "Solving for depletion width yields $W(V_R) = \\left[\\frac{\\varepsilon_s(m+2)}{q B}(V_{bi}+V_R)\\right]^{\\frac{1}{m+2}} \\propto (V_{bi}+V_R)^{\\gamma}$ with $\\gamma = \\frac{1}{m+2}$.",
     "Substituting into $C_j = \\frac{dQ_j}{dV_R} = \\frac{\\varepsilon_s A}{W(V_R)}$ and normalizing to $C_{j0} = C_j(0)$ gives $C_j(V_R) = C_{j0}\\left(1 + \\frac{V_R}{V_{bi}}\\right)^{-\\gamma}$.",
-    "Inserting $C_j(V_R)$ into $f_0 = \\frac{1}{2\\pi\\sqrt{L C_j}}$ gives $f_0 \\propto (V_{bi}+V_R)^{\\gamma/2}$, showing that $\\gamma = 2$ ($m = -3/2$) achieves linear frequency tuning."
+    "For an ideal LC tank, $f_0\\propto(V_{bi}+V_R)^{\\gamma/2}$. Linear tuning uses $\\gamma=2$ in the ideal capacitance law. A finite engineered profile can approximate that law over the tuning range."
    ],
    "example": "An abrupt silicon varactor ($\\gamma = 0.5$) at $300\\,\\text{K}$ has $V_{bi} = 0.75\\,\\text{V}$, $C_{j0} = 40\\,\\text{pF}$, and $R_s = 1.5\\,\\Omega$, tuning an $L = 100\\,\\text{nH}$ tank from $V_R = 1.0\\,\\text{V}$ to $12.0\\,\\text{V}$.\\n1) Capacitance endpoints: $C_j(1\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 1.0/0.75}} = \\frac{40}{1.5275} = 26.2\\,\\text{pF}$; $C_j(12\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 12.0/0.75}} = \\frac{40}{\\sqrt{17}} = 9.70\\,\\text{pF}$, giving a capacitance ratio of $26.2 / 9.70 = 2.70$.\\n2) Resonant frequency sweep: $f_{0,\\min} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 26.2\\times 10^{-12}}} = 98.4\\,\\text{MHz}$; $f_{0,\\max} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 9.70\\times 10^{-12}}} = 161.6\\,\\text{MHz}$ (frequency ratio $\\sqrt{2.70} = 1.64$, spanning the FM/VHF band).\\n3) Quality factor at $V_R = 12\\,\\text{V}$ and $f = 161.6\\,\\text{MHz}$: $f_c = \\frac{1}{2\\pi(1.5)(9.70\\times 10^{-12})} = 10.9\\,\\text{GHz}$, yielding $Q = f_c / f = 10.9\\,\\text{GHz} / 161.6\\,\\text{MHz} \\approx 68$.",
    "numbers": "Typical capacitance $C_j \\sim 0.5\\text{--}500\\,\\text{pF}$; tuning ratio $2\\text{--}4\\times$ (abrupt) vs. $5\\text{--}20+\\times$ (hyperabrupt); series resistance $R_s \\sim 0.3\\text{--}3\\,\\Omega$; cutoff frequency $f_c \\sim 10\\text{--}100\\,\\text{GHz}$ (Si) and $500\\,\\text{GHz}\\text{--}1+\\,\\text{THz}$ (GaAs millimeter-wave).",
@@ -3411,10 +3481,10 @@ window.DevText.en = {
       "$\\gamma = 1/3$ (linearly graded)",
       "$\\gamma = 1/2$ (abrupt)",
       "$\\gamma = 1$",
-      "$\\gamma = 2$ (hyperabrupt, $m = -3/2$)"
+      "$\\gamma=2$ (ideal tuning law)"
      ],
      "answer": 3,
-     "explain": "Since $f_0 \\propto C_j^{-1/2} \\propto (V_{bi} + V_R)^{\\gamma/2}$, linear tuning requires $\\gamma/2 = 1$, i.e., $\\gamma = 2$ ($m = -3/2$)."
+     "explain": "Since $f_0\\propto C_j^{-1/2}\\propto(V_{bi}+V_R)^{\\gamma/2}$, linear frequency tuning requires $\\gamma=2$. A real device uses a finite doping profile to approximate this capacitance law over a bounded bias range."
     },
     {
      "q": "As reverse bias $V_R$ is increased on a varactor (below breakdown and prior to punch-through) at a fixed RF frequency $f$, how do $W$, $C_j$, and $Q$ change?",
@@ -3550,8 +3620,8 @@ window.DevText.en = {
     "The transverse integrals yield $\\frac{2\\pi k_B T}{m^*}$ and the normal integral yields $\\frac{k_B T}{m^*}\\exp\\left[-\\frac{q(V_{bi}-V_A)}{k_B T}\\right]$. Substituting $\\phi_n + V_{bi} = \\phi_{Bn}$ gives $J_{s\\to m} = \\left(\\frac{4\\pi q m^* k_B^2}{h^3}\\right) T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)\\exp\\left(\\frac{qV_A}{k_B T}\\right) = A^* T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)\\exp\\left(\\frac{qV_A}{k_B T}\\right)$.",
     "At thermal equilibrium ($V_A = 0$), net current vanishes, so the bias-independent metal-to-semiconductor flux must equal $J_{m\\to s} = J_S = A^* T^2 \\exp(-q\\phi_{Bn}/k_B T)$. Taking $J = J_{s\\to m} - J_{m\\to s}$ produces $J = J_S[\\exp(qV_A/k_B T) - 1]$."
    ],
-   "example": "Consider an n-Si Schottky diode at $T = 300\\text{ K}$ ($E_g = 1.12\\text{ eV}$, $\\varepsilon_r = 11.7$, $N_C = 2.8\\times 10^{19}\\text{ cm}^{-3}$, $A^* = 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$) with $q\\phi_{Bn} = 0.70\\text{ eV}$, $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$, and $n = 1.0$. At $300\\text{ K}$, $k_B T/q = 0.02585\\text{ V}$, giving $\\phi_n = 0.02585 \\times \\ln(2.8\\times 10^{19}/10^{16}) = 0.205\\text{ V}$ and $V_{bi} = 0.70 - 0.205 = 0.495\\text{ V}$. With $\\varepsilon_s = 11.7 \\times 8.854\\times 10^{-14} = 1.036\\times 10^{-12}\\text{ F/cm}$, the zero-bias depletion width is $W_d(0) = \\sqrt{\\frac{2 \\times 1.036\\times 10^{-12} \\times 0.495}{1.602\\times 10^{-19} \\times 10^{16}}} = 2.53\\times 10^{-5}\\text{ cm} = 253\\text{ nm}$. The saturation current density is $J_S = 110 \\times 300^2 \\times \\exp(-0.70/0.02585) = 9.9\\times 10^6 \\times 1.736\\times 10^{-12} = 1.72\\times 10^{-5}\\text{ A/cm}^2$ ($17.2\\ \\mu\\text{A/cm}^2$). To reach a forward current density of $J = 10\\text{ A/cm}^2$, the required forward drop is $V_F \\approx 0.02585 \\times \\ln(10 / 1.72\\times 10^{-5}) = 0.343\\text{ V}$—roughly $0.37\\text{ V}$ lower than a comparable Si PN diode ($\\approx 0.71\\text{ V}$).",
-   "numbers": "Si barrier heights $q\\phi_{Bn} \\approx 0.5\\text{–}0.85\\text{ eV}$; SiC barriers $1.0\\text{–}1.5\\text{ eV}$; Si SBD forward drop $V_F \\approx 0.2\\text{–}0.45\\text{ V}$ with $J_S \\sim 10^{-7}\\text{–}10^{-4}\\text{ A/cm}^2$; negligible minority-carrier reverse recovery ($t_{rr}$ limited only by $C_j$, ps–ns); $A^* \\approx 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$ (n-Si), $30\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$ (p-Si).",
+   "example": "Consider an n-Si Schottky diode at $T = 300\\text{ K}$ ($E_g = 1.12\\text{ eV}$, $\\varepsilon_r = 11.7$, $N_C = 2.8\\times 10^{19}\\text{ cm}^{-3}$, $A^* = 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$) with $q\\phi_{Bn} = 0.70\\text{ eV}$, $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$, and $n = 1.0$. At $300\\text{ K}$, $k_B T/q = 0.02585\\text{ V}$, giving $\\phi_n = 0.02585 \\times \\ln(2.8\\times 10^{19}/10^{16}) = 0.205\\text{ V}$ and $V_{bi} = 0.70 - 0.205 = 0.495\\text{ V}$. With $\\varepsilon_s = 11.7 \\times 8.854\\times 10^{-14} = 1.036\\times 10^{-12}\\text{ F/cm}$, the zero-bias depletion width is $W_d(0) = \\sqrt{\\frac{2 \\times 1.036\\times 10^{-12} \\times 0.495}{1.602\\times 10^{-19} \\times 10^{16}}} = 2.53\\times 10^{-5}\\text{ cm} = 253\\text{ nm}$. The saturation current density is $J_S = 110 \\times 300^2 \\times \\exp(-0.70/0.02585) = 9.9\\times 10^6 \\times 1.736\\times 10^{-12} = 1.72\\times 10^{-5}\\text{ A/cm}^2$ ($17.2\\ \\mu\\text{A/cm}^2$). To reach a forward current density of $J = 10\\text{ A/cm}^2$, the required forward drop is $V_F \\approx 0.02585 \\times \\ln(10 / 1.72\\times 10^{-5}) = 0.343\\text{ V}$—roughly $0.37\\text{ V}$ lower than a comparable Si PN diode ($\\approx 0.71\\text{ V}$). The Si PN comparison assumes $n=1$, $J_S\\approx1.2\\times10^{-11}\\text{ A/cm}^2$, and negligible series resistance.",
+   "numbers": "n-Si barriers of roughly 0.50–0.85 eV give ideal thermionic $J_S$ from about $5.2\\times10^{-8}$ to $4.0\\times10^{-2}\\text{ A/cm}^2$ at 300 K with $A^*=110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$ and negligible image-force lowering. The subset $10^{-7}$ to $10^{-4}\\text{ A/cm}^2$ corresponds to about 0.65–0.83 eV. SiC barriers are often about 1.0–1.5 eV. A typical p-Si value of $A^*$ is $30\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$.",
    "history": "Ferdinand Braun observed metal–semiconductor rectification in 1874, but its physical basis awaited Walter Schottky and Nevill Mott's independent depletion-barrier models in 1938 and Hans Bethe's thermionic emission theory in 1942. These breakthroughs enabled wartime radar microwave detectors and remain the cornerstone of modern power rectification and RF semiconductor electronics.",
    "applications": "Used extensively as high-frequency rectifiers and freewheeling diodes in switch-mode power supplies, RF/microwave mixers and detectors, low-drop clamping and reverse-polarity protection, and high-voltage SiC power modules for electric vehicles and solar inverters.",
    "misconceptions": [
@@ -3609,7 +3679,7 @@ window.DevText.en = {
     {
      "name": "Cowley–Sze Pinning Relation",
      "tex": "\\phi_{Bn} = S(\\phi_m - \\chi) + (1 - S)\\left(\\frac{E_g}{q} - \\phi_0\\right), \\quad S = \\frac{1}{1 + \\frac{q \\delta D_{it}}{\\varepsilon_i}}",
-     "meaning": "Interpolates between the ideal Schottky–Mott limit ($S=1$) and the strongly pinned Bardeen limit ($S=0$). Assumes uniform interface-state density across the gap and an electron-transparent atomic interfacial layer $\\delta \\approx 0.5\\text{ nm}$; $D_{it}$ is expressed in $\\text{cm}^{-2}\\cdot\\text{eV}^{-1}$.",
+     "meaning": "Interpolates between the ideal Schottky–Mott limit ($S=1$) and the strongly pinned Bardeen limit ($S=0$). Assumes uniform interface-state density across the gap and an electron-transparent atomic interfacial layer $\\delta \\approx 0.5\\text{ nm}$; $D_{it}$ is expressed in $\\text{cm}^{-2}\\cdot\\text{eV}^{-1}$. The displayed factor is $q$ for $D_{it}$ tabulated per eV. Use $q^2$ for $D_{it}$ per joule.",
      "vars": [
       [
        "S",
@@ -3635,6 +3705,16 @@ window.DevText.en = {
        "\\varepsilon_i",
        "Interfacial layer permittivity",
        "\\text{F}\\cdot\\text{cm}^{-1}"
+      ],
+      [
+       "E_g",
+       "Bandgap energy in J for the $E_g/q$ term",
+       "J"
+      ],
+      [
+       "q",
+       "Elementary charge",
+       "C"
       ]
      ]
     },
@@ -3697,7 +3777,7 @@ window.DevText.en = {
     "Substituting $x_m$ back into $U(x)$ gives the barrier reduction $q\\Delta\\phi_B = q\\mathcal{E}_m x_m + \\frac{q^2}{16\\pi\\varepsilon_s x_m} = 2q\\mathcal{E}_m x_m = q\\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$, hence $\\Delta\\phi_B = \\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$."
    ],
    "example": "(1) Pinning: Take n-Si ($E_g = 1.12\\text{ eV}$, $\\chi = 4.05\\text{ V}$, $\\phi_0 = 0.35\\text{ V}$) with $\\delta = 0.5\\text{ nm} = 5\\times 10^{-8}\\text{ cm}$, $\\varepsilon_i = \\varepsilon_0 = 8.854\\times 10^{-14}\\text{ F/cm}$, and $D_{it} = 5\\times 10^{13}\\text{ cm}^{-2}\\cdot\\text{eV}^{-1}$. Then $q\\delta D_{it}/\\varepsilon_i = (1.602\\times 10^{-19} \\times 5\\times 10^{-8} \\times 5\\times 10^{13})/(8.854\\times 10^{-14}) = 4.52$, yielding $S = 1/(1+4.52) = 0.181$. Whereas the ideal rule predicts $1.05\\text{ V}$ for Au ($\\phi_m = 5.10\\text{ V}$) and $0.23\\text{ V}$ for Al ($\\phi_m = 4.28\\text{ V}$)—a $0.82\\text{ V}$ spread—pinning compresses them to $\\phi_{Bn}(\\text{Au}) = 0.181(1.05) + 0.819(0.77) = 0.82\\text{ V}$ and $\\phi_{Bn}(\\text{Al}) = 0.181(0.23) + 0.819(0.77) = 0.67\\text{ V}$, a spread of only $0.15\\text{ V}$. (2) Image-force lowering: For $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$, $V_{bi} = 0.50\\text{ V}$, $V_R = 10\\text{ V}$, and $\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$, the peak field is $\\mathcal{E}_m = \\sqrt{\\frac{2 \\times 1.602\\times 10^{-19} \\times 10^{16} \\times 10.5}{1.036\\times 10^{-12}}} = 1.80\\times 10^5\\text{ V/cm}$. Thus $\\Delta\\phi_B = \\sqrt{\\frac{1.602\\times 10^{-19} \\times 1.80\\times 10^5}{4\\pi \\times 1.036\\times 10^{-12}}} = 0.0471\\text{ V}$ ($47.1\\text{ mV}$) at $x_m = \\Delta\\phi_B/(2\\mathcal{E}_m) = 1.31\\text{ nm}$. At $300\\text{ K}$, this $47.1\\text{ mV}$ drop multiplies reverse leakage by $\\exp(0.0471/0.02585) = 6.2\\times$.",
-   "numbers": "Pinning factor $S$: $\\approx 0.1\\text{–}0.2$ (Si), $\\approx 0.05\\text{–}0.1$ (GaAs), up to $0.6\\text{–}1.0$ (ionic wide-gap materials like ZnO, SiO$_2$); image-force lowering $\\Delta\\phi_B \\approx 10\\text{–}110\\text{ mV}$ for $\\mathcal{E}_m = 10^4\\text{–}10^6\\text{ V/cm}$, with $x_m \\approx 0.5\\text{–}5\\text{ nm}$.",
+   "numbers": "Pinning depends on interface-state density, interlayer thickness and permittivity. For the same modeled Si interlayer, $D_{it}=5\\times10^{13}$ and $3\\times10^{13}\\text{ cm}^{-2}\\text{eV}^{-1}$ give $S=0.181$ and $0.269$, respectively. In Si, image-force lowering is about 10–110 mV over $\\mathcal{E}_m=10^4$–$10^6\\text{ V/cm}$.",
    "history": "In 1947 John Bardeen proposed surface-state pinning to explain why Si and Ge point-contact rectifiers barely responded to changing metals—an insight that catalyzed the invention of the transistor later that year. Cowley and Sze (1965) formalized the interfacial-layer pinning model, while Heine (1965) and Tersoff (1984) established intrinsic MIGS theory; Schottky had predicted the image-force effect back in 1914 for vacuum emission before its application to solid-state junctions.",
    "applications": "In advanced CMOS and 2D-material transistors, engineers insert ultrathin dipole interlayers (e.g., $\\text{TiO}_2$) or van der Waals contacts to 'depin' the Fermi level and slash contact resistance; in high-voltage power Schottky diodes, guard rings and junction-barrier Schottky (JBS) structures shield the interface from high $\\mathcal{E}_m$ to suppress image-force leakage.",
    "misconceptions": [
@@ -3842,7 +3922,7 @@ window.DevText.en = {
     "Inserting $W_d = \\sqrt{\\frac{2\\varepsilon_s \\phi_{Bn}}{q N_D}}$ cancels $q$ and yields the dimensionless exponent $\\frac{2\\phi_{Bn}\\sqrt{m^*\\varepsilon_s}}{\\hbar\\sqrt{N_D}} = \\frac{q\\phi_{Bn}}{E_{00}}$, directly defining $E_{00} = \\frac{q\\hbar}{2}\\sqrt{\\frac{N_D}{m^*\\varepsilon_s}}$.",
     "Near $V = 0$, net tunneling current scales linearly with bias and transmission ($J \\propto T \\cdot V$), so $\\rho_c = (\\partial J/\\partial V)^{-1}_{V=0} \\propto T^{-1} \\propto \\exp(q\\phi_{Bn}/E_{00})$."
    ],
-   "example": "Compare low-doped and heavily doped contacts to $\\langle 100\\rangle$ n-Si at $T = 300\\text{ K}$ ($q\\phi_{Bn} = 0.65\\text{ eV}$, $\\varepsilon_r = 11.7$, tunneling mass $m^* = 0.19\\,m_0$). Using $E_{00} = 1.857\\times 10^{-11}\\sqrt{\\frac{N_D(\\text{cm}^{-3})}{(m^*/m_0)\\varepsilon_r}}\\text{ eV}$ with $\\sqrt{0.19 \\times 11.7} = 1.491$, we get $E_{00} = 1.245\\times 10^{-11}\\sqrt{N_D}\\text{ eV}$. (1) At $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$, $E_{00} = 1.25\\text{ meV} \\ll k_B T = 25.9\\text{ meV}$: pure thermionic emission over a $\\sim 240\\text{ nm}$ barrier (rectifying Schottky diode). (2) At $N_D = 1\\times 10^{20}\\text{ cm}^{-3}$, $E_{00} = 124.5\\text{ meV} \\approx 4.8\\,k_B T$, placing transport firmly in field emission. The depletion width collapses to $W_d = \\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times 0.65}{1.602\\times 10^{-19}\\times 10^{20}}} = 2.90\\text{ nm}$, giving $q\\phi_{Bn}/E_{00} = 0.65/0.1245 = 5.22$ and tunneling probability $T \\sim \\exp(-5.22) = 5.4\\times 10^{-3}$—nearly $9$ orders of magnitude above the thermionic factor $\\exp(-0.65/0.02585) = 1.2\\times 10^{-11}$. With a typical $\\rho_c \\approx 1\\times 10^{-7}\\ \\Omega\\cdot\\text{cm}^2$, a $1\\ \\mu\\text{m}\\times 1\\ \\mu\\text{m}$ ($10^{-8}\\text{ cm}^2$) contact has $R_c = 10\\ \\Omega$, whereas a scaled $50\\text{ nm}\\times 50\\text{ nm}$ ($2.5\\times 10^{-11}\\text{ cm}^2$) contact would suffer $R_c = 4\\text{ k}\\Omega$, illustrating why leading-edge CMOS targets $\\rho_c \\lesssim 10^{-9}\\ \\Omega\\cdot\\text{cm}^2$.",
+   "example": "Compare low-doped and heavily doped contacts to $\\langle 100\\rangle$ n-Si at $T = 300\\text{ K}$ ($q\\phi_{Bn} = 0.65\\text{ eV}$, $\\varepsilon_r = 11.7$, tunneling mass $m^* = 0.19\\,m_0$). Using $E_{00} = 1.857\\times 10^{-11}\\sqrt{\\frac{N_D(\\text{cm}^{-3})}{(m^*/m_0)\\varepsilon_r}}\\text{ eV}$ with $\\sqrt{0.19 \\times 11.7} = 1.491$, we get $E_{00} = 1.245\\times 10^{-11}\\sqrt{N_D}\\text{ eV}$. (1) At $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$, $E_{00} = 1.25\\text{ meV} \\ll k_B T = 25.9\\text{ meV}$: pure thermionic emission over a $\\sim 240\\text{ nm}$ barrier (rectifying Schottky diode). (2) At $N_D = 1\\times 10^{20}\\text{ cm}^{-3}$, $E_{00} = 124.5\\text{ meV} \\approx 4.8\\,k_B T$, placing transport firmly in field emission. Assuming a depletion drop of 0.65 V on the heavily doped side, the width falls to $W_d = \\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times 0.65}{1.602\\times 10^{-19}\\times 10^{20}}} = 2.90\\text{ nm}$, giving $q\\phi_{Bn}/E_{00} = 0.65/0.1245 = 5.22$ and field-emission scaling factor $\\sim \\exp(-5.22) = 5.4\\times 10^{-3}$—nearly $9$ orders of magnitude above the thermionic factor $\\exp(-0.65/0.02585) = 1.2\\times 10^{-11}$. With a typical $\\rho_c \\approx 1\\times 10^{-7}\\ \\Omega\\cdot\\text{cm}^2$, a $1\\ \\mu\\text{m}\\times 1\\ \\mu\\text{m}$ ($10^{-8}\\text{ cm}^2$) contact has $R_c = 10\\ \\Omega$, whereas a scaled $50\\text{ nm}\\times 50\\text{ nm}$ ($2.5\\times 10^{-11}\\text{ cm}^2$) contact would suffer $R_c = 4\\text{ k}\\Omega$, illustrating why leading-edge CMOS targets $\\rho_c \\lesssim 10^{-9}\\ \\Omega\\cdot\\text{cm}^2$.",
    "numbers": "Heavy contact doping $N_D, N_A \\sim 10^{19}\\text{–}3\\times 10^{20}\\text{ cm}^{-3}$; tunneling barrier width $W_d \\approx 1.5\\text{–}4\\text{ nm}$; conventional silicide $\\rho_c \\sim 10^{-7}\\text{–}10^{-6}\\ \\Omega\\cdot\\text{cm}^2$; advanced FinFET/GAAFET target $\\rho_c \\lesssim 10^{-9}\\ \\Omega\\cdot\\text{cm}^2$.",
    "history": "As planar integrated circuits emerged in the 1960s, forming reliable low-resistance contacts to both n- and p-type regions with a single metallization became critical. Padovani and Stratton (1966) and A. Y. C. Yu (1970) established the field- and thermionic-field-emission models of heavily doped contacts, underpinning the modern ion-implanted $n^+/p^+$ plus self-aligned silicide (salicide) process.",
    "applications": "Essential to virtually every semiconductor device—including source/drain silicide contacts in nanoscale CMOS, front-grid metallization on solar cells, electrodes on LEDs and diode lasers, and alloyed contacts on RF GaAs/GaN HEMTs.",
@@ -3984,7 +4064,7 @@ window.DevText.en = {
     "Combining this ratio with $V_{bi1} + V_{bi2} = V_{bi} - V_A$ yields $V_{bi1} = \\frac{\\varepsilon_2 N_2}{\\varepsilon_1 N_1 + \\varepsilon_2 N_2}(V_{bi} - V_A)$, and substituting back produces $x_1 = \\sqrt{\\frac{2\\varepsilon_1\\varepsilon_2 N_2 (V_{bi}-V_A)}{q N_1(\\varepsilon_1 N_1 + \\varepsilon_2 N_2)}}$."
    ],
    "example": "Analyze an abrupt Type-I $\\text{N-Al}_{0.3}\\text{Ga}_{0.7}\\text{As} / \\text{p-GaAs}$ heterojunction at $300\\text{ K}$. Material 1 (p-GaAs): $E_{g1} = 1.42\\text{ eV}$, $\\varepsilon_{r1} = 12.9$, $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$, $N_{V1} = 9.0\\times 10^{18}\\text{ cm}^{-3}$. Material 2 ($\\text{N-Al}_{0.3}\\text{Ga}_{0.7}\\text{As}$): $E_{g2} = 1.80\\text{ eV}$, $\\varepsilon_{r2} = 12.0$, $N_D = 5\\times 10^{16}\\text{ cm}^{-3}$, $N_{C2} = 7.0\\times 10^{17}\\text{ cm}^{-3}$. Using the experimental offsets $\\Delta E_C = 0.25\\text{ eV}$ and $\\Delta E_V = 0.13\\text{ eV}$ (noting Anderson's rule with $\\chi_1=4.07\\text{ V}, \\chi_2=3.74\\text{ V}$ would predict $\\Delta E_C = 0.33\\text{ eV}$): first find $E_{F1}-E_{V1} = 0.02585\\ln(90) = 0.116\\text{ eV}$ and $E_{C2}-E_{F2} = 0.02585\\ln(14) = 0.068\\text{ eV}$. Thus $qV_{bi} = 1.42 + 0.25 - 0.068 - 0.116 = 1.486\\text{ eV}$ ($V_{bi} \\approx 1.49\\text{ V}$). The voltage partition is $V_{bi1}/V_{bi2} = (12.0 \\times 5\\times 10^{16})/(12.9 \\times 1\\times 10^{17}) = 0.465$, so the lighter-doped AlGaAs drops $V_{bi2} = 1.486/1.465 = 1.01\\text{ V}$ and p-GaAs drops $V_{bi1} = 0.47\\text{ V}$. Zero-bias depletion widths are $x_2 = \\sqrt{\\frac{2\\times 12.0\\times 8.854\\times 10^{-14}\\times 1.014}{1.602\\times 10^{-19}\\times 5\\times 10^{16}}} = 164\\text{ nm}$ and $x_1 = (N_D/N_A)x_2 = 82\\text{ nm}$. In an HBT, that $0.13\\text{ eV}$ valence-band step suppresses unwanted hole back-injection by $\\exp(0.13/0.02585) \\approx 153\\times$.",
-   "numbers": "Typical offsets: $\\text{Al}_{0.3}\\text{Ga}_{0.7}\\text{As/GaAs}$ (Type I): $\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.13\\text{ eV}$; $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As/InP}$ (Type I): $\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.35\\text{ eV}$; $\\text{InAs/GaSb}$ (Type III): $E_V(\\text{GaSb}) - E_C(\\text{InAs}) \\approx 0.15\\text{ eV}$; epitaxial lattice mismatch typically kept $\\lesssim 1\\%$ for defect-free layers.",
+   "numbers": "Typical offsets: $\\text{Al}_{0.3}\\text{Ga}_{0.7}\\text{As/GaAs}$ (Type I): $\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.13\\text{ eV}$; $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As/InP}$ (Type I): $\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.35\\text{ eV}$; $\\text{InAs/GaSb}$ (Type III): $E_V(\\text{GaSb}) - E_C(\\text{InAs}) \\approx 0.15\\text{ eV}$; epitaxial lattice mismatch typically kept $\\lesssim 1\\%$ for defect-free layers. The AlGaAs/GaAs illustration assigns a 0.38 eV gap difference in an approximate 66:34 split. The lab assigns its 0.374 eV gap difference in a 62:38 split and gives 0.232/0.142 eV. The offsets depend on the parameterization.",
    "history": "Herbert Kroemer proposed the wide-gap emitter heterojunction transistor in 1957 and—independently with Zhores Alferov in 1963—conceived the double-heterostructure laser that enabled room-temperature continuous-wave lasing, earning both the 2000 Nobel Prize in Physics. R. L. Anderson's 1962 electron affinity rule provided the first analytical band-alignment framework and launched modern bandgap engineering.",
    "applications": "Heterojunctions power modern optoelectronics and RF electronics: quantum-well fiber-optic lasers, high-brightness InGaN LEDs, GaAs and GaN HEMTs for 5G base stations and radar, SiGe/InGaP HBTs in smartphone power amplifiers, and multi-junction solar cells.",
    "misconceptions": [
@@ -4018,13 +4098,13 @@ window.DevText.en = {
     {
      "q": "How does the valence-band offset $\\Delta E_V$ in a wide-gap-emitter Npn HBT boost emitter injection efficiency?",
      "options": [
-      "It adds an extra energy barrier specifically opposing hole back-injection from base to emitter without raising the electron forward-injection barrier",
+      "The valence-band offset suppresses base-to-emitter hole injection. Electron injection depends on the conduction-band lineup, and grading can ease a spike barrier.",
       "It forces the base doping to be extremely light",
       "It eliminates the collector–base depletion region",
       "It removes all energy barriers for both electrons and holes"
      ],
      "answer": 0,
-     "explain": "The wide-gap emitter creates a larger barrier for holes flowing back from the base than for electrons injected into the base, suppressing unwanted hole current by $\\exp(\\Delta E_V/k_B T)$ and allowing heavy base doping for low base resistance."
+     "explain": "A simple thermionic model gives a hole back-injection suppression factor $\\exp[-\\Delta E_V/(k_BT)]$. Assess any conduction-band spike separately."
     }
    ]
   },
@@ -4255,7 +4335,7 @@ window.DevText.en = {
     {
      "name": "Intrinsic Saturation Voltage",
      "tex": "V_{CE,\\text{sat}} = V_T \\ln\\!\\left[\\frac{\\beta_R + 1 + I_C/I_B}{\\beta_R\\left(1 - \\frac{I_C}{\\beta_F I_B}\\right)}\\right]",
-     "meaning": "Intrinsic $V_{CE}$ in saturation derived from the 1D low-injection Ebers–Moll model (valid for $I_C/I_B < \\beta_F$); terminal $V_{CE,\\text{sat}}$ adds parasitic series resistance drops $I_C r_C + I_E r_E$.",
+     "meaning": "Low-injection Ebers–Moll saturation approximation. Both junctions must be sufficiently forward biased that their exponential terms are much larger than one, with forced gain $I_C/I_B<\\beta_F$. The terminal voltage also includes series drops $I_Cr_C+I_Er_E$.",
      "vars": [
       [
        "V_{CE,\\text{sat}}",
@@ -4484,7 +4564,7 @@ window.DevText.en = {
     "Inserting the quasi-equilibrium pn-product boundaries $p(0)n(0)=n_i^2 e^{V_{BE}/V_T}$ and $p(W_B)n(W_B)=n_i^2 e^{V_{BC}/V_T}$ gives $I_{CT} = \\frac{q A n_i^2}{\\int_0^{W_B}[p(x)/D_n(x)]\\,dx}(e^{V_{BE}/V_T}-e^{V_{BC}/V_T})$, directly proving reciprocity $\\alpha_F I_{ES}=\\alpha_R I_{CS}=I_S$ and the Moll–Ross relation.",
     "Substituting $I_{CS}=I_S(1+1/\\beta_R)$ and $I_{ES}=I_S(1+1/\\beta_F)$ yields the transport equations, which at $V_{BC}=0$ reduce to the ideal Gummel lines $I_C=I_S e^{V_{BE}/V_T}$ and $I_B=(I_S/\\beta_F)e^{V_{BE}/V_T}$."
    ],
-   "example": "A Si NPN BJT measured at 300 K ($V_T=25.85\\,\\text{mV}$) in a forward Gummel sweep ($V_{BC}=0$) gives $I_C=120\\,\\mu\\text{A}$ and $I_B=1.00\\,\\mu\\text{A}$ at $V_{BE}=0.600\\,\\text{V}$ (ideal region). A reverse measurement ($V_{BC}=0.600\\,\\text{V}$, $V_{BE}=0$) gives $|I_E|=120\\,\\mu\\text{A}$ and $I_B=60.0\\,\\mu\\text{A}$. Extracting Ebers–Moll parameters: (1) $\\beta_F=120/1.00=120$ ($\\alpha_F=120/121=0.9917$); (2) $\\beta_R=120/60.0=2.0$ ($\\alpha_R=2/3=0.6667$); (3) since $\\exp(0.600/0.02585)=1.203\\times 10^{10}$, $I_S = 1.20\\times 10^{-4}/(1.203\\times 10^{10}) = 9.97\\times 10^{-15}\\,\\text{A}\\approx 10.0\\,\\text{fA}$, yielding $I_{ES}=I_S/\\alpha_F=10.1\\,\\text{fA}$ and $I_{CS}=I_S/\\alpha_R=15.0\\,\\text{fA}$. (4) Extrapolating ideally to $V_{BE}=0.720\\,\\text{V}$ ($+0.120\\,\\text{V}$) predicts $I_C = 120\\,\\mu\\text{A}\\times\\exp(0.120/0.02585) = 120\\,\\mu\\text{A}\\times 103.8 = 12.5\\,\\text{mA}$; any measured shortfall at $0.720\\,\\text{V}$ quantifies parasitic series resistance ($R_E, R_B$) and high-injection roll-off.",
+   "example": "A Si NPN BJT measured at 300 K ($V_T=25.85\\,\\text{mV}$) in a forward Gummel sweep ($V_{BC}=0$) gives $I_C=120\\,\\mu\\text{A}$ and $I_B=1.00\\,\\mu\\text{A}$ at $V_{BE}=0.600\\,\\text{V}$ (ideal region). A reverse measurement ($V_{BC}=0.600\\,\\text{V}$, $V_{BE}=0$) gives $|I_E|=120\\,\\mu\\text{A}$ and $I_B=60.0\\,\\mu\\text{A}$. Extracting Ebers–Moll parameters: (1) $\\beta_F=120/1.00=120$ ($\\alpha_F=120/121=0.9917$); (2) $\\beta_R=120/60.0=2.0$ ($\\alpha_R=2/3=0.6667$); (3) since $\\exp(0.600/0.02585)=1.203\\times 10^{10}$, $I_S = 1.20\\times 10^{-4}/(1.203\\times 10^{10}) = 9.97\\times 10^{-15}\\,\\text{A}\\approx 10.0\\,\\text{fA}$, yielding $I_{ES}=I_S/\\alpha_F=10.1\\,\\text{fA}$ and $I_{CS}=I_S/\\alpha_R=15.0\\,\\text{fA}$. (4) Extrapolating ideally to $V_{BE}=0.720\\,\\text{V}$ ($+0.120\\,\\text{V}$) predicts $I_C = 120\\,\\mu\\text{A}\\times\\exp(0.120/0.02585) = 120\\,\\mu\\text{A}\\times 103.8 = 12.5\\,\\text{mA}$. A measured shortfall indicates departure from the ideal model. Separating series resistance and high-injection effects requires additional bias and current data and a fitted model.",
    "numbers": "Typical microelectronic Si BJT (300 K): $I_S \\sim 10^{-17}\\text{–}10^{-13}\\,\\text{A}$ (scales with emitter area), base Gummel number $G_B\\sim 10^{12}\\text{–}10^{13}\\,\\text{cm}^{-2}$, ideal Gummel slope $59.5\\,\\text{mV/dec}$ (300 K), SCR recombination slope $n_E\\approx 1.5\\text{–}2.0$.",
    "history": "In December 1954, J. J. Ebers and J. L. Moll at Bell Labs published their landmark large-signal coupled-diode model in Proc. IRE, followed by Moll and Ross's 1956 generalization to graded bases. In 1970, H. K. Gummel and H. C. Poon (also at Bell Labs) formulated the integral charge-control model based on total base majority charge $Q_B$, incorporating Early effect, high-level injection, and SCR recombination to form the backbone of modern SPICE BJT models.",
    "applications": "Ebers–Moll and Gummel–Poon formulations power virtually all circuit simulators (SPICE, Spectre), while Gummel plots are a universal wafer-level diagnostic in semiconductor fabs for extracting $I_S$, $\\beta_F$, recombination currents, knee currents, and parasitic resistances.",
@@ -4535,8 +4615,8 @@ window.DevText.en = {
    "principle": [
     "An ideal BJT in forward-active mode delivers a collector current $I_C$ independent of $V_{CE}$, producing flat horizontal output curves. In a real device, increasing $V_{CE}$ increases the collector–base reverse bias $V_{CB}=V_{CE}-V_{BE}$, expanding the CB depletion region $W_{\\text{dep},C} \\propto \\sqrt{V_{bi,C}+V_{CB}}$. Because depletion widens into both sides of the junction, its penetration $x_{pC}$ into the base grows and shrinks the effective neutral base width $W_B(V_{CB})=W_{B,\\text{met}}-x_{pE}-x_{pC}(V_{CB})$—the **base-width modulation** first analyzed by J. M. Early in 1952.",
     "Dragging the $V_{CE}$ slider rightward in the interactive animation shifts the CB depletion boundary left into the base, shrinking the base of the minority-electron concentration triangle and steepening its slope. Because $I_C \\propto 1/W_B$, $I_C$ climbs with $V_{CE}$ at fixed $V_{BE}$; the same upward tilt appears on constant-$I_B$ curves because $I_B$ in modern Si BJTs is dominated by emitter hole back-injection (insensitive to $W_B$, so fixed $I_B$ holds $V_{BE}$ nearly fixed, while reduced base recombination slightly boosts $\\beta_F$ as well).",
-    "Extrapolating the active-region tangents backward intersects the negative $V_{CE}$ axis near a common point $-V_A$, defining the **Early voltage** $V_A>0$. Under the depletion approximation for modest modulation ($V_{CE}\\ll V_A$), $I_C \\approx I_S e^{V_{BE}/V_T}(1+V_{CE}/V_A)$, yielding small-signal output resistance $r_o = (\\partial I_C/\\partial V_{CE})^{-1} \\approx V_A/I_C$. Physically, $V_A = Q_B'/C_{jC}'$—the neutral base charge per unit area divided by the CB depletion capacitance per unit area—showing immediately that $V_A$ increases with larger base dose ($N_B W_B$) or lighter collector doping ($N_C$, which shifts depletion into the collector instead of the base).",
-    "Base-width modulation sets a classic BJT design trade-off: raising $N_B W_B$ boosts $V_A$ and single-transistor intrinsic gain $g_m r_o = V_A/V_T$, but lowers $\\beta_F$ and lengthens base transit time (reducing $f_T$), making the $\\beta_F V_A$ product a standard figure of merit. At extreme $V_{CE}$, $W_B(V_{CB})$ can collapse to zero so the CB and EB depletion layers touch—**base punch-through**—causing an uncontrolled current surge."
+    "Extrapolating the active-region tangent to zero current gives a negative voltage intercept $-V_A$. The local slope scale is $V_{A,\\text{local}}=I_Cr_o=V_A+V_{CE}$. A uniform-base approximation gives $V_{A,\\text{local}}\\approx Q_B'/C_{jC}'$. Higher base dose or lighter collector doping generally increases this scale.",
+    "Base-width modulation sets a classic BJT design trade-off: raising $N_B W_B$ boosts $V_{A,\\text{local}}$ and single-transistor intrinsic gain $g_m r_o = V_{A,\\text{local}}/V_T$, but lowers $\\beta_F$ and lengthens base transit time (reducing $f_T$), making the $\\beta_F V_{A,\\text{local}}$ product a standard figure of merit. At extreme $V_{CE}$, $W_B(V_{CB})$ can collapse to zero so the CB and EB depletion layers touch—**base punch-through**—causing an uncontrolled current surge."
    ],
    "equations": [
     {
@@ -4578,7 +4658,7 @@ window.DevText.en = {
      "vars": [
       [
        "V_A",
-       "Early voltage (positive parameter)",
+       "Magnitude of the linear extrapolation to zero current at $-V_A$",
        "V"
       ],
       [
@@ -4589,9 +4669,9 @@ window.DevText.en = {
      ]
     },
     {
-     "name": "Charge–Capacitance Expression for $V_A$",
-     "tex": "V_A = -\\frac{W_B}{\\partial W_B / \\partial V_{CB}} = \\frac{q N_B W_B}{C_{jC}'} = \\frac{Q_B'}{C_{jC}'}",
-     "meaning": "Relates $V_A$ directly to neutral base charge per unit area $Q_B'$ divided by CB junction capacitance per unit area $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C}$; generalizes to any 1D base profile.",
+     "name": "Local Early-voltage scale",
+     "tex": "V_{A,\\text{local}}=I_Cr_o=-\\frac{W_B}{\\partial W_B/\\partial V_{CB}}\\approx\\frac{qN_BW_B}{C_{jC}'}=\\frac{Q_B'}{C_{jC}'}",
+     "meaning": "At fixed $V_{BE}$ with $I_C\\propto1/W_B$, the left-hand side gives the local slope scale. The charge-to-capacitance estimate applies to a uniformly doped base.",
      "vars": [
       [
        "Q_B'",
@@ -4602,13 +4682,18 @@ window.DevText.en = {
        "C_{jC}'",
        "CB depletion capacitance per unit area",
        "\\text{F/cm}^2"
+      ],
+      [
+       "V_{A,\\text{local}}",
+       "Product of operating-point collector current and small-signal output resistance",
+       "V"
       ]
      ]
     },
     {
      "name": "Output Resistance & Intrinsic Voltage Gain",
-     "tex": "r_o = \\left(\\frac{\\partial I_C}{\\partial V_{CE}}\\right)^{-1} = \\frac{V_A + V_{CE}}{I_C} \\approx \\frac{V_A}{I_C}, \\quad g_m r_o \\approx \\frac{V_A}{V_T}",
-     "meaning": "Small-signal output resistance $r_o$ and unloaded single-stage voltage gain limit $g_m r_o$, showing that intrinsic gain is set primarily by $V_A$ and temperature.",
+     "tex": "r_o=\\left(\\frac{\\partial I_C}{\\partial V_{CE}}\\right)^{-1}=\\frac{V_{A,\\text{local}}}{I_C},\\qquad V_A=V_{A,\\text{local}}-V_{CE},\\qquad g_mr_o\\approx\\frac{V_{A,\\text{local}}}{V_T}",
+     "meaning": "The operating-point tangent meets the negative axis at $-V_A$. The two voltage scales nearly coincide for $V_{CE}\\ll V_A$. The gain expression uses $g_m\\approx I_C/V_T$.",
      "vars": [
       [
        "r_o",
@@ -4627,11 +4712,11 @@ window.DevText.en = {
     "Start with the forward-active diffusion current $I_C = \\frac{q A D_{nB} n_i^2}{N_B W_B(V_{CB})} e^{V_{BE}/V_T}$ and differentiate with respect to $V_{CB}$ (approximately $V_{CE}$) at fixed $V_{BE}$.",
     "This yields the fractional sensitivity $\\frac{1}{I_C}\\frac{\\partial I_C}{\\partial V_{CB}} = -\\frac{1}{W_B}\\frac{\\partial W_B}{\\partial V_{CB}}$.",
     "By charge conservation across the CB depletion boundary, uncovering a slice $-dW_B$ of base acceptors equals the incremental depletion charge $dQ_{\\text{dep}}' = q N_B (-dW_B) = C_{jC}' dV_{CB}$, giving $-\\frac{\\partial W_B}{\\partial V_{CB}} = \\frac{C_{jC}'}{q N_B}$.",
-    "Defining $\\frac{1}{V_A} \\equiv \\frac{1}{I_C}\\frac{\\partial I_C}{\\partial V_{CB}}$ immediately gives $V_A = \\frac{q N_B W_B}{C_{jC}'} = \\frac{Q_B'}{C_{jC}'}$.",
-    "A first-order expansion around the operating point yields $I_C \\approx I_{C0}(1 + V_{CE}/V_A)$, whose reciprocal slope is $r_o = (V_A + V_{CE})/I_C \\approx V_A/I_C$.",
-    "Multiplying by transconductance $g_m = I_C/V_T$ produces the bias-independent intrinsic gain $g_m r_o \\approx V_A/V_T$."
+    "Inverting the fractional slope gives the local scale $V_{A,\\text{local}}=Q_B'/C_{jC}'$.",
+    "The tangent slope is $I_C/V_{A,\\text{local}}$, so $r_o=V_{A,\\text{local}}/I_C$. Extrapolating to zero current requires moving left from the operating $V_{CE}$ by $V_{A,\\text{local}}$.",
+    "Multiplying by $g_m\\approx I_C/V_T$ gives the operating-point intrinsic gain $g_mr_o\\approx V_{A,\\text{local}}/V_T$."
    ],
-   "example": "A uniformly doped Si NPN BJT at 300 K ($\\varepsilon_s=1.036\\times 10^{-12}\\,\\text{F/cm}$, $n_i=1.0\\times 10^{10}\\,\\text{cm}^{-3}$, $V_T=25.85\\,\\text{mV}$) has $N_B=5.0\\times 10^{16}\\,\\text{cm}^{-3}$ and $N_C=2.0\\times 10^{15}\\,\\text{cm}^{-3}$. At $V_{CB}=5.0\\,\\text{V}$, the neutral base width is $W_B=0.40\\,\\mu\\text{m}=4.0\\times 10^{-5}\\,\\text{cm}$ and $I_C=1.0\\,\\text{mA}$. (1) Built-in potential: $V_{bi,C}=0.02585\\ln\\!\\left(\\frac{5\\times 10^{16}\\times 2\\times 10^{15}}{10^{20}}\\right)=0.714\\,\\text{V}$. (2) Total CB depletion width: $W_{\\text{dep},C}=\\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times (0.714+5.0)}{1.602\\times 10^{-19}}\\left(\\frac{1}{5\\times 10^{16}}+\\frac{1}{2\\times 10^{15}}\\right)} = \\sqrt{7.39\\times 10^7\\times 5.20\\times 10^{-16}} = 1.96\\,\\mu\\text{m}$, penetrating $x_{pC}=1.96\\times(2/52)=0.075\\,\\mu\\text{m}$ into the base. (3) Area capacitance: $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C}=5.29\\,\\text{nF/cm}^2$. (4) Base charge: $Q_B'=1.602\\times 10^{-19}\\times 5.0\\times 10^{16}\\times 4.0\\times 10^{-5}=3.20\\times 10^{-7}\\,\\text{C/cm}^2$. (5) Early voltage $V_A=Q_B'/C_{jC}'=60.6\\,\\text{V}$, output resistance $r_o\\approx 60.6\\,\\text{V}/1.0\\,\\text{mA}=60.6\\,\\text{k}\\Omega$, and intrinsic gain $g_m r_o=60.6/0.02585\\approx 2340$.",
+   "example": "A uniformly doped Si NPN BJT at 300 K ($\\varepsilon_s=1.036\\times 10^{-12}\\,\\text{F/cm}$, $n_i=1.0\\times 10^{10}\\,\\text{cm}^{-3}$, $V_T=25.85\\,\\text{mV}$) has $N_B=5.0\\times 10^{16}\\,\\text{cm}^{-3}$ and $N_C=2.0\\times 10^{15}\\,\\text{cm}^{-3}$. At $V_{CB}=5.0\\,\\text{V}$, the neutral base width is $W_B=0.40\\,\\mu\\text{m}=4.0\\times 10^{-5}\\,\\text{cm}$ and $I_C=1.0\\,\\text{mA}$. (1) Built-in potential: $V_{bi,C}=0.02585\\ln\\!\\left(\\frac{5\\times 10^{16}\\times 2\\times 10^{15}}{10^{20}}\\right)=0.714\\,\\text{V}$. (2) Total CB depletion width: $W_{\\text{dep},C}=\\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times (0.714+5.0)}{1.602\\times 10^{-19}}\\left(\\frac{1}{5\\times 10^{16}}+\\frac{1}{2\\times 10^{15}}\\right)} = \\sqrt{7.39\\times 10^7\\times 5.20\\times 10^{-16}} = 1.96\\,\\mu\\text{m}$, penetrating $x_{pC}=1.96\\times(2/52)=0.075\\,\\mu\\text{m}$ into the base. (3) Area capacitance: $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C}=5.29\\,\\text{nF/cm}^2$. (4) Base charge: $Q_B'=1.602\\times 10^{-19}\\times 5.0\\times 10^{16}\\times 4.0\\times 10^{-5}=3.20\\times 10^{-7}\\,\\text{C/cm}^2$. (5) local Early-voltage scale $V_{A,\\text{local}}=Q_B'/C_{jC}'=60.6\\,\\text{V}$, output resistance $r_o\\approx 60.6\\,\\text{V}/1.0\\,\\text{mA}=60.6\\,\\text{k}\\Omega$, and intrinsic gain $g_m r_o=60.6/0.02585\\approx 2340$. With $V_{BE}=0.70\\text{ V}$, $V_{CE}=5.70\\text{ V}$ and the extrapolated intercept magnitude is about $60.6-5.7=54.9\\text{ V}$.",
    "numbers": "Typical Si BJT Early voltages: $V_A\\sim 30\\text{–}150\\,\\text{V}$ ($>100\\,\\text{V}$ in precision analog NPNs, $15\\text{–}40\\,\\text{V}$ in ultrathin-base RF devices; graded-base SiGe HBTs achieve $V_A>100\\,\\text{V}$ alongside high $f_T$); intrinsic gain $g_m r_o\\sim 1000\\text{–}5000$.",
    "history": "In November 1952, James M. Early at Bell Labs published \"Effects of Space-Charge Layer Widening in Junction Transistors\" in Proc. IRE, explaining the finite output conductance and base feedback of real junction transistors. The insight also led him to invent the PNIP/NPIN intrinsic-collector transistor for higher speed and voltage handling.",
    "applications": "The Early effect limits current-mirror accuracy and single-stage open-loop voltage gain in analog ICs; designers routinely employ cascode stages to pin the lower transistor's $V_{CE}$ and suppress Early-effect errors.",
@@ -4642,7 +4727,7 @@ window.DevText.en = {
    ],
    "quiz": [
     {
-     "q": "In a uniformly doped silicon NPN BJT, if the collector doping $N_C$ is cut in half while all other parameters remain fixed, how does the Early voltage $V_A$ change?",
+     "q": "In a uniformly doped silicon NPN BJT, if the collector doping $N_C$ is cut in half while all other parameters remain fixed, how does the Early voltage $V_{A,\\text{local}}$ change?",
      "options": [
       "It increases",
       "It decreases",
@@ -4650,7 +4735,7 @@ window.DevText.en = {
       "It drops and turns negative"
      ],
      "answer": 0,
-     "explain": "Lowering $N_C$ widens the CB depletion layer primarily into the collector rather than the base, reducing $C_{jC}'$ and thus increasing $V_A = Q_B'/C_{jC}'$."
+     "explain": "Lowering $N_C$ widens the CB depletion layer primarily into the collector rather than the base, reducing $C_{jC}'$ and thus increasing $V_{A,\\text{local}} = Q_B'/C_{jC}'$."
     },
     {
      "q": "A BJT with $V_A=80\\,\\text{V}$ operates at $I_C=2.0\\,\\text{mA}$ and 300 K ($V_T\\approx 25.9\\,\\text{mV}$). What are its approximate $r_o \\approx V_A/I_C$ and intrinsic gain $g_m r_o$?",
@@ -4747,8 +4832,8 @@ window.DevText.en = {
     },
     {
      "name": "Webster High-Injection Scaling",
-     "tex": "n_B(0) \\approx n_i \\exp\\!\\left(\\frac{V_{BE}}{2 V_T}\\right), \\quad I_C \\propto \\exp\\!\\left(\\frac{V_{BE}}{2 V_T}\\right) \\;\\Rightarrow\\; \\beta_F \\propto \\frac{1}{I_C}",
-     "meaning": "When $n_B(0)\\gg N_B$, base neutrality forces $p_B\\approx n_B$, shifting the $I_C$ ideality factor toward 2 while hole back-injection still scales as $e^{V_{BE}/V_T}$, driving $\\beta_F \\propto 1/I_C$.",
+     "tex": "n_B(0)\\approx n_i e^{V_{BE}/(2V_T)},\\qquad I_C\\propto e^{V_{BE}/(2V_T)},\\quad I_B\\propto e^{V_{BE}/V_T}\\ \\Rightarrow\\ \\beta_F\\propto 1/I_C",
+     "meaning": "When $n_B(0)\\gg N_B$, base neutrality forces $p_B\\approx n_B$, shifting the $I_C$ ideality factor toward 2 while hole back-injection still scales as $e^{V_{BE}/V_T}$, driving $\\beta_F \\propto 1/I_C$. The base-current assumption applies if low-injection hole back-injection into the emitter dominates.",
      "vars": [
       [
        "n_B(0)",
@@ -4821,7 +4906,7 @@ window.DevText.en = {
      "explain": "Once mobile electron charge $n_C=J_C/(q v_{\\text{sat}})$ exceeds $N_C$ sufficiently ($J_C\\ge J_K$), the electric field at the metallurgical CB junction collapses to zero, letting holes spill into the collector to widen the effective base."
     },
     {
-     "q": "If you raise the collector–base reverse bias $V_{CB}$ or collector doping $N_C$ in the animation, what happens to the critical Kirk current density $J_K$?",
+     "q": "In the model, with collector thickness $W_C$ fixed, how does the critical current density $J_K$ change if you raise reverse bias $V_{CB}$ or doping $N_C$?",
      "options": [
       "It increases, delaying Kirk onset",
       "It decreases, triggering Kirk onset earlier",
@@ -4856,8 +4941,8 @@ window.DevText.en = {
    "equations": [
     {
      "name": "Cutoff Frequency in Hybrid-Pi Model",
-     "tex": "f_T = \\beta_0 f_\\beta = \\frac{g_m}{2\\pi (C_\\pi + C_\\mu)} = \\frac{1}{2\\pi \\tau_{ec}}",
-     "meaning": "Relates the short-circuit unity current-gain frequency $f_T$ to low-frequency gain $\\beta_0$, $-3\\text{ dB}$ bandwidth $f_\\beta$, transconductance $g_m$, and total delay $\\tau_{ec}$; valid in forward-active low-level injection under the quasi-static hybrid-$\\pi$ model well below the right-half-plane zero $g_m / (2\\pi C_\\mu)$.",
+     "tex": "f_T=f_\\beta\\sqrt{\\beta_0^2-1}\\approx\\beta_0 f_\\beta\\approx\\frac{g_m}{2\\pi(C_\\pi+C_\\mu)}=\\frac{1}{2\\pi\\tau_{ec}}",
+     "meaning": "The first equality is for one-pole current gain with $\\beta_0>1$. High gain gives $f_T\\approx\\beta_0f_\\beta$. The capacitance form is a quasi-static small-signal approximation in forward-active low injection that neglects the right-half-plane zero.",
      "vars": [
       [
        "f_T",
@@ -5199,7 +5284,7 @@ window.DevText.en = {
     "Solving with the collector-edge boundary condition $n(1) = 0$ yields $n(u) = \\frac{A}{\\zeta}\\left[1 - e^{-\\zeta(1-u)}\\right]$. Evaluating at $u = 0$ gives $J_n = \\frac{q D_{n,\\text{SiGe}} n_B(0)}{W_B} \\frac{\\zeta}{1 - e^{-\\zeta}}$, which divided by the uniform Si expression yields the gain-enhancement ratio.",
     "Integrating stored minority charge gives $\\tau_{b,\\text{SiGe}} = \\frac{q W_B \\int_0^1 n(u)\\,du}{J_n} = \\frac{W_B^2}{D_{n,\\text{SiGe}} \\zeta}\\left[1 - \\frac{1 - e^{-\\zeta}}{\\zeta}\\right]$. Dividing by $\\tau_{b,\\text{Si}} = \\frac{W_B^2}{2 D_{n,\\text{Si}}}$ produces the transit-time reduction formula."
    ],
-   "example": "At $T = 300\\text{ K}$ ($k_B T = 25.85\\text{ meV}$), design a trapezoidal-Ge SiGe HBT with neutral base width $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$, ramping Ge linearly from $x(0) = 0.08$ ($8\\%$) at the E-B edge to $x(W_B) = 0.22$ ($22\\%$) at the B-C edge, taking $\\tilde{\\gamma}\\tilde{\\eta} \\approx 1$ and $D_n = 10\\text{ cm}^2/\\text{s}$ for a first-order estimate. (1) Bandgap offsets: $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$, and $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$. (2) Dimensionless factors: $\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$ ($e^{2.321} \\approx 10.19$), and $\\zeta = 105 / 25.85 \\approx 4.062$ ($e^{-\\zeta} \\approx 0.0172$). (3) Gain enhancement: $\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1\\times$—so even after raising $N_B$ by $5\\times$ to slash $R_B$, $\\beta$ remains $\\approx 8.4\\times$ higher than an equivalent Si BJT. (4) Base drift field and transit time: $\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$; compared with the uniform Si base $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$, the reduction factor is $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$, cutting $\\tau_{b,\\text{SiGe}}$ to $\\approx 0.30\\text{ ps}$ (a $2.7\\times$ speedup).",
+   "example": "At $T = 300\\text{ K}$ ($k_B T = 25.85\\text{ meV}$), design a trapezoidal-Ge SiGe HBT with neutral base width $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$, ramping Ge linearly from $x(0) = 0.08$ ($8\\%$) at the E-B edge to $x(W_B) = 0.22$ ($22\\%$) at the B-C edge, taking $\\tilde{\\gamma} \\approx 1,\\quad \\tilde{\\eta} \\approx 1$ and $D_n = 10\\text{ cm}^2/\\text{s}$ for a first-order estimate. (1) Bandgap offsets: $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$, and $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$. (2) Dimensionless factors: $\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$ ($e^{2.321} \\approx 10.19$), and $\\zeta = 105 / 25.85 \\approx 4.062$ ($e^{-\\zeta} \\approx 0.0172$). (3) Gain enhancement: $\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1\\times$—so even after raising $N_B$ by $5\\times$ to slash $R_B$, $\\beta$ remains $\\approx 8.4\\times$ higher than an equivalent Si BJT. (4) Base drift field and transit time: $\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$; compared with the uniform Si base $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$, the reduction factor is $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$, cutting $\\tau_{b,\\text{SiGe}}$ to $\\approx 0.30\\text{ ps}$ (a $2.7\\times$ speedup).",
    "numbers": "Production SiGe BiCMOS HBTs: $W_B \\approx 15\\text{–}40\\text{ nm}$, $N_B \\sim 10^{19}\\text{ cm}^{-3}$, $f_T / f_{\\max} \\approx 250\\text{–}450\\text{ GHz} / 350\\text{–}700\\text{ GHz}$; InP/InGaAs DHBTs: $f_T \\approx 400\\text{–}600\\text{ GHz}$, $f_{\\max} > 1\\text{ THz}$, $BV_{CEO} \\approx 3\\text{–}6\\text{ V}$; GaAs/InGaP PA HBTs: $BV_{CEO} \\approx 12\\text{–}20\\text{ V}$.",
    "history": "After W. Shockley patented the wide-gap emitter concept in 1951, Herbert Kroemer formulated the full HBT and drift-base theory in 1957 (earning a share of the 2000 Nobel Prize in Physics alongside Zhores Alferov). Practical devices waited until MBE and MOCVD epitaxy matured in the 1970s–1980s for AlGaAs/GaAs, followed by IBM's 1987 demonstration of the SiGe HBT that brought heterojunction speed into mainstream Si BiCMOS manufacturing.",
    "applications": "GaAs/InGaP HBTs dominate smartphone RF power amplifiers (PAs); SiGe BiCMOS HBTs power 77 GHz automotive radar, 5G/6G millimeter-wave front-ends, and high-speed optical transceivers; InP DHBTs enable THz imaging, radio astronomy, and ultra-high-bandwidth test instrumentation.",
@@ -5214,12 +5299,12 @@ window.DevText.en = {
      "q": "How do HBT designers primarily exploit the exponential emitter-injection-efficiency margin provided by $\\Delta E_g$?",
      "options": [
       "By pushing emitter doping to $10^{21}\\text{ cm}^{-3}$ to obtain $\\beta > 10^5$",
-      "By heavily doping the base ($N_B \\gg N_E$) and thinning $W_B$ to slash $R_B$ and boost $f_{\\max}$, $f_T$, and Early voltage $V_A$",
+      "It permits higher base doping and a thinner base, lowering $R_B$ and transit time while retaining useful current gain.",
       "By thickening the base to increase minority-carrier charge storage",
       "By removing collector-base reverse bias so the transistor runs in saturation"
      ],
      "answer": 1,
-     "explain": "Rather than chasing extreme $\\beta$, HBT design invests the $\\exp(\\Delta E_g / k_B T)$ headroom in inverted doping ($N_B \\gg N_E$) and ultra-thin bases—slashing $R_B$, preventing punchthrough, and maximizing $f_T$, $f_{\\max}$, and $V_A$."
+     "explain": "The gap difference suppresses hole back-injection and provides extra gain margin. The best emitter-to-base doping ratio depends on the design."
     },
     {
      "q": "In a trapezoidal-Ge SiGe HBT, what are the distinct roles of the emitter-edge Ge fraction $x(0)$ and the Ge grade $\\Delta x = x(W_B) - x(0)$ across the base?",
@@ -5337,8 +5422,8 @@ window.DevText.en = {
     },
     {
      "name": "Ideal MOS Voltage Partition",
-     "tex": "V_G = V_{\\text{ox}} + \\psi_s = -\\frac{Q_s}{C_{\\text{ox}}} + \\psi_s",
-     "meaning": "Follows from Gauss's law and potential superposition: applied gate bias splits between the oxide voltage drop $V_{\\text{ox}}$ and semiconductor surface potential $\\psi_s$, assuming an ideal MOS ($V_{FB}=0$) with zero gate leakage.",
+     "tex": "V_G=V_{FB}+\\psi_s+V_{\\text{ox}}=V_{FB}+\\psi_s-\\frac{Q_s}{C_{\\text{ox}}}",
+     "meaning": "The bias relative to flat band divides between surface potential and oxide drop. This assumes a fixed $V_{FB}$ and negligible gate leakage.",
      "vars": [
       [
        "V_G",
@@ -5359,6 +5444,16 @@ window.DevText.en = {
        "C_{\\text{ox}}",
        "oxide capacitance per unit area",
        "F/cm^2"
+      ],
+      [
+       "V_{FB}",
+       "Flat-band voltage",
+       "V"
+      ],
+      [
+       "\\psi_s",
+       "Semiconductor surface potential relative to the bulk",
+       "V"
       ]
      ]
     }
@@ -5599,7 +5694,7 @@ window.DevText.en = {
     {
      "name": "Flat-Band Voltage",
      "tex": "V_{FB} = \\phi_{MS} - \\frac{Q_f}{C_{\\text{ox}}}, \\quad \\phi_{MS} = \\Phi_M - \\left(\\chi_{\\text{Si}} + \\frac{E_g}{2q} + \\phi_F\\right)",
-     "meaning": "Gate bias that flattens the semiconductor bands ($\\psi_s = 0$); the second expression applies to p-type Si assuming oxide charge is located at the interface and interface traps are negligible.",
+     "meaning": "Gate bias that flattens the semiconductor bands ($\\psi_s = 0$); the second expression applies to p-type Si assuming oxide charge is located at the interface and interface traps are negligible. This uses the midgap approximation $E_i\\approx(E_c+E_v)/2$. To retain the intrinsic-level offset, use $(E_c-E_i)/q$ in place of $E_g/(2q)$.",
      "vars": [
       [
        "V_{FB}",
@@ -5624,12 +5719,22 @@ window.DevText.en = {
       [
        "E_g",
        "silicon bandgap (1.12 eV)",
-       "eV"
+       "J"
       ],
       [
        "Q_f",
        "fixed oxide charge per unit area",
        "C/cm^2"
+      ],
+      [
+       "q",
+       "Elementary charge",
+       "C"
+      ],
+      [
+       "E_c-E_i",
+       "Conduction-band edge minus intrinsic level for use beyond the midgap approximation",
+       "J"
       ]
      ]
     },
@@ -5686,7 +5791,7 @@ window.DevText.en = {
     "Plugging $\\psi_s = 2\\phi_F$ and $Q_s = Q_{d,\\max}$ into the voltage balance yields $V_{th0} = V_{FB} + 2\\phi_F + \\frac{\\sqrt{2\\varepsilon_{\\text{Si}} q N_A (2\\phi_F)}}{C_{\\text{ox}}}$.",
     "Under reverse body bias $V_{SB} > 0$, the electron quasi-Fermi level shifts down by $qV_{SB}$ relative to the hole quasi-Fermi level, raising the depletion-layer potential to $2\\phi_F + V_{SB}$ and increasing $|Q_d|$ to $\\sqrt{2\\varepsilon_{\\text{Si}} q N_A (2\\phi_F + V_{SB})}$; subtracting the $V_{SB}=0$ value gives $\\Delta V_{th} = \\gamma(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F})$."
    ],
-   "example": "Find $V_{th}$ at $T = 300\\text{ K}$ for an $n^+$-polysilicon-gate ($\\Phi_M \\approx \\chi_{\\text{Si}} = 4.05\\text{ V}$) n-MOSFET with $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$, $t_{\\text{ox}} = 10\\text{ nm}$ ($C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$), and $Q_f/q = +1.0 \\times 10^{11}\\text{ cm}^{-2}$. First, $\\phi_F = 0.02585 \\times \\ln(10^{17}/10^{10}) = 0.417\\text{ V}$, so $2\\phi_F = 0.833\\text{ V}$. Second, $\\phi_{MS} = -E_g/(2q) - \\phi_F = -0.560 - 0.417 = -0.977\\text{ V}$ and $-Q_f/C_{\\text{ox}} = -1.602 \\times 10^{-8}/(3.45 \\times 10^{-7}) = -0.046\\text{ V}$, giving $V_{FB} = -1.023\\text{ V}$. Third, $|Q_{d,\\max}| = \\sqrt{2 \\times 1.036 \\times 10^{-12} \\times 1.602 \\times 10^{-19} \\times 10^{17} \\times 0.833} = 1.66 \\times 10^{-7}\\text{ C/cm}^2$, so $|Q_{d,\\max}|/C_{\\text{ox}} = 0.482\\text{ V}$. Hence $V_{th0} = -1.023 + 0.833 + 0.482 = +0.292\\text{ V}$. With $V_{SB} = 1.0\\text{ V}$, $\\gamma = \\sqrt{2\\varepsilon_{\\text{Si}} q N_A}/C_{\\text{ox}} = 0.528\\text{ V}^{1/2}$, yielding $\\Delta V_{th} = 0.528(\\sqrt{1.833} - \\sqrt{0.833}) = +0.233\\text{ V}$ and $V_{th} = 0.525\\text{ V}$.",
+   "example": "Find $V_{th}$ at $T = 300\\text{ K}$ for an $n^+$-polysilicon-gate ($\\Phi_M \\approx \\chi_{\\text{Si}} = 4.05\\text{ V}$) n-MOSFET with $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$, $t_{\\text{ox}} = 10\\text{ nm}$ ($C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$), and $Q_f/q = +1.0 \\times 10^{11}\\text{ cm}^{-2}$. First, $\\phi_F = 0.02585 \\times \\ln(10^{17}/10^{10}) = 0.417\\text{ V}$, so $2\\phi_F = 0.833\\text{ V}$. Second, $\\phi_{MS} = -E_g/(2q) - \\phi_F = -0.560 - 0.417 = -0.977\\text{ V}$ and $-Q_f/C_{\\text{ox}} = -1.602 \\times 10^{-8}/(3.45 \\times 10^{-7}) = -0.046\\text{ V}$, giving $V_{FB} = -1.023\\text{ V}$. Third, $|Q_{d,\\max}| = \\sqrt{2 \\times 1.036 \\times 10^{-12} \\times 1.602 \\times 10^{-19} \\times 10^{17} \\times 0.833} = 1.66 \\times 10^{-7}\\text{ C/cm}^2$, so $|Q_{d,\\max}|/C_{\\text{ox}} = 0.482\\text{ V}$. Hence $V_{th0} = -1.023 + 0.833 + 0.482 = +0.292\\text{ V}$. With $V_{SB} = 1.0\\text{ V}$, $\\gamma = \\sqrt{2\\varepsilon_{\\text{Si}} q N_A}/C_{\\text{ox}} = 0.528\\text{ V}^{1/2}$, yielding $\\Delta V_{th} = 0.528(\\sqrt{1.833} - \\sqrt{0.833}) = +0.233\\text{ V}$ and $V_{th} = 0.525\\text{ V}$. The calculation uses the midgap approximation for the intrinsic level.",
    "numbers": "Modern logic CMOS: $|V_{th}| \\approx 0.25\\text{–}0.45\\text{ V}$ ($0.5\\text{–}0.7\\text{ V}$ for low-leakage cells); power MOSFETs: $2\\text{–}4\\text{ V}$; typical body-effect coefficient $\\gamma \\approx 0.3\\text{–}0.6\\text{ V}^{1/2}$; temperature coefficient $dV_{th}/dT \\approx -1\\text{ to }-3\\text{ mV/K}$.",
    "history": "After Kahng and Atalla's 1960 MOSFET, unstable threshold voltages plagued early devices. Between 1964 and 1967, A. S. Grove, B. E. Deal, E. H. Snow, and C. T. Sah at Fairchild established the analytic theory linking $\\phi_{MS}$ and oxide charges to $V_{FB}$ and $V_{th}$ and pinpointed mobile sodium ions ($\\text{Na}^+$) as the drift culprit; ion implantation in the 1970s then unlocked millivolt-level $V_{th}$ tailoring.",
    "applications": "Threshold voltage is the primary speed-versus-leakage tuning knob in CMOS circuit design (multi-$V_{th}$ standard-cell libraries, adaptive body biasing) and a core reliability metric for monitoring bias-temperature instability.",
@@ -5801,7 +5906,7 @@ window.DevText.en = {
     },
     {
      "name": "Saturation Transconductance",
-     "tex": "g_m = \\left.\\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}}\\right|_{V_{DS}} = \\mu_n C_{\\text{ox}} \\frac{W}{L} (V_{GS} - V_{th}) = \\sqrt{2 \\mu_n C_{\\text{ox}} \\frac{W}{L} I_{D,\\text{sat}}}",
+     "tex": "g_m\\big|_{\\lambda=0}=\\left.\\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}}\\right|_{V_{DS},\\,\\lambda=0}=\\mu_n C_{\\text{ox}}\\frac WL(V_{GS}-V_{th})=\\sqrt{2\\mu_n C_{\\text{ox}}\\frac WL I_{D,\\text{sat}}}",
      "meaning": "Small-signal gate-to-drain amplification gain (neglecting $\\lambda$); in short-channel velocity-saturated devices, $I_{D,\\text{sat}}$ becomes roughly linear in overdrive and $g_m$ approaches a constant.",
      "vars": [
       [
@@ -5938,7 +6043,7 @@ window.DevText.en = {
     "Thus $\\Delta\\psi_s \\approx \\Delta V_{GS}/n$ over weak inversion, giving $I_D \\propto \\exp\\left(\\frac{qV_{GS}}{n k_B T}\\right)[1 - e^{-qV_{DS}/(k_B T)}]$.",
     "Taking the inverse derivative of $\\log_{10} I_D$ yields $SS = \\ln 10 \\cdot \\frac{n k_B T}{q}$; at 300 K, $(k_B T/q)\\ln 10 = 0.02585 \\times 2.3026 = 59.5\\text{ mV/dec}$."
    ],
-   "example": "Take a planar Si n-MOSFET at $T = 300\\text{ K}$ with $t_{\\text{ox}} = 10\\text{ nm}$ ($C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$) and $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$ ($\\phi_F = 0.417\\text{ V}$). Evaluating depletion at a representative weak-inversion potential $\\psi_s \\approx 1.5\\phi_F = 0.625\\text{ V}$ gives $W_d = \\sqrt{\\frac{2 \\times 1.036 \\times 10^{-12} \\times 0.625}{1.602 \\times 10^{-19} \\times 10^{17}}} = 89.9\\text{ nm}$ and $C_d = \\varepsilon_{\\text{Si}}/W_d = 1.15 \\times 10^{-7}\\text{ F/cm}^2$. With negligible traps ($C_{it} = 0$), $n = 1 + 1.15/3.45 = 1.33$ and $SS = 1.33 \\times 59.5 = 79.4\\text{ mV/dec}$. Adding interface traps $D_{it} = 5 \\times 10^{11}\\text{ cm}^{-2}\\text{eV}^{-1}$ ($C_{it} = qD_{it} = 8.01 \\times 10^{-8}\\text{ F/cm}^2$) raises $n'$ to $1 + (1.15 + 0.80)/3.45 = 1.57$ and $SS'$ to $93.2\\text{ mV/dec}$. For $V_{th} = 0.40\\text{ V}$ and $I_D(V_{th}) = 1\\ \\mu\\text{A}$, zero-bias leakage jumps from $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0794} = 9.2\\text{ pA}$ to $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0932} = 51\\text{ pA}$ (a $>5.5\\times$ penalty).",
+   "example": "Take a planar Si n-MOSFET at $T = 300\\text{ K}$ with $t_{\\text{ox}} = 10\\text{ nm}$ ($C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$) and $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$ ($\\phi_F = 0.417\\text{ V}$). Evaluating depletion at a representative weak-inversion potential $\\psi_s \\approx 1.5\\phi_F = 0.625\\text{ V}$ gives $W_d = \\sqrt{\\frac{2 \\times 1.036 \\times 10^{-12} \\times 0.625}{1.602 \\times 10^{-19} \\times 10^{17}}} = 89.9\\text{ nm}$ and $C_d = \\varepsilon_{\\text{Si}}/W_d = 1.15 \\times 10^{-7}\\text{ F/cm}^2$. With negligible traps ($C_{it} = 0$), $n = 1 + 1.15/3.45 = 1.33$ and $SS = 1.33 \\times 59.5 = 79.4\\text{ mV/dec}$. Adding interface traps $D_{it} = 5 \\times 10^{11}\\text{ cm}^{-2}\\text{eV}^{-1}$ ($C_{it} = qD_{it} = 8.01 \\times 10^{-8}\\text{ F/cm}^2$) raises $n'$ to $1 + (1.15 + 0.80)/3.45 = 1.57$ and $SS'$ to $93.2\\text{ mV/dec}$. For $V_{th} = 0.40\\text{ V}$ and $I_D(V_{th}) = 1\\ \\mu\\text{A}$, zero-bias leakage jumps from $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0794} = 9.2\\text{ pA}$ to $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0932} = 51\\text{ pA}$ (a $>5.5\\times$ penalty). This comparison isolates swing by imposing a common reference point $(V_{th},I_D(V_{th}))$. Interface traps can also shift that point in an actual device.",
    "numbers": "300 K thermodynamic limit: $59.5\\text{ mV/dec}$; classic planar bulk MOSFETs: $SS \\approx 80\\text{–}100\\text{ mV/dec}$; modern FinFETs and gate-all-around (GAA) nanosheets: $63\\text{–}70\\text{ mV/dec}$. At $87\\,^\\circ\\text{C}$ ($360\\text{ K}$), the ideal limit rises to $71.4\\text{ mV/dec}$.",
    "history": "In 1972, M. B. Barron and independently R. M. Swanson and J. D. Meindl formulated weak-inversion MOSFET theory, identifying diffusion transport and the $60\\text{ mV/dec}$ room-temperature floor. E. Vittoz (1977) harnessed subthreshold operation for micropower watch and biomedical circuits, while in the 2000s subthreshold leakage halted classic Dennard voltage scaling and drove the industry's transition to FinFETs, FD-SOI, and GAA nanosheets.",
    "applications": "Minimizing $SS$ is vital for scaling supply voltage $V_{DD}$ and curbing standby leakage in billion-transistor processors, while ultra-low-power IoT and neuromorphic circuits deliberately bias MOSFETs in the subthreshold regime for nanowatt exponential computation.",
@@ -6283,7 +6388,7 @@ window.DevText.en = {
    ],
    "quiz": [
     {
-     "q": "If you double both $W$ and $L$ of a saturated MOSFET while holding $V_{GS}-V_T$ and $I_{D,\\text{sat}}$ constant, how does $r_o$ approximately change?",
+     "q": "In saturation with a long channel and $\\Delta L\\ll L$, double $W$ and $L$ while keeping bias, current and the lateral drain depletion width approximately fixed. How does $r_o$ scale?",
      "options": [
       "It halves",
       "It stays unchanged",
@@ -6400,6 +6505,11 @@ window.DevText.en = {
        "\\nu",
        "Empirical exponent",
        "dimensionless"
+      ],
+      [
+       "E_{\\text{eff}}",
+       "Effective transverse field, in the same units as the characteristic field",
+       "MV/cm"
       ]
      ]
     },
@@ -6429,7 +6539,7 @@ window.DevText.en = {
     "In strong inversion, inserting $|Q_i| \\approx C_{ox}(V_{GS} - V_T)$ into $E_{\\text{eff}}$ and expanding $1/\\mu_{\\text{eff}}$ to first order in $V_{GS} - V_T$ gives the compact relation $\\mu_{\\text{eff}} \\approx \\mu_0 / [1 + \\theta(V_{GS} - V_T)]$ with $\\theta \\propto C_{ox}/\\varepsilon_s \\propto 1/t_{ox}$.",
     "Plugging this into the linear-region current $I_D = \\mu_{\\text{eff}} C_{ox}\\frac{W}{L}(V_{GS}-V_T)V_{DS}$ and differentiating with respect to $V_{GS}$ yields $g_m \\propto [1 + \\theta(V_{GS}-V_T)]^{-2}$, showing why transconductance degrades at high overdrive."
    ],
-   "example": "A Si(100) NMOS at $300\\text{ K}$ has $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$, $t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$, and $V_{SB} = 0\\text{ V}$. Find $E_{\\text{eff}}$ and $\\mu_{\\text{eff}}$ at $V_{GS} - V_T = 1.0\\text{ V}$ and $2.0\\text{ V}$ using the universal fit ($\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $E_0 = 0.67\\text{ MV/cm}$, $\\nu = 1.6$).\n1. Oxide capacitance: $C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$.\n2. Depletion charge ($2\\phi_F = 0.833\\text{ V}$): $|Q_d| = \\sqrt{2q\\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$.\n3. At $V_{GS}-V_T = 1.0\\text{ V}$: $|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$. With $\\eta = 0.5$, $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$. Then $(0.494/0.67)^{1.6} = 0.614$, giving $\\mu_{\\text{eff}} = 670 / 1.614 = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (well below intrinsic bulk silicon's $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n4. At $V_{GS}-V_T = 2.0\\text{ V}$: $|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$, $E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$, $(0.827/0.67)^{1.6} = 1.401$, and $\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$—a further $33\\%$ drop when overdrive doubles.",
+   "example": "A Si(100) NMOS at $300\\text{ K}$ has $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$, $t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$, and $V_{SB} = 0\\text{ V}$. Find $E_{\\text{eff}}$ and $\\mu_{\\text{eff}}$ at $V_{GS} - V_T = 1.0\\text{ V}$ and $2.0\\text{ V}$ using the universal fit ($\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $E_0 = 0.67\\text{ MV/cm}$, $\\nu = 1.6$).\n1. Oxide capacitance: $C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$.\n2. Depletion charge ($2\\phi_F = 0.833\\text{ V}$): $|Q_d| = \\sqrt{2q\\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$.\n3. At $V_{GS}-V_T = 1.0\\text{ V}$: $|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$. With $\\eta = 0.5$, $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$. Then $(0.494/0.67)^{1.6} = 0.614$, giving $\\mu_{\\text{eff}} = 670 / 1.614 = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (well below intrinsic bulk silicon's $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n4. At $V_{GS}-V_T = 2.0\\text{ V}$: $|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$, $E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$, $(0.827/0.67)^{1.6} = 1.401$, and $\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$—a further $33\\%$ drop when overdrive doubles. The values above use the stated strong-inversion fit. The lab uses a separate illustrative curve. Near the same $0.80\\text{ MV/cm}$ it gives about 565, compared with $287\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ from this fit.",
    "numbers": "At 300 K, intrinsic bulk silicon mobilities are $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (electrons) and $\\sim 450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (holes); in Si(100) MOSFET inversion layers at $E_{\\text{eff}} = 0.5\\text{--}1.0\\text{ MV/cm}$, electron $\\mu_{\\text{eff}}$ drops to $\\sim 400\\text{--}220\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ and hole $\\mu_{\\text{eff}}$ to $\\sim 120\\text{--}70\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, with typical $\\theta \\approx 0.1\\text{--}0.5\\text{ V}^{-1}$.",
    "history": "J. R. Schrieffer first analyzed diffuse surface scattering in inversion layers in 1955; in 1979, A. G. Sabnis and J. T. Clemens discovered that Si(100) MOSFET mobility collapses onto a universal curve versus $E_{\\text{eff}}$, and S. Takagi et al. (1994) mapped the full temperature and orientation scaling of each scattering mechanism. This framework underpins modern BSIM compact models and motivated strained-silicon and high-$\\kappa$ interface engineering.",
    "applications": "To overcome surface-scattering limits, modern CMOS technologies apply uniaxial channel strain (tensile for NMOS electrons, compressive for PMOS holes), tailor crystal orientations, and optimize interfacial oxides to curb remote phonon and Coulomb scattering in high-$\\kappa$/metal-gate stacks.",
@@ -6794,8 +6904,8 @@ window.DevText.en = {
    "principle": [
     "Unlike a bulk silicon MOSFET built inside a single-crystal wafer with a fourth body terminal, a thin-film transistor (TFT) is fabricated at low temperatures (typically below $350\\text{--}450\\,^\\circ\\text{C}$) by depositing stacked thin films—gate electrode, gate dielectric (e.g., $\\text{SiO}_2$ or $\\text{SiN}_x$, $\\sim 100\\text{--}300\\,\\text{nm}$), active semiconductor layer ($\\sim 10\\text{--}100\\,\\text{nm}$), and source/drain electrodes—onto an insulating substrate such as glass, quartz, or flexible polyimide. The two workhorse geometries are the bottom-gate inverted staggered structure (standard for hydrogenated amorphous silicon, $\\text{a-Si:H}$, and amorphous indium gallium zinc oxide, $\\text{a-IGZO}$) and the top-gate coplanar structure (standard for low-temperature polycrystalline silicon, LTPS).",
     "Because a typical $n$-channel TFT ($\\text{a-Si:H}$ or $\\text{a-IGZO}$) lacks a body contact and uses ohmic source/drain contacts (such as $n^+$ contact layers) rather than $p\\text{--}n$ junctions, it operates in accumulation and full depletion rather than surface inversion. For $V_{GS} < V_{th}$, the ultra-thin semiconductor film is fully depleted of mobile electrons and the device stays off; once $V_{GS} > V_{th}$, electrons accumulate at the semiconductor/dielectric interface to form a conducting channel. In the interactive animation, dragging the $V_{GS}$ slider past $V_{th}$ fills the interface with mobile electrons and sends the transfer curve ($\\log I_D$ vs. $V_{GS}$) sharply upward. Sweeping $V_{DS}$ first produces a linear rise in $I_D$; once $V_{DS}$ reaches $V_{GS} - V_{th}$, the accumulation layer pinches off at the drain end and the output curve ($I_D$ vs. $V_{DS}$) flattens into saturation.",
-    "Amorphous and polycrystalline films lack single-crystal long-range order, introducing high densities of band-tail states, deep bulk defects, and interface traps ($D_{it}$) inside the band gap. Gate-induced charge must first fill these localized states before the Fermi level moves close to the conduction band edge; even in the on-state, electrons repeatedly drop into shallow traps and escape thermally (the multiple-trapping-and-release, or MTR, mechanism). Consequently, the measured field-effect mobility $\\mu_{\\text{FE}}$ is substantially lower than the intrinsic band mobility $\\mu_0$, and the subthreshold swing $SS$ exceeds the $300\\,\\text{K}$ thermal limit of $59.5\\,\\text{mV/dec}$. Increasing the trap-density slider in the simulation shifts $V_{th}$ positively, flattens the subthreshold slope (larger $SS$), and reduces on-current.",
-    "The three dominant TFT channel technologies span a clear engineering trade-off. $\\text{a-Si:H}$ is inexpensive and uniform over meter-scale glass panels, but distorted covalent $sp^3$ bonds create dense band-tail states that limit $\\mu_{\\text{FE}}$ to $\\sim 0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ and cause gate-bias-stress $V_{th}$ instability. In $\\text{a-IGZO}$, the conduction band minimum is formed by large, spherically symmetric metal $ns$ orbitals (mainly $\\text{In}\\,5s$) whose overlap survives bond-angle disorder, delivering $\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$, while its wide band gap ($E_g \\approx 3.0\\text{--}3.2\\,\\text{eV}$) suppresses off-state leakage below $10^{-15}\\,\\text{A}$. Excimer-laser-annealed LTPS reaches $\\mu_{\\text{FE}} \\approx 50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ for electrons and supports CMOS circuits, at the cost of grain-boundary leakage and higher manufacturing complexity. Raising the temperature slider $T$ reveals a key contrast with crystalline Si MOSFETs: whereas phonon scattering reduces current in crystalline Si, heating a trap-limited $\\text{a-Si:H}$ TFT thermally frees trapped electrons, often increasing $\\mu_{\\text{FE}}$ and on-current while broadening $SS$ and raising $I_{\\text{off}}$."
+    "Amorphous and polycrystalline films lack single-crystal long-range order, introducing high densities of band-tail states, deep bulk defects, and interface traps ($D_{it}$) inside the band gap. Gate-induced charge must first fill these localized states before the Fermi level moves close to the conduction band edge; even in the on-state, electrons repeatedly drop into shallow traps and escape thermally (the multiple-trapping-and-release, or MTR, mechanism). Consequently, the measured field-effect mobility $\\mu_{\\text{FE}}$ is substantially lower than the intrinsic band mobility $\\mu_0$, and the subthreshold swing $SS$ exceeds the $300\\,\\text{K}$ thermal limit of $59.5\\,\\text{mV/dec}$. Increasing the trap-density slider in the simulation shifts $V_{th}$ positively, flattens the subthreshold slope (larger $SS$), and reduces on-current. The rightward shift is for the lab’s electron-trapping model. The sign of the threshold shift depends on trap charge.",
+    "The three dominant TFT channel technologies span a clear engineering trade-off. $\\text{a-Si:H}$ is inexpensive and uniform over meter-scale glass panels, but distorted covalent $sp^3$ bonds create dense band-tail states that limit $\\mu_{\\text{FE}}$ to $\\sim 0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ and cause gate-bias-stress $V_{th}$ instability. In $\\text{a-IGZO}$, the conduction band minimum is formed by large, spherically symmetric metal $ns$ orbitals (mainly $\\text{In}\\,5s$) whose overlap survives bond-angle disorder, delivering $\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$, while its wide band gap ($E_g \\approx 3.0\\text{--}3.2\\,\\text{eV}$) suppresses thermal generation, while device dimensions, bias, temperature and defects also determine off current. Excimer-laser-annealed LTPS reaches $\\mu_{\\text{FE}} \\approx 50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ for electrons and supports CMOS circuits, at the cost of grain-boundary leakage and higher manufacturing complexity. Raising the temperature slider $T$ reveals a key contrast with crystalline Si MOSFETs: whereas phonon scattering reduces current in crystalline Si, heating a trap-limited $\\text{a-Si:H}$ TFT thermally frees trapped electrons, often increasing $\\mu_{\\text{FE}}$ and on-current while broadening $SS$ and raising $I_{\\text{off}}$."
    ],
    "equations": [
     {
@@ -6978,7 +7088,7 @@ window.DevText.en = {
     "When $V_{DS}$ reaches $V_{DS,\\text{sat}} = V_{GS} - V_{th}$, the mobile charge at the drain vanishes ($Q_{\\text{free}}(L) \\to 0$), pinching off the channel. Substituting $V_{DS} = V_{GS} - V_{th}$ into the linear equation yields the saturation current $I_{D,\\text{sat}} = \\frac{1}{2}\\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L}(V_{GS} - V_{th})^2$."
    ],
    "example": "Consider an $n$-channel $\\text{a-IGZO}$ display-pixel TFT at $300\\,\\text{K}$ with $W = 20\\,\\mu\\text{m}$, $L = 10\\,\\mu\\text{m}$ ($W/L = 2$), a $\\text{SiO}_2$ gate dielectric of thickness $t_{\\text{ox}} = 100\\,\\text{nm} = 1.0\\times 10^{-5}\\,\\text{cm}$ ($\\varepsilon_{\\text{ox}} = 3.9$, $\\varepsilon_0 = 8.854\\times 10^{-14}\\,\\text{F/cm}$), $\\mu_{\\text{FE}} = 15\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$, $V_{th} = 1.0\\,\\text{V}$, and combined semiconductor/interface trap capacitance $C_{\\text{semi}} + C_{it} = 6.9\\times 10^{-8}\\,\\text{F/cm}^2$ (equivalent trap density $\\approx 4.3\\times 10^{11}\\,\\text{cm}^{-2}\\text{eV}^{-1}$). At $V_{GS} = 5.0\\,\\text{V}$, find: (1) $C_{\\text{ox}}$; (2) linear-region $I_D$ at $V_{DS} = 0.5\\,\\text{V}$; (3) saturation current $I_{D,\\text{sat}}$ at $V_{DS} = 5.0\\,\\text{V}$; (4) subthreshold swing $SS$.\nSolution: (1) $C_{\\text{ox}} = \\frac{8.854\\times 10^{-14} \\times 3.9}{1.0\\times 10^{-5}} = 3.453\\times 10^{-8}\\,\\text{F/cm}^2 \\approx 34.5\\,\\text{nF/cm}^2$.\n(2) The overdrive is $V_{GS} - V_{th} = 4.0\\,\\text{V}$, and $\\mu_{\\text{FE}} C_{\\text{ox}} (W/L) = 15 \\times 3.453\\times 10^{-8} \\times 2 = 1.036\\times 10^{-6}\\,\\text{A/V}^2$. Since $V_{DS} = 0.5\\,\\text{V} < 4.0\\,\\text{V}$, the TFT is in the linear regime: $I_D = 1.036\\times 10^{-6} \\times [4.0 \\times 0.5 - \\frac{1}{2}(0.5)^2] = 1.036\\times 10^{-6} \\times 1.875 \\approx 1.94\\,\\mu\\text{A}$.\n(3) At $V_{DS} = 5.0\\,\\text{V} \\ge 4.0\\,\\text{V}$, the TFT saturates: $I_{D,\\text{sat}} = \\frac{1}{2} \\times 1.036\\times 10^{-6} \\times (4.0)^2 \\approx 8.29\\,\\mu\\text{A}$ (by comparison, an identical-geometry $\\text{a-Si:H}$ TFT with $\\mu_{\\text{FE}} \\approx 0.8\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ would deliver only $\\approx 0.44\\,\\mu\\text{A}$, nearly $19\\times$ less).\n(4) At $300\\,\\text{K}$, $\\frac{k_B T}{q}\\ln 10 \\approx 59.5\\,\\text{mV/dec}$ and $(C_{\\text{semi}} + C_{it})/C_{\\text{ox}} = 6.9\\times 10^{-8} / (3.453\\times 10^{-8}) \\approx 2.00$, giving $SS = 59.5 \\times (1 + 2.00) \\approx 179\\,\\text{mV/dec}$.",
-   "numbers": "Typical $300\\,\\text{K}$ metrics: $\\text{a-Si:H}$ has $\\mu_{\\text{FE}} \\approx 0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$, $SS \\approx 0.5\\text{--}1\\,\\text{V/dec}$, $I_{\\text{off}} \\sim 10^{-12}\\,\\text{A}$; $\\text{a-IGZO}$ has $\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$, $SS \\approx 0.1\\text{--}0.3\\,\\text{V/dec}$, $I_{\\text{off}} < 10^{-15}\\,\\text{A}$; LTPS has $\\mu_{\\text{FE}} \\approx 50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ (electrons), $SS \\approx 0.2\\text{--}0.4\\,\\text{V/dec}$, $I_{\\text{off}} \\sim 10^{-11}\\,\\text{A}$. Active film thickness $10\\text{--}100\\,\\text{nm}$; channel length $L \\approx 2\\text{--}20\\,\\mu\\text{m}$.",
+   "numbers": "Representative room-temperature device ranges for a-Si:H, a-IGZO and LTPS are 0.5–1, 10–30 and $50\\text{–}100\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ for electron field-effect mobility and 0.5–1, 0.1–0.3 and 0.2–0.4 V/dec for swing, respectively. Comparing $I_{\\text{off}}$ requires the device $W/L$, $V_{DS}$, $V_{GS}$, temperature and measurement floor.",
    "history": "In 1962, Paul K. Weimer at RCA Laboratories demonstrated the first practical thin-film transistor using vacuum-evaporated polycrystalline CdS on glass, realizing Julius Lilienfeld's 1925 insulated-gate field-effect concept in thin-film form. In 1979, P. G. Le Comber, W. E. Spear, and A. Ghaith at the University of Dundee invented the hydrogenated amorphous silicon ($\\text{a-Si:H}$) TFT, enabling low-temperature fabrication over huge glass sheets and launching the active-matrix LCD industry. In 2004, Hideo Hosono's group at Tokyo Institute of Technology introduced room-temperature-deposited amorphous IGZO TFTs, combining high electron mobility with ultra-low leakage for high-resolution OLED and flexible displays.",
    "applications": "TFTs serve as the pixel-switching and current-driving backbone for millions of pixels in active-matrix LCD, AMOLED, and Micro-LED displays, including hybrid LTPO smartphone backplanes that pair LTPS with oxide TFTs for variable-refresh power savings. They are also widely used in large-area flat-panel X-ray imagers and flexible wearable electronics.",
    "misconceptions": [
@@ -6999,7 +7109,7 @@ window.DevText.en = {
      "explain": "Typical a-Si:H and a-IGZO TFTs are fabricated on glass or plastic with ohmic source/drain contacts and no body terminal; positive gate bias accumulates electrons to turn the device on, while negative/low gate bias fully depletes the thin film."
     },
     {
-     "q": "With geometry and gate dielectric held fixed, how does a higher density of bulk and interface trap states ($N_{\\text{bulk}}$, $D_{it}$) affect a TFT's transfer curve ($\\log I_D$ vs. $V_{GS}$)?",
+     "q": "For an n-channel TFT with fixed geometry and gate dielectric, how do added electron-trapping states affect the transfer curve during the same positive-going gate sweep?",
      "options": [
       "Lower $V_{th}$, steeper subthreshold swing (smaller $SS$), and higher $\\mu_{\\text{FE}}$",
       "Higher $V_{th}$, larger (worse) $SS$, and lower apparent mobility $\\mu_{\\text{FE}}$",
@@ -7007,10 +7117,10 @@ window.DevText.en = {
       "The output curve loses its saturation regime completely"
      ],
      "answer": 1,
-     "explain": "Extra localized states require more gate-induced charge to fill before mobile electrons accumulate, pushing $V_{th}$ upward, enlarging trap capacitance (worsening $SS$), and reducing the mobile-to-total charge ratio that sets $\\mu_{\\text{FE}}$."
+     "explain": "Extra localized states require more gate-induced charge to fill before mobile electrons accumulate, pushing $V_{th}$ upward, enlarging trap capacitance (worsening $SS$), and reducing the mobile-to-total charge ratio that sets $\\mu_{\\text{FE}}$. The positive threshold shift here follows from negative trapped charge. Other occupancy or charge signs can give a different shift."
     },
     {
-     "q": "Why do amorphous $\\text{a-IGZO}$ TFTs simultaneously achieve much higher electron mobility ($10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$) and far lower off-state leakage ($< 10^{-15}\\,\\text{A}$) than $\\text{a-Si:H}$ TFTs?",
+     "q": "Why can amorphous IGZO have higher electron mobility than hydrogenated amorphous silicon, with a wide gap that suppresses thermal generation?",
      "options": [
       "Because $\\text{a-IGZO}$ is grown as a single-crystal Czochralski wafer",
       "Because $\\text{a-IGZO}$ requires excimer-laser annealing into large silicon grains",
@@ -7018,7 +7128,7 @@ window.DevText.en = {
       "Because $\\text{a-IGZO}$ has a narrow band gap ($\\approx 0.67\\,\\text{eV}$) that boosts intrinsic carrier density"
      ],
      "answer": 2,
-     "explain": "Isotropic In $5s$ orbitals are insensitive to bond-angle disorder, enabling high electron mobility in an amorphous film, while the wide $\\approx 3.0\\text{--}3.2\\,\\text{eV}$ band gap keeps intrinsic carrier concentration and leakage extremely low."
+     "explain": "Nearly spherical metal s orbitals retain overlap in the amorphous structure. The 3.0–3.2 eV gap suppresses intrinsic thermal generation. The measured off current also depends on the device structure, bias and measurement floor."
     }
    ]
   },
@@ -7029,13 +7139,13 @@ window.DevText.en = {
     "Under the long-channel, low-field approximation, carriers remain in thermal equilibrium with the lattice and drift linearly with lateral field, $v_d = \\mu_{\\mathrm{eff}}\\mathcal{E}$. As channel length $L$ shrinks into the sub-micron regime, even a modest $1\\text{ V}$ drain bias creates fields well above $10^4\\text{ V/cm}$. Electrons then absorb energy from the field faster than acoustic phonons can dissipate it, becoming \"hot carriers\" with effective temperatures far above the lattice.",
     "Once carrier kinetic energy surpasses the optical phonon energy ($\\hbar\\omega_{\\mathrm{op}} \\approx 63\\text{ meV}$ in Si), spontaneous optical phonon emission opens as a highly efficient energy-loss channel. Further increases in electric field mostly heat the lattice rather than boosting directed drift, so the drift velocity asymptotically flattens at $v_{\\mathrm{sat}}$ (at $300\\text{ K}$ in Si, $\\approx 1.0\\times 10^7\\text{ cm/s}$ for electrons and $\\approx 8\\times 10^6\\text{ cm/s}$ for holes).",
     "In a short-channel MOSFET, velocity saturation fundamentally alters current saturation: before the channel can pinch off, the field near the drain reaches $\\mathcal{E}_{\\mathrm{sat}} = 2v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$, capping carrier speed at $v_{\\mathrm{sat}}$ and causing saturation at a reduced drain voltage $V_{DS,\\mathrm{sat}} < V_{GS}-V_T$. In the interactive animation, when you drag the channel length $L$ slider shorter or raise the overdrive voltage $V_{GS}-V_T$, watch the knee of the $I_D\\text{–}V_{DS}$ curves shift left and notice that evenly spaced $V_{GS}$ steps transition from quadratic spacing to nearly uniform linear spacing.",
-    "Try raising the temperature $T$ slider as well: increased phonon populations degrade both low-field mobility $\\mu_{\\mathrm{eff}}$ and $v_{\\mathrm{sat}}$ (dropping roughly $10\\%$ from $300\\text{ K}$ to $400\\text{ K}$ in Si), pulling the output curves downward. In the extreme velocity-saturation limit, transconductance approaches $g_{m,\\mathrm{sat}} \\approx W C_{\\mathrm{ox}} v_{\\mathrm{sat}}$, becoming independent of both $L$ and low-field mobility."
+    "Heating Si generally increases phonon scattering, lowering low-field mobility and potentially saturation velocity. In the strong velocity-saturation limit, transconductance approaches $g_{m,\\mathrm{sat}}\\approx WC_{\\mathrm{ox}}v_{\\mathrm{sat}}$, with less direct dependence on channel length and low-field mobility."
    ],
    "equations": [
     {
      "name": "Piecewise Velocity–Field Model",
      "tex": "v_d(\\mathcal{E}) = \\begin{cases} \\dfrac{\\mu_{\\mathrm{eff}}\\mathcal{E}}{1 + \\mathcal{E}/\\mathcal{E}_{\\mathrm{sat}}}, & \\mathcal{E} < \\mathcal{E}_{\\mathrm{sat}} \\\\ v_{\\mathrm{sat}}, & \\mathcal{E} \\ge \\mathcal{E}_{\\mathrm{sat}} \\end{cases}, \\quad \\mathcal{E}_{\\mathrm{sat}} = \\frac{2v_{\\mathrm{sat}}}{\\mu_{\\mathrm{eff}}}",
-     "meaning": "The analytical piecewise model (Taur & Ning) connecting linear drift to constant saturation velocity $v_{\\mathrm{sat}}$. Validity: steady-state transport without velocity overshoot; note the factor of 2 ensures continuity at $\\mathcal{E} = \\mathcal{E}_{\\mathrm{sat}}$, unlike the Caughey–Thomas scale field $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$.",
+     "meaning": "The analytical piecewise model (Taur & Ning) connecting linear drift to constant saturation velocity $v_{\\mathrm{sat}}$. Validity: steady-state transport without velocity overshoot; note the factor of 2 ensures continuity at $\\mathcal{E} = \\mathcal{E}_{\\mathrm{sat}}$, unlike the Caughey–Thomas scale field $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$. With $\\mu_{\\mathrm{eff}}=300\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ and $v_{\\mathrm{sat}}=10^7\\text{ cm/s}$, the characteristic onset scale is 33.3 kV/cm and the piecewise I–V splice field is 66.7 kV/cm.",
      "vars": [
       [
        "v_d",
@@ -7332,12 +7442,12 @@ window.DevText.en = {
     {
      "name": "DIBL Figure of Merit",
      "tex": "\\mathrm{DIBL} = -\\frac{\\Delta V_T}{\\Delta V_{DS}} = \\frac{V_T(V_{DS,\\mathrm{low}}) - V_T(V_{DS,\\mathrm{high}})}{V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}}}",
-     "meaning": "Standard metric of drain-induced barrier lowering, usually quoted in $\\text{mV/V}$ between $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$ and $V_{DS,\\mathrm{high}} = V_{DD}$. Validity: constant-current $V_T$ extraction in subthreshold, prior to punch-through or avalanche breakdown.",
+     "meaning": "Standard metric of drain-induced barrier lowering, usually quoted in $\\text{mV/V}$ between $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$ and $V_{DS,\\mathrm{high}} = V_{DD}$. Validity: constant-current $V_T$ extraction in subthreshold, prior to punch-through or avalanche breakdown. Multiply the result in V/V by 1000 to report mV/V.",
      "vars": [
       [
        "\\mathrm{DIBL}",
        "Drain-induced barrier lowering coefficient (also written $\\eta$ or $\\sigma$)",
-       "\\text{mV/V}"
+       "\\text{V/V}"
       ],
       [
        "V_T",
@@ -7390,7 +7500,7 @@ window.DevText.en = {
     },
     {
      "name": "Off-State Leakage Multiplier",
-     "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-q V_{DS,\\mathrm{high}}/(k_B T)}}{1 - e^{-q V_{DS,\\mathrm{low}}/(k_B T)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
+     "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-V_{DS,\\mathrm{high}}/(k_BT/q)}}{1 - e^{-V_{DS,\\mathrm{low}}/(k_BT/q)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
      "meaning": "Quantifies the exponential jump in standby leakage from low to high $V_{DS}$ via subthreshold swing $S = n(k_B T/q)\\ln 10$; even an $80\\text{–}100\\text{ mV}$ shift increases $I_{\\mathrm{off}}$ by over an order of magnitude. Validity: roughly constant $S$ over the bias range.",
      "vars": [
       [
@@ -7401,7 +7511,17 @@ window.DevText.en = {
       [
        "S",
        "Subthreshold swing (ideal $60\\text{ mV/dec}$ at $300\\text{ K}$)",
-       "\\text{mV/dec}"
+       "\\text{V/dec}"
+      ],
+      [
+       "\\eta",
+       "DIBL coefficient, using the ratio as returned by the preceding card",
+       "V/V"
+      ],
+      [
+       "k_BT/q",
+       "Thermal voltage, so the exponential contains a ratio of voltages",
+       "V"
       ]
      ]
     }
@@ -7509,7 +7629,7 @@ window.DevText.en = {
     {
      "name": "1D Punch-Through Voltage Estimate",
      "tex": "V_{PT} = \\frac{q N_A}{2\\varepsilon_s} (L - W_S)^2 - V_{bi} - V_{SB}",
-     "meaning": "Approximate drain voltage for punch-through onset obtained from $W_D = L - W_S$; when $L \\gg W_S$ and $V_{SB}=0$, it scales as $V_{PT} \\propto N_A L^2$, highlighting strong sensitivity to $L$ and $N_A$. Validity: 1D abrupt step-junction estimate (typically a conservative lower bound for subsurface onset).",
+     "meaning": "Approximate drain voltage for punch-through onset obtained from $W_D = L - W_S$; when $L \\gg W_S$ and $V_{SB}=0$, it scales as $V_{PT} \\propto N_A L^2$, highlighting strong sensitivity to $L$ and $N_A$. Validity: 1D abrupt step-junction estimate (typically a conservative lower bound for subsurface onset). A positive onset voltage requires $L>W_S$ and $W_S+W_D(0)<L$. Otherwise the depletion regions already overlap at zero drain bias.",
      "vars": [
       [
        "V_{PT}",
@@ -7603,9 +7723,9 @@ window.DevText.en = {
    "analogy": "Think of the gate insulator as a wall separating the gate from the channel: to keep strong electrostatic coupling (high capacitance), engineers kept shaving the conventional brick wall ($\\mathrm{SiO}_2$) thinner until only a few atomic layers remained, allowing electrons to ghost straight through it by quantum tunneling. Switching to a high-$k$ dielectric is like building a much thicker wall out of a material that lets electric fields pass effortlessly while physically blocking the ghosts. The analogy breaks down because tunneling probability depends exponentially not only on physical thickness, but also on barrier height $\\Phi_B$ and tunneling effective mass $m^*$—and higher-$k$ materials typically have lower barriers, forcing a careful materials trade-off.",
    "principle": [
     "To preserve gate control and suppress DIBL and $V_T$ roll-off, Dennard scaling thinned the $\\mathrm{SiO}_2$ gate dielectric in step with channel length $L$, boosting $C_{\\mathrm{ox}} = \\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}}$. With a wide bandgap ($\\approx 9\\text{ eV}$) and a large conduction-band offset ($\\Phi_B \\approx 3.1\\text{ eV}$ relative to Si), $\\mathrm{SiO}_2$ completely blocks classical thermionic emission at $300\\text{ K}$ ($k_B T \\approx 26\\text{ meV}$).",
-    "Quantum mechanically, however, an electron's wavefunction does not vanish abruptly at the barrier; it decays exponentially inside the insulator with decay constant $\\kappa = \\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}/\\hbar$. At high oxide bias ($q V_{\\mathrm{ox}} > \\Phi_B$, typical of thick oxides in flash memory), electrons tunnel through a triangular barrier via **Fowler–Nordheim (FN) tunneling**. When logic oxides thin below $\\sim 3\\text{ nm}$ at low bias ($q V_{\\mathrm{ox}} < \\Phi_B$), electrons penetrate the entire trapezoidal barrier via **direct tunneling**. Under the WKB approximation, thinning $\\mathrm{SiO}_2$ by just $0.2\\text{ nm}$ (less than one monolayer) multiplies gate leakage density $J_G$ by roughly $10\\times$.",
-    "By $t_{\\mathrm{ox}} \\approx 1.2\\text{ nm}$ (only 4–5 atomic layers), direct tunneling pushes $J_G$ past $10\\text{–}100\\text{ A/cm}^2$, making standby power unsustainable and ending pure $\\mathrm{SiO}_2$ scaling. High-$k$ dielectrics such as $\\mathrm{HfO}_2$ ($k \\approx 22\\text{–}25$, roughly $6\\times$ larger than $\\mathrm{SiO}_2$'s $3.9$) break this bottleneck: to achieve the same capacitance—expressed as Equivalent Oxide Thickness $\\mathrm{EOT} = t_{\\mathrm{hk}}(k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}})$—the physical layer can be made several times thicker, deepening the WKB exponent $-2\\kappa t$ and cutting leakage by $10^3\\text{–}10^5\\times$.",
-    "In the interactive animation, first keep $\\mathrm{SiO}_2$ ($k=3.9$) and slide $t_{\\mathrm{ox}}$ down from $3\\text{ nm}$ to $1\\text{ nm}$: watch the transmitted electron wavefunction grow rapidly and the logarithmic leakage meter soar by orders of magnitude. Then increase the dielectric constant $k$ slider at fixed EOT: even though the barrier height $\\Phi_B$ drops slightly for high-$k$ oxides, the much wider physical barrier chokes off the evanescent wave and drops leakage dramatically. In real CMOS, a metal gate (HKMG) must replace polysilicon alongside $\\mathrm{HfO}_2$ to eliminate poly-depletion and interface Fermi-level pinning."
+    "The electron wavefunction decays into the insulator. For a rectangular barrier, $\\kappa=\\sqrt{2m_{\\mathrm{ox}}^*\\Phi_B}/\\hbar$. At oxide voltages below the barrier energy divided by charge, electrons can tunnel directly through a trapezoidal barrier. The Fowler–Nordheim model applies at higher bias when the barrier is triangular. In the low-bias WKB estimate, thinning $\\mathrm{SiO}_2$ by 0.2 nm can increase transmission by roughly an order of magnitude.",
+    "A thinner dielectric increases direct tunneling. Predicting current density also requires the stack, oxide bias and carrier supply. A high-permittivity dielectric can be physically thicker at the same EOT, with $\\mathrm{EOT}=t_{\\mathrm{hk}}k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}}$ for a single layer. Actual leakage also depends on the barriers and defects.",
+    "At fixed oxide voltage, select SiO₂ and reduce EOT to observe the rise in modeled transmission and current. Then hold EOT fixed and switch to a high-permittivity dielectric to see how physical thickness and barrier height change. The current readout uses an illustrative calibration."
    ],
    "equations": [
     {
@@ -7636,29 +7756,44 @@ window.DevText.en = {
       [
        "\\Phi_B",
        "Si-to-dielectric conduction-band barrier height",
-       "\\text{J} \\text{ or } \\text{eV}"
+       "J"
       ]
      ]
     },
     {
      "name": "Fowler–Nordheim Tunneling Current Density",
      "tex": "J_{\\mathrm{FN}} = \\frac{q^3 \\mathcal{E}_{\\mathrm{ox}}^2}{16\\pi^2 \\hbar \\Phi_B} \\exp\\!\\left( -\\frac{4 \\sqrt{2 m_{\\mathrm{ox}}^*} \\Phi_B^{3/2}}{3 q \\hbar \\mathcal{E}_{\\mathrm{ox}}} \\right)",
-     "meaning": "Tunneling current density through a triangular barrier at high oxide fields, depending solely on $\\mathcal{E}_{\\mathrm{ox}}$ rather than thickness directly. Validity: $q V_{\\mathrm{ox}} > \\Phi_B$ (e.g., NAND flash program/erase), WKB approximation, neglecting image-force barrier lowering.",
+     "meaning": "Tunneling current density through a triangular barrier at high oxide fields, depending solely on $\\mathcal{E}_{\\mathrm{ox}}$ rather than thickness directly. Validity: $q V_{\\mathrm{ox}} > \\Phi_B$ (e.g., NAND flash program/erase), WKB approximation, neglecting image-force barrier lowering. SI inputs give $\\text{A/m}^2$. Multiply by $10^{-4}$ to report $\\text{A/cm}^2$.",
      "vars": [
       [
        "J_{\\mathrm{FN}}",
        "Fowler–Nordheim tunneling current density",
-       "\\text{A/cm}^2"
+       "\\text{A/m}^2"
       ],
       [
        "\\mathcal{E}_{\\mathrm{ox}}",
        "Oxide electric field $V_{\\mathrm{ox}}/t_{\\mathrm{ox}}$",
-       "\\text{V/cm}"
+       "V/m"
       ],
       [
        "\\hbar",
        "Reduced Planck constant ($1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$)",
        "\\text{J}\\cdot\\text{s}"
+      ],
+      [
+       "\\Phi_B",
+       "Injection barrier energy",
+       "J"
+      ],
+      [
+       "q",
+       "Elementary charge",
+       "C"
+      ],
+      [
+       "m_{\\mathrm{ox}}^*",
+       "Oxide tunneling mass",
+       "kg"
       ]
      ]
     },
@@ -7702,8 +7837,8 @@ window.DevText.en = {
     "To keep $C_{\\mathrm{ox}} = \\frac{\\varepsilon_0 k_{\\mathrm{SiO}_2}}{\\mathrm{EOT}}$ constant with a high-$k$ stack, series capacitance $\\frac{1}{C_{\\mathrm{ox}}} = \\frac{t_{\\mathrm{IL}}}{\\varepsilon_0 k_{\\mathrm{SiO}_2}} + \\frac{t_{\\mathrm{hk}}}{\\varepsilon_0 k_{\\mathrm{hk}}}$ dictates $t_{\\mathrm{hk}} = (\\mathrm{EOT} - t_{\\mathrm{IL}})\\frac{k_{\\mathrm{hk}}}{k_{\\mathrm{SiO}_2}}$.",
     "The combined WKB exponent becomes $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{IL}} + 2\\kappa_{\\mathrm{hk}} t_{\\mathrm{hk}}$; whenever a candidate dielectric satisfies $k_{\\mathrm{hk}}\\sqrt{m_{\\mathrm{hk}}^* \\Phi_{B,\\mathrm{hk}}} > k_{\\mathrm{SiO}_2}\\sqrt{m_{\\mathrm{SiO}_2}^* \\Phi_{B,\\mathrm{SiO}_2}}$, the stack suppresses leakage exponentially at identical EOT."
    ],
-   "example": "Compare low-bias rectangular-barrier WKB transmission at a target $\\mathrm{EOT} = 1.0\\text{ nm}$ ($C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$). Case A (pure $\\mathrm{SiO}_2$, $t_{\\mathrm{ox}} = 1.0\\text{ nm}$): with $\\Phi_B = 3.1\\text{ eV}$ and $m_{\\mathrm{ox}}^* = 0.50 m_0$, $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$, giving exponent $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$. Case B (realistic high-$k$ stack: $t_{\\mathrm{IL}} = 0.5\\text{ nm}$ interfacial $\\mathrm{SiO}_2$ plus $\\mathrm{HfO}_2$ with $k_{\\mathrm{hk}} = 22$, $\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$, $m_{\\mathrm{hk}}^* = 0.20 m_0$): matching $\\mathrm{EOT} = 1.0\\text{ nm}$ requires $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$ (total physical thickness $3.32\\text{ nm}$). Here $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$, yielding a total exponent $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$. The transmission ratio is $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$—over $1.2\\times 10^4\\times$ lower leakage at the exact same gate capacitance!",
-   "numbers": "In $\\mathrm{SiO}_2$ ($k=3.9,\\, \\Phi_B \\approx 3.1\\text{ eV}$), thinning by $0.2\\text{ nm}$ increases direct tunneling by $\\sim 10\\times$, reaching $J_G \\sim 10\\text{–}100\\text{ A/cm}^2$ at $1.2\\text{ nm}$. $\\mathrm{HfO}_2$ ($k \\approx 22\\text{–}25,\\, E_g \\approx 5.7\\text{ eV},\\, \\Phi_B \\approx 1.5\\text{ eV}$) cuts leakage by $10^3\\text{–}10^5\\times$ at equal EOT.",
+   "example": "Compare low-bias rectangular-barrier WKB transmission at a target $\\mathrm{EOT} = 1.0\\text{ nm}$ ($C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$). Case A (pure $\\mathrm{SiO}_2$, $t_{\\mathrm{ox}} = 1.0\\text{ nm}$): with $\\Phi_B = 3.1\\text{ eV}$ and $m_{\\mathrm{ox}}^* = 0.50 m_0$, $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$, giving exponent $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$. Case B (realistic high-$k$ stack: $t_{\\mathrm{IL}} = 0.5\\text{ nm}$ interfacial $\\mathrm{SiO}_2$ plus $\\mathrm{HfO}_2$ with $k_{\\mathrm{hk}} = 22$, $\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$, $m_{\\mathrm{hk}}^* = 0.20 m_0$): matching $\\mathrm{EOT} = 1.0\\text{ nm}$ requires $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$ (total physical thickness $3.32\\text{ nm}$). Here $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$, yielding a total exponent $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$. The transmission ratio is $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$. This is a dimensionless transmission ratio at equal gate capacitance. Converting transmission to absolute current also requires a carrier-supply and bias model.",
+   "numbers": "For Si/$\\mathrm{SiO}_2$, take $\\Phi_B\\approx3.1\\text{ eV}$ and $\\kappa\\approx6.4\\text{ nm}^{-1}$. Thinning a low-bias rectangular barrier by 0.2 nm increases WKB transmission by about $e^{2\\kappa(0.2\\,\\text{nm})}\\approx13$. Absolute $J_G$ also requires the stack, oxide bias and a calibrated carrier-supply model or measurement conditions. A high dielectric constant allows greater physical thickness at a given EOT.",
    "history": "As $\\mathrm{SiO}_2$ neared the $2\\text{ nm}$ direct-tunneling wall in the mid-1990s (Lo et al. 1997; Wilk, Wallace & Anthony 2001), the industry spent a decade screening alternative oxides. In 2007, Intel introduced hafnium-based High-$k$/Metal Gate (HKMG) stacks in 45 nm volume production, marking the biggest materials shift in CMOS since the 1960s.",
    "applications": "HKMG stacks are universal in 45 nm and smaller logic CMOS to keep standby gate power in check, while NAND flash memory intentionally harnesses Fowler–Nordheim tunneling through thicker oxides to program and erase stored charge.",
    "misconceptions": [
@@ -7792,12 +7927,12 @@ window.DevText.en = {
     {
      "name": "Ground-State Subband Energy (Triangular Well)",
      "tex": "E_0 \\approx a_0 \\left(\\frac{\\hbar^2 q^2 \\mathcal{E}_s^2}{2 m_z^*}\\right)^{1/3}",
-     "meaning": "Lowest quantized subband energy under the 1D hard-wall triangular-well and effective-mass approximations ($a_0 \\approx 2.338$ is the first zero of the Airy function); on (100) Si, the $\\Delta_2$ valleys have the largest perpendicular mass ($m_z^* = m_l^* = 0.916\\,m_0$) and therefore sit lowest in energy.",
+     "meaning": "Lowest quantized subband energy under the 1D hard-wall triangular-well and effective-mass approximations ($a_0 \\approx 2.338$ is the first zero of the Airy function); on (100) Si, the $\\Delta_2$ valleys have the largest perpendicular mass ($m_z^* = m_l^* = 0.916\\,m_0$) and therefore sit lowest in energy. Divide the result by $1.602176634\\times10^{-19}\\text{ J/eV}$ to report eV.",
      "vars": [
       [
        "E_0",
        "Ground-state subband energy above band edge",
-       "\\text{J} \\text{ or } \\text{eV}"
+       "J"
       ],
       [
        "a_0",
@@ -7829,12 +7964,12 @@ window.DevText.en = {
     {
      "name": "Inversion-Layer Charge Centroid",
      "tex": "z_{\\text{av}} = \\frac{2 E_0}{3 q \\mathcal{E}_s} \\propto \\mathcal{E}_s^{-1/3}",
-     "meaning": "Average depth of the inversion charge inside the silicon derived from the virial theorem; valid in the electric quantum limit where the ground subband $E_0$ carries most of the carriers.",
+     "meaning": "Average depth of the inversion charge inside the silicon derived from the virial theorem; valid in the electric quantum limit where the ground subband $E_0$ carries most of the carriers. SI inputs give metres. Multiply the numerical result by $10^9$ to report nanometres.",
      "vars": [
       [
        "z_{\\text{av}}",
        "Average inversion-charge depth from interface",
-       "\\text{nm}"
+       "m"
       ],
       [
        "E_0",
@@ -7947,7 +8082,7 @@ window.DevText.en = {
     {
      "name": "Overlap Surface Field (1D Depletion Approximation)",
      "tex": "\\mathcal{E}_s \\approx \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}}} \\frac{V_{DG} - V_{FB} - \\Delta\\psi_{\\min}}{t_{\\text{ox}}} \\approx \\frac{V_{DS} - V_{GS} - 1.2\\text{ V}}{3 t_{\\text{ox}}}",
-     "meaning": "Estimates the vertical electric field at the $n^+$ drain overlap surface from 1D Gauss's law (neglecting 2D lateral field enhancement); the simplified form assumes an $n^+$-poly gate over an $n^+$ drain ($V_{FB} \\approx 0$), minimum band bending $\\Delta\\psi_{\\min} \\approx 1.2\\text{ V}$ ($\\approx E_g/q$), and $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3$.",
+     "meaning": "Estimates the vertical electric field at the $n^+$ drain overlap surface from 1D Gauss's law (neglecting 2D lateral field enhancement); the simplified form assumes an $n^+$-poly gate over an $n^+$ drain ($V_{FB} \\approx 0$), minimum band bending $\\Delta\\psi_{\\min} \\approx 1.2\\text{ V}$ ($\\approx E_g/q$), and $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3$. Use this field estimate only where it gives a positive field large enough for band-to-band tunneling.",
      "vars": [
       [
        "\\mathcal{E}_s",
@@ -8005,13 +8140,13 @@ window.DevText.en = {
     },
     {
      "name": "Characteristic BTBT Field $B$",
-     "tex": "B = \\frac{\\pi \\sqrt{m_r^*} E_g^{3/2}}{2\\sqrt{2}\\, q \\hbar}",
-     "meaning": "From Kane's band-to-band tunneling theory, capturing the exponential sensitivity to bandgap $E_g$ and reduced tunneling effective mass $m_r^*$; for Si ($E_g = 1.12\\text{ eV}$, $m_r^* \\approx 0.20\\,m_0$), $B \\approx 21.3\\text{ MV/cm}$.",
+     "tex": "B=\\frac{1}{100}\\frac{\\pi\\sqrt{m_r^*}E_g^{3/2}}{2\\sqrt2\\,q\\hbar}",
+     "meaning": "From Kane's band-to-band tunneling theory, capturing the exponential sensitivity to bandgap $E_g$ and reduced tunneling effective mass $m_r^*$; for Si ($E_g = 1.12\\text{ eV}$, $m_r^* \\approx 0.20\\,m_0$), $B \\approx 21.3\\text{ MV/cm}$. The factor 1/100 converts the SI result to V/cm.",
      "vars": [
       [
        "B",
        "Characteristic tunneling field",
-       "\\text{V/m}"
+       "V/cm"
       ],
       [
        "m_r^*",
@@ -8055,7 +8190,7 @@ window.DevText.en = {
    ],
    "quiz": [
     {
-     "q": "While sweeping $V_{GS}$ from $0\\text{ V}$ to $-0.8\\text{ V}$ on an nMOSFET at $V_{DS} = 2\\text{ V}$, drain current rises sharply, substrate current $I_B$ matches that rise, and gate current $I_G$ stays negligible. What is the dominant mechanism?",
+     "q": "An nMOSFET is operated below impact-ionization onset, with generation concentrated near the gate–drain overlap. As $V_{GS}$ goes more negative, drain and body currents rise together and gate current stays small. Which listed mechanism best fits?",
      "options": [
       "Subthreshold thermal diffusion",
       "Direct gate-oxide tunneling",
@@ -8077,15 +8212,15 @@ window.DevText.en = {
      "explain": "A graded LDD spreads out the depletion region and lowers the peak surface field $\\mathcal{E}_s$, exponentially suppressing BTBT; all other choices raise $\\mathcal{E}_s$."
     },
     {
-     "q": "Why doesn't a steady hole inversion layer form at the $n^+$ drain surface under negative $V_{GS}$ to screen the gate field?",
+     "q": "With the drain–body junction reverse biased and GIDL occurring at the drain overlap, where are the generated holes mainly collected?",
      "options": [
       "Holes cannot exist near a silicon surface",
-      "Generated holes are immediately swept laterally into the lower-potential $p$-type substrate",
+      "They are swept into the p-type body and collected at the body terminal.",
       "All holes tunnel straight through the oxide into the gate",
       "The bandgap of heavily doped $n^+$ silicon exceeds $5\\text{ eV}$"
      ],
      "answer": 1,
-     "explain": "Because the $p$-substrate sits at a lower potential than the biased $n^+$ drain, holes generated at the surface are swept away before they can accumulate, locking the overlap in deep depletion."
+     "explain": "At this bias the reverse-biased drain–body field separates the generated electron–hole pairs. The holes contribute to body current."
     }
    ]
   },
@@ -8138,13 +8273,13 @@ window.DevText.en = {
     },
     {
      "name": "Boltzmann Subthreshold Floor & Off-Current",
-     "tex": "S = \\frac{k_B T}{q} \\ln(10) \\left(1 + \\frac{C_d}{C_{\\text{ox}}}\\right) \\ge 59.5\\text{ mV/dec}, \\quad I_{\\text{off}} = I_{\\text{th}} \\cdot 10^{-V_{\\text{th}}/S}",
+     "tex": "S=\\frac{k_BT}{q}\\ln(10)\\left(1+\\frac{C_d}{C_{\\text{ox}}}\\right),\\qquad I_{\\text{off}}=I_{\\text{th}}10^{-V_{\\text{th}}/S}",
      "meaning": "Thermal Boltzmann statistics prevent $S$ from falling below $\\approx 60\\text{ mV/dec}$ at 300 K ('Boltzmann tyranny'), blocking continued $V_{\\text{th}}$ and $V_{DD}$ scaling in conventional thermionic MOSFETs.",
      "vars": [
       [
        "S",
        "Subthreshold swing",
-       "\\text{mV/dec}"
+       "\\text{V/dec}"
       ],
       [
        "k_B T/q",
@@ -8163,13 +8298,18 @@ window.DevText.en = {
       ],
       [
        "I_{\\text{off}}",
-       "Subthreshold leakage at $V_{GS} = 0$",
+       "Subthreshold leakage at zero gate–source bias",
        "\\text{A}"
       ],
       [
        "V_{\\text{th}}",
        "Threshold voltage",
        "\\text{V}"
+      ],
+      [
+       "I_{\\text{th}}",
+       "Reference drain current at threshold",
+       "A"
       ]
      ]
     },
@@ -8209,7 +8349,7 @@ window.DevText.en = {
     "Because $S \\ge 60\\text{ mV/dec}$ does not scale with geometry, halving $V_{\\text{th}}$ drives $I_{\\text{off}} \\propto 10^{-V_{\\text{th}}/S}$ up by orders of magnitude, forcing $V_{\\text{th}}$ and $V_{DD}$ to plateau.",
     "Re-evaluating power density at fixed $V_{DD}$ gives $P_{\\text{dyn}}/A \\propto \\frac{(C_g/\\kappa) V_{DD}^2 f}{A/\\kappa^2} = \\kappa \\frac{C_g V_{DD}^2 f}{A}$, pushing power density rapidly into the thermal cooling ceiling."
    ],
-   "example": "Consider a $1\\text{ cm}^2$ baseline chip operating at $V_{DD0} = 1.0\\text{ V}$, $V_{\\text{th}0} = 0.30\\text{ V}$, $f_0 = 2.0\\text{ GHz}$, $S = 75\\text{ mV/dec}$, and dynamic power $50\\text{ W}$ ($50\\text{ W/cm}^2$). Now shrink linear dimensions by $\\kappa = 2$ ($4\\times$ as many transistors in $1\\text{ cm}^2$, each with $C_g/2$): (1) Under ideal Dennard scaling ($V_{DD} = 0.5\\text{ V}$, $V_{\\text{th}} = 0.15\\text{ V}$, $f = 4.0\\text{ GHz}$), each transistor burns $(1/2)(1/2)^2 \\times 2 = 1/4$ as much dynamic power, keeping total dynamic power density at $50\\text{ W/cm}^2$—but dropping $V_{\\text{th}}$ by $150\\text{ mV}$ boosts per-transistor leakage by at least $10^{150/75} = 100\\times$ (even more once the doubled $C_{\\text{ox}}$ is included), blowing up standby power. (2) Under fixed-voltage scaling ($V_{DD} = 1.0\\text{ V}$): attempting $f = 4.0\\text{ GHz}$ pushes power density to $4 \\times (1/2) \\times 1^2 \\times 2 \\times 50 = 200\\text{ W/cm}^2$, far beyond the $\\sim 100\\text{ W/cm}^2$ air-cooling wall; even freezing the clock at $2.0\\text{ GHz}$ doubles power density to $100\\text{ W/cm}^2$, hitting the thermal limit.",
+   "example": "A 1 square centimetre chip dissipates $50\\text{ W/cm}^2$ dynamically at $V_{DD}=1.0\\text{ V}$, $V_{\\text{th}}=0.30\\text{ V}$ and $f=2.0\\text{ GHz}$. Halving the linear dimensions quadruples device count and halves gate capacitance per device. Ideal Dennard scaling halves the voltages and doubles frequency, cutting dynamic power per transistor to one quarter and keeping density at $50\\text{ W/cm}^2$. At fixed $S=75\\text{ mV/dec}$ and $I_{\\text{th}}$, reducing threshold from 0.30 V to 0.15 V increases per-device off current by $10^{150/75}=100$. With the original supply voltage, 4.0 GHz gives $200\\text{ W/cm}^2$ and 2.0 GHz gives $100\\text{ W/cm}^2$. The latter reaches the thermal budget if this cooling system can remove $100\\text{ W/cm}^2$.",
    "numbers": "From 1974 to 2004, $V_{DD}$ fell from $5\\text{ V}$ to $\\sim 1.0\\text{ V}$ while CPU clocks rose from a few MHz to $\\sim 3.8\\text{ GHz}$; since 2005, $V_{DD}$ has hovered at $0.65\\text{--}1.0\\text{ V}$, clocks plateaued near $3\\text{--}5\\text{ GHz}$, and practical air-cooled power density sits around $80\\text{--}120\\text{ W/cm}^2$.",
    "history": "In 1974, Robert Dennard and coworkers at IBM published the constant-field MOSFET scaling laws in IEEE JSSC, providing the physics blueprint for three decades of exponential computing gains. Around 2005 (90/65 nm), surging leakage and thermal limits ended the single-core clock-speed race and forced the entire industry toward multicore processors.",
    "applications": "The Power Wall directly drove the adoption of multicore and heterogeneous architectures, dynamic voltage and frequency scaling (DVFS), steep-slope FinFET/GAA transistors, domain-specific accelerators, and 'dark silicon' power gating.",
@@ -8266,8 +8406,8 @@ window.DevText.en = {
    "equations": [
     {
      "name": "Drude Carrier Mobility",
-     "tex": "\\mu = \\frac{q \\tau}{m_c^*}",
-     "meaning": "Captures the dual mechanism of strain engineering: lowering transport effective mass $m_c^*$ via band repopulation/warping while increasing scattering time $\\tau$ by suppressing intervalley or interband phonon transitions.",
+     "tex": "\\mu=10^4\\frac{q\\tau}{m_c^*}",
+     "meaning": "Captures the dual mechanism of strain engineering: lowering transport effective mass $m_c^*$ via band repopulation/warping while increasing scattering time $\\tau$ by suppressing intervalley or interband phonon transitions. The numerical factor converts the SI result to square centimetres per volt-second.",
      "vars": [
       [
        "\\mu",
@@ -8361,8 +8501,8 @@ window.DevText.en = {
     "Once $\\Delta E_c > \\hbar\\omega_{\\text{op}} \\approx 60\\text{ meV}$, electrons in $\\Delta_2$ can rarely absorb optical phonons to scatter into $\\Delta_4$ ($f$-type intervalley scattering), increasing $\\tau$ and raising total mobility gain to $\\sim 70\\%\\text{--}80\\%$.",
     "For uniaxial stress, starting from the piezoresistance relation $\\frac{\\Delta\\rho}{\\rho_0} = \\pi_\\parallel \\sigma_\\parallel + \\pi_\\perp \\sigma_\\perp$ and $\\rho \\propto 1/\\mu$ at fixed carrier density, first-order expansion gives $\\frac{\\Delta\\mu}{\\mu_0} \\approx -\\pi_\\parallel \\sigma_\\parallel - \\pi_\\perp \\sigma_\\perp$."
    ],
-   "example": "First, for nMOS on relaxed $\\text{Si}_{0.80}\\text{Ge}_{0.20}$ ($x = 0.20$), in-plane tensile strain is $\\varepsilon_\\parallel \\approx 0.042 \\times 0.20 = 0.84\\%$, giving $\\Delta E_c \\approx 0.67 \\times 0.20 = 0.134\\text{ eV} = 134\\text{ meV}$. At 300 K ($k_B T = 25.85\\text{ meV}$), the valley ratio is $n_{\\Delta_4}/n_{\\Delta_2} = 2\\exp(-134/25.85) = 2 \\times 0.00561 = 0.0112$, so $f_{\\Delta_2} = 1/(1 + 0.0112) = 98.9\\%$ of electrons occupy the light-in-plane $\\Delta_2$ valleys (vs. $33.3\\%$ in unstrained bulk Si). The mass drop ($0.258\\,m_0 \\to 0.19\\,m_0$) gives $+36\\%$ alone, and suppressed $\\Delta_2 \\leftrightarrow \\Delta_4$ phonon scattering ($\\Delta E_c = 134\\text{ meV} > 60\\text{ meV}$) brings total mobility gain to $\\sim 70\\%\\text{--}80\\%$. Second, for a (100)/$\\langle 110 \\rangle$ pMOS with embedded SiGe source/drain applying $\\sigma_\\parallel = -0.6\\text{ GPa} = -6.0 \\times 10^8\\text{ Pa}$ and $\\pi_{\\parallel,p} = +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$, $\\frac{\\Delta\\mu_p}{\\mu_{p0}} \\approx -(71.8 \\times 10^{-11})(-6.0 \\times 10^8) = +43.1\\%$.",
-   "numbers": "Typical CMOS channel stresses are $0.5\\text{--}2.0\\text{ GPa}$ ($0.3\\%\\text{--}1.5\\%$ strain), delivering $30\\%\\text{--}80\\%$ electron mobility enhancement in nMOS and $50\\%\\text{--}120\\%$ hole mobility enhancement in pMOS.",
+   "example": "First, for nMOS on relaxed $\\text{Si}_{0.80}\\text{Ge}_{0.20}$ ($x = 0.20$), in-plane tensile strain is $\\varepsilon_\\parallel \\approx 0.042 \\times 0.20 = 0.84\\%$, giving $\\Delta E_c \\approx 0.67 \\times 0.20 = 0.134\\text{ eV} = 134\\text{ meV}$. At 300 K ($k_B T = 25.85\\text{ meV}$), the valley ratio is $n_{\\Delta_4}/n_{\\Delta_2} = 2\\exp(-134/25.85) = 2 \\times 0.00561 = 0.0112$, so $f_{\\Delta_2} = 1/(1 + 0.0112) = 98.9\\%$ of electrons occupy the light-in-plane $\\Delta_2$ valleys (vs. $33.3\\%$ in unstrained bulk Si). At fixed scattering time, the transport-mass change from $0.258m_0$ to $0.19m_0$ gives a 36% gain. Any additional scattering contribution depends on the rates for individual transitions. Second, for a (100)/$\\langle 110 \\rangle$ pMOS with embedded SiGe source/drain applying $\\sigma_\\parallel = -0.6\\text{ GPa} = -6.0 \\times 10^8\\text{ Pa}$ and $\\pi_{\\parallel,p} = +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$, $\\frac{\\Delta\\mu_p}{\\mu_{p0}} \\approx -(71.8 \\times 10^{-11})(-6.0 \\times 10^8) = +43.1\\%$. The pMOS value of 43.1% is a first-order estimate that extrapolates a small-stress bulk coefficient to 0.6 GPa.",
+   "numbers": "Some CMOS processes use channel stresses of order 0.5–2 GPa. Mobility enhancement is technology-dependent and varies with orientation, stress components and inversion field.",
    "history": "C. S. Smith first measured the piezoresistance of silicon and germanium in 1954, and researchers explored biaxial strained-Si wafers throughout the 1990s. In 2003, Scott Thompson's team at Intel brought process-induced uniaxial strained silicon (embedded SiGe pMOS stressors and tensile nitride nMOS liners) into high-volume 90 nm manufacturing, launching a staple technology used in every advanced logic node since.",
    "applications": "Embedded SiGe stressors, dual-stress contact-etch-stop liners (CESL), stress memorization techniques (SMT), and strained FinFET/nanosheet channels are standard across modern CPUs, GPUs, and mobile SoCs.",
    "misconceptions": [
@@ -8478,12 +8618,12 @@ window.DevText.en = {
     {
      "name": "FD-SOI Subthreshold Swing",
      "tex": "S = \\frac{k_B T}{q} \\ln(10) \\left(1 + \\gamma_{\\text{BG}}\\right)",
-     "meaning": "Long-channel FD-SOI subthreshold swing neglecting interface trap capacitance ($C_{\\text{it}} = 0$); because $\\gamma_{\\text{BG}} \\ll 1$, $S$ sits close to $59.5\\text{ mV/dec}$ at 300 K, exposing the modest trade-off between thinning $t_{\\text{BOX}}$ for stronger back-biasing and slightly raising $S$.",
+     "meaning": "Long-channel FD-SOI subthreshold swing neglecting interface trap capacitance ($C_{\\text{it}} = 0$); because $\\gamma_{\\text{BG}} \\ll 1$, $S$ sits close to $59.5\\text{ mV/dec}$ at 300 K, exposing the modest trade-off between thinning $t_{\\text{BOX}}$ for stronger back-biasing and slightly raising $S$. The back gate is held at fixed potential and the model uses a series capacitive divider. Multiply the result in V/dec by $10^3$ to report mV/dec.",
      "vars": [
       [
        "S",
        "Subthreshold swing",
-       "\\text{mV/dec}"
+       "V/dec"
       ],
       [
        "k_B T/q",
@@ -8533,7 +8673,7 @@ window.DevText.en = {
     "In subthreshold at fixed $V_{\\text{BG}}$ ($\\Delta V_{\\text{BG}} = 0$), $\\frac{\\partial V_G}{\\partial \\psi_{s1}} = 1 + \\frac{C_{\\text{sub,eff}}}{C_{\\text{ox}}} = 1 + \\gamma_{\\text{BG}}$, directly giving $S = \\frac{k_B T}{q}\\ln(10)(1 + \\gamma_{\\text{BG}})$.",
     "Solving the 2D Poisson equation with a parabolic vertical potential approximation (Yan et al., 1992) yields the lateral potential decay length $\\lambda = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{Si}} t_{\\text{ox}}}$, showing why thinning $t_{\\text{Si}}$ tightens short-channel control."
    ],
-   "example": "Consider a 22 nm UTBB FD-SOI nMOSFET with front-gate $t_{\\text{ox}} = 1.5\\text{ nm}$, lightly doped body $t_{\\text{Si}} = 6.0\\text{ nm}$ ($N_A = 10^{15}\\text{ cm}^{-3}$), and $t_{\\text{BOX}} = 20\\text{ nm}$ at 300 K ($\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}} = 3.9/11.7 = 1/3$). First, verify full depletion: $\\phi_F = 0.02585\\ln(10^{15}/10^{10}) = 0.298\\text{ V}$ ($0.299\\text{ V}$ using $n_i = 9.65 \\times 10^9\\text{ cm}^{-3}$), giving $W_{d,\\max} = \\sqrt{\\frac{4 \\times 8.854 \\times 10^{-14} \\times 11.7 \\times 0.298}{1.602 \\times 10^{-19} \\times 10^{15}}} = 878\\text{ nm} \\gg 6.0\\text{ nm}$. Second, find the back-gate coupling factor: $\\gamma_{\\text{BG}} = \\frac{1.5}{20 + (1/3)(6.0)} = \\frac{1.5}{22.0} = 0.0682$ ($68.2\\text{ mV/V}$). Third, ideal subthreshold swing is $S = 59.5 \\times (1 + 0.0682) = 63.6\\text{ mV/dec}$. Fourth, applying forward back-bias $\\Delta V_{\\text{BG}} = +2.0\\text{ V}$ shifts $\\Delta V_{\\text{th}} = -0.0682 \\times 2.0 = -136\\text{ mV}$ for speed boost; reversing to $\\Delta V_{\\text{BG}} = -2.0\\text{ V}$ raises $V_{\\text{th}}$ by $+136\\text{ mV}$, cutting subthreshold leakage by $10^{136/63.6} \\approx 138\\times$. Fifth, natural length is $\\lambda = \\sqrt{3 \\times 6.0 \\times 1.5} = 5.20\\text{ nm}$, maintaining solid electrostatic control down to $L_g \\approx 20\\text{ nm}$.",
+   "example": "Consider a 22 nm UTBB FD-SOI nMOSFET with front-gate $t_{\\text{ox}} = 1.5\\text{ nm}$, lightly doped body $t_{\\text{Si}} = 6.0\\text{ nm}$ ($N_A = 10^{15}\\text{ cm}^{-3}$), and $t_{\\text{BOX}} = 20\\text{ nm}$ at 300 K ($\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}} = 3.9/11.7 = 1/3$). First, verify full depletion: $\\phi_F = 0.02585\\ln(10^{15}/10^{10}) = 0.298\\text{ V}$ ($0.299\\text{ V}$ using $n_i = 9.65 \\times 10^9\\text{ cm}^{-3}$), giving $W_{d,\\max} = \\sqrt{\\frac{4 \\times 8.854 \\times 10^{-14} \\times 11.7 \\times 0.298}{1.602 \\times 10^{-19} \\times 10^{15}}} = 878\\text{ nm} \\gg 6.0\\text{ nm}$. Second, find the back-gate coupling factor: $\\gamma_{\\text{BG}} = \\frac{1.5}{20 + (1/3)(6.0)} = \\frac{1.5}{22.0} = 0.0682$ ($68.2\\text{ mV/V}$). Third, ideal subthreshold swing is $S = 59.5 \\times (1 + 0.0682) = 63.6\\text{ mV/dec}$. Fourth, applying forward back-bias $\\Delta V_{\\text{BG}} = +2.0\\text{ V}$ shifts $\\Delta V_{\\text{th}} = -0.0682 \\times 2.0 = -136\\text{ mV}$ for speed boost; reversing to $\\Delta V_{\\text{BG}} = -2.0\\text{ V}$ raises $V_{\\text{th}}$ by $+136\\text{ mV}$, cutting subthreshold leakage by $10^{136/63.6} \\approx 138\\times$. Fifth, natural length is $\\lambda = \\sqrt{3 \\times 6.0 \\times 1.5} = 5.20\\text{ nm}$, maintaining solid electrostatic control down to $L_g \\approx 20\\text{ nm}$. The 63.6 mV/dec result uses an ideal divider with a fixed back-gate node. The lab uses a separate empirical swing based on $\\lambda$ and a 20 nm illustrative depletion criterion. The bulk depletion width in this example is about $0.878\\,\\mu\\text{m}$.",
    "numbers": "Modern UTBB FD-SOI (e.g., 22FDX): $t_{\\text{Si}} \\approx 5\\text{--}7\\text{ nm}$, $t_{\\text{BOX}} \\approx 10\\text{--}25\\text{ nm}$, $S \\approx 63\\text{--}68\\text{ mV/dec}$, back-bias factor $\\gamma_{\\text{BG}} \\approx 70\\text{--}85\\text{ mV/V}$ across $\\pm 2\\text{--}3\\text{ V}$.",
    "history": "SOI began with silicon-on-sapphire in the 1960s–70s, but commercial thin-film SOI took off after Michel Bruel at CEA-Leti invented the hydrogen-implant Smart Cut wafer-transfer process in 1995. IBM deployed PD-SOI in PowerPC processors starting around 1998, while STMicroelectronics and GlobalFoundries later matured 28 nm/22 nm UTBB FD-SOI as a low-power, RF-capable planar alternative to FinFETs.",
    "applications": "FD-SOI excels in ultra-low-power IoT microcontrollers, automotive MCUs, 5G mmWave RF front-ends (low parasitics, high $f_{\\max}$), and radiation-hardened aerospace electronics; PD-SOI also powers RF switches and silicon photonics.",
@@ -8766,7 +8906,7 @@ window.DevText.en = {
     {
      "name": "Rectangular GAA Natural Length",
      "tex": "\\lambda_{\\text{GAA}} = \\left[\\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)\\right]^{-1/2}",
-     "meaning": "Electrostatic natural length under full depletion and 2D transverse parabolic-potential approximation. Reduces to the double-gate limit set by $T_{\\text{sh}}$ when $W_{\\text{sh}} \\gg T_{\\text{sh}}$, and to $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$ for a square nanowire ($W_{\\text{sh}} = T_{\\text{sh}} = d$).",
+     "meaning": "Electrostatic natural length under full depletion and 2D transverse parabolic-potential approximation. Reduces to the double-gate limit set by $T_{\\text{sh}}$ when $W_{\\text{sh}} \\gg T_{\\text{sh}}$, and to $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$ for a square nanowire ($W_{\\text{sh}} = T_{\\text{sh}} = d$). The lab uses a width-independent proxy with fixed EOT = 1 nm. It takes $\\lambda=\\sqrt{3T_{\\text{sh}}\\,\\text{EOT}/4}$, so changing width varies $W_{\\text{eff}}$ while $\\lambda$ stays near 1.94 nm at 5 nm thickness.",
      "vars": [
       [
        "\\lambda_{\\text{GAA}}",
@@ -8803,12 +8943,12 @@ window.DevText.en = {
     {
      "name": "Quantum-Confinement Ground-State Shift",
      "tex": "\\Delta E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* T_{\\text{sh}}^2}",
-     "meaning": "In the infinite-well approximation, vertical confinement across ultra-thin $T_{\\text{sh}}$ raises the lowest subband energy and widens the effective bandgap, shifting $V_{\\text{th}}$ upward and magnifying sensitivity to thickness fluctuations below $5\\text{ nm}$.",
+     "meaning": "In the infinite-well approximation, vertical confinement across ultra-thin $T_{\\text{sh}}$ raises the lowest subband energy and widens the effective bandgap, shifting $V_{\\text{th}}$ upward and magnifying sensitivity to thickness fluctuations below $5\\text{ nm}$. Divide by $1.602176634\\times10^{-19}\\text{ J/eV}$ to report eV.",
      "vars": [
       [
        "\\Delta E_1",
        "Ground-state subband energy shift",
-       "eV"
+       "J"
       ],
       [
        "\\hbar",
@@ -8836,7 +8976,7 @@ window.DevText.en = {
     "Substituting $\\frac{\\partial^2 \\psi}{\\partial y^2} + \\frac{\\partial^2 \\psi}{\\partial z^2} = 2c_y + 2c_z$ into Poisson's equation produces $\\frac{d^2 \\psi_c}{dx^2} - \\frac{\\psi_c - \\psi_g'}{\\lambda_{\\text{GAA}}^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$ with $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)$.",
     "Thus vertical and lateral gate confinement add in inverse-square form: epitaxially controlled $T_{\\text{sh}}$ anchors electrostatic integrity while $W_{\\text{sh}}$ can be widened independently for high drive current."
    ],
-   "example": "Consider a 2 nm-class 3-sheet silicon GAA nanosheet FET with $N_{\\text{sh}} = 3$, $W_{\\text{sh}} = 25\\text{ nm}$, $T_{\\text{sh}} = 5\\text{ nm}$, $L_g = 12\\text{ nm}$, $t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$, and $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$.\n1. Effective channel width: $W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$, achieving a $7.2\\times$ width density over a $25\\text{ nm}$ lateral silicon footprint.\n2. Natural length: $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$, so $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$.\n3. Short-channel check: $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$, preserving strong SCE immunity at $12\\text{ nm}$ gate length. For comparison, 3 stacked $5\\text{ nm} \\times 5\\text{ nm}$ square nanowires achieve an even tighter $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$, but offer only $W_{\\text{eff}} = 3 \\times 4 \\times 5 = 60\\text{ nm}$—just one-third the drive current.",
+   "example": "Consider a 2 nm-class 3-sheet silicon GAA nanosheet FET with $N_{\\text{sh}} = 3$, $W_{\\text{sh}} = 25\\text{ nm}$, $T_{\\text{sh}} = 5\\text{ nm}$, $L_g = 12\\text{ nm}$, $t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$, and $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$.\n1. Effective channel width: $W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$, achieving a $7.2\\times$ width density over a $25\\text{ nm}$ lateral silicon footprint.\n2. Natural length: $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$, so $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$.\n3. Short-channel check: $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$, preserving strong SCE immunity at $12\\text{ nm}$ gate length. For comparison, 3 stacked $5\\text{ nm} \\times 5\\text{ nm}$ square nanowires achieve an even tighter $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$, but offer only $W_{\\text{eff}} = 3 \\times 4 \\times 5 = 60\\text{ nm}$—one-third the gated perimeter. This gives one-third the current if current per gated perimeter is held constant. Mobility, confinement and contacts can change that ratio.",
    "numbers": "Typical 3 nm/2 nm GAA nanosheets: $N_{\\text{sh}} = 3\\text{--}4$, $T_{\\text{sh}} \\approx 5\\text{--}6\\text{ nm}$, $W_{\\text{sh}} \\approx 15\\text{--}50\\text{ nm}$, $L_g \\approx 12\\text{--}15\\text{ nm}$, $\\text{EOT} \\approx 0.7\\text{--}0.85\\text{ nm}$, $SS \\approx 63\\text{--}70\\text{ mV/dec}$, $V_{DD} \\approx 0.6\\text{--}0.75\\text{ V}$.",
    "history": "Surrounding-gate concepts emerged with Fujio Masuoka's SGT (1988) and Jean-Pierre Colinge's GAA SOI FET (1990), followed by Samsung's MBCFET (2003) and IBM's manufacturable stacked nanosheet demonstration (2017). Samsung launched volume GAA production at 3 nm in 2022, with TSMC N2 and Intel 18A (RibbonFET) adopting nanosheets as the industry standard for 2 nm-class logic.",
    "applications": "Primary logic transistor architecture at 3 nm, 2 nm, and beyond for flagship mobile SoCs, data-center CPUs/GPUs, and high-efficiency AI accelerators.",
@@ -8893,7 +9033,7 @@ window.DevText.en = {
     {
      "name": "Standard-Cell Height Scaling Ratio",
      "tex": "\\frac{H_{\\text{CFET}}}{H_{\\text{planar}}} = \\frac{\\max(W_n, W_p) + H_{\\text{margin}}}{W_n + W_p + S_{np} + H_{\\text{margin}}}",
-     "meaning": "Ideal zero-routing-overhead limit for vertical CMOS folding (assisted by backside power delivery); accounting for practical vertical via and routing margins, typical cell-area savings are 35%–45%.",
+     "meaning": "This is a geometric height ratio with no added routing overhead. Real cell area also depends on cell width, metal tracks and pitch, vertical contacts and routing.",
      "vars": [
       [
        "H_{\\text{CFET}}",
@@ -8984,7 +9124,7 @@ window.DevText.en = {
     "Both heat fluxes combine through the bottom-to-substrate thermal resistance $R_{\\text{th,sub}}$, raising the bottom tier by $\\Delta T_{\\text{bot}} = (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$.",
     "Summing the two drops gives $\\Delta T_{\\text{top}} = P_{\\text{top}} R_{\\text{th,iso}} + (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$, showing quantitatively why thermal coupling penalizes the upper tier even when per-transistor power stays unchanged."
    ],
-   "example": "1. Area scaling: Take a side-by-side GAA cell with $W_n = W_p = 25\\text{ nm}$, $S_{np} = 35\\text{ nm}$, and $H_{\\text{margin}} = 35\\text{ nm}$, giving $H_{\\text{planar}} = 25 + 25 + 35 + 35 = 120\\text{ nm}$. In the ideal CFET limit, $H_{\\text{CFET}} = \\max(25, 25) + 35 = 60\\text{ nm}$—a $50\\%$ height reduction (typically $35\\%\\text{--}45\\%$ after vertical contact margins).\n2. Thermal coupling and parasitics: Let each tier dissipate $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$ with effective thermal resistances $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$ and $R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$. Then $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$ and $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$—$2.75\\times$ higher than an isolated single transistor ($4.0\\text{ K}$). Meanwhile, for $\\text{SiO}_2$ isolation ($\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$), $t_{\\text{iso}} = 20\\text{ nm}$, and overlap area $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$, $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$ (roughly $5\\%$ of a ~100 aF gate capacitance per overlap, accumulating across dense local vias).",
+   "example": "1. Cell-height estimate. A side-by-side GAA cell with $W_n=W_p=25\\text{ nm}$, $S_{np}=35\\text{ nm}$ and $H_{\\text{margin}}=35\\text{ nm}$ is 120 nm high. Ideal stacking gives 60 nm, a 50% height reduction. The modeled area also halves if cell width stays fixed and contacts and routing fit. An Imec study used four tracks at a 16 nm metal pitch, an example of the layout constraints needed for a real projection.\n2. Thermal coupling and parasitics: Let each tier dissipate $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$ with effective thermal resistances $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$ and $R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$. Then $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$ and $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$—$2.75\\times$ higher than an isolated single transistor ($4.0\\text{ K}$). Meanwhile, for $\\text{SiO}_2$ isolation ($\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$), $t_{\\text{iso}} = 20\\text{ nm}$, and overlap area $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$, $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$ (roughly $5\\%$ of a ~100 aF gate capacitance per overlap, accumulating across dense local vias).",
    "numbers": "Research targets (~2030 A10/A7 nodes): ~35%–50% logic cell area reduction, ~20%–40% SRAM area reduction, total vertical stack height ~150–250 nm, interlayer isolation $t_{\\text{iso}} \\approx 20\\text{--}40\\text{ nm}$.",
    "history": "Vertically stacked complementary transistors were first conceived by Gibbons and Lee in 1980 (JMOS), but waited decades for nanometer-scale epitaxy and etching. In 2018, imec formalized the modern nanosheet-based CFET roadmap, and between 2020 and 2024 Intel, TSMC, Samsung, and imec demonstrated functional monolithic and sequential CFET inverters at IEDM.",
    "applications": "Currently in advanced R&D, targeted at sub-1 nm (A10/A7) high-density logic processors, ultra-compact on-chip SRAM, and AI compute engines around ~2030.",
@@ -8995,7 +9135,7 @@ window.DevText.en = {
    ],
    "quiz": [
     {
-     "q": "What is the primary physical and layout mechanism by which CFET shrinks standard-cell area by 35%–50% compared to side-by-side GAA?",
+     "q": "What layout mechanism can reduce standard-cell height in a CFET when the metal pitch and contact routing permit it?",
      "options": [
       "Shrinking individual gate lengths below 2 nm",
       "Stacking nFET and pFET vertically to eliminate horizontal n-to-p isolation spacing and overlap active areas",
@@ -9056,23 +9196,28 @@ window.DevText.en = {
       [
        "E_g",
        "Semiconductor bandgap",
-       "J\\text{ (or eV)}"
+       "J"
       ],
       [
        "\\mathcal{E}",
        "Effective source-channel tunnel junction field",
-       "V/cm"
+       "V/m"
       ],
       [
        "\\hbar",
        "Reduced Planck constant",
        "J\\cdot s"
+      ],
+      [
+       "q",
+       "Elementary charge",
+       "C"
       ]
      ]
     },
     {
      "name": "Kane Local BTBT Generation Rate",
-     "tex": "G_{\\text{BTBT}} = A_{\\text{K}} \\mathcal{E}^{D} \\exp\\left(-\\frac{B_{\\text{K}}}{\\mathcal{E}}\\right), \\quad B_{\\text{K}} = \\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar}",
+     "tex": "G_{\\text{BTBT}}=A_K\\mathcal{E}^D e^{-B_K/\\mathcal{E}},\\qquad B_K=\\frac{1}{100}\\frac{4\\sqrt{2m_r^*}E_g^{3/2}}{3q\\hbar}",
      "meaning": "Local volumetric tunneling generation rate under uniform-field WKB approximation; $D = 2$ for direct-gap materials and $D = 2.5$ for phonon-assisted indirect-gap tunneling such as Si.",
      "vars": [
       [
@@ -9081,9 +9226,9 @@ window.DevText.en = {
        "cm^{-3}\\cdot s^{-1}"
       ],
       [
-       "A_{\\text{K}},\\,B_{\\text{K}}",
-       "Material-dependent Kane tunneling parameters",
-       "depends on D / V\\cdot cm^{-1}"
+       "B_K",
+       "Characteristic tunneling field with 1/100 converting the SI result to V/cm",
+       "V/cm"
       ],
       [
        "D",
@@ -9094,13 +9239,28 @@ window.DevText.en = {
        "\\mathcal{E}",
        "Local electric field at the tunnel junction",
        "V/cm"
+      ],
+      [
+       "A_K",
+       "Generation prefactor whose units depend on the field exponent",
+       "\\text{cm}^{-3}\\text{s}^{-1}(\\text{cm/V})^D"
+      ],
+      [
+       "m_r^*,E_g",
+       "Reduced mass and gap, in SI when computing the characteristic field",
+       "kg, J"
+      ],
+      [
+       "q,\\hbar",
+       "Elementary charge and reduced Planck constant",
+       "\\text{C},\\ \\text{J}\\cdot\\text{s}"
       ]
      ]
     },
     {
      "name": "Direct-Gap TFET Point Subthreshold Swing",
-     "tex": "SS_{\\text{TFET}} = \\frac{\\ln(10)}{\\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}}",
-     "meaning": "Ideal point swing derived from $I_D \\propto \\mathcal{E}^2 \\exp(-B_{\\text{K}}/\\mathcal{E})$ (neglecting TAT and band tails). Temperature $T$ does not appear explicitly, $SS$ worsens as $\\mathcal{E}$ grows, and ultra-short electrostatic screening length $\\lambda_{\\text{tun}}$ (large $d\\mathcal{E}/dV_{GS} \\approx 1/\\lambda_{\\text{tun}}$) is essential for sub-60 mV/dec operation.",
+     "tex": "SS_{\\text{TFET}}=\\frac{\\ln(10)}{\\left(\\frac D{\\mathcal E}+\\frac{B_K}{\\mathcal E^2}\\right)\\frac{d\\mathcal E}{dV_{GS}}}",
+     "meaning": "For fixed $A_K$, $B_K$, and effective generation volume, assume drain current is proportional to the local generation rate. The logarithmic derivative of $\\mathcal E^D\\exp(-B_K/\\mathcal E)$ gives the ideal point swing.",
      "vars": [
       [
        "SS_{\\text{TFET}}",
@@ -9121,6 +9281,11 @@ window.DevText.en = {
        "d\\mathcal{E}/dV_{GS}",
        "Gate modulation efficiency of junction field ($\\approx 1/\\lambda_{\\text{tun}}$)",
        "cm^{-1}"
+      ],
+      [
+       "D",
+       "Field exponent of the Kane model",
+       "1"
       ]
      ]
     }
@@ -9183,14 +9348,14 @@ window.DevText.en = {
    "analogy": "Imagine balancing a steel ball right on the crest of a hill between two valleys (a ferroelectric's double-well energy barrier)—normally the slightest nudge sends it tumbling into a valley (hysteretic switching). Now attach a stiff spring (the positive capacitance of the underlying MOSFET) pulling the ball toward the center: if the spring is just stiff enough to overpower the hill's outward push, the crest becomes a stable valley for the combined system, and a small external tug gets amplified by the hill's outward slope! The analogy breaks down in real transistors because a MOSFET's \"spring stiffness\" ($C_{\\text{mos}}$) changes dramatically between off-state and strong inversion, and real polycrystalline ferroelectric films contain multiple domains with switching viscosity that make hysteresis-free GHz quasi-static operation notoriously difficult.",
    "principle": [
     "Unlike a TFET—which attacks the thermal factor $\\frac{k_B T}{q}\\ln(10)$—an NCFET keeps a conventional high-current thermionic MOSFET channel and attacks the body factor $m = \\frac{\\partial V_{GS}}{\\partial \\psi_s}$ in $SS = m \\cdot \\frac{k_B T}{q}\\ln(10)$. In ordinary MOSFETs, positive gate-oxide ($C_{\\text{ox}}$) and semiconductor ($C_s$) capacitances form a capacitive voltage divider forcing $m = 1 + C_s/C_{\\text{ox}} > 1$. Salahuddin and Datta (2008) proposed inserting a ferroelectric operating in its negative differential capacitance regime ($C_{\\text{fe}} = dQ/dV_{\\text{fe}} < 0$) so that surface potential changes faster than applied gate bias ($d\\psi_s > dV_{GS}$), pushing $m < 1$ and $SS < 60\\text{ mV/dec}$.",
-    "Under the quasi-static single-domain Landau–Ginzburg–Devonshire (LGD) approximation below the Curie temperature ($\\alpha < 0$, $\\beta > 0$), a ferroelectric's free energy $U_{\\text{fe}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4 + \\gamma Q^6) - Q V_{\\text{fe}}$ forms a double well whose barrier peak at $Q = 0$ exhibits negative curvature and $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$. Although unstable in isolation, placing it in series with a positive capacitance $C_{\\text{mos}}$ shifts the quadratic energy term to $(\\alpha t_{\\text{fe}} + \\frac{1}{2C_{\\text{mos}}})Q^2$. Whenever the stability criterion $|C_{\\text{fe}}| > C_{\\text{mos}}$ holds, $Q = 0$ becomes a stable global minimum, making the total series capacitance larger than $C_{\\text{mos}}$ without hysteresis.",
-    "Adjusting the ferroelectric thickness ($t_{\\text{fe}}$) slider in the interactive animation reveals the narrow capacitance-matching window: hysteresis-free stability requires $|C_{\\text{fe}}| > C_{\\text{mos}}$, while achieving $SS < 60\\text{ mV/dec}$ ($m_{\\text{NC}} < 1$) requires $|C_{\\text{fe}}| < C_{\\text{ox}}$, sandwiching $|C_{\\text{fe}}|$ inside $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$. Thickening $t_{\\text{fe}}$ lowers $|C_{\\text{fe}}|$, boosting voltage amplification and steepening $SS$—until $|C_{\\text{fe}}|$ drops below $C_{\\text{mos}}$ and hysteresis snaps open (like a ferroelectric memory FeFET). Because $C_{\\text{mos}}$ rises sharply from subthreshold to strong inversion—and real doped $\\text{HfO}_2$ (HZO) films exhibit multi-domain switching and Landau–Khalatnikov viscosity $\\rho$—whether true hysteresis-free GHz quasi-static NCFETs can be realized remains a lively research debate."
+    "Below the Curie temperature, a single-domain Landau model with $\\alpha<0$ can give negative curvature near $Q=0$, with $C_{\\text{fe}}\\approx(2\\alpha t_{\\text{fe}})^{-1}<0$. A positive series capacitance can offset that negative curvature. The total curvature is positive at an operating point where $|C_{\\text{fe}}|>C_{\\text{mos}}$.",
+    "Varying the ferroelectric thickness illustrates local capacitance matching. If $C_{\\text{mos}}<|C_{\\text{fe}}|<C_{\\text{ox}}$, the operating point is locally stable and has subthermal swing. Predicting hysteresis across the transfer curve requires tracing free-energy minima and accessible paths over bias, including domain switching and dynamics where relevant."
    ],
    "equations": [
     {
      "name": "Single-Domain Landau S-Curve",
      "tex": "V_{\\text{fe}} = t_{\\text{fe}}\\left(2\\alpha Q + 4\\beta Q^3 + 6\\gamma Q^5\\right)",
-     "meaning": "Equilibrium voltage-charge relation ($\\partial U_{\\text{fe}}/\\partial Q = 0$, $P \\approx Q$) in the single-domain quasi-static approximation; $\\alpha < 0$ produces negative slope $dV_{\\text{fe}}/dQ < 0$ near $Q = 0$, giving $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$.",
+     "meaning": "Equilibrium voltage-charge relation ($\\partial U_{\\text{fe}}/\\partial Q = 0$, $P \\approx Q$) in the single-domain quasi-static approximation; $\\alpha < 0$ produces negative slope $dV_{\\text{fe}}/dQ < 0$ near $Q = 0$, giving $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$. The SI expression gives capacitance per area in $\\text{F/m}^2$. Multiply by $10^{-4}$ before matching to capacitances in $\\text{F/cm}^2$.",
      "vars": [
       [
        "V_{\\text{fe}}",
@@ -9208,16 +9373,26 @@ window.DevText.en = {
        "C/m^2"
       ],
       [
-       "\\alpha,\\,\\beta,\\,\\gamma",
-       "Landau free-energy coefficients ($\\alpha < 0$ for $T < T_C$)",
-       "m/F\\text{ etc.}"
+       "\\alpha",
+       "Quadratic Landau coefficient",
+       "m/F"
+      ],
+      [
+       "\\beta",
+       "Quartic Landau coefficient",
+       "\\text{m}^5/(\\text{F}\\cdot\\text{C}^2)"
+      ],
+      [
+       "\\gamma",
+       "Sixth-order Landau coefficient",
+       "\\text{m}^9/(\\text{F}\\cdot\\text{C}^4)"
       ]
      ]
     },
     {
-     "name": "Hysteresis-Free Capacitance-Matching Window",
+     "name": "Capacitance window for local stability and subthermal swing",
      "tex": "C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}, \\quad C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}",
-     "meaning": "Stability without hysteresis requires $|C_{\\text{fe}}| > C_{\\text{mos}}$, while sub-60 mV/dec amplification ($m_{\\text{NC}} < 1$) requires $|C_{\\text{fe}}| < C_{\\text{ox}}$; together they tightly bound allowable $t_{\\text{fe}}$.",
+     "meaning": "At the quasi-static operating point, the lower bound gives positive total curvature and the upper bound gives $m_{\\text{NC}}<1$. To assess global stability and hysteresis, check the free-energy minima and switching over the bias path.",
      "vars": [
       [
        "C_{\\text{mos}}",
@@ -9244,7 +9419,7 @@ window.DevText.en = {
     {
      "name": "NCFET Body Factor and Subthreshold Swing",
      "tex": "m_{\\text{NC}} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right), \\quad SS_{\\text{NC}} = m_{\\text{NC}}\\frac{k_B T}{q}\\ln(10)",
-     "meaning": "Quasi-static body factor and subthreshold swing (neglecting interface traps, for $|C_{\\text{fe}}| > C_{\\text{mos}}$); when $|C_{\\text{fe}}| < C_{\\text{ox}}$, the parenthetical term turns negative, yielding $m_{\\text{NC}} < 1$ and $SS < 60\\text{ mV/dec}$.",
+     "meaning": "This is the quasi-static operating-point relation with interface traps neglected. Inside the matching window, $0<m_{\\text{NC}}<1$ gives a swing below the thermal reference at that temperature, about $59.53\\text{ mV/dec}$ at 300 K.",
      "vars": [
       [
        "m_{\\text{NC}}",
@@ -9254,7 +9429,7 @@ window.DevText.en = {
       [
        "SS_{\\text{NC}}",
        "NCFET subthreshold swing",
-       "mV/dec"
+       "V/dec"
       ],
       [
        "k_B T / q",
@@ -9266,24 +9441,24 @@ window.DevText.en = {
    ],
    "derivation": [
     "Place a ferroelectric ($C_{\\text{fe}} < 0$) in series with a baseline MOSFET of capacitance $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$. The total free energy per unit area is $U_{\\text{tot}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4) + \\frac{Q^2}{2C_{\\text{mos}}} - Q V_{GS}$.",
-    "Requiring positive curvature at $Q = 0$ for hysteresis-free stability gives $\\left.\\frac{d^2 U_{\\text{tot}}}{d Q^2}\\right|_{Q=0} = 2\\alpha t_{\\text{fe}} + \\frac{1}{C_{\\text{mos}}} = -\\frac{1}{|C_{\\text{fe}}|} + \\frac{1}{C_{\\text{mos}}} > 0$, i.e., $|C_{\\text{fe}}| > C_{\\text{mos}}$.",
+    "When $Q=0$ is an equilibrium, total energy curvature there is $d^2U_{\\text{tot}}/dQ^2=2\\alpha t_{\\text{fe}}+1/C_{\\text{mos}}$. The positive-curvature condition for local stability is $|C_{\\text{fe}}|>C_{\\text{mos}}$.",
     "Define the internal gate voltage across the baseline MOSFET as $V_{\\text{int}} = V_{\\text{ox}} + \\psi_s$. From series charge continuity $dQ = C_{\\text{fe}} dV_{\\text{fe}} = C_{\\text{mos}} dV_{\\text{int}}$ and $dV_{GS} = dV_{\\text{fe}} + dV_{\\text{int}}$, the internal voltage gain is $A_{V,\\text{int}} = \\frac{dV_{\\text{int}}}{dV_{GS}} = \\frac{C_{\\text{fe}}}{C_{\\text{fe}} + C_{\\text{mos}}} = \\frac{|C_{\\text{fe}}|}{|C_{\\text{fe}}| - C_{\\text{mos}}} > 1$.",
     "Since the baseline MOSFET has body factor $m_0 = \\frac{dV_{\\text{int}}}{d\\psi_s} = 1 + \\frac{C_s}{C_{\\text{ox}}}$, the NCFET body factor becomes $m_{\\text{NC}} = \\frac{dV_{GS}}{d\\psi_s} = \\frac{m_0}{A_{V,\\text{int}}} = \\left(1 + \\frac{C_s}{C_{\\text{ox}}}\\right)\\left(1 - \\frac{C_{\\text{mos}}}{|C_{\\text{fe}}|}\\right)$.",
     "Substituting $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$ cancels the factor $(C_{\\text{ox}} + C_s)$ cleanly to yield $m_{\\text{NC}} = 1 + \\frac{C_s}{C_{\\text{ox}}} - \\frac{C_s}{|C_{\\text{fe}}|} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right)$.",
-    "Setting $m_{\\text{NC}} < 1$ requires $|C_{\\text{fe}}| < C_{\\text{ox}}$; combining with stability defines the key operating window $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$."
+    "Requiring $m_{\\text{NC}}<1$ gives the locally stable, subthermal window $C_{\\text{mos}}<|C_{\\text{fe}}|<C_{\\text{ox}}$."
    ],
-   "example": "Take a baseline 300 K silicon MOSFET with interfacial oxide capacitance $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$ ($\\text{EOT} \\approx 0.86\\text{ nm}$) and subthreshold depletion capacitance $C_s = 1.2\\ \\mu\\text{F/cm}^2$.\n1. Baseline MOSFET: $m_0 = 1 + 1.2/4.0 = 1.30$, $SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$, and $C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{5.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$.\n2. Add a ferroelectric HZO layer with $\\alpha = -1.0\\times 10^9\\text{ m/F}$ and $t_{\\text{fe}} = 25\\text{ nm}$: $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$.\n3. Matching check: $C_{\\text{mos}} (0.923) < |C_{\\text{fe}}| (2.0) < C_{\\text{ox}} (4.0)\\ \\mu\\text{F/cm}^2$—stable without hysteresis in subthreshold, with internal voltage gain $A_{V,\\text{int}} = \\frac{2.0}{2.0 - 0.923} \\approx 1.86$.\n4. NCFET swing: $m_{\\text{NC}} = 1 + 1.2\\left(\\frac{1}{4.0} - \\frac{1}{2.0}\\right) = 0.70$, giving $SS_{\\text{NC}} = 0.70 \\times 59.5 \\approx 41.7\\text{ mV/dec} < 60\\text{ mV/dec}$.\n5. Instability warning: Once the channel enters strong inversion and $C_{\\text{mos}}$ jumps to $3.5\\ \\mu\\text{F/cm}^2 > |C_{\\text{fe}}| = 2.0\\ \\mu\\text{F/cm}^2$, stability fails and hysteresis appears—highlighting the core full-bias matching dilemma.",
+   "example": "Take a baseline 300 K silicon MOSFET with interfacial oxide capacitance $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$ ($\\text{EOT} \\approx 0.86\\text{ nm}$) and subthreshold depletion capacitance $C_s = 1.2\\ \\mu\\text{F/cm}^2$.\n1. Baseline MOSFET: $m_0 = 1 + 1.2/4.0 = 1.30$, $SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$, and $C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{5.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$.\n2. Add a ferroelectric HZO layer with $\\alpha = -1.0\\times 10^9\\text{ m/F}$ and $t_{\\text{fe}} = 25\\text{ nm}$: $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$.\n3. At this operating point, $0.923<2.0<4.0$ in $\\mu\\text{F/cm}^2$ gives local stability and $A_{V,\\text{int}}=2.0/(2.0-0.923)\\approx1.86$. Then $m_{\\text{NC}}=1+1.2(1/4.0-1/2.0)=0.70$, or about 41.7 mV/dec at 300 K, below the 59.53 mV/dec thermal reference.\n4. If strong inversion raises $C_{\\text{mos}}$ to $3.5\\,\\mu\\text{F/cm}^2$ while the ferroelectric magnitude stays at 2.0, that operating point loses local stability. Assess hysteresis by comparing energy minima along the full bias path.",
    "numbers": "Typical research values: CMOS-compatible $\\text{Hf}_{0.5}\\text{Zr}_{0.5}\\text{O}_2$ (HZO) films with $t_{\\text{fe}} \\approx 3\\text{--}20\\text{ nm}$, $P_r \\approx 10\\text{--}25\\ \\mu\\text{C/cm}^2$, $E_c \\approx 1\\text{--}2\\text{ MV/cm}$; reported experimental $SS$ reaches $20\\text{--}55\\text{ mV/dec}$, though many demonstrations exhibit hysteresis or slow-sweep transient effects.",
    "history": "Sayeef Salahuddin and Supriyo Datta (Purdue University) proposed the NCFET in *Nano Letters* in 2008. The discovery of CMOS-compatible ferroelectricity in doped $\\text{HfO}_2$ (Böscke et al., 2011) and direct observation of transient negative capacitance in ferroelectric–dielectric bilayers (Khan et al., 2015) fueled intense research on HZO NCFETs, though hysteresis-free GHz operation remains an open challenge.",
    "applications": "Currently in academic and industrial pre-production research as a potential drop-in gate-stack booster to lower $V_{DD}$ in FinFET/GAA logic—while closely related HZO gate stacks have already moved toward commercialization as nonvolatile ferroelectric memory (FeFETs).",
    "misconceptions": [
     "Misconception: \"Negative capacitance creates free energy and violates energy conservation.\" Correction: Negative capacitance is only the local negative curvature near a ferroelectric energy barrier peak; when stabilized by a series positive capacitor, total capacitance remains positive and total free energy stays at a thermodynamic minimum.",
     "Misconception: \"Measuring a sub-60 mV/dec slope in the lab proves quasi-static NCFET operation suitable for GHz logic.\" Correction: Transient hysteretic domain switching during slow DC sweeps can easily produce steep apparent slopes, yet incurs switching energy losses and latency unsuitable for standard combinational logic.",
-    "Misconception: \"Making the ferroelectric layer thicker always improves NCFET performance.\" Correction: Because $|C_{\\text{fe}}| \\propto 1/t_{\\text{fe}}$, an overly thick film pushes $|C_{\\text{fe}}|$ below $C_{\\text{mos}}$, breaking stability into severe hysteresis while also degrading short-channel electrostatics."
+    "A thicker ferroelectric reduces $|C_{\\text{fe}}|$. If it drops below $C_{\\text{mos}}$, the operating point loses local stability. Assess hysteresis along the full bias path."
    ],
    "quiz": [
     {
-     "q": "For an NCFET to achieve both hysteresis-free stability and $SS < 60\\text{ mV/dec}$ at 300 K, what condition must $|C_{\\text{fe}}|$ satisfy?",
+     "q": "At a quasi-static operating point, which condition on $|C_{\\text{fe}}|$ gives local stability and subthermal swing with $m_{\\text{NC}}<1$?",
      "options": [
       "$|C_{\\text{fe}}| < C_{\\text{mos}}$",
       "$C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$",
@@ -9291,7 +9466,7 @@ window.DevText.en = {
       "$|C_{\\text{fe}}| = 0$"
      ],
      "answer": 1,
-     "explain": "Positive total free-energy curvature requires $|C_{\\text{fe}}| > C_{\\text{mos}}$, while achieving $m_{\\text{NC}} = 1 + C_s(C_{\\text{ox}}^{-1} - |C_{\\text{fe}}|^{-1}) < 1$ requires $|C_{\\text{fe}}| < C_{\\text{ox}}$."
+     "explain": "Positive total curvature requires $|C_{\\text{fe}}|>C_{\\text{mos}}$, while $m_{\\text{NC}}=1+C_s(C_{\\text{ox}}^{-1}-|C_{\\text{fe}}|^{-1})<1$ requires $|C_{\\text{fe}}|<C_{\\text{ox}}$. Hysteresis depends on free-energy minima and switching along the full bias path."
     },
     {
      "q": "How do NCFET and TFET fundamentally differ in how they try to beat the 60 mV/dec room-temperature subthreshold limit?",
@@ -9308,12 +9483,12 @@ window.DevText.en = {
      "q": "If an NCFET satisfies $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$ in subthreshold, what happens if strong inversion raises $C_{\\text{mos}}$ above $|C_{\\text{fe}}|$ at higher gate voltage?",
      "options": [
       "Subthreshold swing drops to $0\\text{ mV/dec}$",
-      "Quasi-static stability breaks down and the transfer curve develops hysteresis",
+      "The operating point loses local stability. Hysteresis depends on the full bias path.",
       "The ferroelectric permanently breaks down into a metal",
       "Internal voltage gain disappears and $m_{\\text{NC}}$ approaches $1$"
      ],
      "answer": 1,
-     "explain": "Once $C_{\\text{mos}} > |C_{\\text{fe}}|$, the curvature of the total free energy turns negative, causing abrupt polarization switching and hysteretic $I_D\\text{–}V_{GS}$ loops."
+     "explain": "Total energy curvature is negative at that point. Predicting the sweep requires identifying accessible minima and transitions."
     }
    ]
   },
@@ -9362,12 +9537,12 @@ window.DevText.en = {
     {
      "name": "Confinement & Surface-Roughness Mobility Scaling",
      "tex": "E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* t_{\\mathrm{ch}}^2}, \\qquad \\mu_{\\mathrm{sr}} \\propto \\left|\\frac{\\mathrm{d}E_1}{\\mathrm{d}t_{\\mathrm{ch}}}\\right|^{-2} \\propto t_{\\mathrm{ch}}^6",
-     "meaning": "In an infinite square-well approximation for a 3D ultrathin body (such as Si), atomic thickness fluctuations $\\Delta t_{\\mathrm{ch}}$ shift the ground subband energy $E_1$ by $\\Delta E_1 \\propto t_{\\mathrm{ch}}^{-3}$, causing surface-roughness scattering rates to blow up as $t_{\\mathrm{ch}}^{-6}$ and collapsing mobility below $3\\text{–}5\\text{ nm}$; atomically uniform 2D monolayers avoid this thickness-step scattering. Valid for parabolic bands under elastic roughness scattering.",
+     "meaning": "In an infinite square-well approximation for a 3D ultrathin body (such as Si), atomic thickness fluctuations $\\Delta t_{\\mathrm{ch}}$ shift the ground subband energy $E_1$ by $\\Delta E_1 \\propto t_{\\mathrm{ch}}^{-3}$, causing surface-roughness scattering rates to blow up as $t_{\\mathrm{ch}}^{-6}$ and collapsing mobility below $3\\text{–}5\\text{ nm}$; atomically uniform 2D monolayers avoid this thickness-step scattering. Valid for parabolic bands under elastic roughness scattering. Divide the energy by $1.602176634\\times10^{-19}\\text{ J/eV}$ to report eV.",
      "vars": [
       [
        "E_1",
        "Ground quantum-confinement subband energy",
-       "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       "J"
       ],
       [
        "\\hbar",
@@ -9468,12 +9643,12 @@ window.DevText.en = {
     {
      "name": "Subthreshold Swing of a Fully Depleted 2D Channel",
      "tex": "SS = \\ln(10)\\,\\frac{k_B T}{q}\\left(1 + \\frac{C_{\\mathrm{it}}}{C_{\\mathrm{ox}}}\\right)",
-     "meaning": "Gate-voltage change required per decade of drain current in subthreshold; a fully depleted monolayer has essentially zero bulk depletion capacitance ($C_d \\approx 0$), allowing $SS$ to approach the $300\\text{ K}$ Boltzmann limit of $59.6\\text{ mV/dec}$ as $C_{\\mathrm{it}} \\to 0$. Valid for thermionic transport with adequate electrostatic control ($L_g \\ge 5\\lambda_{\\mathrm{DG}}$) and negligible direct source-to-drain tunneling.",
+     "meaning": "Gate-voltage change required per decade of drain current in subthreshold; a fully depleted monolayer has essentially zero bulk depletion capacitance ($C_d \\approx 0$), allowing $SS$ to approach the $300\\text{ K}$ Boltzmann limit of $59.6\\text{ mV/dec}$ as $C_{\\mathrm{it}} \\to 0$. Valid for thermionic transport with adequate electrostatic control ($L_g \\ge 5\\lambda_{\\mathrm{DG}}$) and negligible direct source-to-drain tunneling. Multiply the result by $10^3$ to report mV/dec.",
      "vars": [
       [
        "SS",
        "Subthreshold swing",
-       "\\mathrm{mV/dec}"
+       "V/dec"
       ],
       [
        "k_B",
@@ -9487,13 +9662,18 @@ window.DevText.en = {
       ],
       [
        "C_{\\mathrm{it}}",
-       "Interface-trap capacitance ($q^2 D_{\\mathrm{it}}$)",
+       "Interface-trap capacitance per area, using the same area unit as oxide capacitance",
        "\\mathrm{F/cm^2}"
       ],
       [
        "C_{\\mathrm{ox}}",
        "Gate oxide capacitance per unit area",
        "\\mathrm{F/cm^2}"
+      ],
+      [
+       "q",
+       "Elementary charge",
+       "C"
       ]
      ]
     }
@@ -9506,7 +9686,7 @@ window.DevText.en = {
     "Insert $\\frac{\\partial^2\\psi}{\\partial y^2} = 2c_2(x)$ into the 2D Laplace equation at $y=0$ to obtain a 1D governing equation for the mid-channel potential: $\\frac{\\mathrm{d}^2 \\psi_c}{\\mathrm{d}x^2} - \\frac{\\psi_c(x) - V_G'}{\\lambda_{\\mathrm{DG}}^2} = 0$, which defines the natural scaling length $\\lambda_{\\mathrm{DG}} = \\sqrt{\\frac{\\varepsilon_{\\mathrm{ch}}}{2\\varepsilon_{\\mathrm{ox}}}\\,t_{\\mathrm{ch}}\\,t_{\\mathrm{ox}}}$.",
     "The general solution shows that source/drain boundary perturbations decay laterally as $\\exp(-x/\\lambda_{\\mathrm{DG}})$. Protecting the central channel barrier from drain-bias lowering requires $L_g \\ge 5\\lambda_{\\mathrm{DG}}$; shrinking $t_{\\mathrm{ch}}$ to a $0.65\\text{ nm}$ monolayer with low $\\varepsilon_{\\mathrm{ch}}$ drives $\\lambda_{\\mathrm{DG}}$ below $1\\text{ nm}$, unlocking sub-$5\\text{ nm}$ gate lengths."
    ],
-   "example": "Compare electrostatic scaling for a double-gate monolayer $\\mathrm{MoS}_2$ FET ($t_{\\mathrm{ch}} = 0.65\\text{ nm}$, $\\varepsilon_{\\mathrm{ch}} = 6.4\\,\\varepsilon_0$) versus a $5.0\\text{ nm}$ ultrathin-body Si DG-FET ($\\varepsilon_{\\mathrm{Si}} = 11.7\\,\\varepsilon_0$) using identical $\\mathrm{HfO}_2$ gate dielectrics ($t_{\\mathrm{ox}} = 4.0\\text{ nm}$ per gate, $\\varepsilon_{\\mathrm{ox}} = 16\\,\\varepsilon_0$, $\\mathrm{EOT} \\approx 0.98\\text{ nm}$), and evaluate the contact-resistance bottleneck at $L_g = 20\\text{ nm}$. Step 1 (natural scaling length): For monolayer $\\mathrm{MoS}_2$, $\\lambda_{\\mathrm{DG,MoS_2}} = \\sqrt{\\frac{6.4}{2\\times 16}\\times 0.65\\times 4.0} = \\sqrt{0.52} \\approx 0.72\\text{ nm}$ (checking the thin-body correction $\\frac{16\\times 0.65}{4\\times 6.4\\times 4.0} \\approx 0.10 \\ll 1$), giving $L_{g,\\min} \\approx 5\\lambda_{\\mathrm{DG}} \\approx 3.6\\text{ nm}$. For $5.0\\text{ nm}$ Si, $\\lambda_{\\mathrm{DG,Si}} = \\sqrt{\\frac{11.7}{2\\times 16}\\times 5.0\\times 4.0} = \\sqrt{7.31} \\approx 2.70\\text{ nm}$, requiring $L_{g,\\min} \\approx 13.5\\text{ nm}$. Step 2 (channel resistance in the gradual-channel, constant-mobility linear approximation, neglecting the $\\sim 10\\%$ quantum-capacitance correction): With $\\mu = 50\\text{ cm^2/(V\\cdot s)}$ and $V_{GS}-V_{th} = 0.60\\text{ V}$, the double-gate oxide capacitance is $C_{\\mathrm{ox,DG}} = 2\\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}} = 2\\times 16\\times 8.854\\times 10^{-12}/(4.0\\times 10^{-9}) = 7.08\\times 10^{-2}\\text{ F/m}^2 = 7.08\\ \\mu\\mathrm{F/cm}^2$. Sheet conductance is $\\sigma_{\\mathrm{sh}} = \\mu C_{\\mathrm{ox,DG}}(V_{GS}-V_{th}) = 50\\times 7.08\\times 10^{-6}\\times 0.60 = 2.12\\times 10^{-4}\\text{ S}$ ($R_{\\mathrm{sh}} \\approx 4710\\ \\Omega/\\text{sq}$), so for $L_g = 20\\text{ nm} = 0.020\\ \\mu\\mathrm{m}$, the intrinsic channel resistance is $R_{\\mathrm{ch}}\\cdot W = 4710\\times 0.020 \\approx 94\\ \\Omega\\cdot\\mu\\mathrm{m}$. Step 3 (contact impact): With conventional pinned metal contacts ($R_c = 1000\\ \\Omega\\cdot\\mu\\mathrm{m}$), $R_{\\mathrm{tot}}\\cdot W = 2(1000) + 94 = 2094\\ \\Omega\\cdot\\mu\\mathrm{m}$—contacts consume $95.5\\%$ of the voltage drop. Switching to semimetal contacts ($R_c = 100\\ \\Omega\\cdot\\mu\\mathrm{m}$) slashes $R_{\\mathrm{tot}}\\cdot W$ to $294\\ \\Omega\\cdot\\mu\\mathrm{m}$ (a $7.1\\times$ boost in linear drive current), yet contacts still account for $68\\%$ of the total resistance.",
+   "example": "Compare electrostatic scaling for a double-gate monolayer $\\mathrm{MoS}_2$ FET ($t_{\\mathrm{ch}} = 0.65\\text{ nm}$, $\\varepsilon_{\\mathrm{ch}} = 6.4\\,\\varepsilon_0$) versus a $5.0\\text{ nm}$ ultrathin-body Si DG-FET ($\\varepsilon_{\\mathrm{Si}} = 11.7\\,\\varepsilon_0$) using identical $\\mathrm{HfO}_2$ gate dielectrics ($t_{\\mathrm{ox}} = 4.0\\text{ nm}$ per gate, $\\varepsilon_{\\mathrm{ox}} = 16\\,\\varepsilon_0$, $\\mathrm{EOT} \\approx 0.98\\text{ nm}$), and evaluate the contact-resistance bottleneck at $L_g = 20\\text{ nm}$. Step 1 (natural scaling length): For monolayer $\\mathrm{MoS}_2$, $\\lambda_{\\mathrm{DG,MoS_2}} = \\sqrt{\\frac{6.4}{2\\times 16}\\times 0.65\\times 4.0} = \\sqrt{0.52} \\approx 0.72\\text{ nm}$ (checking the thin-body correction $\\frac{16\\times 0.65}{4\\times 6.4\\times 4.0} \\approx 0.10 \\ll 1$), giving $L_{g,\\min} \\approx 5\\lambda_{\\mathrm{DG}} \\approx 3.6\\text{ nm}$. For $5.0\\text{ nm}$ Si, $\\lambda_{\\mathrm{DG,Si}} = \\sqrt{\\frac{11.7}{2\\times 16}\\times 5.0\\times 4.0} = \\sqrt{7.31} \\approx 2.70\\text{ nm}$, requiring $L_{g,\\min} \\approx 13.5\\text{ nm}$. Step 2 (channel resistance in the gradual-channel, constant-mobility linear approximation, with quantum capacitance omitted): With $\\mu = 50\\text{ cm^2/(V\\cdot s)}$ and $V_{GS}-V_{th} = 0.60\\text{ V}$, the double-gate oxide capacitance is $C_{\\mathrm{ox,DG}} = 2\\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}} = 2\\times 16\\times 8.854\\times 10^{-12}/(4.0\\times 10^{-9}) = 7.08\\times 10^{-2}\\text{ F/m}^2 = 7.08\\ \\mu\\mathrm{F/cm}^2$. Sheet conductance is $\\sigma_{\\mathrm{sh}} = \\mu C_{\\mathrm{ox,DG}}(V_{GS}-V_{th}) = 50\\times 7.08\\times 10^{-6}\\times 0.60 = 2.12\\times 10^{-4}\\text{ S}$ ($R_{\\mathrm{sh}} \\approx 4710\\ \\Omega/\\text{sq}$), so for $L_g = 20\\text{ nm} = 0.020\\ \\mu\\mathrm{m}$, the intrinsic channel resistance is $R_{\\mathrm{ch}}\\cdot W = 4710\\times 0.020 \\approx 94\\ \\Omega\\cdot\\mu\\mathrm{m}$. Step 3 (contact impact): With conventional pinned metal contacts ($R_c = 1000\\ \\Omega\\cdot\\mu\\mathrm{m}$), $R_{\\mathrm{tot}}\\cdot W = 2(1000) + 94 = 2094\\ \\Omega\\cdot\\mu\\mathrm{m}$—contacts consume $95.5\\%$ of the voltage drop. Switching to semimetal contacts ($R_c = 100\\ \\Omega\\cdot\\mu\\mathrm{m}$) slashes $R_{\\mathrm{tot}}\\cdot W$ to $294\\ \\Omega\\cdot\\mu\\mathrm{m}$ (a $7.1\\times$ boost in linear drive current), yet contacts still account for $68\\%$ of the total resistance. For Si the same thin-body correction parameter is $16(5)/(4(11.7)(4))\\approx0.43$, so 2.70 nm is only a leading-order estimate. The channel-resistance estimate omits quantum capacitance, whose correction depends on occupancy.",
    "numbers": "Monolayer $\\mathrm{MoS}_2$: $t_{\\mathrm{ch}} \\approx 0.65\\text{ nm}$, direct $E_g \\approx 1.8\\text{–}1.9\\text{ eV}$ (bulk indirect $\\approx 1.2\\text{ eV}$), $m^* \\approx 0.45\\text{–}0.55\\,m_0$, room-temperature phonon-limited $\\mu \\sim 100\\text{–}400\\text{ cm^2/(V\\cdot s)}$ (typical CVD devices $10\\text{–}80\\text{ cm^2/(V\\cdot s)}$); $I_{\\mathrm{on}}/I_{\\mathrm{off}} > 10^8$, lab $SS \\approx 60\\text{–}70\\text{ mV/dec}$, and semimetal $R_c$ down to $40\\text{–}123\\ \\Omega\\cdot\\mu\\mathrm{m}$ (IRDS logic target $< 100\\ \\Omega\\cdot\\mu\\mathrm{m}$).",
    "history": "After Andre Geim and Konstantin Novoselov's 2004 isolation of graphene revealed a zero-bandgap semimetal unsuited for low-leakage digital logic, Andras Kis's group at EPFL (Radisavljevic et al., Nature Nanotechnology, 2011) demonstrated the first top-gated monolayer $\\mathrm{MoS}_2$ MOSFET with a $\\mathrm{HfO}_2$ dielectric, achieving an on/off ratio of $10^8$ and room-temperature mobility competitive with ultrathin silicon. Subsequent breakthroughs—including $1\\text{ nm}$ carbon-nanotube-gated $\\mathrm{MoS}_2$ FETs (2016) and ultralow-resistance Bi/Sb semimetal contacts (2021–2023)—elevated 2D TMDs into foundry pathfinding programs at TSMC, Intel, and imec as prime post-silicon channel candidates.",
    "applications": "Currently in research and pre-competitive foundry pathfinding (IRDS roadmap) to replace silicon nanosheets in stacked gate-all-around (GAA) logic transistors at sub-$1\\text{ nm}$ nodes beyond silicon's thickness scaling wall. Because van der Waals layers support low-thermal-budget transfer and growth, 2D FETs are also targeted for back-end-of-line (BEOL) transistors in monolithic 3D (M3D) logic-over-memory integration, ultra-low-power flexible electronics, and atomic-scale optoelectronic or chemical sensors.",
@@ -9565,7 +9745,7 @@ window.DevText.en = {
     {
      "name": "Punch-Through Trapezoidal Breakdown Voltage",
      "tex": "BV \\approx E_c W_I - \\frac{q N_D W_I^2}{2\\varepsilon_s}",
-     "meaning": "Reverse avalanche breakdown voltage under the 1D depletion approximation when the field punches through ($q N_D W_I / \\varepsilon_s < E_c$); reduces to the ideal rectangular-field limit $BV \\approx E_c W_I$ as $N_D \\to 0$.",
+     "meaning": "Reverse avalanche breakdown voltage under the 1D depletion approximation when the field punches through ($q N_D W_I / \\varepsilon_s < E_c$); reduces to the ideal rectangular-field limit $BV \\approx E_c W_I$ as $N_D \\to 0$. The lab’s $E_cW_I$ readout is a rectangular-field upper bound. At nonzero $N_D$, the displayed equation adds the field-slope correction.",
      "vars": [
       [
        "BV",
@@ -9684,7 +9864,7 @@ window.DevText.en = {
     "With modulated conductivity $\\sigma_m \\approx q(\\mu_n + \\mu_p)\\bar{p}$, the drift voltage drop is $V_m = \\frac{J_F W_I}{\\sigma_m} = \\frac{(q \\bar{p} W_I/\\tau_{HL}) W_I}{q(\\mu_n + \\mu_p)\\bar{p}} = \\frac{W_I^2}{(\\mu_n + \\mu_p)\\tau_{HL}}$, in which $\\bar{p}$ cancels out.",
     "Using Boltzmann statistics across both end junctions gives $V_{P^+I} + V_{IN^+} = \\frac{k_B T}{q}\\ln\\!\\left(\\frac{p(0) n(W_I)}{n_i^2}\\right) \\approx \\frac{2 k_B T}{q}\\ln\\!\\left(\\frac{\\bar{p}}{n_i}\\right)$; adding $V_m$ yields the total forward drop $V_F$."
    ],
-   "example": "Consider a Si PIN diode at $300\\text{ K}$ with $W_I = 100\\,\\mu\\text{m} = 1.0\\times 10^{-2}\\text{ cm}$, $N_D = 5\\times 10^{13}\\text{ cm}^{-3}$, $E_c = 2.0\\times 10^5\\text{ V/cm}$, $\\tau_{HL} = 2.0\\,\\mu\\text{s}$, carrier-scattering-reduced $\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, active area $A = 0.5\\text{ cm}^2$, and $I_F = 50\\text{ A}$ ($J_F = 100\\text{ A/cm}^2$). (1) Breakdown voltage: $\\frac{q N_D W_I^2}{2\\varepsilon_s} = \\frac{1.602\\times 10^{-19}\\times 5\\times 10^{13}\\times 10^{-4}}{2\\times 1.036\\times 10^{-12}} \\approx 387\\text{ V}$, giving $BV \\approx 2000 - 387 = 1613\\text{ V}$ (with $E(W_I) = 1.23\\times 10^5\\text{ V/cm} > 0$, confirming punch-through). (2) Plasma density: $\\bar{p} = \\frac{100 \\times 2.0\\times 10^{-6}}{1.602\\times 10^{-19} \\times 10^{-2}} \\approx 1.25\\times 10^{17}\\text{ cm}^{-3}$, which is $2500\\times N_D$. (3) Forward drop: $V_m = \\frac{(10^{-2})^2}{1000 \\times 2.0\\times 10^{-6}} = 0.050\\text{ V}$ (compared to $\\sim 89\\text{ V}$ without modulation!), and $V_j = 2\\times 0.0259\\times\\ln(1.25\\times 10^{17}/1.0\\times 10^{10}) \\approx 0.85\\text{ V}$ (virtually identical with $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$), so $V_F \\approx 0.90\\text{ V}$. (4) Stored charge: $Q_s = 50 \\times 2.0\\times 10^{-6} = 100\\,\\mu\\text{C}$.",
+   "example": "Consider a Si PIN diode at $300\\text{ K}$ with $W_I = 100\\,\\mu\\text{m} = 1.0\\times 10^{-2}\\text{ cm}$, $N_D = 5\\times 10^{13}\\text{ cm}^{-3}$, $E_c = 2.0\\times 10^5\\text{ V/cm}$, $\\tau_{HL} = 2.0\\,\\mu\\text{s}$, carrier-scattering-reduced $\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, active area $A = 0.5\\text{ cm}^2$, and $I_F = 50\\text{ A}$ ($J_F = 100\\text{ A/cm}^2$). (1) Breakdown voltage: $\\frac{q N_D W_I^2}{2\\varepsilon_s} = \\frac{1.602\\times 10^{-19}\\times 5\\times 10^{13}\\times 10^{-4}}{2\\times 1.036\\times 10^{-12}} \\approx 387\\text{ V}$, giving $BV \\approx 2000 - 387 = 1613\\text{ V}$ (with $E(W_I) = 1.23\\times 10^5\\text{ V/cm} > 0$, confirming punch-through). (2) Plasma density: $\\bar{p} = \\frac{100 \\times 2.0\\times 10^{-6}}{1.602\\times 10^{-19} \\times 10^{-2}} \\approx 1.25\\times 10^{17}\\text{ cm}^{-3}$, which is $2500\\times N_D$. (3) Forward drop: $V_m = \\frac{(10^{-2})^2}{1000 \\times 2.0\\times 10^{-6}} = 0.050\\text{ V}$ (compared to $\\sim 89\\text{ V}$ without modulation!), and $V_j = 2\\times 0.0259\\times\\ln(1.25\\times 10^{17}/1.0\\times 10^{10}) \\approx 0.85\\text{ V}$ (virtually identical with $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$), so $V_F \\approx 0.90\\text{ V}$. (4) Stored charge: $Q_s = 50 \\times 2.0\\times 10^{-6} = 100\\,\\mu\\text{C}$. For the unmodulated estimate, taking low-field $\\mu_n=1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ gives $V=J_FW_I/(q\\mu_nN_D)\\approx89\\text{ V}$. At the lab’s $N_D=10^{14}\\text{ cm}^{-3}$, the same trapezoidal-field expression gives about 1227 V. The rectangular-field upper bound is 2000 V.",
    "numbers": "Typical Si PIN power diodes span $BV = 600\\text{ V}\\text{–}6.5\\text{ kV}$, $W_I \\sim 50\\text{–}600\\,\\mu\\text{m}$, $N_D \\sim 10^{13}\\text{–}10^{14}\\text{ cm}^{-3}$, $V_F \\approx 0.9\\text{–}2.0\\text{ V}$, $\\tau_{HL} \\sim 0.1\\text{–}20\\,\\mu\\text{s}$, and fast-recovery $t_{rr} \\sim 30\\text{–}300\\text{ ns}$.",
    "history": "Jun-ichi Nishizawa and Yasushi Watanabe in Japan conceived and demonstrated the PIN diode structure in 1950–1952, while Robert N. Hall at General Electric Research Laboratory published the foundational high-injection theory of power rectifiers in 1952. By uniting kilovolt blocking with ~1 V forward drops, the PIN diode became the workhorse of high-voltage rectification, freewheeling stages, and RF switching.",
    "applications": "Used as high-voltage freewheeling diodes (FWDs) alongside IGBTs in motor drives, solar inverters, and EV traction systems, in utility-scale line rectifiers, and as current-controlled RF/microwave switches and attenuators.",
@@ -9717,15 +9897,15 @@ window.DevText.en = {
      "explain": "Since $Q_s \\approx I_F \\tau_{HL}$ and $V_m \\approx W_I^2/[(\\mu_n+\\mu_p)\\tau_{HL}]$, halving $\\tau_{HL}$ cuts stored charge in half for faster recovery but doubles the middle-region ohmic drop."
     },
     {
-     "q": "Why does reverse-recovery switching loss in a Si PIN diode generally increase with temperature?",
+     "q": "Under a specified commutation test, why can reverse-recovery loss increase with temperature in many Si PIN diodes?",
      "options": [
       "Higher temperature widens the bandgap and increases avalanche field",
-      "Higher temperature lengthens $\\tau_{HL}$, increasing stored charge $Q_s$",
+      "If effective lifetime and stored charge increase, more charge must be removed at turn-off.",
       "Higher temperature turns the PIN diode into a unipolar device",
       "Higher temperature eliminates the depletion layer"
      ],
      "answer": 1,
-     "explain": "In silicon, high-level SRH lifetime $\\tau_{HL}$ rises with temperature, so at a given $I_F$ more charge $Q_s \\approx I_F \\tau_{HL}$ is stored in the drift layer and must be removed during turn-off."
+     "explain": "At fixed forward current, a longer effective lifetime can increase $Q_s$. Recovery loss also depends on the actual lifetime trend, carrier extraction and commutation circuit."
     }
    ]
   },
@@ -9742,7 +9922,7 @@ window.DevText.en = {
     {
      "name": "Ideal 1D Drift Specific On-Resistance",
      "tex": "R_{\\text{on,sp,ideal}} = \\frac{W_D}{q \\mu_n N_D} = \\frac{4 BV^2}{\\varepsilon_s \\mu_n E_c^3}",
-     "meaning": "Theoretical minimum drift resistance per unit area under a 1D non-punch-through triangular field with constant $E_c$; its denominator is Baliga's figure of merit ($\\varepsilon_s \\mu_n E_c^3$).",
+     "meaning": "Theoretical minimum drift resistance per unit area under a 1D non-punch-through triangular field with constant $E_c$; its denominator is Baliga's figure of merit ($\\varepsilon_s \\mu_n E_c^3$). The lab drift curve uses a fixed critical field and selected mobility, giving about $38.1\\text{ m}\\Omega\\cdot\\text{cm}^2$ at $BV=600\\text{ V}$.",
      "vars": [
       [
        "R_{\\text{on,sp,ideal}}",
@@ -9774,7 +9954,7 @@ window.DevText.en = {
     {
      "name": "1D Silicon Limit (Fulop Approximation)",
      "tex": "R_{\\text{on,sp,Si}} \\approx 5.93\\times 10^{-9}\\, BV^{2.5}",
-     "meaning": "Empirical lower bound for 1D vertical unipolar Si devices at $300\\text{ K}$ incorporating the doping dependence of $E_c$ ($BV$ in $\\text{V}$, result in $\\Omega\\cdot\\text{cm}^2$).",
+     "meaning": "Empirical lower bound for 1D vertical unipolar Si devices at $300\\text{ K}$ incorporating the doping dependence of $E_c$ ($BV$ in $\\text{V}$, result in $\\Omega\\cdot\\text{cm}^2$). This empirical power law gives about $52.3\\text{ m}\\Omega\\cdot\\text{cm}^2$ at 600 V.",
      "vars": [
       [
        "R_{\\text{on,sp,Si}}",
@@ -9877,12 +10057,12 @@ window.DevText.en = {
      "q": "Why are power MOSFETs inherently easier to parallel for high current than BJTs or early punch-through IGBTs?",
      "options": [
       "MOSFETs have zero gate capacitance",
-      "Majority-carrier mobility falls with temperature, giving $R_{\\text{on}}$ a positive temperature coefficient that prevents current hogging",
+      "With adequate gate overdrive and a positive on-resistance temperature coefficient, the warmer branch gains resistance, promoting static current sharing.",
       "MOSFET threshold voltage rises strongly with temperature",
       "MOSFETs have no drift-region resistance"
      ],
      "answer": 1,
-     "explain": "In the on-state, any warmer MOSFET experiences stronger phonon scattering and higher $R_{\\text{on}}$, automatically shedding excess current to cooler parallel devices."
+     "explain": "In strong enhancement, the positive coefficient provides current-sharing feedback. The coefficient depends on gate bias."
     }
    ]
   },
@@ -10002,15 +10182,15 @@ window.DevText.en = {
    ],
    "quiz": [
     {
-     "q": "In a silicon single-RESURF LDMOS, if the $N$-drift dose $N_d t_n$ is set far above optimum (e.g., $2.5\\times 10^{12}\\text{ cm}^{-2}$), where does premature breakdown occur?",
+     "q": "In a simplified single-RESURF LDMOS without field plates or termination shaping, what typically happens to the main field peak if drift dose is excessive?",
      "options": [
-      "At the left $P$-body/$N$-drift surface junction",
+      "The drift region resists full depletion, and the dominant peak typically shifts back toward the body–drift junction, lowering breakdown voltage.",
       "At the right $N$-drift/$N^+$ drain boundary",
       "Beneath the source contact metal",
       "At the backside of the $P^-$ substrate"
      ],
      "answer": 0,
-     "explain": "With excess drift charge, the $P^-$ substrate cannot fully deplete the $N$-drift vertically before the surface field reaches $E_c$; the remaining neutral layer passes high drain potential to the $P$-body corner, triggering premature breakdown there."
+     "explain": "Excess drift charge weakens the field-spreading benefit of single RESURF. The actual breakdown location also depends on edge and field-plate geometry."
     },
     {
      "q": "What is the key physical advantage of adding a top $P$-layer to form a Double-RESURF LDMOS?",
@@ -10043,7 +10223,7 @@ window.DevText.en = {
     "Above $600\\text{ V}$, a unipolar silicon MOSFET suffers from the $BV^{2.5}$ drift-resistance penalty, while a power BJT achieves conductivity modulation only by demanding large continuous base current. The Insulated-Gate Bipolar Transistor (IGBT) solves both problems with one elegant modification: replacing the backside $N^+$ drain substrate of a vertical $N$-channel power MOSFET with a $P^+$ collector. This creates a four-layer $N^+\\text{-}P\\text{-}N^-\\text{-}P^+$ device (Gate, Emitter, Collector) whose equivalent circuit is an input MOSFET driving the base of a wide-base vertical $P^+\\text{-}N^-\\text{-}P$ bipolar transistor, giving $I_C = I_{\\text{MOS}} + I_{p,\\text{BJT}} = I_{\\text{MOS}}/(1 - \\alpha_{PNP})$.",
     "When $V_{GE} > V_{th}$, the MOS inversion channel injects electrons into the $N^-$ drift region (the base of the PNP). Once $V_{CE}$ exceeds the $\\sim 0.7\\text{ V}$ knee voltage of the bottom $P^+\\text{-}N^-$ junction, the $P^+$ collector injects dense holes into the $N^-$ layer, establishing high-level conductivity modulation ($\\bar{p} \\approx \\bar{n} \\gg N_D$). Effectively, an on-state IGBT behaves like a PIN diode in series with a low-voltage MOS channel, keeping $V_{CE,\\text{sat}} \\approx 1.5\\text{–}3\\text{ V}$ even at $1200\\text{–}6500\\text{ V}$ blocking ratings. Sweeping $V_{CE}$ in the interactive animation highlights this $\\sim 0.7\\text{ V}$ offset knee—absent in a resistive MOSFET—followed by a steep current rise.",
     "At turn-off, dropping $V_{GE}$ below $V_{th}$ rapidly shuts off the MOS electron current $I_{\\text{MOS}}$, causing a sharp initial drop in $I_C$. However, because the wide-base PNP has no external base terminal to extract stored holes from the $N^-$ drift layer, the remaining plasma decays slowly by open-base recombination with time constant $\\tau_{HL}$, producing an exponential tail current $I_{\\text{tail}}(t) \\approx I_{\\text{tail},0}\\exp(-t/\\tau_{HL})$ while $V_{CE}$ is already at full bus voltage. This tail loss $E_{\\text{off}}$ caps practical IGBT switching frequencies around $5\\text{–}50\\text{ kHz}$. Increasing $\\tau_{HL}$ or temperature in the visualizer visibly lowers $V_{CE,\\text{sat}}$ slightly while stretching the turn-off tail.",
-    "Because the structure contains four alternating layers ($P^+\\text{-}N^-\\text{-}P\\text{-}N^+$), it harbors a parasitic thyristor: if hole current $I_p$ flowing laterally through the $P$-body resistance $R_P$ beneath the $N^+$ emitter creates $I_p R_P \\gtrsim 0.7\\text{ V}$, the parasitic NPN turns on, $\\alpha_{NPN} + \\alpha_{PNP} \\ge 1$, and catastrophic latch-up strips away gate control. Modern Trench Field-Stop (Trench-FS) IGBTs suppress latch-up with heavily doped $P^+$ body contacts and combine thin float-zone wafers, shallow $N$ field-stop buffers, and transparent $P^+$ collectors to achieve low $V_{CE,\\text{sat}}$, positive temperature coefficient for paralleling, and robust short-circuit withstand."
+    "The IGBT’s four-layer structure includes a parasitic thyristor. Lateral hole current in the P body can forward bias its NPN. Sustained latch-up also requires bipolar regeneration and a circuit that supplies the holding current. Trench field-stop devices can use heavily doped P-body contacts to lower that voltage drop and a thin drift layer with a field-stop buffer to optimize conduction and turn-off."
    ],
    "equations": [
     {
@@ -10133,9 +10313,9 @@ window.DevText.en = {
      ]
     },
     {
-     "name": "Static Latch-Up Criterion",
-     "tex": "I_p R_P = \\alpha_{PNP} I_C R_P \\ge V_{\\text{bi,NPN}} \\approx 0.7\\text{ V}",
-     "meaning": "If lateral hole current through the $P$-body resistance $R_P$ under the $N^+$ emitter drops $\\sim 0.7\\text{ V}$, the parasitic NPN turns on and latches the four-layer structure; safe design enforces $I_p R_P \\ll 0.7\\text{ V}$.",
+     "name": "Parasitic NPN trigger estimate",
+     "tex": "V_{BE,\\text{par}}\\approx I_pR_P=\\alpha_{PNP}I_C R_P,\\qquad I_pR_P\\gtrsim V_{BE,\\text{on}}",
+     "meaning": "The local P-body voltage drop can forward bias the parasitic NPN emitter junction. About 0.7 V is an indicative Si turn-on value that depends on temperature and current. Sustained latch-up also requires regenerative gain (e.g. $\\alpha_{NPN}+\\alpha_{PNP}\\gtrsim1$) and sufficient holding current.",
      "vars": [
       [
        "R_P",
@@ -10143,9 +10323,19 @@ window.DevText.en = {
        "\\Omega"
       ],
       [
-       "V_{\\text{bi,NPN}}",
-       "Turn-on voltage of the parasitic $P\\text{-}N^+$ emitter junction",
+       "V_{BE,\\text{on}}",
+       "Indicative local turn-on voltage of the parasitic NPN",
        "\\text{V}"
+      ],
+      [
+       "I_p,I_C",
+       "Lateral hole current and collector current",
+       "A"
+      ],
+      [
+       "\\alpha_{PNP}",
+       "Parasitic PNP common-base gain",
+       "1"
       ]
      ]
     }
@@ -10157,7 +10347,7 @@ window.DevText.en = {
     "With modulated drift conductivity $\\sigma \\approx q(\\mu_n + \\mu_p)\\bar{p}$, the drift drop is $V_{\\text{drift}} = \\frac{J_C W_B}{q(\\mu_n + \\mu_p)\\bar{p}}$; adding the MOS channel drop $V_{ch}$ produces $V_{CE,\\text{sat}}$.",
     "Upon rapid gate turn-off, $I_{\\text{MOS}} \\to 0$ and collector current drops abruptly from $I_C$ to $I_{\\text{tail},0} \\approx \\alpha_{PNP} I_C$; integrating the open-base exponential decay $V_{\\text{bus}} I_{\\text{tail},0} \\exp(-t/\\tau_{HL})$ from $0$ to $\\infty$ yields $E_{\\text{tail}} \\approx V_{\\text{bus}} \\alpha_{PNP} I_C \\tau_{HL}$."
    ],
-   "example": "Take a $1200\\text{ V}$ field-stop Si IGBT at $300\\text{ K}$ with $W_B = 110\\,\\mu\\text{m} = 1.1\\times 10^{-2}\\text{ cm}$, $\\alpha_{PNP} = 0.35$, $\\tau_{HL} = 1.5\\,\\mu\\text{s}$, $\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, active area $A = 0.5\\text{ cm}^2$, $I_C = 100\\text{ A}$ ($J_C = 200\\text{ A/cm}^2$), mean modulated plasma $\\bar{p} = 5.0\\times 10^{16}\\text{ cm}^{-3}$, and $V_{ch} = 0.45\\text{ V}$. (1) Current split: $I_{\\text{MOS}} = (1-0.35)\\times 100 = 65\\text{ A}$ and $I_p = 35\\text{ A}$. (2) On-state drop: $V_j = 2\\times 0.0259\\times\\ln(5.0\\times 10^{16}/1.0\\times 10^{10}) \\approx 0.80\\text{ V}$; $V_{\\text{drift}} = \\frac{200\\times 1.1\\times 10^{-2}}{1.602\\times 10^{-19}\\times 1000\\times 5.0\\times 10^{16}} \\approx 0.28\\text{ V}$; total $V_{CE,\\text{sat}} = 0.80 + 0.28 + 0.45 = 1.53\\text{ V}$ (by comparison, a $1200\\text{ V}$ 1D Si MOSFET at $200\\text{ A/cm}^2$ would drop $\\sim 59\\text{ V}$ across its drift layer alone!). (3) Turn-off tail loss at $V_{\\text{bus}} = 600\\text{ V}$: $E_{\\text{tail}} \\approx 600 \\times 35 \\times 1.5\\times 10^{-6} = 31.5\\text{ mJ}$ (representing $315\\text{ W}$ at $10\\text{ kHz}$). (4) Latch-up margin: with lumped $R_P = 5\\text{ m}\\Omega$, $I_p R_P = 0.175\\text{ V} \\ll 0.7\\text{ V}$, safely latch-up free.",
+   "example": "Take a $1200\\text{ V}$ field-stop Si IGBT at $300\\text{ K}$ with $W_B = 110\\,\\mu\\text{m} = 1.1\\times 10^{-2}\\text{ cm}$, $\\alpha_{PNP} = 0.35$, $\\tau_{HL} = 1.5\\,\\mu\\text{s}$, $\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, active area $A = 0.5\\text{ cm}^2$, $I_C = 100\\text{ A}$ ($J_C = 200\\text{ A/cm}^2$), mean modulated plasma $\\bar{p} = 5.0\\times 10^{16}\\text{ cm}^{-3}$, and $V_{ch} = 0.45\\text{ V}$. (1) Current split: $I_{\\text{MOS}} = (1-0.35)\\times 100 = 65\\text{ A}$ and $I_p = 35\\text{ A}$. (2) On-state drop: $V_j = 2\\times 0.0259\\times\\ln(5.0\\times 10^{16}/1.0\\times 10^{10}) \\approx 0.80\\text{ V}$; $V_{\\text{drift}} = \\frac{200\\times 1.1\\times 10^{-2}}{1.602\\times 10^{-19}\\times 1000\\times 5.0\\times 10^{16}} \\approx 0.28\\text{ V}$; total $V_{CE,\\text{sat}} = 0.80 + 0.28 + 0.45 = 1.53\\text{ V}$ (by comparison, a $1200\\text{ V}$ 1D Si MOSFET at $200\\text{ A/cm}^2$ would drop $\\sim 59\\text{ V}$ across its drift layer alone!). (3) Turn-off tail loss at $V_{\\text{bus}} = 600\\text{ V}$: $E_{\\text{tail}} \\approx 600 \\times 35 \\times 1.5\\times 10^{-6} = 31.5\\,\\mu\\text{J}$ (representing $0.0.315\\text{ W}$ at $10\\text{ kHz}$). (4) Latch-up margin: with lumped $R_P = 5\\text{ m}\\Omega$, $I_p R_P = 0.175\\text{ V} \\ll 0.7\\text{ V}$ gives margin relative to the indicative NPN turn-on level in this lumped estimate.",
    "numbers": "Commercial Si IGBTs span $BV = 600\\text{ V}\\text{–}6.5\\text{ kV}$ and tens to thousands of amperes per module, with $V_{CE,\\text{sat}} \\approx 1.4\\text{–}2.8\\text{ V}$, switching frequencies $2\\text{–}40\\text{ kHz}$, and short-circuit withstand $t_{sc} \\approx 5\\text{–}10\\,\\mu\\text{s}$.",
    "history": "B. Jayant Baliga at General Electric Research Center demonstrated the insulated-gate rectifier (IGBT) in 1982, while Hans W. Becke and Carl F. Wheatley at RCA independently patented a closely related structure; Akio Nakagawa at Toshiba resolved latch-up in 1984 to unlock commercial adoption. Evolving from punch-through (PT) and non-punch-through (NPT) to Trench Field-Stop designs, the IGBT became the cornerstone of modern rail traction, renewables, and industrial motor drives.",
    "applications": "Powers electric-vehicle traction inverters, high-speed rail and metro drives, utility-scale wind and solar inverters, industrial variable-frequency drives, and induction-heating appliances.",
@@ -10190,15 +10380,15 @@ window.DevText.en = {
      "explain": "Once the MOS channel shuts off electron injection, excess electron-hole plasma trapped in the $N^-$ drift region cannot be pulled out by the gate and decays exponentially with open-base lifetime $\\tau_{HL}$."
     },
     {
-     "q": "Which condition directly triggers parasitic thyristor latch-up inside an IGBT?",
+     "q": "What can turn on the parasitic NPN in an IGBT and initiate regenerative feedback?",
      "options": [
       "Operating far below rated current",
-      "Excessive lateral hole current through $P$-body resistance $R_P$ beneath the $N^+$ emitter producing $I_p R_P \\gtrsim 0.7\\text{ V}$",
+      "Lateral hole current under the $N^+$ emitter produces enough drop across $R_P$ to forward bias the parasitic NPN emitter junction.",
       "Increasing the external turn-off gate resistor",
       "Lowering the collector supply voltage to $5\\text{ V}$"
      ],
      "answer": 1,
-     "explain": "When $I_p R_P$ reaches $\\sim 0.7\\text{ V}$, the parasitic $N^+\\text{-}P\\text{-}N^-$ emitter junction forward-biases, engaging positive regenerative feedback ($\\alpha_{NPN} + \\alpha_{PNP} \\ge 1$) and causing loss of gate control."
+     "explain": "The local P-body voltage drop can forward bias the parasitic NPN emitter junction. About 0.7 V is an indicative Si turn-on value that depends on temperature and current. Sustained latch-up also requires regenerative gain (e.g. $\\alpha_{NPN}+\\alpha_{PNP}\\gtrsim1$) and sufficient holding current."
     }
    ]
   },
@@ -10292,7 +10482,7 @@ window.DevText.en = {
     "Including avalanche multiplication $M$ across $J_2$ multiplies every carrier crossing $J_2$ by $M$, producing $I_A = \\frac{M(\\alpha_2 I_G + I_{CBO})}{1 - M(\\alpha_1 + \\alpha_2)}$ and explaining voltage breakover at $M(\\alpha_1 + \\alpha_2) = 1$ even when $I_G = 0$.",
     "Once latched in heavy saturation, $J_2$ becomes forward-biased in the opposite polarity to $J_1$ and $J_3$, so the three junction drops partially cancel ($V_{J1} - V_{J2} + V_{J3} + V_{\\text{drift}} \\approx 1.0\\text{–}1.5\\text{ V}$), matching a single conductivity-modulated PIN diode."
    ],
-   "example": "Consider a Si SCR at $300\\text{ K}$ with $I_{CBO} = 10\\,\\mu\\text{A}$. (1) Forward blocking ($I_G = 0$): at microampere current $\\alpha_1 = 0.30$ and $\\alpha_2 = 0.20$, so $I_A = \\frac{10\\,\\mu\\text{A}}{1 - (0.30 + 0.20)} = 20\\,\\mu\\text{A}$—solidly off. (2) Gate trigger pulse $I_G = 5.0\\text{ mA}$: higher current lifts the gains to $\\alpha_1 = 0.35$ and $\\alpha_2 = 0.60$ ($\\alpha_1 + \\alpha_2 = 0.95$), giving $I_A = \\frac{0.60\\times 5.0\\text{ mA} + 0.01\\text{ mA}}{1 - 0.95} = 60.2\\text{ mA}$; this surge immediately drives $\\alpha_1 + \\alpha_2 \\ge 1$ and latches the SCR on. Across a $400\\text{ V}$ supply with $R_L = 4.0\\,\\Omega$ and $V_{\\text{on}} = 1.2\\text{ V}$, the external circuit sets $I_A = (400 - 1.2)/4.0 = 99.7\\text{ A}$. (3) $\\mathrm{d}V/\\mathrm{d}t$ limit: with $C_{J2} = 50\\text{ pF}$ and $I_{\\text{crit}} = 5.0\\text{ mA}$, the maximum safe slew rate is $(\\mathrm{d}V/\\mathrm{d}t)_{\\max} = \\frac{5.0\\times 10^{-3}}{50\\times 10^{-12}} = 1.0\\times 10^8\\text{ V/s} = 100\\text{ V}/\\mu\\text{s}$.",
+   "example": "Consider a Si SCR at $300\\text{ K}$ with $I_{CBO} = 10\\,\\mu\\text{A}$. (1) Forward blocking ($I_G = 0$): at microampere current $\\alpha_1 = 0.30$ and $\\alpha_2 = 0.20$, so $I_A = \\frac{10\\,\\mu\\text{A}}{1 - (0.30 + 0.20)} = 20\\,\\mu\\text{A}$—solidly off. (2) Gate trigger pulse $I_G = 5.0\\text{ mA}$: higher current lifts the gains to $\\alpha_1 = 0.35$ and $\\alpha_2 = 0.60$ ($\\alpha_1 + \\alpha_2 = 0.95$), giving $I_A = \\frac{0.60\\times 5.0\\text{ mA} + 0.01\\text{ mA}}{1 - 0.95} = 60.2\\text{ mA}$, evaluated on the blocking branch at the assumed gains. Assume the pulse subsequently raises $\\alpha_1+\\alpha_2$ to unity and the resulting anode current exceeds the latching current. Across a $400\\text{ V}$ supply with $R_L = 4.0\\,\\Omega$ and $V_{\\text{on}} = 1.2\\text{ V}$, the external circuit sets $I_A = (400 - 1.2)/4.0 = 99.7\\text{ A}$. (3) $\\mathrm{d}V/\\mathrm{d}t$ limit: with $C_{J2} = 50\\text{ pF}$ and $I_{\\text{crit}} = 5.0\\text{ mA}$, the maximum safe slew rate is $(\\mathrm{d}V/\\mathrm{d}t)_{\\max} = \\frac{5.0\\times 10^{-3}}{50\\times 10^{-12}} = 1.0\\times 10^8\\text{ V/s} = 100\\text{ V}/\\mu\\text{s}$.",
    "numbers": "Single-wafer press-pack HVDC thyristors ($100\\text{–}150\\text{ mm}$ diameter) reach $BV = 8.5\\text{ kV}$ and $6\\text{ kA}$ per device, with $V_T \\approx 1.2\\text{–}2.5\\text{ V}$, turn-off time $t_q \\sim 10\\text{–}400\\,\\mu\\text{s}$, and operating frequencies from $50/60\\text{ Hz}$ up to a few kilohertz.",
    "history": "William Shockley first conceived the four-layer $p\\text{-}n\\text{-}p\\text{-}n$ switch in 1950, and John L. Moll, M. Tanenbaum, J. M. Goldey, and Nick Holonyak Jr. at Bell Labs demonstrated and analyzed it in 1956. In 1957–1958, Gordon Hall and Frank W. Gutzwiller's team at General Electric commercialized it as the Silicon Controlled Rectifier (SCR), launching modern solid-state power electronics.",
    "applications": "Dominates ultra-high-voltage DC (HVDC) transmission converter valves, mega-ampere industrial rectifiers, motor soft-starters, static VAR compensators (SVC), pulsed-power crowbars, and derivative families such as TRIACs, GTOs, and IGCTs.",
@@ -10328,12 +10518,12 @@ window.DevText.en = {
      "q": "How is a latched conventional SCR reliably turned off?",
      "options": [
       "Simply by setting gate current $I_G$ to zero",
-      "By external commutation or AC zero-crossing that holds $I_A$ below the holding current $I_H$ for longer than turn-off time $t_q$",
+      "External commutation or an AC zero crossing drops $I_A$ below holding current and allows at least $t_q$ of recovery under the specified turn-off conditions.",
       "By applying a stronger positive gate pulse",
       "By slightly increasing the forward anode voltage"
      ],
      "answer": 1,
-     "explain": "A standard SCR cannot be commutated via the gate once latched; the external circuit must drop $I_A$ below $I_H$ (so $\\alpha_1 + \\alpha_2 < 1$) and allow stored drift plasma to recombine over $t_q$."
+     "explain": "Stored charge must decay before forward voltage returns. The specified reverse-bias and reapplied-voltage conditions define $t_q$, which also depends on prior current and temperature."
     }
    ]
   },
@@ -10515,7 +10705,7 @@ window.DevText.en = {
    "principle": [
     "4H-SiC is unique among wide-bandgap semiconductors in that it grows native silicon dioxide ($\\text{SiO}_2$) via thermal oxidation, enabling commercial vertical power MOSFETs in both planar double-implanted (DMOSFET) and trench (UMOSFET) architectures. Built on a heavily doped $n^+$ substrate with a thin, relatively high-doped $n^-$ drift epilayer (only $\\sim 10\\ \\mu\\text{m}$ and $N_D \\sim 10^{16}\\text{ cm}^{-3}$ for $1200\\text{ V}$), the $p$-wells and $n^+$ source regions are formed by high-temperature ion implantation rather than thermal diffusion (dopant diffusivity in SiC is negligible even at $1700\\,^{\\circ}\\text{C}$). Because conduction is purely unipolar (electrons flowing from source through the inversion channel, JFET neck, drift layer, and drain), there is no stored minority-carrier charge and no IGBT turn-off current tail, cutting switching losses by $50\\%\\text{--}80\\%$.",
     "However, because the drift resistance $R_{\\text{drift,sp}}$ drops to $\\sim 0.5\\text{--}1\\text{ m}\\Omega\\cdot\\text{cm}^2$ at $1200\\text{ V}$, the channel resistance $R_{\\text{ch,sp}}$—negligible in high-voltage Si MOSFETs—becomes a major bottleneck, often contributing $25\\%\\text{--}45\\%$ of total $R_{\\text{on,sp}}$. Thermal oxidation of SiC leaves residual carbon defects and near-interface oxide traps (NITs) near the conduction-band edge, producing an interface trap density $D_{it} \\sim 10^{11}\\text{--}10^{12}\\text{ cm}^{-2}\\text{eV}^{-1}$ even after NO/$\\text{N}_2\\text{O}$ post-oxidation nitridation (still 1–2 orders of magnitude worse than $\\text{Si}/\\text{SiO}_2$). Trapped electrons remove mobile carriers and cause Coulomb scattering, limiting effective channel mobility on the planar Si-face $(0001)$ to $\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$. Dragging the $V_{GS}$ slider in the interactive model shows why gate drive must reach $+15\\text{--}18\\text{ V}$ to pull $R_{\\text{ch,sp}}$ down; trench MOSFETs further reduce $R_{\\text{on,sp}}$ by removing the JFET region, tightening cell pitch, and aligning channels along higher-mobility crystal planes such as the $a$-face $(11\\bar{2}0)$ or $m$-face $(1\\bar{1}00)$.",
-    "The second critical constraint is off-state gate-oxide protection. By continuity of normal electric displacement across an ideal interface, $\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$. Since $\\varepsilon_{r,\\text{SiC}} \\approx 9.7$ and $\\varepsilon_{r,\\text{ox}} \\approx 3.9$, the electric field jumps by $\\approx 2.5\\times$ entering the oxide. An unshielded SiC surface field of $2.5\\text{ MV/cm}$ would subject the oxide to $6.2\\text{ MV/cm}$—far beyond safe long-term Fowler-Nordheim tunneling and time-dependent dielectric breakdown (TDDB) limits (typically $E_{\\text{ox}} \\lesssim 3\\text{--}4\\text{ MV/cm}$). Increasing $V_{DS}$ in the off-state animation clearly reveals this $2.5\\times$ field jump across the oxide boundary, explaining why planar DMOSFETs rely on narrow $p$-well JFET necks to pinch off and shield the oxide, and why trench MOSFETs place grounded deep $p$-shields around the trench bottom.",
+    "In blocking operation, normal displacement is continuous when interface free charge is negligible, so the field in $\\text{SiO}_2$ is about $9.7/3.9\\approx2.49$ times the normal field in SiC. Local high fields can accelerate tunneling and dielectric breakdown. A p-well or shield can reduce peaks. Reliability limits require the specific oxide stack, temperature and bias stress conditions.",
     "Sweeping the temperature slider $T$ exposes two competing mechanisms: rising $T$ thermally detraps electrons from $D_{it}$ (lowering $V_{th}$ and slightly raising $\\mu_{\\text{ch}}$), so $R_{\\text{ch}}$ actually *falls* at moderate temperatures; simultaneously, acoustic-phonon scattering lowers bulk drift mobility as $\\mu_{\\text{drift}} \\propto T^{-2.2\\text{--}-2.5}$, pushing $R_{\\text{drift}}$ upward. The net $R_{\\text{on}}(T)$ maintains a positive temperature coefficient at high current and temperature (favorable for paralleling), though much flatter than in silicon MOSFETs. Meanwhile, the intrinsic $p\\text{-}n$ body diode exhibits tiny reverse recovery charge $Q_{rr}$ but a large forward knee voltage ($V_F \\approx 2.7\\text{--}3.5\\text{ V}$ due to wide $E_g$), so converters commonly use third-quadrant synchronous channel conduction to minimize dead-time losses."
    ],
    "equations": [
@@ -10613,12 +10803,12 @@ window.DevText.en = {
     "For off-state dielectric stress at the $\\text{SiC}/\\text{SiO}_2$ boundary, Gauss's law gives $D_{\\perp,\\text{ox}} - D_{\\perp,\\text{SiC}} = \\sigma_{\\text{int}}$; assuming negligible net interface sheet charge ($\\sigma_{\\text{int}} \\approx 0$), $\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$.",
     "Inserting $\\varepsilon_{r,\\text{SiC}} = 9.7$ and $\\varepsilon_{r,\\text{ox}} = 3.9$ yields $E_{\\text{ox}} = (9.7 / 3.9) E_{\\text{SiC}} \\approx 2.49\\, E_{\\text{SiC}}$; keeping $E_{\\text{ox}} \\lesssim 4\\text{ MV/cm}$ for long-term TDDB reliability therefore caps the shielded interfacial field in SiC at $\\lesssim 1.6\\text{ MV/cm}$."
    ],
-   "example": "Consider a $1200\\text{ V}$ planar stripe 4H-SiC DMOSFET at $300\\text{ K}$ with $P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$, $L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$, $t_{\\text{ox}} = 50\\text{ nm}$, $\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $V_{th} = 3.0\\text{ V}$, and a $10\\ \\mu\\text{m}$ $n^-$ drift layer doped at $N_D = 8\\times 10^{15}\\text{ cm}^{-3}$ ($\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n1) Gate oxide capacitance: $C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$.\n2) Specific channel resistance at $V_{GS} = 18\\text{ V}$ (overdrive $15\\text{ V}$):\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n   (Lowering $V_{GS}$ to a typical silicon-style $12\\text{ V}$ drops overdrive to $9\\text{ V}$ and inflates $R_{\\text{ch,sp}}$ by $67\\%$ to $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$.)\n3) Specific drift resistance: $R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$. Notice $R_{\\text{ch,sp}}$ is nearly $70\\%$ as large as $R_{\\text{drift,sp}}$; adding $\\sim 0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ for JFET, substrate, and contacts gives $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n4) Oxide field check: if $p$-well shielding limits interfacial $E_{\\text{SiC}}$ to $1.6\\text{ MV/cm}$, then $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$—right at the long-term reliability ceiling.",
-   "numbers": "Typical $1200\\text{ V}$ commercial SiC MOSFETs: $R_{\\text{on,sp}} \\approx 2.0\\text{--}4.0\\text{ m}\\Omega\\cdot\\text{cm}^2$, $\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $t_{\\text{ox}} \\approx 40\\text{--}60\\text{ nm}$, $V_{th} \\approx 2.0\\text{--}4.0\\text{ V}$; gate drive $V_{GS} = +15\\text{--}18\\text{ V} / -3\\text{--}-5\\text{ V}$; body diode $V_F \\approx 2.7\\text{--}3.5\\text{ V}$, $T_{j,\\max} = 175\\,^{\\circ}\\text{C}$.",
+   "example": "Consider a $1200\\text{ V}$ planar stripe 4H-SiC DMOSFET at $300\\text{ K}$ with $P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$, $L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$, $t_{\\text{ox}} = 50\\text{ nm}$, $\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $V_{th} = 3.0\\text{ V}$, and a $10\\ \\mu\\text{m}$ $n^-$ drift layer doped at $N_D = 8\\times 10^{15}\\text{ cm}^{-3}$ ($\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n1) Gate oxide capacitance: $C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$.\n2) Specific channel resistance at $V_{GS} = 18\\text{ V}$ (overdrive $15\\text{ V}$):\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n   (Lowering $V_{GS}$ to a typical silicon-style $12\\text{ V}$ drops overdrive to $9\\text{ V}$ and inflates $R_{\\text{ch,sp}}$ by $67\\%$ to $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$.)\n3) Specific drift resistance: $R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$. Notice $R_{\\text{ch,sp}}$ is nearly $70\\%$ as large as $R_{\\text{drift,sp}}$; adding $\\sim 0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ for JFET, substrate, and contacts gives $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n4) Oxide field check: if $p$-well shielding limits interfacial $E_{\\text{SiC}}$ to $1.6\\text{ MV/cm}$, then $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$. This is the electrostatic field estimate. Evaluate lifetime using the specified oxide process, junction temperature and stress duty cycle.",
+   "numbers": "Example 1200 V-class SiC MOSFET values are $t_{\\text{ox}}=40$–60 nm, $V_{th}=2$–4 V and $R_{\\text{on,sp}}=2$–$4\\text{ m}\\Omega\\cdot\\text{cm}^2$. Gate-drive and TDDB limits depend on the device stack, temperature and duty cycle. Negative off-bias is one design option within the device limits.",
    "history": "Although laboratory 4H-SiC MOSFETs were demonstrated in the early 1990s, severe $\\text{SiC}/\\text{SiO}_2$ interface traps stalled commercialization until NO/$\\text{N}_2\\text{O}$ nitridation annealing and low-micropipe epitaxy matured. In 2011, Cree (now Wolfspeed) released the first commercial $1200\\text{ V}$ SiC power MOSFET (CMF20120D), and Tesla's 2018 adoption of SiC MOSFETs in the Model 3 traction inverter accelerated industry-wide electrification.",
    "applications": "Widely deployed in $400\\text{ V}/800\\text{ V}$ electric-vehicle traction inverters, onboard chargers (OBCs), DC fast-charging stations, solar/energy-storage inverters, and high-frequency industrial motor drives.",
    "misconceptions": [
-    "Misconception: 'You can drop a SiC MOSFET into a standard $0\\text{ V}/+10\\text{ V}$ silicon MOSFET gate-drive circuit.' Correction: Because of lower $\\mu_{\\text{ch}}$ and softer transconductance, $+10\\text{ V}$ leaves the channel under-enhanced with high $R_{\\text{on}}$, while rapid $dv/dt$ switching risks parasitic Miller turn-on; SiC MOSFETs typically need $+15\\text{--}18\\text{ V}$ on-state drive and $-3\\text{--}-5\\text{ V}$ off-state bias.",
+    "A single gate-drive pair does not fit every SiC MOSFET. Select drive voltages from the device limits, on-resistance requirements and circuit Miller coupling. Negative off-bias is one design option.",
     "Misconception: 'Like a high-voltage silicon MOSFET, almost all on-resistance in a $1200\\text{ V}$ SiC MOSFET comes from the drift layer.' Correction: At $650\\text{--}1200\\text{ V}$, SiC drift resistance is so low that channel and JFET resistances frequently make up roughly half of total $R_{\\text{on,sp}}$, driving the industry shift from planar DMOS to trench UMOS designs.",
     "Misconception: 'Basal-plane dislocation (BPD) bipolar degradation makes the SiC body diode completely unusable.' Correction: Modern BPD-converted epilayers have largely mitigated stacking-fault drift; engineers still prefer synchronous third-quadrant channel conduction primarily to avoid the body diode's high $\\sim 3\\text{ V}$ forward voltage loss."
    ],
@@ -10639,22 +10829,22 @@ window.DevText.en = {
      "options": [
       "$\\approx 0.8\\text{ MV/cm}$",
       "$\\approx 2.0\\text{ MV/cm}$",
-      "$\\approx 5.0\\text{ MV/cm}$, exceeding safe long-term TDDB margins ($\\lesssim 3\\text{--}4\\text{ MV/cm}$)",
+      "$\\approx4.97\\text{ MV/cm}$",
       "$0\\text{ MV/cm}$, since $\\text{SiO}_2$ is an insulator"
      ],
      "answer": 2,
-     "explain": "By continuity of electric displacement, $E_{\\text{ox}} = (\\varepsilon_{\\text{SiC}}/\\varepsilon_{\\text{ox}}) E_{\\text{SiC}} \\approx (9.7/3.9)\\times 2.0 \\approx 5.0\\text{ MV/cm}$, which demands $p$-well or trench shielding to protect oxide lifetime."
+     "explain": "Normal displacement is continuous with negligible interface charge, so $E_{\\text{ox}}=(9.7/3.9)(2.0)\\approx4.97\\text{ MV/cm}$. Reliability must be assessed against the process-specific limits."
     },
     {
-     "q": "Why do SiC power MOSFET gate drivers typically apply $+15\\text{--}18\\text{ V}$ to turn on and $-3\\text{--}-5\\text{ V}$ to turn off?",
+     "q": "Why use ample turn-on gate voltage and, in some SiC MOSFET designs, negative turn-off bias?",
      "options": [
       "To push the drift region into avalanche breakdown",
-      "High positive bias overcomes low $\\mu_{\\text{ch}}$ to minimize $R_{\\text{ch}}$, while negative off-bias prevents false Miller $dv/dt$ turn-on given moderate $V_{th}$",
+      "Higher overdrive reduces channel resistance. Negative turn-off bias within device limits can improve margin against Miller-induced false turn-on.",
       "Because SiC MOSFETs lack gate capacitance",
       "To forward-bias the intrinsic body diode during on-state conduction"
      ],
      "answer": 1,
-     "explain": "Higher $V_{GS}$ increases $(V_{GS}-V_{th})$ to suppress channel resistance, and negative turn-off bias provides noise margin against high-$dv/dt$ Miller-induced false turn-on."
+     "explain": "Higher overdrive reduces channel resistance. Negative turn-off bias within device limits can improve margin against Miller-induced false turn-on."
     }
    ]
   },
@@ -10670,8 +10860,8 @@ window.DevText.en = {
    "equations": [
     {
      "name": "Interface Polarization Sheet Charge",
-     "tex": "\\sigma_{\\text{pol}} = \\left| P_{\\text{SP}}(\\text{AlGaN}) + P_{\\text{PE}}(\\text{AlGaN}) - P_{\\text{SP}}(\\text{GaN}) \\right|",
-     "meaning": "Fixed positive bound sheet charge at a Ga-face wurtzite AlGaN/GaN interface from spontaneous polarization mismatch plus tensile-strain piezoelectric polarization (assuming relaxed GaN and pseudomorphic AlGaN).",
+     "tex": "\\sigma_{\\text{pol}}=\\hat{\\mathbf n}\\cdot(\\mathbf P_{\\text{GaN}}-\\mathbf P_{\\text{AlGaN}}),\\qquad \\mathbf P=\\mathbf P_{\\text{SP}}+\\mathbf P_{\\text{PE}}",
+     "meaning": "The normal $\\hat{\\mathbf n}$ points from GaN to AlGaN. This sign convention gives positive bound charge for the usual Ga-face interface with relaxed GaN and coherently tensile-strained AlGaN, attracting electrons into the 2DEG.",
      "vars": [
       [
        "\\sigma_{\\text{pol}}",
@@ -10687,6 +10877,11 @@ window.DevText.en = {
        "P_{\\text{PE}}",
        "Strain-induced piezoelectric polarization",
        "\\text{C/cm}^2"
+      ],
+      [
+       "\\hat{\\mathbf n}",
+       "Interface unit normal pointing from GaN to AlGaN",
+       "1"
       ]
      ]
     },
@@ -10776,13 +10971,13 @@ window.DevText.en = {
     {
      "q": "Why is a basic Schottky-gate AlGaN/GaN HEMT normally-on ($V_{th} < 0$), and how do commercial power switches make it normally-off ($V_{th} > 0$)?",
      "options": [
-      "The polarization-induced 2DEG already exists at $V_{GS}=0$; adding a $p$-GaN gate cap (or gate recess / cascode) lifts the conduction band under the gate to deplete the 2DEG at $V_{GS}=0$",
+      "The polarization-induced 2DEG exists at zero gate bias. A p-GaN cap or gate recess can make the GaN device enhancement-mode. A cascode uses a series normally-off low-voltage MOSFET to make the composite switch normally off.",
       "GaN cannot be depleted electrostatically and requires a mechanical disconnect",
       "AlGaN carries negative polarization charge and needs $n^+$ doping to become normally-off",
       "Schottky barriers always have negative barrier height"
      ],
      "answer": 0,
-     "explain": "Because $\\sigma_{\\text{pol}} d/\\varepsilon_b$ is large, the 2DEG is present at zero bias; commercial e-mode devices typically place a $p$-GaN layer under the gate to raise the band and pinch off the channel at $V_{GS}=0$."
+     "explain": "A p-GaN cap or recess changes the electrostatics and charge under the GaN gate. The cascode MOSFET controls the bias of the depletion-mode GaN transistor, which retains its intrinsic threshold."
     },
     {
      "q": "How does the reverse recovery charge $Q_{rr}$ of a GaN HEMT compare with that of a silicon power MOSFET?",
@@ -10890,8 +11085,8 @@ window.DevText.en = {
     },
     {
      "name": "Direct vs. Indirect Absorption Edge",
-     "tex": "\\alpha_{\\text{dir}} \\propto (h\\nu - E_g)^{1/2}, \\quad \\alpha_{\\text{ind}} \\propto (h\\nu - E_g \\pm E_p)^2",
-     "meaning": "Contrasts the near-edge spectral dependence of direct transitions against phonon-assisted indirect transitions under parabolic-band and dipole-allowed approximations.",
+     "tex": "\\alpha_{\\text{dir}}\\propto\\sqrt{\\max(0,h\\nu-E_g)},\\qquad \\alpha_{\\text{ind}}\\propto N_p\\max(0,h\\nu-E_g+E_p)^2+(N_p+1)\\max(0,h\\nu-E_g-E_p)^2",
+     "meaning": "A near-edge model for allowed transitions. Phonon absorption starts at $h\\nu\\ge E_g-E_p$ with weight $N_p$. Emission starts at $h\\nu\\ge E_g+E_p$ with weight $N_p+1$.",
      "vars": [
       [
        "\\alpha_{\\text{dir}}",
@@ -10912,6 +11107,11 @@ window.DevText.en = {
        "E_p",
        "Phonon energy assisting momentum conservation",
        "eV"
+      ],
+      [
+       "N_p",
+       "Bose occupation $1/[\\exp(E_p/k_BT)-1]$ of a phonon with energy $E_p$",
+       "1"
       ]
      ]
     }
@@ -10923,8 +11123,8 @@ window.DevText.en = {
     "Assuming each absorbed photon creates one electron-hole pair, the local generation rate equals the spatial decay rate of photon flux: $G(x) = -d\\Phi/dx = \\alpha\\Phi_0(1 - R)e^{-\\alpha x}$.",
     "Integrating $G(x)$ over an absorber of thickness $d$ gives total generated flux $\\int_0^d G(x)\\,dx = \\Phi_0(1 - R)(1 - e^{-\\alpha d})$, showing that efficient capture requires $d$ to be comparable to or larger than $1/\\alpha$."
    ],
-   "example": "A laser at $\\lambda = 850\\text{ nm}$ with irradiance $P_0 = 10\\text{ mW/cm}^2$ strikes a $d = 20\\ \\mu\\text{m}$ Si slab at $300\\text{ K}$, with surface reflectance $R = 0.30$ and $\\alpha = 500\\text{ cm}^{-1}$. Find the photon energy, surface generation rate, and absorbed fraction.\n1. Photon energy: $E_{\\text{ph}} = 1.240 / 0.850 = 1.46\\text{ eV} = 2.34 \\times 10^{-19}\\text{ J} > 1.12\\text{ eV}$, so interband absorption occurs.\n2. Photon flux: $\\Phi_0 = 0.010 / (2.34 \\times 10^{-19}) = 4.28 \\times 10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$; transmitted into Si, $\\Phi_{\\text{in}} = 0.70 \\times 4.28 \\times 10^{16} = 3.00 \\times 10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$.\n3. Surface generation rate: $G(0) = \\alpha\\Phi_{\\text{in}} = 500 \\times 3.00 \\times 10^{16} = 1.50 \\times 10^{19}\\text{ cm}^{-3}\\text{s}^{-1}$.\n4. Penetration depth $L_\\alpha = 1/500 = 20\\ \\mu\\text{m}$, so $\\alpha d = 1.0$. The slab absorbs $1 - e^{-1} = 63.2\\%$ of the entering light, or $(1 - 0.30) \\times 63.2\\% = 44.2\\%$ of total incident power.",
-   "numbers": "Si at 300 K ($E_g = 1.12\\text{ eV}$, $\\lambda_c \\approx 1.11\\ \\mu\\text{m}$): penetration depth $1/\\alpha \\approx 0.1\\ \\mu\\text{m}$ at $400\\text{ nm}$, $\\approx 20\\ \\mu\\text{m}$ at $850\\text{ nm}$, and $>150\\ \\mu\\text{m}$ at $1000\\text{ nm}$; direct-gap GaAs ($E_g = 1.42\\text{ eV}$) has $1/\\alpha \\approx 0.7\\ \\mu\\text{m}$ at $800\\text{ nm}$.",
+   "example": "A 300 K Si slab of thickness $d=20\\,\\mu\\text{m}$ receives light at 850 nm and $10\\text{ mW/cm}^2$. Take front reflectance $R=0.30$, Green’s (2008) $\\alpha=534\\text{ cm}^{-1}$, and negligible back reflection. Each photon carries 1.46 eV or $2.34\\times10^{-19}\\text{ J}$. Incident photon flux is about $4.28\\times10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$ and the flux entering Si is about $3.00\\times10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$, so $G(0)=\\alpha\\Phi_{\\text{in}}\\approx1.60\\times10^{19}\\text{ cm}^{-3}\\text{s}^{-1}$. The penetration depth is $1/\\alpha=18.7\\,\\mu\\text{m}$. With $\\alpha d=1.068$, one pass absorbs about 65.6% of the light entering the Si, or about 45.9% of the incident power.",
+   "numbers": "Green’s 300 K intrinsic Si data (2008) give penetration depths of about 0.108, 18.7 and 156 $\\mu\\text{m}$ at 400, 850 and 1000 nm. A representative penetration depth for direct-gap GaAs at 800 nm is $0.7\\,\\mu\\text{m}$.",
    "history": "Willoughby Smith discovered photoconductivity in selenium in 1873, and Albert Einstein's 1905 light-quantum hypothesis explained why optical excitation has a sharp energy threshold. In the 1950s, Dash and Newman (1955) and Macfarlane et al. (1957–1958) mapped the absorption edges of high-purity Si and Ge, confirming the phonon-assisted indirect-transition theory of Bardeen, Blatt, and Hall (1956).",
    "applications": "Optical absorption spectra and penetration depths dictate CMOS image sensor pixel depth, absorber thickness in silicon versus thin-film solar cells, and material selection for telecom and infrared photodetectors.",
    "misconceptions": [
@@ -11094,8 +11294,8 @@ window.DevText.en = {
     "With the $i$-layer fully depleted, the junction acts as a parallel-plate capacitor $C_j = \\varepsilon_s A/W_i$, setting an electrical low-pass cutoff $f_{RC} = 1/(2\\pi R_L C_j)$ into load $R_L$.",
     "Carriers drifting at $v_{\\text{sat}}$ cross $W_i$ in $t_{\\text{tr}} = W_i/v_{\\text{sat}}$; the resulting $\\text{sinc}$-like frequency response drops by $3\\text{ dB}$ at $f_{\\text{tr}} \\approx 0.44/t_{\\text{tr}} = 0.44 v_{\\text{sat}}/W_i$, combining with $f_{RC}$ to give $f_{3\\text{dB}}$."
    ],
-   "example": "Consider a Si PIN photodiode at $300\\text{ K}$ with $W_i = 10\\ \\mu\\text{m}$, area $A = 1.0 \\times 10^{-4}\\text{ cm}^2$ ($100\\ \\mu\\text{m} \\times 100\\ \\mu\\text{m}$), and load $R_L = 50\\ \\Omega$, illuminated at $\\lambda = 850\\text{ nm}$ with $P_{\\text{opt}} = 1.0\\text{ mW}$ ($R = 0.05$, negligible $x_p$, $\\alpha = 500\\text{ cm}^{-1}$, $\\varepsilon_r = 11.7$, $v_{\\text{sat}} = 1.0 \\times 10^7\\text{ cm/s}$).\n1. EQE: $\\alpha W_i = 500 \\times 10^{-3} = 0.50$, so $\\eta_{\\text{ext}} = 0.95(1 - e^{-0.50}) = 37.4\\%$.\n2. Responsivity and photocurrent: $\\mathcal{R} = 0.374 \\times (0.850 / 1.240) = 0.256\\text{ A/W}$, giving $I_{\\text{ph}} = 0.256\\text{ mA}$.\n3. Capacitance and $RC$ limit: $\\varepsilon_s = 11.7 \\times 8.854 \\times 10^{-14} = 1.036 \\times 10^{-12}\\text{ F/cm}$, so $C_j = \\varepsilon_s A / W_i = 0.104\\text{ pF}$ and $f_{RC} = 1/(2\\pi \\times 50 \\times 1.036 \\times 10^{-13}) = 30.7\\text{ GHz}$.\n4. Transit limit and net bandwidth: $t_{\\text{tr}} = 10^{-3}/10^7 = 100\\text{ ps}$, $f_{\\text{tr}} = 0.44/(100\\text{ ps}) = 4.4\\text{ GHz}$, and $f_{3\\text{dB}} = (4.4^{-2} + 30.7^{-2})^{-1/2} \\approx 4.36\\text{ GHz}$ (transit-time limited).",
-   "numbers": "Si PIN at $850\\text{ nm}$: $\\mathcal{R} \\approx 0.4\\text{--}0.6\\text{ A/W}$, dark current $\\text{pA--nA}$; telecom InGaAs/InP PIN at $1550\\text{ nm}$: $\\mathcal{R} \\approx 0.9\\text{--}1.1\\text{ A/W}$, bandwidths reaching $40\\text{--}100\\text{ GHz}$.",
+   "example": "A 300 K Si PIN photodiode has depletion thickness $W_i=10\\,\\mu\\text{m}$, area $A=10^{-4}\\text{ cm}^2$ and a 50 $\\Omega$ load. At 850 nm it receives 1.0 mW with 5% front reflectance. Use Green’s (2008) $\\alpha=534\\text{ cm}^{-1}$. Assume negligible back reflection and collection outside depletion, and complete collection within depletion.\n1. $\\alpha W_i=0.534$, so $\\eta_{\\text{ext}}=0.95(1-e^{-0.534})=39.3\\%$.\n2. $\\mathcal{R}=\\eta_{\\text{ext}}(0.850/1.239842)\\approx0.269\\text{ A/W}$, giving about 0.269 mA photocurrent.\n3. With $\\varepsilon_s=1.036\\times10^{-12}\\text{ F/cm}$, $C_j=\\varepsilon_s A/W_i\\approx0.104\\text{ pF}$ and $f_{RC}\\approx30.7\\text{ GHz}$.\n4. With $v_{\\text{sat}}=10^7\\text{ cm/s}$, transit time is 100 ps, $f_{\\text{tr}}=4.4\\text{ GHz}$ and combined bandwidth is about 4.36 GHz, dominated by transit time.",
+   "numbers": "At 850 nm the 300 K Si absorption coefficient of $534\\text{ cm}^{-1}$ gives $1/\\alpha\\approx18.7\\,\\mu\\text{m}$. Si PIN detectors can reach around 0.4–0.6 A/W at this wavelength depending on absorber thickness and optical losses. At 1550 nm, InGaAs/InP PIN detectors often give around 0.9–1.1 A/W, with bandwidths of tens of GHz in high-speed designs.",
    "history": "Jun-ichi Nishizawa and coworkers invented the PIN diode structure in Japan in the early 1950s, and Riesz and Lucovsky adapted it into high-speed photodetectors around 1958–1962. Paired with low-loss optical fibers, Si and InGaAs PIN photodiodes became the workhorse receivers of modern optical communications.",
    "applications": "Used in data-center and long-haul optical receivers, laser rangefinders, optocouplers, pulse oximeters, and precision optical power meters.",
    "misconceptions": [
@@ -11127,7 +11327,7 @@ window.DevText.en = {
      "explain": "Using $\\mathcal{R} \\approx \\eta_{\\text{ext}} \\cdot \\lambda(\\mu\\text{m})/1.240 = 0.80 \\times (1.240 / 1.240) = 0.80\\text{ A/W}$."
     },
     {
-     "q": "If a high-speed PIN photodiode is deep in the transit-time-limited regime ($f_{\\text{tr}} \\ll f_{RC}$), halving $W_i$ will change its $3\\text{ dB}$ bandwidth by roughly what factor?",
+     "q": "If a PIN photodiode satisfies $f_{\\text{tr}}\\ll f_{RC}$ both before and after halving $W_i$, with drift velocity unchanged, by what factor does its 3 dB bandwidth change?",
      "options": [
       "Increase by ~2×",
       "Decrease by ~2×",
@@ -11276,7 +11476,7 @@ window.DevText.en = {
    ],
    "quiz": [
     {
-     "q": "In the ideal single-carrier multiplication limit ($k = \\alpha_p/\\alpha_n \\to 0$) at large gain $M$, what value does McIntyre's excess noise factor $F(M)$ approach?",
+     "q": "In McIntyre’s local model with pure electron injection and $k=\\alpha_p/\\alpha_n=0$, what does excess noise factor $F(M)$ approach at large gain $M$?",
      "options": [
       "1",
       "2",
@@ -11284,7 +11484,7 @@ window.DevText.en = {
       "M²"
      ],
      "answer": 1,
-     "explain": "Setting $k = 0$ in $F(M) = kM + (1-k)(2 - 1/M)$ gives $F(M) = 2 - 1/M \\to 2$ for large $M$, the classic local-field lower bound."
+     "explain": "Setting $k = 0$ in $F(M) = kM + (1-k)(2 - 1/M)$ gives $F(M) = 2 - 1/M \\to 2$ for large $M$, the classic local-field lower bound. At fixed nonzero $k$, the $kM$ term grows at high gain."
     },
     {
      "q": "Why does a Geiger-mode SPAD require a quenching circuit?",
@@ -11410,7 +11610,7 @@ window.DevText.en = {
     "Writing $u = qV_{mp}/(k_BT)$ yields $J_{mp} = J_L \\frac{u}{1+u}$ and $P_{\\max} = V_{mp}J_{mp}$, from which $\\text{FF} = V_{mp}J_{mp}/(V_{oc}J_{sc})$ and $\\eta = P_{\\max}/P_{\\text{in}}$ follow directly."
    ],
    "example": "Consider an ideal monocrystalline Si solar cell ($n = 1$, negligible $R_s, 1/R_{sh}$) at $T = 300\\text{ K}$ ($k_BT/q = 25.85\\text{ mV}$) under AM1.5G illumination ($P_{\\text{in}} = 100\\text{ mW/cm}^2$) with $J_L = 40.0\\text{ mA/cm}^2$, $J_0 = 1.0 \\times 10^{-13}\\text{ A/cm}^2$, and area $A = 100\\text{ cm}^2$.\n1. Open-circuit voltage: $J_L/J_0 = 4.0 \\times 10^{11}$, $\\ln(4.0 \\times 10^{11}) = 26.715$, so $V_{oc} = 0.02585 \\times 26.715 = 0.691\\text{ V}$.\n2. Maximum power point: solving $u + \\ln(1+u) = 26.715$ gives $u = 23.515$, so $V_{mp} = 23.515 \\times 0.02585 = 0.608\\text{ V}$ and $J_{mp} = 40.0 \\times (23.515/24.515) = 38.37\\text{ mA/cm}^2$.\n3. Fill factor: $\\text{FF} = (0.608 \\times 38.37)/(0.691 \\times 40.0) = 84.4\\%$.\n4. Output power and efficiency: $P_{\\max}/A = 23.33\\text{ mW/cm}^2$ ($2.33\\text{ W}$ for the $100\\text{ cm}^2$ cell) and $\\eta = 23.33/100 = 23.3\\%$.",
-   "numbers": "Commercial Si cells (TOPCon/HJT/BC): $V_{oc} \\approx 0.71\\text{--}0.75\\text{ V}$, $J_{sc} \\approx 40\\text{--}42\\text{ mA/cm}^2$, $\\text{FF} \\approx 82\\text{--}85\\%$, $\\eta \\approx 25\\text{--}27\\%$; single-junction SQ limit $\\approx 33.7\\%$ (at $1.34\\text{ eV}$), Auger-limited Si ceiling $\\approx 29.4\\%$.",
+   "numbers": "High-end single-junction silicon cells can reach roughly 25–27% cell efficiency, with representative $V_{oc}$ of 0.71–0.75 V, $J_{sc}$ of 40–42 $\\text{mA/cm}^2$, and FF of 82–85%. The range includes independently confirmed research or certified champion cells. Production cell distributions and module specifications are separate benchmarks. The single-junction SQ limit is about 33.7% at a 1.34 eV gap, and the Auger-limited silicon cell ceiling is about 29.4%.",
    "history": "Edmond Becquerel observed the photovoltaic effect in 1839, and Russell Ohl discovered the silicon $p$-$n$ junction photovoltaic effect in 1940. In 1954, Daryl Chapin, Calvin Fuller, and Gerald Pearson at Bell Labs unveiled the first practical Si solar cell (~6% efficient), which powered Vanguard I in 1958, before William Shockley and Hans Queisser established the detailed-balance limit in 1961.",
    "applications": "Solar photovoltaics power utility-scale renewable grids, distributed rooftop installations, off-grid IoT sensors, and virtually all Earth-orbiting satellites and inner-solar-system spacecraft.",
    "misconceptions": [
@@ -11442,7 +11642,7 @@ window.DevText.en = {
      "explain": "Higher temperature exponentially raises $n_i^2$ and $I_0$, lowering $V_{oc}$ by roughly $2\\text{ mV/K}$—outweighing the tiny gain in $I_{sc}$ and reducing overall efficiency."
     },
     {
-     "q": "A measured solar cell shows normal $V_{oc}$ and $I_{sc}$ but a rounded knee near $V_{oc}$ and a low fill factor. What is the most likely culprit?",
+     "q": "A cell retains approximately the same $V_{oc}$ and $I_{sc}$ while its knee rounds and fill factor falls. Which listed mechanism is consistent with that change?",
      "options": [
       "An overly thick anti-reflection coating",
       "Excessive series resistance $R_s$ (e.g., poor contacts or grid resistance)",
@@ -11580,7 +11780,7 @@ window.DevText.en = {
     "For isotropic emission inside index $n_s$, rays within $\\theta < \\theta_c = \\arcsin(n_2/n_s)$ escape a flat surface; integrating solid angle $\\Omega = \\int_0^{\\theta_c} 2\\pi\\sin\\theta\\,d\\theta = 2\\pi(1 - \\cos\\theta_c)$ over $4\\pi$ yields $\\eta_{\\text{cone}} = (1 - \\cos\\theta_c)/2$.",
     "Each extracted photon carries energy $E_{\\text{ph}}$, so optical power is $P_{\\text{opt}} = \\eta_{\\text{EQE}}(I/q)E_{\\text{ph}}$; dividing by input power $I V_F$ yields $\\eta_{\\text{WPE}} = \\eta_{\\text{EQE}} E_{\\text{ph}}/(qV_F)$."
    ],
-   "example": "Consider a blue InGaN LED at $300\\text{ K}$ with effective active-region bandgap $E_g = 2.75\\text{ eV}$, driven at $I = 350\\text{ mA}$ and $V_F = 3.10\\text{ V}$, with $A = 1.0 \\times 10^7\\text{ s}^{-1}$, $B = 2.0 \\times 10^{-11}\\text{ cm}^3/\\text{s}$, $C = 1.0 \\times 10^{-30}\\text{ cm}^6/\\text{s}$, $\\eta_{\\text{inj}} = 95\\%$, and textured/encapsulated $\\eta_{\\text{LEE}} = 80\\%$.\n1. Emission wavelength: $\\lambda \\approx 1.240 / 2.75 = 451\\text{ nm}$ (royal blue).\n2. Peak IQE: $n_{\\text{peak}} = \\sqrt{A/C} = \\sqrt{10^7 / 10^{-30}} = 3.16 \\times 10^{18}\\text{ cm}^{-3}$; $2\\sqrt{AC} = 6.32 \\times 10^{-12}\\text{ cm}^3/\\text{s}$, so $\\eta_{\\text{IQE,max}} = 2.0/(2.0 + 0.632) = 76.0\\%$.\n3. Efficiency droop check: at high drive $n = 1.0 \\times 10^{19}\\text{ cm}^{-3}$, $An = 1.0 \\times 10^{26}$, $Bn^2 = 2.0 \\times 10^{27}$, and $Cn^3 = 1.0 \\times 10^{27}\\text{ cm}^{-3}\\text{s}^{-1}$, dropping $\\eta_{\\text{IQE}}$ to $2.0/3.1 = 64.5\\%$.\n4. Output at peak IQE: $\\eta_{\\text{EQE}} = 0.95 \\times 0.760 \\times 0.80 = 57.8\\%$, $\\eta_{\\text{WPE}} = 0.578 \\times (2.75/3.10) = 51.2\\%$; with $1.085\\text{ W}$ electrical input, $P_{\\text{opt}} = 0.512 \\times 1.085 = 0.556\\text{ W}$.",
+   "example": "Consider a blue InGaN LED at $300\\text{ K}$ with effective active-region bandgap $E_g = 2.75\\text{ eV}$, driven at $I = 350\\text{ mA}$ and $V_F = 3.10\\text{ V}$, with $A = 1.0 \\times 10^7\\text{ s}^{-1}$, $B = 2.0 \\times 10^{-11}\\text{ cm}^3/\\text{s}$, $C = 1.0 \\times 10^{-30}\\text{ cm}^6/\\text{s}$, $\\eta_{\\text{inj}} = 95\\%$, and textured/encapsulated $\\eta_{\\text{LEE}} = 80\\%$.\n1. Emission wavelength: $\\lambda \\approx 1.240 / 2.75 = 451\\text{ nm}$ (royal blue).\n2. Peak IQE: $n_{\\text{peak}} = \\sqrt{A/C} = \\sqrt{10^7 / 10^{-30}} = 3.16 \\times 10^{18}\\text{ cm}^{-3}$; $2\\sqrt{AC} = 6.32 \\times 10^{-12}\\text{ cm}^3/\\text{s}$, so $\\eta_{\\text{IQE,max}} = 2.0/(2.0 + 0.632) = 76.0\\%$.\n3. Efficiency droop check: at high drive $n = 1.0 \\times 10^{19}\\text{ cm}^{-3}$, $An = 1.0 \\times 10^{26}$, $Bn^2 = 2.0 \\times 10^{27}$, and $Cn^3 = 1.0 \\times 10^{27}\\text{ cm}^{-3}\\text{s}^{-1}$, dropping $\\eta_{\\text{IQE}}$ to $2.0/3.1 = 64.5\\%$.\n4. Output at peak IQE: $\\eta_{\\text{EQE}} = 0.95 \\times 0.760 \\times 0.80 = 57.8\\%$, $\\eta_{\\text{WPE}} = 0.578 \\times (2.75/3.10) = 51.2\\%$; with $1.085\\text{ W}$ electrical input, $P_{\\text{opt}} = 0.512 \\times 1.085 = 0.556\\text{ W}$. Step 4 assumes 350 mA happens to put the device at the peak-IQE carrier density found in step 2. To determine that density from current, specify the active volume and solve $I=qV_{\\text{active}}(An+Bn^2+Cn^3)/\\eta_{\\text{inj}}$.",
    "numbers": "State-of-the-art blue InGaN LEDs exceed $70\\text{--}80\\%$ WPE and white LEDs reach $150\\text{--}220\\text{ lm/W}$; turn-on voltages are $\\approx 1.8\\text{--}2.0\\text{ V}$ (red) and $2.8\\text{--}3.3\\text{ V}$ (blue/white); bare flat GaN ($n_s \\approx 2.4$) has only $\\approx 4.5\\%$ single-face escape cone.",
    "history": "Oleg Losev documented electroluminescence in SiC in 1927, and Nick Holonyak Jr. invented the first practical visible-spectrum (red GaAsP) LED at GE in 1962. In the early 1990s, Isamu Akasaki, Hiroshi Amano, and Shuji Nakamura solved $p$-type GaN doping and buffer growth to create high-brightness blue LEDs—earning the 2014 Nobel Prize in Physics and launching global solid-state white lighting.",
    "applications": "LEDs dominate general and automotive lighting, LCD backlighting, Mini/Micro-LED displays, optical indicators, horticultural grow lights, and deep-UV sterilization.",
@@ -11602,15 +11802,15 @@ window.DevText.en = {
      "explain": "At high carrier densities $n$, the cubic Auger term $Cn^3$ outpaces the quadratic radiative term $Bn^2$, causing $\\eta_{\\text{IQE}} = Bn/(A + Bn + Cn^2)$ to roll off."
     },
     {
-     "q": "Why does an unencapsulated, untextured flat LED die have a very low light extraction efficiency (often under 5%)?",
+     "q": "Why is the geometric escape cone through one planar face small for an unencapsulated LED with isotropic internal emission?",
      "options": [
       "Thin active regions cannot generate enough photons",
-      "The semiconductor's high refractive index makes the critical angle tiny, trapping most light by total internal reflection",
+      "A high semiconductor index makes $\\theta_c=\\arcsin(1/n_s)$ small, so only a small fraction of emission directions fall inside that face’s escape cone.",
       "Air strongly absorbs visible photons",
       "Forward bias blocks photons from leaving the crystal"
      ],
      "answer": 1,
-     "explain": "High indices ($n_s \\approx 2.4$ for GaN, $3.5$ for GaAs) shrink $\\theta_c = \\arcsin(1/n_s)$, so nearly all isotropic internal rays undergo total internal reflection and are reabsorbed."
+     "explain": "For $n_s=2.4$, the geometric solid-angle fraction of one face is $(1-\\cos\\theta_c)/2\\approx4.5\\%$. Device extraction also depends on other surfaces, Fresnel transmission and photon recycling."
     },
     {
      "q": "How do the forward turn-on voltages of a red LED ($\\lambda \\approx 630\\text{ nm}$) and a blue LED ($\\lambda \\approx 450\\text{ nm}$) compare?",
@@ -11830,7 +12030,7 @@ window.DevText.en = {
     {
      "name": "Integrated Photoelectron Signal",
      "tex": "N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}",
-     "meaning": "Mean number of signal electrons accumulated per pixel during exposure; valid in the linear regime below saturation ($N_s + N_{\\text{dark}} < N_{\\text{FWC}}$) under constant monochromatic illumination.",
+     "meaning": "Mean number of signal electrons accumulated per pixel during exposure; valid in the linear regime below saturation ($N_s + N_{\\text{dark}} < N_{\\text{FWC}}$) under constant monochromatic illumination. With measured external pixel QE referenced to light incident on the full pixel area, set $\\text{FF}=1$ in this expression.",
      "vars": [
       [
        "N_s",
@@ -11839,7 +12039,7 @@ window.DevText.en = {
       ],
       [
        "\\text{QE}(\\lambda)",
-       "External quantum efficiency at wavelength $\\lambda$",
+       "Conversion efficiency at wavelength $\\lambda$ for photons incident on the effective collection area",
        "1"
       ],
       [
@@ -11866,12 +12066,12 @@ window.DevText.en = {
     },
     {
      "name": "Floating-Diffusion Conversion Gain",
-     "tex": "\\Delta V_{\\text{FD}} = \\frac{q N_s}{C_{\\text{FD}}} = \\text{CG}\\cdot N_s, \\quad \\text{CG} = \\frac{q}{C_{\\text{FD}}}",
-     "meaning": "Voltage swing generated at the sense node when a charge packet $q N_s$ is transferred onto $C_{\\text{FD}}$; assumes complete charge transfer (as in a PPD) and linear sense-node capacitance.",
+     "tex": "\\Delta V_{\\text{FD}}=-\\frac{qN_s}{C_{\\text{FD}}},\\qquad |\\Delta V_{\\text{FD}}|=\\text{CG}\\cdot N_s,\\quad \\text{CG}=\\frac{q}{C_{\\text{FD}}}",
+     "meaning": "Transferring electrons onto the floating diffusion lowers its voltage. Conversion gain is given as a magnitude, with complete charge transfer and a linear sense-node capacitance.",
      "vars": [
       [
        "\\Delta V_{\\text{FD}}",
-       "Signal voltage swing at the floating diffusion",
+       "Floating-diffusion voltage after charge transfer minus its voltage before transfer",
        "\\text{V}"
       ],
       [
@@ -11949,11 +12149,11 @@ window.DevText.en = {
    "derivation": [
     "Under monochromatic photon flux $\\Phi_{\\text{ph}}$, a pixel of area $A_{\\text{pix}}$ and effective fill factor $\\text{FF}$ intercepts $\\Phi_{\\text{ph}} A_{\\text{pix}} \\text{FF}\\, t_{\\text{int}}$ photons during exposure $t_{\\text{int}}$; multiplying by quantum efficiency $\\text{QE}(\\lambda)$ gives the mean signal $N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}$.",
     "Concurrently, thermal SRH generation in the depleted silicon adds $N_{\\text{dark}} = I_{\\text{dark}} t_{\\text{int}} / q$ dark electrons. Because photon arrivals and thermal generation follow independent Poisson statistics, their variances equal their means: $\\sigma_{\\text{shot}}^2 = N_s$ and $\\sigma_{\\text{dark}}^2 = N_{\\text{dark}}$.",
-    "Transferring $Q_s = q N_s$ onto the floating-diffusion capacitance $C_{\\text{FD}}$ creates a voltage $\\Delta V_{\\text{FD}} = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$. A smaller $C_{\\text{FD}}$ boosts conversion gain $\\text{CG}$, reducing the input-referred readout noise $\\sigma_{\\text{read}} = v_n / \\text{CG}$ contributed by downstream amplifier and ADC voltage noise $v_n$.",
+    "Transferring $Q_s = q N_s$ onto the floating-diffusion capacitance $C_{\\text{FD}}$ creates a voltage $|\\Delta V_{\\text{FD}}| = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$. A smaller $C_{\\text{FD}}$ boosts conversion gain $\\text{CG}$, reducing the input-referred readout noise $\\sigma_{\\text{read}} = v_n / \\text{CG}$ contributed by downstream amplifier and ADC voltage noise $v_n$.",
     "Resetting $C_{\\text{FD}}$ through the reset MOSFET freezes a thermal $kTC$ voltage fluctuation $\\sigma_{V,\\text{rst}} = \\sqrt{k_B T / C_{\\text{FD}}}$ (equivalent to $\\sigma_{e,\\text{rst}} = \\sqrt{k_B T C_{\\text{FD}}}/q$ electrons). In a 4T-APS with an isolated pinned photodiode, Correlated Double Sampling (CDS) samples $V_{\\text{rst}}$ immediately after reset and subtracts it from $V_{\\text{sig}}$ after transfer; the identical frozen $kTC$ offset cancels out.",
     "Adding the remaining uncorrelated noise variances in quadrature yields $\\sigma_{\\text{tot}} = \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$ and $\\text{SNR} = N_s / \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$. At high signal ($N_s \\gg N_{\\text{dark}} + \\sigma_{\\text{read}}^2$), $\\text{SNR} \\to \\sqrt{N_s}$ (the shot-noise limit), while the ratio of saturation capacity $N_{\\text{FWC}}$ to the noise floor $\\sigma_{\\text{read}}$ defines $\\text{DR} = 20\\log_{10}(N_{\\text{FWC}} / \\sigma_{\\text{read}})$."
    ],
-   "example": "Consider a $300\\ \\text{K}$ back-side illuminated (BSI) 4T-APS CMOS pixel with $2\\ \\mu\\text{m} \\times 2\\ \\mu\\text{m}$ pitch ($A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$, effective $\\text{FF} \\approx 1.0$), $\\text{QE} = 0.80$ at $\\lambda = 550\\ \\text{nm}$, $C_{\\text{FD}} = 2.0\\ \\text{fF}$, $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$, dark current $I_{\\text{dark}} = 1.6\\ \\text{aA}$ ($10\\ \\text{e}^-/\\text{s}$), and post-CDS read noise $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$. Under $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$ for $t_{\\text{int}} = 10\\ \\text{ms}$: (1) Signal electrons $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$, while $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$ (negligible). (2) Conversion gain $\\text{CG} = (1.602\\times 10^{-19}) / (2.0\\times 10^{-15}) \\approx 80.1\\ \\mu\\text{V/e}^-$, producing $\\Delta V_{\\text{FD}} = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$. (3) Total noise $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$ (photon shot-noise limited), giving $\\text{SNR} = 3200 / 56.6 \\approx 56.5$ ($35.0\\ \\text{dB}$). (4) With CDS, $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$; without CDS, $kTC$ reset noise alone is $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21} \\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$, slashing DR to $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$—a $\\sim 19\\ \\text{dB}$ gain from CDS.",
+   "example": "Consider a $300\\ \\text{K}$ back-side illuminated (BSI) 4T-APS CMOS pixel with $2\\ \\mu\\text{m} \\times 2\\ \\mu\\text{m}$ pitch ($A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$, effective $\\text{FF} \\approx 1.0$), $\\text{QE} = 0.80$ at $\\lambda = 550\\ \\text{nm}$, $C_{\\text{FD}} = 2.0\\ \\text{fF}$, $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$, dark current $I_{\\text{dark}} = 1.6\\ \\text{aA}$ ($10\\ \\text{e}^-/\\text{s}$), and post-CDS read noise $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$. Under $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$ for $t_{\\text{int}} = 10\\ \\text{ms}$: (1) Signal electrons $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$, while $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$ (negligible). (2) Conversion gain $\\text{CG} = (1.602\\times 10^{-19}) / (2.0\\times 10^{-15}) \\approx 80.1\\ \\mu\\text{V/e}^-$, producing $|\\Delta V_{\\text{FD}}| = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$. (3) Total noise $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$ (photon shot-noise limited), giving $\\text{SNR} = 3200 / 56.6 \\approx 56.5$ ($35.0\\ \\text{dB}$). (4) With CDS, $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$; without CDS, $kTC$ reset noise alone is $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21} \\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$, slashing DR to $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$—a $\\sim 19\\ \\text{dB}$ gain from CDS.",
    "numbers": "Modern BSI CMOS pixels: pitch $0.56\\text{–}6\\ \\mu\\text{m}$, peak $\\text{QE} \\sim 70\\%\\text{–}90\\%$, conversion gain $50\\text{–}200\\ \\mu\\text{V/e}^-$, full-well capacity $3{,}000\\text{–}80{,}000\\ \\text{e}^-$, read noise $0.5\\text{–}3\\ \\text{e}^-\\ \\text{rms}$, single-frame DR $65\\text{–}85\\ \\text{dB}$; scientific buried-channel CCDs: $\\text{CTE} > 0.999995$ and cooled dark current $< 0.001\\ \\text{e}^-\\cdot\\text{pixel}^{-1}\\cdot\\text{s}^{-1}$.",
    "history": "In 1969, Willard Boyle and George Smith at Bell Labs invented the Charge-Coupled Device (CCD)—conceived as a shift-register memory before transforming astronomy and digital imaging (2009 Nobel Prize in Physics). In 1993, Eric Fossum's team at NASA JPL combined intra-pixel charge transfer and Correlated Double Sampling with the pinned photodiode (invented by Nobukazu Teranishi et al. at NEC in 1982) to create the modern CMOS Active Pixel Sensor (APS), which leveraged standard CMOS scaling, on-chip ADCs, and back-side illumination (BSI) to surpass CCDs in speed, power, and cost.",
    "applications": "CMOS image sensors dominate smartphones, mirrorless and cinema cameras, automotive ADAS vision, industrial machine vision, and medical endoscopes, while cooled scientific CCDs and sCMOS sensors serve astronomy, fluorescence microscopy, and X-ray imaging.",
@@ -12011,7 +12211,7 @@ window.DevText.en = {
     {
      "name": "Cell Ratio and Pull-Up Ratio",
      "tex": "CR = \\frac{(W/L)_{\\text{PD}}}{(W/L)_{\\text{PG}}}, \\quad PR = \\frac{(W/L)_{\\text{PU}}}{(W/L)_{\\text{PG}}}",
-     "meaning": "Key transistor sizing ratios governing read stability (requires $CR > 1$) and writability (requires $PR \\le 1$). In FinFET technologies, widths are quantized in fin counts (e.g., PU:PG:PD = 1:1:2), and electron-hole mobility asymmetry also helps writability.",
+     "meaning": "The cell and pull-up ratios are sizing guides. Read and write margins also depend on process, bias, thresholds and mismatch. FinFET widths are quantized by fin count.",
      "vars": [
       [
        "CR",
@@ -12033,7 +12233,7 @@ window.DevText.en = {
     {
      "name": "Read Node Voltage Rise (Long-Channel Square-Law)",
      "tex": "V_{\\text{read}} = (V_{DD} - V_{th})\\left(1 - \\sqrt{\\frac{CR}{1 + CR}}\\right)",
-     "meaning": "Peak voltage bump on the '0' storage node at the onset of a read. Assumes long-channel square-law MOSFET behavior, PG in saturation and PD in the linear region, matched $V_{th}$, and negligible body effect or channel-length modulation; keeping $V_{\\text{read}} < V_{th}$ prevents read disturb.",
+     "meaning": "This long-channel square-law model assumes pass-gate saturation, a linear-region pull-down, matched thresholds and negligible body effect and channel-length modulation. Comparing $V_{\\text{read}}$ with threshold is a conservative check. The read noise margin follows from the loaded inverter characteristics.",
      "vars": [
       [
        "V_{\\text{read}}",
@@ -12093,7 +12293,7 @@ window.DevText.en = {
     "Collecting terms produces the quadratic equation $(1+CR)V_{\\text{read}}^2 - 2(1+CR)V_{ov}V_{\\text{read}} + V_{ov}^2 = 0$, or $V_{\\text{read}}^2 - 2V_{ov}V_{\\text{read}} + \\frac{V_{ov}^2}{1+CR} = 0$.",
     "Selecting the physical root with $V_{\\text{read}} < V_{ov}$ gives $V_{\\text{read}} = V_{ov}\\left(1 - \\sqrt{1 - \\frac{1}{1+CR}}\\right) = (V_{DD}-V_{th})\\left(1 - \\sqrt{\\frac{CR}{1+CR}}\\right)$."
    ],
-   "example": "Consider a 6T SRAM cell at $T = 300\\text{ K}$ with $V_{DD} = 1.0\\text{ V}$, $V_{th} = 0.30\\text{ V}$, and $CR = 1.5$. The overdrive is $V_{ov} = 1.0 - 0.30 = 0.70\\text{ V}$. Computing $\\sqrt{CR/(1+CR)} = \\sqrt{1.5/2.5} = \\sqrt{0.6} \\approx 0.7746$ gives $V_{\\text{read}} = 0.70 \\times (1 - 0.7746) \\approx 0.158\\text{ V}$. Because $0.158\\text{ V}$ is well below $V_{th} = 0.30\\text{ V}$, the opposite pull-down stays off and the read is safe. If $CR$ were reduced to $0.5$, then $\\sqrt{0.5/1.5} \\approx 0.5774$ and $V_{\\text{read}} = 0.70 \\times 0.4226 \\approx 0.296\\text{ V} \\approx V_{th}$, nearly eliminating the read margin.",
+   "example": "For a simplified 6T SRAM read, take $V_{DD}=1.0\\text{ V}$ and $V_{th}=0.30\\text{ V}$. Use square-law saturation for the pass gate (PG), linear-region current for the pull-down (PD), equal NMOS thresholds and negligible body effect. Then $V_{\\text{read}}=(V_{DD}-V_{th})(1-\\sqrt{CR/(1+CR)})$ gives 158 mV for $CR=1.5$ and 296 mV for $CR=0.5$. Comparing with the opposite pull-down threshold is a conservative check in this model. Assess read stability using the read-loaded inverter trip point or butterfly read static noise margin.",
    "numbers": "Access latency 0.3–2 ns; cell area 0.02–0.05 $\\mu\\text{m}^2$ in advanced FinFET/GAA nodes; read SNM 120–250 mV at $V_{DD} \\approx 0.7\\text{--}1.0\\text{ V}$; standby leakage 10 pA–1 nA/cell at 300 K.",
    "history": "John Schmidt at Fairchild Semiconductor designed an early 64-bit p-channel MOS static memory in 1964, followed by Intel's commercial 3101 (bipolar) and 1101 (MOS) SRAMs in 1969. Once CMOS technology matured, the 6T CMOS SRAM became the universal on-chip cache cell thanks to its speed and absence of static DC bias paths.",
    "applications": "Used for CPU/GPU L1, L2, and L3 caches, register files, and FPGA lookup tables where nanosecond latency is critical. Its six-transistor footprint makes it too area-intensive for gigabyte-scale main memory.",
@@ -12126,15 +12326,15 @@ window.DevText.en = {
      "explain": "A weaker PG limits the read voltage bump (larger $CR$), whereas writing requires PG to overpower PU to pull a '1' node down (smaller $PR$)."
     },
     {
-     "q": "When operating temperature rises from 300 K to 360 K, what happens to a 6T SRAM array?",
+     "q": "For a 6T SRAM array whose off-state current is dominated by subthreshold conduction, what trend is usually expected as temperature rises?",
      "options": [
       "It becomes non-volatile",
       "It requires periodic 64 ms refresh cycles like DRAM",
-      "Subthreshold standby leakage increases exponentially and noise margins shrink",
+      "Standby leakage generally rises. The read noise margin depends on the cell design and process corner.",
       "Cell capacitance doubles and halts switching"
      ],
      "answer": 2,
-     "explain": "Higher temperature increases thermal voltage $V_T$ and lowers $V_{th}$, driving an exponential surge in subthreshold leakage and tightening the butterfly-curve SNM."
+     "explain": "Heating typically raises the thermal voltage and reduces threshold magnitude, increasing off-state leakage. Evaluate the read-loaded transfer curves at temperature to determine noise margin."
     }
    ]
   },
@@ -12151,8 +12351,8 @@ window.DevText.en = {
    "equations": [
     {
      "name": "Charge-Sharing Bitline Swing",
-     "tex": "\\Delta V_{\\text{BL}} = \\frac{C_s}{C_s + C_{\\text{BL}}}\\left(V_s - \\frac{V_{DD}}{2}\\right) = \\pm\\frac{V_{DD}}{2}\\frac{C_s}{C_s + C_{\\text{BL}}}",
-     "meaning": "Bitline voltage signal produced during read under half-$V_{DD}$ precharge. The second form assumes full-rail storage ($V_s = V_{DD}$ or $0$ via boosted wordline $V_{PP} > V_{DD}+V_{th}$) and neglects leakage or wordline coupling during sharing.",
+     "tex": "\\Delta V_{\\text{BL}}=\\frac{C_s}{C_s+C_{\\text{BL}}}\\left(V_s-\\frac{V_{DD}}2\\right),\\qquad \\Delta V_{\\text{BL,full}}=\\pm\\frac{V_{DD}}2\\frac{C_s}{C_s+C_{\\text{BL}}}",
+     "meaning": "Bitline voltage signal produced during read under half-$V_{DD}$ precharge. The second form assumes full-rail storage ($V_s = V_{DD}$ or $0$ via boosted wordline $V_{PP} > V_{DD}+V_{th}$) and neglects leakage or wordline coupling during sharing. The full-rail expression applies only at the two rail voltages. After leakage, use the general formula with the actual stored voltage.",
      "vars": [
       [
        "\\Delta V_{\\text{BL}}",
@@ -12200,8 +12400,8 @@ window.DevText.en = {
     },
     {
      "name": "Reverse-Junction SRH Generation Current",
-     "tex": "I_{\\text{gen}} = \\frac{q A W_d n_i}{2\\tau_g} \\propto T^{3/2}\\exp\\!\\left(-\\frac{E_g}{2k_B T}\\right)",
-     "meaning": "Thermal generation leakage in the storage-node depletion region (depletion approximation, mid-gap trap level). Its exponential dependence on $-E_g/(2k_B T)$ drives rapid retention loss at elevated temperature.",
+     "tex": "I_{\\text{gen}}=\\frac{qAW_dn_i}{\\tau_{n0}+\\tau_{p0}}=\\frac{qAW_dn_i}{\\tau_g}",
+     "meaning": "SRH generation leakage in a depleted junction with traps at the intrinsic level. Here $\\tau_g=\\tau_{n0}+\\tau_{p0}$. If both capture lifetimes equal $\\tau_0$, the denominator is $2\\tau_0$. Rising $n_i$ with temperature shortens retention.",
      "vars": [
       [
        "I_{\\text{gen}}",
@@ -12225,7 +12425,7 @@ window.DevText.en = {
       ],
       [
        "\\tau_g",
-       "Effective carrier generation lifetime",
+       "Sum of electron and hole capture lifetimes $\\tau_{n0}+\\tau_{p0}$",
        "\\text{s}"
       ]
      ]
@@ -12345,27 +12545,47 @@ window.DevText.en = {
     {
      "name": "Fowler-Nordheim Tunneling Current Density",
      "tex": "J_{\\text{FN}} = A_{\\text{FN}} E_{\\text{ox}}^2 \\exp\\!\\left(-\\frac{B_{\\text{FN}}}{E_{\\text{ox}}}\\right), \\quad B_{\\text{FN}} = \\frac{4\\sqrt{2m_{\\text{ox}}^*}\\,\\Phi_B^{3/2}}{3 q \\hbar}",
-     "meaning": "WKB triangular-barrier tunneling current density valid in the high-field regime ($q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$). For $\\text{Si}/\\text{SiO}_2$ ($\\Phi_B \\approx 3.1\\text{ eV}$, $m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$), $B_{\\text{FN}} \\approx 240\\text{ MV/cm}$.",
+     "meaning": "WKB triangular-barrier tunneling current density valid in the high-field regime ($q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$). For $\\text{Si}/\\text{SiO}_2$ ($\\Phi_B \\approx 3.1\\text{ eV}$, $m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$), $B_{\\text{FN}} \\approx 240\\text{ MV/cm}$. Multiply the SI current density by $10^{-4}$ to report $\\text{A/cm}^2$.",
      "vars": [
       [
        "J_{\\text{FN}}",
        "FN tunneling current density",
-       "\\text{A/cm}^2"
+       "\\text{A/m}^2"
       ],
       [
        "E_{\\text{ox}}",
        "Electric field in the tunnel oxide",
-       "\\text{V/cm}"
+       "V/m"
       ],
       [
        "\\Phi_B",
        "Si/SiO2 conduction-band barrier height ($\\approx 3.1\\text{ eV}$)",
-       "\\text{eV}"
+       "J"
       ],
       [
        "m_{\\text{ox}}^*",
        "Electron effective tunneling mass in oxide",
        "\\text{kg}"
+      ],
+      [
+       "A_{\\text{FN}}",
+       "Current prefactor for an SI input field",
+       "\\text{A/V}^2"
+      ],
+      [
+       "B_{\\text{FN}}",
+       "SI characteristic field, divide the value by 100 to report V/cm",
+       "V/m"
+      ],
+      [
+       "q,\\hbar",
+       "Elementary charge and reduced Planck constant",
+       "\\text{C},\\ \\text{J}\\cdot\\text{s}"
+      ],
+      [
+       "t_{\\text{tun}}",
+       "Tunnel dielectric thickness",
+       "m"
       ]
      ]
     }
@@ -12490,7 +12710,7 @@ window.DevText.en = {
     {
      "name": "Cylindrical GAA Oxide Field Ratio",
      "tex": "\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}}\\,r_{\\text{block}}}{\\varepsilon_{\\text{tun}}\\,r_{\\text{tun}}}",
-     "meaning": "Radial electric-field ratio from cylindrical Gauss's law (neglecting space charge inside the trap layer). Because $r_{\\text{block}} > r_{\\text{tun}}$ and $\\varepsilon_{\\text{block}} > \\varepsilon_{\\text{tun}}$, the field concentrates at the tunnel oxide while protecting the blocking oxide against gate back-tunneling.",
+     "meaning": "In an uncharged cylindrical gate stack, radial displacement flux is conserved when there is no intervening free sheet charge and volume charge is negligible. Stored charge changes the flux and the field ratio.",
      "vars": [
       [
        "E_{\\text{tun}}, E_{\\text{block}}",
@@ -12518,8 +12738,8 @@ window.DevText.en = {
     "Evaluating this conserved product at the inner tunnel oxide ($r_{\\text{tun}}$) and outer blocking oxide ($r_{\\text{block}}$) gives $\\varepsilon_{\\text{tun}} r_{\\text{tun}} E_{\\text{tun}} = \\varepsilon_{\\text{block}} r_{\\text{block}} E_{\\text{block}}$.",
     "Rearranging yields the cylindrical field-enhancement ratio $\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}} r_{\\text{block}}}{\\varepsilon_{\\text{tun}} r_{\\text{tun}}}$."
    ],
-   "example": "Consider a 232-layer TLC ($b=3$) 3D NAND die with channel-hole cell footprint $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$ and array efficiency $\\eta = 0.75$. (1) Areal density is $D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$, fitting 1 Tb (128 GB) onto a ~$59\\text{ mm}^2$ die. (2) Across a $W_V = 6.0\\text{ V}$ window, TLC ($2^3=8$ states, 7 gaps) has $\\Delta V_{\\text{step}} = 6.0/7 \\approx 0.857\\text{ V}$, whereas QLC ($2^4=16$ states, 15 gaps) shrinks to $6.0/15 = 0.40\\text{ V}$. (3) With $r_{\\text{tun}} = 45\\text{ nm}$, $r_{\\text{block}} = 58\\text{ nm}$, $\\varepsilon_{\\text{tun}} = 3.9$ ($\\text{SiO}_2$), and $\\varepsilon_{\\text{block}} = 9.0$ ($\\text{Al}_2\\text{O}_3$), $E_{\\text{tun}}/E_{\\text{block}} = (9.0\\times 58)/(3.9\\times 45) \\approx 2.97$—nearly 3× stronger field at the tunnel oxide.",
-   "numbers": "Commercial layer counts 128–300+ layers; areal density 10–25+ $\\text{Gb/mm}^2$; channel-hole aspect ratio 60:1–100:1; 1 Tb die size ~50–70 $\\text{mm}^2$; endurance ~1000–3000 P/E (TLC) and ~300–1000 P/E (QLC).",
+   "example": "Consider a 232-layer TLC ($b=3$) 3D NAND die with channel-hole cell footprint $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$ and array efficiency $\\eta = 0.75$. (1) Areal density is $D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$, requiring about $57.5\\text{ mm}^2$ for decimal 1 Tb. A capacity of $1024\\times10^9$ bits gives $58.9\\text{ mm}^2$ in the same density units. (2) Across a $W_V = 6.0\\text{ V}$ window, TLC ($2^3=8$ states, 7 gaps) has $\\Delta V_{\\text{step}} = 6.0/7 \\approx 0.857\\text{ V}$, whereas QLC ($2^4=16$ states, 15 gaps) shrinks to $6.0/15 = 0.40\\text{ V}$. (3) With $r_{\\text{tun}} = 45\\text{ nm}$, $r_{\\text{block}} = 58\\text{ nm}$, $\\varepsilon_{\\text{tun}} = 3.9$ ($\\text{SiO}_2$), and $\\varepsilon_{\\text{block}} = 9.0$ ($\\text{Al}_2\\text{O}_3$), $E_{\\text{tun}}/E_{\\text{block}} = (9.0\\times 58)/(3.9\\times 45) \\approx 2.97$—nearly 3× stronger field at the tunnel oxide.",
+   "numbers": "Commercial layer counts 128–300+ layers; areal density 10–25+ $\\text{Gb/mm}^2$; channel-hole aspect ratio 60:1–100:1; 1 Tb die size ~50–70 $\\text{mm}^2$; endurance ~1000–3000 P/E (TLC) and ~300–1000 P/E (QLC). The 232-layer TLC example uses $A_{\\text{cell}}=0.030\\,\\mu\\text{m}^2$ and $\\eta=0.75$ to obtain 17.4 Gb/mm². The lab’s fixed per-layer per-bit density factor of 0.0105 gives 7.308 Gb/mm² at the same layer count and bits per cell.",
    "history": "Hideaki Tanaka and colleagues at Toshiba introduced the vertically stacked BiCS 3D NAND concept in 2007, breaking the planar scaling barrier. Samsung entered mass production with the first 24-layer 3D V-NAND in 2013, and multi-deck string stacking has since pushed commercial devices past 200–300 layers.",
    "applications": "Dominates consumer and enterprise NVMe SSDs, smartphone UFS storage, and hyperscale cloud all-flash data centers powering AI training datasets and bulk digital archives.",
    "misconceptions": [
@@ -12597,12 +12817,12 @@ window.DevText.en = {
     },
     {
      "name": "MFIS Depolarization Field",
-     "tex": "E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
-     "meaning": "Internal field opposing polarization at $V_G = 0$ (neglecting work-function difference and silicon surface potential) due to incomplete screening across the finite series interfacial capacitance $C_{\\text{IL}}$. Keeping $E_{\\text{dep}} \\ll E_c$ requires a very thin or high-$k$ IL.",
+     "tex": "|E_{\\text{dep}}| = \\frac{|P|}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
+     "meaning": "Internal field opposing polarization at $V_G = 0$ (neglecting work-function difference and silicon surface potential) due to incomplete screening across the finite series interfacial capacitance $C_{\\text{IL}}$. Keeping $E_{\\text{dep}} \\ll E_c$ requires a very thin or high-$k$ IL. The displayed quantity is a magnitude. The field is directed opposite to polarization.",
      "vars": [
       [
-       "E_{\\text{dep}}",
-       "Depolarization electric field inside the ferroelectric",
+       "|E_{\\text{dep}}|",
+       "Magnitude of the depolarization field",
        "\\text{V/cm}"
       ],
       [
@@ -12653,9 +12873,9 @@ window.DevText.en = {
     "Substituting into displacement continuity yields $-\\varepsilon_0 \\varepsilon_{\\text{IL}}(t_{\\text{FE}}/t_{\\text{IL}}) E_{\\text{FE}} = \\varepsilon_0 \\varepsilon_{\\text{FE}} E_{\\text{FE}} + P$.",
     "Defining $E_{\\text{dep}} = -E_{\\text{FE}}$ and using $C_{\\text{IL}}/C_{\\text{FE}} = (\\varepsilon_{\\text{IL}} t_{\\text{FE}})/(\\varepsilon_{\\text{FE}} t_{\\text{IL}})$ gives $E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}(1 + C_{\\text{IL}}/C_{\\text{FE}})}$. "
    ],
-   "example": "Take an HZO FeFET with $t_{\\text{FE}} = 10\\text{ nm}$, $E_c = 1.0\\text{ MV/cm}$, $\\varepsilon_{\\text{FE}} = 30$, $P_r = 15\\text{ }\\mu\\text{C/cm}^2$, and a $t_{\\text{IL}} = 1.0\\text{ nm}$ $\\text{SiO}_2$ interfacial layer ($\\varepsilon_{\\text{IL}} = 3.9$). (1) Ideal memory window: $MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$ (since $2 P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$, the coercive-field limit applies; interface charge trapping typically trims practical MW to 1.0–1.5 V). (2) Areal capacitances are $C_{\\text{FE}} = (8.854\\times 10^{-14}\\times 30)/10^{-6} = 2.66\\text{ }\\mu\\text{F/cm}^2$ and $C_{\\text{IL}} = (8.854\\times 10^{-14}\\times 3.9)/10^{-7} = 3.45\\text{ }\\mu\\text{F/cm}^2$, giving $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$. An unscreened polarization $P = 10\\text{ }\\mu\\text{C/cm}^2$ produces $E_{\\text{dep}} = (10\\times 10^{-6})/[8.854\\times 10^{-14}\\times 30\\times (1+1.30)] \\approx 1.64\\text{ MV/cm} > E_c$, quantitatively showing why ultra-thin/high-$k$ IL engineering is vital for retention. (3) In a $0.05\\text{ }\\mu\\text{m}^2$ ($5\\times 10^{-10}\\text{ cm}^2$) HZO FeRAM capacitor, $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$—matching a 25 fF DRAM cell's charge signal.",
+   "example": "Take an HZO FeFET with $t_{\\text{FE}} = 10\\text{ nm}$, $E_c = 1.0\\text{ MV/cm}$, $\\varepsilon_{\\text{FE}} = 30$, $P_r = 15\\text{ }\\mu\\text{C/cm}^2$, and a $t_{\\text{IL}} = 1.0\\text{ nm}$ $\\text{SiO}_2$ interfacial layer ($\\varepsilon_{\\text{IL}} = 3.9$). (1) Ideal memory window: $MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$ (since $2 P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$, the coercive-field limit applies; interface charge trapping typically trims practical MW to 1.0–1.5 V). (2) Areal capacitances are $C_{\\text{FE}} = (8.854\\times 10^{-14}\\times 30)/10^{-6} = 2.66\\text{ }\\mu\\text{F/cm}^2$ and $C_{\\text{IL}} = (8.854\\times 10^{-14}\\times 3.9)/10^{-7} = 3.45\\text{ }\\mu\\text{F/cm}^2$, giving $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$. An unscreened polarization $P = 10\\text{ }\\mu\\text{C/cm}^2$ produces $|E_{\\text{dep}}| = (10\\times 10^{-6})/[8.854\\times 10^{-14}\\times 30\\times (1+1.30)] \\approx 1.64\\text{ MV/cm} > E_c$, quantitatively showing why ultra-thin/high-$k$ IL engineering is vital for retention. (3) In a $0.05\\text{ }\\mu\\text{m}^2$ ($5\\times 10^{-10}\\text{ cm}^2$) HZO FeRAM capacitor, $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$. For comparison, a 25 fF DRAM capacitor with a 0.60 V storage swing holds a charge difference of $25\\text{ fF}\\times0.60\\text{ V}=15\\text{ fC}$ before bitline charge sharing.",
    "numbers": "HZO thickness 5–10 nm; $E_c \\approx 1.0\\text{--}1.5\\text{ MV/cm}$; $P_r \\approx 10\\text{--}25\\text{ }\\mu\\text{C/cm}^2$; write pulse 2.5–4 V for 10–100 ns; FeFET MW 0.8–1.5 V, endurance $10^5\\text{--}10^8$ cycles; FeRAM endurance $10^{12}\\text{--}10^{15}$ cycles.",
-   "history": "Ian Ross at Bell Labs patented the ferroelectric FET concept in 1957, and perovskite (PZT) FeRAM reached commercial niches in the 1990s but failed to scale due to thick films and CMOS contamination. The modern breakthrough arrived in 2011 when Tim Böscke and colleagues (NaMLab, Dresden) discovered orthorhombic-phase ($Pca2_1$) ferroelectricity in ~10 nm doped $\\text{HfO}_2$—a standard CMOS high-$k$ gate dielectric—igniting scaled FeFET and 3D FeNAND development.",
+   "history": "Ian Ross patented the FeFET concept in 1957, and PZT-based FeRAM reached commercial niches in the 1990s. In 2011 Böscke and colleagues reported ferroelectricity in $\\text{SiO}_2$-doped $\\text{HfO}_2$ thin films. Hafnium zirconium oxide (HZO) was developed as a subsequent material system.",
    "applications": "Targeted for ultra-low-power embedded non-volatile memory (eNVM) in microcontrollers and edge-AI SoCs, analog compute-in-memory (CIM) synaptic weights, and high-endurance automotive/industrial logging (FeRAM).",
    "misconceptions": [
     "Misconception: 'Ferroelectric memory contains iron (Fe) and stores data magnetically.' Correction: 'Ferro-' refers purely to the formal analogy between electrical $P\\text{--}E$ hysteresis and ferromagnetic $B\\text{--}H$ loops; mainstream ferroelectrics like HZO and PZT contain no iron and rely entirely on electric dipoles.",
@@ -12664,7 +12884,7 @@ window.DevText.en = {
    ],
    "quiz": [
     {
-     "q": "Why was the 2011 discovery of ferroelectricity in doped $\\text{HfO}_2$ (such as HZO) a turning point for ferroelectric memory?",
+     "q": "Why was the 2011 report of ferroelectricity in $\\text{SiO}_2$-doped $\\text{HfO}_2$ thin films important for ferroelectric memory?",
      "options": [
       "It contains iron that provides built-in magnetic shielding",
       "$\\text{HfO}_2$ is already a standard CMOS high-$k$ gate dielectric and stays strongly ferroelectric down to 5–10 nm",
@@ -12870,7 +13090,7 @@ window.DevText.en = {
     "Substituting into $I_\\mathrm{RESET}$ gives $R_\\mathrm{cell} R_\\mathrm{th} = \\frac{\\rho_e L^2}{\\kappa A^2}$, so $I_\\mathrm{RESET} = \\frac{A}{L}\\sqrt{\\frac{\\kappa(T_m - T_0)}{\\rho_e}} \\propto d^2$.",
     "By contrast, in an open mushroom cell where both electrical and thermal spreading into a half-space scale as $1/d$ ($R_\\mathrm{cell} \\approx \\frac{\\rho_e}{2d}$ and $R_\\mathrm{th} \\approx \\frac{1}{2\\kappa d}$), the current scales only linearly with diameter: $I_\\mathrm{RESET} = 2d\\sqrt{\\frac{\\kappa(T_m - T_0)}{\\rho_e}} \\propto d$. Scaling down $d$ and confining heat with low-$\\kappa$ dielectrics therefore dramatically reduces PCM programming current."
    ],
-   "example": "A confined GST PCM cell operates at $T_0 = 300\\,\\mathrm{K}$ with on-state resistance $R_\\mathrm{cell} = 6.0\\,\\mathrm{k}\\Omega$, effective thermal resistance $R_\\mathrm{th} = 2.5\\times 10^6\\,\\mathrm{K/W}$, and melting temperature $T_m = 900\\,\\mathrm{K}$. Find the steady-state RESET current, voltage, and energy for a $t_\\mathrm{pulse} = 30\\,\\mathrm{ns}$ pulse; also estimate the resistance ratio of a $\\mathrm{HfO_2}$ RRAM cell ($g_0 = 0.25\\,\\mathrm{nm}$) when its gap widens from $0.20\\,\\mathrm{nm}$ to $1.35\\,\\mathrm{nm}$.\\nSolution: (1) Required temperature rise $\\Delta T_m = 900 - 300 = 600\\,\\mathrm{K}$, so Joule power $P_\\mathrm{RESET} = \\frac{\\Delta T_m}{R_\\mathrm{th}} = \\frac{600}{2.5\\times 10^6} = 2.4\\times 10^{-4}\\,\\mathrm{W} = 0.24\\,\\mathrm{mW}$. (2) RESET current $I_\\mathrm{RESET} = \\sqrt{\\frac{2.4\\times 10^{-4}}{6.0\\times 10^3}} = \\sqrt{4.0\\times 10^{-8}} = 2.0\\times 10^{-4}\\,\\mathrm{A} = 200\\,\\mu\\mathrm{A}$. (3) Voltage $V_\\mathrm{RESET} = 200\\,\\mu\\mathrm{A} \\times 6.0\\,\\mathrm{k}\\Omega = 1.20\\,\\mathrm{V}$, and bit energy $E_\\mathrm{RESET} = 2.4\\times 10^{-4}\\,\\mathrm{W} \\times 30\\times 10^{-9}\\,\\mathrm{s} = 7.2\\,\\mathrm{pJ}$. (4) For the RRAM cell at fixed small read bias, $R_\\mathrm{HRS}/R_\\mathrm{LRS} = \\exp\\left(\\frac{1.35 - 0.20}{0.25}\\right) = \\exp(4.6) \\approx 99.5 \\approx 100$—a $1.15\\,\\mathrm{nm}$ atomic rearrangement produces a $100\\times$ resistance window.",
+   "example": "A confined GST PCM cell operates at $T_0 = 300\\,\\mathrm{K}$ with on-state resistance $R_\\mathrm{cell} = 6.0\\,\\mathrm{k}\\Omega$, effective thermal resistance $R_\\mathrm{th} = 2.5\\times 10^6\\,\\mathrm{K/W}$, and melting temperature $T_m = 900\\,\\mathrm{K}$. Find the steady-state RESET current, voltage, and energy for a $t_\\mathrm{pulse} = 30\\,\\mathrm{ns}$ pulse; also estimate the resistance ratio of a $\\mathrm{HfO_2}$ RRAM cell ($g_0 = 0.25\\,\\mathrm{nm}$) when its gap widens from $0.20\\,\\mathrm{nm}$ to $1.35\\,\\mathrm{nm}$.\\nSolution: (1) Required temperature rise $\\Delta T_m = 900 - 300 = 600\\,\\mathrm{K}$, so Joule power $P_\\mathrm{RESET} = \\frac{\\Delta T_m}{R_\\mathrm{th}} = \\frac{600}{2.5\\times 10^6} = 2.4\\times 10^{-4}\\,\\mathrm{W} = 0.24\\,\\mathrm{mW}$. (2) RESET current $I_\\mathrm{RESET} = \\sqrt{\\frac{2.4\\times 10^{-4}}{6.0\\times 10^3}} = \\sqrt{4.0\\times 10^{-8}} = 2.0\\times 10^{-4}\\,\\mathrm{A} = 200\\,\\mu\\mathrm{A}$. (3) Voltage $V_\\mathrm{RESET} = 200\\,\\mu\\mathrm{A} \\times 6.0\\,\\mathrm{k}\\Omega = 1.20\\,\\mathrm{V}$, and bit energy $E_\\mathrm{RESET} = 2.4\\times 10^{-4}\\,\\mathrm{W} \\times 30\\times 10^{-9}\\,\\mathrm{s} = 7.2\\,\\mathrm{pJ}$. (4) For the RRAM cell at fixed small read bias, $R_\\mathrm{HRS}/R_\\mathrm{LRS} = \\exp\\left(\\frac{1.35 - 0.20}{0.25}\\right) = \\exp(4.6) \\approx 99.5 \\approx 100$—a $1.15\\,\\mathrm{nm}$ atomic rearrangement produces a $100\\times$ resistance window. The 200 $\\mu\\text{A}$ is a steady-state melting-threshold estimate, and 7.2 pJ is the energy delivered at that power in 30 ns. Approaching steady state requires a pulse much longer than $R_{\\mathrm{th}}C_{\\mathrm{th}}$. To determine the actual melting current for a finite pulse, include thermal capacitance and transient heating.",
    "numbers": "RRAM: operating voltage $1\\text{--}3\\,\\mathrm{V}$, switching time $10\\text{--}100\\,\\mathrm{ns}$, $R_\\mathrm{LRS} \\sim 1\\text{--}10\\,\\mathrm{k}\\Omega$, $R_\\mathrm{HRS}/R_\\mathrm{LRS} \\sim 10\\text{--}10^3$, write energy $0.1\\text{--}10\\,\\mathrm{pJ}$, endurance $10^6\\text{--}10^{10}$ cycles. PCM: GST $T_x \\approx 150\\text{--}170^\\circ\\mathrm{C}$, $T_m \\approx 600^\\circ\\mathrm{C}$, RESET $10\\text{--}50\\,\\mathrm{ns}$, SET $50\\text{--}200\\,\\mathrm{ns}$, $I_\\mathrm{RESET} \\sim 50\\text{--}300\\,\\mu\\mathrm{A}$, write energy $5\\text{--}50\\,\\mathrm{pJ}$, on/off ratio $10^2\\text{--}10^4$, endurance $10^8\\text{--}10^9$ cycles.",
    "history": "Stanford Ovshinsky first reported reversible threshold and memory switching in chalcogenide glasses in 1968, followed by a 256-bit PCM array from Gordon Moore and colleagues in 1970; after Noboru Yamada's team discovered fast-crystallizing $\\mathrm{Ge_2Sb_2Te_5}$ (1987–1991) for rewritable optical media, PCM revived around 2000 and reached commercial storage-class memory (e.g., 3D XPoint in 2015). Oxide resistive switching dates back to Hickmott (1962) and surged in the 2000s with CMOS-compatible transition-metal oxides (Beck 2000; Baek 2004), gaining wider momentum when Strukov et al. (2008) linked $\\mathrm{TiO_2}$ resistive switches to Leon Chua's 1971 memristor concept.",
    "applications": "RRAM is deployed in embedded non-volatile memory at advanced logic nodes (replacing costly embedded flash) and in analog compute-in-memory (CIM) and neuromorphic AI accelerators; PCM serves storage-class memory bridging DRAM and NAND Flash, automotive/industrial embedded NVM, and high-precision analog synaptic weight arrays.",
@@ -13083,7 +13303,7 @@ window.DevText.en = {
     "A current $I$ injects $I/e$ electrons per second, each transferring transverse angular momentum $\\eta (\\hbar/2)\\sin\\theta$ to the free layer, driving the tilt open at $\\left(\\frac{d\\theta}{dt}\\right)_\\mathrm{STT} = +\\frac{\\eta \\hbar I}{2 e L}\\sin\\theta \\approx +\\gamma\\frac{\\eta \\hbar I}{2 e M_s V}\\theta$.",
     "Switching begins when anti-damping overcomes Gilbert damping: equating the two rates cancels $\\gamma$ and yields $I_{c0} = \\frac{2 e}{\\hbar}\\frac{\\alpha}{\\eta}\\mu_0 M_s H_{k,\\mathrm{eff}} V = \\frac{4 e}{\\hbar}\\frac{\\alpha}{\\eta} E_b$, directly exposing the core MRAM tradeoff between retention ($\\Delta = E_b / k_B T$) and write current."
    ],
-   "example": "A circular perpendicular $\\mathrm{CoFeB/MgO/CoFeB}$ STT-MRAM cell at $T = 300\\,\\mathrm{K}$ ($k_B T = 4.142\\times 10^{-21}\\,\\mathrm{J}$) has diameter $d = 30\\,\\mathrm{nm}$, parallel resistance-area product $RA_\\mathrm{P} = 5.0\\,\\Omega\\cdot\\mu\\mathrm{m}^2$, $\\mathrm{TMR} = 150\\%$, thermal stability factor $\\Delta = 60$, Gilbert damping $\\alpha = 0.01$, and spin-transfer efficiency $\\eta = 0.5$. Compute $R_\\mathrm{P}$, $R_\\mathrm{AP}$, $I_{c0}$, and the 10-year single-bit thermal flip probability (taking $\\tau_0 = 1\\,\\mathrm{ns}$).\\nSolution: (1) Junction area $A = \\pi (d/2)^2 = \\pi (15\\,\\mathrm{nm})^2 = 706.9\\,\\mathrm{nm}^2 = 7.069\\times 10^{-4}\\,\\mu\\mathrm{m}^2$, giving $R_\\mathrm{P} = \\frac{5.0}{7.069\\times 10^{-4}} \\approx 7.07\\,\\mathrm{k}\\Omega$ and $R_\\mathrm{AP} = 7.07\\,\\mathrm{k}\\Omega \\times (1 + 1.50) \\approx 17.7\\,\\mathrm{k}\\Omega$. (2) Energy barrier $E_b = 60 \\times 4.142\\times 10^{-21} = 2.485\\times 10^{-19}\\,\\mathrm{J}$ ($\\approx 1.55\\,\\mathrm{eV}$). (3) Critical current $I_{c0} = \\frac{4 \\times 1.602\\times 10^{-19}}{1.055\\times 10^{-34}} \\times \\frac{0.01}{0.5} \\times 2.485\\times 10^{-19} \\approx 30.2\\,\\mu\\mathrm{A}$; even across $R_\\mathrm{AP}$, the voltage drop is $0.53\\,\\mathrm{V}$, safely below the $\\sim 1.0\\text{--}1.2\\,\\mathrm{V}$ breakdown limit of $\\mathrm{MgO}$. (4) Retention time $\\tau = 10^{-9} e^{60} \\approx 1.14\\times 10^{17}\\,\\mathrm{s}$, so over $10\\,\\mathrm{yr}$ ($t = 3.15\\times 10^8\\,\\mathrm{s}$) the single-bit flip probability is $P_\\mathrm{bit} \\approx t/\\tau \\approx 2.8\\times 10^{-9}$.",
+   "example": "A circular perpendicular $\\mathrm{CoFeB/MgO/CoFeB}$ STT-MRAM cell at $T = 300\\,\\mathrm{K}$ ($k_B T = 4.142\\times 10^{-21}\\,\\mathrm{J}$) has diameter $d = 30\\,\\mathrm{nm}$, parallel resistance-area product $RA_\\mathrm{P} = 5.0\\,\\Omega\\cdot\\mu\\mathrm{m}^2$, $\\mathrm{TMR} = 150\\%$, thermal stability factor $\\Delta = 60$, Gilbert damping $\\alpha = 0.01$, and spin-transfer efficiency $\\eta = 0.5$. Compute $R_\\mathrm{P}$, $R_\\mathrm{AP}$, $I_{c0}$, and the 10-year single-bit thermal flip probability (taking $\\tau_0 = 1\\,\\mathrm{ns}$).\\nSolution: (1) Junction area $A = \\pi (d/2)^2 = \\pi (15\\,\\mathrm{nm})^2 = 706.9\\,\\mathrm{nm}^2 = 7.069\\times 10^{-4}\\,\\mu\\mathrm{m}^2$, giving $R_\\mathrm{P} = \\frac{5.0}{7.069\\times 10^{-4}} \\approx 7.07\\,\\mathrm{k}\\Omega$ and $R_\\mathrm{AP} = 7.07\\,\\mathrm{k}\\Omega \\times (1 + 1.50) \\approx 17.7\\,\\mathrm{k}\\Omega$. (2) Energy barrier $E_b = 60 \\times 4.142\\times 10^{-21} = 2.485\\times 10^{-19}\\,\\mathrm{J}$ ($\\approx 1.55\\,\\mathrm{eV}$). (3) Critical current $I_{c0} = \\frac{4 \\times 1.602\\times 10^{-19}}{1.055\\times 10^{-34}} \\times \\frac{0.01}{0.5} \\times 2.485\\times 10^{-19} \\approx 30.2\\,\\mu\\mathrm{A}$; even across $R_\\mathrm{AP}$, the voltage drop is $0.53\\,\\mathrm{V}$. (4) Retention time $\\tau = 10^{-9} e^{60} \\approx 1.14\\times 10^{17}\\,\\mathrm{s}$, so over $10\\,\\mathrm{yr}$ ($t = 3.15\\times 10^8\\,\\mathrm{s}$) the single-bit flip probability is $P_\\mathrm{bit} \\approx t/\\tau \\approx 2.8\\times 10^{-9}$. The 0.53 V is the drop at the ideal macrospin zero-temperature threshold $I_{c0}$. Evaluating a practical write requires the pulse width, target write-error rate and MgO barrier bias and reliability limits.",
    "numbers": "Commercial perpendicular STT-MRAM: MTJ diameter $20\\text{--}60\\,\\mathrm{nm}$, $\\mathrm{MgO}$ thickness $0.8\\text{--}1.2\\,\\mathrm{nm}$, $RA_\\mathrm{P} \\approx 5\\text{--}15\\,\\Omega\\cdot\\mu\\mathrm{m}^2$, room-temperature $\\mathrm{TMR} \\approx 120\\%\\text{--}250\\%$, write pulse $5\\text{--}50\\,\\mathrm{ns}$, write current $30\\text{--}150\\,\\mu\\mathrm{A}$, write energy $0.1\\text{--}2\\,\\mathrm{pJ}$, endurance $10^{12}\\text{--}10^{15}$ cycles ($>10^{15}$ cycles and sub-nanosecond writes for SOT-MRAM).",
    "history": "Michel Jullière first observed tunnel magnetoresistance in $\\mathrm{Fe/Ge/Co}$ junctions at $4.2\\,\\mathrm{K}$ in 1975, and Terunobu Miyazaki and Jagadeesh Moodera independently achieved significant room-temperature TMR in amorphous $\\mathrm{Al_2O_3}$ junctions in 1995, kicking off practical MRAM development. In 2004, Shinji Yuasa and Stuart Parkin independently demonstrated giant room-temperature TMR ($>180\\%$) in crystalline $\\mathrm{MgO}(001)$ MTJs; combined with spin-transfer torque predicted by John Slonczewski and Luc Berger (1996) and interfacial perpendicular $\\mathrm{CoFeB/MgO}$ anisotropy (Ikeda et al., 2010), this enabled mass-produced embedded STT-MRAM.",
    "applications": "Embedded STT-MRAM is in volume production at 28 nm, 22 nm, and more advanced foundry nodes for microcontrollers, IoT SoCs, radiation-hardened aerospace memories, and high-endurance last-level caches; SOT-MRAM is emerging for ultra-fast cache replacement and edge AI processors.",
@@ -13197,8 +13417,8 @@ window.DevText.en = {
       ],
       [
        "\\phi_i",
-       "Electron impact-ionization threshold ($\\approx 1.3\\text{ eV}$ in Si)",
-       "\\text{eV}"
+       "Electron impact-ionization threshold, about 1.3 eV in Si or $2.08\\times10^{-19}\\text{ J}$",
+       "J"
       ],
       [
        "q",
@@ -13214,6 +13434,11 @@ window.DevText.en = {
        "C_1",
        "Geometry- and ionization-dependent prefactor",
        "1"
+      ],
+      [
+       "E_m",
+       "Peak field used with a mean free path in cm",
+       "V/cm"
       ]
      ]
     },
@@ -13315,33 +13540,23 @@ window.DevText.en = {
    "equations": [
     {
      "name": "Threshold-Voltage Shift from Trapped Charge",
-     "tex": "|\\Delta V_{th}| = \\frac{q (\\Delta N_{it} + \\Delta N_{ot})}{C_{\\text{ox}}}",
-     "meaning": "Relates $|\\Delta V_{th}|$ to interface-trap and effective oxide-charge densities under the sheet-charge approximation (all charge placed at the $\\text{Si/dielectric}$ interface; bulk oxide traps must be weighted by their spatial centroid).",
+     "tex": "|\\Delta V_{th}|=\\frac{|\\Delta Q_{\\text{it}}+\\Delta Q_{\\text{ot,eff}}|}{C_{\\text{ox}}}",
+     "meaning": "Compute signed interface and oxide areal charge from the change in trap occupancy. Weight oxide charge by depth to obtain its interface-equivalent contribution, then take the magnitude of the sum.",
      "vars": [
       [
-       "\\Delta V_{th}",
-       "Threshold-voltage shift",
-       "\\text{V}"
+       "|\\Delta V_{th}|",
+       "Magnitude of threshold shift",
+       "V"
       ],
       [
-       "\\Delta N_{it}",
-       "Generated interface-trap density",
-       "\\text{cm}^{-2}"
-      ],
-      [
-       "\\Delta N_{ot}",
-       "Effective trapped oxide-charge density",
-       "\\text{cm}^{-2}"
+       "\\Delta Q_{\\text{it}},\\Delta Q_{\\text{ot,eff}}",
+       "Signed changes in interface-trap charge and depth-weighted effective oxide-trap charge per area",
+       "\\text{C/cm}^2"
       ],
       [
        "C_{\\text{ox}}",
-       "Gate oxide capacitance per unit area ($\\varepsilon_{\\text{ox}}\\varepsilon_0 / \\text{EOT}$)",
+       "Oxide capacitance per unit area",
        "\\text{F/cm}^2"
-      ],
-      [
-       "q",
-       "Elementary charge",
-       "\\text{C}"
       ]
      ]
     },
@@ -13423,7 +13638,7 @@ window.DevText.en = {
     "Inserting $N_H(0,t) \\propto 1/N_{it}$ gives $N_{it}^3 \\propto \\sqrt{D_{\\text{H}_2} t}$, or $N_{it}(t) \\propto (D_{\\text{H}_2} t)^{1/6}$, matching the experimentally observed $n \\approx 1/6$ slope.",
     "Setting $|\\Delta V_{th}(\\tau)| = \\Delta V_{th,\\text{crit}}$ and solving for lifetime $\\tau$ yields $\\tau \\propto E_{\\text{ox}}^{-\\gamma/n} \\exp[E_a/(n k_B T)]$, showing that the lifetime activation energy $E_{a,\\tau} = E_a/n$ ($\\sim 0.6\\text{–}1.0\\text{ eV}$) is $1/n$ times larger than the fixed-time apparent $E_a$."
    ],
-   "example": "A PMOS transistor with equivalent oxide thickness $\\text{EOT} = 1.5\\text{ nm}$ ($\\varepsilon_{\\text{ox}} = 3.9$) is stressed under DC NBTI at $T_1 = 125\\,^\\circ\\text{C}$ ($398\\text{ K}$) and $E_{\\text{ox}} = 6.0\\text{ MV/cm}$, showing $|\\Delta V_{th}| = 18\\text{ mV}$ after $t_1 = 1000\\text{ s}$. Using $n = 1/6$ and apparent $E_a = 0.12\\text{ eV}$, find the trapped charge density and extrapolate the 10-year ($3.15\\times 10^8\\text{ s}$) shift at $125\\,^\\circ\\text{C}$ and $85\\,^\\circ\\text{C}$ ($358\\text{ K}$).\\nStep 1: Oxide capacitance $C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$.\\nStep 2: Effective areal trap density at $1000\\text{ s}$: $\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$.\\nStep 3: Extrapolating to 10 years via $t^{1/6}$: time ratio $= 3.15\\times 10^8 / 1000 = 3.15\\times 10^5$, and $(3.15\\times 10^5)^{1/6} \\approx 8.25$, so $|\\Delta V_{th}(10\\text{ yr}, 125\\,^\\circ\\text{C})| = 18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$ (far exceeding a typical $50\\text{ mV}$ budget).\\nStep 4: Cooling to $85\\,^\\circ\\text{C}$ ($358\\text{ K}$) multiplies the shift by $\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398}-\\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$, lowering the 10-year DC shift to $\\approx 100\\text{ mV}$ (with AC recovery and lower operating $V_{DD}$ cutting it further into spec).",
+   "example": "A PMOS transistor with equivalent oxide thickness $\\text{EOT} = 1.5\\text{ nm}$ ($\\varepsilon_{\\text{ox}} = 3.9$) is stressed under DC NBTI at $T_1 = 125\\,^\\circ\\text{C}$ ($398\\text{ K}$) and $E_{\\text{ox}} = 6.0\\text{ MV/cm}$, showing $|\\Delta V_{th}| = 18\\text{ mV}$ after $t_1 = 1000\\text{ s}$. Using $n = 1/6$ and apparent $E_a = 0.12\\text{ eV}$, find the trapped charge density and extrapolate the 10-year ($3.15\\times 10^8\\text{ s}$) shift at $125\\,^\\circ\\text{C}$ and $85\\,^\\circ\\text{C}$ ($358\\text{ K}$).\\nStep 1: Oxide capacitance $C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$.\\nStep 2: Effective areal trap density at $1000\\text{ s}$: $\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$.\\nStep 3: Extrapolating to 10 years via $t^{1/6}$: time ratio $= 3.15\\times 10^8 / 1000 = 3.15\\times 10^5$, and $(3.15\\times 10^5)^{1/6} \\approx 8.25$, so $|\\Delta V_{th}(10\\text{ yr}, 125\\,^\\circ\\text{C})| = 18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$ (far exceeding a typical $50\\text{ mV}$ budget).\\nStep 4: Cooling to $85\\,^\\circ\\text{C}$ ($358\\text{ K}$) multiplies the shift by $\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398}-\\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$, lowering the 10-year DC shift to $\\approx 100\\text{ mV}$ under the stated DC stress model. Evaluating AC shift requires the stress waveform and recovery parameters.",
    "numbers": "Apparent $E_a \\approx 0.1\\text{–}0.2\\text{ eV}$ (lifetime $E_{a,\\tau} \\approx 0.6\\text{–}1.0\\text{ eV}$); time exponent $n \\approx 0.16\\text{–}0.20$; typical 10-year criterion $|\\Delta V_{th}| = 30\\text{–}50\\text{ mV}$; $20\\%\\text{–}50\\%$ recovery occurs within milliseconds to seconds after stress removal.",
    "history": "Y. Miura and B. E. Deal et al. first reported negative bias-temperature flatband shifts in MOS capacitors in 1966–1967, and K. O. Jeppson and C. M. Svensson formulated the Reaction-Diffusion model in 1977. When gate oxides thinned below $2\\text{ nm}$ with nitrided oxides in the 2000s, NBTI overtook HCI as the premier CMOS aging limit, followed by PBTI rising alongside 45 nm high-$\\kappa$ metal-gate adoption.",
    "applications": "Circuit designers use aging-aware SPICE simulators to budget BTI timing guardbands—especially in SRAM cells and matched analog differential pairs—while foundries suppress BTI via nitrogen profile engineering, deuterium passivation, and high-$\\kappa$ reliability anneals.",
@@ -13568,8 +13783,8 @@ window.DevText.en = {
     "Comparing areas $A_1$ and $A_2$ at the same stress time $t$, survival scales as $1 - F_2(t) = [1 - F_1(t)]^{A_2/A_1}$, so $(t/\\eta_2)^\\beta = (A_2/A_1)(t/\\eta_1)^\\beta$.",
     "Solving gives $\\eta_2 = \\eta_1 (A_1/A_2)^{1/\\beta}$, and inverting $F(t)$ yields $t_{\\text{BD}}(A_2, F) = \\eta_1 (A_1/A_2)^{1/\\beta} [-\\ln(1-F)]^{1/\\beta}$."
    ],
-   "example": "Small $\\text{SiO}_2$ test capacitors ($A_1 = 10^{-5}\\text{ cm}^2$, $t_{\\text{ox}} = 2.5\\text{ nm}$) stressed at $V_1 = 3.0\\text{ V}$ ($E_1 = 12\\text{ MV/cm}$) exhibit $\\eta_1 = 200\\text{ s}$ and Weibull slope $\\beta = 2.0$. Using the $E$-model with $\\gamma = 4.0\\text{ cm/MV}$, project the lifetime at $F = 100\\text{ ppm}$ ($10^{-4}$) for a full chip with gate area $A_2 = 0.1\\text{ cm}^2$ operating at $V_2 = 1.5\\text{ V}$ ($E_2 = 6.0\\text{ MV/cm}$).\\nStep 1: Field extrapolation at area $A_1$: $\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$.\\nStep 2: Area scaling ($A_2/A_1 = 10^4$) with $\\beta = 2.0$: $\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$.\\nStep 3: Percentile scaling to $F = 10^{-4}$ ($-\\ln(1-10^{-4}) \\approx 10^{-4}$): $t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$.\\nStep 4: Converting to years ($3.154\\times 10^7\\text{ s/yr}$): $t_{0.01\\%} \\approx 16.8\\text{ years}$, clearing a 10-year qualification target.",
-   "numbers": "Intrinsic $\\text{SiO}_2$ breakdown field $E_{\\text{BD}} \\approx 10\\text{–}15\\text{ MV/cm}$; safe DC operating field $\\le 5\\text{–}6\\text{ MV/cm}$; Weibull slope $\\beta \\approx 1.0\\text{–}2.0$ (ultra-thin) to $> 3$ (thick); $E_a \\approx 0.6\\text{–}0.9\\text{ eV}$; typical spec $< 100\\text{ ppm}$ over 10 years at full-chip area.",
+   "example": "Small $\\text{SiO}_2$ test capacitors ($A_1 = 10^{-5}\\text{ cm}^2$, $t_{\\text{ox}} = 2.5\\text{ nm}$) stressed at $V_1 = 3.0\\text{ V}$ ($E_1 = 12\\text{ MV/cm}$) exhibit $\\eta_1 = 200\\text{ s}$ and Weibull slope $\\beta = 2.0$. Using the $E$-model with $\\gamma = 4.0\\text{ cm/MV}$, project the lifetime at $F = 100\\text{ ppm}$ ($10^{-4}$) for a full chip with gate area $A_2 = 0.1\\text{ cm}^2$ operating at $V_2 = 1.5\\text{ V}$ ($E_2 = 6.0\\text{ MV/cm}$).\\nStep 1: Field extrapolation at area $A_1$: $\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$.\\nStep 2: Area scaling ($A_2/A_1 = 10^4$) with $\\beta = 2.0$: $\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$.\\nStep 3: Percentile scaling to $F = 10^{-4}$ ($-\\ln(1-10^{-4}) \\approx 10^{-4}$): $t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$.\\nStep 4: Converting to years ($3.154\\times 10^7\\text{ s/yr}$): $t_{0.01\\%} \\approx 16.8\\text{ years}$ under the stated field calibration at the same temperature and the weakest-link area scaling assumption. Qualification requires measured distributions validating the extrapolation for the oxide technology.",
+   "numbers": "Short-time breakdown fields in some $\\text{SiO}_2$ test structures are of order 10–15 MV/cm. Weibull slope and activation energy vary with thickness, process and failure mechanism. Use-field limits require measured distributions and an acceleration model for the specific gate stack, temperature, area, lifetime and allowed failure fraction.",
    "history": "In the early 1970s, C. M. Osburn and D. L. Crook established the statistical foundations of oxide wear-out as MOS ICs entered volume production. In 1985, I. C. Chen, S. Holland, and Chenming Hu introduced the anode-hole-injection $1/E$-model while J. W. McPherson advanced the thermochemical $E$-model; in 1995–1998, R. Degraeve and J. H. Stathis unified ultra-thin oxide statistics and soft breakdown via percolation theory.",
    "applications": "TDDB sets maximum safe supply voltages ($V_{\\max}$), minimum equivalent oxide thickness in logic and memory, and minimum interconnect spacing rules for back-end low-$\\kappa$ inter-metal dielectrics (BEOL TDDB).",
    "misconceptions": [
@@ -13698,8 +13913,8 @@ window.DevText.en = {
     "At the holding point, total supply current equals $Q_1$'s emitter current plus the n-well shunt current: $I_H = I_{E1} + I_{R_w} = (\\beta_p + 1) I_{B1} + I_{R_w}$.",
     "Substituting $I_{B1}$ and combining terms over $\\beta_n \\beta_p - 1$ gives $I_H = \\frac{\\beta_n(\\beta_p + 1) I_{R_s} + \\beta_p(\\beta_n + 1) I_{R_w}}{\\beta_n \\beta_p - 1}$."
    ],
-   "example": "A bulk CMOS I/O cell at $300\\text{ K}$ has parasitic parameters $\\beta_p = 4$, $\\beta_n = 3$, $R_w = 500\\,\\Omega$, $R_s = 200\\,\\Omega$, and $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$. Find its substrate trigger current and holding current, then recalculate when an epitaxial $p/p^+$ substrate and dense taps cut $R_s$ to $20\\,\\Omega$.\\nStep 1: Check loop gain: $\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$, so latch-up can be sustained.\\nStep 2: Shunt currents: $I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$ (also the approximate minimum substrate trigger current) and $I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$.\\nStep 3: Holding current: $I_H = \\frac{3(4+1)(3.5) + 4(3+1)(1.4)}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$.\\nStep 4: Reducing $R_s$ to $20\\,\\Omega$ raises $I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$ ($10\\times$ higher trigger threshold) and lifts $I_H' = \\frac{15(35) + 16(1.4)}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$ (over $7\\times$ higher holding current). Adding guard rings to push $\\beta_n$ to $0.2$ makes $\\beta_n \\beta_p = 0.8 < 1$, rendering the cell unconditionally latch-up-free.",
-   "numbers": "Typical parasitic gains $\\beta_p \\sim 1\\text{–}20$, $\\beta_n \\sim 0.5\\text{–}10$; holding voltage $V_H \\approx 0.9\\text{–}1.5\\text{ V}$; JEDEC qualification (JESD78) typically requires I/O pins to survive $\\ge \\pm 100\\text{ mA}$ current injection and $1.5 V_{DD}$ overvoltage pulses without latching.",
+   "example": "A bulk CMOS I/O cell at $300\\text{ K}$ has parasitic parameters $\\beta_p = 4$, $\\beta_n = 3$, $R_w = 500\\,\\Omega$, $R_s = 200\\,\\Omega$, and $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$. Find its substrate trigger current and holding current, then recalculate when an epitaxial $p/p^+$ substrate and dense taps cut $R_s$ to $20\\,\\Omega$.\\nStep 1: Check loop gain: $\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$, so regeneration is possible.\\nStep 2: Shunt currents: $I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$ (also the approximate minimum substrate trigger current) and $I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$.\\nStep 3: Holding current: $I_H = \\frac{3(4+1)(3.5) + 4(3+1)(1.4)}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$.\\nStep 4: Reducing $R_s$ to $20\\,\\Omega$ raises $I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$ ($10\\times$ higher trigger threshold) and lifts $I_H' = \\frac{15(35) + 16(1.4)}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$ (over $7\\times$ higher holding current). Adding guard rings to push $\\beta_n$ to $0.2$ makes $\\beta_n \\beta_p = 0.8 < 1$ so this modeled path with the assumed gains cannot sustain regeneration. Sustained latch-up also requires an on-branch load-line point with $V\\ge V_H$ and $I\\ge I_H$.",
+   "numbers": "Parasitic gains and holding voltage vary with process and layout. JESD78F.02 defines Class II at the maximum operating junction temperature. Signal-pin I-Test or E-Test uses prescribed operating biases such as $V_{\\max\\mathrm{OP}}$ and the applicable voltage or current compliance. Supply stress is based on $V_{\\max\\mathrm{SUP}}$ and maximum stress voltage (MSV). Report the device class, stress level and pin limits.",
    "history": "In the mid-1970s as bulk CMOS moved from aerospace into mainstream ICs, B. L. Gregory and B. D. Shafer (1973) along with D. B. Estreich and R. W. Dutton (1976–1978) modeled radiation- and electrically-induced latch-up. R. R. Troutman's landmark 1986 monograph codified guard-ring, epitaxial-substrate, and layout tap rules that enabled safe VLSI bulk CMOS scaling.",
    "applications": "Every bulk CMOS design-rule deck enforces maximum well/substrate tap spacing and double guard rings around I/O pads; radiation-hardened aerospace and high-voltage ICs often adopt SOI or deep-trench isolation to eliminate latch-up outright.",
    "misconceptions": [
@@ -13711,13 +13926,13 @@ window.DevText.en = {
     {
      "q": "What condition must hold for a triggered parasitic p-n-p-n path in bulk CMOS to remain self-latched?",
      "options": [
-      "$\\beta_n \\beta_p > 1$, with the supply exceeding both $V_H$ and $I_H$",
+      "$\\beta_n\\beta_p>1$ and the supply load line has an on-branch point with $V\\ge V_H$ and $I\\ge I_H$.",
       "The MOSFET gate oxide must first suffer hard breakdown",
       "The chip must be cooled below $0\\,^\\circ\\text{C}$",
       "All logic inputs must be grounded simultaneously"
      ],
      "answer": 0,
-     "explain": "Self-sustaining regeneration requires a parasitic loop gain above unity ($\\beta_n \\beta_p > 1$) plus a supply capable of delivering more than the holding voltage $V_H$ and holding current $I_H$."
+     "explain": "Loop gain permits regeneration. The supply and its series impedance determine whether the on-state voltage and current can be sustained."
     },
     {
      "q": "What is the primary purpose of placing frequent n-well ($n^+$) and p-substrate ($p^+$) tap contacts across a bulk CMOS layout?",
@@ -13787,8 +14002,8 @@ window.DevText.en = {
     },
     {
      "name": "ESD Design Window & Clamping Voltage",
-     "tex": "V_{DD,\\max} < V_h < V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}} < V_{\\text{fail}}, \\quad I_{\\text{ESD}} < I_{t2}",
-     "meaning": "Simultaneous requirements for latch-up immunity ($V_h > V_{DD,\\max}$), core oxide protection ($V_{\\text{clamp}} < V_{\\text{fail}}$), and thermal survival ($I_{\\text{ESD}} < I_{t2}$) evaluated at peak HBM or 100 ns TLP current.",
+     "tex": "V_{DD,\\max}<V_h,\\quad V_{t1}<V_{\\text{fail}},\\quad V_{\\text{peak}}<V_{\\text{fail}},\\quad V_{\\text{clamp}}=V_h+I_{\\text{ESD}}R_{\\text{on}}<V_{\\text{fail}},\\quad I_{\\text{ESD}}<I_{t2}",
+     "meaning": "Check holding-voltage margin at normal supply, trigger voltage, dynamic peak overshoot, on-state clamp voltage and thermal failure current separately. Use limits appropriate to the pulse width and waveform.",
      "vars": [
       [
        "V_h",
@@ -13814,13 +14029,23 @@ window.DevText.en = {
        "I_{t2}",
        "Thermal second-breakdown current limit",
        "\\text{A}"
+      ],
+      [
+       "V_{t1}",
+       "Static or quasi-static trigger voltage",
+       "V"
+      ],
+      [
+       "V_{\\text{peak}}",
+       "Measured or simulated pad peak including trigger overshoot",
+       "V"
       ]
      ]
     },
     {
      "name": "Wunsch-Bell Thermal Breakdown Law",
-     "tex": "\\frac{P_f}{A} = \\frac{I_{t2} V_{t2}}{A} = \\sqrt{\\pi k \\rho c_p}\\,(T_{\\text{crit}} - T_0)\\, t_p^{-1/2}",
-     "meaning": "Critical failure power density from 1D transient heat diffusion into silicon, valid in the diffusive pulse regime ($10\\text{ ns} \\lesssim t_p \\lesssim 10\\,\\mu\\text{s}$); shorter pulses approach adiabatic scaling ($\\propto t_p^{-1}$).",
+     "tex": "\\frac{P_f}{A}=\\frac{I_{t2}V_{t2}}{A}=\\frac12\\sqrt{\\pi k\\rho c_p}(T_{\\text{crit}}-T_0)t_p^{-1/2}",
+     "meaning": "Transient thermal diffusion for uniform constant surface heat flux into a single semi-infinite solid. The power-density coefficient doubles for two identical heat-flow half-spaces, with the same $t_p^{-1/2}$ scaling.",
      "vars": [
       [
        "P_f / A",
@@ -13853,7 +14078,7 @@ window.DevText.en = {
     "The junction temperature rise at pulse end $t_p$ is $\\Delta T(t_p) = \\frac{q''}{\\sqrt{\\pi k \\rho c_p}}\\sqrt{t_p}$ for symmetric two-sided heat flow into both sides of the junction (twice as large for one-sided flow).",
     "Setting $\\Delta T(t_p) = T_{\\text{crit}} - T_0$ yields the Wunsch-Bell relation $P_f/A = \\sqrt{\\pi k \\rho c_p}(T_{\\text{crit}} - T_0) t_p^{-1/2}$, showing inverse-square-root dependence on pulse width."
    ],
-   "example": "A $3.3\\text{ V}$ I/O pad must pass a $2\\text{ kV}$ HBM test ($R_{\\text{HBM}} = 1.5\\text{ k}\\Omega$, $C_{\\text{HBM}} = 100\\text{ pF}$) while protecting an internal gate oxide with pulsed failure voltage $V_{\\text{fail}} = 8.5\\text{ V}$. A multi-finger ggNMOS clamp has $V_{t1} = 7.2\\text{ V}$, $V_h = 4.5\\text{ V}$, $R_{\\text{on}} = 1.8\\,\\Omega$, and 100 ns TLP second-breakdown strength $I_{t2}/W = 8\\text{ mA}/\\mu\\text{m}$. Verify the clamping voltage and find the minimum width $W_{\\min}$.\\nStep 1: Peak HBM current $I_{\\text{ESD}} \\approx 2000\\text{ V} / 1500\\,\\Omega = 1.33\\text{ A}$.\\nStep 2: Window check: $V_h = 4.5\\text{ V} > 3.3\\text{ V}$ (latch-up safe), and $V_{\\text{clamp}} = 4.5 + 1.33 \\times 1.8 = 6.90\\text{ V} < 8.5\\text{ V}$ ($1.6\\text{ V}$ margin below gate-oxide failure).\\nStep 3: Minimum total width $W_{\\min} = I_{\\text{ESD}} / (I_{t2}/W) = 1.33\\text{ A} / (8\\times 10^{-3}\\text{ A}/\\mu\\text{m}) \\approx 167\\,\\mu\\text{m}$ (typically sized to $200\\text{–}250\\,\\mu\\text{m}$ with silicide-blocked ballasting for uniform multi-finger turn-on).\\nStep 4: Energy check: although the HBM capacitor stores $\\frac{1}{2} C_{\\text{HBM}} V_{\\text{ESD}}^2 = 200\\,\\mu\\text{J}$, over $99\\%$ dissipates in the $1.5\\text{ k}\\Omega$ series resistor; the clamp itself absorbs only $V_h C V_{\\text{ESD}} + \\frac{1}{2} R_{\\text{on}} I_{\\text{ESD}}^2 \\tau \\approx 0.90 + 0.24 = 1.14\\,\\mu\\text{J}$ (peak power $\\approx 9.2\\text{ W}$).",
+   "example": "A 3.3 V I/O has an internal oxide pulsed failure voltage of 8.5 V. A ggNMOS clamp has $V_{t1}=7.2\\text{ V}$, $V_h=4.5\\text{ V}$ and $R_{\\text{on}}=1.8\\,\\Omega$. The ideal 2 kV HBM source (1.5 k$\\Omega$, 100 pF) gives an initial resistor-limited peak of $2000/1500\\approx1.33\\text{ A}$. The conducting clamp estimate is $V_h+I_{\\text{ESD}}R_{\\text{on}}\\approx6.90\\text{ V}$, and the 4.5 V holding voltage exceeds the 3.3 V supply. The static trigger voltage is below 8.5 V. Check trigger overshoot separately using a transient waveform. The 100 ns TLP strength of 8 mA/$\\mu\\text{m}$ gives a first-order width of about $167\\,\\mu\\text{m}$. The lab’s shaped pulse peaks at about 1.04 A and uses a different waveform from this ideal resistor estimate.",
    "numbers": "HBM: $100\\text{ pF} + 1.5\\text{ k}\\Omega$ ($1.33\\text{ A}$ at $2\\text{ kV}$, $\\tau = 150\\text{ ns}$); CDM: $1\\text{–}5\\text{ ns}$ width, $5\\text{–}15\\text{ A}$ peak; typical 100 ns $I_{t2}/W$: $5\\text{–}12\\text{ mA}/\\mu\\text{m}$ (ggNMOS), $30\\text{–}80\\text{ mA}/\\mu\\text{m}$ (SCR); common chip-level targets $\\ge 2\\text{ kV}$ HBM and $\\ge 500\\text{ V}$ CDM.",
    "history": "As MOS gate oxides thinned below $100\\text{ nm}$ in the 1970s–1980s, electrostatic damage became a leading field and manufacturing failure mechanism. Building on the D. C. Wunsch and R. R. Bell thermal failure model (1968), T. J. Maloney and N. Khurana's 1985 introduction of transmission-line pulse (TLP) testing revolutionized quantitative design of on-chip ggNMOS, diode, and SCR protection networks.",
    "applications": "Virtually every external pad (I/O, power, and ground) on modern ICs integrates an on-chip ESD clamp network; in RF and high-speed SerDes links, designers carefully co-optimize ESD robustness against ultra-low parasitic capacitance (tens of femtofarads).",
@@ -13905,7 +14130,7 @@ window.DevText.en = {
     "During operation, dissipated power $P = I_D V_{DS}$ converts into lattice heat as carriers accelerated in the high-field drain pinch-off region relax by emitting optical and acoustic phonons, raising the local lattice temperature to $T_L = T_0 + \\Delta T$. Under a single-pole lumped thermal RC approximation (assuming a uniform channel temperature and constant thermal conductivity $\\kappa$), the steady-state temperature rise scales linearly with power as $\\Delta T = R_{\\mathrm{th}} P$. Increasing $V_{DS}$ or $V_{GS}$ in the interactive animation raises $P$, making the hotspot glow brighter and lifting the temperature trace.",
     "Self-heating is far more pronounced in Silicon-on-Insulator (SOI) MOSFETs, FinFETs, and Gate-All-Around (GAA) nanosheets than in planar bulk silicon devices. At $300\\text{ K}$, bulk silicon has a thermal conductivity of $\\kappa_{\\mathrm{Si}} \\approx 148\\text{ W/(m}\\cdot\\text{K)}$, whereas the buried oxide (BOX) and surrounding $\\mathrm{SiO}_2$ isolation conduct heat roughly 100 times worse ($\\kappa_{\\mathrm{SiO}_2} \\approx 1.4\\text{ W/(m}\\cdot\\text{K)}$). In addition, phonon boundary scattering in silicon films or fins thinner than $20\\text{ nm}$ depresses effective $\\kappa_{\\mathrm{Si}}$ to $10\\text{–}40\\text{ W/(m}\\cdot\\text{K)}$. Switching the animation from bulk Si to SOI/FinFET or raising $R_{\\mathrm{th}}$ immediately multiplies $\\Delta T$ for the same bias power.",
     "Elevated lattice temperature feeds back into drain current through two competing mechanisms: intensified phonon scattering reduces inversion-layer mobility as $\\mu(T) \\propto T^{-\\alpha}$ ($\\alpha \\approx 1.5$ for pure acoustic phonon scattering; typically $1.5\\text{–}2.4$ in Si inversion layers near $300\\text{ K}$), while rising intrinsic concentration $n_i(T)$ lowers $|\\phi_F|$ and shifts threshold voltage at $\\mathrm{d}V_{th}/\\mathrm{d}T \\approx -(1\\text{–}2)\\text{ mV/K}$. Above the Zero-Temperature-Coefficient (ZTC) bias point (high gate overdrive), mobility loss dominates ($\\partial I_D/\\partial T < 0$), causing the DC saturation curve to droop downward as $V_{DS}$ increases—known as Negative Differential Conductance (NDC). Below the ZTC point (weak inversion) or in bipolar/power devices, $\\partial I_D/\\partial T > 0$, creating positive feedback that can trigger thermal runaway.",
-    "Because the thermal network has a finite time constant $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}}$ (tens to hundreds of nanoseconds), lattice temperature cannot follow fast power swings when the signal frequency greatly exceeds $f_{\\mathrm{th}} = 1/(2\\pi \\tau_{\\mathrm{th}})$ or during short pulses ($t_p \\ll \\tau_{\\mathrm{th}}$); it responds only to average power. Shortening the pulse width or raising the AC frequency slider in the animation flattens the NDC droop back to the true isothermal $I_D\\text{–}V_{DS}$ curve. Even when switching transients are isothermal, elevated average temperature exponentially accelerates Arrhenius-activated degradation mechanisms such as BTI, HCI, and electromigration."
+    "Because the thermal network has a finite time constant $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}}$ (tens to hundreds of nanoseconds), lattice temperature cannot follow fast power swings when the signal frequency greatly exceeds $f_{\\mathrm{th}} = 1/(2\\pi \\tau_{\\mathrm{th}})$ or during short pulses ($t_p \\ll \\tau_{\\mathrm{th}}$); it responds only to average power. Shortening the pulse width or raising the AC frequency slider in the animation flattens the NDC droop back to the true isothermal $I_D\\text{–}V_{DS}$ curve. Higher temperature generally accelerates BTI and electromigration. HCI depends on the mechanism and bias, and classical single-carrier HCI can be stronger at lower temperature."
    ],
    "equations": [
     {
@@ -14087,7 +14312,7 @@ window.DevText.en = {
     {
      "name": "Johnson-Nyquist Thermal Noise",
      "tex": "S_V = 4 k_B T R, \\quad S_I = \\frac{4 k_B T}{R}",
-     "meaning": "One-sided voltage and current PSD of a resistor in thermal equilibrium; valid for $hf \\ll k_B T$ (up to terahertz frequencies at $300\\text{ K}$) and independent of DC bias.",
+     "meaning": "One-sided voltage and current PSD of a resistor in thermal equilibrium; valid for $hf \\ll k_B T$ (up to terahertz frequencies at $300\\text{ K}$) and independent of DC bias. Uses a one-sided PSD on positive frequencies $f>0$.",
      "vars": [
       [
        "S_V",
@@ -14119,7 +14344,7 @@ window.DevText.en = {
     {
      "name": "MOSFET Channel Thermal Noise",
      "tex": "S_{I_d,\\mathrm{th}} = 4 k_B T \\gamma g_{d0} \\approx 4 k_B T \\gamma g_m, \\quad S_{V_g,\\mathrm{th}} = \\frac{4 k_B T \\gamma}{g_m}",
-     "meaning": "Drain current and gate-referred voltage thermal noise PSD of a saturated MOSFET; long-channel GCA gives $\\gamma = 2/3$ and $g_{d0} = g_m$, while short-channel effects typically raise $\\gamma$ to $1\\text{–}2$.",
+     "meaning": "Drain current and gate-referred voltage thermal noise PSD of a saturated MOSFET; long-channel GCA gives $\\gamma = 2/3$ and $g_{d0} = g_m$, while short-channel effects typically raise $\\gamma$ to $1\\text{–}2$. Uses a one-sided PSD on positive frequencies $f>0$.",
      "vars": [
       [
        "S_{I_d,\\mathrm{th}}",
@@ -14150,8 +14375,8 @@ window.DevText.en = {
     },
     {
      "name": "Schottky Shot Noise",
-     "tex": "S_{I,\\mathrm{shot}} = 2 q I_{\\mathrm{DC}}",
-     "meaning": "One-sided current PSD for uncorrelated discrete carriers crossing a potential barrier (p-n diode, BJT); assumes Poisson arrival statistics (Fano factor $F = 1$) and $f \\ll 1/\\tau_t$.",
+     "tex": "S_{I,\\mathrm{shot}}=2q|I_{\\mathrm{DC}}|",
+     "meaning": "One-sided current PSD for uncorrelated discrete carriers crossing a potential barrier (p-n diode, BJT); assumes Poisson arrival statistics (Fano factor $F = 1$) and $f \\ll 1/\\tau_t$. Uses a one-sided PSD on positive frequencies $f>0$.",
      "vars": [
       [
        "S_{I,\\mathrm{shot}}",
@@ -14173,7 +14398,7 @@ window.DevText.en = {
     {
      "name": "MOSFET 1/f Noise and Corner Frequency",
      "tex": "S_{V_g,1/f}(f) = \\frac{K_f}{C_{ox} W L f}, \\quad f_c = \\frac{K_f g_m}{4 k_B T \\gamma C_{ox} W L}",
-     "meaning": "Compact gate-referred flicker noise PSD and the corner frequency $f_c$ where $1/f$ noise equals thermal noise (in McWhorter's physical model, $K_f/C_{ox} \\propto q^2 k_B T N_{ot}/(\\alpha_t C_{ox}^2)$); requires enough gate area to ensemble-average many traps—deeply scaled devices show discrete RTN.",
+     "meaning": "Compact gate-referred flicker noise PSD and the corner frequency $f_c$ where $1/f$ noise equals thermal noise (in McWhorter's physical model, $K_f/C_{ox} \\propto q^2 k_B T N_{ot}/(\\alpha_t C_{ox}^2)$); requires enough gate area to ensemble-average many traps—deeply scaled devices show discrete RTN. Uses a one-sided PSD on positive frequencies $f>0$.",
      "vars": [
       [
        "S_{V_g,1/f}(f)",

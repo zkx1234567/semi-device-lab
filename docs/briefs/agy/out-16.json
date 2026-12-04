@@ -353,7 +353,7 @@
     "principle": [
      "4H-SiC 是唯一能够通过热氧化直接生长出高质量二氧化硅（$\\text{SiO}_2$）栅介质的宽禁带半导体，这使得垂直型 SiC 功率 MOSFET（包括平面双注入 DMOSFET 与沟槽型 UMOSFET）得以量产。在结构上，器件在重掺杂 $n^+$ 衬底上外延生长一层薄而较高掺杂的 $n^-$ 漂移区（如 $1200\\text{ V}$ 器件仅约 $10\\ \\mu\\text{m}$、$N_D \\sim 10^{16}\\text{ cm}^{-3}$），再通过高温离子注入形成 $p$ 阱与 $n^+$ 源区（因杂质在 SiC 中的热扩散系数极低，无法像 Si 那样靠高温推结扩散）。导通时仅靠多数载流子（电子）从源极经反型沟道、JFET 区流向漂移区和漏极，没有 IGBT 的少数载流子存储电荷与关断拖尾电流，开关损耗可比同级 Si IGBT 降低 $50\\%\\text{--}80\\%$。",
      "然而，由于 4H-SiC 的漂移区比导通电阻 $R_{\\text{drift,sp}}$ 已被压低到 $\\sim 0.5\\text{--}1\\text{ m}\\Omega\\cdot\\text{cm}^2$，原本在高压硅 MOSFET 中微不足道的沟道电阻 $R_{\\text{ch,sp}}$ 跃升为总电阻的关键瓶颈（常占总 $R_{\\text{on,sp}}$ 的 $25\\%\\text{--}45\\%$）。根本原因在于 $\\text{SiC}/\\text{SiO}_2$ 界面在热氧化过程中容易残留碳簇与近界面氧化物陷阱（NITs），在导带底附近形成高达 $D_{it} \\sim 10^{11}\\text{--}10^{12}\\text{ cm}^{-2}\\text{eV}^{-1}$ 的界面态密度（即使经过 NO/$\\text{N}_2\\text{O}$ 氮化退火，仍比 $\\text{Si}/\\text{SiO}_2$ 高一至两个数量级）。这些陷阱既俘获反型层电子，又引入强烈库仑散射，把平面硅面 $(0001)$ 的有效沟道迁移率压低到仅 $\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。在交互动画中调节栅源电压滑块 $V_{GS}$ 时，你会看到必须将 $V_{GS}$ 推高到 $+15\\text{--}18\\text{ V}$ 才能充分压低 $R_{\\text{ch,sp}}$；而沟槽 MOSFET 通过消除 JFET 区并利用迁移率更高的非极性晶面（如 $a$ 面 $(11\\bar{2}0)$ 或 $m$ 面 $(1\\bar{1}00)$）进一步压缩元胞间距和导通电阻。",
-     "第二个致命约束是阻断态下的栅氧电场保护。由静电学法向电位移连续条件（忽略界面电荷），$\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$，由于 $\\varepsilon_{r,\\text{SiC}} \\approx 9.7$ 而 $\\varepsilon_{r,\\text{ox}} \\approx 3.9$，栅氧化层内的电场会被放大约 $2.5$ 倍！若 SiC 表面电场达到 $2.5\\text{ MV/cm}$，紧邻的 $\\text{SiO}_2$ 将承受高达 $6.2\\text{ MV/cm}$ 的恐怖电场，迅速诱发 Fowler-Nordheim 隧穿与经时介质击穿（TDDB，长期可靠上限通常需控制在 $E_{\\text{ox}} \\lesssim 3\\text{--}4\\text{ MV/cm}$）。拖动动画中的漏源高压滑块 $V_{DS}$ 观察电场云图，你会清晰看到跨过 $\\text{SiC}/\\text{SiO}_2$ 界面时电场突然跳升 $2.5$ 倍；因此平面 DMOSFET 靠窄 JFET 间隙夹断屏蔽栅氧，沟槽 MOSFET 则必须在沟槽底部或侧壁引入接地深 $p$ 屏蔽区，把高电场锁在 SiC 体内。",
+     "阻断时，忽略界面自由电荷即有法向电位移连续，$\\text{SiO}_2$ 电场约为 SiC 电场的 $9.7/3.9\\approx2.49$ 倍。局部高场可加速隧穿和介质击穿。p 阱、屏蔽栅等结构可降低峰值；可靠性电场应按具体堆栈、温度和偏置应力条件确定。",
      "温度特性上，拖动温度滑块 $T$ 时可观察到两种相反趋势的竞争：升温使界面陷阱热释放（去陷阱化），导致阈值电压 $V_{th}$ 下降且 $\\mu_{\\text{ch}}$ 略微上升，从而使 $R_{\\text{ch}}$ 随温度升高反而减小；但漂移区体迁移率受声学声子散射按 $\\mu_{\\text{drift}} \\propto T^{-2.2\\text{--}-2.5}$ 显著下降，使 $R_{\\text{drift}}$ 升高。两者叠加使 SiC MOSFET 在高温大电流下仍保持正温度系数（利于多管并联均流），但随温度上升的倍率明显比硅 MOSFET 平缓。此外，其内置 $p\\text{-}n$ 体二极管反向恢复电荷 $Q_{rr}$ 极小，但正向压降高达 $2.7\\text{--}3.5\\text{ V}$（宽禁带效应），故实际电路常通过死区后的第三象限同步整流导通来降低续流损耗。"
     ],
     "equations": [
@@ -451,12 +451,12 @@
      "再考虑阻断态下的 $\\text{SiC}/\\text{SiO}_2$ 界面：由麦克斯韦方程的法向边界条件 $D_{\\perp,\\text{ox}} - D_{\\perp,\\text{SiC}} = \\sigma_{\\text{int}}$，在忽略界面净电荷（$\\sigma_{\\text{int}} \\approx 0$）时得到 $\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$。",
      "代入 4H-SiC（$\\varepsilon_{r,\\text{SiC}} = 9.7$）与热氧化 $\\text{SiO}_2$（$\\varepsilon_{r,\\text{ox}} = 3.9$），即得 $E_{\\text{ox}} = (9.7 / 3.9) E_{\\text{SiC}} \\approx 2.49\\, E_{\\text{SiC}}$；结合长期可靠限值 $E_{\\text{ox}} \\lesssim 4\\text{ MV/cm}$，反推出界面处 $E_{\\text{SiC}}$ 必须被屏蔽控制在 $\\lesssim 1.6\\text{ MV/cm}$ 以内。"
     ],
-    "example": "某 $1200\\text{ V}$ 平面条形 4H-SiC DMOSFET 在 $300\\text{ K}$ 下的参数为：$P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$，$L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$，$t_{\\text{ox}} = 50\\text{ nm}$，$\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$V_{th} = 3.0\\text{ V}$，$n^-$ 漂移区厚 $10\\ \\mu\\text{m}$、$N_D = 8\\times 10^{15}\\text{ cm}^{-3}$、体迁移率 $\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。\n1) 栅氧电容：$C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$。\n2) 在 $V_{GS} = 18\\text{ V}$（过驱动 $V_{GS} - V_{th} = 15\\text{ V}$）下的沟道比电阻：\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n   （若改用普通硅 MOSFET 的 $V_{GS} = 12\\text{ V}$ 驱动，过驱动降至 $9\\text{ V}$，$R_{\\text{ch,sp}}$ 会骤增 $67\\%$ 至 $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$！）\n3) 漂移区比电阻：$R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$。可见沟道电阻已接近漂移区电阻的 $70\\%$；加上约 $0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ 的 JFET、衬底与接触电阻，总 $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n4) 栅氧电场校核：若阻断态下经屏蔽后界面处 $E_{\\text{SiC}} = 1.6\\text{ MV/cm}$，则 $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$，正好触及长期可靠性设计红线。",
-    "numbers": "典型 $1200\\text{ V}$ 商用 SiC MOSFET：$R_{\\text{on,sp}} \\approx 2.0\\text{--}4.0\\text{ m}\\Omega\\cdot\\text{cm}^2$，$\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$t_{\\text{ox}} \\approx 40\\text{--}60\\text{ nm}$，$V_{th} \\approx 2.0\\text{--}4.0\\text{ V}$；推荐栅驱 $V_{GS} = +15\\text{--}18\\text{ V} / -3\\text{--}-5\\text{ V}$；体二极管正向压降 $V_F \\approx 2.7\\text{--}3.5\\text{ V}$，额定结温 $T_{j,\\max} = 175\\,^{\\circ}\\text{C}$。",
+    "example": "某 $1200\\text{ V}$ 平面条形 4H-SiC DMOSFET 在 $300\\text{ K}$ 下的参数为：$P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$，$L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$，$t_{\\text{ox}} = 50\\text{ nm}$，$\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$V_{th} = 3.0\\text{ V}$，$n^-$ 漂移区厚 $10\\ \\mu\\text{m}$、$N_D = 8\\times 10^{15}\\text{ cm}^{-3}$、体迁移率 $\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。\n1) 栅氧电容：$C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$。\n2) 在 $V_{GS} = 18\\text{ V}$（过驱动 $V_{GS} - V_{th} = 15\\text{ V}$）下的沟道比电阻：\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n   （若改用普通硅 MOSFET 的 $V_{GS} = 12\\text{ V}$ 驱动，过驱动降至 $9\\text{ V}$，$R_{\\text{ch,sp}}$ 会骤增 $67\\%$ 至 $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$！）\n3) 漂移区比电阻：$R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$。可见沟道电阻已接近漂移区电阻的 $70\\%$；加上约 $0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ 的 JFET、衬底与接触电阻，总 $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n4) 栅氧电场校核：若阻断态下经屏蔽后界面处 $E_{\\text{SiC}} = 1.6\\text{ MV/cm}$，则 $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$。 该电场是静电估算；长期可靠性须结合工艺规定、结温和应力占空比评估。",
+    "numbers": "1200 V 级 SiC MOSFET 的器件示例可取 $t_{\\text{ox}}=40$–60 nm、$V_{th}=2$–4 V 和 $R_{\\text{on,sp}}=2$–$4\\text{ m}\\Omega\\cdot\\text{cm}^2$。栅压和 TDDB 限值随器件堆栈、温度及占空比变化，应依据器件规格。关断负偏压是抑制误导通的一种设计选择。",
     "history": "虽然 1990 年代初就演示了实验室级 4H-SiC MOSFET，但极高的 $\\text{SiC}/\\text{SiO}_2$ 界面态长期制约了量产，直到 NO/$\\text{N}_2\\text{O}$ 氮化界面钝化与低微管缺陷外延工艺成熟。2011 年，Cree（现 Wolfspeed）推出全球首款商用 $1200\\text{ V}$ SiC 功率 MOSFET（CMF20120D）；2018 年特斯拉在 Model 3 主驱逆变器中率先大规模采用 SiC MOSFET，彻底引爆了汽车与新能源功率半导体革新。",
     "applications": "广泛应用于 $800\\text{ V}$/$400\\text{ V}$ 电动汽车主驱逆变器、车载充电机（OBC）、大功率直流超充桩、光伏与储能逆变器以及工业高频电机驱动。",
     "misconceptions": [
-     "误区：“SiC MOSFET 可以直接套用硅 MOSFET 的 $0\\text{ V}/+10\\text{ V}$ 驱动电路。”纠正：由于 $\\mu_{\\text{ch}}$ 较低且跨导相对偏软，$+10\\text{ V}$ 下 SiC MOSFET 往往未能充分饱和导通，导致 $R_{\\text{on}}$ 偏高与发热剧增；同时高速开关的极高 $dv/dt$ 容易通过米勒电容引发误导通，因此通常需要 $+15\\text{--}18\\text{ V}$ 开通与 $-3\\text{--}-5\\text{ V}$ 关断负压。",
+     "误区：所有 SiC MOSFET 都需要同一组导通和关断电压。应根据器件栅压范围、导通电阻和电路的米勒耦合选择驱动。负关断偏置是一种设计选择。",
      "误区：“SiC MOSFET 的导通电阻几乎全来自漂移区，和高压硅 MOSFET 一样。”纠正：在 $650\\text{--}1200\\text{ V}$ 级别，SiC 的漂移区电阻已经极小，沟道电阻与 JFET 电阻往往合计占据总导通电阻的一半左右，这也是各大厂商从平面 DMOS 演进到沟槽 UMOS 的核心动因。",
      "误区：“SiC MOSFET 存在基面位错（BPD）双极退化，所以绝对不能使用其体二极管。”纠正：现代低 BPD 外延工艺已将双极堆垛层错风险大幅抑制；即便如此，出于体二极管 $V_F \\approx 3\\text{ V}$ 损耗偏高的效率考量，工程中通常仍让 MOSFET 沟道在死区后同步导通以承担续流电流。"
     ],
@@ -477,22 +477,22 @@
       "options": [
        "约 $0.8\\text{ MV/cm}$",
        "约 $2.0\\text{ MV/cm}$",
-       "约 $5.0\\text{ MV/cm}$，已超过长期可靠设计上限（$\\lesssim 3\\text{--}4\\text{ MV/cm}$）",
+       "$\\approx4.97\\text{ MV/cm}$",
        "$0\\text{ MV/cm}$，因为氧化层不导电"
       ],
       "answer": 2,
-      "explain": "由电位移连续性 $E_{\\text{ox}} = (\\varepsilon_{\\text{SiC}}/\\varepsilon_{\\text{ox}}) E_{\\text{SiC}} \\approx (9.7/3.9)\\times 2.0 \\approx 5.0\\text{ MV/cm}$，远高于安全 TDDB 裕量，故必须通过 $p$ 阱屏蔽降低界面电场。"
+      "explain": "忽略界面电荷时法向电位移连续，因此 $E_{\\text{ox}}=(9.7/3.9)(2.0)\\approx4.97\\text{ MV/cm}$。可靠性须参照相应工艺条件。"
      },
      {
-      "q": "SiC 功率 MOSFET 驱动电路通常采用 $+15\\text{--}18\\text{ V}$ 开通、$-3\\text{--}-5\\text{ V}$ 关断的主要原因是什么？",
+      "q": "SiC MOSFET 为何常用足够的正向导通栅压，并在部分设计中采用负关断栅压？",
       "options": [
        "为了让漂移区进入雪崩击穿状态",
-       "高正压用于克服低 $\\mu_{\\text{ch}}$、充分压低沟道电阻，负压关断则用于在适中 $V_{th}$ 与高 $dv/dt$ 下防止米勒误导通",
+       "充分的正向过驱动降低沟道电阻，在器件允许范围内采用负关断偏压可增大抗米勒误导通的余量。",
        "因为 SiC 没有栅极电容",
        "为了让内置体二极管在导通期正向导通"
       ],
       "answer": 1,
-      "explain": "高栅压 $V_{GS}$ 增大过驱动电压 $(V_{GS}-V_{th})$ 以降低高占比的 $R_{\\text{ch}}$；关断负压为高速开关下的米勒感应电压提供安全噪声裕量。"
+      "explain": "充分的正向过驱动降低沟道电阻，在器件允许范围内采用负关断偏压可增大抗米勒误导通的余量。"
      }
     ]
    },
@@ -502,7 +502,7 @@
     "principle": [
      "4H-SiC is unique among wide-bandgap semiconductors in that it grows native silicon dioxide ($\\text{SiO}_2$) via thermal oxidation, enabling commercial vertical power MOSFETs in both planar double-implanted (DMOSFET) and trench (UMOSFET) architectures. Built on a heavily doped $n^+$ substrate with a thin, relatively high-doped $n^-$ drift epilayer (only $\\sim 10\\ \\mu\\text{m}$ and $N_D \\sim 10^{16}\\text{ cm}^{-3}$ for $1200\\text{ V}$), the $p$-wells and $n^+$ source regions are formed by high-temperature ion implantation rather than thermal diffusion (dopant diffusivity in SiC is negligible even at $1700\\,^{\\circ}\\text{C}$). Because conduction is purely unipolar (electrons flowing from source through the inversion channel, JFET neck, drift layer, and drain), there is no stored minority-carrier charge and no IGBT turn-off current tail, cutting switching losses by $50\\%\\text{--}80\\%$.",
      "However, because the drift resistance $R_{\\text{drift,sp}}$ drops to $\\sim 0.5\\text{--}1\\text{ m}\\Omega\\cdot\\text{cm}^2$ at $1200\\text{ V}$, the channel resistance $R_{\\text{ch,sp}}$—negligible in high-voltage Si MOSFETs—becomes a major bottleneck, often contributing $25\\%\\text{--}45\\%$ of total $R_{\\text{on,sp}}$. Thermal oxidation of SiC leaves residual carbon defects and near-interface oxide traps (NITs) near the conduction-band edge, producing an interface trap density $D_{it} \\sim 10^{11}\\text{--}10^{12}\\text{ cm}^{-2}\\text{eV}^{-1}$ even after NO/$\\text{N}_2\\text{O}$ post-oxidation nitridation (still 1–2 orders of magnitude worse than $\\text{Si}/\\text{SiO}_2$). Trapped electrons remove mobile carriers and cause Coulomb scattering, limiting effective channel mobility on the planar Si-face $(0001)$ to $\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$. Dragging the $V_{GS}$ slider in the interactive model shows why gate drive must reach $+15\\text{--}18\\text{ V}$ to pull $R_{\\text{ch,sp}}$ down; trench MOSFETs further reduce $R_{\\text{on,sp}}$ by removing the JFET region, tightening cell pitch, and aligning channels along higher-mobility crystal planes such as the $a$-face $(11\\bar{2}0)$ or $m$-face $(1\\bar{1}00)$.",
-     "The second critical constraint is off-state gate-oxide protection. By continuity of normal electric displacement across an ideal interface, $\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$. Since $\\varepsilon_{r,\\text{SiC}} \\approx 9.7$ and $\\varepsilon_{r,\\text{ox}} \\approx 3.9$, the electric field jumps by $\\approx 2.5\\times$ entering the oxide. An unshielded SiC surface field of $2.5\\text{ MV/cm}$ would subject the oxide to $6.2\\text{ MV/cm}$—far beyond safe long-term Fowler-Nordheim tunneling and time-dependent dielectric breakdown (TDDB) limits (typically $E_{\\text{ox}} \\lesssim 3\\text{--}4\\text{ MV/cm}$). Increasing $V_{DS}$ in the off-state animation clearly reveals this $2.5\\times$ field jump across the oxide boundary, explaining why planar DMOSFETs rely on narrow $p$-well JFET necks to pinch off and shield the oxide, and why trench MOSFETs place grounded deep $p$-shields around the trench bottom.",
+     "In blocking operation, normal displacement is continuous when interface free charge is negligible, so the field in $\\text{SiO}_2$ is about $9.7/3.9\\approx2.49$ times the normal field in SiC. Local high fields can accelerate tunneling and dielectric breakdown. A p-well or shield can reduce peaks. Reliability limits require the specific oxide stack, temperature and bias stress conditions.",
      "Sweeping the temperature slider $T$ exposes two competing mechanisms: rising $T$ thermally detraps electrons from $D_{it}$ (lowering $V_{th}$ and slightly raising $\\mu_{\\text{ch}}$), so $R_{\\text{ch}}$ actually *falls* at moderate temperatures; simultaneously, acoustic-phonon scattering lowers bulk drift mobility as $\\mu_{\\text{drift}} \\propto T^{-2.2\\text{--}-2.5}$, pushing $R_{\\text{drift}}$ upward. The net $R_{\\text{on}}(T)$ maintains a positive temperature coefficient at high current and temperature (favorable for paralleling), though much flatter than in silicon MOSFETs. Meanwhile, the intrinsic $p\\text{-}n$ body diode exhibits tiny reverse recovery charge $Q_{rr}$ but a large forward knee voltage ($V_F \\approx 2.7\\text{--}3.5\\text{ V}$ due to wide $E_g$), so converters commonly use third-quadrant synchronous channel conduction to minimize dead-time losses."
     ],
     "equations": [
@@ -600,12 +600,12 @@
      "For off-state dielectric stress at the $\\text{SiC}/\\text{SiO}_2$ boundary, Gauss's law gives $D_{\\perp,\\text{ox}} - D_{\\perp,\\text{SiC}} = \\sigma_{\\text{int}}$; assuming negligible net interface sheet charge ($\\sigma_{\\text{int}} \\approx 0$), $\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$.",
      "Inserting $\\varepsilon_{r,\\text{SiC}} = 9.7$ and $\\varepsilon_{r,\\text{ox}} = 3.9$ yields $E_{\\text{ox}} = (9.7 / 3.9) E_{\\text{SiC}} \\approx 2.49\\, E_{\\text{SiC}}$; keeping $E_{\\text{ox}} \\lesssim 4\\text{ MV/cm}$ for long-term TDDB reliability therefore caps the shielded interfacial field in SiC at $\\lesssim 1.6\\text{ MV/cm}$."
     ],
-    "example": "Consider a $1200\\text{ V}$ planar stripe 4H-SiC DMOSFET at $300\\text{ K}$ with $P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$, $L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$, $t_{\\text{ox}} = 50\\text{ nm}$, $\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $V_{th} = 3.0\\text{ V}$, and a $10\\ \\mu\\text{m}$ $n^-$ drift layer doped at $N_D = 8\\times 10^{15}\\text{ cm}^{-3}$ ($\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n1) Gate oxide capacitance: $C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$.\n2) Specific channel resistance at $V_{GS} = 18\\text{ V}$ (overdrive $15\\text{ V}$):\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n   (Lowering $V_{GS}$ to a typical silicon-style $12\\text{ V}$ drops overdrive to $9\\text{ V}$ and inflates $R_{\\text{ch,sp}}$ by $67\\%$ to $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$.)\n3) Specific drift resistance: $R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$. Notice $R_{\\text{ch,sp}}$ is nearly $70\\%$ as large as $R_{\\text{drift,sp}}$; adding $\\sim 0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ for JFET, substrate, and contacts gives $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n4) Oxide field check: if $p$-well shielding limits interfacial $E_{\\text{SiC}}$ to $1.6\\text{ MV/cm}$, then $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$—right at the long-term reliability ceiling.",
-    "numbers": "Typical $1200\\text{ V}$ commercial SiC MOSFETs: $R_{\\text{on,sp}} \\approx 2.0\\text{--}4.0\\text{ m}\\Omega\\cdot\\text{cm}^2$, $\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $t_{\\text{ox}} \\approx 40\\text{--}60\\text{ nm}$, $V_{th} \\approx 2.0\\text{--}4.0\\text{ V}$; gate drive $V_{GS} = +15\\text{--}18\\text{ V} / -3\\text{--}-5\\text{ V}$; body diode $V_F \\approx 2.7\\text{--}3.5\\text{ V}$, $T_{j,\\max} = 175\\,^{\\circ}\\text{C}$.",
+    "example": "Consider a $1200\\text{ V}$ planar stripe 4H-SiC DMOSFET at $300\\text{ K}$ with $P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$, $L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$, $t_{\\text{ox}} = 50\\text{ nm}$, $\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $V_{th} = 3.0\\text{ V}$, and a $10\\ \\mu\\text{m}$ $n^-$ drift layer doped at $N_D = 8\\times 10^{15}\\text{ cm}^{-3}$ ($\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n1) Gate oxide capacitance: $C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$.\n2) Specific channel resistance at $V_{GS} = 18\\text{ V}$ (overdrive $15\\text{ V}$):\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n   (Lowering $V_{GS}$ to a typical silicon-style $12\\text{ V}$ drops overdrive to $9\\text{ V}$ and inflates $R_{\\text{ch,sp}}$ by $67\\%$ to $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$.)\n3) Specific drift resistance: $R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$. Notice $R_{\\text{ch,sp}}$ is nearly $70\\%$ as large as $R_{\\text{drift,sp}}$; adding $\\sim 0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ for JFET, substrate, and contacts gives $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n4) Oxide field check: if $p$-well shielding limits interfacial $E_{\\text{SiC}}$ to $1.6\\text{ MV/cm}$, then $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$. This is the electrostatic field estimate. Evaluate lifetime using the specified oxide process, junction temperature and stress duty cycle.",
+    "numbers": "Example 1200 V-class SiC MOSFET values are $t_{\\text{ox}}=40$–60 nm, $V_{th}=2$–4 V and $R_{\\text{on,sp}}=2$–$4\\text{ m}\\Omega\\cdot\\text{cm}^2$. Gate-drive and TDDB limits depend on the device stack, temperature and duty cycle. Negative off-bias is one design option within the device limits.",
     "history": "Although laboratory 4H-SiC MOSFETs were demonstrated in the early 1990s, severe $\\text{SiC}/\\text{SiO}_2$ interface traps stalled commercialization until NO/$\\text{N}_2\\text{O}$ nitridation annealing and low-micropipe epitaxy matured. In 2011, Cree (now Wolfspeed) released the first commercial $1200\\text{ V}$ SiC power MOSFET (CMF20120D), and Tesla's 2018 adoption of SiC MOSFETs in the Model 3 traction inverter accelerated industry-wide electrification.",
     "applications": "Widely deployed in $400\\text{ V}/800\\text{ V}$ electric-vehicle traction inverters, onboard chargers (OBCs), DC fast-charging stations, solar/energy-storage inverters, and high-frequency industrial motor drives.",
     "misconceptions": [
-     "Misconception: 'You can drop a SiC MOSFET into a standard $0\\text{ V}/+10\\text{ V}$ silicon MOSFET gate-drive circuit.' Correction: Because of lower $\\mu_{\\text{ch}}$ and softer transconductance, $+10\\text{ V}$ leaves the channel under-enhanced with high $R_{\\text{on}}$, while rapid $dv/dt$ switching risks parasitic Miller turn-on; SiC MOSFETs typically need $+15\\text{--}18\\text{ V}$ on-state drive and $-3\\text{--}-5\\text{ V}$ off-state bias.",
+     "A single gate-drive pair does not fit every SiC MOSFET. Select drive voltages from the device limits, on-resistance requirements and circuit Miller coupling. Negative off-bias is one design option.",
      "Misconception: 'Like a high-voltage silicon MOSFET, almost all on-resistance in a $1200\\text{ V}$ SiC MOSFET comes from the drift layer.' Correction: At $650\\text{--}1200\\text{ V}$, SiC drift resistance is so low that channel and JFET resistances frequently make up roughly half of total $R_{\\text{on,sp}}$, driving the industry shift from planar DMOS to trench UMOS designs.",
      "Misconception: 'Basal-plane dislocation (BPD) bipolar degradation makes the SiC body diode completely unusable.' Correction: Modern BPD-converted epilayers have largely mitigated stacking-fault drift; engineers still prefer synchronous third-quadrant channel conduction primarily to avoid the body diode's high $\\sim 3\\text{ V}$ forward voltage loss."
     ],
@@ -626,22 +626,22 @@
       "options": [
        "$\\approx 0.8\\text{ MV/cm}$",
        "$\\approx 2.0\\text{ MV/cm}$",
-       "$\\approx 5.0\\text{ MV/cm}$, exceeding safe long-term TDDB margins ($\\lesssim 3\\text{--}4\\text{ MV/cm}$)",
+       "$\\approx4.97\\text{ MV/cm}$",
        "$0\\text{ MV/cm}$, since $\\text{SiO}_2$ is an insulator"
       ],
       "answer": 2,
-      "explain": "By continuity of electric displacement, $E_{\\text{ox}} = (\\varepsilon_{\\text{SiC}}/\\varepsilon_{\\text{ox}}) E_{\\text{SiC}} \\approx (9.7/3.9)\\times 2.0 \\approx 5.0\\text{ MV/cm}$, which demands $p$-well or trench shielding to protect oxide lifetime."
+      "explain": "Normal displacement is continuous with negligible interface charge, so $E_{\\text{ox}}=(9.7/3.9)(2.0)\\approx4.97\\text{ MV/cm}$. Reliability must be assessed against the process-specific limits."
      },
      {
-      "q": "Why do SiC power MOSFET gate drivers typically apply $+15\\text{--}18\\text{ V}$ to turn on and $-3\\text{--}-5\\text{ V}$ to turn off?",
+      "q": "Why use ample turn-on gate voltage and, in some SiC MOSFET designs, negative turn-off bias?",
       "options": [
        "To push the drift region into avalanche breakdown",
-       "High positive bias overcomes low $\\mu_{\\text{ch}}$ to minimize $R_{\\text{ch}}$, while negative off-bias prevents false Miller $dv/dt$ turn-on given moderate $V_{th}$",
+       "Higher overdrive reduces channel resistance. Negative turn-off bias within device limits can improve margin against Miller-induced false turn-on.",
        "Because SiC MOSFETs lack gate capacitance",
        "To forward-bias the intrinsic body diode during on-state conduction"
       ],
       "answer": 1,
-      "explain": "Higher $V_{GS}$ increases $(V_{GS}-V_{th})$ to suppress channel resistance, and negative turn-off bias provides noise margin against high-$dv/dt$ Miller-induced false turn-on."
+      "explain": "Higher overdrive reduces channel resistance. Negative turn-off bias within device limits can improve margin against Miller-induced false turn-on."
      }
     ]
    }
@@ -659,8 +659,8 @@
     "equations": [
      {
       "name": "异质结界面极化面电荷",
-      "tex": "\\sigma_{\\text{pol}} = \\left| P_{\\text{SP}}(\\text{AlGaN}) + P_{\\text{PE}}(\\text{AlGaN}) - P_{\\text{SP}}(\\text{GaN}) \\right|",
-      "meaning": "Ga 面纤锌矿 AlGaN/GaN 界面处因自发极化差与张应变压电极化共同产生的固定正束缚面电荷密度（假设 GaN 完全弛豫、AlGaN 赝晶应变生长）。",
+      "tex": "\\sigma_{\\text{pol}}=\\hat{\\mathbf n}\\cdot(\\mathbf P_{\\text{GaN}}-\\mathbf P_{\\text{AlGaN}}),\\qquad \\mathbf P=\\mathbf P_{\\text{SP}}+\\mathbf P_{\\text{PE}}",
+      "meaning": "令法向 $\\hat{\\mathbf n}$ 从 GaN 指向 AlGaN。该符号约定给出束缚面电荷；对常见 Ga 面、弛豫 GaN 与相干张应变 AlGaN，界面电荷为正，可吸引电子形成 2DEG。",
       "vars": [
        [
         "\\sigma_{\\text{pol}}",
@@ -676,6 +676,11 @@
         "P_{\\text{PE}}",
         "应变诱导压电极化强度",
         "\\text{C/cm}^2"
+       ],
+       [
+        "\\hat{\\mathbf n}",
+        "由 GaN 指向 AlGaN 的界面单位法向",
+        "1"
        ]
       ]
      },
@@ -765,13 +770,13 @@
      {
       "q": "为什么基本肖特基栅 AlGaN/GaN HEMT 天然是常开型（$V_{th} < 0$），商用功率器件通常如何将其改造为常关型（$V_{th} > 0$）？",
       "options": [
-       "零栅压下极化 2DEG 已自然存在；通过在栅下加入 $p$-GaN 帽层（或采用凹槽栅、级联结构）抬高栅下导带，使 $V_{GS}=0$ 时耗尽 2DEG",
+       "极化诱导的 2DEG 在零栅压时已存在。p-GaN 或栅凹槽可使 GaN 管本身成为增强型，级联结构用串联的常关低压 MOSFET 实现组合开关常关。",
        "GaN 无法被电场耗尽，只能串联机械继电器关断",
        "AlGaN 势垒带负极化电荷，需靠重 $n^+$ 掺杂变成常关",
        "肖特基接触的势垒高度天然为负值"
       ],
       "answer": 0,
-      "explain": "强正极化电荷使 $\\sigma_{\\text{pol}} d/\\varepsilon_b$ 很大，导致基本 HEMT 在 $V_{GS}=0$ 时已形成导电 2DEG；商用常关器件最常用 $p$-GaN 栅来抬升栅下能带、实现零偏夹断。"
+      "explain": "p-GaN 或凹槽改变栅下的电势和载流子分布。级联通过低压 MOSFET 控制耗尽型 GaN 管的偏置，GaN 管保留其本征阈值。"
      },
      {
       "q": "与传统硅功率 MOSFET 相比，GaN HEMT 的反向恢复电荷 $Q_{rr}$ 呈现什么特征？",
@@ -798,8 +803,8 @@
     "equations": [
      {
       "name": "Interface Polarization Sheet Charge",
-      "tex": "\\sigma_{\\text{pol}} = \\left| P_{\\text{SP}}(\\text{AlGaN}) + P_{\\text{PE}}(\\text{AlGaN}) - P_{\\text{SP}}(\\text{GaN}) \\right|",
-      "meaning": "Fixed positive bound sheet charge at a Ga-face wurtzite AlGaN/GaN interface from spontaneous polarization mismatch plus tensile-strain piezoelectric polarization (assuming relaxed GaN and pseudomorphic AlGaN).",
+      "tex": "\\sigma_{\\text{pol}}=\\hat{\\mathbf n}\\cdot(\\mathbf P_{\\text{GaN}}-\\mathbf P_{\\text{AlGaN}}),\\qquad \\mathbf P=\\mathbf P_{\\text{SP}}+\\mathbf P_{\\text{PE}}",
+      "meaning": "The normal $\\hat{\\mathbf n}$ points from GaN to AlGaN. This sign convention gives positive bound charge for the usual Ga-face interface with relaxed GaN and coherently tensile-strained AlGaN, attracting electrons into the 2DEG.",
       "vars": [
        [
         "\\sigma_{\\text{pol}}",
@@ -815,6 +820,11 @@
         "P_{\\text{PE}}",
         "Strain-induced piezoelectric polarization",
         "\\text{C/cm}^2"
+       ],
+       [
+        "\\hat{\\mathbf n}",
+        "Interface unit normal pointing from GaN to AlGaN",
+        "1"
        ]
       ]
      },
@@ -904,13 +914,13 @@
      {
       "q": "Why is a basic Schottky-gate AlGaN/GaN HEMT normally-on ($V_{th} < 0$), and how do commercial power switches make it normally-off ($V_{th} > 0$)?",
       "options": [
-       "The polarization-induced 2DEG already exists at $V_{GS}=0$; adding a $p$-GaN gate cap (or gate recess / cascode) lifts the conduction band under the gate to deplete the 2DEG at $V_{GS}=0$",
+       "The polarization-induced 2DEG exists at zero gate bias. A p-GaN cap or gate recess can make the GaN device enhancement-mode. A cascode uses a series normally-off low-voltage MOSFET to make the composite switch normally off.",
        "GaN cannot be depleted electrostatically and requires a mechanical disconnect",
        "AlGaN carries negative polarization charge and needs $n^+$ doping to become normally-off",
        "Schottky barriers always have negative barrier height"
       ],
       "answer": 0,
-      "explain": "Because $\\sigma_{\\text{pol}} d/\\varepsilon_b$ is large, the 2DEG is present at zero bias; commercial e-mode devices typically place a $p$-GaN layer under the gate to raise the band and pinch off the channel at $V_{GS}=0$."
+      "explain": "A p-GaN cap or recess changes the electrostatics and charge under the GaN gate. The cascode MOSFET controls the bias of the depletion-mode GaN transistor, which retains its intrinsic threshold."
      },
      {
       "q": "How does the reverse recovery charge $Q_{rr}$ of a GaN HEMT compare with that of a silicon power MOSFET?",

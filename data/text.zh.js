@@ -6,36 +6,36 @@ window.DevText.zh = {
    "summary": "当大量原子规则排列成周期性晶体时，孤立原子的分立能级因波函数交叠分裂并展宽为连续的允许能带与禁止出现的禁带，从根本上决定了材料是导体、半导体还是绝缘体。",
    "analogy": "把两个完全相同的耦合单摆连在一起，原本单一的共振频率会分裂成一高一低两个模式；若把约 $10^{23}$ 个硅原子排成晶体，每个原子能级就分裂成极其致密的“楼层”（能带），楼层之间是电子无法停留的“中空层”（禁带）。然而这一经典类比有两处失效：第一，经典摆球不受泡利不相容原理限制，而电子必须逐级填满低能态；第二，真实晶体中的电子是带有波矢 $k$ 的量子布洛赫波，能带不仅有高低，还存在动量空间中的直接与间接带隙之分。",
    "principle": [
-    "在孤立硅原子中，价电子处于分立的 $3s$ 与 $3p$ 轨道。当你在交互动画中拖动原子间距滑块、把原子逐步拉近至硅的平衡晶格常数 $a = 5.43\\text{ Å}$ 时，相邻原子的电子波函数发生交叠并形成 $sp^3$ 杂化共价键，原本简并的能级分裂成成键态（价带，Valence Band）和反键态（导带，Conduction Band），其间被宽度为 $E_g = E_c - E_v$ 的禁带（Bandgap）隔开。在绝对零度下，泡利不相容原理使硅的价带恰好被电子填满、导带完全空置。",
+    "孤立硅原子的四个价电子占据离散的 $3s$ 与 $3p$ 轨道。成晶后，近邻轨道重叠形成 $sp^3$ 共价键，能级展宽为成键价带和反键导带，两者之间的能隙为 $E_g=E_c-E_v$。本实验用一维周期势说明能带如何形成。调节势垒高度和宽度可观察能带与禁带的变化，默认约 2.23 eV 是该模型的第一禁带。",
     "从波动视角看，规则晶格构成周期势场 $V(x+a)=V(x)$。根据布洛赫定理，晶体中的单电子本征态可写为平面波乘以晶格周期函数 $\\psi_{n,k}(x)=u_{n,k}(x)e^{ikx}$。在布里渊区边界 $k=\\pm\\pi/a$ 处，电子波发生布拉格反射形成两种驻波：一种概率密度集中在正离子实附近（势能更低），另一种集中在离子实之间（势能更高），两者能量差便打开了禁带。这一经典能带模型建立在单电子近似（忽略电子间强关联）、绝热近似（先固定离子实位置）以及理想无限周期晶格（忽略缺陷与表面态）的基础之上。",
     "在动量空间 $E(k)$ 能带图中，若导带底（CBM）与价带顶（VBM）位于同一波矢 $k$（如 GaAs 均在 $\\Gamma$ 点 $k=0$），称为直接带隙半导体，电子跃迁可直接发射或吸收光子；而硅的价带顶在 $\\Gamma$ 点，导带底却位于沿 $\\langle 100\\rangle$ 方向约 $85\\%$ 布里渊区处的六个等价能谷，属于间接带隙半导体，带间光学跃迁必须借助晶格振动（声子，Phonon）来满足动量守恒，因此硅发光效率极低。",
-    "在动画中提高温度 $T$ 时，你会观察到禁带宽度 $E_g$ 略微收窄。这是因为热膨胀增大了原子间距，同时更剧烈的电子–声子相互作用使能带边缘发生移动，这一变化通常用经验性的 Varshni 公式定量描述。"
+    "真实硅的带隙通常随温度升高而减小，主要与晶格热膨胀及电子与声子的相互作用有关。下方习题用独立的 Varshni 经验关系计算硅的带隙。"
    ],
    "equations": [
     {
      "name": "布洛赫定理（一维）",
      "tex": "\\psi_{n,k}(x) = u_{n,k}(x)e^{ikx}, \\quad u_{n,k}(x+a) = u_{n,k}(x)",
-     "meaning": "周期势场中电子波函数必为晶格周期调幅的平面波；要求理想无限周期晶格及单电子独立近似。",
+     "meaning": "周期势场中电子波函数必为晶格周期调幅的平面波；要求理想无限周期晶格及单电子独立近似。 振幅单位适用于沿以 cm 计的坐标归一化的一维波函数。",
      "vars": [
       [
        "\\psi_{n,k}",
        "第 $n$ 能带、波矢为 $k$ 的电子波函数",
-       "\\text{m}^{-1/2}"
+       "\\text{cm}^{-1/2}"
       ],
       [
        "u_{n,k}",
        "具有晶格周期 $a$ 的布洛赫调制函数",
-       "\\text{m}^{-1/2}"
+       "\\text{cm}^{-1/2}"
       ],
       [
        "k",
        "简约布里渊区内的波矢（晶格动量为 $\\hbar k$）",
-       "\\text{m}^{-1}"
+       "\\text{cm}^{-1}"
       ],
       [
        "a",
        "晶格常数",
-       "\\text{m}"
+       "\\text{cm}"
       ]
      ]
     },
@@ -63,8 +63,8 @@ window.DevText.zh = {
     },
     {
      "name": "本征光吸收截止波长",
-     "tex": "\\lambda_c = \\frac{hc}{E_g} \\approx \\frac{1.24\\ \\mu\\text{m}\\cdot\\text{eV}}{E_g}",
-     "meaning": "能量低于 $E_g$（即波长大于 $\\lambda_c$）的光子无法激发带间跃迁，材料对该波段近似透明；忽略了激子束缚能及间接带隙中的声子能量。",
+     "tex": "\\lambda_c = \\frac{hc}{E_g}, \\qquad hc = 1.239842\\ \\text{eV}\\cdot\\mu\\text{m}",
+     "meaning": "用 $hc/E_g$ 给出带隙对应的参考波长。声子辅助过程与激子等效应可改变实际吸收边。",
      "vars": [
       [
        "\\lambda_c",
@@ -72,14 +72,14 @@ window.DevText.zh = {
        "\\mu\\text{m}"
       ],
       [
-       "h",
-       "普朗克常数（$6.626\\times 10^{-34}$）",
-       "\\text{J}\\cdot\\text{s}"
+       "hc",
+       "普朗克常量与真空光速之积",
+       "\\text{eV}\\cdot\\mu\\text{m}"
       ],
       [
-       "c",
-       "真空光速（$2.998\\times 10^8$）",
-       "\\text{m/s}"
+       "E_g",
+       "带隙能量",
+       "eV"
       ]
      ]
     },
@@ -118,7 +118,7 @@ window.DevText.zh = {
     "利用微扰理论对这两个简并平面波组合求解 $2\\times 2$ 本征值方程，得到两个驻波本征态 $\\psi_+ \\propto \\cos(\\pi x/a)$（电荷聚集在离子实处）与 $\\psi_- \\propto \\sin(\\pi x/a)$（电荷聚集在离子实间隙）。",
     "两驻波的平均势能差为 $2|V_1|$，在 $k=\\pm\\pi/a$ 处将连续抛物线劈裂开宽为 $E_g = 2|V_1|$ 的禁带，从而形成分立的允许能带。"
    ],
-   "example": "用 Varshni 公式计算硅在 $T=300\\text{ K}$ 与 $T=400\\text{ K}$ 时的禁带宽度（$E_g(0)=1.166\\text{ eV}$，$\\alpha=4.73\\times 10^{-4}\\text{ eV/K}$，$\\beta=636\\text{ K}$），并求 300 K 时的光吸收截止波长。在 $300\\text{ K}$ 时，$E_g(300)=1.166 - \\frac{4.73\\times 10^{-4}\\times 300^2}{300+636}=1.166 - \\frac{42.57}{936}=1.1205\\approx 1.12\\text{ eV}$；在 $400\\text{ K}$ 时，$E_g(400)=1.166 - \\frac{4.73\\times 10^{-4}\\times 400^2}{400+636}=1.166 - \\frac{75.68}{1036}=1.093\\approx 1.09\\text{ eV}$。300 K 截止波长为 $\\lambda_c = 1.24 / 1.12 \\approx 1.11\\ \\mu\\text{m}$（近红外），说明硅吸收全部可见光（0.4–0.7 $\\mu\\text{m}$）因而呈不透明金属灰，却对光纤通信常用的 $1.55\\ \\mu\\text{m}$ 红外光透明。",
+   "example": "用 Varshni 公式计算硅在 $T=300\\text{ K}$ 与 $T=400\\text{ K}$ 时的禁带宽度（$E_g(0)=1.166\\text{ eV}$，$\\alpha=4.73\\times 10^{-4}\\text{ eV/K}$，$\\beta=636\\text{ K}$），并求 300 K 时的光吸收截止波长。在 $300\\text{ K}$ 时，$E_g(300)=1.166 - \\frac{4.73\\times 10^{-4}\\times 300^2}{300+636}=1.166 - \\frac{42.57}{936}=1.1205\\approx 1.12\\text{ eV}$；在 $400\\text{ K}$ 时，$E_g(400)=1.166 - \\frac{4.73\\times 10^{-4}\\times 400^2}{400+636}=1.166 - \\frac{75.68}{1036}=1.093\\approx 1.09\\text{ eV}$。300 K 截止波长为 $\\lambda_c = 1.24 / 1.12 \\approx 1.11\\ \\mu\\text{m}$，位于近红外。可见光光子可驱动带间吸收，足够厚的硅样品对可见光不透明。",
    "numbers": "300 K 常见材料禁带：Ge 0.66 eV（间接）、Si 1.12 eV（间接，$a=5.43\\text{ Å}$，$\\varepsilon_r=11.7$，原子密度 $5.0\\times 10^{22}\\text{ cm}^{-3}$）、GaAs 1.42 eV（直接）、4H-SiC 3.26 eV（间接）、GaN 3.4 eV（直接）、$\\text{SiO}_2 \\approx 9\\text{ eV}$（绝缘体）。",
    "history": "1928 年费利克斯·布洛赫（Felix Bloch）建立了周期势中的电子波函数理论；随后鲁道夫·派尔斯（Rudolf Peierls，1930）与艾伦·威尔逊（Alan Wilson，1931）将能带填充规则系统化，首次用量子力学解释了金属、半导体和绝缘体的本质差异，奠定了现代固体电子学的理论基石。",
    "applications": "能带结构直接决定了太阳能电池的光谱响应极限、发光二极管与激光器的波长选择（需采用 GaAs/GaN 等直接带隙材料），以及 SiC/GaN 宽禁带功率器件的耐高压与耐高温能力。",
@@ -176,7 +176,7 @@ window.DevText.zh = {
     {
      "name": "波包群速度",
      "tex": "v_g = \\frac{1}{\\hbar}\\frac{dE}{dk}",
-     "meaning": "晶体中布洛赫电子波包的平均输运速度；适用于缓变外场下的半经典波包描述。",
+     "meaning": "晶体中布洛赫电子波包的平均输运速度；适用于缓变外场下的半经典波包描述。 本组前三式采用 SI。若色散数据以 eV 和 $\\text{cm}^{-1}$ 给出，分别乘 $1.602176634\\times10^{-19}$ 和 $100$，换算为 J 和 $\\text{m}^{-1}$。",
      "vars": [
       [
        "v_g",
@@ -311,7 +311,7 @@ window.DevText.zh = {
       "测量温度不同导致的误差"
      ],
      "answer": 1,
-     "explain": "多个等价能谷直接倍增可用态密度（乘以 $M_c^{2/3}$），而电导是并联通道的平均值，受轻质量方向 $m_t^*=0.19m_0$ 主导。"
+     "explain": "$M_c$ 个等价能谷使总态密度成为单谷的 $M_c$ 倍。因为态密度正比于 $m^{3/2}$，等效态密度质量乘以 $M_c^{2/3}$；电导质量则是调和平均，更偏向较轻的横向质量。"
     },
     {
      "q": "在均匀向右（$+x$ 方向）的外电场中，价带中的空穴向哪个方向加速？",
@@ -392,8 +392,8 @@ window.DevText.zh = {
     },
     {
      "name": "导带有效态密度",
-     "tex": "N_c = 2\\left(\\frac{2\\pi m_{dn}^* k_B T}{h^2}\\right)^{3/2}",
-     "meaning": "三维抛物线能带近似下导带的有效态密度，随温度按 $T^{3/2}$ 增长；价带 $N_v$ 形式相同，仅以 $m_{dp}^*$ 替换 $m_{dn}^*$。",
+     "tex": "N_c = 10^{-6}\\cdot 2\\left(\\frac{2\\pi m_{dn}^* k_B T}{h^2}\\right)^{3/2}",
+     "meaning": "三维抛物线能带近似下导带的有效态密度，随温度按 $T^{3/2}$ 增长；价带 $N_v$ 形式相同，仅以 $m_{dp}^*$ 替换 $m_{dn}^*$。 系数将 SI 结果从每立方米换算为每立方厘米。",
      "vars": [
       [
        "m_{dn}^*",
@@ -404,6 +404,26 @@ window.DevText.zh = {
        "h",
        "普朗克常数",
        "\\text{J}\\cdot\\text{s}"
+      ],
+      [
+       "N_c,N_v",
+       "有效态密度",
+       "\\text{cm}^{-3}"
+      ],
+      [
+       "m_{dp}^*",
+       "空穴态密度有效质量",
+       "kg"
+      ],
+      [
+       "k_B",
+       "玻尔兹曼常量",
+       "\\text{J/K}"
+      ],
+      [
+       "T",
+       "绝对温度",
+       "K"
       ]
      ]
     },
@@ -449,8 +469,8 @@ window.DevText.zh = {
     "整理系数得到 $n_0 = N_c \\exp\\left(-\\frac{E_c-E_F}{k_B T}\\right)$，其中 $N_c = 2(2\\pi m_{dn}^* k_B T / h^2)^{3/2}$；同理对价带空穴得 $p_0 = N_v \\exp\\left(-\\frac{E_F-E_v}{k_B T}\\right)$。",
     "将 $n_0$ 与 $p_0$ 相乘，指数中的 $E_F$ 精确抵消，导出质量作用定律 $n_0 p_0 = N_c N_v \\exp\\left(-\\frac{E_c-E_v}{k_B T}\\right) = n_i^2$；令 $n_0 = p_0$ 即得 $E_i$ 表达式。"
    ],
-   "example": "在 $300\\text{ K}$ 的硅中（$k_B T = 0.02585\\text{ eV}$，$N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$，教材常用 $n_i \\approx 1.0\\times 10^{10}\\text{ cm}^{-3}$，现代精密值为 $9.65\\times 10^9\\text{ cm}^{-3}$），设费米能级位于导带底下方 $E_c - E_F = 0.25\\text{ eV}$。先检验近似条件：$(E_c - E_F)/(k_B T) = 0.25 / 0.02585 = 9.67 \\gg 3$，玻尔兹曼近似高度精确（$f(E_c) = 1/(1+e^{9.67}) = 6.31\\times 10^{-5}$）。由此得 $n_0 = 2.86\\times 10^{19} \\times e^{-9.67} = 2.86\\times 10^{19} \\times 6.31\\times 10^{-5} \\approx 1.80\\times 10^{15}\\text{ cm}^{-3}$。再由质量作用定律得空穴浓度 $p_0 = n_i^2 / n_0 = (1.0\\times 10^{10})^2 / (1.80\\times 10^{15}) \\approx 5.54\\times 10^4\\text{ cm}^{-3}$（若采用 $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$，则 $p_0 \\approx 5.16\\times 10^4\\text{ cm}^{-3}$）。",
-   "numbers": "300 K：$k_B T \\approx 25.85\\text{ meV}$；Si：$N_c \\approx 2.86\\times 10^{19}\\text{ cm}^{-3}$，$N_v \\approx 3.10\\times 10^{19}\\text{ cm}^{-3}$（传统教材亦常用 $2.8\\times 10^{19}$ 与 $1.04\\times 10^{19}$），$n_i \\approx 1.0\\times 10^{10}\\text{ cm}^{-3}$（现代精密值 $9.65\\times 10^9\\text{ cm}^{-3}$）；Ge：$n_i \\approx 2.0\\times 10^{13}\\text{ cm}^{-3}$；GaAs：$n_i \\approx 2.1\\times 10^6\\text{ cm}^{-3}$。",
+   "example": "Si 在 300 K 时取 $N_c=2.86\\times10^{19}\\text{ cm}^{-3}$、$N_v=3.10\\times10^{19}\\text{ cm}^{-3}$、$E_g=1.12\\text{ eV}$ 和 $k_BT=0.02585\\text{ eV}$。设 $E_c-E_F=0.25\\text{ eV}$，则 $(E_c-E_F)/(k_BT)=9.67$，满足非简并条件，得到 $n_0=N_ce^{-9.67}\\approx1.81\\times10^{15}\\text{ cm}^{-3}$。同组参数给出 $n_i=\\sqrt{N_cN_v}\\exp[-E_g/(2k_BT)]\\approx1.17\\times10^{10}\\text{ cm}^{-3}$，故 $p_0=n_i^2/n_0\\approx7.6\\times10^4\\text{ cm}^{-3}$。",
+   "numbers": "300 K 时 $k_BT=25.85\\text{ meV}$。Si 算例采用 $N_c=2.86\\times10^{19}$、$N_v=3.10\\times10^{19}\\text{ cm}^{-3}$（Green，高价带态密度估计）及 $E_g=1.12\\text{ eV}$，在同一玻尔兹曼模型中得到 $n_i\\approx1.17\\times10^{10}\\text{ cm}^{-3}$。旧教材常取 $N_v=1.04\\times10^{19}\\text{ cm}^{-3}$；搭配 $N_c=2.8\\times10^{19}\\text{ cm}^{-3}$ 和 $E_g=1.12\\text{ eV}$ 时得到 $n_i\\approx6.7\\times10^9\\text{ cm}^{-3}$。Altermatt 等独立重估得到 $9.65\\times10^9\\text{ cm}^{-3}$。联合计算请使用同一组 $N_c,N_v,E_g,n_i$。Ge 和 GaAs 的典型 $n_i$ 约为 $2.0\\times10^{13}$ 和 $2.1\\times10^6\\text{ cm}^{-3}$。",
    "history": "1926 年恩里科·费米（Enrico Fermi）与保罗·狄拉克（Paul Dirac）各自独立推导出费米子量子统计分布；阿诺德·索末菲（1928）将其用于金属电子气，艾伦·威尔逊（1931）进一步将其与半导体能带结合，首次定量预测了半导体载流子浓度随温度的指数规律。",
    "applications": "质量作用定律与载流子浓度对 $E_F$ 的指数敏感性，是计算 PN 结内建电势、二极管反向漏电流以及 MOSFET 阈值电压与亚阈值摆幅的核心定量工具。",
    "misconceptions": [
@@ -608,7 +628,7 @@ window.DevText.zh = {
     "取物理正根得 $n_0 = \\frac{N_D - N_A}{2} + \\sqrt{\\left(\\frac{N_D - N_A}{2}\\right)^2 + n_i^2}$；在常见外征极限 $N_D - N_A \\gg n_i$ 下化简为 $n_0 \\approx N_D - N_A$、$p_0 \\approx n_i^2/(N_D-N_A)$，代回玻尔兹曼公式即得 $E_F - E_i = k_B T \\ln[(N_D-N_A)/n_i]$。"
    ],
    "example": "某硅片在 $300\\text{ K}$（$n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$，$N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$，$k_B T = 0.02585\\text{ eV}$）下掺入磷施主 $N_D = 5.0\\times 10^{16}\\text{ cm}^{-3}$，同时存在硼受主补偿 $N_A = 1.0\\times 10^{16}\\text{ cm}^{-3}$。净掺杂 $N_D - N_A = 4.0\\times 10^{16}\\text{ cm}^{-3} \\gg n_i$，故多子电子 $n_0 \\approx 4.0\\times 10^{16}\\text{ cm}^{-3}$，少子空穴 $p_0 = n_i^2 / n_0 = (1.0\\times 10^{10})^2 / (4.0\\times 10^{16}) = 2.5\\times 10^3\\text{ cm}^{-3}$（按 $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$ 为 $2.33\\times 10^3\\text{ cm}^{-3}$），相差 13 个数量级！费米能级位置：$E_F - E_i = 0.02585\\times \\ln(4.0\\times 10^6) = 0.02585\\times 15.202 \\approx 0.393\\text{ eV}$；距导带底 $E_c - E_F = 0.02585\\times \\ln(2.86\\times 10^{19}/4.0\\times 10^{16}) = 0.02585\\times 6.572 \\approx 0.170\\text{ eV} \\approx 6.6 k_B T > 3k_B T$，验证了非简并假设自洽。",
-   "numbers": "硅原子密度 $5.0\\times 10^{22}\\text{ cm}^{-3}$；典型器件掺杂 $10^{14}\\text{–}10^{20}\\text{ cm}^{-3}$（每 $10^8$ 至 $10^3$ 个硅原子掺入 1 个杂质）；硅中浅杂质电离能：P $45\\text{ meV}$、As $54\\text{ meV}$、Sb $39\\text{ meV}$、B $45\\text{ meV}$；施主束缚电子玻尔半径约 $2\\text{–}3\\text{ nm}$。",
+   "numbers": "硅原子密度约为 $5.0\\times10^{22}\\text{ cm}^{-3}$。器件掺杂浓度可从 $10^{14}$ 到 $10^{20}\\text{ cm}^{-3}$，相当于每 $5\\times10^8$ 到 $500$ 个硅原子有一个杂质。Si 中浅杂质电离能约为 P 45 meV、As 54 meV、Sb 39 meV、B 45 meV，施主玻尔半径约 2–3 nm。",
    "history": "20 世纪 40 年代贝尔实验室的拉塞尔·奥尔（Russell Ohl）在铸造硅棒中意外发现天然 PN 结；随后戈登·蒂尔、摩根·斯帕克斯与威廉·肖克利（1948–1951）掌握了区熔提纯与可控掺杂技术，将半导体从不可重复的矿石检波器推进到可大规模制造的晶体管时代。",
    "applications": "掺杂分布构筑了所有现代微电子器件的骨架：PN 结耗尽区、MOSFET 沟道阈值调节、轻掺杂漏（LDD）以及重掺杂 $n^+/p^+$ 欧姆接触区，一颗先进 CMOS 芯片往往需要数十道跨越六个数量级的离子注入工艺。",
    "misconceptions": [
@@ -621,12 +641,12 @@ window.DevText.zh = {
      "q": "为什么磷在硅中的电离能仅约 $45\\text{ meV}$，远小于孤立氢原子的 $13.6\\text{ eV}$？",
      "options": [
       "磷原子本身比氢原子轻",
-      "硅的高介电常数（$\\varepsilon_r=11.7$）将库仑束缚能削弱约 $\\varepsilon_r^2\\approx 137$ 倍，加上较小的电子有效质量进一步降低了束缚能",
+      "硅将库仑势按 $1/\\varepsilon_r$ 屏蔽。在类氢模型中，束缚能正比于 $m^*/\\varepsilon_r^2$。",
       "磷原子位于晶格间隙而不参与成键",
       "硅晶格把电子直接推到导带以上"
      ],
      "answer": 1,
-     "explain": "按类氢模型 $\\Delta E_D = (m^*/m_0)(1/\\varepsilon_r^2)\\times 13.6\\text{ eV}$，介电屏蔽与小有效质量共同造就了数十 meV 的浅能级。"
+     "explain": "按类氢模型 $\\Delta E_D = (m^*/m_0)(1/\\varepsilon_r^2)\\times 13.6\\text{ eV}$，介电屏蔽与小有效质量共同造就了数十 meV 的浅能级。 实测约 45 meV 还包含各向异性和中心胞修正等效应。"
     },
     {
      "q": "一块在热平衡下均匀掺入 $N_D = 10^{17}\\text{ cm}^{-3}$ 磷原子的 n 型硅片，其内部净电荷密度是多少？",
@@ -738,8 +758,8 @@ window.DevText.zh = {
     "极低温时括号中第二项远大于 1，解得深冻析区规律 $n_0 \\approx \\sqrt{\\frac{N_c N_D}{g_D}}\\exp\\left(-\\frac{\\Delta E_D}{2k_B T}\\right)$；中温时第二项远小于 1，得到外征饱和平台 $n_0 \\approx N_D$。",
     "高温时恢复价带热激发项 $p_0 = n_i^2(T)/n_0$，回到 $n_0 = \\frac{N_D}{2} + \\sqrt{(N_D/2)^2 + n_i^2(T)}$；当 $n_i(T) \\gg N_D$ 时趋近本征区 $n_0 \\approx p_0 \\approx n_i(T)$。"
    ],
-   "example": "考虑掺磷 n 型硅（$N_D = 1.0\\times 10^{15}\\text{ cm}^{-3}$，$\\Delta E_D = 0.045\\text{ eV}$，$g_D = 2$，$N_c(300\\text{ K})=2.86\\times 10^{19}\\text{ cm}^{-3}$，$N_v(300\\text{ K})=3.10\\times 10^{19}\\text{ cm}^{-3}$）。(1) 低温 $T=40\\text{ K}$ 冻析区：$k_B T = 3.447\\text{ meV}$，$N_c(40\\text{ K}) = 2.86\\times 10^{19}\\times(40/300)^{3/2} = 1.39\\times 10^{18}\\text{ cm}^{-3}$，由深冻析公式得 $n_0 \\approx \\sqrt{\\frac{1.39\\times 10^{18}\\times 10^{15}}{2}}\\exp\\left(-\\frac{0.045}{2\\times 0.003447}\\right) = 2.64\\times 10^{16}\\times 1.46\\times 10^{-3} \\approx 3.86\\times 10^{13}\\text{ cm}^{-3}$，仅约 $3.9\\%$ 的施主电离！(2) 高温 $T=550\\text{ K}$（$277\\ ^\\circ\\text{C}$）：由 Varshni 公式 $E_g(550\\text{ K})=1.045\\text{ eV}$，$k_B T=0.0474\\text{ eV}$，$\\sqrt{N_c N_v}(550\\text{ K}) = 2.98\\times 10^{19}\\times(550/300)^{3/2} = 7.39\\times 10^{19}\\text{ cm}^{-3}$，算得 $n_i(550\\text{ K}) = 7.39\\times 10^{19}\\times e^{-11.03} \\approx 1.20\\times 10^{15}\\text{ cm}^{-3}$ 已超过 $N_D$！此时 $n_0 = (0.5 + \\sqrt{0.5^2+1.2^2})\\times 10^{15} = 1.80\\times 10^{15}\\text{ cm}^{-3}$，$p_0 = 0.80\\times 10^{15}\\text{ cm}^{-3}$，材料已步入本征区，掺杂控制基本失效。",
-   "numbers": "硅（$N_D = 10^{15}\\text{ cm}^{-3}$）：冻析区 $<100\\text{ K}$、外征平台约 $150\\text{–}450\\text{ K}$、本征转变 $T_i \\approx 543\\text{ K}$（$270\\ ^\\circ\\text{C}$）；$N_D = 10^{17}\\text{ cm}^{-3}$ 时 $T_i \\approx 750\\text{ K}$；4H-SiC（$E_g=3.26\\text{ eV}$）$T_i > 1200\\text{ K}$，但铝受主较深（$\\sim 190\\text{ meV}$），室温即存在明显不完全电离。",
+   "example": "考虑掺磷 n 型硅（$N_D = 1.0\\times 10^{15}\\text{ cm}^{-3}$，$\\Delta E_D = 0.045\\text{ eV}$，$g_D = 2$，$N_c(300\\text{ K})=2.86\\times 10^{19}\\text{ cm}^{-3}$，$N_v(300\\text{ K})=3.10\\times 10^{19}\\text{ cm}^{-3}$）。(1) 低温 $T=40\\text{ K}$ 冻析区：$k_B T = 3.447\\text{ meV}$，$N_c(40\\text{ K}) = 2.86\\times 10^{19}\\times(40/300)^{3/2} = 1.39\\times 10^{18}\\text{ cm}^{-3}$，由深冻析公式得 $n_0 \\approx \\sqrt{\\frac{1.39\\times 10^{18}\\times 10^{15}}{2}}\\exp\\left(-\\frac{0.045}{2\\times 0.003447}\\right) = 2.64\\times 10^{16}\\times 1.46\\times 10^{-3} \\approx 3.86\\times 10^{13}\\text{ cm}^{-3}$，仅约 $3.9\\%$ 的施主电离！(2) 高温 $T=550\\text{ K}$（$277\\ ^\\circ\\text{C}$）：由 Varshni 公式 $E_g(550\\text{ K})=1.045\\text{ eV}$，$k_B T=0.0474\\text{ eV}$，$\\sqrt{N_c N_v}(550\\text{ K}) = 2.98\\times 10^{19}\\times(550/300)^{3/2} = 7.39\\times 10^{19}\\text{ cm}^{-3}$，算得 $n_i(550\\text{ K}) = 7.39\\times 10^{19}\\times e^{-11.03} \\approx 1.20\\times 10^{15}\\text{ cm}^{-3}$ 已超过 $N_D$！此时 $n_0 = (0.5 + \\sqrt{0.5^2+1.2^2})\\times 10^{15} = 1.80\\times 10^{15}\\text{ cm}^{-3}$，$p_0 = 0.80\\times 10^{15}\\text{ cm}^{-3}$，材料已步入本征区，掺杂控制基本失效。 这里的高温计算采用较高的 $N_v$ 并按态密度和带隙直接算 $n_i$。实验采用独立锚定的 $n_i(T)$ 曲线，在 550 K 给出约 $1.04\\times10^{15}\\text{ cm}^{-3}$。",
+   "numbers": "以 $n_i(T_i)=N_D$ 定义本征过渡。实验的硅标定在 $N_D=10^{15}$ 和 $10^{17}\\text{ cm}^{-3}$ 时分别给出约 549 K 和 792 K。在 $N_D=10^{15}\\text{ cm}^{-3}$ 的 4H-SiC 模型中，过渡温度高于 1200 K；Al 受主较深（约 190 meV），室温仍可能部分电离。",
    "history": "1949–1954 年间，贝尔实验室的皮尔逊与巴丁（Pearson & Bardeen）以及莫林与迈塔（Morin & Maita）通过宽温区霍尔效应测量，系统绘制出硅和锗的三段式 $\\ln n_0$–$1/T$ 曲线，首次精确测定了浅杂质电离能并揭示了重掺杂杂质带合并现象。",
    "applications": "载流子温度依赖决定了商用硅芯片的工作温限（典型 $-55\\ ^\\circ\\text{C}$ 至 $+150\\ ^\\circ\\text{C}$），指导着量子计算用 $4\\text{ K}$ 低温 CMOS（Cryo-CMOS）的防冻析设计，也是汽车与航空高温功率电子转向 SiC/GaN 宽禁带半导体的核心驱动力。",
    "misconceptions": [
@@ -760,15 +780,15 @@ window.DevText.zh = {
      "explain": "外征区 $n_0 \\approx N_D$ 随掺杂抬高 100 倍，本征浓度 $n_i(T)$ 需在更高温度下才能追上并超越 $N_D$，因此高温工作上限显著提高。"
     },
     {
-     "q": "为什么轻掺杂硅 PN 二极管在超过约 $250\\text{–}300\\ ^\\circ\\text{C}$ 时会丧失单向导电（整流）能力？",
+     "q": "对两侧等浓度掺杂的硅 PN 结，当 $n_i(T)$ 接近或超过掺杂浓度时，为什么整流变差？",
      "options": [
       "硅在 $300\\ ^\\circ\\text{C}$ 时熔化",
-      "高温下热激发的 $n_i(T)$ 超越掺杂浓度，p 区和 n 区均趋于本征态（$n_0 \\approx p_0 \\approx n_i$），结势垒瓦解且漏电流剧增",
+      "热生载流子接近或超过掺杂贡献，内建势垒降低，反向漏电增大。",
       "掺杂磷原子在 $300\\ ^\\circ\\text{C}$ 瞬间蒸发",
       "电子有效质量变为无穷大"
      ],
      "answer": 1,
-     "explain": "进入本征区后 $E_F$ 回到禁带中央，p/n 两侧费米能级差与内建电势消失，器件退化为普通电阻并可能发生热失控。"
+     "explain": "当 $n_i$ 远大于掺杂时，两侧 $E_F$ 都趋向 $E_i$，因此内建势差趋于减小。过渡温度随掺杂浓度而变。"
     },
     {
      "q": "施主电离公式 $N_D^+ = N_D / [1 + g_D \\exp((E_F-E_D)/k_B T)]$ 中为何要引入简并因子 $g_D = 2$？",
@@ -794,8 +814,8 @@ window.DevText.zh = {
    "equations": [
     {
      "name": "低场漂移速度与迁移率",
-     "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=\\frac{q\\tau_c}{m^*}",
-     "meaning": "低电场欧姆区（硅中 $\\mathcal{E}\\ll 10^4\\text{ V/cm}$）载流子平均漂移速度与电场的线性关系，以及迁移率的微观表达式；假设恒定弛豫时间与标量电导有效质量。",
+     "tex": "v_{dn}=-\\mu_n\\mathcal{E},\\quad v_{dp}=\\mu_p\\mathcal{E},\\quad \\mu=10^4\\frac{q\\tau_c}{m^*}",
+     "meaning": "低电场欧姆区（硅中 $\\mathcal{E}\\ll 10^4\\text{ V/cm}$）载流子平均漂移速度与电场的线性关系，以及迁移率的微观表达式；假设恒定弛豫时间与标量电导有效质量。 系数将 SI 迁移率换算为平方厘米每伏秒。",
      "vars": [
       [
        "v_{dn}, v_{dp}",
@@ -821,6 +841,11 @@ window.DevText.zh = {
        "m^*",
        "电导有效质量",
        "kg"
+      ],
+      [
+       "q",
+       "元电荷",
+       "C"
       ]
      ]
     },
@@ -880,12 +905,12 @@ window.DevText.zh = {
     },
     {
      "name": "高场速度饱和模型",
-     "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+(\\mu_0\\mathcal{E}/v_{\\text{sat}})^\\beta\\right]^{1/\\beta}}",
+     "tex": "v_d(\\mathcal{E})=\\frac{\\mu_0\\mathcal{E}}{\\left[1+\\left|\\mu_0\\mathcal{E}/v_{\\text{sat}}\\right|^\\beta\\right]^{1/\\beta}}",
      "meaning": "Caughey-Thomas 经验公式，平滑连接低场线性区与高场饱和平台；$300\\text{ K}$ 硅中电子取 $\\beta\\approx 2$、空穴取 $\\beta\\approx 1$，$v_{\\text{sat}}\\approx 1\\times 10^7\\text{ cm/s}$。",
      "vars": [
       [
        "v_d",
-       "场相关漂移速度大小",
+       "沿电场方向定义的有符号漂移速度（电子实际漂移方向相反）",
        "cm/s"
       ],
       [
@@ -1192,7 +1217,7 @@ window.DevText.zh = {
    ],
    "quiz": [
     {
-     "q": "在硅的禁带中，哪一位置的缺陷陷阱能级 $E_t$ 是最高效的 SRH 复合与热产生中心？",
+     "q": "在反偏耗尽区，电子与空穴捕获截面和热速度相近时，哪种陷阱能级 $E_t$ 最有利于 SRH 产生？",
      "options": [
       "紧贴导带底 $E_c$",
       "紧贴价带顶 $E_v$",
@@ -1200,7 +1225,7 @@ window.DevText.zh = {
       "位于导带内部 $E_c$ 之上"
      ],
      "answer": 2,
-     "explain": "当 $E_t\\approx E_i$ 时，SRH 分母中的 $n_1+p_1$ 达到最小值 $2n_i$，陷阱对电子和空穴的俘获与发射最均衡，因此复合和耗尽区热产生效率最高。"
+     "explain": "在耗尽近似下，产生率在 $E_t-E_i=(k_BT/2)\\ln(\\tau_{n0}/\\tau_{p0})$ 时最大。两种俘获寿命相近时，最佳能级接近 $E_i$。"
     },
     {
      "q": "为何在 $N_D=10^{19}\\text{ cm}^{-3}$ 的重掺杂硅发射区中，俄歇复合会压倒 SRH 与辐射复合？",
@@ -1305,7 +1330,7 @@ window.DevText.zh = {
     "通解为 $\\Delta p(x)=A e^{-x/L_p}+B e^{+x/L_p}$；对半无限区施加边界条件 $\\Delta p(0)=\\Delta p_0$ 且 $\\Delta p(\\infty)=0$，得 $B=0$、$A=\\Delta p_0$，即 $\\Delta p(x)=\\Delta p(0)e^{-x/L_p}$，对应入口扩散电流 $J_p(0)=-q D_p\\left.\\frac{d\\Delta p}{dx}\\right|_{x=0}=\\frac{q D_p\\Delta p(0)}{L_p}$。"
    ],
    "example": "$300\\text{ K}$ 下 n 型硅掺杂 $N_D=1.0\\times 10^{16}\\text{ cm}^{-3}$，少子空穴迁移率 $\\mu_p=400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，少子寿命 $\\tau_p=10\\,\\mu\\text{s}$。在半无限长零电场硅条 $x=0$ 处维持稳态注入 $\\Delta p(0)=1.0\\times 10^{13}\\text{ cm}^{-3}$：第一步，校验低注入条件 $\\Delta p(0)=10^{13}\\ll N_D=10^{16}\\text{ cm}^{-3}$，成立；第二步，由爱因斯坦关系算得 $D_p=\\mu_p V_T=400\\times 0.02585=10.34\\text{ cm}^2/\\text{s}$；第三步，空穴扩散长度 $L_p=\\sqrt{D_p\\tau_p}=\\sqrt{10.34\\times 10^{-5}}=1.017\\times 10^{-2}\\text{ cm}\\approx 102\\,\\mu\\text{m}$；第四步，在 $x=102\\,\\mu\\text{m}$ 处 $\\Delta p=10^{13}\\times e^{-1}\\approx 3.68\\times 10^{12}\\text{ cm}^{-3}$；第五步，入口空穴扩散电流密度 $J_p(0)=q D_p\\Delta p(0)/L_p=(1.602\\times 10^{-19}\\times 10.34\\times 10^{13})/0.01017\\approx 1.63\\text{ mA/cm}^2$。",
-   "numbers": "器件级硅中少子扩散长度 $L_n,L_p$ 通常在 $10\\,\\mu\\text{m}$ 至数毫米之间（高纯光伏硅片可达 $0.5\\text{--}2\\text{ mm}$，远厚于 $150\\,\\mu\\text{m}$ 硅片）；重掺杂硅发射区因俄歇复合 $L$ 可短至 $<1\\,\\mu\\text{m}$；直接带隙 GaAs 因寿命仅纳秒级，$L$ 通常为数微米。",
+   "numbers": "器件级硅中少子扩散长度 $L_n,L_p$ 通常在 $10\\,\\mu\\text{m}$ 至数毫米之间（高纯光伏硅片可达 $0.5\\text{--}2\\text{ mm}$，远厚于 $150\\,\\mu\\text{m}$ 硅片）；重掺杂硅发射区因俄歇复合 $L$ 可短至 $<1\\,\\mu\\text{m}$；直接带隙 GaAs 因寿命仅纳秒级，$L$ 通常为数微米。 直接带隙 GaAs 器件的扩散长度常在 $1\\text{–}10\\,\\mu\\text{m}$ 的量级，具体值取决于掺杂与复合寿命。",
    "history": "1949 年肖克利求解少子连续性方程，首次推导出理想 p-n 结二极管电流方程与双极晶体管放大原理；同年至 1951 年，海恩斯与肖克利在锗条中完成了著名的海恩斯-肖克利实验，直接观测到少子脉冲同时漂移、扩散与复合的过程。",
    "applications": "扩散长度是 p-n 结反向饱和电流 $J_0$、双极晶体管基区输运系数（要求基区宽 $W_B\\ll L_B$）以及太阳电池量子效率（要求 $L$ 大于光吸收深度）的核心设计参数。",
    "misconceptions": [
@@ -1399,7 +1424,7 @@ window.DevText.zh = {
     },
     {
      "name": "准费米能级梯度驱动的总电流",
-     "tex": "J_n=\\mu_n n\\frac{dE_{Fn}}{dx},\\quad J_p=\\mu_p p\\frac{dE_{Fp}}{dx}",
+     "tex": "J_n=q\\mu_n n\\frac{d(E_{Fn}/q)}{dx},\\qquad J_p=q\\mu_p p\\frac{d(E_{Fp}/q)}{dx}",
      "meaning": "将漂移与扩散合二为一的电化学势输运方程；要求非简并爱因斯坦关系成立且温度均匀，可见准费米能级水平即意味着净电流为零。",
      "vars": [
       [
@@ -1408,9 +1433,24 @@ window.DevText.zh = {
        "A/cm²"
       ],
       [
-       "\\frac{dE_{Fn}}{dx}, \\frac{dE_{Fp}}{dx}",
-       "准费米能级空间梯度",
-       "eV/cm（换算为 J/cm）"
+       "\\frac{d(E_{Fn}/q)}{dx},\\ \\frac{d(E_{Fp}/q)}{dx}",
+       "准费米电势沿以 cm 计的坐标的梯度",
+       "V/cm"
+      ],
+      [
+       "q",
+       "元电荷",
+       "C"
+      ],
+      [
+       "\\mu_n,\\mu_p",
+       "电子、空穴迁移率",
+       "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+      ],
+      [
+       "n,p",
+       "载流子浓度",
+       "\\text{cm}^{-3}"
       ]
      ]
     }
@@ -1479,7 +1519,7 @@ window.DevText.zh = {
    "equations": [
     {
      "name": "洛伦兹力平衡方程",
-     "tex": "\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v}_d \\times \\mathbf{B}) = 0",
+     "tex": "\\mathbf F=q_c(\\mathbf E+\\mathbf v_d\\times\\mathbf B)=0",
      "meaning": "稳态下横向静电力与磁场洛伦兹力抵消，横向净电流为零；适用于单载流子、稳态开路边界与弱磁场近似（$\\mu B \\ll 1$）。",
      "vars": [
       [
@@ -1488,8 +1528,8 @@ window.DevText.zh = {
        "N"
       ],
       [
-       "q",
-       "载流子电荷量（空穴 $+q$，电子 $-q$）",
+       "q_c",
+       "有符号载流子电荷，电子为 $-q$，空穴为 $+q$",
        "C"
       ],
       [
@@ -1511,8 +1551,8 @@ window.DevText.zh = {
     },
     {
      "name": "霍尔电压",
-     "tex": "V_H = \\frac{R_H I_x B_z}{t}",
-     "meaning": "横向测得的霍尔电压与电流 $I_x$、磁场 $B_z$ 和霍尔系数 $R_H$ 成正比，与样品厚度 $t$ 成反比，且与宽度 $W$ 无关（忽略长宽比带来的接触短接几何效应）。",
+     "tex": "V_H=10^{-4}\\frac{R_H I_x B_z}{t}",
+     "meaning": "横向测得的霍尔电压与电流 $I_x$、磁场 $B_z$ 和霍尔系数 $R_H$ 成正比，与样品厚度 $t$ 成反比，且与宽度 $W$ 无关（忽略长宽比带来的接触短接几何效应）。 采用表中的厘米单位时，系数对应体积和厚度的 SI 换算。",
      "vars": [
       [
        "V_H",
@@ -1570,8 +1610,8 @@ window.DevText.zh = {
     },
     {
      "name": "双载流子霍尔系数",
-     "tex": "R_H = \\frac{r_H (p \\mu_p^2 - n \\mu_n^2)}{q (p \\mu_p + n \\mu_n)^2}",
-     "meaning": "当电子和空穴浓度可比（如本征半导体或高温区）时适用；迁移率以平方加权，因此在硅（$\\mu_n > \\mu_p$）的本征区 $R_H$ 为负值。假设电子与空穴散射因子相同且处于弱磁场区。",
+     "tex": "R_H=\\frac{r_p p\\mu_p^2-r_n n\\mu_n^2}{q(p\\mu_p+n\\mu_n)^2}",
+     "meaning": "电子和空穴都导电时采用此弱场式。迁移率以平方加权，硅中较高的电子迁移率常使本征样品呈负霍尔系数。",
      "vars": [
       [
        "n, p",
@@ -1584,9 +1624,9 @@ window.DevText.zh = {
        "cm²/(V·s)"
       ],
       [
-       "r_H",
-       "霍尔散射因子",
-       "无量纲"
+       "r_n,r_p",
+       "电子、空穴霍尔散射因子",
+       "1"
       ],
       [
        "q",
@@ -1778,7 +1818,7 @@ window.DevText.zh = {
     },
     {
      "name": "间接带隙吸收系数",
-     "tex": "\\alpha_{\\text{ind}}(h\\nu) = C \\left[ \\frac{(h\\nu - E_g + E_p)^2}{\\exp(E_p / k_B T) - 1} + \\frac{(h\\nu - E_g - E_p)^2}{1 - \\exp(-E_p / k_B T)} \\right]",
+     "tex": "\\alpha_{\\text{ind}}(h\\nu)=C\\left[\\frac{\\max(0,h\\nu-E_g+E_p)^2}{e^{E_p/(k_BT)}-1}+\\frac{\\max(0,h\\nu-E_g-E_p)^2}{1-e^{-E_p/(k_BT)}}\\right]",
      "meaning": "第一项为吸收声子通道（仅在 $h\\nu \\ge E_g - E_p$ 时生效，低温趋零），第二项为发射声子通道（仅在 $h\\nu \\ge E_g + E_p$ 时生效）；抛物线能带二阶微扰近似下呈平方律缓慢上升。",
      "vars": [
       [
@@ -1811,7 +1851,7 @@ window.DevText.zh = {
     "在间接带隙半导体中，导带底位于 $\\mathbf{k}_0 \\neq 0$，一阶垂直跃迁在带边被禁止。电子必须通过中间虚态完成二阶微扰跃迁：吸收一个光子同时吸收或发射一个波矢 $\\mathbf{q}_p \\approx \\pm\\mathbf{k}_0$ 的声子。",
     "由于声子可以提供任意所需的 $\\Delta\\mathbf{k}$，价带任意能量 $E_i$ 都可跃迁到导带任意满足能量守恒的 $E_f$；对初态与末态三维态密度（各为平方根分布）作卷积积分，得到吸收系数按能量余量的平方 $(h\\nu - E_g \\pm E_p)^2$ 增长，并分别乘以声子数因子 $N_p$ 与 $N_p + 1$。"
    ],
-   "example": "在 $300\\text{ K}$ 下对比间接带隙硅（$E_g = 1.12\\text{ eV}$，$a = 0.543\\text{ nm}$，$n_r \\approx 3.5$，导带底 $k_0 \\approx 0.85\\times 2\\pi/a$）与直接带隙砷化镓（$E_g = 1.42\\text{ eV}$）：① 动量对比：硅带边光子的真空波长 $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$，硅内光子波矢 $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$；而导带底偏离 $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$。两者之比 $k_0 / k_{\\text{ph}} \\approx 500$，光子仅能提供所需动量的 $0.2\\%$，必须借助声子。② 吸收厚度对比：对波长 $\\lambda_0 = 800\\text{ nm}$（$h\\nu = 1.55\\text{ eV}$，均高于两者带隙）的近红外光，GaAs 吸收系数约 $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$，吸收 $90\\%$ 入射光（$1 - e^{-\\alpha d} = 0.90$）仅需厚度 $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$；而硅在 $800\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$，需 $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$（厚 16 倍以上），在更靠近带边的 $1000\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$，甚至需要 $360\\ \\mu\\text{m}$。",
+   "example": "在 $300\\text{ K}$ 下对比间接带隙硅（$E_g = 1.12\\text{ eV}$，$a = 0.543\\text{ nm}$，$n_r \\approx 3.5$，导带底 $k_0 \\approx 0.85\\times 2\\pi/a$）与直接带隙砷化镓（$E_g = 1.42\\text{ eV}$）：① 动量对比：硅带边光子的真空波长 $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$，硅内光子波矢 $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$；而导带底偏离 $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$。两者之比 $k_0 / k_{\\text{ph}} \\approx 500$，光子仅能提供所需动量的 $0.2\\%$，必须借助声子。② 吸收厚度对比：对波长 $\\lambda_0 = 800\\text{ nm}$（$h\\nu = 1.55\\text{ eV}$，均高于两者带隙）的近红外光，GaAs 吸收系数约 $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$，吸收 $90\\%$ 进入材料的光（$1 - e^{-\\alpha d} = 0.90$）仅需厚度 $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$；而硅在 $800\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$，需 $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$（厚 16 倍以上），在更靠近带边的 $1000\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$，甚至需要 $360\\ \\mu\\text{m}$。 上述吸收比例以进入材料的光为分母，为单程估计。硅的吸收系数取自 Green（2008）的 300 K 数据表。",
    "numbers": "$300\\text{ K}$ 典型带隙：直接带隙 GaAs $1.42\\text{ eV}$、InP $1.34\\text{ eV}$、GaN $3.4\\text{ eV}$；间接带隙 Si $1.12\\text{ eV}$（直接跃迁阈在 $\\Gamma$ 点约 $3.4\\text{ eV}$）、Ge $0.66\\text{ eV}$、4H-SiC $3.26\\text{ eV}$。辐射复合系数 $B_{\\text{rad}}$：GaAs 约 $10^{-10}\\text{ cm}^3/\\text{s}$，Si 仅约 $10^{-14}\\text{–}10^{-15}\\text{ cm}^3/\\text{s}$。",
    "history": "1954–1956 年间，巴丁（J. Bardeen）、布拉特（F. J. Blatt）与霍尔（L. H. Hall）建立了声子辅助间接光跃迁理论，麦克法兰（G. G. Macfarlane）与罗伯茨（V. Roberts）则在 1955 年通过锗和硅的低温吸收谱实验清晰观测到声子吸收与发射双台阶结构。这一发现从根本上解释了为何硅难以做成高效发光器件，直接推动了以 GaAs、GaN 等 III-V 族直接带隙化合物为核心的光电子产业。",
    "applications": "LED、半导体激光器与高速光通信发射端必须依赖直接带隙材料（GaAs、InP、InGaN 等）以实现高内量子效率；间接带隙硅虽不适合发光，但凭借极弱的辐射复合获得微秒至毫秒级少数载流子寿命，反而成就了晶体硅太阳电池（约 $150\\text{–}200\\ \\mu\\text{m}$ 吸收层）与双极/功率电子器件的主导地位。",
@@ -1889,12 +1929,17 @@ window.DevText.zh = {
       [
        "U(x)",
        "势能剖面",
-       "J 或 eV"
+       "J"
       ],
       [
        "E",
        "入射电子能量",
-       "J 或 eV"
+       "J"
+      ],
+      [
+       "x",
+       "沿势垒的坐标",
+       "m"
       ]
      ]
     },
@@ -1928,49 +1973,64 @@ window.DevText.zh = {
       [
        "d",
        "矩形势垒物理厚度",
-       "m 或 nm"
+       "m"
       ],
       [
        "\\kappa",
        "禁区内波函数衰减常数",
-       "m⁻¹ 或 nm⁻¹"
+       "\\text{m}^{-1}"
       ],
       [
        "\\Phi_B",
        "势垒高度 $U_0 - E$",
-       "eV"
+       "J"
       ],
       [
        "U_0",
        "势垒总势能高度",
-       "eV"
+       "J"
+      ],
+      [
+       "E",
+       "入射电子能量",
+       "J"
       ]
      ]
     },
     {
      "name": "福勒-诺德海姆（FN）隧穿电流密度",
      "tex": "J_{\\text{FN}} = A \\mathcal{E}^2 \\exp\\!\\left( -\\frac{B}{\\mathcal{E}} \\right), \\qquad B = \\frac{4 \\sqrt{2 m^*} \\Phi_B^{3/2}}{3 q \\hbar}",
-     "meaning": "高电场三角形势垒（$q V_{\\text{ox}} > \\Phi_B$）下的隧穿电流公式，实验上作 $\\ln(J/\\mathcal{E}^2)$ 对 $1/\\mathcal{E}$ 的直线即可拟合势垒高度；假设零温费米分布且忽略镜像力势垒降低。",
+     "meaning": "高电场三角形势垒（$q V_{\\text{ox}} > \\Phi_B$）下的隧穿电流公式，实验上作 $\\ln(J/\\mathcal{E}^2)$ 对 $1/\\mathcal{E}$ 的直线即可拟合势垒高度；假设零温费米分布且忽略镜像力势垒降低。 将 SI 电流密度乘以 $10^{-4}$ 可换算成 $\\text{A/cm}^2$。",
      "vars": [
       [
        "J_{\\text{FN}}",
        "FN 隧穿电流密度",
-       "A/cm²"
+       "\\text{A/m}^2"
       ],
       [
        "\\mathcal{E}",
        "势垒（氧化层）内部电场强度",
-       "V/cm 或 MV/cm"
+       "V/m"
       ],
       [
        "A, B",
        "FN 系数（与 $m^*$ 和 $\\Phi_B$ 相关）",
-       "A/V², V/cm"
+       "\\text{A/V}^2,\\ \\text{V/m}"
       ],
       [
        "\\Phi_B",
        "发射界面势垒高度",
-       "eV"
+       "J"
+      ],
+      [
+       "q",
+       "元电荷",
+       "C"
+      ],
+      [
+       "m^*,\\ \\hbar",
+       "隧穿质量和约化普朗克常量",
+       "\\text{kg},\\ \\text{J}\\cdot\\text{s}"
       ]
      ]
     }
@@ -1984,7 +2044,7 @@ window.DevText.zh = {
     "再结合入射到界面的电子供给函数在能量上积分，即可得到完整的福勒-诺德海姆电流公式 $J_{\\text{FN}} = A\\mathcal{E}^2\\exp(-B/\\mathcal{E})$。"
    ],
    "example": "估算低偏压下硅沟道电子通过超薄 $\\text{SiO}_2$ 栅氧发生直接隧穿的透射率变化：取 $\\text{Si/SiO}_2$ 导带势垒 $\\Phi_B = 3.1\\text{ eV} = 4.97\\times 10^{-19}\\text{ J}$，氧化层隧穿有效质量 $m^* = 0.50\\,m_0 = 4.55\\times 10^{-31}\\text{ kg}$，$\\hbar = 1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$。① 先求衰减常数：$\\kappa = \\frac{\\sqrt{2 m^* \\Phi_B}}{\\hbar} = \\frac{\\sqrt{2(4.55\\times 10^{-31}\\text{ kg})(4.97\\times 10^{-19}\\text{ J})}}{1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}} = \\frac{6.73\\times 10^{-25}}{1.055\\times 10^{-34}} \\approx 6.38\\times 10^9\\text{ m}^{-1} = 6.38\\text{ nm}^{-1}$，故 $2\\kappa \\approx 12.76\\text{ nm}^{-1}$。② 采用 WKB 指数近似 $T \\approx e^{-2\\kappa d}$：当 $d_1 = 2.0\\text{ nm}$ 时，$T_1 \\approx e^{-12.76\\times 2.0} = e^{-25.51} \\approx 8.3\\times 10^{-12}$；当氧化层减半至 $d_2 = 1.0\\text{ nm}$ 时，$T_2 \\approx e^{-12.76\\times 1.0} = e^{-12.76} \\approx 2.9\\times 10^{-6}$。③ 比值 $T_2 / T_1 = e^{12.76} \\approx 3.5\\times 10^5$！仅将栅氧减薄 $1.0\\text{ nm}$，隧穿概率就猛增逾 35 万倍（每减薄 $0.18\\text{ nm}$ 即增大约 10 倍），这正是先进 CMOS 在 $45\\text{ nm}$ 节点不得不以高 $k$ 介质 $\\text{HfO}_2$ 替代超薄 $\\text{SiO}_2$ 的物理根源。",
-   "numbers": "$\\text{Si/SiO}_2$ 势垒高度 $\\Phi_B \\approx 3.1\\text{ eV}$，衰减常数 $\\kappa \\approx 6.4\\text{ nm}^{-1}$；当 $t_{\\text{ox}} < 1.5\\text{ nm}$ 时直接隧穿栅漏电可超过 $1\\text{–}100\\text{ A/cm}^2$；NAND 闪存 FN 隧穿通常工作在氧化层电场 $\\mathcal{E} \\approx 8\\text{–}12\\text{ MV/cm}$、氧化层厚约 $7\\text{–}9\\text{ nm}$。",
+   "numbers": "Si/$\\text{SiO}_2$ 的电子注入势垒约 3.1 eV；若取氧化层隧穿质量 $0.5m_0$，低偏压下的 $\\kappa$ 约为 $6.4\\text{ nm}^{-1}$。厚度决定透射的指数变化，电流密度还取决于氧化层压降、堆栈和载流子供给。NAND 的 FN 编程示例可用 7–9 nm 隧穿氧化层和 8–12 MV/cm 的电场。",
    "history": "1928 年，伽莫夫（G. Gamow）及格尼-康登（R. W. Gurney & E. U. Condon）用量子隧穿解释了原子核 $\\alpha$ 衰变，同年福勒（R. H. Fowler）和诺德海姆（L. Nordheim）解释了金属的冷场致电子发射。此后齐纳（C. Zener，1934）提出固体带间隧穿理论，江崎玲于奈（Leo Esaki，1957，1973 年诺贝尔奖）则在重掺杂锗 pn 结中做出具有负阻特性的隧穿二极管，将隧穿效应正式带入半导体器件工程。",
    "applications": "在数字集成电路中，工程师通过高 $k$ 金属栅（HKMG）增厚物理介质层来抑制栅氧直接隧穿漏电；同时，隧穿效应被主动用于 NAND 闪存浮栅/电荷俘获单元的编程擦除（FN 隧穿）、齐纳稳压二极管（带间隧穿）、金属-重掺杂半导体欧姆接触以及自旋电子磁隧道结（MTJ / MRAM）。",
    "misconceptions": [
@@ -2314,7 +2374,7 @@ window.DevText.zh = {
     "同理求得注入 P 区的电子扩散电流密度 $J_n(-x_p) = \\frac{q D_n n_{p0}}{L_n}(e^{V_a/V_T} - 1)$。",
     "因假设耗尽区内无产生与复合，$J_p$ 和 $J_n$ 穿过耗尽区时守恒，总电流 $I = A[J_p(x_n) + J_n(-x_p)] = I_S (e^{V_a/V_T} - 1)$，代回 $p_{n0} = n_i^2/N_D$ 与 $n_{p0} = n_i^2/N_A$ 即得 $I_S$ 表达式。"
    ],
-   "example": "计算 $300\\text{ K}$ 下长基区硅 $p^+n$ 二极管的 $I_S$ 与正向电流：面积 $A = 10^{-4}\\text{ cm}^2$，$N_A = 10^{18}\\text{ cm}^{-3} \\gg N_D = 10^{16}\\text{ cm}^{-3}$，$n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$，N 区空穴 $D_p = 12\\text{ cm}^2/\\text{s}$、$\\tau_p = 1.0\\ \\mu\\text{s}$，$V_T = 0.02585\\text{ V}$。第一步求扩散长度：$L_p = \\sqrt{12 \\times 10^{-6}} = 3.46\\times 10^{-3}\\text{ cm} = 34.6\\ \\mu\\text{m}$。第二步因 $N_A \\gg N_D$，空穴项占主导（$>97\\%$），得 $I_S \\approx q A n_i^2 \\frac{D_p}{L_p N_D} = (1.602\\times 10^{-19})(10^{-4})(10^{20}) \\frac{12}{3.464\\times 10^{-3}\\times 10^{16}} = 5.55\\times 10^{-16}\\text{ A} = 0.555\\text{ fA}$。第三步在 $V_a = 0.60\\text{ V}$ 下，$e^{V_a/V_T} = e^{0.60/0.02585} = e^{23.211} = 1.203\\times 10^{10}$，故 $I = 5.55\\times 10^{-16} \\times 1.203\\times 10^{10} = 6.68\\ \\mu\\text{A}$（此时边界少子 $p_n(x_n) = 1.20\\times 10^{14}\\text{ cm}^{-3} \\ll N_D$，满足小注入）。若正向偏压提高 $60\\text{ mV}$ 至 $0.66\\text{ V}$，电流跃升至 $68.0\\ \\mu\\text{A}$，正好放大约 10 倍；而在 $-5\\text{ V}$ 反偏下，理想方程预测 $I \\approx -0.555\\text{ fA}$（实际硅器件因耗尽区产生电流会远大于此值）。",
+   "example": "取 300 K 的长基区 Si $p^+n$ 二极管，$A=10^{-4}\\text{ cm}^2$，$N_A=10^{18}\\text{ cm}^{-3}$，$N_D=10^{16}\\text{ cm}^{-3}$，$n_i=10^{10}\\text{ cm}^{-3}$，$D_p=12\\text{ cm}^2/\\text{s}$，$\\tau_p=1.0\\,\\mu\\text{s}$。得到 $L_p=\\sqrt{D_p\\tau_p}=34.6\\,\\mu\\text{m}$。在单边注入近似 $D_n/(L_nN_A)\\ll D_p/(L_pN_D)$ 下，$I_S\\approx qAn_i^2D_p/(L_pN_D)=0.555\\text{ fA}$。例如取 $D_n=35\\text{ cm}^2/\\text{s}$、$\\tau_n=1\\,\\mu\\text{s}$，空穴项约占总电流 98.3%。用单边结果，在 $V_a=0.60\\text{ V}$ 时 $I\\approx6.68\\,\\mu\\text{A}$，结边缘空穴浓度约 $1.20\\times10^{14}\\text{ cm}^{-3}$。升至 0.66 V 的理想 Shockley 外推为约 $68.0\\,\\mu\\text{A}$；此时结边缘空穴浓度约 $1.22\\times10^{15}\\text{ cm}^{-3}$，已达 $N_D$ 的 12%，接近低注入近似的边界。理想模型在反偏 5 V 时给出 $-0.555\\text{ fA}$，实际器件还存在耗尽区产生等漏电。",
    "numbers": "室温硅二极管：理想 $I_S \\sim 10^{-16}\\text{–}10^{-12}\\text{ A}$；典型导通压降 $V_F \\approx 0.6\\text{–}0.75\\text{ V}$；理想亚斜率 $2.303 V_T \\approx 59.5\\text{ mV/dec}$；定电流温度系数 $\\approx -2\\text{ mV/K}$。",
    "history": "1949 年 William Shockley 将玻尔兹曼边界条件与少数载流子扩散连续性方程相结合，首次推导出理想二极管方程。该模型不仅定量解释了半导体单向整流，还直接孕育了双极结型晶体管（BJT）的放大理论，是半导体器件物理最核心的里程碑之一。",
    "applications": "用于电源整流、信号检波、钳位与 ESD 保护电路，同时利用 $V_F(T)$ 的高线性负温度系数可制作集成温度传感器与带隙基准源（Bandgap Reference）。",
@@ -2347,7 +2407,7 @@ window.DevText.zh = {
      "explain": "$p^+n$ 结中 $I_S \\approx q A n_i^2 D_p / (L_p N_D)$，反比于轻掺杂侧浓度 $N_D$；$N_D$ 增大 10 倍会使 N 区平衡空穴浓度 $p_{n0} = n_i^2/N_D$ 降至 1/10，故 $I_S$ 降至 1/10。"
     },
     {
-     "q": "保持正向电流 $I_F$ 恒定，将硅二极管从 $300\\text{ K}$ 升温至 $350\\text{ K}$，其正向压降 $V_F$ 会怎样变化？",
+     "q": "某硅二极管在给定正向电流 $I_F$ 下，300–350 K 的正向电压温度系数约为 $-2\\text{ mV/K}$。升温 50 K 后，$V_F$ 怎样变化？",
      "options": [
       "升高约 100 mV",
       "降低约 100 mV",
@@ -2355,7 +2415,7 @@ window.DevText.zh = {
       "先降低后升高"
      ],
      "answer": 1,
-     "explain": "温度升高使 $I_S \\propto n_i^2$ 呈指数剧增，为维持电流恒定，正向压降 $V_F$ 必须下降，典型温度系数约为 $-2\\text{ mV/K}$，升温 $50\\text{ K}$ 约下降 $100\\text{ mV}$。"
+     "explain": "用给定温度系数乘以 50 K，正向电压约降低 100 mV。系数随工作电流和器件结构而变。"
     }
    ]
   },
@@ -2440,7 +2500,7 @@ window.DevText.zh = {
       ],
       [
        "\\tau_g",
-       "有效产生寿命（中带陷阱时约为 $2\\tau_0$）",
+       "中间能级陷阱的有效产生寿命 $\\tau_g=\\tau_{n0}+\\tau_{p0}$，两俘获寿命相同时等于 $2\\tau_0$",
        "s"
       ]
      ]
@@ -2476,7 +2536,7 @@ window.DevText.zh = {
     "在反偏（$V_a \\ll -V_T$）下，耗尽区内载流子被强电场抽空（$n, p \\ll n_i$），SRH 公式退化为均匀产生率 $U \\approx -\\frac{n_i}{2\\tau_0} = -\\frac{n_i}{\\tau_g}$，积分即得 $I_{\\text{gen}} = \\frac{q A n_i W(V_R)}{\\tau_g}$。",
     "在极高正偏下，将 $n_n \\approx p_n$ 代入 $p n = n_i^2 e^{V_a/V_T}$ 得 $p_n \\approx n_i e^{V_a/(2V_T)}$；再计入中性区与接触的欧姆压降 $V_j = V_a - I R_s$，即可完整串联四个工作区。"
    ],
-   "example": "某 $300\\text{ K}$ 硅二极管参数为：理想扩散饱和电流 $I_S = 1.0\\times 10^{-15}\\text{ A}$，耗尽区复合前置项 $I_{R0} = \\frac{q A n_i W}{2\\tau_0} = 1.0\\times 10^{-10}\\text{ A}$，串联电阻 $R_s = 10\\ \\Omega$，$V_T = 0.02585\\text{ V}$。在低正偏 $V_a = 0.30\\text{ V}$ 时，$I_{\\text{diff}} = 10^{-15} e^{11.605} = 0.11\\text{ nA}$，而 $I_{\\text{rec}} = 10^{-10} e^{5.803} = 33.1\\text{ nA}$，复合电流是扩散电流的 300 倍，实测 $n \\approx 2$。两项相等的拐点电压为 $V_c = 2 V_T \\ln(I_{R0}/I_S) = 2\\times 0.02585 \\times \\ln(10^5) = 0.595\\text{ V}$；到 $V_a = 0.70\\text{ V}$ 时，$I_{\\text{diff}} = 0.576\\text{ mA}$ 已达 $I_{\\text{rec}} = 0.076\\text{ mA}$ 的 7.6 倍，曲线进入 $n \\approx 1$ 理想段（此时 $I R_s \\approx 6\\text{ mV}$ 可忽略）。但当正向电流升至 $I = 50\\text{ mA}$ 时，仅 $R_s$ 上的压降就高达 $I R_s = 0.050\\times 10 = 0.50\\text{ V}$，端电压需达到 $V_a \\approx 0.815 + 0.50 = 1.32\\text{ V}$，近四成外压消耗在串联电阻上，使 $\\ln I\\text{–}V$ 曲线明显下弯。",
+   "example": "取 300 K 的 Si 二极管，$I_S=10^{-15}\\text{ A}$、$I_{R0}=qAn_iW/(2\\tau_0)=10^{-10}\\text{ A}$、$R_s=10\\,\\Omega$、$V_T=0.02585\\text{ V}$。设内部结电压为 $V_j$，端电压为 $V_a=V_j+IR_s$。在 $V_j=0.30\\text{ V}$ 时，扩散和复合电流分别约为 0.11 nA 和 33.1 nA，复合电流占优。两项在 $V_j=2V_T\\ln(I_{R0}/I_S)\\approx0.595\\text{ V}$ 相等。当 $V_j=0.70\\text{ V}$ 时，两项分别约为 0.576 mA 和 0.076 mA，故端电压约为 0.707 V。若端电压固定为 0.70 V，需自洽计入串联压降，得到约 0.539 mA。在 50 mA 时串联压降达 0.50 V，端电压约为 1.32 V。",
    "numbers": "室温硅二极管：低正偏 $n \\approx 1.8\\text{–}2.0$，中段 $n \\approx 1.0\\text{–}1.2$；反偏产生漏电通常比理想 $I_S$ 高 $10^3\\text{–}10^6$ 倍（nA 级对比 fA 级）；典型信号二极管 $R_s \\sim 1\\text{–}20\\ \\Omega$，功率二极管 $R_s \\sim 0.01\\text{–}0.1\\ \\Omega$。",
    "history": "1957 年萨支唐（C. T. Sah）、Robert Noyce 与 William Shockley 在《IRE 会刊》发表论文，将 1952 年提出的 SRH 陷阱复合统计引入 PN 结空间电荷区，成功解释了硅二极管长期令人困惑的 $n \\approx 2$ 斜率与远高于理论的反向漏电流；同期 Webster（1954）与 Fletcher（1957）则完善了大注入物理分析。",
    "applications": "在太阳能电池、LED 与光电探测器中，降低耗尽区陷阱密度（抑制 $n=2$ 复合与暗电流）并减小串联电阻 $R_s$ 是提升填充因子、内量子效率与灵敏度的核心工艺目标。",
@@ -2588,7 +2648,7 @@ window.DevText.zh = {
     {
      "name": "长基区低频扩散电容（$p^+n$）",
      "tex": "C_d = \\frac{g_d \\tau_p}{2} = \\frac{\\tau_p I_F}{2 V_T}",
-     "meaning": "正偏下由少子存储调制产生的小信号电容；适用于长基区（$W_n \\gg L_p$）、小注入与低频（$\\omega\\tau_p \\ll 1$）。系数 $1/2$ 源于小信号交流扩散解的相移效应（并非简单准静态 $dQ_p/dV$）。",
+     "meaning": "正偏下由少子存储调制产生的小信号电容；适用于长基区（$W_n \\gg L_p$）、小注入与低频（$\\omega\\tau_p \\ll 1$）。系数 $1/2$ 源于小信号交流扩散解的相移效应（并非简单准静态 $dQ_p/dV$）。 若使用电流密度 $J$，相同模型给出单位面积电容 $C_d/A=(\\tau_p/2)dJ/dV$。",
      "vars": [
       [
        "C_d",
@@ -2649,7 +2709,7 @@ window.DevText.zh = {
     "由此算得边界小信号电流 $\\tilde{I} = q A \\frac{D_p}{L_p^*} \\tilde{p}(0) = g_d \\sqrt{1 + j\\omega\\tau_p}\\,\\tilde{v}$，即扩散导纳 $Y_d(\\omega) = g_d\\sqrt{1 + j\\omega\\tau_p}$。",
     "在低频条件 $\\omega\\tau_p \\ll 1$ 下作一阶泰勒展开 $\\sqrt{1 + j\\omega\\tau_p} \\approx 1 + j\\frac{\\omega\\tau_p}{2}$，对比 $Y_d = g_d + j\\omega C_d$ 即得 $C_d = \\frac{g_d \\tau_p}{2} = \\frac{\\tau_p I_F}{2 V_T}$。"
    ],
-   "example": "某 $300\\text{ K}$ 单边突变硅 $p^+n$ 二极管：$A = 10^{-4}\\text{ cm}^2$，$N_A = 10^{18}\\text{ cm}^{-3}$，$N_D = 10^{16}\\text{ cm}^{-3}$，$n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$，$\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$，$\\tau_p = 100\\text{ ns}$。第一步求 $V_{bi} = 0.02585\\ln(10^{34}/10^{20}) = 0.833\\text{ V}$。第二步算零偏势垒电容：$C_{j0} = A\\sqrt{\\frac{q\\varepsilon_s N_D}{2 V_{bi}}} = 10^{-4}\\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{16}}{2\\times 0.833}} = 10^{-4}\\times 3.156\\times 10^{-8} = 3.16\\text{ pF}$。第三步在反偏 $V_R = 5\\text{ V}$ 下：$C_j(-5\\text{ V}) = \\frac{3.16}{\\sqrt{1 + 5/0.833}} = \\frac{3.16}{2.646} = 1.19\\text{ pF}$，此时 $1/C_j^2$ 斜率为 $(1/1.194^2 - 1/3.156^2)/5 = 0.120\\text{ pF}^{-2}\\text{V}^{-1}$，反算即可精准验证 $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$。第四步对比正偏 $I_F = 1.0\\text{ mA}$ 下的低频扩散电容：$C_d = \\frac{\\tau_p I_F}{2 V_T} = \\frac{10^{-7}\\times 10^{-3}}{2\\times 0.02585} = 1.93\\text{ nF} = 1934\\text{ pF}$，比同偏压下约 $6.7\\text{ pF}$ 的 $C_j$ 高出近 300 倍！",
+   "example": "某 $300\\text{ K}$ 单边突变硅 $p^+n$ 二极管：$A = 10^{-4}\\text{ cm}^2$，$N_A = 10^{18}\\text{ cm}^{-3}$，$N_D = 10^{16}\\text{ cm}^{-3}$，$n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$，$\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$，$\\tau_p = 100\\text{ ns}$。第一步求 $V_{bi} = 0.02585\\ln(10^{34}/10^{20}) = 0.833\\text{ V}$。第二步算零偏势垒电容：$C_{j0} = A\\sqrt{\\frac{q\\varepsilon_s N_D}{2 V_{bi}}} = 10^{-4}\\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{16}}{2\\times 0.833}} = 10^{-4}\\times 3.156\\times 10^{-8} = 3.16\\text{ pF}$。第三步在反偏 $V_R = 5\\text{ V}$ 下：$C_j(-5\\text{ V}) = \\frac{3.16}{\\sqrt{1 + 5/0.833}} = \\frac{3.16}{2.646} = 1.19\\text{ pF}$，此时 $1/C_j^2$ 斜率为 $(1/1.194^2 - 1/3.156^2)/5 = 0.120\\text{ pF}^{-2}\\text{V}^{-1}$，反算即可精准验证 $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$。第四步对比正偏 $I_F = 1.0\\text{ mA}$ 下的低频扩散电容：$C_d = \\frac{\\tau_p I_F}{2 V_T} = \\frac{10^{-7}\\times 10^{-3}}{2\\times 0.02585} = 1.93\\text{ nF} = 1934\\text{ pF}$，比同偏压下约 $6.7\\text{ pF}$ 的 $C_j$ 高出近 300 倍！ 这里另给工作点的端电压 $V_a\\approx0.647\\text{ V}$，代入耗尽电容式可得 6.7 pF。仅给出 $I_F$ 时，还需要该二极管的正向 $I$–$V$ 关系才能确定 $C_j$。",
    "numbers": "典型小信号硅二极管：反偏 $C_j \\sim 0.5\\text{–}20\\text{ pF}$（单位面积约 $10\\text{–}100\\text{ nF/cm}^2$）；毫安正偏下 $C_d \\sim 0.1\\text{–}10\\text{ nF}$，可比 $C_j$ 高 $10^2\\text{–}10^3$ 倍。",
    "history": "1949 年 William Shockley 在提出 PN 结理论时就同时定义了过渡电容（势垒电容）与扩散电容，并导出了频率相关的复导纳公式。20 世纪 50 年代初至 60 年代，Giacoletto、Hilibrand 与 Gold 等人将 $C\\text{–}V$ 曲线发展为非破坏性掺杂剖面表征标准，同时也催生了射频变容二极管（Varactor）。",
    "applications": "反偏势垒电容被广泛用于射频压控振荡器（VCO）中的变容二极管以及半导体工艺线上的 $C\\text{–}V$ 掺杂浓度检测；而抑制正偏扩散电容则是高速开关二极管（如掺金减寿命或改用无少子存储的肖特基二极管）的核心设计要点。",
@@ -2745,8 +2805,8 @@ window.DevText.zh = {
     },
     {
      "name": "单边突变结雪崩击穿电压",
-     "tex": "V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B} \\approx 60\\left(\\frac{E_g}{1.1\\text{ eV}}\\right)^{3/2}\\left(\\frac{N_B}{10^{16}\\text{ cm}^{-3}}\\right)^{-3/4}\\text{ V}",
-     "meaning": "适用于非穿通（NPT）平面单边突变结，忽略结边缘曲率集中效应；$E_{\\text{crit}}$ 随 $N_B$ 缓慢增加（约 $N_B^{1/8}$），故 $V_{BR}$ 近似按 $N_B^{-3/4}$ 标度而非严格的 $N_B^{-1}$。",
+     "tex": "V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B}-V_{bi} \\approx 60\\left(\\frac{E_g}{1.1\\text{ eV}}\\right)^{3/2}\\left(\\frac{N_B}{10^{16}\\text{ cm}^{-3}}\\right)^{-3/4}\\text{ V}",
+     "meaning": "适用于非穿通（NPT）平面单边突变结，忽略结边缘曲率集中效应；$E_{\\text{crit}}$ 随 $N_B$ 缓慢增加（约 $N_B^{1/8}$），故 $V_{BR}$ 近似按 $N_B^{-3/4}$ 标度而非严格的 $N_B^{-1}$。 经验近似适用于击穿电压远大于内建势的情形。",
      "vars": [
       [
        "V_{BR}",
@@ -2767,6 +2827,11 @@ window.DevText.zh = {
        "E_g",
        "半导体禁带宽度（Si 300 K 为 1.12）",
        "eV"
+      ],
+      [
+       "V_{bi}",
+       "内建电势",
+       "V"
       ]
      ]
     },
@@ -2801,7 +2866,7 @@ window.DevText.zh = {
     "令 $M_n \\to \\infty$，立即得到精确的雪崩击穿积分判据；当 $\\alpha_n = \\alpha_p = \\alpha$ 时化简为 $\\int_0^W \\alpha\\,dx = 1$。",
     "对于单边突变结，电场呈线性分布 $E(x) = E_m(1 - x/W)$ 且 $V_R = \\frac{1}{2} E_m W = \\frac{\\varepsilon_s E_m^2}{2 q N_B}$；将临界峰值电场 $E_m = E_{\\text{crit}}$ 代入即得 $V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B}$。"
    ],
-   "example": "估算 $300\\text{ K}$ 下单边突变硅 $p^+n$ 二极管（$N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$，$\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$）的雪崩击穿电压与倍增效应。该掺杂下硅的临界电场 $E_{\\text{crit}} \\approx 4.0\\times 10^5\\text{ V/cm}$，代入得 $V_{BR} = \\frac{1.036\\times 10^{-12} \\times (4.0\\times 10^5)^2}{2 \\times 1.602\\times 10^{-19} \\times 10^{16}} = \\frac{0.1658}{3.204\\times 10^{-3}} = 51.7\\text{ V}$（与巴利加经验值 $53\\text{ V}$ 及施敏估算 $\\approx 60\\text{ V}$ 一致），击穿时耗尽区宽度 $W_{BR} = 2 V_{BR} / E_{\\text{crit}} = 2.59\\ \\mu\\text{m}$。取米勒指数 $n = 4$，当反偏升至 $V_R = 45\\text{ V}$ 时，$M = [1 - (45/51.7)^4]^{-1} = 2.35$；到 $V_R = 50\\text{ V}$ 时，倍增因子骤增至 $M = 8.0$。若需制作高压功率二极管而将 $N_D$ 降至 $10^{15}\\text{ cm}^{-3}$，$E_{\\text{crit}}$ 仅微降至约 $3.0\\times 10^5\\text{ V/cm}$，而 $V_{BR}$ 跃升至约 $290\\text{–}300\\text{ V}$，耗尽宽扩展至约 $19\\ \\mu\\text{m}$。",
+   "example": "300 K 的单边突变 Si $p^+n$ 结，取 $\\varepsilon_s=1.036\\times10^{-12}\\text{ F/cm}$、$N_D=10^{16}\\text{ cm}^{-3}$，估取 $E_{\\text{crit}}=400\\text{ kV/cm}$。忽略 $V_{bi}$ 时，$V_{BR}\\approx\\varepsilon_s E_{\\text{crit}}^2/(2qN_D)=51.7\\text{ V}$，$W_{BR}\\approx2.59\\,\\mu\\text{m}$。若取 Miller 指数 $n=4$，则 45 V 和 50 V 反偏下 $M$ 约为 2.35 和 8.0。把 $N_D$ 降至 $10^{15}\\text{ cm}^{-3}$ 并采用 300 kV/cm 的固定临界场，得到约 291 V、$W_{BR}\\approx19.4\\,\\mu\\text{m}$。实验用碰撞电离积分求临界场，两种掺杂下分别约为 51.7 V 和 251 V，后者对应约 279 kV/cm。",
    "numbers": "室温硅：$E_{\\text{crit}} \\approx 2\\text{–}6\\times 10^5\\text{ V/cm}$（$10^{14}\\text{–}10^{17}\\text{ cm}^{-3}$）；$N_B = 10^{16}\\text{ cm}^{-3}$ 时 $V_{BR} \\approx 52\\text{–}60\\text{ V}$，$10^{14}\\text{ cm}^{-3}$ 时 $V_{BR} \\approx 1.6\\text{–}1.9\\text{ kV}$；SiC/GaN 的 $E_{\\text{crit}} \\approx 2.5\\text{–}3.5\\times 10^6\\text{ V/cm}$。",
    "history": "1953 年贝尔实验室的 Kenneth G. McKay 与 Kenneth B. McAfee 首次在硅和锗 PN 结中实验证实了碰撞电离引起的载流子倍增，McKay 于 1954 年进一步建立了硅雪崩击穿的定量模型，明确将其与齐纳隧穿区分开来；1955–1957 年 Stewart L. Miller 提出了广泛沿用的倍增因子经验式。",
    "applications": "雪崩效应既是功率 MOSFET/IGBT 与高压二极管的耐压上限，也被主动用于高灵敏度光通信雪崩光电二极管（APD）、激光雷达单光子探测（SPAD）、稳压二极管及 TVS 静电浪涌保护器件。",
@@ -2837,12 +2902,12 @@ window.DevText.zh = {
      "q": "为什么相同掺杂浓度下，碳化硅（SiC，$E_g \\approx 3.26\\text{ eV}$）PN 结的雪崩击穿电压远高于硅（Si，$E_g = 1.12\\text{ eV}$）？",
      "options": [
       "因为 SiC 的介电常数比硅大 10 倍",
-      "因为宽禁带要求更高的电离阈值动能，使临界击穿电场 $E_{\\text{crit}}$ 显著提高（约 8–10 倍）",
+      "较宽的带隙提高碰撞电离的能量门槛，SiC 的临界场通常显著高于 Si。",
       "因为 SiC 中没有声子散射",
       "因为 SiC 的本征载流子浓度远高于硅"
      ],
      "answer": 1,
-     "explain": "禁带越宽，碰撞电离所需动能阈值越高，临界击穿电场 $E_{\\text{crit}}$ 大幅抬高；而 $V_{BR} \\propto E_{\\text{crit}}^2 / N_B$，因此宽禁带半导体在同等耐压下可采用更高掺杂和更薄漂移区，大幅降低导通电阻。"
+     "explain": "临界场升高会提高击穿电压，因为单边结近似有 $V_{BR}+V_{bi}\\propto E_{\\text{crit}}^2/N_B$。两种材料的临界场之比随掺杂、晶向和电离系数而变。"
     }
    ]
   },
@@ -2921,7 +2986,7 @@ window.DevText.zh = {
       [
        "\\mathcal{E}",
        "结区局域电场强度",
-       "V/cm"
+       "V/m"
       ]
      ]
     },
@@ -2960,8 +3025,8 @@ window.DevText.zh = {
     "将三角形势垒代入 WKB 隧穿积分 $T_t \\approx \\exp\\!\\left(-2\\int_0^{d_t} \\sqrt{\\frac{2 m_r^*}{\\hbar^2} U(x)}\\,dx\\right)$，利用 $\\int_0^{d_t} (E_g - q\\mathcal{E}x)^{1/2}\\,dx = \\frac{2 E_g^{3/2}}{3 q\\mathcal{E}}$，即得 $T_t \\approx \\exp\\!\\left(-\\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q\\hbar \\mathcal{E}}\\right)$。",
     "结合价带电子入射通量（Kane 带间隧穿模型 $J_t \\propto \\mathcal{E}^2 T_t$），在硅中当 $\\mathcal{E}_{\\max}$ 逼近临界值 $\\mathcal{E}_Z \\approx 1.0\\times 10^6\\,\\text{V/cm}$ 时，$J_t$ 在极窄电压窗口内急剧攀升至毫安级，定义此时的反向偏压为 $V_Z \\approx \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} - V_{bi}$。"
    ],
-   "example": "已知 $300\\,\\text{K}$ 下一个硅单边突变 $p^+\\text{-}n$ 齐纳二极管，n 侧掺杂 $N_D = 8.0\\times 10^{17}\\,\\text{cm}^{-3}$，$p^+$ 侧重掺杂近简并（$E_{Fp} \\approx E_v$），硅相对介电常数 $\\varepsilon_r = 11.7$（$\\varepsilon_s = 1.036\\times 10^{-12}\\,\\text{F/cm}$），$N_c = 2.8\\times 10^{19}\\,\\text{cm}^{-3}$，$E_g = 1.12\\,\\text{eV}$，取齐纳临界峰值电场 $\\mathcal{E}_Z = 1.0\\times 10^6\\,\\text{V/cm}$。\\n1）估算内建电势：n 侧 $E_c - E_{Fn} = k_B T \\ln(N_c/N_D) = 0.02585\\times\\ln(35) = 0.092\\,\\text{eV}$，故 $V_{bi} \\approx (1.12 - 0.09)/q = 1.03\\,\\text{V}$。\\n2）求击穿电压：$V_{bi} + V_Z = \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} = \\frac{1.036\\times 10^{-12}\\times (1.0\\times 10^6)^2}{2\\times 1.602\\times 10^{-19}\\times 8.0\\times 10^{17}} = 4.04\\,\\text{V}$，因此 $V_Z = 4.04 - 1.03 = 3.01\\,\\text{V} \\approx 3.0\\,\\text{V}$。\\n3）求击穿时的耗尽层宽度与隧穿距离：$W = \\frac{2(V_{bi}+V_Z)}{\\mathcal{E}_Z} = \\frac{2\\times 4.04}{1.0\\times 10^6} = 8.08\\times 10^{-6}\\,\\text{cm} = 80.8\\,\\text{nm}$，而峰值电场处跨越禁带的实际隧穿厚度仅 $d_t \\approx \\frac{E_g}{q\\mathcal{E}_Z} = \\frac{1.12}{1.0\\times 10^6} = 11.2\\,\\text{nm}$。因 $V_Z \\approx 3.0\\,\\text{V} < 4.5\\,\\text{V}$，该器件属于纯齐纳击穿，具有负温度系数。",
-   "numbers": "硅齐纳临界场强 $\\mathcal{E}_Z \\approx 1\\times 10^6\\,\\text{V/cm}$；隧穿距离 $d_t \\approx 10\\,\\text{nm}$；纯齐纳区 $V_Z \\lesssim 4.5\\,\\text{V}$，零温漂交叉点约 $5.1\\text{--}5.6\\,\\text{V}$；典型稳压管动态电阻 $r_z \\approx 1\\text{--}50\\,\\Omega$，静态膝点电流 $I_{ZK} \\sim 0.1\\text{--}5\\,\\text{mA}$。",
+   "example": "已知 $300\\,\\text{K}$ 下一个硅单边突变 $p^+\\text{-}n$ 齐纳二极管，n 侧掺杂 $N_D = 8.0\\times 10^{17}\\,\\text{cm}^{-3}$，$p^+$ 侧重掺杂近简并（$E_{Fp} \\approx E_v$），硅相对介电常数 $\\varepsilon_r = 11.7$（$\\varepsilon_s = 1.036\\times 10^{-12}\\,\\text{F/cm}$），$N_c = 2.8\\times 10^{19}\\,\\text{cm}^{-3}$，$E_g = 1.12\\,\\text{eV}$，取齐纳临界峰值电场 $\\mathcal{E}_Z = 1.0\\times 10^6\\,\\text{V/cm}$。\\n1）估算内建电势：n 侧 $E_c - E_{Fn} = k_B T \\ln(N_c/N_D) = 0.02585\\times\\ln(35) = 0.092\\,\\text{eV}$，故 $V_{bi} \\approx (1.12 - 0.09)/q = 1.03\\,\\text{V}$。\\n2）求击穿电压：$V_{bi} + V_Z = \\frac{\\varepsilon_s \\mathcal{E}_Z^2}{2 q N_D} = \\frac{1.036\\times 10^{-12}\\times (1.0\\times 10^6)^2}{2\\times 1.602\\times 10^{-19}\\times 8.0\\times 10^{17}} = 4.04\\,\\text{V}$，因此 $V_Z = 4.04 - 1.03 = 3.01\\,\\text{V} \\approx 3.0\\,\\text{V}$。\\n3）求击穿时的耗尽层宽度与隧穿距离：$W = \\frac{2(V_{bi}+V_Z)}{\\mathcal{E}_Z} = \\frac{2\\times 4.04}{1.0\\times 10^6} = 8.08\\times 10^{-6}\\,\\text{cm} = 80.8\\,\\text{nm}$，而峰值电场处跨越禁带的实际隧穿厚度仅 $d_t \\approx \\frac{E_g}{q\\mathcal{E}_Z} = \\frac{1.12}{1.0\\times 10^6} = 11.2\\,\\text{nm}$。约 3 V 的击穿在此条件下通常由隧穿主导，温度系数倾向为负。此算例采用单边结，实验采用另一组掺杂条件下的对称结。",
+   "numbers": "Si 隧穿主导击穿的场强量级约为 $10^6\\text{ V/cm}$，隧穿距离约 10 nm。约 4.5 V 以下常由隧穿主导，器件在约 5.1–5.6 V 可能出现接近零的温度系数，具体电压取决于结构和测试电流。动态电阻和拐点电流也须结合器件规格。",
    "history": "1934 年，物理学家 Clarence Zener 首次从理论上提出强电场下电介质与半导体中电子直接跨越禁带的量子隧穿击穿机制。1950 年代初，贝尔实验室的 McAfee 等人在锗和硅 p-n 结中实验验证了带间隧穿，随后研究人员澄清了高电压击穿实际上多为雪崩机制；尽管如此，“齐纳二极管”这一称呼仍沿用至今，成为最经典的固态稳压与基准元件。",
    "applications": "广泛用于并联稳压电路、精密电压基准（特别是利用 $5.6\\,\\text{V}$ 或串联正向二极管实现零温度漂移的基准管）、浪涌与静电放电（ESD）电压钳位以及电平移位。",
    "misconceptions": [
@@ -3095,7 +3160,7 @@ window.DevText.zh = {
     "若不作集总近似，而是对含时扩散方程在初值 $p'_n(x,0) = \\frac{I_F L_p}{q A D_p} e^{-x/L_p}$ 和边值 $\\left.\\frac{\\partial p'_n}{\\partial x}\\right|_{x=0} = \\frac{I_R}{q A D_p}$ 下作拉普拉斯变换求解，可得边界浓度 $p'_n(0,t) = \\frac{L_p}{q A D_p}\\left[I_F - (I_F + I_R)\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t}{\\tau_p}}\\right)\\right]$。",
     "令边界浓度归零 $p'_n(0, t_s) = 0$，即得到精确的存储延迟时间方程 $\\operatorname{erf}\\!\\left(\\sqrt{\\frac{t_s}{\\tau_p}}\\right) = \\frac{I_F}{I_F + I_R}$。"
    ],
-   "example": "某硅 $p^+\\text{-}n$ 开关二极管的 n 区空穴寿命 $\\tau_p = 100\\,\\text{ns}$。稳态正向导通电流 $I_F = 10\\,\\text{mA}$，在 $t = 0$ 时骤切至反向电路，外回路限制反向抽取电流 $I_R = 10\\,\\text{mA}$（即 $I_F/I_R = 1$）。\\n1）初始存储少子电荷：$Q_S(0) = I_F \\tau_p = (10\\times 10^{-3}\\,\\text{A})(100\\times 10^{-9}\\,\\text{s}) = 1.0\\,\\text{nC}$。\\n2）由精确解求存储时间：$\\operatorname{erf}\\!\\left(\\sqrt{t_s/\\tau_p}\\right) = \\frac{10}{10+10} = 0.50$。查误差函数表得 $\\operatorname{erf}(0.4769) = 0.50$，故 $t_s/\\tau_p = (0.4769)^2 = 0.2275$，算得 $t_s = 22.8\\,\\text{ns}$。\\n3）对比电荷控制估算：$t_{s,\\text{cc}} = 100\\,\\text{ns}\\times\\ln(1 + 1) = 69.3\\,\\text{ns}$。两者相差约 3 倍，因为 $t = 22.8\\,\\text{ns}$ 时仅耗尽层边界处少子归零、结开始建立反压，n 区深处仍存有大量少子，它们会在随后的下降时间 $t_f$ 内继续排出，所以 $69.3\\,\\text{ns}$ 反而更接近总恢复时间 $t_{rr}$。若通过掺金将 $\\tau_p$ 降至 $5\\,\\text{ns}$，则 $t_s$ 同步缩短至 $1.1\\,\\text{ns}$。",
+   "example": "设硅 $p^+n$ 二极管的少子寿命为 $\\tau_p=100\\text{ ns}$，先以 10 mA 正向电流达到稳态，再立即切换到 10 mA 反向恒流。初始存储电荷 $Q_S(0)=I_F\\tau_p=1.0\\text{ nC}$。长基区扩散模型给出 $\\operatorname{erf}(\\sqrt{t_s/\\tau_p})=0.50$，所以 $t_s=100(0.476936)^2\\text{ ns}=22.75\\text{ ns}$。集总电荷控制模型在相同步阶条件下给出 $t_{s,\\mathrm{cc}}=100\\ln(2)\\text{ ns}=69.31\\text{ ns}$。总反向恢复时间还需要下降段的电路波形及规定的终点电流。若扩散模型中 $\\tau_p$ 降到 5 ns，同一电流比下 $t_s\\approx1.14\\text{ ns}$。",
    "numbers": "普通硅工频整流管 $t_{rr} \\sim 1\\text{--}10\\,\\mu\\text{s}$；快恢复二极管（FRD）$t_{rr} \\sim 30\\text{--}200\\,\\text{ns}$；超快小信号开关管（如 1N4148）$t_{rr} \\approx 4\\,\\text{ns}$；SiC 肖特基二极管无少子存储，$t_s \\approx 0$（仅受结电容充放电限制，数纳秒内完成）。",
    "history": "1954 年，R. H. Kingston 与 B. Lax、S. F. Neustadter 分别在《Proceedings of the IRE》与《Journal of Applied Physics》发表了 p-n 结反向瞬态扩散的经典解析解，为数字脉冲电路的开关速度建模奠定了基础。1950 年代末至 1960 年代，工程师引入金/铂重金属掺杂与电子辐照调控少子寿命，并发展出肖特基二极管和阶跃恢复二极管，直接推动了高速计算机与高频开关电源的兴起。",
    "applications": "是开关电源（SMPS）续流二极管、逆变器功率模块与高速数字逻辑设计的核心选型指标，也反向催生了利用极短下降时间产生高次谐波的阶跃恢复二极管（SRD）。",
@@ -3109,12 +3174,12 @@ window.DevText.zh = {
      "q": "在正向导通的 p-n 结突然切换为反向偏压后的存储延迟阶段（$0 < t < t_s$）内，结两端电压 $V_j$ 与流过电流呈现什么状态？",
      "options": [
       "$V_j$ 立即跳变为 $-V_R$，电流瞬间归零",
-      "$V_j$ 仍维持正向导通压降（约 $0.6\\text{--}0.7\\,\\text{V}$），反向电流维持近似恒定的大值 $I_R$",
+      "二极管处于低阻存储阶段，正向结压随载流子耗尽而降低，外电路维持近似恒定的反向电流。",
       "$V_j$ 为零，电流按指数规律衰减",
       "$V_j$ 超过击穿电压进入雪崩区"
      ],
      "answer": 1,
-     "explain": "在 $0 < t < t_s$ 内，耗尽层边缘的过剩少子浓度 $p'_n(0,t) > 0$，决定了结依然处于正偏，电压几乎不变，反向电流由外电路限流电阻决定。"
+     "explain": "扩散模型在结边缘的过剩少子浓度降至零时结束存储阶段，二极管随后恢复反向阻断。"
     },
     {
      "q": "在相同外电路条件下，下列哪种措施能最直接地缩短普通 p-n 结二极管的存储延迟时间 $t_s$？",
@@ -3184,7 +3249,7 @@ window.DevText.zh = {
     },
     {
      "name": "总电流分量（带间隧穿 + 过剩 + 扩散）",
-     "tex": "I(V) = I_P \\frac{V}{V_P}\\exp\\!\\left(1 - \\frac{V}{V_P}\\right) + I_V \\exp\\!\\left[A_2(V - V_V)\\right] + I_0\\!\\left[\\exp\\!\\left(\\frac{qV}{\\eta k_B T}\\right) - 1\\right]",
+     "tex": "I(V) = I_P \\frac{V}{V_P}\\exp\\!\\left(1 - \\frac{V}{V_P}\\right) + I_V \\exp\\!\\left[A_2(V - V_V)\\right] + I_0\\!\\left[\\exp\\!\\left(\\frac{V}{\\eta V_T}\\right) - 1\\right]",
      "meaning": "工程常用的半经验分段合成模型（Demassa/Sze 形式）：第一项近似主带间隧穿峰与 NDR 区，第二项描述陷阱辅助过剩电流，第三项为常规热扩散电流。",
      "vars": [
       [
@@ -3206,6 +3271,11 @@ window.DevText.zh = {
        "I_0, \\eta",
        "反向饱和电流与理想因子",
        "A, 1"
+      ],
+      [
+       "V_T",
+       "热电压 $k_BT/q$",
+       "V"
       ]
      ]
     },
@@ -3295,7 +3365,7 @@ window.DevText.zh = {
    "analogy": "变容二极管就像一只不用手拧、靠电压拉动极板的平行板电容器：耗尽区两端导电的中性 p 区与 n 区就是两块极板，中间耗尽了自由载流子的空间电荷区则是绝缘介质；反向电压越大，电场把两块“极板”拉得越远，电容量就越小。这个类比的局限在于：经典平行板电容的极板间距与电压无关、且无内部电阻；而变容二极管的间距是非线性随电压变化的，且受中性体区串联电阻 $R_s$ 限制品质因数，大交流摆幅还会调制自身电容引起谐波失真。",
    "principle": [
     "在反向偏压 $V_R > 0$ 且远未达到击穿电压时，p-n 结的导通电流与扩散电容 $C_d$ 均可忽略，器件电抗几乎完全由耗尽层势垒电容 $C_j(V_R) = \\varepsilon_s A / W(V_R)$ 主导。反偏增大时，空间电荷区宽度 $W(V_R)$ 展宽，单位面积电容随之单调下降。",
-    "变容二极管设计的核心在于掺杂分布工程（doping profile engineering）。对单边 $p^+\\text{-}n$ 结，设 n 侧掺杂按幂律分布 $N_D(x) = B x^m$，在耗尽近似与小信号交流假设（$v_{ac} \\ll V_{bi} + V_R$）下，结电容服从幂次定律 $C_j(V_R) = C_{j0}(1 + V_R/V_{bi})^{-\\gamma}$，其中梯度指数（电容灵敏度指数）$\\gamma = \\frac{1}{m + 2}$。线性缓变结（$m = 1$）的 $\\gamma = 1/3$，突变结（$m = 0$）的 $\\gamma = 1/2$，调谐比相对温和；而将掺杂设计为远离结面递减（$m < 0$）的“超突变结（hyperabrupt junction）”可使 $\\gamma$ 达到 $1\\text{--}2$。特别地，当 $m = -3/2$ 时 $\\gamma = 2$，将其接入 LC 谐振回路后，谐振频率 $f_0 = \\frac{1}{2\\pi\\sqrt{L C_j}} \\propto (V_{bi}+V_R)^{\\gamma/2} = (V_{bi}+V_R)^1$，恰好实现频率随调谐电压严格线性变化！",
+    "在单边耗尽模型中，可积分的掺杂剖面 $N_D(x)=Bx^m$（$m>-1$）给出 $C_j\\propto(V_{bi}+V_R)^{-1/(m+2)}$。线性缓变和突变分别有 $\\gamma=1/3$ 和 1/2。工程化超突变结采用有限掺杂剖面，在特定偏压区间可拟合较大的 $\\gamma$。若理想电容律有 $\\gamma=2$，固定电感回路的频率正比于 $V_{bi}+V_R$。",
     "在射频与微波电路中，决定变容二极管损耗的关键优值是品质因数 $Q$ 和截止频率 $f_c$。由于准中性外延层、衬底和欧姆接触存在寄生串联电阻 $R_s$，在工作频率 $f$ 下的品质因数为 $Q(f, V_R) = \\frac{1}{2\\pi f R_s C_j(V_R)} = f_c/f$。这带来一个根本的器件权衡：超突变结虽能提供高达 $10\\text{--}20$ 倍的电容调谐比，但较宽的轻掺杂漂移区会增大 $R_s$、拉低 $Q$ 值；因此在毫米波段往往采用电子迁移率更高的 GaAs 变容管来同时获得低 $R_s$ 与高 $Q$。此外，若高频交流信号幅度过大，信号自身会调制 $C_j(V)$ 产生非线性谐波（在倍频器中是有益效应，在压控振荡器中则需用背靠背反串联双变容管抵消失真）。",
     "在交互动画中，向右拉动反向偏压滑块 $V_R$，可以看到耗尽区边界向外推移、电容读数 $C_j$ 沿曲线下降，同时右侧 LC 谐振峰迅速向高频移动；切换掺杂剖面参数 $m$（从线性缓变、突变到超突变），你会直观看到 $C(V)$ 曲线变得更陡峭、$f_0(V_R)$ 曲线由弯曲逐渐拉直为一条直线；而调高工作频率 $f$ 或串联电阻 $R_s$，则会看到谐振峰变矮变宽（$Q$ 值下降）。"
    ],
@@ -3303,7 +3373,7 @@ window.DevText.zh = {
     {
      "name": "变容二极管电容-电压（C-V）幂律关系",
      "tex": "C_j(V_R) = \\frac{C_{j0}}{\\left(1 + \\dfrac{V_R}{V_{bi}}\\right)^{\\gamma}}, \\quad \\gamma = \\frac{1}{m + 2}",
-     "meaning": "在反向偏压、耗尽近似、小信号交流条件（$v_{ac} \\ll V_{bi}+V_R$）及幂律掺杂 $N_D(x)=Bx^m$ 下成立（$m=1$ 得 $\\gamma=1/3$，$m=0$ 得 $\\gamma=1/2$，$m=-3/2$ 得超突变 $\\gamma=2$）。",
+     "meaning": "单边耗尽近似下，可积分的掺杂分布 $N_D(x)=Bx^m$（$m>-1$）给出该指数关系。对于工程化的超突变结，可在有限调谐区间用同一 $C$–$V$ 形式拟合；$\\gamma=2$ 是电路设计目标，可通过有界剖面近似实现。",
      "vars": [
       [
        "C_j(V_R)",
@@ -3340,7 +3410,7 @@ window.DevText.zh = {
     {
      "name": "LC 调谐谐振频率与线性度",
      "tex": "f_0(V_R) = \\frac{1}{2\\pi\\sqrt{L\\,C_j(V_R)}} \\propto \\left(V_{bi} + V_R\\right)^{\\gamma / 2}",
-     "meaning": "展示变容管驱动固定电感 $L$ 时的谐振频率规律（忽略寄生电容）；当超突变结满足 $\\gamma = 2$ 时，$f_0$ 与 $V_{bi}+V_R$ 呈线性正比。",
+     "meaning": "忽略寄生电容时，理想电容律的 $\\gamma=2$ 使 $f_0$ 正比于 $V_{bi}+V_R$。真实器件可在有限偏压范围内近似该规律。",
      "vars": [
       [
        "f_0",
@@ -3389,13 +3459,13 @@ window.DevText.zh = {
    ],
    "derivation": [
     "考虑单边 $p^+\\text{-}n$ 结，设 n 侧耗尽区内的施主掺杂分布为 $N_D(x) = B x^m$（$0 \\le x \\le W$），由一维泊松方程得 $\\frac{d\\mathcal{E}}{dx} = \\frac{q B}{\\varepsilon_s} x^m$。",
-    "在耗尽区边缘 $\\mathcal{E}(W) = 0$ 处积分，得电场分布 $\\mathcal{E}(x) = -\\frac{q B}{\\varepsilon_s(m+1)}\\left(W^{m+1} - x^{m+1}\\right)$（要求 $m > -1$ 或在有限内边界截断超突变剖面）。",
+    "令 $\\mathcal E(W)=0$，积分得 $\\mathcal{E}(x)=-qB(W^{m+1}-x^{m+1})/[\\varepsilon_s(m+1)]$。对从结面开始的幂律剖面，要求 $m>-1$。",
     "再积分求耗尽区总压降：$V_{bi} + V_R = -\\int_0^W \\mathcal{E}(x)\\,dx = \\frac{q B}{\\varepsilon_s(m+1)}\\left(W^{m+2} - \\frac{W^{m+2}}{m+2}\\right) = \\frac{q B}{\\varepsilon_s(m+2)} W^{m+2}$。",
     "由此解出耗尽宽度与反偏电压的幂次关系：$W(V_R) = \\left[\\frac{\\varepsilon_s (m+2)}{q B}(V_{bi} + V_R)\\right]^{\\frac{1}{m+2}} \\propto (V_{bi} + V_R)^{\\gamma}$，其中 $\\gamma = \\frac{1}{m+2}$。",
     "将 $W(V_R)$ 代入小信号势垒电容公式 $C_j = \\frac{dQ_j}{dV_R} = \\frac{\\varepsilon_s A}{W(V_R)}$，并以零偏电容 $C_{j0} = C_j(0)$ 归一化，即得 $C_j(V_R) = C_{j0}\\left(1 + \\frac{V_R}{V_{bi}}\\right)^{-\\gamma}$。",
-    "代入 LC 谐振频率 $f_0 = \\frac{1}{2\\pi\\sqrt{L C_j}}$，可见 $f_0 \\propto (V_{bi}+V_R)^{\\gamma/2}$，故仅当 $\\gamma = 2$（对应局域幂指数 $m = -3/2$ 的超突变分布）时可实现电压-频率线性调谐。"
+    "对理想 LC 电路，$f_0\\propto(V_{bi}+V_R)^{\\gamma/2}$。线性调谐需要理想电容律的 $\\gamma=2$，实际应采用有限剖面拟合该规律。"
    ],
-   "example": "某 $300\\,\\text{K}$ 硅突变结变容二极管（$\\gamma = 0.5$）参数为 $V_{bi} = 0.75\\,\\text{V}$、$C_{j0} = 40\\,\\text{pF}$、$R_s = 1.5\\,\\Omega$，与 $L = 100\\,\\text{nH}$ 组成 LC 谐振回路，调谐电压 $V_R$ 在 $1.0\\,\\text{V}$ 至 $12.0\\,\\text{V}$ 间变化。\\n1）计算两端电容：$C_j(1\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 1.0/0.75}} = \\frac{40}{1.5275} = 26.2\\,\\text{pF}$；$C_j(12\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 12.0/0.75}} = \\frac{40}{\\sqrt{17}} = 9.70\\,\\text{pF}$，电容调谐比为 $26.2 / 9.70 = 2.70$。\\n2）计算频率覆盖范围：$f_{0,\\min} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 26.2\\times 10^{-12}}} = 98.4\\,\\text{MHz}$；$f_{0,\\max} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 9.70\\times 10^{-12}}} = 161.6\\,\\text{MHz}$，频率调谐比 $\\sqrt{2.70} = 1.64$，正好覆盖整个 FM/VHF 频段。\\n3）计算 $V_R = 12\\,\\text{V}$、$f = 161.6\\,\\text{MHz}$ 处的品质因数：$f_c = \\frac{1}{2\\pi\\times 1.5\\times 9.70\\times 10^{-12}} = 10.9\\,\\text{GHz}$，故 $Q = \\frac{f_c}{f} = \\frac{10.9\\,\\text{GHz}}{161.6\\,\\text{MHz}} \\approx 68$。",
+   "example": "某 $300\\,\\text{K}$ 硅突变结变容二极管（$\\gamma = 0.5$）参数为 $V_{bi} = 0.75\\,\\text{V}$、$C_{j0} = 40\\,\\text{pF}$、$R_s = 1.5\\,\\Omega$，与 $L = 100\\,\\text{nH}$ 组成 LC 谐振回路，调谐电压 $V_R$ 在 $1.0\\,\\text{V}$ 至 $12.0\\,\\text{V}$ 间变化。\\n1）计算两端电容：$C_j(1\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 1.0/0.75}} = \\frac{40}{1.5275} = 26.2\\,\\text{pF}$；$C_j(12\\,\\text{V}) = \\frac{40}{\\sqrt{1 + 12.0/0.75}} = \\frac{40}{\\sqrt{17}} = 9.70\\,\\text{pF}$，电容调谐比为 $26.2 / 9.70 = 2.70$。\\n2）计算频率覆盖范围：$f_{0,\\min} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 26.2\\times 10^{-12}}} = 98.4\\,\\text{MHz}$；$f_{0,\\max} = \\frac{1}{2\\pi\\sqrt{100\\times 10^{-9}\\times 9.70\\times 10^{-12}}} = 161.6\\,\\text{MHz}$，频率调谐比 $\\sqrt{2.70} = 1.64$。\\n3）计算 $V_R = 12\\,\\text{V}$、$f = 161.6\\,\\text{MHz}$ 处的品质因数：$f_c = \\frac{1}{2\\pi\\times 1.5\\times 9.70\\times 10^{-12}} = 10.9\\,\\text{GHz}$，故 $Q = \\frac{f_c}{f} = \\frac{10.9\\,\\text{GHz}}{161.6\\,\\text{MHz}} \\approx 68$。",
    "numbers": "典型变容范围 $C_j \\sim 0.5\\text{--}500\\,\\text{pF}$；突变结调谐比约 $2\\text{--}4$，超突变结可达 $5\\text{--}20+$；串联电阻 $R_s \\sim 0.3\\text{--}3\\,\\Omega$；硅变容管截止频率 $f_c \\sim 10\\text{--}100\\,\\text{GHz}$，GaAs 毫米波变容管 $f_c$ 可达 $500\\,\\text{GHz}\\text{--}1\\,\\text{THz}$ 以上。",
    "history": "1950 年代后期，随着半导体外延与扩散工艺成熟，贝尔实验室与 Pacific Semiconductors（1958–1959 年注册“Varicap”商标）推出了首批商用变容二极管，取代了笨重的机械可变空气电容。1960 年代初超突变结外延与离子注入技术的问世，进一步实现了宽带线性电调谐，推动了锁相环（PLL）、电视调谐器与现代无线通信射频前端的发展。",
    "applications": "广泛用于压控振荡器（VCO）、锁相环频率合成器、电调射频带通滤波器、相控阵移相器，以及利用其强非线性电容实现微波倍频器与低噪声参量放大器。",
@@ -3411,10 +3481,10 @@ window.DevText.zh = {
       "$\\gamma = 1/3$（线性缓变结）",
       "$\\gamma = 1/2$（突变结）",
       "$\\gamma = 1$",
-      "$\\gamma = 2$（超突变结，$m = -3/2$）"
+      "$\\gamma=2$（理想调谐律）"
      ],
      "answer": 3,
-     "explain": "谐振频率 $f_0 \\propto C_j^{-1/2} \\propto (V_{bi}+V_R)^{\\gamma/2}$；令指数 $\\gamma/2 = 1$ 得 $\\gamma = 2$，对应掺杂分布幂指数 $m = -3/2$ 的超突变结。"
+     "explain": "因 $f_0\\propto C_j^{-1/2}\\propto(V_{bi}+V_R)^{\\gamma/2}$，线性调频要求 $\\gamma=2$。实际器件使用有限的掺杂剖面，在有限偏压区间近似这一电容律。"
     },
     {
      "q": "增大变容二极管的反向偏压 $V_R$（仍在击穿电压以下且未穿通）时，其耗尽层宽度 $W$、结电容 $C_j$ 以及在固定射频频率 $f$ 下的品质因数 $Q$ 将如何变化？",
@@ -3550,8 +3620,8 @@ window.DevText.zh = {
     "横向速度积分给出 $\\frac{2\\pi k_B T}{m^*}$，纵向积分给出 $\\frac{k_B T}{m^*}\\exp\\left[-\\frac{q(V_{bi}-V_A)}{k_B T}\\right]$，合并并利用 $\\phi_n + V_{bi} = \\phi_{Bn}$ 得 $J_{s\\to m} = \\left(\\frac{4\\pi q m^* k_B^2}{h^3}\\right) T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)\\exp\\left(\\frac{q V_A}{k_B T}\\right) = A^* T^2 \\exp\\left(-\\frac{q\\phi_{Bn}}{k_B T}\\right)\\exp\\left(\\frac{q V_A}{k_B T}\\right)$。",
     "由热平衡条件（$V_A = 0$ 时净电流为零），金属向半导体的反向发射电流必为 $J_{m\\to s} = J_S = A^* T^2 \\exp(-q\\phi_{Bn}/k_B T)$，且近似不随偏压变化。两者相减即得热电子发射方程 $J = J_{s\\to m} - J_{m\\to s} = J_S [\\exp(qV_A / k_B T) - 1]$。"
    ],
-   "example": "考虑 $T = 300\\text{ K}$ 下的硅（Si，$E_g = 1.12\\text{ eV}$，$\\varepsilon_r = 11.7$，$N_C = 2.8\\times 10^{19}\\text{ cm}^{-3}$，$A^* = 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$）n型肖特基二极管，已知 $q\\phi_{Bn} = 0.70\\text{ eV}$，$N_D = 1\\times 10^{16}\\text{ cm}^{-3}$，理想因子 $n = 1.0$。首先计算热电压 $k_B T/q = 0.02585\\text{ V}$，费米势差 $\\phi_n = 0.02585 \\times \\ln(2.8\\times 10^{19}/10^{16}) = 0.02585 \\times 7.937 = 0.205\\text{ V}$，故内建电势 $V_{bi} = 0.70 - 0.205 = 0.495\\text{ V}$。利用 $\\varepsilon_s = 11.7 \\times 8.854\\times 10^{-14} = 1.036\\times 10^{-12}\\text{ F/cm}$，零偏耗尽区宽度 $W_d(0) = \\sqrt{\\frac{2 \\times 1.036\\times 10^{-12} \\times 0.495}{1.602\\times 10^{-19} \\times 10^{16}}} = 2.53\\times 10^{-5}\\text{ cm} = 253\\text{ nm}$。饱和电流密度 $J_S = 110 \\times 300^2 \\times \\exp(-0.70 / 0.02585) = 9.9\\times 10^6 \\times 1.736\\times 10^{-12} = 1.72\\times 10^{-5}\\text{ A/cm}^2$（即 $17.2\\ \\mu\\text{A/cm}^2$）。当正向电流密度达到 $J = 10\\text{ A/cm}^2$ 时，所需正向压降 $V_F \\approx 0.02585 \\times \\ln(10 / 1.72\\times 10^{-5}) = 0.02585 \\times 13.27 = 0.343\\text{ V}$，比同电流密度下的硅PN结（约 $0.71\\text{ V}$）低约 $0.37\\text{ V}$。",
-   "numbers": "Si 肖特基势垒 $q\\phi_{Bn} \\approx 0.5\\text{–}0.85\\text{ eV}$；SiC 肖特基势垒约 $1.0\\text{–}1.5\\text{ eV}$；Si SBD 正向压降 $V_F \\approx 0.2\\text{–}0.45\\text{ V}$，$J_S \\sim 10^{-7}\\text{–}10^{-4}\\text{ A/cm}^2$；反向恢复时间 $t_{rr}$ 无少子存储分量（仅结电容充放电，典型皮秒至纳秒级）；有效理查森常数 $A^* \\approx 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$（n-Si）、$30\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$（p-Si）。",
+   "example": "考虑 $T = 300\\text{ K}$ 下的硅（Si，$E_g = 1.12\\text{ eV}$，$\\varepsilon_r = 11.7$，$N_C = 2.8\\times 10^{19}\\text{ cm}^{-3}$，$A^* = 110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$）n型肖特基二极管，已知 $q\\phi_{Bn} = 0.70\\text{ eV}$，$N_D = 1\\times 10^{16}\\text{ cm}^{-3}$，理想因子 $n = 1.0$。首先计算热电压 $k_B T/q = 0.02585\\text{ V}$，费米势差 $\\phi_n = 0.02585 \\times \\ln(2.8\\times 10^{19}/10^{16}) = 0.02585 \\times 7.937 = 0.205\\text{ V}$，故内建电势 $V_{bi} = 0.70 - 0.205 = 0.495\\text{ V}$。利用 $\\varepsilon_s = 11.7 \\times 8.854\\times 10^{-14} = 1.036\\times 10^{-12}\\text{ F/cm}$，零偏耗尽区宽度 $W_d(0) = \\sqrt{\\frac{2 \\times 1.036\\times 10^{-12} \\times 0.495}{1.602\\times 10^{-19} \\times 10^{16}}} = 2.53\\times 10^{-5}\\text{ cm} = 253\\text{ nm}$。饱和电流密度 $J_S = 110 \\times 300^2 \\times \\exp(-0.70 / 0.02585) = 9.9\\times 10^6 \\times 1.736\\times 10^{-12} = 1.72\\times 10^{-5}\\text{ A/cm}^2$（即 $17.2\\ \\mu\\text{A/cm}^2$）。当正向电流密度达到 $J = 10\\text{ A/cm}^2$ 时，所需正向压降 $V_F \\approx 0.02585 \\times \\ln(10 / 1.72\\times 10^{-5}) = 0.02585 \\times 13.27 = 0.343\\text{ V}$，比同电流密度下的硅PN结（约 $0.71\\text{ V}$）低约 $0.37\\text{ V}$。 比较用的 Si PN 结取理想因子 $n=1$、$J_S\\approx1.2\\times10^{-11}\\text{ A/cm}^2$，并忽略串联电阻。",
+   "numbers": "n-Si 势垒约 0.50–0.85 eV。300 K 时取 $A^*=110\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$ 并忽略镜像力降垒，理想热发射模型给出 $J_S$ 约 $5.2\\times10^{-8}$ 至 $4.0\\times10^{-2}\\text{ A/cm}^2$。$10^{-7}$ 至 $10^{-4}\\text{ A/cm}^2$ 仅对应约 0.65–0.83 eV 的中间势垒范围。SiC 势垒常约 1.0–1.5 eV，p-Si 的典型 $A^*$ 约为 $30\\text{ A}\\cdot\\text{cm}^{-2}\\cdot\\text{K}^{-2}$。",
    "history": "1874年布劳恩（Ferdinand Braun）首次在金属–硫化物接触中发现单向导电性；1938年沃尔特·肖特基（Walter Schottky）与莫特（Nevill Mott）分别独立提出空间电荷耗尽层势垒模型；1942年汉斯·贝特（Hans Bethe）建立了高迁移率半导体的热电子发射电流理论。这些奠基性工作不仅催生了雷达微波检波器和现代高速功率二极管，也为整个金属–半导体界面物理确立了理论框架。",
    "applications": "广泛用于开关电源高频整流与续流二极管、射频/微波混频器与检波器、低功耗电路防反接与钳位保护（如肖特基钳位晶体管），以及碳化硅（SiC）高压新能源逆变器与充电桩功率器件。",
    "misconceptions": [
@@ -3609,7 +3679,7 @@ window.DevText.zh = {
     {
      "name": "考利–施敏钉扎公式",
      "tex": "\\phi_{Bn} = S(\\phi_m - \\chi) + (1 - S)\\left(\\frac{E_g}{q} - \\phi_0\\right), \\quad S = \\frac{1}{1 + \\frac{q \\delta D_{it}}{\\varepsilon_i}}",
-     "meaning": "统一描述从理想肖特基–莫特极限（$S=1$）到强钉扎巴丁极限（$S=0$）的势垒高度。假设界面态在禁带中能量分布近似均匀，界面层厚度 $\\delta$ 处于原子尺度（约 $0.5\\text{ nm}$）且电子可直接隧穿穿过该薄层；式中 $D_{it}$ 的单位取 $\\text{cm}^{-2}\\cdot\\text{eV}^{-1}$。",
+     "meaning": "统一描述从理想肖特基–莫特极限（$S=1$）到强钉扎巴丁极限（$S=0$）的势垒高度。假设界面态在禁带中能量分布近似均匀，界面层厚度 $\\delta$ 处于原子尺度（约 $0.5\\text{ nm}$）且电子可直接隧穿穿过该薄层；式中 $D_{it}$ 的单位取 $\\text{cm}^{-2}\\cdot\\text{eV}^{-1}$。 表中 $D_{it}$ 按每 eV 给出，因此分母的状态项用 $q$。若改用每 J，则该项改用 $q^2$。",
      "vars": [
       [
        "S",
@@ -3635,6 +3705,16 @@ window.DevText.zh = {
        "\\varepsilon_i",
        "界面层介电常数",
        "\\text{F}\\cdot\\text{cm}^{-1}"
+      ],
+      [
+       "E_g",
+       "带隙能量，计算 $E_g/q$ 时用 J",
+       "J"
+      ],
+      [
+       "q",
+       "元电荷",
+       "C"
       ]
      ]
     },
@@ -3697,7 +3777,7 @@ window.DevText.zh = {
     "将 $x_m$ 代回 $U(x)$，得最大势垒降低量 $q\\Delta\\phi_B = q\\mathcal{E}_m x_m + \\frac{q^2}{16\\pi\\varepsilon_s x_m} = 2q\\mathcal{E}_m x_m = q\\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$，故 $\\Delta\\phi_B = \\sqrt{\\frac{q\\mathcal{E}_m}{4\\pi\\varepsilon_s}}$。"
    ],
    "example": "（1）钉扎估算：取n型Si（$E_g = 1.12\\text{ eV}$，$\\chi = 4.05\\text{ V}$，$\\phi_0 = 0.35\\text{ V}$），界面层 $\\delta = 0.5\\text{ nm} = 5\\times 10^{-8}\\text{ cm}$，$\\varepsilon_i = \\varepsilon_0 = 8.854\\times 10^{-14}\\text{ F/cm}$，$D_{it} = 5\\times 10^{13}\\text{ cm}^{-2}\\cdot\\text{eV}^{-1}$。计算得 $q\\delta D_{it}/\\varepsilon_i = (1.602\\times 10^{-19} \\times 5\\times 10^{-8} \\times 5\\times 10^{13}) / (8.854\\times 10^{-14}) = 4.52$，故钉扎因子 $S = 1/(1+4.52) = 0.181$。对金（$\\phi_m = 5.10\\text{ V}$）和铝（$\\phi_m = 4.28\\text{ V}$），理想模型预言势垒分别为 $1.05\\text{ V}$ 与 $0.23\\text{ V}$（相差 $0.82\\text{ V}$）；而计入钉扎后，Au/n-Si 得 $\\phi_{Bn} = 0.181(1.05) + 0.819(0.77) = 0.82\\text{ V}$，Al/n-Si 得 $0.181(0.23) + 0.819(0.77) = 0.67\\text{ V}$，差值被压缩至仅 $0.15\\text{ V}$。（2）镜像力降低：取 $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$、$V_{bi} = 0.50\\text{ V}$、反偏 $V_R = 10\\text{ V}$、$\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$。最大电场 $\\mathcal{E}_m = \\sqrt{\\frac{2\\times 1.602\\times 10^{-19}\\times 10^{16}\\times 10.5}{1.036\\times 10^{-12}}} = 1.80\\times 10^5\\text{ V/cm}$，于是 $\\Delta\\phi_B = \\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.80\\times 10^5}{4\\pi \\times 1.036\\times 10^{-12}}} = 0.0471\\text{ V}$（$47.1\\text{ mV}$），峰位 $x_m = \\Delta\\phi_B/(2\\mathcal{E}_m) = 1.31\\text{ nm}$。在 $300\\text{ K}$ 下，仅这 $47.1\\text{ mV}$ 的势垒降低就使反向漏电放大 $\\exp(0.0471/0.02585) = 6.2$ 倍！",
-   "numbers": "钉扎因子 $S$：Si 约 $0.1\\text{–}0.2$，GaAs 约 $0.05\\text{–}0.1$，宽禁带离子性材料（如 ZnO、SiO$_2$）可达 $0.6\\text{–}1.0$；镜像力降低量 $\\Delta\\phi_B$ 在 $\\mathcal{E}_m = 10^4\\text{–}10^6\\text{ V/cm}$ 时约 $10\\text{–}110\\text{ mV}$，峰位 $x_m \\approx 0.5\\text{–}5\\text{ nm}$。",
+   "numbers": "钉扎因子随界面态密度、界面层厚度和介电常数而变。例如同一 Si 界面层模型中，$D_{it}=5\\times10^{13}$ 和 $3\\times10^{13}\\text{ cm}^{-2}\\text{eV}^{-1}$ 分别有 $S=0.181$ 和 $0.269$。对 Si，$\\mathcal{E}_m=10^4$–$10^6\\text{ V/cm}$ 时，镜像力降垒约 10–110 mV。",
    "history": "1947年约翰·巴丁（John Bardeen）为解释硅和锗整流器势垒对金属种类不敏感的难题，提出了表面态导致费米能级钉扎的理论，这一洞见也直接引向同年年底点接触晶体管的发明；1965年考利与施敏（Cowley & Sze）给出了定量的界面层钉扎模型，而海涅（1965）与特索夫（1984）用金属诱导带隙态（MIGS）阐明了本征钉扎的量子起源。镜像力效应则早在1914年便由肖特基在真空热电子发射中预言，后被引入金属–半导体结解释反偏非饱和行为。",
    "applications": "在先进CMOS工艺中，工程师通过界面偶极层（如超薄 $\\text{TiO}_2/\\text{LaO}_x$ 插层）或二维范德华金属接触来「去钉扎（depinning）」，从而大幅降低源漏接触电阻；在功率肖特基二极管设计中，则必须通过场板、保护环或结势垒肖特基（JBS）结构限制界面电场 $\\mathcal{E}_m$，抑制镜像力引发的反偏漏电。",
    "misconceptions": [
@@ -3842,7 +3922,7 @@ window.DevText.zh = {
     "把 $W_d = \\sqrt{\\frac{2\\varepsilon_s \\phi_{Bn}}{q N_D}}$ 代入并消去因子 $q$，得到隧穿指数为 $\\frac{2\\phi_{Bn}\\sqrt{m^*\\varepsilon_s}}{\\hbar\\sqrt{N_D}} = \\frac{q\\phi_{Bn}}{E_{00}}$，其中自然引出特征能量 $E_{00} = \\frac{q\\hbar}{2}\\sqrt{\\frac{N_D}{m^*\\varepsilon_s}}$。",
     "由于零偏附近的净隧穿电流密度 $J \\propto T \\cdot V$，取导数倒数即得比接触电阻率的指数标度律 $\\rho_c = (\\partial J/\\partial V)^{-1}_{V=0} \\propto T^{-1} \\propto \\exp(q\\phi_{Bn}/E_{00})$。"
    ],
-   "example": "对比 $T = 300\\text{ K}$ 下金属与 $\\langle 100\\rangle$ n型硅（$q\\phi_{Bn} = 0.65\\text{ eV}$，$\\varepsilon_r = 11.7$，隧穿有效质量 $m^* = 0.19\\,m_0$）接触在低掺杂与重掺杂下的表现。利用实用换算式 $E_{00} = 1.857\\times 10^{-11}\\sqrt{\\frac{N_D(\\text{cm}^{-3})}{(m^*/m_0)\\varepsilon_r}}\\text{ eV}$，先算 $\\sqrt{0.19 \\times 11.7} = 1.491$，得 $E_{00} = 1.245\\times 10^{-11}\\sqrt{N_D}\\text{ eV}$。（1）当 $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$ 时，$E_{00} = 1.25\\text{ meV} \\ll k_B T = 25.9\\text{ meV}$，处于纯热电子发射区，耗尽区宽约 $240\\text{ nm}$，表现为整流肖特基结；（2）当重掺杂至 $N_D = 1\\times 10^{20}\\text{ cm}^{-3}$ 时，$E_{00} = 124.5\\text{ meV} \\approx 4.8\\,k_B T$，进入场发射隧穿区！此时 $W_d = \\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times 0.65}{1.602\\times 10^{-19}\\times 10^{20}}} = 2.90\\times 10^{-7}\\text{ cm} = 2.90\\text{ nm}$，WKB隧穿指数 $q\\phi_{Bn}/E_{00} = 0.65/0.1245 = 5.22$，透射率 $T \\sim \\exp(-5.22) = 5.4\\times 10^{-3}$，比热电子因子 $\\exp(-0.65/0.02585) = 1.2\\times 10^{-11}$ 高出近 $9$ 个数量级。该工艺典型比接触电阻率 $\\rho_c \\approx 1\\times 10^{-7}\\ \\Omega\\cdot\\text{cm}^2$：对于 $1\\ \\mu\\text{m}\\times 1\\ \\mu\\text{m}$（$10^{-8}\\text{ cm}^2$）接触孔，接触电阻 $R_c = 10\\ \\Omega$；而缩小到先进节点 $50\\text{ nm}\\times 50\\text{ nm}$（$2.5\\times 10^{-11}\\text{ cm}^2$）时，$R_c$ 会飙升至 $4\\text{ k}\\Omega$，因此纳米级晶体管必须把 $\\rho_c$ 进一步压低至 $10^{-9}\\ \\Omega\\cdot\\text{cm}^2$ 量级。",
+   "example": "对比 $T = 300\\text{ K}$ 下金属与 $\\langle 100\\rangle$ n型硅（$q\\phi_{Bn} = 0.65\\text{ eV}$，$\\varepsilon_r = 11.7$，隧穿有效质量 $m^* = 0.19\\,m_0$）接触在低掺杂与重掺杂下的表现。利用实用换算式 $E_{00} = 1.857\\times 10^{-11}\\sqrt{\\frac{N_D(\\text{cm}^{-3})}{(m^*/m_0)\\varepsilon_r}}\\text{ eV}$，先算 $\\sqrt{0.19 \\times 11.7} = 1.491$，得 $E_{00} = 1.245\\times 10^{-11}\\sqrt{N_D}\\text{ eV}$。（1）当 $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$ 时，$E_{00} = 1.25\\text{ meV} \\ll k_B T = 25.9\\text{ meV}$，处于纯热电子发射区，耗尽区宽约 $240\\text{ nm}$，表现为整流肖特基结；（2）当重掺杂至 $N_D = 1\\times 10^{20}\\text{ cm}^{-3}$ 时，$E_{00} = 124.5\\text{ meV} \\approx 4.8\\,k_B T$，进入场发射隧穿区！此时 $W_d = \\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times 0.65}{1.602\\times 10^{-19}\\times 10^{20}}} = 2.90\\times 10^{-7}\\text{ cm} = 2.90\\text{ nm}$，场发射指数 $q\\phi_{Bn}/E_{00} = 0.65/0.1245 = 5.22$，场发射指数因子 $\\sim \\exp(-5.22) = 5.4\\times 10^{-3}$，比热电子因子 $\\exp(-0.65/0.02585) = 1.2\\times 10^{-11}$ 高出近 $9$ 个数量级。该工艺典型比接触电阻率 $\\rho_c \\approx 1\\times 10^{-7}\\ \\Omega\\cdot\\text{cm}^2$：对于 $1\\ \\mu\\text{m}\\times 1\\ \\mu\\text{m}$（$10^{-8}\\text{ cm}^2$）接触孔，接触电阻 $R_c = 10\\ \\Omega$；而缩小到先进节点 $50\\text{ nm}\\times 50\\text{ nm}$（$2.5\\times 10^{-11}\\text{ cm}^2$）时，$R_c$ 会飙升至 $4\\text{ k}\\Omega$，因此纳米级晶体管必须把 $\\rho_c$ 进一步压低至 $10^{-9}\\ \\Omega\\cdot\\text{cm}^2$ 量级。 重掺杂端的宽度估算假定耗尽层压降为 0.65 V。",
    "numbers": "重掺杂欧姆接触区浓度 $N_D, N_A \\sim 10^{19}\\text{–}3\\times 10^{20}\\text{ cm}^{-3}$；耗尽势垒厚度 $W_d \\approx 1.5\\text{–}4\\text{ nm}$；常规硅化物接触 $\\rho_c \\sim 10^{-7}\\text{–}10^{-6}\\ \\Omega\\cdot\\text{cm}^2$，先进 FinFET/GAAFET 源漏接触要求 $\\rho_c \\lesssim 10^{-9}\\ \\Omega\\cdot\\text{cm}^2$。",
    "history": "20世纪60年代，随着平面集成电路诞生，如何用同一套金属布线同时可靠接触硅片上的n区与p区成为关键瓶颈。帕多瓦尼与斯特拉顿（1966）及于（A. Y. C. Yu，1970）系统建立了重掺杂肖特基势垒的场发射/热电子–场发射隧穿理论，并由此确立了离子注入重掺杂叠加自对准硅化物（Salicide）的现代欧姆接触标准工艺。",
    "applications": "几乎所有半导体器件的电极引出都依赖欧姆接触，包括先进CMOS的源漏硅化物接触、太阳能电池栅线电极、LED与激光器的p/n电极以及射频GaAs/GaN HEMT的合金化欧姆接触。",
@@ -3984,7 +4064,7 @@ window.DevText.zh = {
     "结合 $V_{bi1} + V_{bi2} = V_{bi} - V_A$，解出 $V_{bi1} = \\frac{\\varepsilon_2 N_2}{\\varepsilon_1 N_1 + \\varepsilon_2 N_2}(V_{bi} - V_A)$，代回即得 $x_1 = \\sqrt{\\frac{2\\varepsilon_1\\varepsilon_2 N_2 (V_{bi}-V_A)}{q N_1(\\varepsilon_1 N_1 + \\varepsilon_2 N_2)}}$。"
    ],
    "example": "分析 $300\\text{ K}$ 下的 $\\text{N-Al}_{0.3}\\text{Ga}_{0.7}\\text{As} / \\text{p-GaAs}$ 突变I型异质结。已知窄禁带 p-GaAs（材料1）：$E_{g1} = 1.42\\text{ eV}$，$\\varepsilon_{r1} = 12.9$，$N_A = 1\\times 10^{17}\\text{ cm}^{-3}$，$N_{V1} = 9.0\\times 10^{18}\\text{ cm}^{-3}$；宽禁带 $\\text{N-Al}_{0.3}\\text{Ga}_{0.7}\\text{As}$（材料2）：$E_{g2} = 1.80\\text{ eV}$，$\\varepsilon_{r2} = 12.0$，$N_D = 5\\times 10^{16}\\text{ cm}^{-3}$，$N_{C2} = 7.0\\times 10^{17}\\text{ cm}^{-3}$。采用公认实验偏移 $\\Delta E_C = 0.25\\text{ eV}$、$\\Delta E_V = 0.13\\text{ eV}$（注：理想安德森定则取 $\\chi_1=4.07\\text{ V}, \\chi_2=3.74\\text{ V}$ 会给出 $\\Delta E_C = 0.33\\text{ eV}$）。先算两侧费米距离：$E_{F1}-E_{V1} = 0.02585\\ln(90) = 0.116\\text{ eV}$，$E_{C2}-E_{F2} = 0.02585\\ln(14) = 0.068\\text{ eV}$。故总内建电势 $qV_{bi} = 1.42 + 0.25 - 0.068 - 0.116 = 1.486\\text{ eV}$（$V_{bi} \\approx 1.49\\text{ V}$）。电势分配比 $V_{bi1}/V_{bi2} = (12.0 \\times 5\\times 10^{16})/(12.9 \\times 1\\times 10^{17}) = 0.465$，因此较轻掺杂的 AlGaAs 侧承担 $V_{bi2} = 1.486/1.465 = 1.01\\text{ V}$，GaAs 侧承担 $V_{bi1} = 0.47\\text{ V}$。零偏耗尽区宽度 $x_2 = \\sqrt{\\frac{2\\times 12.0\\times 8.854\\times 10^{-14}\\times 1.014}{1.602\\times 10^{-19}\\times 5\\times 10^{16}}} = 164\\text{ nm}$，$x_1 = (N_D/N_A)x_2 = 82\\text{ nm}$。此外，这 $0.13\\text{ eV}$ 的价带台阶在 HBT 中可将基区空穴向发射区的无用反注入压低 $\\exp(0.13/0.02585) \\approx 153$ 倍！",
-   "numbers": "常见异质结偏移：$\\text{Al}_{0.3}\\text{Ga}_{0.7}\\text{As/GaAs}$（I型）：$\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.13\\text{ eV}$；$\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As/InP}$（I型）：$\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.35\\text{ eV}$；$\\text{InAs/GaSb}$（III型）：$E_V(\\text{GaSb}) - E_C(\\text{InAs}) \\approx 0.15\\text{ eV}$；晶格失配一般需控制在 $\\lesssim 1\\%$ 以内以维持高质量外延。",
+   "numbers": "常见异质结偏移：$\\text{Al}_{0.3}\\text{Ga}_{0.7}\\text{As/GaAs}$（I型）：$\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.13\\text{ eV}$；$\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As/InP}$（I型）：$\\Delta E_C \\approx 0.25\\text{ eV}, \\Delta E_V \\approx 0.35\\text{ eV}$；$\\text{InAs/GaSb}$（III型）：$E_V(\\text{GaSb}) - E_C(\\text{InAs}) \\approx 0.15\\text{ eV}$；晶格失配一般需控制在 $\\lesssim 1\\%$ 以内以维持高质量外延。 上述 AlGaAs/GaAs 数值相当于用约 66:34 分配 0.38 eV 的带隙差；实验使用 62:38 分配其 0.374 eV 的带隙差，得到 0.232/0.142 eV。偏移量依赖采用的参数化。",
    "history": "1957年赫伯特·克勒默（Herbert Kroemer）提出宽禁带发射区异质结晶体管理念，1963年他与若列斯·阿尔费罗夫（Zhores Alferov）分别独立提出双异质结半导体激光器构想，实现了室温连续激射；两人因开拓异质结构半导体物理与器件共同荣获2000年诺贝尔物理学奖。1962年安德森（R. L. Anderson）给出了首个异质结能带对准模型，奠定了「能带工程」的教科书起点。",
    "applications": "异质结是现代光电子与高速微电子的基石，驱动着量子阱激光器（光纤通信）、高亮蓝光/白光 InGaN LED、射频基站与雷达用的 GaAs/GaN HEMT、高速手机功放 SiGe/InGaP HBT，以及高效多结太阳电池。",
    "misconceptions": [
@@ -4018,13 +4098,13 @@ window.DevText.zh = {
     {
      "q": "宽禁带发射区异质结双极晶体管（Npn HBT）利用界面价带偏移 $\\Delta E_V$ 大幅提高发射极注入效率，其核心机制是什么？",
      "options": [
-      "$\\Delta E_V$ 额外提高了基区空穴向发射区反向注入的势垒，同时不增加发射区电子注入基区的势垒",
+      "价带偏移抑制基区向发射区的空穴反注入。电子注入取决于导带排列，并可用渐变界面缓解尖峰势垒。",
       "使基区掺杂浓度被迫降到极低水平",
       "消除了集电结的耗尽区宽度",
       "让电子和空穴都无需跨越任何势垒"
      ],
      "answer": 0,
-     "explain": "在宽禁带N发射区/窄禁带p基区HBT中，空穴反注入势垒比电子正注入势垒高出 $\\Delta E_g$（即使消除导带尖峰后仍高出 $\\Delta E_V$），按 $\\exp(\\Delta E_V/k_B T)$ 抑制无用空穴反注入，从而允许基区重掺杂以降低基区电阻而仍保持高增益。"
+     "explain": "在简单热发射近似下，空穴反注入含有 $\\exp[-\\Delta E_V/(k_BT)]$ 抑制因子。导带尖峰则需独立评估。"
     }
    ]
   },
@@ -4255,7 +4335,7 @@ window.DevText.zh = {
     {
      "name": "饱和压降解析式（本征部分）",
      "tex": "V_{CE,\\text{sat}} = V_T \\ln\\!\\left[\\frac{\\beta_R + 1 + I_C/I_B}{\\beta_R\\left(1 - \\frac{I_C}{\\beta_F I_B}\\right)}\\right]",
-     "meaning": "由小注入一维 Ebers–Moll 模型导出的本征饱和压降，仅在 $I_C/I_B < \\beta_F$（饱和区）成立；实际器件端电压还需加上集电极与发射极串联体电阻压降 $I_C r_C + I_E r_E$。",
+     "meaning": "低注入 Ebers–Moll 饱和近似。发射结和集电结都须充分正偏，使各自的指数项远大于 1，且强迫电流增益 $I_C/I_B<\\beta_F$。端电压另含串联压降 $I_Cr_C+I_Er_E$。",
      "vars": [
       [
        "V_{CE,\\text{sat}}",
@@ -4484,7 +4564,7 @@ window.DevText.zh = {
     "代入两端 pn 乘积边界条件 $p(0)n(0)=n_i^2 e^{V_{BE}/V_T}$ 与 $p(W_B)n(W_B)=n_i^2 e^{V_{BC}/V_T}$，直接得出传输电流 $I_{CT} = \\frac{q A n_i^2}{\\int_0^{W_B} \\frac{p(x)}{D_n(x)}\\,dx}\\left(e^{V_{BE}/V_T} - e^{V_{BC}/V_T}\\right)$，这不仅证明了互易定理 $\\alpha_F I_{ES}=\\alpha_R I_{CS}=I_S$，也给出了 Moll–Ross 关系与古梅尔数 $G_B$。",
     "把 $I_{CS}=I_S/\\alpha_R=I_S(1+1/\\beta_R)$ 与 $I_{ES}=I_S(1+1/\\beta_F)$ 代回注入形式，即得传输形式与 $V_{BC}=0$ 时的 Gummel 图方程 $I_C = I_S e^{V_{BE}/V_T}$、$I_B = (I_S/\\beta_F)e^{V_{BE}/V_T}$。"
    ],
-   "example": "对某硅 NPN BJT 在 300 K（$V_T=25.85\\,\\text{mV}$）下实测 Gummel 图（$V_{BC}=0$）：理想段 $V_{BE}=0.600\\,\\text{V}$ 处测得 $I_C=120\\,\\mu\\text{A}$，$I_B=1.00\\,\\mu\\text{A}$；反向测量 $V_{BC}=0.600\\,\\text{V}$、$V_{BE}=0$ 时测得 $|I_E|=120\\,\\mu\\text{A}$，$I_B=60.0\\,\\mu\\text{A}$。提取 Ebers–Moll 参数：（1）$\\beta_F = I_C/I_B = 120/1.00 = 120$（$\\alpha_F=120/121=0.9917$）；（2）$\\beta_R = |I_E|/I_B = 120/60.0 = 2.0$（$\\alpha_R=2/3=0.6667$）；（3）由于 $\\exp(0.600/0.02585)=\\exp(23.211)=1.203\\times 10^{10}$，传输饱和电流 $I_S = 1.20\\times 10^{-4}/(1.203\\times 10^{10}) = 9.97\\times 10^{-15}\\,\\text{A}\\approx 10.0\\,\\text{fA}$，进而 $I_{ES}=I_S/\\alpha_F=10.1\\,\\text{fA}$，$I_{CS}=I_S/\\alpha_R=15.0\\,\\text{fA}$；（4）若保持理想斜率，当 $V_{BE}$ 增至 $0.720\\,\\text{V}$（增加 $0.120\\,\\text{V}$），预测 $I_C = 120\\,\\mu\\text{A}\\times\\exp(0.120/0.02585) = 120\\,\\mu\\text{A}\\times 103.8 = 12.5\\,\\text{mA}$；若实测低于此值，即可据此提取发射极与基极串联电阻及大注入拐点电流 $I_{KF}$。",
+   "example": "对某硅 NPN BJT 在 300 K（$V_T=25.85\\,\\text{mV}$）下实测 Gummel 图（$V_{BC}=0$）：理想段 $V_{BE}=0.600\\,\\text{V}$ 处测得 $I_C=120\\,\\mu\\text{A}$，$I_B=1.00\\,\\mu\\text{A}$；反向测量 $V_{BC}=0.600\\,\\text{V}$、$V_{BE}=0$ 时测得 $|I_E|=120\\,\\mu\\text{A}$，$I_B=60.0\\,\\mu\\text{A}$。提取 Ebers–Moll 参数：（1）$\\beta_F = I_C/I_B = 120/1.00 = 120$（$\\alpha_F=120/121=0.9917$）；（2）$\\beta_R = |I_E|/I_B = 120/60.0 = 2.0$（$\\alpha_R=2/3=0.6667$）；（3）由于 $\\exp(0.600/0.02585)=\\exp(23.211)=1.203\\times 10^{10}$，传输饱和电流 $I_S = 1.20\\times 10^{-4}/(1.203\\times 10^{10}) = 9.97\\times 10^{-15}\\,\\text{A}\\approx 10.0\\,\\text{fA}$，进而 $I_{ES}=I_S/\\alpha_F=10.1\\,\\text{fA}$，$I_{CS}=I_S/\\alpha_R=15.0\\,\\text{fA}$；（4）若保持理想斜率，当 $V_{BE}$ 增至 $0.720\\,\\text{V}$（增加 $0.120\\,\\text{V}$），预测 $I_C = 120\\,\\mu\\text{A}\\times\\exp(0.120/0.02585) = 120\\,\\mu\\text{A}\\times 103.8 = 12.5\\,\\text{mA}$。 若实测值低于理想外推，则说明输运偏离了此模型。区分串联电阻和高注入效应需要更多偏压及电流数据，并用相应模型拟合。",
    "numbers": "典型硅微电子 BJT（300 K）：$I_S \\sim 10^{-17}\\text{–}10^{-13}\\,\\text{A}$（与面积成正比），基区古梅尔数 $G_B \\sim 10^{12}\\text{–}10^{13}\\,\\text{cm}^{-2}$，理想 Gummel 斜率 $59.5\\,\\text{mV/dec}$（300 K），SCR 复合段 $n_E\\approx 1.5\\text{–}2.0$。",
    "history": "1954 年，贝尔实验室的 J. J. Ebers 与 J. L. Moll 在《Proc. IRE》发表经典论文，首次建立了适用于全工作区的晶体管大信号等效模型；1956 年 Moll 与 Ross 推广至非均匀基区。1970 年，同样在贝尔实验室的 H. K. Gummel 与 H. C. Poon 提出基于基区总多数载流子电荷 $Q_B$ 的 Gummel–Poon 积分电荷控制模型，将厄利效应、大注入与耗尽区复合纳入其中，奠定了现代 SPICE BJT 紧凑模型的基石。",
    "applications": "Ebers–Moll 与 Gummel–Poon 模型内置于几乎所有电路仿真器（SPICE、Spectre 等）中；Gummel 图是半导体晶圆厂量产监控、工艺良率诊断及 SPICE 模型参数提取（如 $I_S, \\beta_F, I_{SE}, I_{KF}, R_E, R_B$）的标准电学测试手段。",
@@ -4535,8 +4615,8 @@ window.DevText.zh = {
    "principle": [
     "理想 BJT 在正向放大区的集电极电流 $I_C$ 与 $V_{CE}$ 无关，输出特性曲线呈水平直线。然而在实际器件中，增大 $V_{CE}$ 会直接增大集电结的反向偏压 $V_{CB}=V_{CE}-V_{BE}$，使 CB 结耗尽区宽度 $W_{\\text{dep},C}$ 按 $\\sqrt{V_{bi,C}+V_{CB}}$ 扩张。耗尽区同时向集电区和基区两侧伸展，其侵蚀入中性基区的深度 $x_{pC}$ 增大，导致有效中性基区宽度 $W_B(V_{CB}) = W_{B,\\text{met}} - x_{pE} - x_{pC}(V_{CB})$ 缩短——这就是 1952 年由厄利（J. M. Early）阐明的**基区宽度调制效应**。",
     "在交互动画中向右拖动 $V_{CE}$ 滑块，能清晰看到 CB 耗尽区边界向左推移、中性基区变窄，基区少子浓度三角形的底边 $W_B$ 缩短而斜边变陡。由于 $I_C \\propto 1/W_B$，即使保持 $V_{BE}$ 恒定，$I_C$ 也会随 $V_{CE}$ 增大而上升；在恒定 $I_B$ 曲线上同样如此（现代硅 BJT 的 $I_B$ 主要由发射结空穴逆流决定，与 $W_B$ 无关，故固定 $I_B$ 基本等同于固定 $V_{BE}$；若计入基区复合减小，上扬幅度还会略大）。",
-    "将正向放大区不同 $I_B$ 对应的 $I_C\\text{–}V_{CE}$ 斜线反向延长，它们近似汇聚于负 $V_{CE}$ 轴上的同一点 $-V_A$，由此定义**厄利电压（Early Voltage）** $V_A>0$。在耗尽近似与小调制（$V_{CE}\\ll V_A$）条件下，可写出简洁的一阶修正公式 $I_C \\approx I_S e^{V_{BE}/V_T}(1+V_{CE}/V_A)$，相应的小信号输出电阻 $r_o = (\\partial I_C/\\partial V_{CE})^{-1} \\approx V_A/I_C$。物理上 $V_A = Q_B'/C_{jC}'$，等于单位面积中性基区总电荷除以集电结单位面积势垒电容，这直接揭示了提高 $V_A$ 的途径：增加基区掺杂或厚度（增大 $N_B W_B$），或降低集电区掺杂 $N_C$（使耗尽区主要向集电区而非基区扩张）。",
-    "在器件设计中厄利效应带来了经典的折中关系：提高 $N_B W_B$ 虽然增大了 $V_A$ 和单管本征电压增益 $g_m r_o = V_A/V_T$，却会降低电流增益 $\\beta_F$ 并延长基区渡越时间（降低特征频率 $f_T$），因此工程上常用 $\\beta_F V_A$ 乘积衡量工艺优劣。当 $V_{CE}$ 过高以致 $W_B(V_{CB})$ 被压缩到零、CB 与 EB 两个耗尽区直接相碰时，还会发生灾难性的**基区穿通（Punch-through）**，电流骤增失控。"
+    "有源区输出特性的工作点切线外推至负电压轴，截点为 $-V_A$。局部斜率尺度为 $V_{A,\\text{local}}=I_Cr_o=V_A+V_{CE}$。均匀基区近似给出 $V_{A,\\text{local}}\\approx Q_B'/C_{jC}'$。更大的基区剂量或较轻的集电区掺杂通常增大该尺度。",
+    "在器件设计中厄利效应带来了经典的折中关系：提高 $N_B W_B$ 虽然增大了 $V_{A,\\text{local}}$ 和单管本征电压增益 $g_m r_o = V_{A,\\text{local}}/V_T$，却会降低电流增益 $\\beta_F$ 并延长基区渡越时间（降低特征频率 $f_T$），因此工程上常用 $\\beta_F V_{A,\\text{local}}$ 乘积衡量工艺优劣。当 $V_{CE}$ 过高以致 $W_B(V_{CB})$ 被压缩到零、CB 与 EB 两个耗尽区直接相碰时，还会发生灾难性的**基区穿通（Punch-through）**，电流骤增失控。"
    ],
    "equations": [
     {
@@ -4578,7 +4658,7 @@ window.DevText.zh = {
      "vars": [
       [
        "V_A",
-       "厄利电压（正值）",
+       "线性外推零电流截点 $-V_A$ 的幅值",
        "V"
       ],
       [
@@ -4589,9 +4669,9 @@ window.DevText.zh = {
      ]
     },
     {
-     "name": "厄利电压的电荷-电容物理表达式",
-     "tex": "V_A = -\\frac{W_B}{\\partial W_B / \\partial V_{CB}} = \\frac{q N_B W_B}{C_{jC}'} = \\frac{Q_B'}{C_{jC}'}",
-     "meaning": "精确揭示 $V_A$ 由单位面积中性基区电荷 $Q_B'$ 与 CB 结单位面积耗尽电容 $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C}$ 之比决定；适用于任意一维基区（将 $qN_B W_B$ 推广为积分电荷 $Q_B'$）。",
+     "name": "局部厄利电压尺度",
+     "tex": "V_{A,\\text{local}}=I_Cr_o=-\\frac{W_B}{\\partial W_B/\\partial V_{CB}}\\approx\\frac{qN_BW_B}{C_{jC}'}=\\frac{Q_B'}{C_{jC}'}",
+     "meaning": "在固定 $V_{BE}$、$I_C\\propto1/W_B$ 的近似中，左侧给出局部斜率尺度。对均匀基区，电荷与结电容之比可估算该尺度。",
      "vars": [
       [
        "Q_B'",
@@ -4602,13 +4682,18 @@ window.DevText.zh = {
        "C_{jC}'",
        "单位面积 CB 结势垒电容",
        "\\text{F/cm}^2"
+      ],
+      [
+       "V_{A,\\text{local}}",
+       "工作点集电极电流与小信号输出电阻之积",
+       "V"
       ]
      ]
     },
     {
      "name": "小信号输出电阻与本征增益",
-     "tex": "r_o = \\left(\\frac{\\partial I_C}{\\partial V_{CE}}\\right)^{-1} = \\frac{V_A + V_{CE}}{I_C} \\approx \\frac{V_A}{I_C}, \\quad g_m r_o \\approx \\frac{V_A}{V_T}",
-     "meaning": "给出共发射极输出电阻 $r_o$ 及单管最大无负载电压增益 $g_m r_o$；表明单级 BJT 放大器的本征增益极限几乎只由 $V_A$ 与温度决定。",
+     "tex": "r_o=\\left(\\frac{\\partial I_C}{\\partial V_{CE}}\\right)^{-1}=\\frac{V_{A,\\text{local}}}{I_C},\\qquad V_A=V_{A,\\text{local}}-V_{CE},\\qquad g_mr_o\\approx\\frac{V_{A,\\text{local}}}{V_T}",
+     "meaning": "对工作点切线，负轴截点位于 $-V_A$。当 $V_{CE}$ 远小于 $V_A$ 时，两个电压尺度近似相等。增益式取 $g_m\\approx I_C/V_T$。",
      "vars": [
       [
        "r_o",
@@ -4627,11 +4712,11 @@ window.DevText.zh = {
     "从正向放大区理想集电极电流 $I_C = \\frac{q A D_{nB} n_i^2}{N_B W_B(V_{CB})} e^{V_{BE}/V_T}$ 出发，在固定 $V_{BE}$ 下对 $V_{CB}$（近似等于对 $V_{CE}$）求偏导。",
     "得到相对变化率 $\\frac{1}{I_C}\\frac{\\partial I_C}{\\partial V_{CB}} = -\\frac{1}{W_B}\\frac{\\partial W_B}{\\partial V_{CB}}$。",
     "在基区边缘，中性宽度减少 $-dW_B$ 所暴露出的负电离受主电荷变化量恰等于 CB 结耗尽电容充放电量：$dQ_{\\text{dep}}' = q N_B (-dW_B) = C_{jC}' dV_{CB}$，因此 $-\\frac{\\partial W_B}{\\partial V_{CB}} = \\frac{C_{jC}'}{q N_B}$。",
-    "按厄利电压定义 $\\frac{1}{V_A} \\equiv \\frac{1}{I_C}\\frac{\\partial I_C}{\\partial V_{CB}}$，代入上式立得 $V_A = \\frac{q N_B W_B}{C_{jC}'} = \\frac{Q_B'}{C_{jC}'}$。",
-    "对 $I_C(V_{CE})$ 在工作点附近做一阶泰勒展开，得 $I_C \\approx I_{C0}\\left(1 + \\frac{V_{CE}}{V_A}\\right)$，从而切线斜率 $\\frac{\\partial I_C}{\\partial V_{CE}} = \\frac{I_{C0}}{V_A} \\approx \\frac{I_C}{V_A+V_{CE}}$，倒数即为 $r_o \\approx V_A/I_C$。",
-    "结合跨导 $g_m = \\frac{\\partial I_C}{\\partial V_{BE}} = \\frac{I_C}{V_T}$，立得单管本征增益 $g_m r_o \\approx \\frac{V_A}{V_T}$。"
+    "取倒数即得局部尺度 $V_{A,\\text{local}}=Q_B'/C_{jC}'$。",
+    "切线斜率为 $I_C/V_{A,\\text{local}}$，故 $r_o=V_{A,\\text{local}}/I_C$。线性外推到零电流还需从工作点的 $V_{CE}$ 向左减去 $V_{A,\\text{local}}$。",
+    "乘以 $g_m\\approx I_C/V_T$ 得到工作点本征增益 $g_mr_o\\approx V_{A,\\text{local}}/V_T$。"
    ],
-   "example": "某硅 NPN BJT 在 300 K（$\\varepsilon_s=1.036\\times 10^{-12}\\,\\text{F/cm}$，$n_i=1.0\\times 10^{10}\\,\\text{cm}^{-3}$，$V_T=25.85\\,\\text{mV}$）具有均匀掺杂 $N_B=5.0\\times 10^{16}\\,\\text{cm}^{-3}$、$N_C=2.0\\times 10^{15}\\,\\text{cm}^{-3}$。在偏置 $V_{CB}=5.0\\,\\text{V}$ 时测得有效中性基区宽度 $W_B=0.40\\,\\mu\\text{m}=4.0\\times 10^{-5}\\,\\text{cm}$，工作电流 $I_C=1.0\\,\\text{mA}$。计算：（1）CB 结内建电势 $V_{bi,C} = 0.02585\\ln\\!\\left(\\frac{5\\times 10^{16}\\times 2\\times 10^{15}}{10^{20}}\\right)=0.714\\,\\text{V}$；（2）总 CB 耗尽宽度 $W_{\\text{dep},C}=\\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times (0.714+5.0)}{1.602\\times 10^{-19}}\\left(\\frac{1}{5\\times 10^{16}}+\\frac{1}{2\\times 10^{15}}\\right)} = \\sqrt{7.39\\times 10^7\\times 5.20\\times 10^{-16}} = 1.96\\,\\mu\\text{m}$，其中伸入基区 $x_{pC}=1.96\\times\\frac{2}{52}=0.075\\,\\mu\\text{m}$；（3）单位面积结电容 $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C} = 5.29\\,\\text{nF/cm}^2$；（4）基区电荷 $Q_B' = 1.602\\times 10^{-19}\\times 5.0\\times 10^{16}\\times 4.0\\times 10^{-5} = 3.20\\times 10^{-7}\\,\\text{C/cm}^2$；（5）厄利电压 $V_A = Q_B'/C_{jC}' = 60.6\\,\\text{V}$；小信号输出电阻 $r_o \\approx 60.6\\,\\text{V}/1.0\\,\\text{mA} = 60.6\\,\\text{k}\\Omega$；单管本征电压增益 $g_m r_o = 60.6/0.02585 \\approx 2340$。",
+   "example": "某硅 NPN BJT 在 300 K（$\\varepsilon_s=1.036\\times 10^{-12}\\,\\text{F/cm}$，$n_i=1.0\\times 10^{10}\\,\\text{cm}^{-3}$，$V_T=25.85\\,\\text{mV}$）具有均匀掺杂 $N_B=5.0\\times 10^{16}\\,\\text{cm}^{-3}$、$N_C=2.0\\times 10^{15}\\,\\text{cm}^{-3}$。在偏置 $V_{CB}=5.0\\,\\text{V}$ 时测得有效中性基区宽度 $W_B=0.40\\,\\mu\\text{m}=4.0\\times 10^{-5}\\,\\text{cm}$，工作电流 $I_C=1.0\\,\\text{mA}$。计算：（1）CB 结内建电势 $V_{bi,C} = 0.02585\\ln\\!\\left(\\frac{5\\times 10^{16}\\times 2\\times 10^{15}}{10^{20}}\\right)=0.714\\,\\text{V}$；（2）总 CB 耗尽宽度 $W_{\\text{dep},C}=\\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times (0.714+5.0)}{1.602\\times 10^{-19}}\\left(\\frac{1}{5\\times 10^{16}}+\\frac{1}{2\\times 10^{15}}\\right)} = \\sqrt{7.39\\times 10^7\\times 5.20\\times 10^{-16}} = 1.96\\,\\mu\\text{m}$，其中伸入基区 $x_{pC}=1.96\\times\\frac{2}{52}=0.075\\,\\mu\\text{m}$；（3）单位面积结电容 $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C} = 5.29\\,\\text{nF/cm}^2$；（4）基区电荷 $Q_B' = 1.602\\times 10^{-19}\\times 5.0\\times 10^{16}\\times 4.0\\times 10^{-5} = 3.20\\times 10^{-7}\\,\\text{C/cm}^2$；（5）局部厄利电压尺度 $V_{A,\\text{local}} = Q_B'/C_{jC}' = 60.6\\,\\text{V}$；小信号输出电阻 $r_o \\approx 60.6\\,\\text{V}/1.0\\,\\text{mA} = 60.6\\,\\text{k}\\Omega$；单管本征电压增益 $g_m r_o = 60.6/0.02585 \\approx 2340$。 若此时 $V_{BE}=0.70\\text{ V}$，则 $V_{CE}=5.70\\text{ V}$，截点幅值约为 $60.6-5.7=54.9\\text{ V}$。",
    "numbers": "典型硅 BJT 厄利电压：$V_A \\sim 30\\text{–}150\\,\\text{V}$（高压/模拟 NPN 可达 $>100\\,\\text{V}$，超薄基区高频管常降至 $15\\text{–}40\\,\\text{V}$；SiGe 缓变基区 HBT 借 Ge 组分抑制调制可实现 $V_A > 100\\,\\text{V}$ 且保持高 $f_T$）；典型本征增益 $g_m r_o \\sim 1000\\text{–}5000$。",
    "history": "1952 年 11 月，贝尔实验室的詹姆斯·厄利（James M. Early）在《Proc. IRE》发表论文《结型晶体管中空间电荷层展宽的影响》，首次定量解释了实测晶体管有限输出电导与基区反馈电导的物理根源。该发现随后启发他提出了内置本征层的 PNIP/NPIN 晶体管结构，显著提升了晶体管的高频与高压性能。",
    "applications": "厄利效应直接决定了模拟集成电路中电流镜的匹配精度、共发射极放大器的开环电压增益上限；电路中常通过共源共栅（Cascode）结构固定下管的 $V_{CE}$ 来有效屏蔽厄利效应。",
@@ -4642,7 +4727,7 @@ window.DevText.zh = {
    ],
    "quiz": [
     {
-     "q": "在均匀掺杂硅 NPN BJT 中，若保持其他参数不变而将集电区掺杂浓度 $N_C$ 降低一半，厄利电压 $V_A$ 将如何变化？",
+     "q": "在均匀掺杂硅 NPN BJT 中，若保持其他参数不变而将集电区掺杂浓度 $N_C$ 降低一半，厄利电压 $V_{A,\\text{local}}$ 将如何变化？",
      "options": [
       "增大",
       "减小",
@@ -4650,7 +4735,7 @@ window.DevText.zh = {
       "先减小后变为负值"
      ],
      "answer": 0,
-     "explain": "降低 $N_C$ 使集电结耗尽区更多地向集电区而非基区扩张（$C_{jC}'$ 减小），削弱了对中性基区宽度 $W_B$ 的调制，由 $V_A=Q_B'/C_{jC}'$ 可知 $V_A$ 增大。"
+     "explain": "降低 $N_C$ 使集电结耗尽区更多地向集电区而非基区扩张（$C_{jC}'$ 减小），削弱了对中性基区宽度 $W_B$ 的调制，由 $V_{A,\\text{local}}=Q_B'/C_{jC}'$ 可知 $V_A$ 增大。"
     },
     {
      "q": "某 BJT 的厄利电压 $V_A=80\\,\\text{V}$，在 300 K（$V_T\\approx 25.9\\,\\text{mV}$）、$I_C=2.0\\,\\text{mA}$ 处工作，其小信号输出电阻 $r_o$（取 $r_o\\approx V_A/I_C$）与本征增益 $g_m r_o$ 分别约为多少？",
@@ -4747,8 +4832,8 @@ window.DevText.zh = {
     },
     {
      "name": "Webster 大注入近似关系",
-     "tex": "n_B(0) \\approx n_i \\exp\\!\\left(\\frac{V_{BE}}{2 V_T}\\right), \\quad I_C \\propto \\exp\\!\\left(\\frac{V_{BE}}{2 V_T}\\right) \\;\\Rightarrow\\; \\beta_F \\propto \\frac{1}{I_C}",
-     "meaning": "当 $n_B(0) \\gg N_B$ 时基区电中性迫使 $p_B\\approx n_B$，使 $I_C$ 理想因子趋近 2，而空穴逆流仍近似按 $e^{V_{BE}/V_T}$ 增长，导致 $\\beta_F$ 随 $I_C$ 反比下降。",
+     "tex": "n_B(0)\\approx n_i e^{V_{BE}/(2V_T)},\\qquad I_C\\propto e^{V_{BE}/(2V_T)},\\quad I_B\\propto e^{V_{BE}/V_T}\\ \\Rightarrow\\ \\beta_F\\propto 1/I_C",
+     "meaning": "当 $n_B(0) \\gg N_B$ 时基区电中性迫使 $p_B\\approx n_B$，使 $I_C$ 理想因子趋近 2，而空穴逆流仍近似按 $e^{V_{BE}/V_T}$ 增长，导致 $\\beta_F$ 随 $I_C$ 反比下降。 这里基极电流假定由仍处于低注入的发射区空穴电流主导。",
      "vars": [
       [
        "n_B(0)",
@@ -4821,7 +4906,7 @@ window.DevText.zh = {
      "explain": "当移动电子密度 $n_C = J_C/(q v_{\\text{sat}})$ 足够大、使 $J_C \\ge J_K$ 时，净空间电荷反转并使冶金 CB 结处电场归零，基区空穴涌入 $N^-$ 集电区造成基区展宽。"
     },
     {
-     "q": "若在动画中提高反向偏压 $V_{CB}$ 或提高集电区掺杂 $N_C$，临界柯克电流密度 $J_K$ 将如何变化？",
+     "q": "按模型，在集电层宽度 $W_C$ 固定时，增大集电结反偏 $V_{CB}$ 或提高 $N_C$，临界电流密度 $J_K$ 如何变化？",
      "options": [
       "增大（推迟柯克效应发生）",
       "减小（提前触发柯克效应）",
@@ -4856,8 +4941,8 @@ window.DevText.zh = {
    "equations": [
     {
      "name": "特征频率与混合 π 模型关系",
-     "tex": "f_T = \\beta_0 f_\\beta = \\frac{g_m}{2\\pi (C_\\pi + C_\\mu)} = \\frac{1}{2\\pi \\tau_{ec}}",
-     "meaning": "给出共发射极单位电流增益截止频率 $f_T$ 与低频电流增益 $\\beta_0$、$-3\\text{ dB}$ 带宽 $f_\\beta$、跨导 $g_m$ 及总发射极-集电极延迟 $\\tau_{ec}$ 的关系；适用于准静态小信号混合 $\\pi$ 模型、低注入且频率远低于右半平面零点 $g_m / (2\\pi C_\\mu)$ 的正向放大区。",
+     "tex": "f_T=f_\\beta\\sqrt{\\beta_0^2-1}\\approx\\beta_0 f_\\beta\\approx\\frac{g_m}{2\\pi(C_\\pi+C_\\mu)}=\\frac{1}{2\\pi\\tau_{ec}}",
+     "meaning": "单极点电流增益模型中，首个等式要求 $\\beta_0>1$，高增益时有 $f_T\\approx\\beta_0f_\\beta$。电容表达式为正向有源区低注入下的准静态小信号近似，忽略右半平面零点的影响。",
      "vars": [
       [
        "f_T",
@@ -5199,7 +5284,7 @@ window.DevText.zh = {
     "结合集电结边界条件 $n(1) = 0$ 求解该一阶线性微分方程，得到基区电子分布 $n(u) = \\frac{A}{\\zeta}\\left[1 - e^{-\\zeta(1-u)}\\right]$。令 $u = 0$，解出 $J_n = \\frac{q D_{n,\\text{SiGe}} n_B(0)}{W_B} \\frac{\\zeta}{1 - e^{-\\zeta}}$，与硅均匀基区电流对比即得增益提升公式。",
     "最后对少子电荷积分求基区渡越时间：$\\tau_{b,\\text{SiGe}} = \\frac{q W_B \\int_0^1 n(u)\\,du}{J_n} = \\frac{W_B^2}{D_{n,\\text{SiGe}} \\zeta}\\left[1 - \\frac{1 - e^{-\\zeta}}{\\zeta}\\right]$。除以均匀硅基区渡越时间 $\\tau_{b,\\text{Si}} = \\frac{W_B^2}{2 D_{n,\\text{Si}}}$，便得到渡越时间缩减比公式。"
    ],
-   "example": "在 $T = 300\\text{ K}$（$k_B T = 25.85\\text{ meV}$）下，设计一只中性基区宽度 $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$ 的梯形 Ge 分布 SiGe HBT，Ge 组分从发射结端 $x(0) = 0.08$（$8\\%$）线性增至集电结端 $x(W_B) = 0.22$（$22\\%$），取 $\\tilde{\\gamma}\\tilde{\\eta} \\approx 1$ 与 $D_n = 10\\text{ cm}^2/\\text{s}$ 做一阶估算。(1) 禁带变窄量：发射结端 $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$；跨基区梯度 $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$。(2) 归一化参数：$\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$（$e^{2.321} \\approx 10.19$），$\\zeta = 105 / 25.85 \\approx 4.062$（$e^{-\\zeta} \\approx 0.0172$）。(3) 增益提升比：$\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1$ 倍，这意味着即使把基区掺杂 $N_B$ 提高 $5$ 倍以压低 $R_B$，增益仍是同尺寸硅 BJT 的约 $8.4$ 倍。(4) 基区准电场与渡越时间：$\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$；同宽度硅 BJT 基区渡越时间为 $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$，而 SiGe HBT 缩减比为 $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$，故 $\\tau_{b,\\text{SiGe}} \\approx 0.30\\text{ ps}$（提速约 $2.7$ 倍）。",
+   "example": "在 $T = 300\\text{ K}$（$k_B T = 25.85\\text{ meV}$）下，设计一只中性基区宽度 $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$ 的梯形 Ge 分布 SiGe HBT，Ge 组分从发射结端 $x(0) = 0.08$（$8\\%$）线性增至集电结端 $x(W_B) = 0.22$（$22\\%$），取 $\\tilde{\\gamma} \\approx 1,\\quad \\tilde{\\eta} \\approx 1$ 与 $D_n = 10\\text{ cm}^2/\\text{s}$ 做一阶估算。(1) 禁带变窄量：发射结端 $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$；跨基区梯度 $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$。(2) 归一化参数：$\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$（$e^{2.321} \\approx 10.19$），$\\zeta = 105 / 25.85 \\approx 4.062$（$e^{-\\zeta} \\approx 0.0172$）。(3) 增益提升比：$\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1$ 倍，这意味着即使把基区掺杂 $N_B$ 提高 $5$ 倍以压低 $R_B$，增益仍是同尺寸硅 BJT 的约 $8.4$ 倍。(4) 基区准电场与渡越时间：$\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$；同宽度硅 BJT 基区渡越时间为 $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$，而 SiGe HBT 缩减比为 $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$，故 $\\tau_{b,\\text{SiGe}} \\approx 0.30\\text{ ps}$（提速约 $2.7$ 倍）。",
    "numbers": "商用 SiGe BiCMOS HBT：$W_B \\approx 15\\text{–}40\\text{ nm}$，$N_B \\sim 10^{19}\\text{ cm}^{-3}$，$f_T / f_{\\max} \\approx 250\\text{–}450\\text{ GHz} / 350\\text{–}700\\text{ GHz}$；InP/InGaAs DHBT：$f_T \\approx 400\\text{–}600\\text{ GHz}$、$f_{\\max} > 1\\text{ THz}$，$BV_{CEO} \\approx 3\\text{–}6\\text{ V}$；GaAs/InGaP 功放 HBT：$BV_{CEO} \\approx 12\\text{–}20\\text{ V}$。",
    "history": "1951 年 W. Shockley 曾在专利中构想宽禁带发射区，1957 年 Herbert Kroemer 完整提出 HBT 理论与漂移基区思想（并因此与 Zhores Alferov 等共享 2000 年诺贝尔物理学奖）。受限于高质量外延生长技术，HBT 直到 1970–1980 年代分子束外延（MBE）与金属有机化学气相沉积（MOCVD）成熟后才在 GaAs/AlGaAs 上实用化；1987 年 IBM 团队演示首只 SiGe HBT 并推动其与硅 CMOS 融合，彻底改写了高频通信与雷达芯片格局。",
    "applications": "GaAs/InGaP HBT 主导智能手机射频功率放大器（PA）；SiGe BiCMOS HBT 广泛用于 77 GHz 车载毫米波雷达、5G/6G 射频前端与高速光互连芯片；InP DHBT 则面向太赫兹成像、射电天文与超高速测试仪器等极限频段。",
@@ -5214,12 +5299,12 @@ window.DevText.zh = {
      "q": "相比传统硅 BJT，HBT 设计师利用禁带差 $\\Delta E_g$ 带来的指数级增益红利，最核心的器件结构改变是：",
      "options": [
       "把发射区掺杂提高到 $10^{21}\\text{ cm}^{-3}$ 以追求 $\\beta > 10^5$",
-      "大幅提高基区掺杂（使 $N_B \\gg N_E$）并压薄基区，从而显著降低 $R_B$、提升 $f_{\\max}$ 与厄利电压 $V_A$",
+      "允许提高基区掺杂并减薄基区，在降低 $R_B$、缩短渡越时间的同时保留实用的电流增益。",
       "将基区做厚以增加载流子存储时间",
       "取消集电结反偏电压，使器件在饱和区工作"
      ],
      "answer": 1,
-     "explain": "HBT 并非为了盲目追求超高 $\\beta$，而是把 $\\exp(\\Delta E_g / k_B T)$ 提供的巨大注入效率余量用于倒置掺杂（$N_B \\gg N_E$）和极薄基区，直接压低基区电阻 $R_B$、防止穿通并提高 $f_T$、$f_{\\max}$ 与 $V_A$。"
+     "explain": "带隙差抑制空穴反注入，提供增益余量。最佳发射区与基区的掺杂比例取决于器件设计。"
     },
     {
      "q": "在梯形 Ge 分布的 SiGe HBT 中，发射结边界 Ge 含量 $x(0)$ 与横跨基区的 Ge 梯度 $\\Delta x = x(W_B) - x(0)$ 分别主要起什么作用？",
@@ -5337,8 +5422,8 @@ window.DevText.zh = {
     },
     {
      "name": "理想 MOS 电压分配方程",
-     "tex": "V_G = V_{\\text{ox}} + \\psi_s = -\\frac{Q_s}{C_{\\text{ox}}} + \\psi_s",
-     "meaning": "由高斯定律与电势叠加给出：外加栅压分配在氧化层压降 $V_{\\text{ox}}$ 与半导体表面势 $\\psi_s$ 两部分；假设理想 MOS 结构（$V_{FB}=0$）且氧化层完全绝缘无漏电。",
+     "tex": "V_G=V_{FB}+\\psi_s+V_{\\text{ox}}=V_{FB}+\\psi_s-\\frac{Q_s}{C_{\\text{ox}}}",
+     "meaning": "相对于平带电压的过驱动分配给表面势和氧化层压降。假设 $V_{FB}$ 固定，忽略栅漏电。",
      "vars": [
       [
        "V_G",
@@ -5359,6 +5444,16 @@ window.DevText.zh = {
        "C_{\\text{ox}}",
        "单位面积氧化层电容",
        "F/cm^2"
+      ],
+      [
+       "V_{FB}",
+       "平带电压",
+       "V"
+      ],
+      [
+       "\\psi_s",
+       "相对体区的半导体表面势",
+       "V"
       ]
      ]
     }
@@ -5599,7 +5694,7 @@ window.DevText.zh = {
     {
      "name": "平带电压",
      "tex": "V_{FB} = \\phi_{MS} - \\frac{Q_f}{C_{\\text{ox}}}, \\quad \\phi_{MS} = \\Phi_M - \\left(\\chi_{\\text{Si}} + \\frac{E_g}{2q} + \\phi_F\\right)",
-     "meaning": "使半导体表面能带完全拉平（$\\psi_s = 0$）所需的栅压；第二式针对 p 型衬底，假设氧化层电荷集中于界面处且界面态贡献可忽略。",
+     "meaning": "使半导体表面能带完全拉平（$\\psi_s = 0$）所需的栅压；第二式针对 p 型衬底，假设氧化层电荷集中于界面处且界面态贡献可忽略。 此处取 $E_i\\approx(E_c+E_v)/2$；保留本征能级偏移时用 $(E_c-E_i)/q$ 代替 $E_g/(2q)$。",
      "vars": [
       [
        "V_{FB}",
@@ -5624,12 +5719,22 @@ window.DevText.zh = {
       [
        "E_g",
        "硅的禁带宽度（1.12 eV）",
-       "eV"
+       "J"
       ],
       [
        "Q_f",
        "单位面积固定氧化层电荷",
        "C/cm^2"
+      ],
+      [
+       "q",
+       "元电荷",
+       "C"
+      ],
+      [
+       "E_c-E_i",
+       "导带边缘与本征能级之差，用于超出禁带中点近似时",
+       "J"
       ]
      ]
     },
@@ -5686,7 +5791,7 @@ window.DevText.zh = {
     "将 $\\psi_s = 2\\phi_F$ 与 $Q_s = Q_{d,\\max}$ 代回电压分配式，即得 $V_{th0} = V_{FB} + 2\\phi_F + \\frac{\\sqrt{2\\varepsilon_{\\text{Si}} q N_A (2\\phi_F)}}{C_{\\text{ox}}}$。",
     "当施加源–衬反偏 $V_{SB} > 0$ 时，电子准费米能级相对空穴准费米能级下移 $qV_{SB}$，强反型所需的总耗尽区压降变为 $2\\phi_F + V_{SB}$，耗尽电荷增至 $\\sqrt{2\\varepsilon_{\\text{Si}} q N_A (2\\phi_F + V_{SB})}$，与零衬偏值作差即得体效应项 $\\gamma(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F})$。"
    ],
-   "example": "计算 $T = 300\\text{ K}$ 下 $n^+$ 多晶硅栅（$\\Phi_M \\approx \\chi_{\\text{Si}} = 4.05\\text{ V}$）n-MOSFET 的阈值电压：已知 $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$，$t_{\\text{ox}} = 10\\text{ nm}$（$C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$），$Q_f/q = +1.0 \\times 10^{11}\\text{ cm}^{-2}$。第一步求体费米势：$\\phi_F = 0.02585 \\times \\ln(10^{17}/10^{10}) = 0.417\\text{ V}$，故 $2\\phi_F = 0.833\\text{ V}$。第二步求功函数差与平带电压：$\\phi_{MS} = -\\frac{E_g}{2q} - \\phi_F = -0.560 - 0.417 = -0.977\\text{ V}$；$-Q_f/C_{\\text{ox}} = -1.602 \\times 10^{-8} / 3.45 \\times 10^{-7} = -0.046\\text{ V}$；因此 $V_{FB} = -1.023\\text{ V}$。第三步求耗尽项：$|Q_{d,\\max}| = \\sqrt{2 \\times 1.036 \\times 10^{-12} \\times 1.602 \\times 10^{-19} \\times 10^{17} \\times 0.833} = 1.66 \\times 10^{-7}\\text{ C/cm}^2$，$|Q_{d,\\max}|/C_{\\text{ox}} = 0.482\\text{ V}$。第四步求零衬偏阈值电压：$V_{th0} = -1.023 + 0.833 + 0.482 = +0.292\\text{ V}$。若施加源–衬反偏 $V_{SB} = 1.0\\text{ V}$，由 $\\gamma = \\frac{\\sqrt{2\\varepsilon_{\\text{Si}} q N_A}}{C_{\\text{ox}}} = 0.528\\text{ V}^{1/2}$，阈值电压抬升 $\\Delta V_{th} = 0.528 \\times (\\sqrt{1.833} - \\sqrt{0.833}) = +0.233\\text{ V}$，最终 $V_{th} = 0.525\\text{ V}$。",
+   "example": "计算 $T = 300\\text{ K}$ 下 $n^+$ 多晶硅栅（$\\Phi_M \\approx \\chi_{\\text{Si}} = 4.05\\text{ V}$）n-MOSFET 的阈值电压：已知 $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$，$t_{\\text{ox}} = 10\\text{ nm}$（$C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$），$Q_f/q = +1.0 \\times 10^{11}\\text{ cm}^{-2}$。第一步求体费米势：$\\phi_F = 0.02585 \\times \\ln(10^{17}/10^{10}) = 0.417\\text{ V}$，故 $2\\phi_F = 0.833\\text{ V}$。第二步求功函数差与平带电压：$\\phi_{MS} = -\\frac{E_g}{2q} - \\phi_F = -0.560 - 0.417 = -0.977\\text{ V}$；$-Q_f/C_{\\text{ox}} = -1.602 \\times 10^{-8} / 3.45 \\times 10^{-7} = -0.046\\text{ V}$；因此 $V_{FB} = -1.023\\text{ V}$。第三步求耗尽项：$|Q_{d,\\max}| = \\sqrt{2 \\times 1.036 \\times 10^{-12} \\times 1.602 \\times 10^{-19} \\times 10^{17} \\times 0.833} = 1.66 \\times 10^{-7}\\text{ C/cm}^2$，$|Q_{d,\\max}|/C_{\\text{ox}} = 0.482\\text{ V}$。第四步求零衬偏阈值电压：$V_{th0} = -1.023 + 0.833 + 0.482 = +0.292\\text{ V}$。若施加源–衬反偏 $V_{SB} = 1.0\\text{ V}$，由 $\\gamma = \\frac{\\sqrt{2\\varepsilon_{\\text{Si}} q N_A}}{C_{\\text{ox}}} = 0.528\\text{ V}^{1/2}$，阈值电压抬升 $\\Delta V_{th} = 0.528 \\times (\\sqrt{1.833} - \\sqrt{0.833}) = +0.233\\text{ V}$，最终 $V_{th} = 0.525\\text{ V}$。 数值采用本征能级位于禁带中点的近似。",
    "numbers": "现代数字逻辑 CMOS 典型阈值电压 $|V_{th}| \\approx 0.25\\text{–}0.45\\text{ V}$（低功耗/高阈值单元可达 $0.5\\text{–}0.7\\text{ V}$）；功率 MOSFET 常为 $2\\text{–}4\\text{ V}$；典型体效应系数 $\\gamma \\approx 0.3\\text{–}0.6\\text{ V}^{1/2}$；温度系数 $dV_{th}/dT \\approx -1\\text{ 至 }-3\\text{ mV/K}$。",
    "history": "1960 年 Kahng 与 Atalla 制出首个硅 MOSFET 后，早期器件常饱受阈值电压不稳定之苦。1964–1967 年间，仙童半导体的 A. S. Grove、B. E. Deal、E. H. Snow 与 C. T. Sah 系统建立了包含 $\\phi_{MS}$ 与氧化层电荷的 $V_{FB}/V_{th}$ 解析理论，并揪出可动钠离子（$\\text{Na}^+$）是漂移元凶；1970 年代引入沟道离子注入与多晶硅自对准栅，使 $V_{th}$ 得以在毫伏精度上按需定制。",
    "applications": "阈值电压是集成电路设计中功耗与速度的核心权衡旋钮（如多阈值 Multi-$V_{th}$ 单元库与动态体偏压调节），也是判断器件可靠性退化（漂移 $\\Delta V_{th}$）的关键指标。",
@@ -5801,7 +5906,7 @@ window.DevText.zh = {
     },
     {
      "name": "饱和区跨导",
-     "tex": "g_m = \\left.\\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}}\\right|_{V_{DS}} = \\mu_n C_{\\text{ox}} \\frac{W}{L} (V_{GS} - V_{th}) = \\sqrt{2 \\mu_n C_{\\text{ox}} \\frac{W}{L} I_{D,\\text{sat}}}",
+     "tex": "g_m\\big|_{\\lambda=0}=\\left.\\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}}\\right|_{V_{DS},\\,\\lambda=0}=\\mu_n C_{\\text{ox}}\\frac WL(V_{GS}-V_{th})=\\sqrt{2\\mu_n C_{\\text{ox}}\\frac WL I_{D,\\text{sat}}}",
      "meaning": "衡量栅压控制漏极电流的放大灵敏度（忽略 $\\lambda$ 项）；在短沟道载流子速度饱和器件中，$I_{D,\\text{sat}}$ 趋向与 $(V_{GS}-V_{th})$ 线性相关，$g_m$ 趋于常数。",
      "vars": [
       [
@@ -5938,7 +6043,7 @@ window.DevText.zh = {
     "因此在弱反型工作区间内，$\\Delta\\psi_s \\approx \\Delta V_{GS} / n$，代入电流式即得 $I_D \\propto \\exp\\left(\\frac{q V_{GS}}{n k_B T}\\right) \\left(1 - e^{-qV_{DS}/(k_B T)}\\right)$。",
     "对电流取以 10 为底的对数并求倒数导数：$SS = \\left(\\frac{d \\log_{10} I_D}{d V_{GS}}\\right)^{-1} = \\ln 10 \\cdot \\frac{n k_B T}{q}$；300 K 时 $\\frac{k_B T}{q}\\ln 10 = 0.02585 \\times 2.3026 = 59.5\\text{ mV/dec}$。"
    ],
-   "example": "某平面硅 n-MOSFET 在 $T = 300\\text{ K}$ 下 $t_{\\text{ox}} = 10\\text{ nm}$（$C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$），$N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$（$\\phi_F = 0.417\\text{ V}$）。取弱反型代表表面势 $\\psi_s \\approx 1.5\\phi_F = 0.625\\text{ V}$，求得耗尽宽度 $W_d = \\sqrt{\\frac{2 \\times 1.036 \\times 10^{-12} \\times 0.625}{1.602 \\times 10^{-19} \\times 10^{17}}} = 89.9\\text{ nm}$，耗尽电容 $C_d = \\varepsilon_{\\text{Si}}/W_d = 1.15 \\times 10^{-7}\\text{ F/cm}^2$。无界面态（$C_{it}=0$）时，体因子 $n = 1 + 1.15/3.45 = 1.33$，亚阈值摆幅 $SS = 1.33 \\times 59.5 = 79.4\\text{ mV/dec}$。若引入界面陷阱 $D_{it} = 5 \\times 10^{11}\\text{ cm}^{-2}\\text{eV}^{-1}$（$C_{it} = qD_{it} = 8.01 \\times 10^{-8}\\text{ F/cm}^2$），则 $n' = 1 + (1.15 + 0.80)/3.45 = 1.57$，$SS'$ 恶化至 $93.2\\text{ mV/dec}$。若 $V_{th} = 0.40\\text{ V}$ 且 $I_D(V_{th}) = 1\\ \\mu\\text{A}$，在 $V_{GS} = 0\\text{ V}$ 时，静态漏电从 $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0794} = 9.2\\text{ pA}$ 飙升至 $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0932} = 51\\text{ pA}$（增大逾 5.5 倍）。",
+   "example": "某平面硅 n-MOSFET 在 $T = 300\\text{ K}$ 下 $t_{\\text{ox}} = 10\\text{ nm}$（$C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$），$N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$（$\\phi_F = 0.417\\text{ V}$）。取弱反型代表表面势 $\\psi_s \\approx 1.5\\phi_F = 0.625\\text{ V}$，求得耗尽宽度 $W_d = \\sqrt{\\frac{2 \\times 1.036 \\times 10^{-12} \\times 0.625}{1.602 \\times 10^{-19} \\times 10^{17}}} = 89.9\\text{ nm}$，耗尽电容 $C_d = \\varepsilon_{\\text{Si}}/W_d = 1.15 \\times 10^{-7}\\text{ F/cm}^2$。无界面态（$C_{it}=0$）时，体因子 $n = 1 + 1.15/3.45 = 1.33$，亚阈值摆幅 $SS = 1.33 \\times 59.5 = 79.4\\text{ mV/dec}$。若引入界面陷阱 $D_{it} = 5 \\times 10^{11}\\text{ cm}^{-2}\\text{eV}^{-1}$（$C_{it} = qD_{it} = 8.01 \\times 10^{-8}\\text{ F/cm}^2$），则 $n' = 1 + (1.15 + 0.80)/3.45 = 1.57$，$SS'$ 恶化至 $93.2\\text{ mV/dec}$。若 $V_{th} = 0.40\\text{ V}$ 且 $I_D(V_{th}) = 1\\ \\mu\\text{A}$，在 $V_{GS} = 0\\text{ V}$ 时，静态漏电从 $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0794} = 9.2\\text{ pA}$ 飙升至 $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0932} = 51\\text{ pA}$（增大逾 5.5 倍）。 这是固定共同参考点 $(V_{th},I_D(V_{th}))$ 的摆幅对比。实际界面态也可能移动该参考点。",
    "numbers": "300 K 理论极限 $59.5\\text{ mV/dec}$；传统平面体硅 MOSFET 典型 $SS \\approx 80\\text{–}100\\text{ mV/dec}$；先进 FinFET 与环绕栅（GAA）纳米片借助极强静电控制将 $SS$ 压低至 $63\\text{–}70\\text{ mV/dec}$；芯片升至 $87\\,^\\circ\\text{C}$（$360\\text{ K}$）时热力学下限升至 $71.4\\text{ mV/dec}$。",
    "history": "1972 年，M. B. Barron 以及 R. M. Swanson 与 J. D. Meindl 独立建立了弱反型亚阈值导通理论，揭示了扩散机制与室温 $60\\text{ mV/dec}$ 基本极限。1977 年 E. Vittoz 将亚阈值区化害为利，开创了超低功耗手表与生物医学模拟电路；2000 年代登纳德缩放定律受阻后，亚阈值漏电与玻尔兹曼极限成为推动 FinFET、全耗尽 SOI 与 GAA 器件诞生的头号驱动力。",
    "applications": "在数字芯片中，最小化 $SS$ 是降低电源电压 $V_{DD}$ 与控制待机静态功耗的关键；在超低功耗物联网传感器与类脑神经形态芯片中，工程师则主动让 MOSFET 工作在亚阈值区，利用其纳瓦级电流与指数特性模拟生物神经元。",
@@ -6283,7 +6388,7 @@ window.DevText.zh = {
    ],
    "quiz": [
     {
-     "q": "保持过驱动电压 $V_{GS}-V_T$ 和电流 $I_{D,\\text{sat}}$ 不变（同步将 $W$ 与 $L$ 一起放大为原来的 2 倍），小信号输出电阻 $r_o$ 近似如何变化？",
+     "q": "在饱和区、沟道较长且 $\\Delta L\\ll L$ 时，若同时将 $W$ 和 $L$ 加倍，并保持偏置、电流和漏端横向耗尽宽度近似不变，$r_o$ 如何变化？",
      "options": [
       "减小为原来的 $1/2$",
       "保持不变",
@@ -6400,6 +6505,11 @@ window.DevText.zh = {
        "\\nu",
        "经验幂指数",
        "无量纲"
+      ],
+      [
+       "E_{\\text{eff}}",
+       "有效横向电场，需与特征场单位一致",
+       "MV/cm"
       ]
      ]
     },
@@ -6429,7 +6539,7 @@ window.DevText.zh = {
     "在强反型区，将 $|Q_i| \\approx C_{ox}(V_{GS} - V_T)$ 代入 $E_{\\text{eff}}$，并在 $\\mu_{\\text{eff}}(E_{\\text{eff}})$ 关于 $V_{GS} - V_T$ 做一阶倒数展开，即得到紧凑电路模型 $\\mu_{\\text{eff}} \\approx \\mu_0 / [1 + \\theta(V_{GS} - V_T)]$，其中 $\\theta \\propto C_{ox}/\\varepsilon_s \\propto 1/t_{ox}$。",
     "将 $\\mu_{\\text{eff}}$ 代入线性区电流 $I_D = \\mu_{\\text{eff}} C_{ox}\\frac{W}{L}(V_{GS}-V_T)V_{DS}$ 并对 $V_{GS}$ 求导，可见 $g_m \\propto \\frac{1}{[1 + \\theta(V_{GS}-V_T)]^2}$，说明垂直场退化会使高栅压下的跨导明显衰减。"
    ],
-   "example": "某 300 K 的 Si(100) NMOS 器件参数为 $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$，$t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$，$V_{SB} = 0\\text{ V}$。计算过驱动电压 $V_{GS} - V_T$ 从 $1.0\\text{ V}$ 升高到 $2.0\\text{ V}$ 时的有效垂直电场 $E_{\\text{eff}}$ 与有效电子迁移率 $\\mu_{\\text{eff}}$（采用经验公式 $\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$E_0 = 0.67\\text{ MV/cm}$，$\\nu = 1.6$）。\n1. 栅氧电容：$C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$。\n2. 耗尽电荷面密度（$2\\phi_F = 0.833\\text{ V}$）：$|Q_d| = \\sqrt{2 q \\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$。\n3. 当 $V_{GS}-V_T = 1.0\\text{ V}$ 时：$|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$，电子取 $\\eta = 0.5$，得 $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$。代入经验式：$(0.494/0.67)^{1.6} = 0.614$，$\\mu_{\\text{eff}} = 670 / (1 + 0.614) = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$（已远低于本征体硅的 $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$）。\n4. 当 $V_{GS}-V_T = 2.0\\text{ V}$ 时：$|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$，$E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$；$(0.827/0.67)^{1.6} = 1.401$，$\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，过驱动翻倍使迁移率再下降约 $33\\%$。",
+   "example": "某 300 K 的 Si(100) NMOS 器件参数为 $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$，$t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$，$V_{SB} = 0\\text{ V}$。计算过驱动电压 $V_{GS} - V_T$ 从 $1.0\\text{ V}$ 升高到 $2.0\\text{ V}$ 时的有效垂直电场 $E_{\\text{eff}}$ 与有效电子迁移率 $\\mu_{\\text{eff}}$（采用经验公式 $\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$E_0 = 0.67\\text{ MV/cm}$，$\\nu = 1.6$）。\n1. 栅氧电容：$C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$。\n2. 耗尽电荷面密度（$2\\phi_F = 0.833\\text{ V}$）：$|Q_d| = \\sqrt{2 q \\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$。\n3. 当 $V_{GS}-V_T = 1.0\\text{ V}$ 时：$|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$，电子取 $\\eta = 0.5$，得 $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$。代入经验式：$(0.494/0.67)^{1.6} = 0.614$，$\\mu_{\\text{eff}} = 670 / (1 + 0.614) = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$（已远低于本征体硅的 $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$）。\n4. 当 $V_{GS}-V_T = 2.0\\text{ V}$ 时：$|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$，$E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$；$(0.827/0.67)^{1.6} = 1.401$，$\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，过驱动翻倍使迁移率再下降约 $33\\%$。 本例采用前述强反型经验拟合。实验采用另一条示意曲线，在相同 $0.80\\text{ MV/cm}$ 附近给出约 565，而本拟合约为 $287\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。",
    "numbers": "300 K 下本征体硅电子迁移率约 $1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$、空穴约 $450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$；在 MOSFET 反型层中，当 $E_{\\text{eff}} = 0.5\\text{--}1.0\\text{ MV/cm}$ 时，Si(100) 电子 $\\mu_{\\text{eff}}$ 降至约 $400\\text{--}220\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，空穴降至约 $120\\text{--}70\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$；典型 $\\theta \\approx 0.1\\text{--}0.5\\text{ V}^{-1}$。",
    "history": "1955 年，J. R. Schrieffer 最早建立了半导体表面反型层的漫散射理论；1979 年，A. G. Sabnis 与 J. T. Clemens 发现不同掺杂 MOSFET 的沟道迁移率按 $E_{\\text{eff}}$ 绘制时会汇聚为一条普适曲线，1994 年高木信一（S. Takagi）团队进一步系统揭示了不同晶面和温度下的各散射机制标度律。这一规律成为现代 BSIM 紧凑模型及应变硅、高-$\\kappa$ 介质沟道工程的物理基石。",
    "applications": "为突破表面散射引起的迁移率天花板，现代逻辑工艺广泛采用应变硅（张应变提升 NMOS 电子迁移率、压应变提升 PMOS 空穴迁移率）、选择性晶面取向以及界面层优化来降低高-$\\kappa$ 栅堆叠的远程声子与库仑散射。",
@@ -6794,8 +6904,8 @@ window.DevText.zh = {
    "principle": [
     "与制造在单晶硅衬底上、具有第四个衬底（体）电极的传统体硅 MOSFET 不同，薄膜晶体管（Thin-Film Transistor, TFT）是在玻璃、石英或聚酰亚胺等绝缘衬底上，通过低温沉积（通常低于 $350\\,^\\circ\\text{C}$ 至 $450\\,^\\circ\\text{C}$）依次制备栅电极、栅介质（如 $\\text{SiO}_2$ 或 $\\text{SiN}_x$，厚度约 $100\\text{--}300\\,\\text{nm}$）、半导体有源薄膜（厚度约 $10\\text{--}100\\,\\text{nm}$）以及源漏电极。最常见的结构包括底栅交错型（inverted staggered，广泛用于氢化非晶硅 $\\text{a-Si:H}$ 与非晶铟镓锌氧化物 $\\text{a-IGZO}$）和顶栅共面型（top-gate coplanar，广泛用于低温多晶硅 LTPS）。",
     "由于没有体电极且源漏区通常采用欧姆接触（如 $\\text{a-Si:H}$ 中的 $n^+$ 接触层）而非 $p\\text{--}n$ 结，典型的 $n$ 沟道 TFT（$\\text{a-Si:H}$、$\\text{a-IGZO}$）并不像体硅 MOSFET 那样工作在反型（inversion）模式，而是工作在积累（accumulation）与全耗尽模式。当栅源电压 $V_{GS}$ 低于阈值电压 $V_{th}$ 时，极薄的半导体层被栅电场完全耗尽，几乎没有自由载流子，器件处于关断态；当 $V_{GS} > V_{th}$ 时，电子在栅介质与半导体界面附近积累形成导电沟道。在交互动画中拖动 $V_{GS}$ 滑块越过 $V_{th}$，可以看到界面处自由电子浓度骤增、转移特性曲线（$\\log I_D\\text{--}V_{GS}$）迅速抬升；继续增大漏源电压 $V_{DS}$ 时，起初 $I_D$ 随 $V_{DS}$ 近似线性上升，当 $V_{DS}$ 达到 $V_{GS}-V_{th}$ 时漏端积累层变薄并发生夹断，输出曲线（$I_D\\text{--}V_{DS}$）随即进入饱和平坦区。",
-    "非晶或多晶薄膜缺乏长程单晶周期性，带隙中存在大量带尾态（band-tail states）、深能级缺陷态以及界面态 $D_{it}$。栅极感应出的总电荷必须先填充这些局域陷阱态，才能推动费米能级靠近导带底并产生自由电子；即使导通后，电子在输运过程中也会在导带扩展态与浅带尾态之间反复被俘获与热释放（多重俘获-释放模型，MTR）。因此，器件的表观场效应迁移率 $\\mu_{\\text{FE}}$ 往往远低于扩展态的本征带迁移率 $\\mu_0$，且亚阈值摆幅 $SS$ 显著大于室温理论极限 $59.5\\,\\text{mV/dec}$。在动画中增大陷阱密度或界面态密度时，你会直观看到转移曲线向右平移（$V_{th}$ 增大）、亚阈值斜率变缓（$SS$ 变差）且开态电流下降。",
-    "三大主流 TFT 沟道材料展现出鲜明的性能权衡：$\\text{a-Si:H}$ 工艺成本最低、大面积均匀性极佳，但因共价 $sp^3$ 键角无序导致带尾态极多，$\\mu_{\\text{FE}}$ 仅约 $0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，且存在偏压应力阈值漂移；$\\text{a-IGZO}$ 的导带底由大半径、球对称的金属 $ns$（主要是 $\\text{In}\\,5s$）轨道构成，无定形态下轨道交叠仍不受键角畸变破坏，从而实现 $\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，同时其宽禁带（$E_g \\approx 3.0\\text{--}3.2\\,\\text{eV}$）使关态漏电流低至 $10^{-15}\\,\\text{A}$ 以下；LTPS 经准分子激光退火晶化，电子迁移率达 $50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ 且可制作 CMOS 互补电路，但晶界缺陷带来更高漏电流与大面积均匀性挑战。在动画中调高温度 $T$ 时，与单晶硅 MOSFET 因声子散射导致电流下降不同，陷阱主导的 $\\text{a-Si:H}$ TFT 会因热释放出更多受困电子而出现表观迁移率与开态电流上升，同时 $SS$ 变宽、关态漏电显著增加。"
+    "非晶或多晶薄膜缺乏长程单晶周期性，带隙中存在大量带尾态（band-tail states）、深能级缺陷态以及界面态 $D_{it}$。栅极感应出的总电荷必须先填充这些局域陷阱态，才能推动费米能级靠近导带底并产生自由电子；即使导通后，电子在输运过程中也会在导带扩展态与浅带尾态之间反复被俘获与热释放（多重俘获-释放模型，MTR）。因此，器件的表观场效应迁移率 $\\mu_{\\text{FE}}$ 往往远低于扩展态的本征带迁移率 $\\mu_0$，且亚阈值摆幅 $SS$ 显著大于室温理论极限 $59.5\\,\\text{mV/dec}$。在动画中增大陷阱密度或界面态密度时，你会直观看到转移曲线向右平移（$V_{th}$ 增大）、亚阈值斜率变缓（$SS$ 变差）且开态电流下降。 向右平移是此实验的电子俘获模型结果，阈值漂移方向取决于陷阱电荷。",
+    "三大主流 TFT 沟道材料展现出鲜明的性能权衡：$\\text{a-Si:H}$ 工艺成本最低、大面积均匀性极佳，但因共价 $sp^3$ 键角无序导致带尾态极多，$\\mu_{\\text{FE}}$ 仅约 $0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，且存在偏压应力阈值漂移；$\\text{a-IGZO}$ 的导带底由大半径、球对称的金属 $ns$（主要是 $\\text{In}\\,5s$）轨道构成，无定形态下轨道交叠仍不受键角畸变破坏，从而实现 $\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，同时其宽禁带（$E_g \\approx 3.0\\text{--}3.2\\,\\text{eV}$）抑制热产生，实际关态电流取决于器件尺寸、偏置、温度及缺陷；LTPS 经准分子激光退火晶化，电子迁移率达 $50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ 且可制作 CMOS 互补电路，但晶界缺陷带来更高漏电流与大面积均匀性挑战。在动画中调高温度 $T$ 时，与单晶硅 MOSFET 因声子散射导致电流下降不同，陷阱主导的 $\\text{a-Si:H}$ TFT 会因热释放出更多受困电子而出现表观迁移率与开态电流上升，同时 $SS$ 变宽、关态漏电显著增加。"
    ],
    "equations": [
     {
@@ -6978,7 +7088,7 @@ window.DevText.zh = {
     "继续增大 $V_{DS}$ 至 $V_{DS,\\text{sat}} = V_{GS} - V_{th}$ 时，漏端有效栅压降至零（$Q_{\\text{free}}(L) \\to 0$），沟道夹断；将 $V_{DS} = V_{GS} - V_{th}$ 代入线性区公式，立即得到饱和区漏极电流 $I_{D,\\text{sat}} = \\frac{1}{2}\\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L}(V_{GS}-V_{th})^2$。"
    ],
    "example": "已知一台 $300\\,\\text{K}$ 下工作的 $n$ 沟道 $\\text{a-IGZO}$ 显示像素 TFT：沟道宽 $W = 20\\,\\mu\\text{m}$、长 $L = 10\\,\\mu\\text{m}$（$W/L = 2$）；栅介质为 $t_{\\text{ox}} = 100\\,\\text{nm} = 1.0\\times 10^{-5}\\,\\text{cm}$ 的 $\\text{SiO}_2$（$\\varepsilon_{\\text{ox}} = 3.9$，$\\varepsilon_0 = 8.854\\times 10^{-14}\\,\\text{F/cm}$）；实测 $\\mu_{\\text{FE}} = 15\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，$V_{th} = 1.0\\,\\text{V}$，等效半导体与界面陷阱总电容 $C_{\\text{semi}} + C_{it} = 6.9\\times 10^{-8}\\,\\text{F/cm}^2$（对应等效态密度约 $4.3\\times 10^{11}\\,\\text{cm}^{-2}\\text{eV}^{-1}$）。求 $V_{GS} = 5.0\\,\\text{V}$ 时：（1）$C_{\\text{ox}}$；（2）$V_{DS} = 0.5\\,\\text{V}$ 时的线性区电流 $I_D$；（3）$V_{DS} = 5.0\\,\\text{V}$ 时的饱和电流 $I_{D,\\text{sat}}$；（4）亚阈值摆幅 $SS$。\n解：（1）$C_{\\text{ox}} = \\frac{8.854\\times 10^{-14} \\times 3.9}{1.0\\times 10^{-5}} = 3.453\\times 10^{-8}\\,\\text{F/cm}^2 \\approx 34.5\\,\\text{nF/cm}^2$。\n（2）过驱动电压 $V_{GS} - V_{th} = 4.0\\,\\text{V}$，系数 $\\mu_{\\text{FE}} C_{\\text{ox}} (W/L) = 15 \\times 3.453\\times 10^{-8} \\times 2 = 1.036\\times 10^{-6}\\,\\text{A/V}^2$。因 $V_{DS} = 0.5\\,\\text{V} < 4.0\\,\\text{V}$，处于线性区：$I_D = 1.036\\times 10^{-6} \\times [4.0 \\times 0.5 - \\frac{1}{2}(0.5)^2] = 1.036\\times 10^{-6} \\times 1.875 \\approx 1.94\\,\\mu\\text{A}$。\n（3）当 $V_{DS} = 5.0\\,\\text{V} \\ge 4.0\\,\\text{V}$，进入饱和区：$I_{D,\\text{sat}} = \\frac{1}{2} \\times 1.036\\times 10^{-6} \\times (4.0)^2 \\approx 8.29\\,\\mu\\text{A}$（若换成同尺寸的 $\\text{a-Si:H}$ TFT，$\\mu_{\\text{FE}} \\approx 0.8\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，饱和电流仅约 $0.44\\,\\mu\\text{A}$，低近 $19$ 倍）。\n（4）在 $300\\,\\text{K}$ 下 $\\frac{k_B T}{q}\\ln 10 \\approx 59.5\\,\\text{mV/dec}$，电容比 $(C_{\\text{semi}}+C_{it})/C_{\\text{ox}} = 6.9\\times 10^{-8} / (3.453\\times 10^{-8}) \\approx 2.00$，故 $SS = 59.5 \\times (1 + 2.00) \\approx 179\\,\\text{mV/dec}$。",
-   "numbers": "典型参数（$300\\,\\text{K}$）：$\\text{a-Si:H}$：$\\mu_{\\text{FE}} \\approx 0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，$SS \\approx 0.5\\text{--}1\\,\\text{V/dec}$，$I_{\\text{off}} \\sim 10^{-12}\\,\\text{A}$；$\\text{a-IGZO}$：$\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，$SS \\approx 0.1\\text{--}0.3\\,\\text{V/dec}$，$I_{\\text{off}} < 10^{-15}\\,\\text{A}$；LTPS：$\\mu_{\\text{FE}} \\approx 50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$（电子），$SS \\approx 0.2\\text{--}0.4\\,\\text{V/dec}$，$I_{\\text{off}} \\sim 10^{-11}\\,\\text{A}$。沟道厚度通常 $10\\text{--}100\\,\\text{nm}$，沟道长度 $L \\approx 2\\text{--}20\\,\\mu\\text{m}$。",
+   "numbers": "室温下的典型器件量级：a-Si:H、a-IGZO 和 LTPS 的电子场效应迁移率分别约为 0.5–1、10–30 和 $50\\text{–}100\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，亚阈值摆幅分别约为 0.5–1、0.1–0.3 和 0.2–0.4 V/dec。比较 $I_{\\text{off}}$ 时需要给定 $W/L$、$V_{DS}$、$V_{GS}$、温度，以及量测下限。",
    "history": "1962 年，美国 RCA 实验室的保罗·韦默（Paul K. Weimer）在玻璃衬底上用真空蒸镀的多晶硫化镉（CdS）制成了首个实用薄膜晶体管，将利林菲尔德早在 1925 年提出的绝缘栅场效应构想变为现实。1979 年，英国邓迪大学的勒孔贝尔（P. G. Le Comber）与斯皮尔（W. E. Spear）团队发明氢化非晶硅（$\\text{a-Si:H}$）TFT，使超大面积玻璃基板上的廉价制造成为可能，直接引爆了有源矩阵液晶显示（AMLCD）产业。2004 年，东京工业大学细野秀雄（Hideo Hosono）团队报道了室温制备的非晶氧化物（$\\text{a-IGZO}$）TFT，以高迁移率与超低漏电开启了高刷新率 OLED 与柔性电子时代。",
    "applications": "TFT 是有源矩阵液晶显示器（AMLCD）、有机发光二极管（AMOLED）与 Micro-LED 背板中数百万至数千万像素的开关与恒流驱动核心，也广泛用于大面积 X 射线平板探测器、柔性可穿戴电子电路以及结合 LTPS 与氧化物的低功耗 LTPO 手机屏幕背板。",
    "misconceptions": [
@@ -6999,7 +7109,7 @@ window.DevText.zh = {
      "explain": "传统 $\\text{a-Si:H}$ 和 $\\text{a-IGZO}$ TFT 沉积在玻璃或塑料绝缘衬底上，无体接触且源漏为欧姆接触而非 $p\\text{--}n$ 结，正栅压使电子积累导通，负栅压使极薄沟道全耗尽关断。"
     },
     {
-     "q": "在保持几何尺寸与栅介质不变的情况下，如果 TFT 沟道及界面处的局域陷阱态密度（$N_{\\text{bulk}}$、$D_{it}$）显著增加，转移特性曲线（$\\log I_D\\text{--}V_{GS}$）会发生什么变化？",
+     "q": "在几何和栅介质固定的 n 沟道 TFT 中，若同一正向栅压扫描新增一批会俘获电子的陷阱，转移曲线如何改变？",
      "options": [
       "阈值电压 $V_{th}$ 降低，亚阈值摆幅 $SS$ 变小（更陡），$\\mu_{\\text{FE}}$ 升高",
       "阈值电压 $V_{th}$ 升高，亚阈值摆幅 $SS$ 增大（更缓），表观迁移率 $\\mu_{\\text{FE}}$ 下降",
@@ -7007,10 +7117,10 @@ window.DevText.zh = {
       "输出特性完全失去饱和区"
      ],
      "answer": 1,
-     "explain": "更多陷阱态意味着需要更大的栅压才能填满局域态并抬升费米能级，导致 $V_{th}$ 正移、陷阱电容增大从而使 $SS$ 变大，同时被俘获电荷比例升高，降低了 $\\mu_{\\text{FE}}$。"
+     "explain": "更多陷阱态意味着需要更大的栅压才能填满局域态并抬升费米能级，导致 $V_{th}$ 正移、陷阱电容增大从而使 $SS$ 变大，同时被俘获电荷比例升高，降低了 $\\mu_{\\text{FE}}$。 这里的正向阈值移动来自被俘获电子的负电荷；其他占据状态和电荷符号可能给出不同方向。"
     },
     {
-     "q": "非晶氧化物 $\\text{a-IGZO}$ TFT 为何能在保持非晶结构的同时，兼顾比 $\\text{a-Si:H}$ 高一个数量级以上的迁移率与极低的关态漏电流（$< 10^{-15}\\,\\text{A}$）？",
+     "q": "为什么非晶 IGZO 的电子迁移率常高于氢化非晶硅，且宽带隙有利于抑制热产生？",
      "options": [
       "因为 $\\text{a-IGZO}$ 是用直拉法生长的单晶硅片",
       "因为 $\\text{a-IGZO}$ 必须经过高温准分子激光退火形成大晶粒多晶硅",
@@ -7018,7 +7128,7 @@ window.DevText.zh = {
       "因为 $\\text{a-IGZO}$ 的禁带宽度极窄（约 $0.67\\,\\text{eV}$），室温下本征载流子浓度极高"
      ],
      "answer": 2,
-     "explain": "球对称的 $\\text{In}\\,5s$ 轨道对键角畸变不敏感，使非晶态下电子仍具高迁移率；同时宽禁带（$E_g \\approx 3.0\\text{--}3.2\\,\\text{eV}$）使本征载流子浓度与空穴导电几乎为零，从而获得极低关态漏电。"
+     "explain": "金属的近球形 s 轨道在非晶结构中仍有良好重叠。约 3.0–3.2 eV 的带隙抑制本征热产生，具体关态电流还取决于器件结构、工作点和量测下限。"
     }
    ]
   },
@@ -7029,13 +7139,13 @@ window.DevText.zh = {
     "在长沟道低场近似下，载流子与晶格保持热平衡，平均漂移速度与横向电场 $\\mathcal{E}$ 成正比，即 $v_d = \\mu_{\\mathrm{eff}}\\mathcal{E}$。随着沟道长度 $L$ 缩短至亚微米量级，即使施加 $1\\text{ V}$ 左右的漏源电压 $V_{DS}$，横向电场也能轻松超过 $10^4\\text{ V/cm}$。此时电子在两次散射之间从电场获得的动能远大于热平衡能 $\\frac{3}{2}k_B T$，成为“热载流子”。",
     "一旦热电子动能超过硅的光学声子能量 $\\hbar\\omega_{\\mathrm{op}} \\approx 63\\text{ meV}$，自发发射光学声子的散射通道迅速打开，成为极高效的能量耗散机制。进一步增大电场不再显著提升定向漂移速度，而是将额外能量几乎全部转化为晶格热振动，使漂移速度渐近于饱和速度 $v_{\\mathrm{sat}}$（$300\\text{ K}$ 下硅中电子约 $1.0\\times 10^7\\text{ cm/s}$，空穴约 $8\\times 10^6\\text{ cm/s}$）。",
     "在短沟道 MOSFET 中，速度饱和改变了器件的饱和机制：夹断尚未发生前，漏端附近的横向电场就率先达到饱和临界场 $\\mathcal{E}_{\\mathrm{sat}} = 2v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$，使沟道载流子以最大速度 $v_{\\mathrm{sat}}$ 通过，从而在更低的漏压 $V_{DS,\\mathrm{sat}} < V_{GS}-V_T$ 下提前进入饱和。在交互动画中拖动沟道长度 $L$ 滑块使其变短，或增大过驱动电压 $V_{GS}-V_T$，你会看到输出特性曲线 $I_D\\text{–}V_{DS}$ 的膝点明显左移，且等步长增大 $V_{GS}$ 时，饱和电流曲线的垂直间距由二次递增逐渐变为等间距的线性增长。",
-    "此外，在动画中升高温度 $T$ 滑块时，晶格声子数增多，不仅低场迁移率 $\\mu_{\\mathrm{eff}}$ 下降，饱和速度 $v_{\\mathrm{sat}}$ 也会略有降低（硅中从 $300\\text{ K}$ 升至 $400\\text{ K}$ 约下降 $10\\%$），因此饱和驱动电流随之减小；而在极度速度饱和极限下，跨导 $g_{m,\\mathrm{sat}} \\approx W C_{\\mathrm{ox}} v_{\\mathrm{sat}}$ 不再随 $1/L$ 增长，也不再依赖低场迁移率 $\\mu_{\\mathrm{eff}}$。"
+    "在硅中升温通常加强声子散射，降低低场迁移率，并可降低饱和速度。强速度饱和极限下，跨导趋近 $g_{m,\\mathrm{sat}}\\approx WC_{\\mathrm{ox}}v_{\\mathrm{sat}}$，对沟道长度和低场迁移率的直接依赖减弱。"
    ],
    "equations": [
     {
      "name": "分段速度-电场关系",
      "tex": "v_d(\\mathcal{E}) = \\begin{cases} \\dfrac{\\mu_{\\mathrm{eff}}\\mathcal{E}}{1 + \\mathcal{E}/\\mathcal{E}_{\\mathrm{sat}}}, & \\mathcal{E} < \\mathcal{E}_{\\mathrm{sat}} \\\\ v_{\\mathrm{sat}}, & \\mathcal{E} \\ge \\mathcal{E}_{\\mathrm{sat}} \\end{cases}, \\quad \\mathcal{E}_{\\mathrm{sat}} = \\frac{2v_{\\mathrm{sat}}}{\\mu_{\\mathrm{eff}}}",
-     "meaning": "Taur & Ning 常用分段解析模型，将低场线性漂移平滑过渡至高场饱和速度 $v_{\\mathrm{sat}}$。适用条件：稳态均匀场传输、忽略非稳态速度过冲，且需区分经验 Caughey–Thomas 公式中的特征场 $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$（本分段式含因子 2 以保证在 $\\mathcal{E}=\\mathcal{E}_{\\mathrm{sat}}$ 处连续）。",
+     "meaning": "Taur & Ning 常用分段解析模型，将低场线性漂移平滑过渡至高场饱和速度 $v_{\\mathrm{sat}}$。适用条件：稳态均匀场传输、忽略非稳态速度过冲，且需区分经验 Caughey–Thomas 公式中的特征场 $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$（本分段式含因子 2 以保证在 $\\mathcal{E}=\\mathcal{E}_{\\mathrm{sat}}$ 处连续）。 取 $\\mu_{\\mathrm{eff}}=300\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ 和 $v_{\\mathrm{sat}}=10^7\\text{ cm/s}$，速度曲线的参考起始尺度为 33.3 kV/cm，分段 I–V 模型的拼接场为 66.7 kV/cm。",
      "vars": [
       [
        "v_d",
@@ -7332,12 +7442,12 @@ window.DevText.zh = {
     {
      "name": "DIBL 系数定义",
      "tex": "\\mathrm{DIBL} = -\\frac{\\Delta V_T}{\\Delta V_{DS}} = \\frac{V_T(V_{DS,\\mathrm{low}}) - V_T(V_{DS,\\mathrm{high}})}{V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}}}",
-     "meaning": "工程上表征漏致势垒降低的标准优值，单位常写为 $\\text{mV/V}$（通常取 $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$，$V_{DS,\\mathrm{high}} = V_{DD}$）。适用条件：弱反型/阈值提取电流恒定法、未进入穿通或雪崩区。",
+     "meaning": "工程上表征漏致势垒降低的标准优值，单位常写为 $\\text{mV/V}$（通常取 $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$，$V_{DS,\\mathrm{high}} = V_{DD}$）。适用条件：弱反型/阈值提取电流恒定法、未进入穿通或雪崩区。 将式中以 V/V 表示的比值乘以 1000 可得到 mV/V。",
      "vars": [
       [
        "\\mathrm{DIBL}",
        "漏致势垒降低系数（也记作 $\\eta$ 或 $\\sigma$）",
-       "\\text{mV/V}"
+       "\\text{V/V}"
       ],
       [
        "V_T",
@@ -7390,7 +7500,7 @@ window.DevText.zh = {
     },
     {
      "name": "关态漏电放大倍数",
-     "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-q V_{DS,\\mathrm{high}}/(k_B T)}}{1 - e^{-q V_{DS,\\mathrm{low}}/(k_B T)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
+     "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-V_{DS,\\mathrm{high}}/(k_BT/q)}}{1 - e^{-V_{DS,\\mathrm{low}}/(k_BT/q)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
      "meaning": "由亚阈值摆幅 $S = n (k_B T/q)\\ln 10$ 直接估算高漏压引起的关态漏电暴增倍率；即使 $V_T$ 仅下降 $80\\text{–}100\\text{ mV}$，漏电也会跃升十倍以上。适用条件：亚阈值摆幅 $S$ 在该偏压区间近似恒定。",
      "vars": [
       [
@@ -7401,7 +7511,17 @@ window.DevText.zh = {
       [
        "S",
        "亚阈值摆幅（$300\\text{ K}$ 理想下限 $60\\text{ mV/dec}$）",
-       "\\text{mV/dec}"
+       "\\text{V/dec}"
+      ],
+      [
+       "\\eta",
+       "DIBL 系数，取上一式直接得到的比值",
+       "V/V"
+      ],
+      [
+       "k_BT/q",
+       "热电压，指数中的电压比以伏特计",
+       "V"
       ]
      ]
     }
@@ -7509,7 +7629,7 @@ window.DevText.zh = {
     {
      "name": "一维穿通电压估算",
      "tex": "V_{PT} = \\frac{q N_A}{2\\varepsilon_s} (L - W_S)^2 - V_{bi} - V_{SB}",
-     "meaning": "由 $W_D = L - W_S$ 直接解出的穿通起始电压；当 $L \\gg W_S$ 且 $V_{SB}=0$ 时近似满足 $V_{PT} \\propto N_A L^2$，表明缩短沟道时 $V_{PT}$ 急剧下降，而提高 $N_A$ 可迅速抬高 $V_{PT}$。适用条件：一维突变结近似，通常给出实际二维器件的下界估计。",
+     "meaning": "由 $W_D = L - W_S$ 直接解出的穿通起始电压；当 $L \\gg W_S$ 且 $V_{SB}=0$ 时近似满足 $V_{PT} \\propto N_A L^2$，表明缩短沟道时 $V_{PT}$ 急剧下降，而提高 $N_A$ 可迅速抬高 $V_{PT}$。适用条件：一维突变结近似，通常给出实际二维器件的下界估计。 要得到正的起始电压，需 $L>W_S$ 且 $W_S+W_D(0)<L$；否则在零漏极偏压时已发生耗尽区重叠。",
      "vars": [
       [
        "V_{PT}",
@@ -7603,9 +7723,9 @@ window.DevText.zh = {
    "analogy": "把栅极和沟道之间的绝缘层想象成一堵隔音防漏墙：为了听清对方（维持高栅电容），工程师不断把普通的砖墙（$\\mathrm{SiO}_2$）削薄，薄到只剩几层原子时，电子就像能“穿墙而过”的幽灵，直接隧穿过去造成严重漏水。改用高 $k$ 介质好比换成高透声率的厚混凝土墙——它让电场依然轻松穿透（电容不变），却靠厚实的物理厚度把“穿墙幽灵”牢牢挡住。这个类比的局限在于：隧穿概率不仅取决于墙的厚度，还指数级敏感于材料势垒高度 $\\Phi_B$ 与隧穿有效质量 $m^*$，而高 $k$ 材料往往势垒更低，必须在高 $k$ 与高 $\\Phi_B$ 之间权衡。",
    "principle": [
     "为了在缩短沟道时抑制 DIBL 和 $V_T$ 滚降，Dennard 缩放要求同步减薄 $\\mathrm{SiO}_2$ 栅氧化层厚度 $t_{\\mathrm{ox}}$ 以增大 $C_{\\mathrm{ox}} = \\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}}$。$\\mathrm{SiO}_2$ 拥有高达 $9\\text{ eV}$ 的禁带宽度，相对硅导带具有 $\\Phi_B \\approx 3.1\\text{ eV}$ 的高势垒，在经典物理下 $300\\text{ K}$ 的热电子（$k_B T \\approx 26\\text{ meV}$）绝对不可能翻越。",
-    "然而在量子力学中，电子波函数在势垒内并非瞬间归零，而是以衰减常数 $\\kappa = \\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}/\\hbar$ 呈指数衰减。当氧化层电压 $q V_{\\mathrm{ox}} > \\Phi_B$（较厚氧化层加高场，如闪存擦写）时，电子穿过三角形势垒，称为 **Fowler–Nordheim（FN）隧穿**；而当逻辑器件 $t_{\\mathrm{ox}}$ 缩至 $3\\text{ nm}$ 以下且工作在低电压（$q V_{\\mathrm{ox}} < \\Phi_B$）时，电子直接穿透整个梯形势垒到达另一侧，称为**直接隧穿**（direct tunneling）。由 WKB 近似可知，在 $\\mathrm{SiO}_2$ 中，厚度每减小区区 $0.2\\text{ nm}$（不到一个分子层），栅极隧穿电流密度 $J_G$ 就暴增约 $1$ 个数量级！",
-    "到 $1.2\\text{ nm}$ 左右时，$\\mathrm{SiO}_2$ 厚度仅约 $4\\text{–}5$ 层原子，静态栅漏电密度超过 $10\\text{–}100\\text{ A/cm}^2$，芯片哪怕不计算也会迅速过热，宣告了传统 $\\mathrm{SiO}_2$ 缩放的终结。解决之道是引入高 $k$ 介质（如 $\\mathrm{HfO}_2$，$k \\approx 22\\text{–}25$，约为 $\\mathrm{SiO}_2$ 介电常数 $3.9$ 的 $6$ 倍）：在维持相同电容（即相同等效氧化层厚度 $\\mathrm{EOT} = t_{\\mathrm{hk}} \\cdot k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}}$）的前提下，物理厚度 $t_{\\mathrm{hk}}$ 可增大数倍，从而令 WKB 指数项 $-2\\kappa t$ 急剧加深，将栅漏电削减 $10^3\\text{–}10^5$ 倍。",
-    "在交互动画中，先保持介质为 $\\mathrm{SiO}_2$（$k=3.9$），向左拖动氧化层厚度 $t_{\\mathrm{ox}}$ 滑块从 $3\\text{ nm}$ 降至 $1\\text{ nm}$：你会看到波函数穿透势垒后的振幅显著抬升，漏电仪表盘沿对数坐标狂飙数个数量级；接着切换或调高介电常数 $k$ 滑块（固定 EOT 不变），观察势垒的物理宽度大幅拉宽——尽管高 $k$ 材料的势垒高度 $\\Phi_B$ 略低于 $\\mathrm{SiO}_2$，更厚的物理势垒依然使透射波函数迅速衰减、漏电流骤降。同时需注意，实用工艺必须搭配金属栅（HKMG）取代多晶硅栅，以消除多晶硅耗尽效应及界面费米能级钉扎。"
+    "电子波函数进入绝缘层后衰减。对矩形势垒，衰减常数为 $\\kappa=\\sqrt{2m_{\\mathrm{ox}}^*\\Phi_B}/\\hbar$。氧化层压降小于势垒对应的电压时，电子可直接穿过梯形势垒。偏压较高、势垒成为三角形时，常用 Fowler–Nordheim 模型。按低偏压 WKB 估计，减薄 0.2 nm 可使 $\\mathrm{SiO}_2$ 势垒的透射系数增大约一个数量级。",
+    "物理厚度越小，直接隧穿的贡献越强；给出漏电流密度还需要堆栈结构、氧化层偏压和载流子供给。高介电常数材料可在相同 EOT 下保持较大物理厚度，例如单层介质有 $\\mathrm{EOT}=t_{\\mathrm{hk}}k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}}$。实际漏电还取决于势垒与缺陷。",
+    "在实验中保持氧化层压降不变，先选 SiO₂ 并减小 EOT，观察示意透射和电流的上升。再固定 EOT 切换到高介电常数材料，观察物理厚度及势垒改变。电流读数采用示意标定。"
    ],
    "equations": [
     {
@@ -7636,29 +7756,44 @@ window.DevText.zh = {
       [
        "\\Phi_B",
        "硅-介质导带势垒高度",
-       "\\text{J} \\text{ 或 } \\text{eV}"
+       "J"
       ]
      ]
     },
     {
      "name": "Fowler–Nordheim 隧穿电流密度",
      "tex": "J_{\\mathrm{FN}} = \\frac{q^3 \\mathcal{E}_{\\mathrm{ox}}^2}{16\\pi^2 \\hbar \\Phi_B} \\exp\\!\\left( -\\frac{4 \\sqrt{2 m_{\\mathrm{ox}}^*} \\Phi_B^{3/2}}{3 q \\hbar \\mathcal{E}_{\\mathrm{ox}}} \\right)",
-     "meaning": "高氧化层电场下电子穿透三角形势垒的电流密度，仅取决于氧化层电场 $\\mathcal{E}_{\\mathrm{ox}}$ 而与物理厚度无直接关系。适用条件：$q V_{\\mathrm{ox}} > \\Phi_B$（厚氧化层高压区，常见于 NAND 闪存编程/擦除）、WKB 近似、忽略镜像力势垒降低。",
+     "meaning": "高氧化层电场下电子穿透三角形势垒的电流密度，仅取决于氧化层电场 $\\mathcal{E}_{\\mathrm{ox}}$ 而与物理厚度无直接关系。适用条件：$q V_{\\mathrm{ox}} > \\Phi_B$（厚氧化层高压区，常见于 NAND 闪存编程/擦除）、WKB 近似、忽略镜像力势垒降低。 用 SI 输入时得到 $\\text{A/m}^2$，乘 $10^{-4}$ 可换成 $\\text{A/cm}^2$。",
      "vars": [
       [
        "J_{\\mathrm{FN}}",
        "Fowler–Nordheim 隧穿电流密度",
-       "\\text{A/cm}^2"
+       "\\text{A/m}^2"
       ],
       [
        "\\mathcal{E}_{\\mathrm{ox}}",
        "氧化层内电场 $V_{\\mathrm{ox}}/t_{\\mathrm{ox}}$",
-       "\\text{V/cm}"
+       "V/m"
       ],
       [
        "\\hbar",
        "约化普朗克常数（$1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$）",
        "\\text{J}\\cdot\\text{s}"
+      ],
+      [
+       "\\Phi_B",
+       "注入势垒能量",
+       "J"
+      ],
+      [
+       "q",
+       "元电荷",
+       "C"
+      ],
+      [
+       "m_{\\mathrm{ox}}^*",
+       "氧化层隧穿质量",
+       "kg"
       ]
      ]
     },
@@ -7702,8 +7837,8 @@ window.DevText.zh = {
     "为了维持栅电容 $C_{\\mathrm{ox}} = \\frac{\\varepsilon_0 k_{\\mathrm{SiO}_2}}{\\mathrm{EOT}}$ 不变，用高 $k$ 叠层替代纯 $\\mathrm{SiO}_2$ 时，由串联电容关系 $\\frac{1}{C_{\\mathrm{ox}}} = \\frac{t_{\\mathrm{IL}}}{\\varepsilon_0 k_{\\mathrm{SiO}_2}} + \\frac{t_{\\mathrm{hk}}}{\\varepsilon_0 k_{\\mathrm{hk}}}$ 可得 $t_{\\mathrm{hk}} = (\\mathrm{EOT} - t_{\\mathrm{IL}})\\frac{k_{\\mathrm{hk}}}{k_{\\mathrm{SiO}_2}}$。",
     "叠层的总 WKB 指数变为 $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{IL}} + 2\\kappa_{\\mathrm{hk}} t_{\\mathrm{hk}}$；只要高 $k$ 材料满足品质因数 $k_{\\mathrm{hk}}\\sqrt{m_{\\mathrm{hk}}^* \\Phi_{B,\\mathrm{hk}}} > k_{\\mathrm{SiO}_2}\\sqrt{m_{\\mathrm{SiO}_2}^* \\Phi_{B,\\mathrm{SiO}_2}}$，总指数便大于纯 $\\mathrm{SiO}_2$，隧穿漏电呈指数级下降。"
    ],
-   "example": "设定目标等效氧化层厚度 $\\mathrm{EOT} = 1.0\\text{ nm}$（对应 $C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$），比较低偏压矩形势垒近似下纯 $\\mathrm{SiO}_2$ 与 $\\mathrm{HfO}_2$ 高 $k$ 叠层的隧穿透射率。方案 A（纯 $\\mathrm{SiO}_2$，$t_{\\mathrm{ox}} = 1.0\\text{ nm}$）：取 $\\Phi_B = 3.1\\text{ eV}$，$m_{\\mathrm{ox}}^* = 0.50 m_0$，则 $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$，指数项 $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$。方案 B（实际高 $k$ 叠层：$t_{\\mathrm{IL}} = 0.5\\text{ nm}$ $\\mathrm{SiO}_2$ 界面层 + $\\mathrm{HfO}_2$，取 $k_{\\mathrm{hk}} = 22$，$\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$，$m_{\\mathrm{hk}}^* = 0.20 m_0$）：维持 $\\mathrm{EOT} = 1.0\\text{ nm}$ 需 $\\mathrm{HfO}_2$ 物理厚度 $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$（总物理厚 $3.32\\text{ nm}$）。计算 $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$，叠层总指数为 $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$。透射比 $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$——在电容完全相同的前提下，高 $k$ 叠层将隧穿漏电骤降了超过 $1.2\\times 10^4$ 倍！",
-   "numbers": "$\\mathrm{SiO}_2$（$k=3.9,\\, \\Phi_B\\approx 3.1\\text{ eV}$）厚度每减薄 $0.2\\text{ nm}$，直接隧穿电流约增 $10\\times$；$t_{\\mathrm{ox}} = 1.2\\text{ nm}$ 时 $J_G \\sim 10\\text{–}100\\text{ A/cm}^2$。$\\mathrm{HfO}_2$（$k\\approx 22\\text{–}25,\\, E_g\\approx 5.7\\text{ eV},\\, \\Phi_B\\approx 1.5\\text{ eV}$）在相同 EOT 下可将栅漏电降低 $10^3\\text{–}10^5$ 倍。",
+   "example": "设定目标等效氧化层厚度 $\\mathrm{EOT} = 1.0\\text{ nm}$（对应 $C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$），比较低偏压矩形势垒近似下纯 $\\mathrm{SiO}_2$ 与 $\\mathrm{HfO}_2$ 高 $k$ 叠层的隧穿透射率。方案 A（纯 $\\mathrm{SiO}_2$，$t_{\\mathrm{ox}} = 1.0\\text{ nm}$）：取 $\\Phi_B = 3.1\\text{ eV}$，$m_{\\mathrm{ox}}^* = 0.50 m_0$，则 $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$，指数项 $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$。方案 B（实际高 $k$ 叠层：$t_{\\mathrm{IL}} = 0.5\\text{ nm}$ $\\mathrm{SiO}_2$ 界面层 + $\\mathrm{HfO}_2$，取 $k_{\\mathrm{hk}} = 22$，$\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$，$m_{\\mathrm{hk}}^* = 0.20 m_0$）：维持 $\\mathrm{EOT} = 1.0\\text{ nm}$ 需 $\\mathrm{HfO}_2$ 物理厚度 $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$（总物理厚 $3.32\\text{ nm}$）。计算 $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$，叠层总指数为 $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$。透射比 $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$。 这是相同栅电容下的无量纲透射比；由透射换算绝对电流还需要载流子供给与偏压模型。",
+   "numbers": "对 Si/$\\mathrm{SiO}_2$，取 $\\Phi_B\\approx3.1\\text{ eV}$、$\\kappa\\approx6.4\\text{ nm}^{-1}$。低偏压矩形势垒减薄 0.2 nm 时，WKB 透射系数约增大 $e^{2\\kappa(0.2\\,\\text{nm})}\\approx13$ 倍。要报告绝对 $J_G$，还需给出堆栈、氧化层偏压和经校准的载流子供给或量测条件。高介电常数有利于在相同 EOT 下增加物理厚度。",
    "history": "1990 年代中期，随着 $\\mathrm{SiO}_2$ 栅氧逼近 $2\\text{ nm}$ 量子隧穿墙（Lo 等 1997；Wilk 等 2001 综述），产业界展开了长达十年的高 $k$ 替代材料攻关。2007 年 Intel 率先在 $45\\text{ nm}$ 节点量产铪基高 $k$/金属栅（HKMG）晶体管，被誉为 MOSFET 诞生以来最具革命性的材料变革。",
    "applications": "高 $k$/金属栅（HKMG）已成为所有 $45\\text{ nm}$ 及以下先进逻辑工艺的标准配置；而在非易失性存储器（NAND 闪存）中，工程师则巧妙利用厚氧化层下的 Fowler–Nordheim 隧穿来实现浮栅/电荷俘获层的编程与擦除。",
    "misconceptions": [
@@ -7792,12 +7927,12 @@ window.DevText.zh = {
     {
      "name": "三角形势阱基态子带能级",
      "tex": "E_0 \\approx a_0 \\left(\\frac{\\hbar^2 q^2 \\mathcal{E}_s^2}{2 m_z^*}\\right)^{1/3}",
-     "meaning": "在一维硬壁三角形势阱与有效质量近似下给出最低反型子带能级（$a_0 \\approx 2.338$ 为艾里函数第一零点）；对 (100) 硅，垂直有效质量较大的 $\\Delta_2$ 谷（$m_z^* = m_l^* = 0.916\\,m_0$）能级最低，优先被电子占据。",
+     "meaning": "在一维硬壁三角形势阱与有效质量近似下给出最低反型子带能级（$a_0 \\approx 2.338$ 为艾里函数第一零点）；对 (100) 硅，垂直有效质量较大的 $\\Delta_2$ 谷（$m_z^* = m_l^* = 0.916\\,m_0$）能级最低，优先被电子占据。 将结果除以 $1.602176634\\times10^{-19}\\text{ J/eV}$ 可换算为 eV。",
      "vars": [
       [
        "E_0",
        "基态子带相对导带底的能量抬升",
-       "\\text{J} \\text{ 或 } \\text{eV}"
+       "J"
       ],
       [
        "a_0",
@@ -7829,12 +7964,12 @@ window.DevText.zh = {
     {
      "name": "量子化反型层电荷质心",
      "tex": "z_{\\text{av}} = \\frac{2 E_0}{3 q \\mathcal{E}_s} \\propto \\mathcal{E}_s^{-1/3}",
-     "meaning": "由线性势阱的维里定理导出，表示反型层电子分布距 $\\text{Si}/\\text{SiO}_2$ 界面的平均深度；在仅基态子带占主导的强反型（量子极限）近似下成立。",
+     "meaning": "由线性势阱的维里定理导出，表示反型层电子分布距 $\\text{Si}/\\text{SiO}_2$ 界面的平均深度；在仅基态子带占主导的强反型（量子极限）近似下成立。 以表中 SI 单位代入得到 m，数值乘 $10^9$ 即为 nm。",
      "vars": [
       [
        "z_{\\text{av}}",
        "反型层电荷平均深度（质心）",
-       "\\text{nm}"
+       "m"
       ],
       [
        "E_0",
@@ -7947,7 +8082,7 @@ window.DevText.zh = {
     {
      "name": "栅–漏交叠区表面垂直电场（一维耗尽近似）",
      "tex": "\\mathcal{E}_s \\approx \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}}} \\frac{V_{DG} - V_{FB} - \\Delta\\psi_{\\min}}{t_{\\text{ox}}} \\approx \\frac{V_{DS} - V_{GS} - 1.2\\text{ V}}{3 t_{\\text{ox}}}",
-     "meaning": "在一维高斯定律与忽略横向场耦合的近似下估算漏区交叠表面峰值电场；右侧简化式假设 $n^+$ 多晶栅配 $n^+$ 漏（$V_{FB} \\approx 0$）、带间交叠所需最小能带弯曲 $\\Delta\\psi_{\\min} \\approx 1.2\\text{ V}$（略大于 $E_g/q = 1.12\\text{ V}$）且 $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3$。",
+     "meaning": "在一维高斯定律与忽略横向场耦合的近似下估算漏区交叠表面峰值电场；右侧简化式假设 $n^+$ 多晶栅配 $n^+$ 漏（$V_{FB} \\approx 0$）、带间交叠所需最小能带弯曲 $\\Delta\\psi_{\\min} \\approx 1.2\\text{ V}$（略大于 $E_g/q = 1.12\\text{ V}$）且 $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3$。 该有符号近似仅用于计算结果为正且足以产生带间隧穿的高场区。",
      "vars": [
       [
        "\\mathcal{E}_s",
@@ -8005,13 +8140,13 @@ window.DevText.zh = {
     },
     {
      "name": "带间隧穿特征场 $B$",
-     "tex": "B = \\frac{\\pi \\sqrt{m_r^*} E_g^{3/2}}{2\\sqrt{2}\\, q \\hbar}",
-     "meaning": "来自 Kane 带间隧穿理论，体现禁带宽度 $E_g$ 与电子–空穴约化有效质量 $m_r^*$ 对隧穿势垒的决定性影响；对硅（$E_g = 1.12\\text{ eV}, m_r^* \\approx 0.20\\,m_0$）给出 $B \\approx 21.3\\text{ MV/cm}$。",
+     "tex": "B=\\frac{1}{100}\\frac{\\pi\\sqrt{m_r^*}E_g^{3/2}}{2\\sqrt2\\,q\\hbar}",
+     "meaning": "来自 Kane 带间隧穿理论，体现禁带宽度 $E_g$ 与电子–空穴约化有效质量 $m_r^*$ 对隧穿势垒的决定性影响；对硅（$E_g = 1.12\\text{ eV}, m_r^* \\approx 0.20\\,m_0$）给出 $B \\approx 21.3\\text{ MV/cm}$。 系数 1/100 将 SI 计算值换算为 V/cm。",
      "vars": [
       [
        "B",
        "隧穿特征电场",
-       "\\text{V/m}"
+       "V/cm"
       ],
       [
        "m_r^*",
@@ -8055,7 +8190,7 @@ window.DevText.zh = {
    ],
    "quiz": [
     {
-     "q": "在 nMOS 关断态（$V_{DS} = 2\\text{ V}$）测试 $\\log I_D\\text{--}V_{GS}$ 曲线时，发现 $V_{GS}$ 从 $0\\text{ V}$ 降到 $-0.8\\text{ V}$ 时漏电流反而急剧上升，且衬底电流 $I_B$ 同步增大而栅电流 $I_G$ 极小。这一现象的主导机制是？",
+     "q": "在漏偏低于碰撞电离起始值、漏端栅重叠区主导产生的 nMOSFET 中，扫向更负的 $V_{GS}$ 时漏电与衬底电流同步上升，栅电流很小。哪个选项与现象最一致？",
      "options": [
       "亚阈值热电子扩散电流",
       "栅氧化层直接隧穿漏电",
@@ -8077,15 +8212,15 @@ window.DevText.zh = {
      "explain": "LDD 缓变掺杂可展宽耗尽区、降低漏区表面峰值电场 $\\mathcal{E}_s$，配合控制交叠和降低 $V_{DG}$ 能指数级削弱带间隧穿；其余选项均会增大 $\\mathcal{E}_s$，加剧 GIDL。"
     },
     {
-     "q": "为什么在 $n^+$ 漏区交叠面处于负栅压时，不会形成稳定的空穴反型层来屏蔽栅极电场？",
+     "q": "在漏体结反偏且漏端重叠区发生 GIDL 时，产生的空穴主要被哪里收集？",
      "options": [
       "因为硅中空穴不能在表面存在",
-      "因为生成的空穴会被横向电场迅速扫入低电位的 $p$ 型衬底，无法在漏区表面积聚",
+      "它们被扫入 p 型体区，由体端收集。",
       "因为空穴全部通过氧化层隧穿进了栅极",
       "因为 $n^+$ 区的禁带宽度大于 $5\\text{ eV}$"
      ],
      "answer": 1,
-     "explain": "$p$ 型衬底电位低于 $n^+$ 漏区，表面由带间隧穿生成的空穴一出现就会流向衬底，使漏区表面持续处于深度耗尽状态，栅压得以持续转化为极高的表面电场。"
+     "explain": "在给定偏置下，漏体结的反偏电场将产生的电子和空穴分开，空穴贡献体电流。"
     }
    ]
   },
@@ -8138,13 +8273,13 @@ window.DevText.zh = {
     },
     {
      "name": "亚阈值摆幅热力学极限与关态漏电",
-     "tex": "S = \\frac{k_B T}{q} \\ln(10) \\left(1 + \\frac{C_d}{C_{\\text{ox}}}\\right) \\ge 59.5\\text{ mV/dec}, \\quad I_{\\text{off}} = I_{\\text{th}} \\cdot 10^{-V_{\\text{th}}/S}",
+     "tex": "S=\\frac{k_BT}{q}\\ln(10)\\left(1+\\frac{C_d}{C_{\\text{ox}}}\\right),\\qquad I_{\\text{off}}=I_{\\text{th}}10^{-V_{\\text{th}}/S}",
      "meaning": "在 300 K 玻尔兹曼统计下，$S$ 不能低于约 $60\\text{ mV/dec}$（“玻尔兹曼暴政”），限制了 $V_{\\text{th}}$ 与 $V_{DD}$ 的继续缩放；适用于经典热发射导通的 MOSFET。",
      "vars": [
       [
        "S",
        "亚阈值摆幅",
-       "\\text{mV/dec}"
+       "\\text{V/dec}"
       ],
       [
        "k_B T/q",
@@ -8163,13 +8298,18 @@ window.DevText.zh = {
       ],
       [
        "I_{\\text{off}}",
-       "$V_{GS}=0$ 时的亚阈值关态漏电流",
+       "栅源电压为零时的亚阈值漏电流",
        "\\text{A}"
       ],
       [
        "V_{\\text{th}}",
        "阈值电压",
        "\\text{V}"
+      ],
+      [
+       "I_{\\text{th}}",
+       "在阈值电压处取的参考漏电流",
+       "A"
       ]
      ]
     },
@@ -8209,7 +8349,7 @@ window.DevText.zh = {
     "然而因 $S \\ge 60\\text{ mV/dec}$ 不可缩放，若强行将 $V_{\\text{th}}$ 减半，静漏电流 $I_{\\text{off}} \\propto 10^{-V_{\\text{th}}/S}$ 将呈数量级暴涨，迫使 $V_{\\text{th}}$ 与 $V_{DD}$ 维持近似恒定。",
     "在 $V_{DD}$ 恒定、尺寸仍缩 $1/\\kappa$ 的条件下重算功率密度：$\\frac{P_{\\text{dyn}}}{A} \\propto \\frac{(C_g/\\kappa) V_{DD}^2 f}{A/\\kappa^2} = \\kappa \\frac{C_g V_{DD}^2 f}{A}$，功率密度随 $\\kappa$ 与频率 $f$ 剧烈攀升，最终撞上芯片散热上限。"
    ],
-   "example": "设一块 $1\\text{ cm}^2$ 的基准芯片在 $V_{DD0} = 1.0\\text{ V}$、$V_{\\text{th}0} = 0.30\\text{ V}$、$f_0 = 2.0\\text{ GHz}$ 下动态功耗为 $50\\text{ W}$（功率密度 $50\\text{ W/cm}^2$），亚阈值摆幅 $S = 75\\text{ mV/dec}$。现将线宽缩小 $\\kappa = 2$ 倍（同面积晶体管数变为 $4$ 倍，单管电容 $C_g$ 减半）：（1）理想 Dennard 缩放下，$V_{DD} = 0.5\\text{ V}$、$V_{\\text{th}} = 0.15\\text{ V}$、$f = 4.0\\text{ GHz}$，单管动态功耗变为 $(1/2)(1/2)^2 \\times 2 = 1/4$，$4$ 倍晶体管总功率密度仍为 $50\\text{ W/cm}^2$；但 $V_{\\text{th}}$ 降低 $150\\text{ mV}$ 会让单管亚阈值漏电至少暴增 $10^{150/75} = 100$ 倍（计入 $C_{\\text{ox}}$ 翻倍后增幅更大），静态功耗彻底失控。（2）改用固定电压 $V_{DD} = 1.0\\text{ V}$ 缩放：若仍尝试把主频提至 $4.0\\text{ GHz}$，功率密度将飙升至 $4 \\times (1/2) \\times 1^2 \\times 2 \\times 50 = 200\\text{ W/cm}^2$，远超约 $100\\text{ W/cm}^2$ 的风冷散热极限；即便把主频冻结在 $2.0\\text{ GHz}$，功率密度仍翻倍到 $100\\text{ W/cm}^2$，正好顶在功耗墙上。",
+   "example": "设 1 平方厘米芯片在 $V_{DD}=1.0\\text{ V}$、$V_{\\text{th}}=0.30\\text{ V}$、$f=2.0\\text{ GHz}$ 下动态功率密度为 $50\\text{ W/cm}^2$。线性尺寸减半，晶体管数增为四倍，单管电容减半。若按理想 Dennard 缩放将电压减半并把频率加倍，单管功耗为原来的四分之一，动态功率密度仍为 $50\\text{ W/cm}^2$。在固定 $S=75\\text{ mV/dec}$ 和 $I_{\\text{th}}$ 的比较中，阈值从 0.30 V 降到 0.15 V 使单管关态电流增为 $10^{150/75}=100$ 倍。若维持原电源电压，4.0 GHz 和 2.0 GHz 分别对应 200 和 $100\\text{ W/cm}^2$。若假设系统散热预算为 $100\\text{ W/cm}^2$，后者刚好用满预算。",
    "numbers": "1974–2004 年 $V_{DD}$ 从 $5\\text{ V}$ 降至约 $1.0\\text{ V}$、CPU 主频从数 MHz 飙升至 $\\sim 3.8\\text{ GHz}$；2005 年后 $V_{DD}$ 停滞在 $0.65\\text{--}1.0\\text{ V}$，单核主频长期徘徊在 $3\\text{--}5\\text{ GHz}$，风冷芯片功耗墙约 $80\\text{--}120\\text{ W/cm}^2$。",
    "history": "1974 年，IBM 的 Robert Dennard 等人在 IEEE JSSC 发表里程碑论文，建立了恒定电场 MOSFET 缩放理论，为半导体产业三十年的高速演进提供了路线图。2005 年前后，随着 90 nm/65 nm 节点漏电剧增与散热触顶，处理器厂商被迫放弃单核冲频，全面转向多核并行架构。",
    "applications": "理解功耗墙解释了现代芯片为何广泛采用多核与异构计算、动态调压调频（DVFS）、FinFET/GAA 低摆幅器件、近阈值计算以及只让部分模块同时工作的“暗硅”（Dark Silicon）设计策略。",
@@ -8266,8 +8406,8 @@ window.DevText.zh = {
    "equations": [
     {
      "name": "迁移率与有效质量/散射时间关系",
-     "tex": "\\mu = \\frac{q \\tau}{m_c^*}",
-     "meaning": "应变工程的物理落脚点：通过能带重布居与翘曲同时减小输运电导有效质量 $m_c^*$，并借能带分裂抑制谷间/带间声子散射以增大弛豫时间 $\\tau$。",
+     "tex": "\\mu=10^4\\frac{q\\tau}{m_c^*}",
+     "meaning": "应变工程的物理落脚点：通过能带重布居与翘曲同时减小输运电导有效质量 $m_c^*$，并借能带分裂抑制谷间/带间声子散射以增大弛豫时间 $\\tau$。 数值系数将 SI 结果换算为平方厘米每伏秒。",
      "vars": [
       [
        "\\mu",
@@ -8361,8 +8501,8 @@ window.DevText.zh = {
     "当 $\\Delta E_c > \\hbar \\omega_{\\text{op}} \\approx 60\\text{ meV}$ 时，处于 $\\Delta_2$ 谷的电子难以吸收光学声子跃迁至 $\\Delta_4$ 谷，$f$ 型谷间散射率大幅下降，$\\tau$ 显著延长，与质量减小叠加后总迁移率增益可达 $70\\%\\text{--}80\\%$ 以上。",
     "对单轴应力器件，由电阻率微扰关系 $\\frac{\\Delta \\rho}{\\rho_0} = \\pi_\\parallel \\sigma_\\parallel + \\pi_\\perp \\sigma_\\perp$ 及 $\\rho \\propto 1/\\mu$（载流子浓度近似不变），一阶展开即得 $\\frac{\\Delta \\mu}{\\mu_0} \\approx -\\pi_\\parallel \\sigma_\\parallel - \\pi_\\perp \\sigma_\\perp$。"
    ],
-   "example": "先看 nMOS：将 (100) 硅外延生长在弛豫 $\\text{Si}_{0.80}\\text{Ge}_{0.20}$（$x = 0.20$）衬底上，面内张应变 $\\varepsilon_\\parallel \\approx 0.042 \\times 0.20 = 0.84\\%$，导带分裂 $\\Delta E_c \\approx 0.67 \\times 0.20 = 0.134\\text{ eV} = 134\\text{ meV}$。在 300 K（$k_B T = 25.85\\text{ meV}$）下，能谷布居比 $n_{\\Delta_4}/n_{\\Delta_2} = 2 \\exp(-134/25.85) = 2 \\times 0.00561 = 0.0112$，故 $\\Delta_2$ 谷占比高达 $f_{\\Delta_2} = 1/(1+0.0112) = 98.9\\%$（无应变体硅仅 $33.3\\%$）。电导有效质量由 $0.258\\,m_0$ 降至 $0.19\\,m_0$，仅质量项即贡献 $+36\\%$ 增益，叠加 $\\Delta E_c = 134\\text{ meV} > 60\\text{ meV}$ 带来的谷间散射抑制，电子迁移率总增幅约 $70\\%\\text{--}80\\%$。再看 (100)/$\\langle 110 \\rangle$ pMOS：通过嵌入式 SiGe 源漏施加单轴压应力 $\\sigma_\\parallel = -0.6\\text{ GPa} = -6.0 \\times 10^8\\text{ Pa}$，取 $\\pi_{\\parallel,p} = +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$，得 $\\frac{\\Delta \\mu_p}{\\mu_{p0}} \\approx -(71.8 \\times 10^{-11})(-6.0 \\times 10^8) = +43.1\\%$。",
-   "numbers": "先进 CMOS 沟道单轴应力典型值为 $0.5\\text{--}2.0\\text{ GPa}$（应变约 $0.3\\%\\text{--}1.5\\%$）；可实现 nMOS 电子迁移率提升 $30\\%\\text{--}80\\%$、pMOS 空穴迁移率提升 $50\\%\\text{--}120\\%$。",
+   "example": "先看 nMOS：将 (100) 硅外延生长在弛豫 $\\text{Si}_{0.80}\\text{Ge}_{0.20}$（$x = 0.20$）衬底上，面内张应变 $\\varepsilon_\\parallel \\approx 0.042 \\times 0.20 = 0.84\\%$，导带分裂 $\\Delta E_c \\approx 0.67 \\times 0.20 = 0.134\\text{ eV} = 134\\text{ meV}$。在 300 K（$k_B T = 25.85\\text{ meV}$）下，能谷布居比 $n_{\\Delta_4}/n_{\\Delta_2} = 2 \\exp(-134/25.85) = 2 \\times 0.00561 = 0.0112$，故 $\\Delta_2$ 谷占比高达 $f_{\\Delta_2} = 1/(1+0.0112) = 98.9\\%$（无应变体硅仅 $33.3\\%$）。保持散射时间不变，仅电导质量从 $0.258m_0$ 降至 $0.19m_0$ 就对应约 36% 的增幅。谷间散射的变化还取决于各跃迁的散射率。再看 (100)/$\\langle 110 \\rangle$ pMOS：通过嵌入式 SiGe 源漏施加单轴压应力 $\\sigma_\\parallel = -0.6\\text{ GPa} = -6.0 \\times 10^8\\text{ Pa}$，取 $\\pi_{\\parallel,p} = +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$，得 $\\frac{\\Delta \\mu_p}{\\mu_{p0}} \\approx -(71.8 \\times 10^{-11})(-6.0 \\times 10^8) = +43.1\\%$。 pMOS 的 43.1% 是把小应力体硅压阻系数线性外推至 0.6 GPa 的一阶估计。",
+   "numbers": "一些 CMOS 工艺的沟道应力量级约为 0.5–2 GPa。迁移率增益需按晶向、应力分量、反型电场和工艺测定。",
    "history": "1954 年 C. S. Smith 首次精确测量了硅和锗的压阻系数；20 世纪 90 年代起，科研界系统研究了双轴应变硅材料。2003 年，Intel 的 Scott Thompson 团队在 90 nm 逻辑节点率先大规模量产工艺致单轴应变硅（pMOS 嵌入式 SiGe 源漏 + nMOS 拉伸氮化硅应力覆膜），成为此后每一代 CMOS 延续性能增长的核心工艺手段。",
    "applications": "嵌入式 SiGe 源漏、高应力接触孔刻蚀阻挡层（CESL）、应力记忆技术（SMT）以及 FinFET/GAA 纳米片中的沟道应变工程，是 90 nm 至今所有高性能 CPU、GPU 与移动 SoC 的标配。",
    "misconceptions": [
@@ -8478,12 +8618,12 @@ window.DevText.zh = {
     {
      "name": "FD-SOI 亚阈值摆幅",
      "tex": "S = \\frac{k_B T}{q} \\ln(10) \\left(1 + \\gamma_{\\text{BG}}\\right)",
-     "meaning": "忽略界面态电容 $C_{\\text{it}}$ 时的理想长沟道 FD-SOI 亚阈值摆幅；由于 $\\gamma_{\\text{BG}} \\ll 1$，$S$ 极接近 300 K 的 $59.5\\text{ mV/dec}$ 下限，同时揭示了减小 $t_{\\text{BOX}}$ 在增强背偏调节与略微增大 $S$ 之间的权衡。",
+     "meaning": "忽略界面态电容 $C_{\\text{it}}$ 时的理想长沟道 FD-SOI 亚阈值摆幅；由于 $\\gamma_{\\text{BG}} \\ll 1$，$S$ 极接近 300 K 的 $59.5\\text{ mV/dec}$ 下限，同时揭示了减小 $t_{\\text{BOX}}$ 在增强背偏调节与略微增大 $S$ 之间的权衡。 固定背栅电压并采用串联电容分压近似。将式中 V/dec 的结果乘 $10^3$ 可得 mV/dec。",
      "vars": [
       [
        "S",
        "亚阈值摆幅",
-       "\\text{mV/dec}"
+       "V/dec"
       ],
       [
        "k_B T/q",
@@ -8533,7 +8673,7 @@ window.DevText.zh = {
     "在亚阈值区固定背栅压（$\\Delta V_{\\text{BG}} = 0$），前栅压对表面势的控制效率为 $\\frac{\\partial V_G}{\\partial \\psi_{s1}} = 1 + \\frac{C_{\\text{sub,eff}}}{C_{\\text{ox}}} = 1 + \\gamma_{\\text{BG}}$，代入摆幅定义即得 $S = \\frac{k_B T}{q} \\ln(10)(1 + \\gamma_{\\text{BG}})$。",
     "联立沟道二维泊松方程并对垂直方向作抛物线势分布近似（Yan 等，1992），沿沟道方向的静电势衰减满足特征长度 $\\lambda = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{Si}} t_{\\text{ox}}}$，直观说明减薄 $t_{\\text{Si}}$ 与 $t_{\\text{ox}}$ 是控制短沟道效应的关键。"
    ],
-   "example": "考虑典型的 22 nm UTBB FD-SOI nMOS：前栅 $t_{\\text{ox}} = 1.5\\text{ nm}$、轻掺杂硅膜 $t_{\\text{Si}} = 6.0\\text{ nm}$（$N_A = 10^{15}\\text{ cm}^{-3}$）、埋氧层 $t_{\\text{BOX}} = 20\\text{ nm}$，300 K 下 $\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}} = 3.9/11.7 = 1/3$。第一步验证全耗尽：$\\phi_F = 0.02585 \\ln(10^{15}/10^{10}) = 0.298\\text{ V}$（采用精确 $n_i = 9.65 \\times 10^9\\text{ cm}^{-3}$ 时为 $0.299\\text{ V}$），$W_{d,\\max} = \\sqrt{\\frac{4 \\times 8.854 \\times 10^{-14} \\times 11.7 \\times 0.298}{1.602 \\times 10^{-19} \\times 10^{15}}} = 878\\text{ nm} \\gg 6.0\\text{ nm}$，完全耗尽。第二步求耦合系数：$\\gamma_{\\text{BG}} = \\frac{1.5}{20 + (1/3)(6.0)} = \\frac{1.5}{22.0} = 0.0682$（即 $68.2\\text{ mV/V}$）。第三步求理想亚阈值摆幅：$S = 59.5 \\times (1 + 0.0682) = 63.6\\text{ mV/dec}$。第四步看背栅动态调节：施加正向背偏 $\\Delta V_{\\text{BG}} = +2.0\\text{ V}$ 时，$\\Delta V_{\\text{th}} = -0.0682 \\times 2.0 = -136\\text{ mV}$（大幅提速）；改施反向背偏 $\\Delta V_{\\text{BG}} = -2.0\\text{ V}$ 使 $V_{\\text{th}}$ 抬高 $+136\\text{ mV}$，可将亚阈值漏电骤降 $10^{136/63.6} \\approx 138$ 倍！第五步自然特征长度 $\\lambda = \\sqrt{3 \\times 6.0 \\times 1.5} = 5.20\\text{ nm}$，保证在 $\\sim 20\\text{ nm}$ 栅长下仍具优良短沟道控制。",
+   "example": "考虑典型的 22 nm UTBB FD-SOI nMOS：前栅 $t_{\\text{ox}} = 1.5\\text{ nm}$、轻掺杂硅膜 $t_{\\text{Si}} = 6.0\\text{ nm}$（$N_A = 10^{15}\\text{ cm}^{-3}$）、埋氧层 $t_{\\text{BOX}} = 20\\text{ nm}$，300 K 下 $\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}} = 3.9/11.7 = 1/3$。第一步验证全耗尽：$\\phi_F = 0.02585 \\ln(10^{15}/10^{10}) = 0.298\\text{ V}$（采用精确 $n_i = 9.65 \\times 10^9\\text{ cm}^{-3}$ 时为 $0.299\\text{ V}$），$W_{d,\\max} = \\sqrt{\\frac{4 \\times 8.854 \\times 10^{-14} \\times 11.7 \\times 0.298}{1.602 \\times 10^{-19} \\times 10^{15}}} = 878\\text{ nm} \\gg 6.0\\text{ nm}$，完全耗尽。第二步求耦合系数：$\\gamma_{\\text{BG}} = \\frac{1.5}{20 + (1/3)(6.0)} = \\frac{1.5}{22.0} = 0.0682$（即 $68.2\\text{ mV/V}$）。第三步求理想亚阈值摆幅：$S = 59.5 \\times (1 + 0.0682) = 63.6\\text{ mV/dec}$。第四步看背栅动态调节：施加正向背偏 $\\Delta V_{\\text{BG}} = +2.0\\text{ V}$ 时，$\\Delta V_{\\text{th}} = -0.0682 \\times 2.0 = -136\\text{ mV}$（大幅提速）；改施反向背偏 $\\Delta V_{\\text{BG}} = -2.0\\text{ V}$ 使 $V_{\\text{th}}$ 抬高 $+136\\text{ mV}$，可将亚阈值漏电骤降 $10^{136/63.6} \\approx 138$ 倍！第五步自然特征长度 $\\lambda = \\sqrt{3 \\times 6.0 \\times 1.5} = 5.20\\text{ nm}$，保证在 $\\sim 20\\text{ nm}$ 栅长下仍具优良短沟道控制。 上述 63.6 mV/dec 取固定背栅的理想分压模型。实验用另一套基于 $\\lambda$ 的经验摆幅和 20 nm 的示意耗尽判据；本算例的体硅最大耗尽宽度约为 $0.878\\,\\mu\\text{m}$。",
    "numbers": "现代 UTBB FD-SOI（如 22FDX）：$t_{\\text{Si}} \\approx 5\\text{--}7\\text{ nm}$，$t_{\\text{BOX}} \\approx 10\\text{--}25\\text{ nm}$，亚阈值摆幅 $S \\approx 63\\text{--}68\\text{ mV/dec}$，背偏调阈系数 $\\gamma_{\\text{BG}} \\approx 70\\text{--}85\\text{ mV/V}$，允许背偏范围达 $\\pm 2\\text{--}3\\text{ V}$。",
    "history": "SOI 概念始于 20 世纪 60–70 年代的蓝宝石上硅（SOS），1995 年法国 Leti 的 Michel Bruel 发明氢离子注入剥离的 Smart Cut 晶圆键合技术后，低缺陷超薄 SOI 晶圆才走向大规模商业化。1998 年起 IBM 率先将 PD-SOI 用于 PowerPC 处理器，随后 STMicroelectronics 与 GlobalFoundries 发展出 28 nm/22 nm UTBB FD-SOI 平台，成为平面器件延续至超低功耗与射频时代的重要路线。",
    "applications": "FD-SOI 广泛应用于超低功耗物联网（IoT）MCU、汽车电子微控制器、5G 毫米波射频前端（低寄生电容、高 $f_{\\max}$）以及抗辐射航天芯片；PD-SOI 亦广泛用于射频开关与硅光子集成平台。",
@@ -8547,8 +8687,8 @@ window.DevText.zh = {
      "q": "在 UTBB FD-SOI 晶体管中，将埋氧层厚度 $t_{\\text{BOX}}$ 从 $100\\text{ nm}$ 减薄到 $20\\text{ nm}$ 会带来什么主要效果？",
      "options": [
       "使器件退化为部分耗尽 PD-SOI 并诱发 kink 效应",
-      "显著增强背栅偏压调节前栅阈值电压的灵敏度 $\\gamma_{\\text{BG}}$，并改善对漏极穿通电场的底部屏蔽",
-      "完全消除亚阈值漏电，使摆幅降至 $30\\text{ mV/dec}$",
+      "增强背偏调节阈值的灵敏度 $\\gamma_{\\text{BG}}$，改善背侧对漏场的屏蔽，并减轻自热。",
+      "使亚阈值摆幅低于 $60\\text{ mV/dec}$ 的室温热极限。",
       "使硅膜热导率降低为原来的五分之一"
      ],
      "answer": 1,
@@ -8766,7 +8906,7 @@ window.DevText.zh = {
     {
      "name": "矩形环栅静电特征长度",
      "tex": "\\lambda_{\\text{GAA}} = \\left[\\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)\\right]^{-1/2}",
-     "meaning": "在全耗尽硅片与双方向抛物线电势近似下的环栅自然长度。当 $W_{\\text{sh}} \\gg T_{\\text{sh}}$ 时退化为以 $T_{\\text{sh}}$ 决定的双栅极限；当 $W_{\\text{sh}} = T_{\\text{sh}} = d$（方纳米线）时退化为 $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$。",
+     "meaning": "在全耗尽硅片与双方向抛物线电势近似下的环栅自然长度。当 $W_{\\text{sh}} \\gg T_{\\text{sh}}$ 时退化为以 $T_{\\text{sh}}$ 决定的双栅极限；当 $W_{\\text{sh}} = T_{\\text{sh}} = d$（方纳米线）时退化为 $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$。 实验采用固定 EOT = 1 nm 的仅含厚度的示意模型。其 $\\lambda=\\sqrt{3T_{\\text{sh}}\\,\\text{EOT}/4}$，因此调节宽度会改变 $W_{\\text{eff}}$，但在片厚 5 nm 时仍显示约 1.94 nm。",
      "vars": [
       [
        "\\lambda_{\\text{GAA}}",
@@ -8803,12 +8943,12 @@ window.DevText.zh = {
     {
      "name": "量子限域基态能级抬升",
      "tex": "\\Delta E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* T_{\\text{sh}}^2}",
-     "meaning": "无限深势阱近似下，沿超薄厚度方向 $T_{\\text{sh}}$ 的一维量子限域使导带底抬升，直接推高有效带隙与阈值电压 $V_{\\text{th}}$；当 $T_{\\text{sh}} < 5\\text{ nm}$ 时，哪怕 $1\\text{ nm}$ 的厚度涨落也会引起显著的 $V_{\\text{th}}$ 漂移。",
+     "meaning": "无限深势阱近似下，沿超薄厚度方向 $T_{\\text{sh}}$ 的一维量子限域使导带底抬升，直接推高有效带隙与阈值电压 $V_{\\text{th}}$；当 $T_{\\text{sh}} < 5\\text{ nm}$ 时，哪怕 $1\\text{ nm}$ 的厚度涨落也会引起显著的 $V_{\\text{th}}$ 漂移。 将结果除以 $1.602176634\\times10^{-19}\\text{ J/eV}$ 可得 eV。",
      "vars": [
       [
        "\\Delta E_1",
        "最低子带量子限域能级偏移",
-       "eV"
+       "J"
       ],
       [
        "\\hbar",
@@ -8836,7 +8976,7 @@ window.DevText.zh = {
     "将 $\\frac{\\partial^2 \\psi}{\\partial y^2} + \\frac{\\partial^2 \\psi}{\\partial z^2} = 2c_y + 2c_z$ 代回泊松方程，得到一维方程 $\\frac{d^2 \\psi_c}{dx^2} - \\frac{\\psi_c - \\psi_g'}{\\lambda_{\\text{GAA}}^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$，其中 $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)$。",
     "由此可见，上下栅与左右栅的静电约束能力以“平方倒数相加”方式叠加；$T_{\\text{sh}}$ 决定静电控制下限，而 $W_{\\text{sh}}$ 可独立拉宽以换取大驱动电流。"
    ],
-   "example": "考虑一款 2 nm 级工艺的 3 层堆叠硅 GAA 纳米片晶体管：$N_{\\text{sh}} = 3$，$W_{\\text{sh}} = 25\\text{ nm}$，$T_{\\text{sh}} = 5\\text{ nm}$，$L_g = 12\\text{ nm}$，$t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$，$\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$。\n1. 总有效沟道宽度：$W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$，在仅 $25\\text{ nm}$ 宽的横向硅区域内实现了 $7.2$ 倍的宽度折叠密度。\n2. 静电特征长度：$\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$，故 $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$。\n3. 检验 $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$，即使栅长缩至 $12\\text{ nm}$ 仍具备良好短沟道抑制。对比同等 3 层、$W_{\\text{sh}} = T_{\\text{sh}} = 5\\text{ nm}$ 的方形纳米线：虽然 $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$（静电更优），但总有效宽度仅 $3 \\times 4 \\times 5 = 60\\text{ nm}$，驱动电流只有纳米片的 $1/3$。",
+   "example": "考虑一款 2 nm 级工艺的 3 层堆叠硅 GAA 纳米片晶体管：$N_{\\text{sh}} = 3$，$W_{\\text{sh}} = 25\\text{ nm}$，$T_{\\text{sh}} = 5\\text{ nm}$，$L_g = 12\\text{ nm}$，$t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$，$\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$。\n1. 总有效沟道宽度：$W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$，在仅 $25\\text{ nm}$ 宽的横向硅区域内实现了 $7.2$ 倍的宽度折叠密度。\n2. 静电特征长度：$\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$，故 $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$。\n3. 检验 $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$，即使栅长缩至 $12\\text{ nm}$ 仍具备良好短沟道抑制。对比同等 3 层、$W_{\\text{sh}} = T_{\\text{sh}} = 5\\text{ nm}$ 的方形纳米线：虽然 $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$（静电更优），但总有效宽度仅 $3 \\times 4 \\times 5 = 60\\text{ nm}$，即纳米片总栅周长的 $1/3$。 只有在单位栅周长的电流相同的简化估计中，电流也为三分之一；实际还受迁移率、量子限域和接触影响。",
    "numbers": "典型 3 nm/2 nm GAA 纳米片：$N_{\\text{sh}} = 3\\text{--}4$，$T_{\\text{sh}} \\approx 5\\text{--}6\\text{ nm}$，$W_{\\text{sh}} \\approx 15\\text{--}50\\text{ nm}$，$L_g \\approx 12\\text{--}15\\text{ nm}$，$\\text{EOT} \\approx 0.7\\text{--}0.85\\text{ nm}$，$SS \\approx 63\\text{--}70\\text{ mV/dec}$，$V_{DD} \\approx 0.6\\text{--}0.75\\text{ V}$。",
    "history": "环绕栅晶体管概念最早可追溯至 1988 年舛冈富士雄（Fujio Masuoka）的 SGT 与 1990 年 Jean-Pierre Colinge 的 GAA SOI 器件；三星于 2003 年提出多桥沟道 MBCFET，IBM 与产业界于 2017 年展示可量产的堆叠硅纳米片工艺。2022 年三星在 3 nm 节点率先将 GAA 纳米片投入量产，台积电 N2 与 Intel 18A（RibbonFET）随后全面切换至该架构。",
    "applications": "已成为 3 nm/2 nm 及以下尖端逻辑工艺的主力晶体管架构，用于旗舰移动处理器、数据中心 CPU/GPU 及高能效 AI 计算芯片。",
@@ -8893,7 +9033,7 @@ window.DevText.zh = {
     {
      "name": "标准单元高度缩放比",
      "tex": "\\frac{H_{\\text{CFET}}}{H_{\\text{planar}}} = \\frac{\\max(W_n, W_p) + H_{\\text{margin}}}{W_n + W_p + S_{np} + H_{\\text{margin}}}",
-     "meaning": "理想零额外布线开销极限下，垂直堆叠互补器件带来的标准单元高度压缩比（常配合背面供电实现）；实际芯片受垂直接触与布线裕度影响，面积缩减通常在 35%–45%。",
+     "meaning": "这是忽略新增布线开销的几何高度比。实际面积还取决于单元宽度、金属轨数与节距、垂直接触和布线。",
      "vars": [
       [
        "H_{\\text{CFET}}",
@@ -8984,7 +9124,7 @@ window.DevText.zh = {
     "底层结温由自身产热与来自顶层的热流共同注入衬底热阻 $R_{\\text{th,sub}}$ 决定：$\\Delta T_{\\text{bot}} = T_{\\text{bot}} - T_{\\text{amb}} = (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$。",
     "将两式相加即得顶层温升 $\\Delta T_{\\text{top}} = P_{\\text{top}} R_{\\text{th,iso}} + (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$；它定量揭示了为何即使单管功耗不变，CFET 顶层器件的热可靠性与迁移率退化也会远严峻于平面并排器件。"
    ],
-   "example": "1. 面积缩放估算：设并排 GAA 单元中 $W_n = W_p = 25\\text{ nm}$，$S_{np} = 35\\text{ nm}$，$H_{\\text{margin}} = 35\\text{ nm}$，则 $H_{\\text{planar}} = 25 + 25 + 35 + 35 = 120\\text{ nm}$。理想 CFET 单元高度为 $H_{\\text{CFET}} = \\max(25, 25) + 35 = 60\\text{ nm}$，高度压缩 $50\\%$（计入实际垂直接触裕度后通常约 $35\\%\\text{--}45\\%$）。\n2. 热耦合与寄生电容估算：设上下两层在导通峰值各耗散 $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$，有效热阻 $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$，$R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$。则底层温升 $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$，顶层温升 $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$——是同等单管孤立散热温升（$4.0\\text{ K}$）的 $2.75$ 倍！同时，若层间采用 $\\text{SiO}_2$（$\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$）、$t_{\\text{iso}} = 20\\text{ nm}$、重叠面积 $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$，垂直寄生电容为 $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$（约占百阿法级栅电容的 $5\\%$，多节点叠加后不可忽视）。",
+   "example": "1. 高度估算。并排 GAA 单元取 $W_n=W_p=25\\text{ nm}$、$S_{np}=35\\text{ nm}$ 和 $H_{\\text{margin}}=35\\text{ nm}$，得到 120 nm。理想堆叠后高度为 60 nm，减少 50%。若单元宽度不变，且接触和布线能在该高度内实现，则模型面积也减少 50%。Imec 的一项研究选用 4 轨、16 nm 金属节距，实际单元须按相应布局约束评估。\n2. 热耦合与寄生电容估算：设上下两层在导通峰值各耗散 $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$，有效热阻 $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$，$R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$。则底层温升 $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$，顶层温升 $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$——是同等单管孤立散热温升（$4.0\\text{ K}$）的 $2.75$ 倍！同时，若层间采用 $\\text{SiO}_2$（$\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$）、$t_{\\text{iso}} = 20\\text{ nm}$、重叠面积 $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$，垂直寄生电容为 $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$（约占百阿法级栅电容的 $5\\%$，多节点叠加后不可忽视）。",
    "numbers": "研究阶段目标（预计 ~2030 年 A10/A7 节点）：逻辑单元面积缩减约 35%–50%，SRAM 面积缩减约 20%–40%，总堆叠高度约 150–250 nm，层间垂直隔离 $t_{\\text{iso}} \\approx 20\\text{--}40\\text{ nm}$。",
    "history": "垂直堆叠互补晶体管的构想最早由 Gibbons 与 Lee 在 1980 年（JMOS）提出，但受制于早期工艺精度长期停留在探索阶段。2018 年比利时微电子研究中心（imec）系统提出基于堆叠纳米片的现代 CFET 路线图；2020–2024 年间 Intel、台积电、三星与 imec 相继在 IEDM 展示了单片与顺序集成 CFET 反相器原型，确立其为后 GAA 时代的核心候选。",
    "applications": "目前处于研发与试产探索阶段，目标面向 2030 年前后的 sub-1 nm（A10/A7）超大规模逻辑芯片、超高密度片上 SRAM 及 AI 算力芯片。",
@@ -8995,7 +9135,7 @@ window.DevText.zh = {
    ],
    "quiz": [
     {
-     "q": "CFET 相比并排 GAA 纳米片实现 35%–50% 标准单元面积缩减的最直接物理/版图机制是什么？",
+     "q": "在金属节距和接触布线可实现的前提下，CFET 采用什么布局机制降低单元高度？",
      "options": [
       "将栅长 $L_g$ 进一步缩短至 2 nm 以下",
       "把 nFET 与 pFET 垂直堆叠，消除了并排布局中的水平 n-p 隔离间距并重叠了有源区占地",
@@ -9056,23 +9196,28 @@ window.DevText.zh = {
       [
        "E_g",
        "半导体禁带宽度",
-       "J\\text{ (或 eV)}"
+       "J"
       ],
       [
        "\\mathcal{E}",
        "源-沟道隧穿结有效电场",
-       "V/cm"
+       "V/m"
       ],
       [
        "\\hbar",
        "约化普朗克常数",
        "J\\cdot s"
+      ],
+      [
+       "q",
+       "元电荷",
+       "C"
       ]
      ]
     },
     {
      "name": "Kane 局域带间隧穿产生率",
-     "tex": "G_{\\text{BTBT}} = A_{\\text{K}} \\mathcal{E}^{D} \\exp\\left(-\\frac{B_{\\text{K}}}{\\mathcal{E}}\\right), \\quad B_{\\text{K}} = \\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar}",
+     "tex": "G_{\\text{BTBT}}=A_K\\mathcal{E}^D e^{-B_K/\\mathcal{E}},\\qquad B_K=\\frac{1}{100}\\frac{4\\sqrt{2m_r^*}E_g^{3/2}}{3q\\hbar}",
      "meaning": "均匀电场 WKB 近似下的单位体积载流子隧穿产生率；直接带隙材料取 $D = 2$，硅等间接带隙声子辅助隧穿取 $D = 2.5$。",
      "vars": [
       [
@@ -9081,9 +9226,9 @@ window.DevText.zh = {
        "cm^{-3}\\cdot s^{-1}"
       ],
       [
-       "A_{\\text{K}},\\,B_{\\text{K}}",
-       "与材料能带和有效质量相关的 Kane 系数",
-       "依赖 D / V\\cdot cm^{-1}"
+       "B_K",
+       "特征隧穿电场，式中 1/100 将 SI 值换算为 V/cm",
+       "V/cm"
       ],
       [
        "D",
@@ -9094,13 +9239,28 @@ window.DevText.zh = {
        "\\mathcal{E}",
        "隧穿结局域电场",
        "V/cm"
+      ],
+      [
+       "A_K",
+       "生成率前因子，其单位取决于场指数",
+       "\\text{cm}^{-3}\\text{s}^{-1}(\\text{cm/V})^D"
+      ],
+      [
+       "m_r^*,E_g",
+       "约化质量和带隙，计算特征场时采用 SI 数值",
+       "kg, J"
+      ],
+      [
+       "q,\\hbar",
+       "元电荷和约化普朗克常量",
+       "\\text{C},\\ \\text{J}\\cdot\\text{s}"
       ]
      ]
     },
     {
      "name": "直接带隙 TFET 点亚阈值摆幅",
-     "tex": "SS_{\\text{TFET}} = \\frac{\\ln(10)}{\\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}}",
-     "meaning": "由 $I_D \\propto \\mathcal{E}^2 \\exp(-B_{\\text{K}}/\\mathcal{E})$ 推导的理想点摆幅（忽略陷阱辅助隧穿与带尾展宽）。公式不含温度 $T$，且随 $V_{GS}$ 和 $\\mathcal{E}$ 增大而劣化；需要极短的静电屏蔽长度 $\\lambda_{\\text{tun}}$（大的 $d\\mathcal{E}/dV_{GS} \\approx 1/\\lambda_{\\text{tun}}$）才能获得深 sub-60 mV/dec。",
+     "tex": "SS_{\\text{TFET}}=\\frac{\\ln(10)}{\\left(\\frac D{\\mathcal E}+\\frac{B_K}{\\mathcal E^2}\\right)\\frac{d\\mathcal E}{dV_{GS}}}",
+     "meaning": "取 $A_K$、$B_K$ 和有效产生体积不变，并假定漏电流正比于局部产生率。对 $\\mathcal E^D\\exp(-B_K/\\mathcal E)$ 的对数求导，得到理想工作点摆幅。",
      "vars": [
       [
        "SS_{\\text{TFET}}",
@@ -9121,6 +9281,11 @@ window.DevText.zh = {
        "d\\mathcal{E}/dV_{GS}",
        "栅压对结电场的调制效率（$\\approx 1/\\lambda_{\\text{tun}}$）",
        "cm^{-1}"
+      ],
+      [
+       "D",
+       "Kane 模型的电场幂指数",
+       "1"
       ]
      ]
     }
@@ -9183,14 +9348,14 @@ window.DevText.zh = {
    "analogy": "想象把一颗钢球放在两座山谷之间高耸的山顶（铁电体的双势阱能垒顶）——只要轻轻一推，钢球就会滚进山谷（普通铁电体发生迟滞翻转）。现在给钢球绑上一根足够硬的弹簧（串联 MOSFET 的正电容）把球拉在山顶正中央：当弹簧劲度系数恰到好处地略大于山顶的“向外推力”时，整个系统竟在山顶变成了一个稳定的新洼地！此时你从外部稍微拉动一点点，山顶本身的向外推力就会帮你把位移放大，这就是“负电容电压放大”。但这个类比在真实器件里极易失效：MOSFET 的“弹簧硬度”（电容 $C_{\\text{mos}}$）在关态和开态之间剧烈变化，很难在全偏压范围内保持完美匹配；且真实铁电薄膜由众多晶粒与电畴组成，在 GHz 高频下的极化翻转阻尼往往让“无迟滞准静态负电容”难以兑现。",
    "principle": [
     "与 TFET 从热电压项 $\\frac{k_B T}{q}\\ln(10)$ 入手不同，NCFET 保留了传统 MOSFET 高开态电流的热电子输运沟道，转而向亚阈值摆幅公式 $SS = m \\cdot \\frac{k_B T}{q}\\ln(10)$ 中的**体因子** $m = \\frac{\\partial V_{GS}}{\\partial \\psi_s}$ 开刀。在常规 MOSFET 中，栅氧化层电容 $C_{\\text{ox}}$ 与半导体电容 $C_s$ 均为正值，分压结果必然满足 $m = 1 + C_s/C_{\\text{ox}} > 1$。2008 年 Salahuddin 与 Datta 提出：若在栅极中串联一层工作于负微分电容区（$C_{\\text{fe}} = dQ/dV_{\text{fe}} < 0$）的铁电材料，便可使沟道表面电势变化量 $d\\psi_s$ **大于**外加栅压变化量 $dV_{GS}$（内部电压放大），从而实现 $m < 1$ 与 $SS < 60\\text{ mV/dec}$。",
-    "在单畴朗道-金兹堡-德文希尔（LGD）准静态近似下，居里温度以下的铁电体自由能 $U_{\\text{fe}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4 + \\gamma Q^6) - Q V_{\\text{fe}}$ 具有双势阱形状（$\\alpha < 0, \\beta > 0$）。在 $Q = 0$ 附近曲率为负，对应的微分电容 $C_{\\text{fe}} \\approx \\frac{1}{2\\alpha t_{\\text{fe}}} < 0$ 本身是不稳定的；但将它与下方正电容 $C_{\\text{mos}}$ 串联后，总自由能二次项变为 $(\\alpha t_{\\text{fe}} + \\frac{1}{2C_{\\text{mos}}}) Q^2$。只要满足**稳定性条件** $|C_{\\text{fe}}| > C_{\\text{mos}}$，总能量在 $Q = 0$ 处就变为极小值，体系在理论上可无迟滞地稳定运行于负电容区，使总栅电容反而大于原有的 $C_{\\text{mos}}$。",
-    "在交互界面中调节铁电层厚度 $t_{\\text{fe}}$ 滑块，可以直接体验 NCFET 最苛刻的**电容匹配窗口**：无迟滞运行要求 $|C_{\\text{fe}}| > C_{\\text{mos}}$，而要获得低于 $60\\text{ mV/dec}$ 的摆幅（$m_{\\text{NC}} < 1$）又要求 $|C_{\\text{fe}}| < C_{\\text{ox}}$，即必须夹在 $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$ 之间。增大 $t_{\\text{fe}}$ 会减小 $|C_{\\text{fe}}|$、增强电压放大并压低 $SS$，但一旦 $t_{\\text{fe}}$ 过厚使 $|C_{\\text{fe}}| < C_{\\text{mos}}$，器件立即失稳出现铁电磁滞回线（变成类似铁电存储器 FeFET 的锁存开关）！更棘手的是，$C_{\\text{mos}}$ 在亚阈值区很小而在强反型区剧增，极难在全偏压范围内同时兼顾深亚阈值放大与无迟滞；加之真实多晶掺杂 $\\text{HfO}_2$（HZO）薄膜中的多畴翻转与朗道-哈拉特尼科夫黏滞阻尼 $\\rho$，准静态无迟滞高频 NCFET 至今仍是学术界争论激烈的前沿课题。"
+    "单畴Landau模型在低于居里温度、$\\alpha<0$ 时可在 $Q=0$ 附近给出负曲率，$C_{\\text{fe}}\\approx(2\\alpha t_{\\text{fe}})^{-1}<0$。正的串联电容可抵消该负曲率。当 $|C_{\\text{fe}}|>C_{\\text{mos}}$ 时，工作点的总曲率为正。",
+    "改变铁电层厚度可观察局部电容匹配。若 $C_{\\text{mos}}<|C_{\\text{fe}}|<C_{\\text{ox}}$，则该工作点稳定且摆幅低于热发射基准。预测整个转移曲线是否有迟滞，需要检查全偏压范围的自由能极小值和可达路径，并考虑畴切换与动态效应。"
    ],
    "equations": [
     {
      "name": "单畴朗道自由能与 S 形电压特性",
      "tex": "V_{\\text{fe}} = t_{\\text{fe}}\\left(2\\alpha Q + 4\\beta Q^3 + 6\\gamma Q^5\\right)",
-     "meaning": "单畴均匀极化、准静态平衡（$\\partial U_{\\text{fe}}/\\partial Q = 0$，$P \\approx Q$）下的铁电体电压-电荷关系；$\\alpha < 0$ 使 $Q = 0$ 附近斜率 $dV_{\\text{fe}}/dQ < 0$，产生负微分电容 $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$。",
+     "meaning": "单畴均匀极化、准静态平衡（$\\partial U_{\\text{fe}}/\\partial Q = 0$，$P \\approx Q$）下的铁电体电压-电荷关系；$\\alpha < 0$ 使 $Q = 0$ 附近斜率 $dV_{\\text{fe}}/dQ < 0$，产生负微分电容 $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$。 由 SI 式得面电容 $\\text{F/m}^2$，乘以 $10^{-4}$ 后再与 $\\text{F/cm}^2$ 下的电容比较。",
      "vars": [
       [
        "V_{\\text{fe}}",
@@ -9208,16 +9373,26 @@ window.DevText.zh = {
        "C/m^2"
       ],
       [
-       "\\alpha,\\,\\beta,\\,\\gamma",
-       "铁电体朗道展开系数（$T < T_C$ 时 $\\alpha < 0$）",
-       "m/F\\text{ 等}"
+       "\\alpha",
+       "二次 Landau 系数",
+       "m/F"
+      ],
+      [
+       "\\beta",
+       "四次 Landau 系数",
+       "\\text{m}^5/(\\text{F}\\cdot\\text{C}^2)"
+      ],
+      [
+       "\\gamma",
+       "六次 Landau 系数",
+       "\\text{m}^9/(\\text{F}\\cdot\\text{C}^4)"
       ]
      ]
     },
     {
-     "name": "无迟滞稳定与电容匹配窗口",
+     "name": "局部稳定与亚热摆幅的电容匹配窗口",
      "tex": "C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}, \\quad C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}",
-     "meaning": "总自由能二次曲率为正（$|C_{\\text{fe}}| > C_{\\text{mos}}$）保证无迟滞稳定，而 $|C_{\\text{fe}}| < C_{\\text{ox}}$ 保证 $m_{\\text{NC}} < 1$（即 $SS < 60\\text{ mV/dec}$）；二者共同限定了允许的铁电厚度 $t_{\\text{fe}}$ 窗口。",
+     "meaning": "在准静态工作点，左不等式给出正总曲率，右不等式给出 $m_{\\text{NC}}<1$。全局稳定性与迟滞须检查整个偏压路径的自由能极小值及切换。",
      "vars": [
       [
        "C_{\\text{mos}}",
@@ -9244,7 +9419,7 @@ window.DevText.zh = {
     {
      "name": "NCFET 体因子与亚阈值摆幅",
      "tex": "m_{\\text{NC}} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right), \\quad SS_{\\text{NC}} = m_{\\text{NC}}\\frac{k_B T}{q}\\ln(10)",
-     "meaning": "忽略界面态且满足 $|C_{\\text{fe}}| > C_{\\text{mos}}$ 时的准静态体因子与亚阈值摆幅；当 $|C_{\\text{fe}}| < C_{\\text{ox}}$ 时括号内为负，得到 $m_{\\text{NC}} < 1$ 与低于 $60\\text{ mV/dec}$ 的摆幅。",
+     "meaning": "固定工作点、忽略界面态的准静态关系。在匹配窗口内 $0<m_{\\text{NC}}<1$，摆幅低于该温度的热发射基准。300 K 时基准约为 $59.53\\text{ mV/dec}$。",
      "vars": [
       [
        "m_{\\text{NC}}",
@@ -9254,7 +9429,7 @@ window.DevText.zh = {
       [
        "SS_{\\text{NC}}",
        "NCFET 亚阈值摆幅",
-       "mV/dec"
+       "V/dec"
       ],
       [
        "k_B T / q",
@@ -9266,24 +9441,24 @@ window.DevText.zh = {
    ],
    "derivation": [
     "考虑铁电层（电容 $C_{\\text{fe}} < 0$）与底层基线 MOSFET（由界面氧化层 $C_{\\text{ox}}$ 与半导体电容 $C_s$ 串联构成，总电容 $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$）串联的系统，总自由能 $U_{\\text{tot}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4) + \\frac{Q^2}{2 C_{\\text{mos}}} - Q V_{GS}$。",
-    "对 $Q$ 求二阶导数判断 $Q = 0$ 处稳定性：$\\left.\\frac{d^2 U_{\\text{tot}}}{d Q^2}\\right|_{Q=0} = 2\\alpha t_{\\text{fe}} + \\frac{1}{C_{\\text{mos}}} = -\\frac{1}{|C_{\\text{fe}}|} + \\frac{1}{C_{\\text{mos}}} > 0$，即得无迟滞稳定条件 $|C_{\\text{fe}}| > C_{\\text{mos}}$。",
+    "在 $Q=0$ 为平衡点时，总能量曲率为 $d^2U_{\\text{tot}}/dQ^2=2\\alpha t_{\\text{fe}}+1/C_{\\text{mos}}$。若 $|C_{\\text{fe}}|>C_{\\text{mos}}$，则曲率为正，得到局部稳定条件。",
     "记界面氧化层与半导体两端总压降为内部栅压 $V_{\\text{int}} = V_{\\text{ox}} + \\psi_s$，由串联电荷守恒 $dQ = C_{\\text{fe}} dV_{\\text{fe}} = C_{\\text{mos}} dV_{\\text{int}}$ 及 $dV_{GS} = dV_{\\text{fe}} + dV_{\\text{int}}$，得内部电压增益 $A_{V,\\text{int}} = \\frac{d V_{\\text{int}}}{d V_{GS}} = \\frac{C_{\\text{fe}}}{C_{\\text{fe}} + C_{\\text{mos}}} = \\frac{|C_{\\text{fe}}|}{|C_{\\text{fe}}| - C_{\\text{mos}}} > 1$。",
     "底层 MOSFET 自身的体因子为 $m_0 = \\frac{d V_{\\text{int}}}{d\\psi_s} = 1 + \\frac{C_s}{C_{\\text{ox}}}$，故 NCFET 总有效体因子为 $m_{\\text{NC}} = \\frac{d V_{GS}}{d\\psi_s} = \\frac{m_0}{A_{V,\\text{int}}} = \\left(1 + \\frac{C_s}{C_{\\text{ox}}}\\right)\\left(1 - \\frac{C_{\\text{mos}}}{|C_{\\text{fe}}|}\\right)$。",
     "将 $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$ 代入化简，交叉项恰好约去，得到极其简洁的表达式：$m_{\\text{NC}} = 1 + \\frac{C_s}{C_{\\text{ox}}} - \\frac{C_s}{|C_{\\text{fe}}|} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right)$。",
-    "令 $m_{\\text{NC}} < 1$ 立得 $|C_{\\text{fe}}| < C_{\\text{ox}}$；与稳定条件联立，即得无迟滞 sub-60 mV/dec 的核心匹配窗口 $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$。"
+    "再令 $m_{\\text{NC}}<1$，得到局部稳定、亚热匹配窗口 $C_{\\text{mos}}<|C_{\\text{fe}}|<C_{\\text{ox}}$。"
    ],
-   "example": "设 300 K 下一颗基线硅 MOSFET 具有界面氧化层电容 $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$（$\\text{EOT} \\approx 0.86\\text{ nm}$），亚阈值耗尽电容 $C_s = 1.2\\ \\mu\\text{F/cm}^2$。\n1. 基线性能：$m_0 = 1 + 1.2/4.0 = 1.30$，$SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$，$C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{4.0 + 1.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$。\n2. 串联一层铁电 HZO 薄膜，取朗道系数 $\\alpha = -1.0\\times 10^9\\text{ m/F}$、厚度 $t_{\\text{fe}} = 25\\text{ nm}$，则 $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$。\n3. 检验匹配窗口：$C_{\\text{mos}} (0.923) < |C_{\\text{fe}}| (2.0) < C_{\\text{ox}} (4.0)\\ \\mu\\text{F/cm}^2$，在亚阈值区满足无迟滞且实现电压放大（$A_{V,\\text{int}} = \\frac{2.0}{2.0 - 0.923} \\approx 1.86$）。\n4. NCFET 摆幅：$m_{\\text{NC}} = 1 + 1.2\\left(\\frac{1}{4.0} - \\frac{1}{2.0}\\right) = 0.70$，故 $SS_{\\text{NC}} = 0.70 \\times 59.5 \\approx 41.7\\text{ mV/dec} < 60\\text{ mV/dec}$。\n5. 失稳预警：一旦器件进入强反型区使 $C_{\\text{mos}}$ 升至 $3.5\\ \\mu\\text{F/cm}^2 > |C_{\\text{fe}}| = 2.0\\ \\mu\\text{F/cm}^2$，稳定条件被打破，转移曲线将出现迟滞回线——直观体现了全偏压电容匹配的工程难题。",
+   "example": "设 300 K 下一颗基线硅 MOSFET 具有界面氧化层电容 $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$（$\\text{EOT} \\approx 0.86\\text{ nm}$），亚阈值耗尽电容 $C_s = 1.2\\ \\mu\\text{F/cm}^2$。\n1. 基线性能：$m_0 = 1 + 1.2/4.0 = 1.30$，$SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$，$C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{4.0 + 1.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$。\n2. 串联一层铁电 HZO 薄膜，取朗道系数 $\\alpha = -1.0\\times 10^9\\text{ m/F}$、厚度 $t_{\\text{fe}} = 25\\text{ nm}$，则 $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$。\n3. 工作点匹配满足 $0.923<2.0<4.0$（单位均为 $\\mu\\text{F/cm}^2$），故局部稳定，且 $A_{V,\\text{int}}=2.0/(2.0-0.923)\\approx1.86$。$m_{\\text{NC}}=1+1.2(1/4.0-1/2.0)=0.70$，300 K 时得到约 41.7 mV/dec，低于 59.53 mV/dec 的热发射基准。\n4. 如果在强反型下 $C_{\\text{mos}}$ 升至 $3.5\\,\\mu\\text{F/cm}^2$ 而铁电电容幅值仍为 2.0，该工作点失去局部稳定性。须比较全偏压路径的能量极小值来判断迟滞。",
    "numbers": "典型研究参数：铁电层多采用 CMOS 兼容的 $\\text{Hf}_{0.5}\\text{Zr}_{0.5}\\text{O}_2$（HZO），$t_{\\text{fe}} \\approx 3\\text{--}20\\text{ nm}$，剩余极化 $P_r \\approx 10\\text{--}25\\ \\mu\\text{C/cm}^2$，矫顽场 $E_c \\approx 1\\text{--}2\\text{ MV/cm}$；文献报道的亚阈值摆幅可低至 $20\\text{--}55\\text{ mV/dec}$，但其中不少存在迟滞或受限于慢速测试频率。",
    "history": "2008 年普渡大学的 Sayeef Salahuddin 与 Supriyo Datta 在《Nano Letters》首次提出利用稳定化铁电负电容实现 sub-60 mV/dec 晶体管；2011 年 Böscke 等人发现 CMOS 兼容的掺杂 $\\text{HfO}_2$ 铁电性，2015 年 Khan 等人在铁电/介质双层中直接观测到瞬态负电容效应，推动了 HZO 基 NCFET 集成研究，但准静态无迟滞与 GHz 速度仍是未解关键难题。",
    "applications": "仍处于学术与产业预研阶段，若能解决多畴迟滞与高频黏滞损耗，有望作为“即插即用”的栅堆叠升级方案，直接赋能 FinFET/GAA 降低低功耗逻辑芯片的工作电压（与此同时，同类 HZO 铁电栅堆叠已在非易失铁电存储器 FeFET 方向率先走向实用）。",
    "misconceptions": [
     "误区：“负电容意味着器件能够凭空制造能量，违背能量守恒定律。” 纠正：负电容仅是铁电体在能量势垒顶附近的局部负斜率微分特性，体系仍需与正电容串联使总电容为正、总自由能处于极小值，严格遵守热力学与能量守恒。",
     "误区：“只要实验测出低于 60 mV/dec 的曲线，就证明实现了可用于高速逻辑电路的准静态 NCFET。” 纠正：铁电畴在超过矫顽场时发生的瞬态雪崩翻转（伴随明显迟滞回线）也能在慢速扫描下测出极陡的假象 $SS$，但这类动态迟滞开关能耗高且速度慢，不适合普通组合逻辑。",
-    "误区：“铁电层越厚，负电容放大越强，所以应该把铁电层做得很厚。” 纠正：$|C_{\\text{fe}}| \\propto 1/t_{\\text{fe}}$，铁电层过厚会导致 $|C_{\\text{fe}}| < C_{\\text{mos}}$，直接破坏稳定条件并引发严重迟滞，同时恶化短沟道静电控制。"
+    "增厚铁电层会降低 $|C_{\\text{fe}}|$。若其低于 $C_{\\text{mos}}$，该工作点会失去局部稳定性；迟滞需由全偏压路径评估。"
    ],
    "quiz": [
     {
-     "q": "在 NCFET 中，为了同时满足“无迟滞稳定”和“室温下 $SS < 60\\text{ mV/dec}$”，铁电负电容绝对值 $|C_{\\text{fe}}|$ 必须满足什么条件？",
+     "q": "在准静态模型的一个工作点，要同时获得局部稳定和 $m_{\\text{NC}}<1$ 的亚热摆幅，$|C_{\\text{fe}}|$ 应满足什么条件？",
      "options": [
       "$|C_{\\text{fe}}| < C_{\\text{mos}}$",
       "$C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$",
@@ -9291,7 +9466,7 @@ window.DevText.zh = {
       "$|C_{\\text{fe}}| = 0$"
      ],
      "answer": 1,
-     "explain": "稳定无迟滞要求总能量二阶导为正即 $|C_{\\text{fe}}| > C_{\\text{mos}}$，而实现 $m_{\\text{NC}} = 1 + C_s(C_{\\text{ox}}^{-1} - |C_{\\text{fe}}|^{-1}) < 1$ 要求 $|C_{\\text{fe}}| < C_{\\text{ox}}$。"
+     "explain": "正总曲率要求 $|C_{\\text{fe}}|>C_{\\text{mos}}$，而 $m_{\\text{NC}}=1+C_s(C_{\\text{ox}}^{-1}-|C_{\\text{fe}}|^{-1})<1$ 要求 $|C_{\\text{fe}}|<C_{\\text{ox}}$。迟滞取决于全偏压路径的能量极小值及切换。"
     },
     {
      "q": "NCFET 与 TFET 同样致力于突破 300 K 下 $60\\text{ mV/dec}$ 的亚阈值摆幅限制，二者在物理机制上的根本区别是？",
@@ -9308,12 +9483,12 @@ window.DevText.zh = {
      "q": "若某 NCFET 恰在亚阈值区满足 $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$，当栅压继续升高使沟道进入强反型区导致 $C_{\\text{mos}}$ 大幅上升并超过 $|C_{\\text{fe}}|$ 时，最可能发生什么现象？",
      "options": [
       "亚阈值摆幅进一步降至 0 mV/dec",
-      "器件失去准静态稳定并出现转移特性迟滞（hysteresis）",
+      "该工作点失去局部稳定性，是否出现迟滞取决于整个偏压路径。",
       "铁电层立即永久击穿变为金属",
       "内部电压增益消失且 $m_{\\text{NC}}$ 趋近于 1"
      ],
      "answer": 1,
-     "explain": "当 $C_{\\text{mos}} > |C_{\\text{fe}}|$ 时，总自由能二阶导变负，系统无法稳定在负电容区，极化发生跃变从而产生迟滞回线。"
+     "explain": "此时总能量的局部曲率为负。要预测扫描曲线，还需确定其可达极小值与跃迁。"
     }
    ]
   },
@@ -9362,12 +9537,12 @@ window.DevText.zh = {
     {
      "name": "量子限域与表面粗糙度散射标度律",
      "tex": "E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* t_{\\mathrm{ch}}^2}, \\qquad \\mu_{\\mathrm{sr}} \\propto \\left|\\frac{\\mathrm{d}E_1}{\\mathrm{d}t_{\\mathrm{ch}}}\\right|^{-2} \\propto t_{\\mathrm{ch}}^6",
-     "meaning": "在无限深势阱近似下，三维超薄体（如超薄硅）的基态子带能 $E_1$ 随厚度平方反比急剧升高，原子台阶起伏 $\\Delta t_{\\mathrm{ch}}$ 引起的散射势正比于 $|\\mathrm{d}E_1/\\mathrm{d}t_{\\mathrm{ch}}| \\propto t_{\\mathrm{ch}}^{-3}$，从而导致粗糙度散射限制迁移率按 $t_{\\mathrm{ch}}^6$ 崩溃；单层二维材料厚度严格均一，因而避开了这一机制。成立条件：无限深一维势阱与抛物线能带近似、弹性表面粗糙度散射主导。",
+     "meaning": "在无限深势阱近似下，三维超薄体（如超薄硅）的基态子带能 $E_1$ 随厚度平方反比急剧升高，原子台阶起伏 $\\Delta t_{\\mathrm{ch}}$ 引起的散射势正比于 $|\\mathrm{d}E_1/\\mathrm{d}t_{\\mathrm{ch}}| \\propto t_{\\mathrm{ch}}^{-3}$，从而导致粗糙度散射限制迁移率按 $t_{\\mathrm{ch}}^6$ 崩溃；单层二维材料厚度严格均一，因而避开了这一机制。成立条件：无限深一维势阱与抛物线能带近似、弹性表面粗糙度散射主导。 将能量结果除以 $1.602176634\\times10^{-19}\\text{ J/eV}$ 可得 eV。",
      "vars": [
       [
        "E_1",
        "第一量子限域子带底能量",
-       "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       "J"
       ],
       [
        "\\hbar",
@@ -9468,12 +9643,12 @@ window.DevText.zh = {
     {
      "name": "全耗尽二维沟道亚阈值摆幅",
      "tex": "SS = \\ln(10)\\,\\frac{k_B T}{q}\\left(1 + \\frac{C_{\\mathrm{it}}}{C_{\\mathrm{ox}}}\\right)",
-     "meaning": "给出漏电流变化一个数量级所需的栅压增量；二维单层无体耗尽层电容（$C_d \\approx 0$），在界面态电容 $C_{\\mathrm{it}} \\to 0$ 时可逼近 $300\\text{ K}$ 下约 $59.6\\text{ mV/dec}$ 的玻尔兹曼热发射极限。成立条件：热发射输运、长沟道或充分栅控（$L_g \\ge 5\\lambda_{\\mathrm{DG}}$）、源漏直接隧穿可忽略。",
+     "meaning": "给出漏电流变化一个数量级所需的栅压增量；二维单层无体耗尽层电容（$C_d \\approx 0$），在界面态电容 $C_{\\mathrm{it}} \\to 0$ 时可逼近 $300\\text{ K}$ 下约 $59.6\\text{ mV/dec}$ 的玻尔兹曼热发射极限。成立条件：热发射输运、长沟道或充分栅控（$L_g \\ge 5\\lambda_{\\mathrm{DG}}$）、源漏直接隧穿可忽略。 将结果乘 $10^3$ 可换算为 mV/dec。",
      "vars": [
       [
        "SS",
        "亚阈值摆幅",
-       "\\mathrm{mV/dec}"
+       "V/dec"
       ],
       [
        "k_B",
@@ -9487,13 +9662,18 @@ window.DevText.zh = {
       ],
       [
        "C_{\\mathrm{it}}",
-       "单位面积界面陷阱电容（$q^2 D_{\\mathrm{it}}$）",
+       "单位面积界面陷阱电容，与氧化层电容采用同一面积单位",
        "\\mathrm{F/cm^2}"
       ],
       [
        "C_{\\mathrm{ox}}",
        "单位面积栅介质电容",
        "\\mathrm{F/cm^2}"
+      ],
+      [
+       "q",
+       "元电荷",
+       "C"
       ]
      ]
     }
@@ -9506,7 +9686,7 @@ window.DevText.zh = {
     "将 $\\frac{\\partial^2\\psi}{\\partial y^2} = 2c_2(x)$ 代回 $y=0$ 处的二维拉普拉斯方程，化简为关于中心电势的一维控制方程：$\\frac{\\mathrm{d}^2 \\psi_c}{\\mathrm{d}x^2} - \\frac{\\psi_c(x) - V_G'}{\\lambda_{\\mathrm{DG}}^2} = 0$，由此直接定义出双栅自然微缩长度 $\\lambda_{\\mathrm{DG}} = \\sqrt{\\frac{\\varepsilon_{\\mathrm{ch}}}{2\\varepsilon_{\\mathrm{ox}}}\\,t_{\\mathrm{ch}}\\,t_{\\mathrm{ox}}}$。",
     "该方程的通解表明，源漏电势扰动沿沟道按 $\\exp(-x/\\lambda_{\\mathrm{DG}})$ 指数衰减；为使沟道中段势垒免受漏压干扰，必须保证 $L_g \\ge 5\\lambda_{\\mathrm{DG}}$。因此将 $t_{\\mathrm{ch}}$ 缩至单层二维材料的 $0.65\\text{ nm}$ 并配合低 $\\varepsilon_{\\mathrm{ch}}$，即可将 $\\lambda_{\\mathrm{DG}}$ 压至亚纳米量级，为亚 $5\\text{ nm}$ 栅长奠定静电学基础。"
    ],
-   "example": "比较相同双栅 $\\mathrm{HfO}_2$ 介质（单侧 $t_{\\mathrm{ox}} = 4.0\\text{ nm}$、$\\varepsilon_{\\mathrm{ox}} = 16\\,\\varepsilon_0$，对应 $\\mathrm{EOT} \\approx 0.98\\text{ nm}$）下，单层 $\\mathrm{MoS}_2$（$t_{\\mathrm{ch}} = 0.65\\text{ nm}$、$\\varepsilon_{\\mathrm{ch}} = 6.4\\,\\varepsilon_0$）与 $5.0\\text{ nm}$ 超薄硅（$\\varepsilon_{\\mathrm{Si}} = 11.7\\,\\varepsilon_0$）的微缩极限，并计算 $L_g = 20\\text{ nm}$ $\\mathrm{MoS}_2$ 器件的接触电阻占比。第一步，计算自然微缩长度：单层 $\\mathrm{MoS}_2$ 为 $\\lambda_{\\mathrm{DG,MoS_2}} = \\sqrt{\\frac{6.4}{2\\times 16}\\times 0.65\\times 4.0} = \\sqrt{0.52} \\approx 0.72\\text{ nm}$（验证超薄体修正项 $\\frac{16\\times 0.65}{4\\times 6.4\\times 4.0} \\approx 0.10 \\ll 1$），对应最小栅长 $L_{g,\\min} \\approx 5\\lambda_{\\mathrm{DG}} \\approx 3.6\\text{ nm}$；而 $5.0\\text{ nm}$ 硅沟道为 $\\lambda_{\\mathrm{DG,Si}} = \\sqrt{\\frac{11.7}{2\\times 16}\\times 5.0\\times 4.0} = \\sqrt{7.31} \\approx 2.70\\text{ nm}$，对应 $L_{g,\\min} \\approx 13.5\\text{ nm}$。第二步，在缓变沟道与恒定迁移率线性区近似下（设 $\\mu = 50\\text{ cm^2/(V\\cdot s)}$、$V_{GS}-V_{th} = 0.60\\text{ V}$，忽略量子电容约 $10\\%$ 的小修正），双栅总氧化层电容 $C_{\\mathrm{ox,DG}} = 2\\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}} = 2\\times 16\\times 8.854\\times 10^{-12}/(4.0\\times 10^{-9}) = 7.08\\times 10^{-2}\\text{ F/m}^2 = 7.08\\ \\mu\\mathrm{F/cm}^2$，沟道方块电导 $\\sigma_{\\mathrm{sh}} = \\mu C_{\\mathrm{ox,DG}}(V_{GS}-V_{th}) = 50\\times 7.08\\times 10^{-6}\\times 0.60 = 2.12\\times 10^{-4}\\text{ S}$，即方块电阻 $R_{\\mathrm{sh}} \\approx 4710\\ \\Omega/\\text{sq}$。对 $L_g = 20\\text{ nm} = 0.020\\ \\mu\\mathrm{m}$，本征沟道电阻 $R_{\\mathrm{ch}}\\cdot W = 4710\\times 0.020 \\approx 94\\ \\Omega\\cdot\\mu\\mathrm{m}$。第三步，计入接触电阻：若用常规金属接触（$R_c = 1000\\ \\Omega\\cdot\\mu\\mathrm{m}$），总电阻 $R_{\\mathrm{tot}}\\cdot W = 2\\times 1000 + 94 = 2094\\ \\Omega\\cdot\\mu\\mathrm{m}$，接触损耗高达 $95.5\\%$；若换用半金属接触（$R_c = 100\\ \\Omega\\cdot\\mu\\mathrm{m}$），总电阻骤降至 $294\\ \\Omega\\cdot\\mu\\mathrm{m}$，线性区驱动电流提升约 $7.1$ 倍，但接触电阻仍占总电阻的 $68\\%$。",
+   "example": "比较相同双栅 $\\mathrm{HfO}_2$ 介质（单侧 $t_{\\mathrm{ox}} = 4.0\\text{ nm}$、$\\varepsilon_{\\mathrm{ox}} = 16\\,\\varepsilon_0$，对应 $\\mathrm{EOT} \\approx 0.98\\text{ nm}$）下，单层 $\\mathrm{MoS}_2$（$t_{\\mathrm{ch}} = 0.65\\text{ nm}$、$\\varepsilon_{\\mathrm{ch}} = 6.4\\,\\varepsilon_0$）与 $5.0\\text{ nm}$ 超薄硅（$\\varepsilon_{\\mathrm{Si}} = 11.7\\,\\varepsilon_0$）的微缩极限，并计算 $L_g = 20\\text{ nm}$ $\\mathrm{MoS}_2$ 器件的接触电阻占比。第一步，计算自然微缩长度：单层 $\\mathrm{MoS}_2$ 为 $\\lambda_{\\mathrm{DG,MoS_2}} = \\sqrt{\\frac{6.4}{2\\times 16}\\times 0.65\\times 4.0} = \\sqrt{0.52} \\approx 0.72\\text{ nm}$（验证超薄体修正项 $\\frac{16\\times 0.65}{4\\times 6.4\\times 4.0} \\approx 0.10 \\ll 1$），对应最小栅长 $L_{g,\\min} \\approx 5\\lambda_{\\mathrm{DG}} \\approx 3.6\\text{ nm}$；而 $5.0\\text{ nm}$ 硅沟道为 $\\lambda_{\\mathrm{DG,Si}} = \\sqrt{\\frac{11.7}{2\\times 16}\\times 5.0\\times 4.0} = \\sqrt{7.31} \\approx 2.70\\text{ nm}$，对应 $L_{g,\\min} \\approx 13.5\\text{ nm}$。第二步，在缓变沟道与恒定迁移率线性区近似下（设 $\\mu = 50\\text{ cm^2/(V\\cdot s)}$、$V_{GS}-V_{th} = 0.60\\text{ V}$，忽略量子电容），双栅总氧化层电容 $C_{\\mathrm{ox,DG}} = 2\\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}} = 2\\times 16\\times 8.854\\times 10^{-12}/(4.0\\times 10^{-9}) = 7.08\\times 10^{-2}\\text{ F/m}^2 = 7.08\\ \\mu\\mathrm{F/cm}^2$，沟道方块电导 $\\sigma_{\\mathrm{sh}} = \\mu C_{\\mathrm{ox,DG}}(V_{GS}-V_{th}) = 50\\times 7.08\\times 10^{-6}\\times 0.60 = 2.12\\times 10^{-4}\\text{ S}$，即方块电阻 $R_{\\mathrm{sh}} \\approx 4710\\ \\Omega/\\text{sq}$。对 $L_g = 20\\text{ nm} = 0.020\\ \\mu\\mathrm{m}$，本征沟道电阻 $R_{\\mathrm{ch}}\\cdot W = 4710\\times 0.020 \\approx 94\\ \\Omega\\cdot\\mu\\mathrm{m}$。第三步，计入接触电阻：若用常规金属接触（$R_c = 1000\\ \\Omega\\cdot\\mu\\mathrm{m}$），总电阻 $R_{\\mathrm{tot}}\\cdot W = 2\\times 1000 + 94 = 2094\\ \\Omega\\cdot\\mu\\mathrm{m}$，接触损耗高达 $95.5\\%$；若换用半金属接触（$R_c = 100\\ \\Omega\\cdot\\mu\\mathrm{m}$），总电阻骤降至 $294\\ \\Omega\\cdot\\mu\\mathrm{m}$，线性区驱动电流提升约 $7.1$ 倍，但接触电阻仍占总电阻的 $68\\%$。 按同一薄体修正参数，Si 的 $16(5)/(4(11.7)(4))\\approx0.43$，所以 2.70 nm 仅为低阶近似。沟道电阻估算忽略量子电容；其修正需由占据情况决定。",
    "numbers": "单层 $\\mathrm{MoS}_2$ 厚度 $t_{\\mathrm{ch}} \\approx 0.65\\text{ nm}$，直接禁带 $E_g \\approx 1.8\\text{–}1.9\\text{ eV}$（体相间接禁带 $\\approx 1.2\\text{ eV}$），$m^* \\approx 0.45\\text{–}0.55\\,m_0$，室温声子限制本征迁移率 $\\sim 100\\text{–}400\\text{ cm^2/(V\\cdot s)}$（常规 CVD 器件实测约 $10\\text{–}80\\text{ cm^2/(V\\cdot s)}$）；开关比 $I_{\\mathrm{on}}/I_{\\mathrm{off}} > 10^8$，实验室 $SS$ 可低至 $60\\text{–}70\\text{ mV/dec}$，半金属接触电阻 $R_c$ 已推进至 $40\\text{–}123\\ \\Omega\\cdot\\mu\\mathrm{m}$（IRDS 先进逻辑目标 $< 100\\ \\Omega\\cdot\\mu\\mathrm{m}$）。",
    "history": "2004 年 Geim 与 Novoselov 剥离出石墨烯掀起了二维材料热潮，但石墨烯为零禁带半金属，无法在数字逻辑中有效关断。2011 年瑞士洛桑联邦理工学院（EPFL）Andras Kis 团队（Radisavljevic 等人在《Nature Nanotechnology》发表）首次制备出带 $\\mathrm{HfO}_2$ 顶栅的单层 $\\mathrm{MoS}_2$ MOSFET，实现 $10^8$ 开关比与可媲美超薄硅的迁移率，正式开启二维半导体晶体管时代。此后 2016 年 $1\\text{ nm}$ 碳纳米管栅极 $\\mathrm{MoS}_2$ 晶体管以及 2021–2023 年铋/锑半金属超低阻接触等突破，推动台积电、英特尔与 imec 将二维沟道纳入后 GAA 世代的研发路线图。",
    "applications": "目前处于前沿研究与晶圆厂先期技术探索（IRDS 路线图）阶段，主要瞄准硅纳米片物理微缩极限之后的亚 $1\\text{ nm}$ 节点全环绕栅极（GAA）堆叠沟道逻辑晶体管。此外，由于范德华薄膜支持低温转移与异质集成，二维晶体管也被重点用于单片三维（M3D）集成电路的后道工艺（BEOL）存算层、超低功耗柔性电子以及原子级光电与化学传感。",
@@ -9565,7 +9745,7 @@ window.DevText.zh = {
     {
      "name": "梯形电场击穿电压",
      "tex": "BV \\approx E_c W_I - \\frac{q N_D W_I^2}{2\\varepsilon_s}",
-     "meaning": "一维耗尽层近似且完全穿通（$q N_D W_I / \\varepsilon_s < E_c$）时的反向雪崩击穿电压；当 $N_D \\to 0$ 时退化为理想矩形电场结果 $BV \\approx E_c W_I$。",
+     "meaning": "一维耗尽层近似且完全穿通（$q N_D W_I / \\varepsilon_s < E_c$）时的反向雪崩击穿电压；当 $N_D \\to 0$ 时退化为理想矩形电场结果 $BV \\approx E_c W_I$。 实验显示的 $E_cW_I$ 是矩形场上限，若给定非零 $N_D$ 可用本式同时计入电场斜率。",
      "vars": [
       [
        "BV",
@@ -9684,7 +9864,7 @@ window.DevText.zh = {
     "中心区电导率为 $\\sigma_m \\approx q(\\mu_n + \\mu_p)\\bar{p}$，因此中心区欧姆压降为 $V_m = \\frac{J_F W_I}{\\sigma_m} = \\frac{(q\\bar{p} W_I / \\tau_{HL}) W_I}{q(\\mu_n+\\mu_p)\\bar{p}} = \\frac{W_I^2}{(\\mu_n+\\mu_p)\\tau_{HL}}$，平均浓度 $\\bar{p}$ 在分子分母中恰好消去。",
     "两端结压降在玻尔兹曼统计下之和为 $V_{P^+I} + V_{IN^+} = \\frac{k_B T}{q}\\ln\\!\\left(\\frac{p(0) n(W_I)}{n_i^2}\\right) \\approx \\frac{2 k_B T}{q}\\ln\\!\\left(\\frac{\\bar{p}}{n_i}\\right)$，与 $V_m$ 相加即得总正向压降 $V_F$。"
    ],
-   "example": "设一支 $300\\text{ K}$ 硅 PIN 功率二极管参数为：$W_I = 100\\,\\mu\\text{m} = 1.0\\times 10^{-2}\\text{ cm}$，$N_D = 5\\times 10^{13}\\text{ cm}^{-3}$，$E_c = 2.0\\times 10^5\\text{ V/cm}$，$\\tau_{HL} = 2.0\\,\\mu\\text{s}$，考虑载流子-载流子散射后 $\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，有效面积 $A = 0.5\\text{ cm}^2$，正向电流 $I_F = 50\\text{ A}$（$J_F = 100\\text{ A/cm}^2$）。(1) 反向击穿电压：$\\frac{q N_D W_I^2}{2\\varepsilon_s} = \\frac{1.602\\times 10^{-19} \\times 5\\times 10^{13} \\times 10^{-4}}{2 \\times 1.036\\times 10^{-12}} \\approx 387\\text{ V}$，故 $BV \\approx 2.0\\times 10^5 \\times 10^{-2} - 387 = 1613\\text{ V}$（末端场强 $E(W_I) = 1.23\\times 10^5\\text{ V/cm} > 0$，确为穿通）。(2) 注入浓度：$\\bar{p} = \\frac{J_F \\tau_{HL}}{q W_I} = \\frac{100 \\times 2.0\\times 10^{-6}}{1.602\\times 10^{-19} \\times 10^{-2}} \\approx 1.25\\times 10^{17}\\text{ cm}^{-3}$，为 $N_D$ 的 $2500$ 倍。(3) 正向压降：中心区压降 $V_m = \\frac{(10^{-2})^2}{1000 \\times 2.0\\times 10^{-6}} = 0.050\\text{ V}$（若无电导调制，仅漂移区电阻就将产生约 $89\\text{ V}$ 压降！）；两端结压降 $V_j = 2\\times 0.0259 \\times \\ln(1.25\\times 10^{17} / 1.0\\times 10^{10}) \\approx 0.85\\text{ V}$（取 $n_i=9.65\\times 10^9\\text{ cm}^{-3}$ 时仍为 $0.85\\text{ V}$），故总压降 $V_F \\approx 0.90\\text{ V}$。(4) 储存电荷：$Q_s = I_F \\tau_{HL} = 50 \\times 2.0\\times 10^{-6} = 100\\,\\mu\\text{C}$。",
+   "example": "设一支 $300\\text{ K}$ 硅 PIN 功率二极管参数为：$W_I = 100\\,\\mu\\text{m} = 1.0\\times 10^{-2}\\text{ cm}$，$N_D = 5\\times 10^{13}\\text{ cm}^{-3}$，$E_c = 2.0\\times 10^5\\text{ V/cm}$，$\\tau_{HL} = 2.0\\,\\mu\\text{s}$，考虑载流子-载流子散射后 $\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，有效面积 $A = 0.5\\text{ cm}^2$，正向电流 $I_F = 50\\text{ A}$（$J_F = 100\\text{ A/cm}^2$）。(1) 反向击穿电压：$\\frac{q N_D W_I^2}{2\\varepsilon_s} = \\frac{1.602\\times 10^{-19} \\times 5\\times 10^{13} \\times 10^{-4}}{2 \\times 1.036\\times 10^{-12}} \\approx 387\\text{ V}$，故 $BV \\approx 2.0\\times 10^5 \\times 10^{-2} - 387 = 1613\\text{ V}$（末端场强 $E(W_I) = 1.23\\times 10^5\\text{ V/cm} > 0$，确为穿通）。(2) 注入浓度：$\\bar{p} = \\frac{J_F \\tau_{HL}}{q W_I} = \\frac{100 \\times 2.0\\times 10^{-6}}{1.602\\times 10^{-19} \\times 10^{-2}} \\approx 1.25\\times 10^{17}\\text{ cm}^{-3}$，为 $N_D$ 的 $2500$ 倍。(3) 正向压降：中心区压降 $V_m = \\frac{(10^{-2})^2}{1000 \\times 2.0\\times 10^{-6}} = 0.050\\text{ V}$（若无电导调制，仅漂移区电阻就将产生约 $89\\text{ V}$ 压降！）；两端结压降 $V_j = 2\\times 0.0259 \\times \\ln(1.25\\times 10^{17} / 1.0\\times 10^{10}) \\approx 0.85\\text{ V}$（取 $n_i=9.65\\times 10^9\\text{ cm}^{-3}$ 时仍为 $0.85\\text{ V}$），故总压降 $V_F \\approx 0.90\\text{ V}$。(4) 储存电荷：$Q_s = I_F \\tau_{HL} = 50 \\times 2.0\\times 10^{-6} = 100\\,\\mu\\text{C}$。 未调制时，取低场 $\\mu_n=1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，由 $V=J_FW_I/(q\\mu_nN_D)$ 得约 89 V。按实验的 $N_D=10^{14}\\text{ cm}^{-3}$，同一梯形场模型估计击穿电压约 1227 V；2000 V 是矩形场上限。",
    "numbers": "典型硅 PIN 功率二极管耐压 $600\\text{ V}\\text{–}6.5\\text{ kV}$，$W_I \\sim 50\\text{–}600\\,\\mu\\text{m}$，$N_D \\sim 10^{13}\\text{–}10^{14}\\text{ cm}^{-3}$；正向压降 $V_F \\approx 0.9\\text{–}2.0\\text{ V}$，高注入寿命 $\\tau_{HL} \\sim 0.1\\text{–}20\\,\\mu\\text{s}$，快恢复型 $t_{rr} \\sim 30\\text{–}300\\text{ ns}$。",
    "history": "1950 至 1952 年间，日本学者西泽润一（Jun-ichi Nishizawa）与渡边宁率先提出并研制了 PIN 结构二极管，同期美国通用电气实验室的 Robert N. Hall 于 1952 年系统建立了高注入电导调制理论。这一突破使高压整流器首次同时具备千伏级阻断能力与伏特级低导通损耗，并成为射频开关与现代大功率快恢复续流二极管的基础。",
    "applications": "广泛用于工业变频器、光伏逆变器与电动汽车逆变器的续流二极管（FWD）、高压工频整流器，以及利用可控高注入电阻特性实现的射频/微波衰减器与开关。",
@@ -9717,15 +9897,15 @@ window.DevText.zh = {
      "explain": "由 $Q_s \\approx I_F \\tau_{HL}$ 和 $V_m \\approx W_I^2/[(\\mu_n+\\mu_p)\\tau_{HL}]$ 可知，缩短 $\\tau_{HL}$ 会按比例减小储存电荷、加快反向恢复，但同时削弱电导调制并使中心区压降翻倍。"
     },
     {
-     "q": "为什么高温下硅 PIN 功率二极管的关断反向恢复损耗通常会明显上升？",
+     "q": "在给定换流条件下，为什么许多 Si PIN 二极管的反向恢复损耗会随温度升高？",
      "options": [
       "高温使禁带宽度增大，阻断电场增强",
-      "高温使高注入复合寿命 $\\tau_{HL}$ 延长，储存电荷 $Q_s$ 增多",
+      "若有效寿命和存储电荷增大，关断时就需要抽取更多电荷。",
       "高温下 PIN 二极管转变为纯多子导电，没有电导调制",
       "高温使 $I$ 区彻底失去耗尽能力"
      ],
      "answer": 1,
-     "explain": "硅中 SRH 高注入寿命 $\\tau_{HL}$ 随温度升高而增大，导致相同正向电流下漂移区储存的电子-空穴电荷 $Q_s \\approx I_F \\tau_{HL}$ 增加，关断时需要抽走更多电荷。"
+     "explain": "在固定正向电流下，较长有效寿命可增大 $Q_s$。恢复损耗还依赖寿命的温度特性、载流子抽取和换流电路。"
     }
    ]
   },
@@ -9742,7 +9922,7 @@ window.DevText.zh = {
     {
      "name": "一维漂移区理想比导通电阻",
      "tex": "R_{\\text{on,sp,ideal}} = \\frac{W_D}{q \\mu_n N_D} = \\frac{4 BV^2}{\\varepsilon_s \\mu_n E_c^3}",
-     "meaning": "一维非穿通三角形电场与恒定临界场强 $E_c$ 近似下，单极器件漂移区的理论最低比导通电阻，揭示了高 $E_c$ 宽禁带材料的巨大优势（Baliga 优值 $\\varepsilon_s \\mu_n E_c^3$）。",
+     "meaning": "一维非穿通三角形电场与恒定临界场强 $E_c$ 近似下，单极器件漂移区的理论最低比导通电阻，揭示了高 $E_c$ 宽禁带材料的巨大优势（Baliga 优值 $\\varepsilon_s \\mu_n E_c^3$）。 实验漂移曲线采用固定临界场与选定迁移率，在 $BV=600\\text{ V}$ 时为约 $38.1\\text{ m}\\Omega\\cdot\\text{cm}^2$。",
      "vars": [
       [
        "R_{\\text{on,sp,ideal}}",
@@ -9774,7 +9954,7 @@ window.DevText.zh = {
     {
      "name": "一维硅极限（Fulop 电离近似）",
      "tex": "R_{\\text{on,sp,Si}} \\approx 5.93\\times 10^{-9}\\, BV^{2.5}",
-     "meaning": "考虑硅中 $E_c$ 随掺杂浓度降低而微弱下降后的经验理论下限，适用于 $300\\text{ K}$ 传统一维垂直硅功率 MOSFET（$BV$ 单位为 $\\text{V}$，结果单位为 $\\Omega\\cdot\\text{cm}^2$）。",
+     "meaning": "考虑硅中 $E_c$ 随掺杂浓度降低而微弱下降后的经验理论下限，适用于 $300\\text{ K}$ 传统一维垂直硅功率 MOSFET（$BV$ 单位为 $\\text{V}$，结果单位为 $\\Omega\\cdot\\text{cm}^2$）。 本经验幂律在 600 V 时给出约 $52.3\\text{ m}\\Omega\\cdot\\text{cm}^2$。",
      "vars": [
       [
        "R_{\\text{on,sp,Si}}",
@@ -9877,12 +10057,12 @@ window.DevText.zh = {
      "q": "为什么功率 MOSFET 相比 BJT 和早期穿通型 IGBT 更容易直接多颗并联以扩大电流？",
      "options": [
       "MOSFET 没有栅极电容",
-      "硅中多子迁移率随温度升高而下降，使 $R_{\\text{on}}$ 呈正温度系数，自动抑制电流集中",
+      "在栅过驱动充足、导通电阻温度系数为正时，较热支路电阻上升，有利于静态均流。",
       "MOSFET 的阈值电压随温度升高而增大",
       "MOSFET 在导通时没有漂移区压降"
      ],
      "answer": 1,
-     "explain": "在导通区，若某颗并联 MOSFET 分流偏大而发热，其晶格散射增强、迁移率下降导致 $R_{\\text{on}}$ 升高，从而自动把电流推向较冷的并联器件，避免热失控。"
+     "explain": "强导通时，正温度系数可提供均流的负反馈。温度系数随偏置而变。"
     }
    ]
   },
@@ -10002,15 +10182,15 @@ window.DevText.zh = {
    ],
    "quiz": [
     {
-     "q": "在硅单 RESURF LDMOS 中，当 $N$ 漂移区剂量 $N_d t_n$ 明显高于最优值（如达到 $2.5\\times 10^{12}\\text{ cm}^{-2}$）时，反偏击穿通常会提前发生在哪里？",
+     "q": "对未加入场板或终端整形的简化单 RESURF LDMOS，漂移区剂量过高时，主电场峰值通常如何变化？",
      "options": [
-      "左侧 $P$ 体区与 $N$ 漂移区的表面结处",
+      "漂移区难以完全耗尽，主峰通常回到体区与漂移区的结附近，使击穿电压下降。",
       "右侧 $N$ 漂移区与 $N^+$ 漏极的交界处",
       "源极金属引线下方",
       "$P^-$ 衬底背面"
      ],
      "answer": 0,
-     "explain": "剂量过高时，$P^-$ 衬底无法在表面达到临界场强前将 $N$ 漂移区纵向完全耗尽，中性区把高漏压直接传导至左侧，导致 $P$ 体区/$N$ 漂移区表面结电场过载而提前击穿。"
+     "explain": "过高的漂移电荷削弱单 RESURF 的场分散效果，实际击穿位置还取决于器件边缘和场板结构。"
     },
     {
      "q": "双 RESURF（Double RESURF）在 $N$ 漂移区上方增加一层 $P$-top 的主要物理目的是什么？",
@@ -10043,7 +10223,7 @@ window.DevText.zh = {
     "在 $600\\text{ V}$ 以上的高压大电流场景中，单极硅功率 MOSFET 的漂移区电阻按 $BV^{2.5}$ 急剧膨胀，而双极晶体管（BJT）虽有电导调制却需要庞大的持续基极驱动电流。绝缘栅双极晶体管（IGBT）的构思极为精妙：把垂直 $N$ 沟道功率 MOSFET 芯片背面的 $N^+$ 漏极衬底直接换成 $P^+$ 集电极，构成 $N^+\\text{-}P\\text{-}N^-\\text{-}P^+$ 四层三端器件（栅极 G、发射极 E、集电极 C）。其等效电路正是一只 MOS 管驱动一只宽基区垂直 $P^+\\text{-}N^-\\text{-}P$ 双极晶体管的基极，总集电极电流满足 $I_C = I_{\\text{MOS}} + I_{p,\\text{BJT}} = I_{\\text{MOS}} / (1 - \\alpha_{PNP})$。",
     "正向导通时，当 $V_{GE} > V_{th}$，顶层 MOS 沟道开启并将电子注入 $N^-$ 漂移区（即宽基区 PNP 的基区）。一旦集射电压 $V_{CE}$ 跨过底部 $P^+\\text{-}N^-$ 结约 $0.7\\text{ V}$ 的开启膝点电压，底部 $P^+$ 集电极便向 $N^-$ 区大量注入空穴，触发高注入电导调制（$\\bar{p} \\approx \\bar{n} \\gg N_D$）。因此 IGBT 的导通特性就像「一只 PIN 二极管串联一只低阻 MOS 沟道」，即使耐压高达 $1200\\text{–}6500\\text{ V}$，饱和压降 $V_{CE,\\text{sat}}$ 仍可控制在 $1.5\\text{–}3\\text{ V}$。在交互动画中拖动 $V_{CE}$ 滑块，可以看到 $I_C\\text{-}V_{CE}$ 曲线在 $0.7\\text{ V}$ 以下几乎为零（区别于从原点线性起跳的 MOSFET），跨过膝点后迅速陡升。",
     "关断时，$V_{GE}$ 迅速降到阈值以下，MOS 沟道立即切断电子流 $I_{\\text{MOS}}$，$I_C$ 先陡降一段；但宽基区 PNP 没有外接基极引出端，漂移区中残留的少子空穴只能靠开基区复合缓慢衰减，形成以寿命 $\\tau_{HL}$ 为时间常数的拖尾电流（tail current）$I_{\\text{tail}}(t) \\approx I_{\\text{tail},0}\\exp(-t/\\tau_{HL})$。由于此时 $V_{CE}$ 已升至全母线高压，拖尾电流会产生可观的关断损耗 $E_{\\text{off}}$，将 IGBT 的典型工作频率限制在 $5\\text{–}50\\text{ kHz}$。在动画中增大 $\\tau_{HL}$ 或升高温度，能直观看到导通压降略降而关断拖尾显著拉长。",
-    "此外，IGBT 四层结构内天然潜伏着一只寄生 $P^+\\text{-}N^-\\text{-}P\\text{-}N^+$ 晶闸管：流向顶部 $P$ 体区的空穴电流 $I_p$ 若在 $N^+$ 发射极下方的体区横向电阻 $R_P$ 上产生超过约 $0.7\\text{ V}$ 的压降（$I_p R_P \\gtrsim 0.7\\text{ V}$），就会导通寄生 NPN 并满足 $\\alpha_{NPN} + \\alpha_{PNP} \\ge 1$，引发致命的闩锁（latch-up）使栅极失去关断能力。现代沟槽场截止型（Trench-FS）IGBT 通过重掺杂 $P^+$ 体接触抑制闩锁，并用薄硅片、浅 $N$ 场截止（Field-Stop）缓冲层与可控低效率透明 $P^+$ 集电极取代传统寿命控制，兼顾了极低 $V_{CE,\\text{sat}}$、正温度系数并联能力与优异短路耐量。"
+    "IGBT 的四层结构含寄生晶闸管。P 体内的横向空穴电流可使寄生 NPN 正偏；持续闩锁还要求双极环路能够再生，外电路也要提供维持电流。沟槽场截止 IGBT 可用重掺杂 P 型体接触减小横向压降，并用薄漂移层和场截止缓冲层优化导通与关断。"
    ],
    "equations": [
     {
@@ -10133,9 +10313,9 @@ window.DevText.zh = {
      ]
     },
     {
-     "name": "静态闩锁判据",
-     "tex": "I_p R_P = \\alpha_{PNP} I_C R_P \\ge V_{\\text{bi,NPN}} \\approx 0.7\\text{ V}",
-     "meaning": "流经 $N^+$ 发射极下方 $P$ 体区横向电阻 $R_P$ 的空穴压降达到约 $0.7\\text{ V}$ 时，寄生 NPN 开启并触发四层晶闸管闩锁；设计上必须使最大故障电流下 $I_p R_P \\ll 0.7\\text{ V}$。",
+     "name": "寄生 NPN 触发估计",
+     "tex": "V_{BE,\\text{par}}\\approx I_pR_P=\\alpha_{PNP}I_C R_P,\\qquad I_pR_P\\gtrsim V_{BE,\\text{on}}",
+     "meaning": "P 体电阻的局部压降可使寄生 NPN 的发射结正偏。约 0.7 V 是硅结量级，取决于温度和电流。维持锁定还需再生增益（例如 $\\alpha_{NPN}+\\alpha_{PNP}\\gtrsim1$）和足够的维持电流。",
      "vars": [
       [
        "R_P",
@@ -10143,9 +10323,19 @@ window.DevText.zh = {
        "\\Omega"
       ],
       [
-       "V_{\\text{bi,NPN}}",
-       "寄生 $P\\text{-}N^+$ 发射结正向开启电压",
+       "V_{BE,\\text{on}}",
+       "寄生 NPN 的局部开启电压",
        "\\text{V}"
+      ],
+      [
+       "I_p,I_C",
+       "横向空穴电流和集电极电流",
+       "A"
+      ],
+      [
+       "\\alpha_{PNP}",
+       "寄生 PNP 共基极电流增益",
+       "1"
       ]
      ]
     }
@@ -10157,7 +10347,7 @@ window.DevText.zh = {
     "宽度为 $W_B$ 的电导调制漂移区平均电导率为 $\\sigma \\approx q(\\mu_n+\\mu_p)\\bar{p}$，故漂移区压降 $V_{\\text{drift}} = \\frac{J_C W_B}{q(\\mu_n+\\mu_p)\\bar{p}}$；叠加上顶层沟道压降 $V_{ch}$ 即得 $V_{CE,\\text{sat}}$。",
     "关断瞬间 $I_{\\text{MOS}}$ 快速归零，总电流由 $I_C$ 骤降至剩余空穴支路 $I_{\\text{tail},0} \\approx \\alpha_{PNP} I_C$；由于开基区载流子以指数 $\\exp(-t/\\tau_{HL})$ 复合衰减，对 $V_{\\text{bus}} I_{\\text{tail}}(t)$ 从 $0$ 积分至 $\\infty$ 即得拖尾损耗 $E_{\\text{tail}} \\approx V_{\\text{bus}} \\alpha_{PNP} I_C \\tau_{HL}$。"
    ],
-   "example": "设一颗 $1200\\text{ V}$ 场截止硅 IGBT 在 $300\\text{ K}$ 下工作：$W_B = 110\\,\\mu\\text{m} = 1.1\\times 10^{-2}\\text{ cm}$，$\\alpha_{PNP} = 0.35$，$\\tau_{HL} = 1.5\\,\\mu\\text{s}$，$\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，有效面积 $A = 0.5\\text{ cm}^2$，集电极电流 $I_C = 100\\text{ A}$（$J_C = 200\\text{ A/cm}^2$），漂移区平均等离子体浓度 $\\bar{p} = 5.0\\times 10^{16}\\text{ cm}^{-3}$，MOS 沟道压降 $V_{ch} = 0.45\\text{ V}$。(1) 电流分配：$I_{\\text{MOS}} = (1-0.35)\\times 100 = 65\\text{ A}$，$I_p = 35\\text{ A}$。(2) 导通压降：底部结膝点压降 $V_j = 2\\times 0.0259 \\times \\ln(5.0\\times 10^{16}/1.0\\times 10^{10}) \\approx 0.80\\text{ V}$；漂移区压降 $V_{\\text{drift}} = \\frac{200\\times 1.1\\times 10^{-2}}{1.602\\times 10^{-19}\\times 1000\\times 5.0\\times 10^{16}} \\approx 0.28\\text{ V}$；总压降 $V_{CE,\\text{sat}} = 0.80 + 0.28 + 0.45 = 1.53\\text{ V}$（作为对比，同耐压 $1200\\text{ V}$ 一维硅 MOSFET 在 $200\\text{ A/cm}^2$ 下仅漂移区就会产生约 $59\\text{ V}$ 压降！）。(3) 关断拖尾能耗：在 $V_{\\text{bus}} = 600\\text{ V}$ 下硬关断，$E_{\\text{tail}} \\approx 600 \\times 35 \\times 1.5\\times 10^{-6} = 31.5\\text{ mJ}$；若在 $10\\text{ kHz}$ 下开关，仅拖尾损耗就达 $315\\text{ W}$。(4) 闩锁裕度：若等效体区电阻 $R_P = 5\\text{ m}\\Omega$，则 $I_p R_P = 0.175\\text{ V} \\ll 0.7\\text{ V}$，远离闩锁。",
+   "example": "设一颗 $1200\\text{ V}$ 场截止硅 IGBT 在 $300\\text{ K}$ 下工作：$W_B = 110\\,\\mu\\text{m} = 1.1\\times 10^{-2}\\text{ cm}$，$\\alpha_{PNP} = 0.35$，$\\tau_{HL} = 1.5\\,\\mu\\text{s}$，$\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，有效面积 $A = 0.5\\text{ cm}^2$，集电极电流 $I_C = 100\\text{ A}$（$J_C = 200\\text{ A/cm}^2$），漂移区平均等离子体浓度 $\\bar{p} = 5.0\\times 10^{16}\\text{ cm}^{-3}$，MOS 沟道压降 $V_{ch} = 0.45\\text{ V}$。(1) 电流分配：$I_{\\text{MOS}} = (1-0.35)\\times 100 = 65\\text{ A}$，$I_p = 35\\text{ A}$。(2) 导通压降：底部结膝点压降 $V_j = 2\\times 0.0259 \\times \\ln(5.0\\times 10^{16}/1.0\\times 10^{10}) \\approx 0.80\\text{ V}$；漂移区压降 $V_{\\text{drift}} = \\frac{200\\times 1.1\\times 10^{-2}}{1.602\\times 10^{-19}\\times 1000\\times 5.0\\times 10^{16}} \\approx 0.28\\text{ V}$；总压降 $V_{CE,\\text{sat}} = 0.80 + 0.28 + 0.45 = 1.53\\text{ V}$（作为对比，同耐压 $1200\\text{ V}$ 一维硅 MOSFET 在 $200\\text{ A/cm}^2$ 下仅漂移区就会产生约 $59\\text{ V}$ 压降！）。(3) 关断拖尾能耗：在 $V_{\\text{bus}} = 600\\text{ V}$ 下硬关断，$E_{\\text{tail}} \\approx 600 \\times 35 \\times 1.5\\times 10^{-6} = 31.5\\,\\mu\\text{J}$；若在 $10\\text{ kHz}$ 下开关，仅拖尾损耗就达 $0.0.315\\text{ W}$。(4) 闩锁裕度：若等效体区电阻 $R_P = 5\\text{ m}\\Omega$，则 $I_p R_P = 0.175\\text{ V} \\ll 0.7\\text{ V}$，按这组集总参数估计，离寄生 NPN 的典型开启电压仍有余量。",
    "numbers": "常见硅 IGBT 耐压 $600\\text{ V}\\text{–}6.5\\text{ kV}$，单模块电流数十安至数千安；$V_{CE,\\text{sat}} \\approx 1.4\\text{–}2.8\\text{ V}$，典型开关频率 $2\\text{–}40\\text{ kHz}$，短路耐受时间 $t_{sc} \\approx 5\\text{–}10\\,\\mu\\text{s}$。",
    "history": "1982 年，美国通用电气研究中心的 B. Jayant Baliga 成功演示了绝缘栅整流器（IGBT 的早期形态），同年 RCA 公司的 Hans W. Becke 与 Carl F. Wheatley 也独立取得类似专利；1984 年东芝的中川明夫（Akio Nakagawa）有效攻克了寄生闩锁难题。此后 IGBT 历经 PT、NPT 到沟槽场截止（Trench-FS）演进，成为高铁、新能源与工业电机的核心电力芯片。",
    "applications": "广泛用于电动汽车主驱逆变器、高铁与地铁牵引变流器、风电与光伏大功率并网逆变器、工业伺服变频器以及电磁炉等中高功率变流系统。",
@@ -10190,15 +10380,15 @@ window.DevText.zh = {
      "explain": "MOS 沟道切断电子注入后，漂移区残留的电子-空穴等离子体无法由栅极直接抽出，只能随开基区复合寿命 $\\tau_{HL}$ 指数衰减，产生拖尾电流。"
     },
     {
-     "q": "以下哪种情况最容易诱发 IGBT 内部的寄生晶闸管闩锁（latch-up）？",
+     "q": "哪种情况可能先触发 IGBT 内的寄生 NPN，为再生锁定提供条件？",
      "options": [
       "工作电流远小于额定值",
-      "过大空穴电流流经 $N^+$ 发射极下方的 $P$ 体区横向电阻 $R_P$，使 $I_p R_P$ 超过约 $0.7\\text{ V}$",
+      "$N^+$ 发射极下方的横向空穴电流经 $R_P$ 产生足够的压降，使寄生 NPN 发射结正偏。",
       "增大栅极关断电阻",
       "降低集电极电源电压至 $5\\text{ V}$"
      ],
      "answer": 1,
-     "explain": "当 $I_p R_P \\gtrsim 0.7\\text{ V}$ 时，寄生 $N^+\\text{-}P\\text{-}N^-$ 晶体管的发射结被正向偏置而导通，与本征 PNP 形成正反馈再生闩锁，栅极随之失去关断控制。"
+     "explain": "P 体电阻的局部压降可使寄生 NPN 的发射结正偏。约 0.7 V 是硅结量级，取决于温度和电流。维持锁定还需再生增益（例如 $\\alpha_{NPN}+\\alpha_{PNP}\\gtrsim1$）和足够的维持电流。"
     }
    ]
   },
@@ -10292,7 +10482,7 @@ window.DevText.zh = {
     "若高压使 $J_2$ 产生雪崩倍增因子 $M$，穿过 $J_2$ 的载流子被放大 $M$ 倍，方程变为 $I_A = \\frac{M(\\alpha_2 I_G + I_{CBO})}{1 - M(\\alpha_1 + \\alpha_2)}$，因而即便 $I_G = 0$，只要电压升至使 $M(\\alpha_1 + \\alpha_2) = 1$（正向转折电压 $V_{BO}$），也会发生无门极触发。",
     "导通后两管深度饱和，$J_2$ 转为正偏，阳极压降为三个正偏结的代数和 $V_{AK} = V_{J1} - V_{J2} + V_{J3} + V_{\\text{drift}} \\approx 1.0\\text{–}1.5\\text{ V}$，表现如同单只高注入 PIN 二极管。"
    ],
-   "example": "考察一支 $300\\text{ K}$ 硅 SCR，设中间结漏电流 $I_{CBO} = 10\\,\\mu\\text{A}$。(1) 正向阻断态（$I_G = 0$）：微安级电流下 $\\alpha_1 = 0.30$、$\\alpha_2 = 0.20$，则 $I_A = \\frac{10\\,\\mu\\text{A}}{1 - (0.30 + 0.20)} = 20\\,\\mu\\text{A}$，器件牢牢处于阻断态。(2) 注入门极脉冲 $I_G = 5.0\\text{ mA}$：阴极电流增大把增益推升至 $\\alpha_1 = 0.35$、$\\alpha_2 = 0.60$（$\\alpha_1+\\alpha_2 = 0.95$），此时 $I_A = \\frac{0.60\\times 5.0\\text{ mA} + 0.01\\text{ mA}}{1 - 0.95} = 60.2\\text{ mA}$；电流飙升进一步把 $\\alpha_1 + \\alpha_2$ 推过 $1$，器件瞬间自锁导通。若外部为 $400\\text{ V}$ 直流源串 $R_L = 4.0\\,\\Omega$ 负载且通态压降 $V_{\\text{on}} = 1.2\\text{ V}$，稳态电流由外电路决定：$I_A = (400 - 1.2)/4.0 = 99.7\\text{ A}$。(3) $\\mathrm{d}V/\\mathrm{d}t$ 误触发极限：设中间结电容 $C_{J2} = 50\\text{ pF}$，临界触发电流 $I_{\\text{crit}} = 5.0\\text{ mA}$，则最大安全升压速率为 $(\\mathrm{d}V/\\mathrm{d}t)_{\\max} = \\frac{5.0\\times 10^{-3}}{50\\times 10^{-12}} = 1.0\\times 10^8\\text{ V/s} = 100\\text{ V}/\\mu\\text{s}$。",
+   "example": "考察一支 $300\\text{ K}$ 硅 SCR，设中间结漏电流 $I_{CBO} = 10\\,\\mu\\text{A}$。(1) 正向阻断态（$I_G = 0$）：微安级电流下 $\\alpha_1 = 0.30$、$\\alpha_2 = 0.20$，则 $I_A = \\frac{10\\,\\mu\\text{A}}{1 - (0.30 + 0.20)} = 20\\,\\mu\\text{A}$，器件牢牢处于阻断态。(2) 注入门极脉冲 $I_G = 5.0\\text{ mA}$：阴极电流增大把增益推升至 $\\alpha_1 = 0.35$、$\\alpha_2 = 0.60$（$\\alpha_1+\\alpha_2 = 0.95$），此时 $I_A = \\frac{0.60\\times 5.0\\text{ mA} + 0.01\\text{ mA}}{1 - 0.95} = 60.2\\text{ mA}$。这是给定增益下阻断支路的估计。若脉冲随后使 $\\alpha_1+\\alpha_2$ 达到 1，且阳极电流超过锁定电流，则转为导通。取电源 $400\\text{ V}$ 直流源串 $R_L = 4.0\\,\\Omega$ 负载且通态压降 $V_{\\text{on}} = 1.2\\text{ V}$，稳态电流由外电路决定：$I_A = (400 - 1.2)/4.0 = 99.7\\text{ A}$。(3) $\\mathrm{d}V/\\mathrm{d}t$ 误触发极限：设中间结电容 $C_{J2} = 50\\text{ pF}$，临界触发电流 $I_{\\text{crit}} = 5.0\\text{ mA}$，则最大安全升压速率为 $(\\mathrm{d}V/\\mathrm{d}t)_{\\max} = \\frac{5.0\\times 10^{-3}}{50\\times 10^{-12}} = 1.0\\times 10^8\\text{ V/s} = 100\\text{ V}/\\mu\\text{s}$。",
    "numbers": "特高压大功率压接式光控/电控晶闸管单晶圆口径可达 $100\\text{–}150\\text{ mm}$，单管耐压高达 $8.5\\text{ kV}$、通态电流达 $6\\text{ kA}$；通态压降 $V_T \\approx 1.2\\text{–}2.5\\text{ V}$，关断时间 $t_q \\sim 10\\text{–}400\\,\\mu\\text{s}$，典型工作于 $50/60\\text{ Hz}$ 工频至数千赫兹。",
    "history": "1950 年 William Shockley 最早构想了四层 $p\\text{-}n\\text{-}p\\text{-}n$ 开关结构；1956 年贝尔实验室的 John L. Moll、M. Tanenbaum、J. M. Goldey 与 Nick Holonyak Jr. 率先完成理论分析与硅器件实验演示。1957–1958 年通用电气的 Gordon Hall 与 Frank W. Gutzwiller 团队将其商品化为硅控整流器（SCR），正式拉开了现代大功率电力电子技术的序幕。",
    "applications": "主宰特高压直流输电（HVDC）换流阀、大型可控硅整流与软启动器、无功补偿装置（SVC）、高能脉冲电源以及由其衍生出的双向晶闸管（TRIAC）调光调速与全控型 GTO/IGCT 大功率变流器。",
@@ -10328,12 +10518,12 @@ window.DevText.zh = {
      "q": "如何使已经稳定导通的普通晶闸管（SCR）可靠关断？",
      "options": [
       "只需把门极电流降为零",
-      "通过外部换流或交流过零使阳极电流降到维持电流 $I_H$ 以下并持续超过关断时间 $t_q$",
+      "外部换流或交流过零使 $I_A$ 降至维持电流以下，并按规定的关断测试条件留出至少 $t_q$ 的恢复时间。",
       "给门极施加更强的正向脉冲",
       "略微提高阳极正向电压"
      ],
      "answer": 1,
-     "explain": "普通 SCR 一旦擎住，门极即失去关断能力；必须由外电路将主电流压至 $I_H$ 以下使 $\\alpha_1 + \\alpha_2 < 1$，并留出 $t_q$ 让漂移区储存电荷复合完毕。"
+     "explain": "关断后必须让存储电荷衰减，并按规定的反偏和再加正压条件等待 $t_q$；恢复时间与前向电流、反偏及温度有关。"
     }
    ]
   },
@@ -10515,7 +10705,7 @@ window.DevText.zh = {
    "principle": [
     "4H-SiC 是唯一能够通过热氧化直接生长出高质量二氧化硅（$\\text{SiO}_2$）栅介质的宽禁带半导体，这使得垂直型 SiC 功率 MOSFET（包括平面双注入 DMOSFET 与沟槽型 UMOSFET）得以量产。在结构上，器件在重掺杂 $n^+$ 衬底上外延生长一层薄而较高掺杂的 $n^-$ 漂移区（如 $1200\\text{ V}$ 器件仅约 $10\\ \\mu\\text{m}$、$N_D \\sim 10^{16}\\text{ cm}^{-3}$），再通过高温离子注入形成 $p$ 阱与 $n^+$ 源区（因杂质在 SiC 中的热扩散系数极低，无法像 Si 那样靠高温推结扩散）。导通时仅靠多数载流子（电子）从源极经反型沟道、JFET 区流向漂移区和漏极，没有 IGBT 的少数载流子存储电荷与关断拖尾电流，开关损耗可比同级 Si IGBT 降低 $50\\%\\text{--}80\\%$。",
     "然而，由于 4H-SiC 的漂移区比导通电阻 $R_{\\text{drift,sp}}$ 已被压低到 $\\sim 0.5\\text{--}1\\text{ m}\\Omega\\cdot\\text{cm}^2$，原本在高压硅 MOSFET 中微不足道的沟道电阻 $R_{\\text{ch,sp}}$ 跃升为总电阻的关键瓶颈（常占总 $R_{\\text{on,sp}}$ 的 $25\\%\\text{--}45\\%$）。根本原因在于 $\\text{SiC}/\\text{SiO}_2$ 界面在热氧化过程中容易残留碳簇与近界面氧化物陷阱（NITs），在导带底附近形成高达 $D_{it} \\sim 10^{11}\\text{--}10^{12}\\text{ cm}^{-2}\\text{eV}^{-1}$ 的界面态密度（即使经过 NO/$\\text{N}_2\\text{O}$ 氮化退火，仍比 $\\text{Si}/\\text{SiO}_2$ 高一至两个数量级）。这些陷阱既俘获反型层电子，又引入强烈库仑散射，把平面硅面 $(0001)$ 的有效沟道迁移率压低到仅 $\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。在交互动画中调节栅源电压滑块 $V_{GS}$ 时，你会看到必须将 $V_{GS}$ 推高到 $+15\\text{--}18\\text{ V}$ 才能充分压低 $R_{\\text{ch,sp}}$；而沟槽 MOSFET 通过消除 JFET 区并利用迁移率更高的非极性晶面（如 $a$ 面 $(11\\bar{2}0)$ 或 $m$ 面 $(1\\bar{1}00)$）进一步压缩元胞间距和导通电阻。",
-    "第二个致命约束是阻断态下的栅氧电场保护。由静电学法向电位移连续条件（忽略界面电荷），$\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$，由于 $\\varepsilon_{r,\\text{SiC}} \\approx 9.7$ 而 $\\varepsilon_{r,\\text{ox}} \\approx 3.9$，栅氧化层内的电场会被放大约 $2.5$ 倍！若 SiC 表面电场达到 $2.5\\text{ MV/cm}$，紧邻的 $\\text{SiO}_2$ 将承受高达 $6.2\\text{ MV/cm}$ 的恐怖电场，迅速诱发 Fowler-Nordheim 隧穿与经时介质击穿（TDDB，长期可靠上限通常需控制在 $E_{\\text{ox}} \\lesssim 3\\text{--}4\\text{ MV/cm}$）。拖动动画中的漏源高压滑块 $V_{DS}$ 观察电场云图，你会清晰看到跨过 $\\text{SiC}/\\text{SiO}_2$ 界面时电场突然跳升 $2.5$ 倍；因此平面 DMOSFET 靠窄 JFET 间隙夹断屏蔽栅氧，沟槽 MOSFET 则必须在沟槽底部或侧壁引入接地深 $p$ 屏蔽区，把高电场锁在 SiC 体内。",
+    "阻断时，忽略界面自由电荷即有法向电位移连续，$\\text{SiO}_2$ 电场约为 SiC 电场的 $9.7/3.9\\approx2.49$ 倍。局部高场可加速隧穿和介质击穿。p 阱、屏蔽栅等结构可降低峰值；可靠性电场应按具体堆栈、温度和偏置应力条件确定。",
     "温度特性上，拖动温度滑块 $T$ 时可观察到两种相反趋势的竞争：升温使界面陷阱热释放（去陷阱化），导致阈值电压 $V_{th}$ 下降且 $\\mu_{\\text{ch}}$ 略微上升，从而使 $R_{\\text{ch}}$ 随温度升高反而减小；但漂移区体迁移率受声学声子散射按 $\\mu_{\\text{drift}} \\propto T^{-2.2\\text{--}-2.5}$ 显著下降，使 $R_{\\text{drift}}$ 升高。两者叠加使 SiC MOSFET 在高温大电流下仍保持正温度系数（利于多管并联均流），但随温度上升的倍率明显比硅 MOSFET 平缓。此外，其内置 $p\\text{-}n$ 体二极管反向恢复电荷 $Q_{rr}$ 极小，但正向压降高达 $2.7\\text{--}3.5\\text{ V}$（宽禁带效应），故实际电路常通过死区后的第三象限同步整流导通来降低续流损耗。"
    ],
    "equations": [
@@ -10613,12 +10803,12 @@ window.DevText.zh = {
     "再考虑阻断态下的 $\\text{SiC}/\\text{SiO}_2$ 界面：由麦克斯韦方程的法向边界条件 $D_{\\perp,\\text{ox}} - D_{\\perp,\\text{SiC}} = \\sigma_{\\text{int}}$，在忽略界面净电荷（$\\sigma_{\\text{int}} \\approx 0$）时得到 $\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$。",
     "代入 4H-SiC（$\\varepsilon_{r,\\text{SiC}} = 9.7$）与热氧化 $\\text{SiO}_2$（$\\varepsilon_{r,\\text{ox}} = 3.9$），即得 $E_{\\text{ox}} = (9.7 / 3.9) E_{\\text{SiC}} \\approx 2.49\\, E_{\\text{SiC}}$；结合长期可靠限值 $E_{\\text{ox}} \\lesssim 4\\text{ MV/cm}$，反推出界面处 $E_{\\text{SiC}}$ 必须被屏蔽控制在 $\\lesssim 1.6\\text{ MV/cm}$ 以内。"
    ],
-   "example": "某 $1200\\text{ V}$ 平面条形 4H-SiC DMOSFET 在 $300\\text{ K}$ 下的参数为：$P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$，$L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$，$t_{\\text{ox}} = 50\\text{ nm}$，$\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$V_{th} = 3.0\\text{ V}$，$n^-$ 漂移区厚 $10\\ \\mu\\text{m}$、$N_D = 8\\times 10^{15}\\text{ cm}^{-3}$、体迁移率 $\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。\n1) 栅氧电容：$C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$。\n2) 在 $V_{GS} = 18\\text{ V}$（过驱动 $V_{GS} - V_{th} = 15\\text{ V}$）下的沟道比电阻：\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n   （若改用普通硅 MOSFET 的 $V_{GS} = 12\\text{ V}$ 驱动，过驱动降至 $9\\text{ V}$，$R_{\\text{ch,sp}}$ 会骤增 $67\\%$ 至 $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$！）\n3) 漂移区比电阻：$R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$。可见沟道电阻已接近漂移区电阻的 $70\\%$；加上约 $0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ 的 JFET、衬底与接触电阻，总 $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n4) 栅氧电场校核：若阻断态下经屏蔽后界面处 $E_{\\text{SiC}} = 1.6\\text{ MV/cm}$，则 $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$，正好触及长期可靠性设计红线。",
-   "numbers": "典型 $1200\\text{ V}$ 商用 SiC MOSFET：$R_{\\text{on,sp}} \\approx 2.0\\text{--}4.0\\text{ m}\\Omega\\cdot\\text{cm}^2$，$\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$t_{\\text{ox}} \\approx 40\\text{--}60\\text{ nm}$，$V_{th} \\approx 2.0\\text{--}4.0\\text{ V}$；推荐栅驱 $V_{GS} = +15\\text{--}18\\text{ V} / -3\\text{--}-5\\text{ V}$；体二极管正向压降 $V_F \\approx 2.7\\text{--}3.5\\text{ V}$，额定结温 $T_{j,\\max} = 175\\,^{\\circ}\\text{C}$。",
+   "example": "某 $1200\\text{ V}$ 平面条形 4H-SiC DMOSFET 在 $300\\text{ K}$ 下的参数为：$P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$，$L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$，$t_{\\text{ox}} = 50\\text{ nm}$，$\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$V_{th} = 3.0\\text{ V}$，$n^-$ 漂移区厚 $10\\ \\mu\\text{m}$、$N_D = 8\\times 10^{15}\\text{ cm}^{-3}$、体迁移率 $\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。\n1) 栅氧电容：$C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$。\n2) 在 $V_{GS} = 18\\text{ V}$（过驱动 $V_{GS} - V_{th} = 15\\text{ V}$）下的沟道比电阻：\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n   （若改用普通硅 MOSFET 的 $V_{GS} = 12\\text{ V}$ 驱动，过驱动降至 $9\\text{ V}$，$R_{\\text{ch,sp}}$ 会骤增 $67\\%$ 至 $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$！）\n3) 漂移区比电阻：$R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$。可见沟道电阻已接近漂移区电阻的 $70\\%$；加上约 $0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ 的 JFET、衬底与接触电阻，总 $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n4) 栅氧电场校核：若阻断态下经屏蔽后界面处 $E_{\\text{SiC}} = 1.6\\text{ MV/cm}$，则 $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$。 该电场是静电估算；长期可靠性须结合工艺规定、结温和应力占空比评估。",
+   "numbers": "1200 V 级 SiC MOSFET 的器件示例可取 $t_{\\text{ox}}=40$–60 nm、$V_{th}=2$–4 V 和 $R_{\\text{on,sp}}=2$–$4\\text{ m}\\Omega\\cdot\\text{cm}^2$。栅压和 TDDB 限值随器件堆栈、温度及占空比变化，应依据器件规格。关断负偏压是抑制误导通的一种设计选择。",
    "history": "虽然 1990 年代初就演示了实验室级 4H-SiC MOSFET，但极高的 $\\text{SiC}/\\text{SiO}_2$ 界面态长期制约了量产，直到 NO/$\\text{N}_2\\text{O}$ 氮化界面钝化与低微管缺陷外延工艺成熟。2011 年，Cree（现 Wolfspeed）推出全球首款商用 $1200\\text{ V}$ SiC 功率 MOSFET（CMF20120D）；2018 年特斯拉在 Model 3 主驱逆变器中率先大规模采用 SiC MOSFET，彻底引爆了汽车与新能源功率半导体革新。",
    "applications": "广泛应用于 $800\\text{ V}$/$400\\text{ V}$ 电动汽车主驱逆变器、车载充电机（OBC）、大功率直流超充桩、光伏与储能逆变器以及工业高频电机驱动。",
    "misconceptions": [
-    "误区：“SiC MOSFET 可以直接套用硅 MOSFET 的 $0\\text{ V}/+10\\text{ V}$ 驱动电路。”纠正：由于 $\\mu_{\\text{ch}}$ 较低且跨导相对偏软，$+10\\text{ V}$ 下 SiC MOSFET 往往未能充分饱和导通，导致 $R_{\\text{on}}$ 偏高与发热剧增；同时高速开关的极高 $dv/dt$ 容易通过米勒电容引发误导通，因此通常需要 $+15\\text{--}18\\text{ V}$ 开通与 $-3\\text{--}-5\\text{ V}$ 关断负压。",
+    "误区：所有 SiC MOSFET 都需要同一组导通和关断电压。应根据器件栅压范围、导通电阻和电路的米勒耦合选择驱动。负关断偏置是一种设计选择。",
     "误区：“SiC MOSFET 的导通电阻几乎全来自漂移区，和高压硅 MOSFET 一样。”纠正：在 $650\\text{--}1200\\text{ V}$ 级别，SiC 的漂移区电阻已经极小，沟道电阻与 JFET 电阻往往合计占据总导通电阻的一半左右，这也是各大厂商从平面 DMOS 演进到沟槽 UMOS 的核心动因。",
     "误区：“SiC MOSFET 存在基面位错（BPD）双极退化，所以绝对不能使用其体二极管。”纠正：现代低 BPD 外延工艺已将双极堆垛层错风险大幅抑制；即便如此，出于体二极管 $V_F \\approx 3\\text{ V}$ 损耗偏高的效率考量，工程中通常仍让 MOSFET 沟道在死区后同步导通以承担续流电流。"
    ],
@@ -10639,22 +10829,22 @@ window.DevText.zh = {
      "options": [
       "约 $0.8\\text{ MV/cm}$",
       "约 $2.0\\text{ MV/cm}$",
-      "约 $5.0\\text{ MV/cm}$，已超过长期可靠设计上限（$\\lesssim 3\\text{--}4\\text{ MV/cm}$）",
+      "$\\approx4.97\\text{ MV/cm}$",
       "$0\\text{ MV/cm}$，因为氧化层不导电"
      ],
      "answer": 2,
-     "explain": "由电位移连续性 $E_{\\text{ox}} = (\\varepsilon_{\\text{SiC}}/\\varepsilon_{\\text{ox}}) E_{\\text{SiC}} \\approx (9.7/3.9)\\times 2.0 \\approx 5.0\\text{ MV/cm}$，远高于安全 TDDB 裕量，故必须通过 $p$ 阱屏蔽降低界面电场。"
+     "explain": "忽略界面电荷时法向电位移连续，因此 $E_{\\text{ox}}=(9.7/3.9)(2.0)\\approx4.97\\text{ MV/cm}$。可靠性须参照相应工艺条件。"
     },
     {
-     "q": "SiC 功率 MOSFET 驱动电路通常采用 $+15\\text{--}18\\text{ V}$ 开通、$-3\\text{--}-5\\text{ V}$ 关断的主要原因是什么？",
+     "q": "SiC MOSFET 为何常用足够的正向导通栅压，并在部分设计中采用负关断栅压？",
      "options": [
       "为了让漂移区进入雪崩击穿状态",
-      "高正压用于克服低 $\\mu_{\\text{ch}}$、充分压低沟道电阻，负压关断则用于在适中 $V_{th}$ 与高 $dv/dt$ 下防止米勒误导通",
+      "充分的正向过驱动降低沟道电阻，在器件允许范围内采用负关断偏压可增大抗米勒误导通的余量。",
       "因为 SiC 没有栅极电容",
       "为了让内置体二极管在导通期正向导通"
      ],
      "answer": 1,
-     "explain": "高栅压 $V_{GS}$ 增大过驱动电压 $(V_{GS}-V_{th})$ 以降低高占比的 $R_{\\text{ch}}$；关断负压为高速开关下的米勒感应电压提供安全噪声裕量。"
+     "explain": "充分的正向过驱动降低沟道电阻，在器件允许范围内采用负关断偏压可增大抗米勒误导通的余量。"
     }
    ]
   },
@@ -10670,8 +10860,8 @@ window.DevText.zh = {
    "equations": [
     {
      "name": "异质结界面极化面电荷",
-     "tex": "\\sigma_{\\text{pol}} = \\left| P_{\\text{SP}}(\\text{AlGaN}) + P_{\\text{PE}}(\\text{AlGaN}) - P_{\\text{SP}}(\\text{GaN}) \\right|",
-     "meaning": "Ga 面纤锌矿 AlGaN/GaN 界面处因自发极化差与张应变压电极化共同产生的固定正束缚面电荷密度（假设 GaN 完全弛豫、AlGaN 赝晶应变生长）。",
+     "tex": "\\sigma_{\\text{pol}}=\\hat{\\mathbf n}\\cdot(\\mathbf P_{\\text{GaN}}-\\mathbf P_{\\text{AlGaN}}),\\qquad \\mathbf P=\\mathbf P_{\\text{SP}}+\\mathbf P_{\\text{PE}}",
+     "meaning": "令法向 $\\hat{\\mathbf n}$ 从 GaN 指向 AlGaN。该符号约定给出束缚面电荷；对常见 Ga 面、弛豫 GaN 与相干张应变 AlGaN，界面电荷为正，可吸引电子形成 2DEG。",
      "vars": [
       [
        "\\sigma_{\\text{pol}}",
@@ -10687,6 +10877,11 @@ window.DevText.zh = {
        "P_{\\text{PE}}",
        "应变诱导压电极化强度",
        "\\text{C/cm}^2"
+      ],
+      [
+       "\\hat{\\mathbf n}",
+       "由 GaN 指向 AlGaN 的界面单位法向",
+       "1"
       ]
      ]
     },
@@ -10776,13 +10971,13 @@ window.DevText.zh = {
     {
      "q": "为什么基本肖特基栅 AlGaN/GaN HEMT 天然是常开型（$V_{th} < 0$），商用功率器件通常如何将其改造为常关型（$V_{th} > 0$）？",
      "options": [
-      "零栅压下极化 2DEG 已自然存在；通过在栅下加入 $p$-GaN 帽层（或采用凹槽栅、级联结构）抬高栅下导带，使 $V_{GS}=0$ 时耗尽 2DEG",
+      "极化诱导的 2DEG 在零栅压时已存在。p-GaN 或栅凹槽可使 GaN 管本身成为增强型，级联结构用串联的常关低压 MOSFET 实现组合开关常关。",
       "GaN 无法被电场耗尽，只能串联机械继电器关断",
       "AlGaN 势垒带负极化电荷，需靠重 $n^+$ 掺杂变成常关",
       "肖特基接触的势垒高度天然为负值"
      ],
      "answer": 0,
-     "explain": "强正极化电荷使 $\\sigma_{\\text{pol}} d/\\varepsilon_b$ 很大，导致基本 HEMT 在 $V_{GS}=0$ 时已形成导电 2DEG；商用常关器件最常用 $p$-GaN 栅来抬升栅下能带、实现零偏夹断。"
+     "explain": "p-GaN 或凹槽改变栅下的电势和载流子分布。级联通过低压 MOSFET 控制耗尽型 GaN 管的偏置，GaN 管保留其本征阈值。"
     },
     {
      "q": "与传统硅功率 MOSFET 相比，GaN HEMT 的反向恢复电荷 $Q_{rr}$ 呈现什么特征？",
@@ -10890,8 +11085,8 @@ window.DevText.zh = {
     },
     {
      "name": "直接与间接带隙吸收边",
-     "tex": "\\alpha_{\\text{dir}} \\propto (h\\nu - E_g)^{1/2}, \\quad \\alpha_{\\text{ind}} \\propto (h\\nu - E_g \\pm E_p)^2",
-     "meaning": "对比直接跃迁与声子辅助间接跃迁在带边附近的吸收系数随光子能量的变化规律；基于抛物线能带与允许跃迁近似。",
+     "tex": "\\alpha_{\\text{dir}}\\propto\\sqrt{\\max(0,h\\nu-E_g)},\\qquad \\alpha_{\\text{ind}}\\propto N_p\\max(0,h\\nu-E_g+E_p)^2+(N_p+1)\\max(0,h\\nu-E_g-E_p)^2",
+     "meaning": "允许跃迁的近带边模型。声子吸收在 $h\\nu\\ge E_g-E_p$ 时开始，乘声子占据数 $N_p$；声子发射在 $h\\nu\\ge E_g+E_p$ 时开始，系数为 $N_p+1$。",
      "vars": [
       [
        "\\alpha_{\\text{dir}}",
@@ -10912,6 +11107,11 @@ window.DevText.zh = {
        "E_p",
        "参与动量守恒的声子能量",
        "eV"
+      ],
+      [
+       "N_p",
+       "能量 $E_p$ 的声子的玻色占据数 $1/[\\exp(E_p/k_BT)-1]$",
+       "1"
       ]
      ]
     }
@@ -10923,8 +11123,8 @@ window.DevText.zh = {
     "假设每个被吸收的光子以 100% 概率激发出一对电子-空穴对，薄层内单位体积的光生率为吸收通量随深度的衰减率：$G(x) = -d\\Phi/dx = \\alpha\\Phi_0(1 - R)e^{-\\alpha x}$。",
     "对厚度为 $d$ 的半导体层积分总光生通量：$\\int_0^d G(x)\\,dx = \\Phi_0(1 - R)(1 - e^{-\\alpha d})$，由此可见要吸收大部分透入光，器件吸收区厚度需与穿透深度 $1/\\alpha$ 相当或更大。"
    ],
-   "example": "波长 $\\lambda = 850\\text{ nm}$、功率密度 $P_0 = 10\\text{ mW/cm}^2$ 的激光垂直照射 $300\\text{ K}$ 下的 $d = 20\\ \\mu\\text{m}$ 硅片，表面反射率 $R = 0.30$，该波长下硅的吸收系数 $\\alpha = 500\\text{ cm}^{-1}$。求光子能量、表面光生率及总吸收比例。\n1. 光子能量：$E_{\\text{ph}} = 1.240 / 0.850 = 1.46\\text{ eV} = 2.34 \\times 10^{-19}\\text{ J}$，高于硅的 $E_g = 1.12\\text{ eV}$，可发生带间吸收。\n2. 入射与透入光子通量：$\\Phi_0 = 0.010 / (2.34 \\times 10^{-19}) = 4.28 \\times 10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$；透入通量 $\\Phi_{\\text{in}} = (1 - 0.30)\\Phi_0 = 3.00 \\times 10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$。\n3. 表面光生率：$G(0) = \\alpha\\Phi_{\\text{in}} = 500 \\times 3.00 \\times 10^{16} = 1.50 \\times 10^{19}\\text{ cm}^{-3}\\text{s}^{-1}$。\n4. 穿透深度 $L_\\alpha = 1/500 = 20\\ \\mu\\text{m}$，故 $\\alpha d = 1.0$。透入光中被吸收的比例为 $1 - e^{-1} = 63.2\\%$，占总入射光功率的比例为 $(1 - 0.30) \\times 63.2\\% = 44.2\\%$。",
-   "numbers": "300 K 下硅的 $E_g = 1.12\\text{ eV}$（$\\lambda_c \\approx 1.11\\ \\mu\\text{m}$），穿透深度 $1/\\alpha$ 在 $400\\text{ nm}$ 仅约 $0.1\\ \\mu\\text{m}$，在 $850\\text{ nm}$ 约 $20\\ \\mu\\text{m}$，在 $1000\\text{ nm}$ 超过 $150\\ \\mu\\text{m}$；直接带隙 GaAs（$E_g = 1.42\\text{ eV}$）在 $800\\text{ nm}$ 的 $1/\\alpha$ 仅约 $0.7\\ \\mu\\text{m}$。",
+   "example": "波长 850 nm、辐照度 $10\\text{ mW/cm}^2$ 的光照射 300 K 的硅片，厚度 $d=20\\,\\mu\\text{m}$，前表面反射率 $R=0.30$。取 Green（2008）的 $\\alpha=534\\text{ cm}^{-1}$，忽略背面反射。光子能量 1.46 eV，即 $2.34\\times10^{-19}\\text{ J}$。入射光子通量约 $4.28\\times10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$，入硅后为约 $3.00\\times10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$，故表面产生率 $G(0)=\\alpha\\Phi_{\\text{in}}\\approx1.60\\times10^{19}\\text{ cm}^{-3}\\text{s}^{-1}$。穿透深度 $1/\\alpha=18.7\\,\\mu\\text{m}$。由 $\\alpha d=1.068$ 得单程吸收入硅光功率的约 65.6%，即入射功率的约 45.9%。",
+   "numbers": "Green（2008）的 300 K 本征硅数据给出 400、850、1000 nm 处的穿透深度分别约 0.108、18.7、156 $\\mu\\text{m}$。直接带隙 GaAs 在 800 nm 的代表性穿透深度约 $0.7\\,\\mu\\text{m}$。",
    "history": "1873 年 Willoughby Smith 在硒中发现光电导现象，1905 年爱因斯坦提出光量子假说解释了阈值频率的本质。20 世纪 50 年代，Dash、Newman 以及 Macfarlane 等人精确测量了高纯单晶硅与锗的吸收边，配合 Bardeen、Blatt 和 Hall（1956）的理论，首次确立了声子辅助间接光吸收机制，为光电探测器与太阳电池的厚度设计奠定了定量基础。",
    "applications": "光吸收谱与穿透深度直接决定了 CMOS 图像传感器像素深度、硅与薄膜太阳电池的吸收层厚度，以及红外光学窗口与光纤通信探测器的材料选型。",
    "misconceptions": [
@@ -11094,8 +11294,8 @@ window.DevText.zh = {
     "在全耗尽近似下，PIN 结等效为间距为 $W_i$ 的平行板电容器，$C_j = \\varepsilon_s A / W_i$，接负载电阻 $R_L$ 时的 $RC$ 截止频率为 $f_{RC} = 1/(2\\pi R_L C_j)$。",
     "载流子以饱和速度 $v_{\\text{sat}}$ 横穿 $W_i$ 所需渡越时间 $t_{\\text{tr}} = W_i/v_{\\text{sat}}$，均匀光生脉冲的频响呈 $\\text{sinc}$ 型，半功率点给出 $f_{\\text{tr}} \\approx 0.44/t_{\\text{tr}} = 0.44 v_{\\text{sat}}/W_i$，与 $f_{RC}$ 合成即得总带宽 $f_{3\\text{dB}}$。"
    ],
-   "example": "设计一个 $300\\text{ K}$ 下的硅 PIN 光电二极管：$W_i = 10\\ \\mu\\text{m}$，光敏面积 $A = 1.0 \\times 10^{-4}\\text{ cm}^2$（$100\\ \\mu\\text{m} \\times 100\\ \\mu\\text{m}$），负载电阻 $R_L = 50\\ \\Omega$。输入 $\\lambda = 850\\text{ nm}$、$P_{\\text{opt}} = 1.0\\text{ mW}$ 的光，已知增透膜后 $R = 0.05$，超薄 $p^+$ 层满足 $e^{-\\alpha x_p} \\approx 1$，$\\alpha = 500\\text{ cm}^{-1}$，$\\varepsilon_r = 11.7$，$v_{\\text{sat}} = 1.0 \\times 10^7\\text{ cm/s}$。\n1. 外量子效率：$\\alpha W_i = 500 \\times 10^{-3} = 0.50$，故 $\\eta_{\\text{ext}} = (1 - 0.05)(1 - e^{-0.50}) = 0.95 \\times 0.3935 = 37.4\\%$。\n2. 响应度与光电流：$\\mathcal{R} = 0.374 \\times (0.850 / 1.240) = 0.256\\text{ A/W}$，$I_{\\text{ph}} = 0.256 \\times 1.0 \\times 10^{-3} = 0.256\\text{ mA}$。\n3. 结电容与 $RC$ 带宽：$\\varepsilon_s = 11.7 \\times 8.854 \\times 10^{-14} = 1.036 \\times 10^{-12}\\text{ F/cm}$，$C_j = \\varepsilon_s A / W_i = 0.104\\text{ pF}$，$f_{RC} = 1/(2\\pi \\times 50 \\times 1.036 \\times 10^{-13}) = 30.7\\text{ GHz}$。\n4. 渡越带宽与总带宽：$t_{\\text{tr}} = 10^{-3}/10^7 = 100\\text{ ps}$，$f_{\\text{tr}} = 0.44 / (100\\text{ ps}) = 4.4\\text{ GHz}$；总带宽 $f_{3\\text{dB}} = (4.4^{-2} + 30.7^{-2})^{-1/2} \\approx 4.36\\text{ GHz}$，受限于渡越时间。",
-   "numbers": "硅 PIN 探测器在 $850\\text{ nm}$ 典型响应度 $0.4\\text{--}0.6\\text{ A/W}$，暗电流 $\\text{pA--nA}$；光纤通信 InGaAs/InP PIN 在 $1550\\text{ nm}$ 响应度可达 $0.9\\text{--}1.1\\text{ A/W}$，高速器件带宽可达 $40\\text{--}100\\text{ GHz}$。",
+   "example": "取 300 K 的 Si PIN 光电二极管，耗尽厚度 $W_i=10\\,\\mu\\text{m}$，面积 $A=10^{-4}\\text{ cm}^2$，负载 50 $\\Omega$。850 nm 入射光功率为 1.0 mW，前表面反射率 5%，吸收系数取 Green（2008）的 $534\\text{ cm}^{-1}$。忽略背面反射和非耗尽区收集，假定耗尽区中产生的载流子完全收集。\n1. $\\alpha W_i=0.534$，故 $\\eta_{\\text{ext}}=0.95(1-e^{-0.534})=39.3\\%$。\n2. $\\mathcal{R}=\\eta_{\\text{ext}}(0.850/1.239842)\\approx0.269\\text{ A/W}$，光电流约 0.269 mA。\n3. 取 $\\varepsilon_s=1.036\\times10^{-12}\\text{ F/cm}$，则 $C_j=\\varepsilon_s A/W_i\\approx0.104\\text{ pF}$，$f_{RC}\\approx30.7\\text{ GHz}$。\n4. 取 $v_{\\text{sat}}=10^7\\text{ cm/s}$，渡越时间为 100 ps，$f_{\\text{tr}}=4.4\\text{ GHz}$，合成带宽约 4.36 GHz，由渡越时间主导。",
+   "numbers": "用 300 K 硅在 850 nm 的 $\\alpha=534\\text{ cm}^{-1}$ 时，$1/\\alpha$ 约为 $18.7\\,\\mu\\text{m}$。硅 PIN 在 850 nm 可达约 0.4–0.6 A/W，具体取决于吸收厚度和光损耗。1550 nm 的 InGaAs/InP PIN 常约 0.9–1.1 A/W，高速器件带宽可达几十 GHz。",
    "history": "1950 年代初，日本学者西泽润一（Jun-ichi Nishizawa）率先提出并研制出 PIN 结构二极管；随后在 1950 年代末至 1962 年，Riesz 与 Lucovsky 等人将 PIN 结构应用于高速光探测。随着低损耗光纤的诞生，Si 与 InGaAs PIN 光电二极管成为现代高速光通信接收机的标准核心器件。",
    "applications": "广泛用于数据中心与骨干网光纤接收机、激光测距、光耦隔离器、医疗血氧监测以及精密光功率计量。",
    "misconceptions": [
@@ -11127,7 +11327,7 @@ window.DevText.zh = {
      "explain": "代入 $\\mathcal{R} \\approx \\eta_{\\text{ext}} \\cdot \\lambda(\\mu\\text{m})/1.240 = 0.80 \\times (1.240/1.240) = 0.80\\text{ A/W}$。"
     },
     {
-     "q": "当一个高速 PIN 光电二极管已经处于渡越时间限制区（$f_{\\text{tr}} \\ll f_{RC}$）时，将其 $i$ 层厚度 $W_i$ 减半，总带宽大约会如何变化？",
+     "q": "在减半耗尽厚度 $W_i$ 前后，若 PIN 光电二极管都满足 $f_{\\text{tr}}\\ll f_{RC}$ 且漂移速度不变，3 dB 带宽约变为多少倍？",
      "options": [
       "约增大为原来的 2 倍",
       "约减小为原来的 1/2",
@@ -11276,7 +11476,7 @@ window.DevText.zh = {
    ],
    "quiz": [
     {
-     "q": "在电子注入倍增区的理想单载流子倍增极限（$k = \\alpha_p/\\alpha_n \\to 0$）下，当增益 $M$ 很大时，McIntyre 过剩噪声因子 $F(M)$ 趋近于多少？",
+     "q": "在 McIntyre 局域模型中，对纯电子注入且 $k=\\alpha_p/\\alpha_n=0$ 的倍增区，增益 $M$ 很大时，过剩噪声因子 $F(M)$ 趋近多少？",
      "options": [
       "1",
       "2",
@@ -11284,7 +11484,7 @@ window.DevText.zh = {
       "M²"
      ],
      "answer": 1,
-     "explain": "由 $F(M) = kM + (1-k)(2 - 1/M)$，令 $k = 0$ 并取 $M \\gg 1$，得 $F(M) \\to 2$，这是局域模型下纯单载流子雪崩倍增的理论噪声下限。"
+     "explain": "由 $F(M) = kM + (1-k)(2 - 1/M)$，令 $k = 0$ 并取 $M \\gg 1$，得 $F(M) \\to 2$，这是局域模型下纯单载流子雪崩倍增的理论噪声下限。 若 $k>0$ 固定，极大增益时 $kM$ 项会增长。"
     },
     {
      "q": "SPAD 工作在盖革模式时，必须配合淬灭电路（quenching circuit）的根本原因是什么？",
@@ -11410,7 +11610,7 @@ window.DevText.zh = {
     "记无量纲电压 $u = qV_{mp}/(k_BT)$，可得 $J_{mp} = J_L \\frac{u}{1+u}$，$P_{\\max} = V_{mp} J_{mp}$；代入 $\\text{FF} = V_{mp}J_{mp}/(V_{oc}J_{sc})$ 与 $\\eta = P_{\\max}/P_{\\text{in}}$ 即完成电池性能的定量求解。"
    ],
    "example": "一片理想单晶硅太阳能电池（$n = 1$，忽略 $R_s$ 与 $1/R_{sh}$）在 $T = 300\\text{ K}$（$k_BT/q = 25.85\\text{ mV}$）、AM1.5G 照度（$P_{\\text{in}} = 100\\text{ mW/cm}^2$）下工作，已知 $J_L = 40.0\\text{ mA/cm}^2$，暗饱和电流密度 $J_0 = 1.0 \\times 10^{-13}\\text{ A/cm}^2$，面积 $A = 100\\text{ cm}^2$。\n1. 开路电压：$J_L/J_0 = 4.0 \\times 10^{11}$，$\\ln(4.0 \\times 10^{11}) = 26.715$，故 $V_{oc} = 0.02585 \\times 26.715 = 0.691\\text{ V}$。\n2. 最大功率点：解方程 $u + \\ln(1 + u) = 26.715$，得 $u = 23.515$，故 $V_{mp} = 23.515 \\times 0.02585 = 0.608\\text{ V}$，$J_{mp} = 40.0 \\times (23.515/24.515) = 38.37\\text{ mA/cm}^2$。\n3. 填充因子：$\\text{FF} = (0.608 \\times 38.37)/(0.691 \\times 40.0) = 84.4\\%$。\n4. 输出功率与效率：$P_{\\max}/A = 0.608 \\times 38.37 = 23.33\\text{ mW/cm}^2$（整片 $100\\text{ cm}^2$ 输出 $2.33\\text{ W}$），转换效率 $\\eta = 23.33 / 100 = 23.3\\%$。",
-   "numbers": "量产单晶硅电池（TOPCon/HJT/BC）：$V_{oc} \\approx 0.71\\text{--}0.75\\text{ V}$，$J_{sc} \\approx 40\\text{--}42\\text{ mA/cm}^2$，$\\text{FF} \\approx 82\\text{--}85\\%$，效率 $25\\text{--}27\\%$；单结 SQ 理论极限约 $33.7\\%$（$E_g \\approx 1.34\\text{ eV}$），硅本征极限约 $29.4\\%$。",
+   "numbers": "高性能单结硅电池可达到约 25–27% 的电池级效率，代表性参数为 $V_{oc}\\approx0.71$–0.75 V、$J_{sc}\\approx40$–$42\\text{ mA/cm}^2$、FF 约 82–85%。该区间包括独立确认的研究或认证冠军电池，生产电池和组件效率须分别查实际分布与规格。单结 SQ 极限约 33.7%（带隙 1.34 eV），计入俄歇复合的硅电池理论上限约 29.4%。",
    "history": "1839 年 Edmond Becquerel 首次观察到光生伏特效应；1940 年贝尔实验室的 Russell Ohl 发现了硅 $p$-$n$ 结的光伏现象。1954 年 Daryl Chapin、Calvin Fuller 与 Gerald Pearson 在贝尔实验室研制出首块实用单晶硅太阳能电池（效率约 $6\\%$），1958 年即登上 Vanguard I 卫星；1961 年 Shockley 与 Queisser 确立了单结效率理论极限。",
    "applications": "作为全球主力可再生能源发电技术，广泛部署于地面光伏电站、建筑屋顶分布式发电，以及人造卫星、空间站和深空探测器的空间电源系统。",
    "misconceptions": [
@@ -11442,7 +11642,7 @@ window.DevText.zh = {
      "explain": "升温使 $n_i^2$ 与反向饱和暗电流 $I_0$ 呈指数增大，硅的 $V_{oc}$ 约以 $-2\\text{ mV/K}$ 下降，降幅远超过 $I_{sc}$ 的微小增长，导致总效率下降。"
     },
     {
-     "q": "某太阳能电池实测 $I$-$V$ 曲线中，$V_{oc}$ 与 $I_{sc}$ 基本正常，但最大功率点附近的拐角明显变圆变斜，导致填充因子（FF）显著偏低。最常见的原因是：",
+     "q": "某太阳电池的 $V_{oc}$ 和 $I_{sc}$ 基本正常，但功率拐点变圆、填充因子降低。哪个给定选项与这一变化相符？",
      "options": [
       "电池表面增透膜太厚",
       "寄生串联电阻 $R_s$ 过大（如接触不良或栅线电阻过高）",
@@ -11580,7 +11780,7 @@ window.DevText.zh = {
     "对于芯片内各向同性发射的光子，仅有入射角小于临界角 $\\theta_c = \\arcsin(n_2/n_s)$ 的光线能从单面射出；积分逃逸立体角 $\\Omega = \\int_0^{\\theta_c} 2\\pi\\sin\\theta\\,d\\theta = 2\\pi(1 - \\cos\\theta_c)$，除以全空间 $4\\pi$ 得 $\\eta_{\\text{cone}} = (1 - \\cos\\theta_c)/2$。",
     "结合每个逃逸光子携带能量 $E_{\\text{ph}}$，总输出光功率 $P_{\\text{opt}} = \\eta_{\\text{EQE}} (I/q) E_{\\text{ph}}$，除以输入电功率 $I V_F$ 即得电光效率 $\\eta_{\\text{WPE}} = \\eta_{\\text{EQE}} E_{\\text{ph}}/(q V_F)$。"
    ],
-   "example": "一颗 $300\\text{ K}$ 下工作的蓝光 InGaN LED，有源区有效带隙 $E_g = 2.75\\text{ eV}$，工作电流 $I = 350\\text{ mA}$，正向电压 $V_F = 3.10\\text{ V}$。已知 ABC 参数 $A = 1.0 \\times 10^7\\text{ s}^{-1}$，$B = 2.0 \\times 10^{-11}\\text{ cm}^3/\\text{s}$，$C = 1.0 \\times 10^{-30}\\text{ cm}^6/\\text{s}$，注入效率 $\\eta_{\\text{inj}} = 95\\%$，粗化封装后的提取效率 $\\eta_{\\text{LEE}} = 80\\%$。\n1. 发射波长：$\\lambda \\approx 1.240 / 2.75 = 451\\text{ nm}$（宝蓝色）。\n2. 峰值 IQE：$n_{\\text{peak}} = \\sqrt{A/C} = \\sqrt{10^7 / 10^{-30}} = 3.16 \\times 10^{18}\\text{ cm}^{-3}$；$2\\sqrt{AC} = 6.32 \\times 10^{-12}\\text{ cm}^3/\\text{s}$，故 $\\eta_{\\text{IQE,max}} = 2.0 / (2.0 + 0.632) = 76.0\\%$。\n3. 效率骤降检验：当大电流使 $n = 1.0 \\times 10^{19}\\text{ cm}^{-3}$ 时，$An = 1.0 \\times 10^{26}$、$Bn^2 = 2.0 \\times 10^{27}$、$Cn^3 = 1.0 \\times 10^{27}\\text{ cm}^{-3}\\text{s}^{-1}$，$\\eta_{\\text{IQE}} = 2.0/(0.1+2.0+1.0) = 64.5\\%$，下降逾 $11$ 个百分点。\n4. 峰值处输出功率：$\\eta_{\\text{EQE}} = 0.95 \\times 0.760 \\times 0.80 = 57.8\\%$，$\\eta_{\\text{WPE}} = 0.578 \\times (2.75/3.10) = 51.2\\%$，输入电功率 $1.085\\text{ W}$，输出蓝光功率 $P_{\\text{opt}} = 0.512 \\times 1.085 = 0.556\\text{ W}$。",
+   "example": "一颗 $300\\text{ K}$ 下工作的蓝光 InGaN LED，有源区有效带隙 $E_g = 2.75\\text{ eV}$，工作电流 $I = 350\\text{ mA}$，正向电压 $V_F = 3.10\\text{ V}$。已知 ABC 参数 $A = 1.0 \\times 10^7\\text{ s}^{-1}$，$B = 2.0 \\times 10^{-11}\\text{ cm}^3/\\text{s}$，$C = 1.0 \\times 10^{-30}\\text{ cm}^6/\\text{s}$，注入效率 $\\eta_{\\text{inj}} = 95\\%$，粗化封装后的提取效率 $\\eta_{\\text{LEE}} = 80\\%$。\n1. 发射波长：$\\lambda \\approx 1.240 / 2.75 = 451\\text{ nm}$（宝蓝色）。\n2. 峰值 IQE：$n_{\\text{peak}} = \\sqrt{A/C} = \\sqrt{10^7 / 10^{-30}} = 3.16 \\times 10^{18}\\text{ cm}^{-3}$；$2\\sqrt{AC} = 6.32 \\times 10^{-12}\\text{ cm}^3/\\text{s}$，故 $\\eta_{\\text{IQE,max}} = 2.0 / (2.0 + 0.632) = 76.0\\%$。\n3. 效率骤降检验：当大电流使 $n = 1.0 \\times 10^{19}\\text{ cm}^{-3}$ 时，$An = 1.0 \\times 10^{26}$、$Bn^2 = 2.0 \\times 10^{27}$、$Cn^3 = 1.0 \\times 10^{27}\\text{ cm}^{-3}\\text{s}^{-1}$，$\\eta_{\\text{IQE}} = 2.0/(0.1+2.0+1.0) = 64.5\\%$，下降逾 $11$ 个百分点。\n4. 峰值处输出功率：$\\eta_{\\text{EQE}} = 0.95 \\times 0.760 \\times 0.80 = 57.8\\%$，$\\eta_{\\text{WPE}} = 0.578 \\times (2.75/3.10) = 51.2\\%$，输入电功率 $1.085\\text{ W}$，输出蓝光功率 $P_{\\text{opt}} = 0.512 \\times 1.085 = 0.556\\text{ W}$。 第 4 步假定 350 mA 恰好对应第 2 步的峰值载流子浓度。要从电流确定该浓度，还需给出有效发光体积，并求解 $I=qV_{\\text{active}}(An+Bn^2+Cn^3)/\\eta_{\\text{inj}}$。",
    "numbers": "现代蓝光 InGaN LED 的 WPE 可超 $70\\text{--}80\\%$，白光 LED 发光效能达 $150\\text{--}220\\text{ lm/W}$；开启电压红光约 $1.8\\text{--}2.0\\text{ V}$，蓝/白光约 $2.8\\text{--}3.3\\text{ V}$；未粗化 GaN 平片（$n_s \\approx 2.4$）单面逃逸锥仅约 $4.5\\%$。",
    "history": "1927 年苏联科学家 Oleg Losev 首次系统报道了碳化硅中的电致发光；1962 年 Nick Holonyak Jr. 在通用电气发明了首颗实用可见红光 GaAsP LED。1990 年代初，赤崎勇、天野浩与中村修二攻克 $p$ 型 GaN 掺杂与低温缓冲层生长难题，研制出高亮度蓝光 LED（获 2014 年诺贝尔物理学奖），彻底引爆了固态白光照明革命。",
    "applications": "全面取代白炽灯与荧光灯用于通用照明与车灯，同时是液晶背光、Mini/Micro-LED 自发光显示、光通信指示及紫外消毒的核心光源。",
@@ -11602,15 +11802,15 @@ window.DevText.zh = {
      "explain": "随着载流子浓度 $n$ 升高，$Cn^3$ 随三次方增长，增速超过辐射项 $Bn^2$，使 $\\eta_{\\text{IQE}} = Bn/(A + Bn + Cn^2)$ 在高电流密度下明显回落。"
     },
     {
-     "q": "为什么未做表面粗化或封装的半导体 LED 裸芯片光提取效率极低（常低于 $5\\%$）？",
+     "q": "对于各向同性内发光、平坦且无封装的 LED，为什么单个平面的几何逃逸锥很小？",
      "options": [
       "有源区太薄无法产生足够光子",
-      "半导体折射率远高于空气，绝大多数内部光子在界面处发生全内反射被困在芯片内",
+      "半导体折射率较大，$\\theta_c=\\arcsin(1/n_s)$ 较小，只有小部分发射方向落在该面的逃逸锥内。",
       "空气强烈吸收可见光",
       "正向偏压阻挡了光子离开电极"
      ],
      "answer": 1,
-     "explain": "GaN（$n_s \\approx 2.4$）与 GaAs（$n_s \\approx 3.5$）的高折射率使全内反射临界角极小，绝大部分各向同性发射的光子被全内反射困在芯片内并最终被重吸收。"
+     "explain": "对 $n_s=2.4$，单面几何方向占比 $(1-\\cos\\theta_c)/2\\approx4.5\\%$。器件总提取效率还受其他表面、菲涅耳透射和光子循环影响。"
     },
     {
      "q": "分别使用红光 LED（$\\lambda \\approx 630\\text{ nm}$）和蓝光 LED（$\\lambda \\approx 450\\text{ nm}$），两者正向开启电压的关系通常是：",
@@ -11830,7 +12030,7 @@ window.DevText.zh = {
     {
      "name": "像素积分光生电子数",
      "tex": "N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}",
-     "meaning": "给出曝光时间内单个像素收集到的平均光生电子数；适用于未达满阱饱和（$N_s + N_{\\text{dark}} < N_{\\text{FWC}}$）的恒定单色光照线性区。",
+     "meaning": "给出曝光时间内单个像素收集到的平均光生电子数；适用于未达满阱饱和（$N_s + N_{\\text{dark}} < N_{\\text{FWC}}$）的恒定单色光照线性区。 若使用实测的整像素外部量子效率，即以整个像素面积上的入射光归一化，则式中取 $\\text{FF}=1$。",
      "vars": [
       [
        "N_s",
@@ -11839,7 +12039,7 @@ window.DevText.zh = {
       ],
       [
        "\\text{QE}(\\lambda)",
-       "波长相关的外量子效率",
+       "进入有效收集面积的光子在波长 $\\lambda$ 的电子转换效率",
        "1"
       ],
       [
@@ -11866,12 +12066,12 @@ window.DevText.zh = {
     },
     {
      "name": "浮置扩散节点转换增益与信号电压",
-     "tex": "\\Delta V_{\\text{FD}} = \\frac{q N_s}{C_{\\text{FD}}} = \\text{CG}\\cdot N_s, \\quad \\text{CG} = \\frac{q}{C_{\\text{FD}}}",
-     "meaning": "电荷包完全转移到浮置扩散电容 $C_{\\text{FD}}$ 时产生的电压摆幅；假设完全电荷转移（如 PPD 结构）且忽略结电容随电压变化的非线性。",
+     "tex": "\\Delta V_{\\text{FD}}=-\\frac{qN_s}{C_{\\text{FD}}},\\qquad |\\Delta V_{\\text{FD}}|=\\text{CG}\\cdot N_s,\\quad \\text{CG}=\\frac{q}{C_{\\text{FD}}}",
+     "meaning": "电子转入浮置扩散节点后电压降低，转换增益按幅值给出。假定电荷完全转移且节点电容线性。",
      "vars": [
       [
        "\\Delta V_{\\text{FD}}",
-       "浮置扩散节点的信号电压变化",
+       "浮置扩散节点转移后的电压减去转移前电压",
        "\\text{V}"
       ],
       [
@@ -11949,11 +12149,11 @@ window.DevText.zh = {
    "derivation": [
     "在单色光子通量 $\\Phi_{\\text{ph}}$ 照射下，有效感光面积为 $A_{\\text{pix}}\\cdot\\text{FF}$ 的像素在曝光时间 $t_{\\text{int}}$ 内接收的平均光子数为 $\\Phi_{\\text{ph}} A_{\\text{pix}} \\text{FF}\\, t_{\\text{int}}$，乘以量子效率 $\\text{QE}(\\lambda)$ 即得平均信号电子数 $N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}$。",
     "与此同时，硅耗尽区内的热产生（以 SRH 产生为主，速率正比于 $n_i$）会贡献平均暗电子数 $N_{\\text{dark}} = I_{\\text{dark}} t_{\\text{int}} / q$。由于光子到达与热电子激发均服从独立泊松分布，它们的方差分别等于各自均值：$\\sigma_{\\text{shot}}^2 = N_s$，\\ $\\sigma_{\\text{dark}}^2 = N_{\\text{dark}}$。",
-    "电荷转移至浮置扩散电容 $C_{\\text{FD}}$ 后形成信号电压 $\\Delta V_{\\text{FD}} = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$。减小 $C_{\\text{FD}}$ 可提高转换增益 $\\text{CG}$，从而在后级放大器与 ADC 等效电压噪声 $v_n$ 给定的情况下，压低输入折合读出噪声 $\\sigma_{\\text{read}} = v_n / \\text{CG}$。",
+    "电荷转移至浮置扩散电容 $C_{\\text{FD}}$ 后形成信号电压 $|\\Delta V_{\\text{FD}}| = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$。减小 $C_{\\text{FD}}$ 可提高转换增益 $\\text{CG}$，从而在后级放大器与 ADC 等效电压噪声 $v_n$ 给定的情况下，压低输入折合读出噪声 $\\sigma_{\\text{read}} = v_n / \\text{CG}$。",
     "对 $C_{\\text{FD}}$ 复位时，复位管沟道热噪声会在节点上冻结下均方根值 $\\sigma_{V,\\text{rst}} = \\sqrt{k_B T / C_{\\text{FD}}}$ 的随机电压（折合电子数 $\\sigma_{e,\\text{rst}} = \\sqrt{k_B T C_{\\text{FD}}}/q$）。在 4T-APS 中，相关双采样（CDS）在转移前先采一次 $V_{\\text{rst}}$，转移后再采 $V_{\\text{sig}}$ 并作差，同一份冻结的 $kTC$ 偏置被精确消去，仅剩源随器热/闪烁噪声与 ADC 噪声构成的 $\\sigma_{\\text{read}}$。",
     "将互不相关的各噪声源方差相加得总噪声 $\\sigma_{\\text{tot}} = \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$，即 $\\text{SNR} = N_s / \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$。强光下（$N_s \\gg N_{\\text{dark}} + \\sigma_{\\text{read}}^2$）趋近散粒噪声极限 $\\text{SNR} \\to \\sqrt{N_s}$；而最大不饱和信号 $N_{\\text{FWC}}$ 与噪底 $\\sigma_{\\text{read}}$ 之比即定义了动态范围 $\\text{DR} = 20\\log_{10}(N_{\\text{FWC}} / \\sigma_{\\text{read}})$。"
    ],
-   "example": "某 $300\\ \\text{K}$ 下的背照式（BSI）4T-APS CMOS 像素尺寸为 $2\\ \\mu\\text{m}\\times 2\\ \\mu\\text{m}$（$A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$，微透镜+BSI 有效 $\\text{FF} \\approx 1.0$），在 $\\lambda = 550\\ \\text{nm}$ 处 $\\text{QE} = 0.80$，浮置扩散电容 $C_{\\text{FD}} = 2.0\\ \\text{fF}$，满阱容量 $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$，暗电流 $I_{\\text{dark}} = 1.6\\ \\text{aA}$（对应 $10\\ \\text{e}^-/\\text{s}$），经 CDS 后读出噪声 $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$。设入射光子通量 $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$，曝光时间 $t_{\\text{int}} = 10\\ \\text{ms}$。计算信号电子数、转换增益、FD 电压摆幅、信噪比以及 CDS 带来的动态范围提升：（1）信号电子数 $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$，暗电子数 $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$（可忽略）；（2）转换增益 $\\text{CG} = \\frac{1.602\\times 10^{-19}}{2.0\\times 10^{-15}} \\approx 80.1\\ \\mu\\text{V/e}^-$，信号电压 $\\Delta V_{\\text{FD}} = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$；（3）总噪声 $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$（处于光子散粒噪声极限），信噪比 $\\text{SNR} = 3200 / 56.6 \\approx 56.5$（$35.0\\ \\text{dB}$）；（4）启用 CDS 时的动态范围 $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$；若没有 CDS，仅复位 $kTC$ 噪声就达 $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21}\\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$，动态范围将跌至 $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$，可见 CDS 提升了约 $19\\ \\text{dB}$。",
+   "example": "某 $300\\ \\text{K}$ 下的背照式（BSI）4T-APS CMOS 像素尺寸为 $2\\ \\mu\\text{m}\\times 2\\ \\mu\\text{m}$（$A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$，微透镜+BSI 有效 $\\text{FF} \\approx 1.0$），在 $\\lambda = 550\\ \\text{nm}$ 处 $\\text{QE} = 0.80$，浮置扩散电容 $C_{\\text{FD}} = 2.0\\ \\text{fF}$，满阱容量 $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$，暗电流 $I_{\\text{dark}} = 1.6\\ \\text{aA}$（对应 $10\\ \\text{e}^-/\\text{s}$），经 CDS 后读出噪声 $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$。设入射光子通量 $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$，曝光时间 $t_{\\text{int}} = 10\\ \\text{ms}$。计算信号电子数、转换增益、FD 电压摆幅、信噪比以及 CDS 带来的动态范围提升：（1）信号电子数 $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$，暗电子数 $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$（可忽略）；（2）转换增益 $\\text{CG} = \\frac{1.602\\times 10^{-19}}{2.0\\times 10^{-15}} \\approx 80.1\\ \\mu\\text{V/e}^-$，信号电压 $|\\Delta V_{\\text{FD}}| = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$；（3）总噪声 $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$（处于光子散粒噪声极限），信噪比 $\\text{SNR} = 3200 / 56.6 \\approx 56.5$（$35.0\\ \\text{dB}$）；（4）启用 CDS 时的动态范围 $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$；若没有 CDS，仅复位 $kTC$ 噪声就达 $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21}\\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$，动态范围将跌至 $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$，可见 CDS 提升了约 $19\\ \\text{dB}$。",
    "numbers": "现代手机与相机 BSI CMOS 像素：间距 $0.56\\text{–}6\\ \\mu\\text{m}$，峰值 $\\text{QE} \\sim 70\\%\\text{–}90\\%$，转换增益 $50\\text{–}200\\ \\mu\\text{V/e}^-$，满阱容量 $3{,}000\\text{–}80{,}000\\ \\text{e}^-$，读出噪声 $0.5\\text{–}3\\ \\text{e}^-\\ \\text{rms}$，单帧动态范围 $65\\text{–}85\\ \\text{dB}$；科学级埋沟道 CCD：$\\text{CTE} > 0.999995$，液氮/帕尔贴制冷后暗电流可低至 $< 0.001\\ \\text{e}^-\\cdot\\text{pixel}^{-1}\\cdot\\text{s}^{-1}$。",
    "history": "1969 年，贝尔实验室的 Willard Boyle 和 George Smith 发明了电荷耦合器件（CCD），最初构想是移位寄存器存储器，但很快展现出卓越的光学成像能力，彻底革新了天文观测与数字摄影（二人获 2009 年诺贝尔物理学奖）。1993 年，NASA 喷气推进实验室的 Eric Fossum 团队结合日本 NEC 寺西信一等人（1982 年）发明的钉扎光电二极管，提出了内置电荷转移与相关双采样的 CMOS 有源像素传感器（APS）；依托先进 CMOS 逻辑工艺、片上 ADC 与背照式（BSI）堆栈技术，CMOS 传感器在速度、功耗和成本上全面超越 CCD，成为当今绝对主流。",
    "applications": "CMOS 图像传感器广泛应用于智能手机摄像头、无反/电影摄影机、车载自动驾驶视觉、工业机器视觉及医疗内窥镜；高端科学级 CCD 与 sCMOS 仍广泛服务于天文望远镜、荧光显微与 X 射线探测。",
@@ -12011,7 +12211,7 @@ window.DevText.zh = {
     {
      "name": "单元比与上拉比",
      "tex": "CR = \\frac{(W/L)_{\\text{PD}}}{(W/L)_{\\text{PG}}}, \\quad PR = \\frac{(W/L)_{\\text{PU}}}{(W/L)_{\\text{PG}}}",
-     "meaning": "分别表征读稳定性（需 $CR > 1$）与可写性（需 $PR \\le 1$）的核心尺寸比。在 FinFET 工艺中宽长比离散化为鳍片数比（如 PU:PG:PD = 1:1:2），且需计入沟道载流子迁移率差异。",
+     "meaning": "单元比和上拉比是读写设计的尺寸指标。读写裕度还取决于管的工艺、偏置、阈值及失配。鳍式器件的有效宽度按鳍片数离散。",
      "vars": [
       [
        "CR",
@@ -12033,7 +12233,7 @@ window.DevText.zh = {
     {
      "name": "读操作节点电压抬升（长沟道平方律近似）",
      "tex": "V_{\\text{read}} = (V_{DD} - V_{th})\\left(1 - \\sqrt{\\frac{CR}{1 + CR}}\\right)",
-     "meaning": "给出读初期储存 '0' 的内部节点电压抬升值。前提假设：长沟道平方律模型、PG 处于饱和区且 PD 处于线性区、二者 $V_{th}$ 近似相等并忽略体效应与沟道长度调制；必须满足 $V_{\\text{read}} < V_{th}$ 以避免读破坏。",
+     "meaning": "在长沟道平方律模型中，访问管取饱和区，下拉管取线性区，并假定阈值匹配、体效应和沟道长度调制可忽略。比较 $V_{\\text{read}}$ 与阈值是一项保守检查；读噪声容限由加载后的反相器特性决定。",
      "vars": [
       [
        "V_{\\text{read}}",
@@ -12093,7 +12293,7 @@ window.DevText.zh = {
     "展开整理为关于 $V_{\\text{read}}$ 的一元二次方程：$(1 + CR)V_{\\text{read}}^2 - 2(1 + CR)V_{ov}V_{\\text{read}} + V_{ov}^2 = 0$，即 $V_{\\text{read}}^2 - 2V_{ov}V_{\\text{read}} + \\frac{V_{ov}^2}{1 + CR} = 0$。",
     "取物理上满足 $V_{\\text{read}} < V_{ov}$ 的较小根，即得 $V_{\\text{read}} = V_{ov}\\left(1 - \\sqrt{1 - \\frac{1}{1+CR}}\\right) = (V_{DD}-V_{th})\\left(1 - \\sqrt{\\frac{CR}{1+CR}}\\right)$。"
    ],
-   "example": "设某 6T SRAM 单元在 $T = 300\\text{ K}$ 下工作于 $V_{DD} = 1.0\\text{ V}$，NMOS 阈值电压 $V_{th} = 0.30\\text{ V}$，单元比 $CR = 1.5$。先算过驱动电压 $V_{ov} = 1.0 - 0.30 = 0.70\\text{ V}$。代入公式得 $\\sqrt{CR/(1+CR)} = \\sqrt{1.5/2.5} = \\sqrt{0.6} \\approx 0.7746$，于是读抬升电压 $V_{\\text{read}} = 0.70 \\times (1 - 0.7746) \\approx 0.158\\text{ V}$。由于 $0.158\\text{ V}$ 远低于 $V_{th} = 0.30\\text{ V}$，对面反相器的下拉管保持关断，读操作安全。若设计失误将 $CR$ 减至 $0.5$，则 $\\sqrt{0.5/1.5} \\approx 0.5774$，$V_{\\text{read}} = 0.70 \\times 0.4226 \\approx 0.296\\text{ V} \\approx V_{th}$，读噪声容限几乎归零，极易发生读破坏。",
+   "example": "在简化 6T SRAM 读模型中，取 $V_{DD}=1.0\\text{ V}$、$V_{th}=0.30\\text{ V}$。访问管（PG）取饱和区平方律，下拉管（PD）取线性区电流，使用相等的 NMOS 阈值并忽略体效应。由 $V_{\\text{read}}=(V_{DD}-V_{th})(1-\\sqrt{CR/(1+CR)})$，取 $CR=1.5$ 得 158 mV，取 $CR=0.5$ 得 296 mV。与另一侧下拉管阈值相比只给出简单的保守检查。读稳定性应以读负载下的反相器转折点或蝴蝶曲线的读静态噪声容限评估。",
    "numbers": "读写延迟 0.3–2 ns；先进 FinFET/GAA 节点单比特面积约 0.02–0.05 $\\mu\\text{m}^2$；读静态噪声容限（RSNM）约 120–250 mV（$V_{DD} \\approx 0.7\\text{--}1.0\\text{ V}$）；单单元待机漏电 10 pA–1 nA（300 K）。",
    "history": "1964 年，仙童半导体（Fairchild Semiconductor）的 John Schmidt 设计出早期 64 比特 MOS 静态存储器；1969 年 Intel 推出商用双极型 3101 与 PMOS 1101 SRAM。随着 CMOS 工艺成熟，6T CMOS SRAM 以近乎零静态直流偏置功耗与纳秒级访问速度成为微处理器片上缓存不可替代的基石。",
    "applications": "广泛用于 CPU/GPU 的 L1、L2、L3 片上高速缓存（Cache）、寄存器堆以及 FPGA 查找表和片上缓冲区。受限于每比特 6 个晶体管的较大面积，通常不用于大容量主存。",
@@ -12126,15 +12326,15 @@ window.DevText.zh = {
      "explain": "弱化 PG 能减小读操作对存储节点的扰动（提高 $CR$），但写操作时需要 PG 压倒上拉管 PU 把原 '1' 节点拉低（要求减小 $PR$），二者对 PG 强度的要求正好相反。"
     },
     {
-     "q": "当芯片温度从 300 K 升高到 360 K 时，6T SRAM 的哪一项指标通常会显著恶化？",
+     "q": "若 6T SRAM 的关态电流由亚阈值导电主导，升温时通常预期怎样的变化？",
      "options": [
       "逻辑功能变成易失性（常温下本是非易失的）",
       "需要像 DRAM 一样每 64 ms 刷新一次",
-      "亚阈值漏电流呈指数级增大，同时阈值电压下降使噪声容限收窄",
+      "待机漏电通常增大。读噪声容限随具体单元和工艺角而变。",
       "单元面积因热膨胀翻倍"
      ],
      "answer": 2,
-     "explain": "温度升高会增大热电压 $V_T=k_BT/q$ 并降低 $V_{th}$，使关断态亚阈值漏电流 $I_{\\text{sub}}$ 呈指数增长，并压缩蝴蝶曲线的静态噪声容限。"
+     "explain": "升温通常增大热电压并降低阈值幅值，使关态泄漏增大。需在相应温度提取读负载转移曲线来评估噪声容限。"
     }
    ]
   },
@@ -12151,8 +12351,8 @@ window.DevText.zh = {
    "equations": [
     {
      "name": "电荷共享位线电压摆幅",
-     "tex": "\\Delta V_{\\text{BL}} = \\frac{C_s}{C_s + C_{\\text{BL}}}\\left(V_s - \\frac{V_{DD}}{2}\\right) = \\pm\\frac{V_{DD}}{2}\\frac{C_s}{C_s + C_{\\text{BL}}}",
-     "meaning": "采用 $V_{DD}/2$ 预充方案时，打开字线后位线产生的读出信号幅度。后一等式假设字线已升压（$V_{PP} > V_{DD}+V_{th}$）使存储节点满摆幅充至 $V_{DD}$ 或 $0$，且忽略电荷共享瞬间的漏电与字线耦合噪声。",
+     "tex": "\\Delta V_{\\text{BL}}=\\frac{C_s}{C_s+C_{\\text{BL}}}\\left(V_s-\\frac{V_{DD}}2\\right),\\qquad \\Delta V_{\\text{BL,full}}=\\pm\\frac{V_{DD}}2\\frac{C_s}{C_s+C_{\\text{BL}}}",
+     "meaning": "采用 $V_{DD}/2$ 预充方案时，打开字线后位线产生的读出信号幅度。后一等式假设字线已升压（$V_{PP} > V_{DD}+V_{th}$）使存储节点满摆幅充至 $V_{DD}$ 或 $0$，且忽略电荷共享瞬间的漏电与字线耦合噪声。 带 full 下标的式子只适用于满摆幅存储，电荷泄漏后的读出应代入实际存储电压。",
      "vars": [
       [
        "\\Delta V_{\\text{BL}}",
@@ -12200,8 +12400,8 @@ window.DevText.zh = {
     },
     {
      "name": "反偏结 SRH 热产生漏电流",
-     "tex": "I_{\\text{gen}} = \\frac{q A W_d n_i}{2\\tau_g} \\propto T^{3/2}\\exp\\!\\left(-\\frac{E_g}{2k_B T}\\right)",
-     "meaning": "描述耗尽区热产生导致的反偏 pn 结漏电（耗尽近似与单能级禁带中央复合中心假设）。因指数项含 $E_g/(2k_BT)$，漏电随温度急剧上升，主导高温下的 DRAM 保持时间退化。",
+     "tex": "I_{\\text{gen}}=\\frac{qAW_dn_i}{\\tau_{n0}+\\tau_{p0}}=\\frac{qAW_dn_i}{\\tau_g}",
+     "meaning": "中间能级陷阱主导且自由载流子耗尽时的 SRH 产生漏电。这里 $\\tau_g=\\tau_{n0}+\\tau_{p0}$。若两种俘获寿命均为 $\\tau_0$，分母是 $2\\tau_0$。温升导致 $n_i$ 快速增加，从而缩短保持时间。",
      "vars": [
       [
        "I_{\\text{gen}}",
@@ -12225,7 +12425,7 @@ window.DevText.zh = {
       ],
       [
        "\\tau_g",
-       "有效载流子产生寿命",
+       "电子与空穴俘获寿命之和 $\\tau_{n0}+\\tau_{p0}$",
        "\\text{s}"
       ]
      ]
@@ -12345,27 +12545,47 @@ window.DevText.zh = {
     {
      "name": "Fowler-Nordheim 隧穿电流密度",
      "tex": "J_{\\text{FN}} = A_{\\text{FN}} E_{\\text{ox}}^2 \\exp\\!\\left(-\\frac{B_{\\text{FN}}}{E_{\\text{ox}}}\\right), \\quad B_{\\text{FN}} = \\frac{4\\sqrt{2m_{\\text{ox}}^*}\\,\\Phi_B^{3/2}}{3 q \\hbar}",
-     "meaning": "WKB 近似下的三角形势垒量子隧穿电流公式，适用于高电场下电子隧穿入氧化层导带（$q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$）。对 $\\text{Si}/\\text{SiO}_2$ 界面（$\\Phi_B \\approx 3.1\\text{ eV}$，$m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$），$B_{\\text{FN}} \\approx 240\\text{ MV/cm}$。",
+     "meaning": "WKB 近似下的三角形势垒量子隧穿电流公式，适用于高电场下电子隧穿入氧化层导带（$q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$）。对 $\\text{Si}/\\text{SiO}_2$ 界面（$\\Phi_B \\approx 3.1\\text{ eV}$，$m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$），$B_{\\text{FN}} \\approx 240\\text{ MV/cm}$。 SI 输出电流密度乘 $10^{-4}$ 后为 $\\text{A/cm}^2$。",
      "vars": [
       [
        "J_{\\text{FN}}",
        "FN 隧穿电流密度",
-       "\\text{A/cm}^2"
+       "\\text{A/m}^2"
       ],
       [
        "E_{\\text{ox}}",
        "隧穿氧化层中的电场强度",
-       "\\text{V/cm}"
+       "V/m"
       ],
       [
        "\\Phi_B",
        "Si/SiO2 导带势垒高度（约 3.1 eV）",
-       "\\text{eV}"
+       "J"
       ],
       [
        "m_{\\text{ox}}^*",
        "电子在氧化层中的有效隧穿质量",
        "\\text{kg}"
+      ],
+      [
+       "A_{\\text{FN}}",
+       "与 SI 电场配套的电流前因子",
+       "\\text{A/V}^2"
+      ],
+      [
+       "B_{\\text{FN}}",
+       "SI 特征场，数值除以 100 可用 V/cm 表示",
+       "V/m"
+      ],
+      [
+       "q,\\hbar",
+       "元电荷和约化普朗克常量",
+       "\\text{C},\\ \\text{J}\\cdot\\text{s}"
+      ],
+      [
+       "t_{\\text{tun}}",
+       "隧穿绝缘层厚度",
+       "m"
       ]
      ]
     }
@@ -12490,7 +12710,7 @@ window.DevText.zh = {
     {
      "name": "圆柱 GAA 栅叠层电场比",
      "tex": "\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}}\\,r_{\\text{block}}}{\\varepsilon_{\\text{tun}}\\,r_{\\text{tun}}}",
-     "meaning": "由圆柱对称高斯定律给出（忽略俘获层内净体电荷分布的修正）。因 $r_{\\text{block}} > r_{\\text{tun}}$ 且常采用高-$k$ 阻挡层 $\\varepsilon_{\\text{block}} > \\varepsilon_{\\text{tun}}$，内侧隧穿层电场显著强于外侧阻挡层，有利于抑制擦除时的栅极电子回注。",
+     "meaning": "在未充电的圆柱栅介质中，两取样半径之间没有自由面电荷且忽略体电荷时，径向电位移通量守恒。储存电荷会改变通量与电场比。",
      "vars": [
       [
        "E_{\\text{tun}}, E_{\\text{block}}",
@@ -12518,8 +12738,8 @@ window.DevText.zh = {
     "在隧穿层半径 $r_{\\text{tun}}$ 与阻挡层半径 $r_{\\text{block}}$ 处分别应用该守恒式：$\\varepsilon_{\\text{tun}} r_{\\text{tun}} E_{\\text{tun}} = \\varepsilon_{\\text{block}} r_{\\text{block}} E_{\\text{block}}$。",
     "移项即得径向电场增强比 $\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}} r_{\\text{block}}}{\\varepsilon_{\\text{tun}} r_{\\text{tun}}}$。"
    ],
-   "example": "某 232 层 TLC（$b = 3$）3D NAND 芯片的单孔有效水平晶胞面积 $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$，采用外围下置/混合键合使阵列效率达 $\\eta = 0.75$。（1）面积比特密度：$D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$，一片约 $59\\text{ mm}^2$ 的裸片即可实现 $1\\text{ Tb}$（128 GB）容量。（2）若总阈值窗口 $W_V = 6.0\\text{ V}$，TLC 有 $2^3 = 8$ 态（7 个间隔），平均间距 $\\Delta V_{\\text{step}} = 6.0 / 7 \\approx 0.857\\text{ V}$；若改为 QLC（$b=4$，15 个间隔），间距骤降至 $6.0 / 15 = 0.40\\text{ V}$。（3）在 $r_{\\text{tun}} = 45\\text{ nm}$、$r_{\\text{block}} = 58\\text{ nm}$ 且 $\\varepsilon_{\\text{tun}} = 3.9$（$\\text{SiO}_2$）、$\\varepsilon_{\\text{block}} = 9.0$（$\\text{Al}_2\\text{O}_3$）时，电场比 $E_{\\text{tun}}/E_{\\text{block}} = (9.0 \\times 58)/(3.9 \\times 45) \\approx 2.97$，隧穿侧电场接近阻挡侧的 3 倍。",
-   "numbers": "商用量产层数 128–300+ 层；面积比特密度 10–25+ $\\text{Gb/mm}^2$；沟道孔深宽比 60:1–100:1；单颗 1 Tb（128 GB）裸片面积约 50–70 $\\text{mm}^2$；TLC 寿命约 1000–3000 P/E，QLC 约 300–1000 P/E。",
+   "example": "某 232 层 TLC（$b = 3$）3D NAND 芯片的单孔有效水平晶胞面积 $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$，采用外围下置/混合键合使阵列效率达 $\\eta = 0.75$。（1）面积比特密度：$D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$。按十进制 1 Tb 计算，所需面积约 $57.5\\text{ mm}^2$；若容量取 $1024\\times10^9$ bit，同一密度下需 $58.9\\text{ mm}^2$。（2）若总阈值窗口 $W_V = 6.0\\text{ V}$，TLC 有 $2^3 = 8$ 态（7 个间隔），平均间距 $\\Delta V_{\\text{step}} = 6.0 / 7 \\approx 0.857\\text{ V}$；若改为 QLC（$b=4$，15 个间隔），间距骤降至 $6.0 / 15 = 0.40\\text{ V}$。（3）在 $r_{\\text{tun}} = 45\\text{ nm}$、$r_{\\text{block}} = 58\\text{ nm}$ 且 $\\varepsilon_{\\text{tun}} = 3.9$（$\\text{SiO}_2$）、$\\varepsilon_{\\text{block}} = 9.0$（$\\text{Al}_2\\text{O}_3$）时，电场比 $E_{\\text{tun}}/E_{\\text{block}} = (9.0 \\times 58)/(3.9 \\times 45) \\approx 2.97$，隧穿侧电场接近阻挡侧的 3 倍。",
+   "numbers": "商用量产层数 128–300+ 层；面积比特密度 10–25+ $\\text{Gb/mm}^2$；沟道孔深宽比 60:1–100:1；单颗 1 Tb（128 GB）裸片面积约 50–70 $\\text{mm}^2$；TLC 寿命约 1000–3000 P/E，QLC 约 300–1000 P/E。 232 层 TLC 的本算例取 $A_{\\text{cell}}=0.030\\,\\mu\\text{m}^2$ 与 $\\eta=0.75$，得到 17.4 Gb/mm²。实验采用每层每比特固定密度系数 0.0105，在相同层数和位数下为 7.308 Gb/mm²。",
    "history": "2007 年东芝的田中英明（Hideaki Tanaka）团队首次提出垂直堆叠 BiCS 3D NAND 概念，突破了二维光刻微缩瓶颈；2013 年三星率先量产全球首款 24 层 3D V-NAND。此后各大存储厂商通过多栈串联（String Stacking）与晶圆混合键合，在十余年间将堆叠层数推升逾十倍。",
    "applications": "几乎垄断了消费级与企业级 NVMe SSD、智能手机 UFS 闪存及超大规模云数据中心全闪存阵列，是支撑 AI 训练数据集与现代数字存储的核心物理载体。",
    "misconceptions": [
@@ -12597,12 +12817,12 @@ window.DevText.zh = {
     },
     {
      "name": "MFIS 叠层退极化场",
-     "tex": "E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
-     "meaning": "零栅压保持状态（$V_G = 0$，忽略功函数差与衬底表面势压降）下，由有限串联界面层电容 $C_{\\text{IL}}$ 引起的铁电层内部反向电场。若 $E_{\\text{dep}}$ 接近或超过 $E_c$，极化将迅速退化；提高 $C_{\\text{IL}}$（减薄或高-$k$ 化界面层）可压低 $E_{\\text{dep}}$。",
+     "tex": "|E_{\\text{dep}}| = \\frac{|P|}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
+     "meaning": "零栅压保持状态（$V_G = 0$，忽略功函数差与衬底表面势压降）下，由有限串联界面层电容 $C_{\\text{IL}}$ 引起的铁电层内部反向电场。若 $E_{\\text{dep}}$ 接近或超过 $E_c$，极化将迅速退化；提高 $C_{\\text{IL}}$（减薄或高-$k$ 化界面层）可压低 $E_{\\text{dep}}$。 式中使用幅值，退极化场方向与极化相反。",
      "vars": [
       [
-       "E_{\\text{dep}}",
-       "铁电层内的反向退极化电场",
+       "|E_{\\text{dep}}|",
+       "退极化场的幅值",
        "\\text{V/cm}"
       ],
       [
@@ -12653,9 +12873,9 @@ window.DevText.zh = {
     "代入电位移连续方程：$-\\varepsilon_0 \\varepsilon_{\\text{IL}}\\frac{t_{\\text{FE}}}{t_{\\text{IL}}} E_{\\text{FE}} = \\varepsilon_0 \\varepsilon_{\\text{FE}} E_{\\text{FE}} + P$。",
     "定义反向退极化场 $E_{\\text{dep}} = -E_{\\text{FE}}$ 并结合 $C_{\\text{IL}}/C_{\\text{FE}} = (\\varepsilon_{\\text{IL}} t_{\\text{FE}})/(\\varepsilon_{\\text{FE}} t_{\\text{IL}})$，解得 $E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}(1 + C_{\\text{IL}}/C_{\\text{FE}})}$。"
    ],
-   "example": "设某 HZO FeFET 参数为 $t_{\\text{FE}} = 10\\text{ nm}$，$E_c = 1.0\\text{ MV/cm}$，$\\varepsilon_{\\text{FE}} = 30$，$P_r = 15\\text{ }\\mu\\text{C/cm}^2$，界面层为 $t_{\\text{IL}} = 1.0\\text{ nm}$ 的 $\\text{SiO}_2$（$\\varepsilon_{\\text{IL}} = 3.9$）。（1）理想存储窗口：$MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$（因 $2P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$，确属矫顽场受限区；计入界面电荷俘获后实测窗口通常约 1.0–1.5 V）。（2）电容比：$C_{\\text{FE}} = \\frac{8.854\\times 10^{-14}\\times 30}{10^{-6}} = 2.66\\text{ }\\mu\\text{F/cm}^2$，$C_{\\text{IL}} = \\frac{8.854\\times 10^{-14}\\times 3.9}{10^{-7}} = 3.45\\text{ }\\mu\\text{F/cm}^2$，故 $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$。若极化 $P = 10\\text{ }\\mu\\text{C/cm}^2$ 未被界面电荷屏蔽，退极化场高达 $E_{\\text{dep}} = \\frac{10\\times 10^{-6}}{8.854\\times 10^{-14}\\times 30\\times (1+1.30)} \\approx 1.64\\text{ MV/cm} > E_c$，这定量解释了为何必须严格控制界面层厚度与介电常数以保障保持性能。（3）同样 HZO 用于面积 $A = 0.05\\text{ }\\mu\\text{m}^2 = 5\\times 10^{-10}\\text{ cm}^2$ 的 FeRAM 电容，开关电荷 $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$，已媲美 25 fF DRAM 电容的信号量。",
+   "example": "设某 HZO FeFET 参数为 $t_{\\text{FE}} = 10\\text{ nm}$，$E_c = 1.0\\text{ MV/cm}$，$\\varepsilon_{\\text{FE}} = 30$，$P_r = 15\\text{ }\\mu\\text{C/cm}^2$，界面层为 $t_{\\text{IL}} = 1.0\\text{ nm}$ 的 $\\text{SiO}_2$（$\\varepsilon_{\\text{IL}} = 3.9$）。（1）理想存储窗口：$MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$（因 $2P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$，确属矫顽场受限区；计入界面电荷俘获后实测窗口通常约 1.0–1.5 V）。（2）电容比：$C_{\\text{FE}} = \\frac{8.854\\times 10^{-14}\\times 30}{10^{-6}} = 2.66\\text{ }\\mu\\text{F/cm}^2$，$C_{\\text{IL}} = \\frac{8.854\\times 10^{-14}\\times 3.9}{10^{-7}} = 3.45\\text{ }\\mu\\text{F/cm}^2$，故 $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$。若极化 $P = 10\\text{ }\\mu\\text{C/cm}^2$ 未被界面电荷屏蔽，退极化场高达 $|E_{\\text{dep}}| = \\frac{10\\times 10^{-6}}{8.854\\times 10^{-14}\\times 30\\times (1+1.30)} \\approx 1.64\\text{ MV/cm} > E_c$，这定量解释了为何必须严格控制界面层厚度与介电常数以保障保持性能。（3）同样 HZO 用于面积 $A = 0.05\\text{ }\\mu\\text{m}^2 = 5\\times 10^{-10}\\text{ cm}^2$ 的 FeRAM 电容，开关电荷 $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$。作为对比，25 fF 的 DRAM 电容在 0.60 V 存储摆幅下，电荷共享前的存储电荷变化为 $25\\text{ fF}\\times0.60\\text{ V}=15\\text{ fC}$。",
    "numbers": "HZO 膜厚 5–10 nm；矫顽场 $E_c \\approx 1.0\\text{--}1.5\\text{ MV/cm}$；剩余极化 $P_r \\approx 10\\text{--}25\\text{ }\\mu\\text{C/cm}^2$；写入电压 2.5–4 V、脉宽 10–100 ns；FeFET 存储窗口 0.8–1.5 V、寿命 $10^5\\text{--}10^8$ 次；FeRAM 寿命 $10^{12}\\text{--}10^{15}$ 次。",
-   "history": "贝尔实验室的 Ian Ross 早在 1957 年就申请了铁电场效应晶体管专利，90 年代基于钙钛矿（PZT）的 FeRAM 实现商用，但因铅污染、薄膜过厚与 CMOS 工艺不兼容而难以微缩。2011 年，德国 NaMLab 的 Tim Böscke 团队意外发现标准 CMOS 高-$k$ 栅介质 $\\text{HfO}_2$ 在掺杂并形成正交相（$Pca2_1$）后在 10 nm 尺度具有强铁电性，彻底点燃了现代先进节点嵌入式 FeFET 与 3D FeNAND 的研发浪潮。",
+   "history": "Ian Ross 于 1957 年申请铁电场效应晶体管专利，基于 PZT 的 FeRAM 在 1990 年代进入部分商业应用。2011 年，Böscke 等报道了掺 $\\text{SiO}_2$ 的 $\\text{HfO}_2$ 薄膜铁电性。铪锆氧化物（HZO）是随后发展的材料体系之一。",
    "applications": "适合作为微控制器与边缘 AI 芯片的超低功耗嵌入式非易失存储器（eNVM）、存内计算（CIM）模拟权重单元，以及高可靠工业/汽车级数据记录仪（FeRAM）。",
    "misconceptions": [
     "误区：“铁电存储器（Ferroelectric）里一定含有铁（Fe），而且是靠磁性存储数据的。”纠正：名称中的“铁（Ferro-）”仅源于其电滞回线 $P\\text{--}E$ 在数学形式上类比铁磁体的磁滞回线 $B\\text{--}H$；主流铁电材料（PZT、HZO）不含铁元素，完全依赖电偶极子极化而非磁性。",
@@ -12664,7 +12884,7 @@ window.DevText.zh = {
    ],
    "quiz": [
     {
-     "q": "2011 年发现掺杂二氧化铪（如 HZO）具有铁电性之所以具有里程碑意义，最核心的原因是什么？",
+     "q": "为什么 2011 年 Böscke 等在掺 $\\text{SiO}_2$ 的 $\\text{HfO}_2$ 薄膜中发现的铁电性对铁电存储重要？",
      "options": [
       "它含有大量铁元素，磁屏蔽效果更好",
       "$\\text{HfO}_2$ 本身就是先进 CMOS 产线标准高-$k$ 栅介质，且在 5–10 nm 超薄尺度仍保持强铁电性",
@@ -12870,7 +13090,7 @@ window.DevText.zh = {
     "将 $R_\\mathrm{cell}$ 与 $R_\\mathrm{th}$ 代入上式，得 $R_\\mathrm{cell} R_\\mathrm{th} = \\frac{\\rho_e L^2}{\\kappa A^2}$，从而 $I_\\mathrm{RESET} = \\frac{A}{L}\\sqrt{\\frac{\\kappa(T_m - T_0)}{\\rho_e}} \\propto d^2$。",
     "若改为开放式蘑菇结构，热流向半球空间扩散使扩散热阻仅按 $R_\\mathrm{th} \\approx \\frac{1}{2\\kappa d}$ 标度；若电阻同样受接触扩展主导（$R_\\mathrm{cell} \\approx \\frac{\\rho_e}{2d}$），则 $I_\\mathrm{RESET} = 2d\\sqrt{\\frac{\\kappa(T_m - T_0)}{\\rho_e}} \\propto d$。对比两式可见：缩小特征尺寸 $d$ 并采用低热导率受限热隔离结构，能最有效地压低 PCM 的写电流与功耗。"
    ],
-   "example": "某受限型 GST 相变单元工作在室温 $T_0 = 300\\,\\mathrm{K}$，已知导通态等效电阻 $R_\\mathrm{cell} = 6.0\\,\\mathrm{k}\\Omega$，等效热阻 $R_\\mathrm{th} = 2.5\\times 10^6\\,\\mathrm{K/W}$，熔点 $T_m = 900\\,\\mathrm{K}$。求稳态近似下的 RESET 电流、写电压及脉宽 $t_\\mathrm{pulse} = 30\\,\\mathrm{ns}$ 时的单比特写能耗；并对比估算某 $\\mathrm{HfO_2}$ RRAM（$g_0 = 0.25\\,\\mathrm{nm}$）将间隙从 $0.20\\,\\mathrm{nm}$ 拉开到 $1.35\\,\\mathrm{nm}$ 时的阻值比。\\n解：(1) 所需温升 $\\Delta T_m = 900 - 300 = 600\\,\\mathrm{K}$，稳态发热功率 $P_\\mathrm{RESET} = \\frac{\\Delta T_m}{R_\\mathrm{th}} = \\frac{600}{2.5\\times 10^6} = 2.4\\times 10^{-4}\\,\\mathrm{W} = 0.24\\,\\mathrm{mW}$；(2) RESET 电流 $I_\\mathrm{RESET} = \\sqrt{\\frac{P_\\mathrm{RESET}}{R_\\mathrm{cell}}} = \\sqrt{\\frac{2.4\\times 10^{-4}}{6.0\\times 10^3}} = \\sqrt{4.0\\times 10^{-8}} = 2.0\\times 10^{-4}\\,\\mathrm{A} = 200\\,\\mu\\mathrm{A}$；(3) 对应写电压 $V_\\mathrm{RESET} = I_\\mathrm{RESET} R_\\mathrm{cell} = 200\\,\\mu\\mathrm{A} \\times 6.0\\,\\mathrm{k}\\Omega = 1.20\\,\\mathrm{V}$，单比特写能耗 $E_\\mathrm{RESET} = P_\\mathrm{RESET} t_\\mathrm{pulse} = 2.4\\times 10^{-4} \\times 30\\times 10^{-9} = 7.2\\times 10^{-12}\\,\\mathrm{J} = 7.2\\,\\mathrm{pJ}$；(4) 对 RRAM 而言，相同小读出电压下高低阻值比 $R_\\mathrm{HRS}/R_\\mathrm{LRS} = \\exp\\left(\\frac{1.35 - 0.20}{0.25}\\right) = \\exp(4.6) \\approx 99.5 \\approx 100$，仅 $1.15\\,\\mathrm{nm}$ 的原子级间隙变化即可提供两个数量级的开关窗口。",
+   "example": "某受限型 GST 相变单元工作在室温 $T_0 = 300\\,\\mathrm{K}$，已知导通态等效电阻 $R_\\mathrm{cell} = 6.0\\,\\mathrm{k}\\Omega$，等效热阻 $R_\\mathrm{th} = 2.5\\times 10^6\\,\\mathrm{K/W}$，熔点 $T_m = 900\\,\\mathrm{K}$。求稳态近似下的 RESET 电流、写电压及脉宽 $t_\\mathrm{pulse} = 30\\,\\mathrm{ns}$ 时的单比特写能耗；并对比估算某 $\\mathrm{HfO_2}$ RRAM（$g_0 = 0.25\\,\\mathrm{nm}$）将间隙从 $0.20\\,\\mathrm{nm}$ 拉开到 $1.35\\,\\mathrm{nm}$ 时的阻值比。\\n解：(1) 所需温升 $\\Delta T_m = 900 - 300 = 600\\,\\mathrm{K}$，稳态发热功率 $P_\\mathrm{RESET} = \\frac{\\Delta T_m}{R_\\mathrm{th}} = \\frac{600}{2.5\\times 10^6} = 2.4\\times 10^{-4}\\,\\mathrm{W} = 0.24\\,\\mathrm{mW}$；(2) RESET 电流 $I_\\mathrm{RESET} = \\sqrt{\\frac{P_\\mathrm{RESET}}{R_\\mathrm{cell}}} = \\sqrt{\\frac{2.4\\times 10^{-4}}{6.0\\times 10^3}} = \\sqrt{4.0\\times 10^{-8}} = 2.0\\times 10^{-4}\\,\\mathrm{A} = 200\\,\\mu\\mathrm{A}$；(3) 对应写电压 $V_\\mathrm{RESET} = I_\\mathrm{RESET} R_\\mathrm{cell} = 200\\,\\mu\\mathrm{A} \\times 6.0\\,\\mathrm{k}\\Omega = 1.20\\,\\mathrm{V}$，单比特写能耗 $E_\\mathrm{RESET} = P_\\mathrm{RESET} t_\\mathrm{pulse} = 2.4\\times 10^{-4} \\times 30\\times 10^{-9} = 7.2\\times 10^{-12}\\,\\mathrm{J} = 7.2\\,\\mathrm{pJ}$；(4) 对 RRAM 而言，相同小读出电压下高低阻值比 $R_\\mathrm{HRS}/R_\\mathrm{LRS} = \\exp\\left(\\frac{1.35 - 0.20}{0.25}\\right) = \\exp(4.6) \\approx 99.5 \\approx 100$，仅 $1.15\\,\\mathrm{nm}$ 的原子级间隙变化即可提供两个数量级的开关窗口。 200 $\\mu\\text{A}$ 是稳态熔化阈值估计，7.2 pJ 是以该功率加热 30 ns 的输入能量。若要接近稳态，脉宽须远大于 $R_{\\mathrm{th}}C_{\\mathrm{th}}$。有限脉冲的实际熔化电流还需瞬态热容和加热模型。",
    "numbers": "RRAM：操作电压 $1\\text{--}3\\,\\mathrm{V}$，开关速度 $10\\text{--}100\\,\\mathrm{ns}$，典型阻值 $R_\\mathrm{LRS} \\sim 1\\text{--}10\\,\\mathrm{k}\\Omega$、$R_\\mathrm{HRS}/R_\\mathrm{LRS} \\sim 10\\text{--}10^3$，写能耗 $0.1\\text{--}10\\,\\mathrm{pJ}$，擦写寿命 $10^6\\text{--}10^{10}$ 次。PCM：GST 晶化温度 $T_x \\approx 150\\text{--}170^\\circ\\mathrm{C}$、熔点 $T_m \\approx 600^\\circ\\mathrm{C}$，RESET 脉宽 $10\\text{--}50\\,\\mathrm{ns}$、SET $50\\text{--}200\\,\\mathrm{ns}$，$I_\\mathrm{RESET} \\sim 50\\text{--}300\\,\\mu\\mathrm{A}$，写能耗 $5\\text{--}50\\,\\mathrm{pJ}$，开关比 $10^2\\text{--}10^4$，擦写寿命 $10^8\\text{--}10^9$ 次。",
    "history": "1968 年，Stanford Ovshinsky 首次系统报道了硫系非晶玻璃中的可逆电致阈值开关与相变存储效应，随后 Gordon Moore 等人在 1970 年演示了 256 比特 PCM 原型；1987—1991 年间山田昇（Noboru Yamada）团队在光盘研究中发现快速晶化的 $\\mathrm{Ge_2Sb_2Te_5}$ 合金，推动 PCM 在 2000 年前后重回主流并催生了 3D XPoint 等存储级内存。氧化物阻变现象最早在 1962 年由 Hickmott 观察到，2000 年后随 $\\mathrm{NiO}$、$\\mathrm{HfO_2}$ 等 CMOS 兼容体系取得突破（如 Beck 2000、Baek 2004），并于 2008 年惠普实验室 Strukov 等人将 $\\mathrm{TiO_2}$ 阻变器与蔡少棠（Leon Chua）1971 年提出的忆阻器（memristor）联系起来，引发了存内计算与类脑计算浪潮。",
    "applications": "RRAM 广泛用于先进逻辑工艺的嵌入式非易失存储（取代高掩膜成本的嵌入式 eFlash）以及模拟权重阵列驱动的存内计算（CIM）与神经形态加速芯片；PCM 则面向存储级内存（SCM，介于 DRAM 与 NAND Flash 之间）、汽车与工业级高可靠嵌入式存储以及高精度模拟矩阵乘加单元。",
@@ -13083,7 +13303,7 @@ window.DevText.zh = {
     "当流过 MTJ 的电流为 $I$ 时，每秒有 $I/e$ 个电子入射，每个电子平均把 $\\eta (\\hbar/2)\\sin\\theta$ 的横向自旋角动量转移给自由层，产生把倾角推大的反阻尼角速率：$\\left(\\frac{d\\theta}{dt}\\right)_\\mathrm{STT} = +\\frac{\\eta \\hbar I}{2 e L}\\sin\\theta \\approx +\\gamma\\frac{\\eta \\hbar I}{2 e M_s V}\\theta$。",
     "当反阻尼速率刚好抵消吉尔伯特阻尼速率时发生失稳翻转，令两者相等消去 $\\gamma$，即得零温临界电流 $I_{c0} = \\frac{2 e}{\\hbar}\\frac{\\alpha}{\\eta}\\mu_0 M_s H_{k,\\mathrm{eff}} V = \\frac{4 e}{\\hbar}\\frac{\\alpha}{\\eta} E_b$，直接揭示了保持力（$\\Delta = E_b / k_B T$）与写电流之间的基本权衡。"
    ],
-   "example": "某垂直 $\\mathrm{CoFeB/MgO/CoFeB}$ STT-MRAM 单元工作在 $T = 300\\,\\mathrm{K}$（$k_B T = 4.142\\times 10^{-21}\\,\\mathrm{J}$），圆形结直径 $d = 30\\,\\mathrm{nm}$，平行态电阻面积积 $RA_\\mathrm{P} = 5.0\\,\\Omega\\cdot\\mu\\mathrm{m}^2$，$\\mathrm{TMR} = 150\\%$，热稳定因子 $\\Delta = 60$，吉尔伯特阻尼 $\\alpha = 0.01$，自旋转移效率 $\\eta = 0.5$。求 $R_\\mathrm{P}$、$R_\\mathrm{AP}$、零温临界写电流 $I_{c0}$ 及 $10$ 年单比特热翻转概率（取 $\\tau_0 = 1\\,\\mathrm{ns}$）。\\n解：(1) 结面积 $A = \\pi (d/2)^2 = \\pi (15\\,\\mathrm{nm})^2 = 706.9\\,\\mathrm{nm}^2 = 7.069\\times 10^{-4}\\,\\mu\\mathrm{m}^2$；平行态电阻 $R_\\mathrm{P} = \\frac{RA_\\mathrm{P}}{A} = \\frac{5.0}{7.069\\times 10^{-4}} \\approx 7.07\\,\\mathrm{k}\\Omega$；反平行态电阻 $R_\\mathrm{AP} = R_\\mathrm{P}(1 + \\mathrm{TMR}) = 7.07\\times 2.50 \\approx 17.7\\,\\mathrm{k}\\Omega$。(2) 磁各向异性能垒 $E_b = \\Delta k_B T = 60 \\times 4.142\\times 10^{-21} = 2.485\\times 10^{-19}\\,\\mathrm{J}$（约 $1.55\\,\\mathrm{eV}$）。(3) 临界翻转电流 $I_{c0} = \\frac{4 e}{\\hbar}\\frac{\\alpha}{\\eta} E_b = \\frac{4 \\times 1.602\\times 10^{-19}}{1.055\\times 10^{-34}} \\times \\frac{0.01}{0.5} \\times 2.485\\times 10^{-19} \\approx 30.2\\,\\mu\\mathrm{A}$，在 $R_\\mathrm{AP}$ 端压降约 $0.53\\,\\mathrm{V}$，远低于 $\\mathrm{MgO}$ 约 $1.0\\text{--}1.2\\,\\mathrm{V}$ 的击穿电压。(4) 平均保持时间 $\\tau = 10^{-9} \\times e^{60} \\approx 1.14\\times 10^{17}\\,\\mathrm{s}$，$10$ 年（$t = 3.15\\times 10^8\\,\\mathrm{s}$）内单比特热翻转概率 $P_\\mathrm{bit} \\approx t/\\tau \\approx 2.8\\times 10^{-9}$。",
+   "example": "某垂直 $\\mathrm{CoFeB/MgO/CoFeB}$ STT-MRAM 单元工作在 $T = 300\\,\\mathrm{K}$（$k_B T = 4.142\\times 10^{-21}\\,\\mathrm{J}$），圆形结直径 $d = 30\\,\\mathrm{nm}$，平行态电阻面积积 $RA_\\mathrm{P} = 5.0\\,\\Omega\\cdot\\mu\\mathrm{m}^2$，$\\mathrm{TMR} = 150\\%$，热稳定因子 $\\Delta = 60$，吉尔伯特阻尼 $\\alpha = 0.01$，自旋转移效率 $\\eta = 0.5$。求 $R_\\mathrm{P}$、$R_\\mathrm{AP}$、零温临界写电流 $I_{c0}$ 及 $10$ 年单比特热翻转概率（取 $\\tau_0 = 1\\,\\mathrm{ns}$）。\\n解：(1) 结面积 $A = \\pi (d/2)^2 = \\pi (15\\,\\mathrm{nm})^2 = 706.9\\,\\mathrm{nm}^2 = 7.069\\times 10^{-4}\\,\\mu\\mathrm{m}^2$；平行态电阻 $R_\\mathrm{P} = \\frac{RA_\\mathrm{P}}{A} = \\frac{5.0}{7.069\\times 10^{-4}} \\approx 7.07\\,\\mathrm{k}\\Omega$；反平行态电阻 $R_\\mathrm{AP} = R_\\mathrm{P}(1 + \\mathrm{TMR}) = 7.07\\times 2.50 \\approx 17.7\\,\\mathrm{k}\\Omega$。(2) 磁各向异性能垒 $E_b = \\Delta k_B T = 60 \\times 4.142\\times 10^{-21} = 2.485\\times 10^{-19}\\,\\mathrm{J}$（约 $1.55\\,\\mathrm{eV}$）。(3) 临界翻转电流 $I_{c0} = \\frac{4 e}{\\hbar}\\frac{\\alpha}{\\eta} E_b = \\frac{4 \\times 1.602\\times 10^{-19}}{1.055\\times 10^{-34}} \\times \\frac{0.01}{0.5} \\times 2.485\\times 10^{-19} \\approx 30.2\\,\\mu\\mathrm{A}$，在 $R_\\mathrm{AP}$ 端压降约 $0.53\\,\\mathrm{V}$。(4) 平均保持时间 $\\tau = 10^{-9} \\times e^{60} \\approx 1.14\\times 10^{17}\\,\\mathrm{s}$，$10$ 年（$t = 3.15\\times 10^8\\,\\mathrm{s}$）内单比特热翻转概率 $P_\\mathrm{bit} \\approx t/\\tau \\approx 2.8\\times 10^{-9}$。 0.53 V 是在理想宏自旋模型的零温临界电流 $I_{c0}$ 下估算的压降。评估实际写入需给定脉宽、允许写入误码率及 MgO 势垒的偏压和可靠性限值。",
    "numbers": "商业垂直 STT-MRAM：结直径 $20\\text{--}60\\,\\mathrm{nm}$，$\\mathrm{MgO}$ 势垒厚度 $0.8\\text{--}1.2\\,\\mathrm{nm}$，$RA_\\mathrm{P} \\approx 5\\text{--}15\\,\\Omega\\cdot\\mu\\mathrm{m}^2$，室温 $\\mathrm{TMR} \\approx 120\\%\\text{--}250\\%$，写脉宽 $5\\text{--}50\\,\\mathrm{ns}$，写电流 $30\\text{--}150\\,\\mu\\mathrm{A}$，写能耗 $0.1\\text{--}2\\,\\mathrm{pJ}$，擦写寿命 $10^{12}\\text{--}10^{15}$ 次（SOT-MRAM 可达 $>10^{15}$ 次、亚纳秒写入）。",
    "history": "1975 年，Michel Jullière 在 $4.2\\,\\mathrm{K}$ 低温下于 $\\mathrm{Fe/Ge/Co}$ 结中首次观测到隧穿磁阻效应；1995 年，宫崎照宣（Terunobu Miyazaki）与 Jagadeesh Moodera 两个团队分别利用非晶 $\\mathrm{Al_2O_3}$ 势垒实现了室温显著 TMR，拉开了现代 MRAM 研发序幕。2004 年，汤浅新治（Shinji Yuasa）与 Stuart Parkin 团队分别在晶体 $\\mathrm{MgO}(001)$ 磁隧道结中实现超过 $180\\%$ 的室温巨 TMR，结合 John Slonczewski 与 Luc Berger（1996）预言的自旋转移矩以及池田伸二（Shinji Ikeda，2010）实现的垂直 $\\mathrm{CoFeB/MgO}$ 磁隧道结，最终推动嵌入式 STT-MRAM 走向大规模量产。",
    "applications": "STT-MRAM 已在 28 nm、22 nm 及更先进逻辑节点量产，广泛用于微控制器与物联网芯片的嵌入式非易失存储、航空航天抗辐射存储以及高耐久末级缓存（LLC）；SOT-MRAM 则是面向高速缓存与边缘 AI 芯片的下一代候选技术。",
@@ -13197,8 +13417,8 @@ window.DevText.zh = {
       ],
       [
        "\\phi_i",
-       "电子碰撞电离阈值能量（硅中约 $1.3\\text{ eV}$）",
-       "\\text{eV}"
+       "电子碰撞电离阈值，Si 中约 1.3 eV，即 $2.08\\times10^{-19}\\text{ J}$",
+       "J"
       ],
       [
        "q",
@@ -13214,6 +13434,11 @@ window.DevText.zh = {
        "C_1",
        "与器件几何及电离系数相关的前因子",
        "1"
+      ],
+      [
+       "E_m",
+       "峰值电场，配合以 cm 表示的自由程",
+       "V/cm"
       ]
      ]
     },
@@ -13315,33 +13540,23 @@ window.DevText.zh = {
    "equations": [
     {
      "name": "陷阱电荷引起的阈值电压漂移",
-     "tex": "|\\Delta V_{th}| = \\frac{q (\\Delta N_{it} + \\Delta N_{ot})}{C_{\\text{ox}}}",
-     "meaning": "电荷片层近似（假设陷阱电荷均紧邻 $\\text{Si/SiO}_2$ 界面）下阈值电压漂移与界面态、氧化层陷阱密度的关系；对深埋在介质中的体陷阱需按质心位置加权。",
+     "tex": "|\\Delta V_{th}|=\\frac{|\\Delta Q_{\\text{it}}+\\Delta Q_{\\text{ot,eff}}|}{C_{\\text{ox}}}",
+     "meaning": "先按陷阱占据变化计算界面及氧化层的有符号面电荷，再将氧化层电荷按其深度折算为等效界面电荷，并对总和取幅值。",
      "vars": [
       [
-       "\\Delta V_{th}",
-       "阈值电压漂移量",
-       "\\text{V}"
+       "|\\Delta V_{th}|",
+       "阈值电压变化幅值",
+       "V"
       ],
       [
-       "\\Delta N_{it}",
-       "新增界面态面密度",
-       "\\text{cm}^{-2}"
-      ],
-      [
-       "\\Delta N_{ot}",
-       "新增氧化层有效陷阱电荷面密度",
-       "\\text{cm}^{-2}"
+       "\\Delta Q_{\\text{it}},\\Delta Q_{\\text{ot,eff}}",
+       "有符号界面陷阱面电荷变化和深度加权的氧化层等效面电荷变化",
+       "\\text{C/cm}^2"
       ],
       [
        "C_{\\text{ox}}",
-       "单位面积栅氧化层电容（$\\varepsilon_{\\text{ox}}\\varepsilon_0 / \\text{EOT}$）",
+       "单位面积氧化层电容",
        "\\text{F/cm}^2"
-      ],
-      [
-       "q",
-       "元电荷",
-       "\\text{C}"
       ]
      ]
     },
@@ -13423,7 +13638,7 @@ window.DevText.zh = {
     "把 $N_H(0,t) \\propto 1/N_{it}$ 代入上式，立即推出 $N_{it}^3 \\propto \\sqrt{D_{\\text{H}_2} t}$，即 $N_{it}(t) \\propto (D_{\\text{H}_2} t)^{1/6}$，这与现代测量中常观测到的 $n \\approx 1/6$ 高度吻合。",
     "令 $|\\Delta V_{th}(\\tau)| = \\Delta V_{th,\\text{crit}}$ 反解器件寿命 $\\tau$，可得 $\\tau \\propto E_{\\text{ox}}^{-\\gamma/n} \\exp[E_a/(n k_B T)]$；由此可见寿命的有效激活能 $E_{a,\\tau} = E_a/n$（约 $0.6\\text{–}1.0\\text{ eV}$），比固定时间测得的表观激活能 $E_a$ 大 $1/n$ 倍。"
    ],
-   "example": "某 PMOS 器件等效氧化层厚度 $\\text{EOT} = 1.5\\text{ nm}$（$\\varepsilon_{\\text{ox}} = 3.9$），在 $T_1 = 125\\,^\\circ\\text{C}$（$398\\text{ K}$）、$E_{\\text{ox}} = 6.0\\text{ MV/cm}$ 的直流 NBTI 应力下，经 $t_1 = 1000\\text{ s}$ 后测得 $|\\Delta V_{th}| = 18\\text{ mV}$。已知幂律指数 $n = 1/6$，表观激活能 $E_a = 0.12\\text{ eV}$。求对应等效陷阱密度，并推算 $10$ 年（$3.15\\times 10^8\\text{ s}$）在 $125\\,^\\circ\\text{C}$ 与 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）下的漂移量。\\n第一步，计算栅氧电容：$C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$。\\n第二步，计算 $1000\\text{ s}$ 对应的有效陷阱电荷密度：$\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$。\\n第三步，按 $t^{1/6}$ 外推至 $10$ 年：时间比为 $3.15\\times 10^8 / 1000 = 3.15\\times 10^5$，$(3.15\\times 10^5)^{1/6} \\approx 8.25$，故 $125\\,^\\circ\\text{C}$ 直流 $10$ 年漂移为 $18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$（已远超典型 $50\\text{ mV}$ 寿命上限）。\\n第四步，计算降温至 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）的阿伦尼乌斯因子：$\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398} - \\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$，故 $85\\,^\\circ\\text{C}$ 直流 $10$ 年漂移降至约 $100\\text{ mV}$（若计入实际电路交流恢复与更低工作电压，可进一步降至允许范围内）。",
+   "example": "某 PMOS 器件等效氧化层厚度 $\\text{EOT} = 1.5\\text{ nm}$（$\\varepsilon_{\\text{ox}} = 3.9$），在 $T_1 = 125\\,^\\circ\\text{C}$（$398\\text{ K}$）、$E_{\\text{ox}} = 6.0\\text{ MV/cm}$ 的直流 NBTI 应力下，经 $t_1 = 1000\\text{ s}$ 后测得 $|\\Delta V_{th}| = 18\\text{ mV}$。已知幂律指数 $n = 1/6$，表观激活能 $E_a = 0.12\\text{ eV}$。求对应等效陷阱密度，并推算 $10$ 年（$3.15\\times 10^8\\text{ s}$）在 $125\\,^\\circ\\text{C}$ 与 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）下的漂移量。\\n第一步，计算栅氧电容：$C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$。\\n第二步，计算 $1000\\text{ s}$ 对应的有效陷阱电荷密度：$\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$。\\n第三步，按 $t^{1/6}$ 外推至 $10$ 年：时间比为 $3.15\\times 10^8 / 1000 = 3.15\\times 10^5$，$(3.15\\times 10^5)^{1/6} \\approx 8.25$，故 $125\\,^\\circ\\text{C}$ 直流 $10$ 年漂移为 $18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$（已远超典型 $50\\text{ mV}$ 寿命上限）。\\n第四步，计算降温至 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）的阿伦尼乌斯因子：$\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398} - \\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$，故 $85\\,^\\circ\\text{C}$ 直流 $10$ 年漂移降至约 $100\\text{ mV}$。这是给定直流应力和模型的外推；交流漂移需要另给出应力波形及恢复参数。",
    "numbers": "典型表观激活能 $E_a \\approx 0.1\\text{–}0.2\\text{ eV}$（对应寿命激活能 $0.6\\text{–}1.0\\text{ eV}$）；时间幂律指数 $n \\approx 0.16\\text{–}0.20$；10 年寿命判据常取 $|\\Delta V_{th}| = 30\\text{–}50\\text{ mV}$；撤压后毫秒至秒级即可恢复 $20\\%\\text{–}50\\%$。",
    "history": "早在 1966–1967 年，Y. Miura 与 B. E. Deal 等人就报道了负栅压高温下 MOS 电容平带电压漂移的现象；1977 年 K. O. Jeppson 与 C. M. Svensson 提出了经典的反应-扩散模型。2000 年代栅氧化层减薄至 $2\\text{ nm}$ 以下且引入氮化硅（SiON）后，NBTI 取代 HCI 成为 CMOS 最严峻的可靠性障碍，而 45 nm 及以下高-$\\kappa$ 金属栅的普及又让 PBTI 同步成为核心课题。",
    "applications": "芯片设计流程通过老化仿真（如 Reliability SPICE）预留 BTI 时序保护带（Guardband），SRAM 单元与模拟差分对尤为敏感；工艺上通过优化栅氧氮分布、采用氘（D）替代氢钝化以及高-$\\kappa$ 退火工艺来抑制 BTI。",
@@ -13568,8 +13783,8 @@ window.DevText.zh = {
     "对于面积分别为 $A_1$ 和 $A_2$ 的两个器件，在相同时间 $t$ 下存活概率满足 $1 - F_2(t) = [1 - F_1(t)]^{A_2/A_1}$，即 $(t/\\eta_2)^\\beta = (A_2/A_1)(t/\\eta_1)^\\beta$。",
     "解出 $\\eta_2 = \\eta_1 (A_1/A_2)^{1/\\beta}$，再代入 $F(t)$ 反函数即得完整的面积与分位数缩放律 $t_{\\text{BD}}(A_2, F) = \\eta_1 (A_1/A_2)^{1/\\beta} [-\\ln(1-F)]^{1/\\beta}$。"
    ],
-   "example": "某可靠性工程师对面积 $A_1 = 10^{-5}\\text{ cm}^2$、厚度 $t_{\\text{ox}} = 2.5\\text{ nm}$ 的 $\\text{SiO}_2$ 电容在加速应力 $V_1 = 3.0\\text{ V}$（$E_1 = 12\\text{ MV/cm}$）下做 TDDB 测试，测得特征寿命 $\\eta_1 = 200\\text{ s}$、威布尔斜率 $\\beta = 2.0$。采用热化学 $E$ 模型（$\\gamma = 4.0\\text{ cm/MV}$），求总栅面积 $A_2 = 0.1\\text{ cm}^2$ 的整颗芯片在工作电压 $V_2 = 1.5\\text{ V}$（$E_2 = 6.0\\text{ MV/cm}$）、目标失效率 $F = 100\\text{ ppm} = 10^{-4}$ 下的寿命。\\n第一步，由加速电场外推至工作电场（面积仍为 $A_1$）：$\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$。\\n第二步，按面积比 $A_2/A_1 = 0.1 / 10^{-5} = 10^4$ 缩放到芯片级特征寿命：$\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$。\\n第三步，缩放到 $F = 10^{-4}$（$-\\ln(1 - 10^{-4}) \\approx 10^{-4}$）：$t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$。\\n第四步，换算为年（$1\\text{ 年} \\approx 3.154\\times 10^7\\text{ s}$）：$t_{0.01\\%} = 5.30\\times 10^8 / (3.154\\times 10^7) \\approx 16.8\\text{ 年}$，满足 $10$ 年可靠性要求。",
-   "numbers": "热生长 $\\text{SiO}_2$ 瞬时击穿场强 $E_{\\text{BD}} \\approx 10\\text{–}15\\text{ MV/cm}$，长期工作场强一般限制在 $\\le 5\\text{–}6\\text{ MV/cm}$；超薄氧威布尔斜率 $\\beta \\approx 1.0\\text{–}2.0$，厚氧 $\\beta > 3$；激活能 $E_a \\approx 0.6\\text{–}0.9\\text{ eV}$；工业标准常要求 10 年、全芯片面积下失效率 $< 100\\text{ ppm}$。",
+   "example": "某可靠性工程师对面积 $A_1 = 10^{-5}\\text{ cm}^2$、厚度 $t_{\\text{ox}} = 2.5\\text{ nm}$ 的 $\\text{SiO}_2$ 电容在加速应力 $V_1 = 3.0\\text{ V}$（$E_1 = 12\\text{ MV/cm}$）下做 TDDB 测试，测得特征寿命 $\\eta_1 = 200\\text{ s}$、威布尔斜率 $\\beta = 2.0$。采用热化学 $E$ 模型（$\\gamma = 4.0\\text{ cm/MV}$），求总栅面积 $A_2 = 0.1\\text{ cm}^2$ 的整颗芯片在工作电压 $V_2 = 1.5\\text{ V}$（$E_2 = 6.0\\text{ MV/cm}$）、目标失效率 $F = 100\\text{ ppm} = 10^{-4}$ 下的寿命。\\n第一步，由加速电场外推至工作电场（面积仍为 $A_1$）：$\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$。\\n第二步，按面积比 $A_2/A_1 = 0.1 / 10^{-5} = 10^4$ 缩放到芯片级特征寿命：$\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$。\\n第三步，缩放到 $F = 10^{-4}$（$-\\ln(1 - 10^{-4}) \\approx 10^{-4}$）：$t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$。\\n第四步，换算为年（$1\\text{ 年} \\approx 3.154\\times 10^7\\text{ s}$）：$t_{0.01\\%} = 5.30\\times 10^8 / (3.154\\times 10^7) \\approx 16.8\\text{ 年}$。该结果仅适用于给定电场标定、同一温度及最弱环节面积缩放假定；工艺认证还需相应测量分布来验证外推。",
+   "numbers": "部分 $\\text{SiO}_2$ 测试结构的短时击穿场量级约 10–15 MV/cm，威布尔斜率和激活能随厚度、工艺及失效机制变化。使用电场上限需由给定栅堆栈在目标温度、面积、寿命和允许失效率下的量测与加速模型确定。",
    "history": "20 世纪 70 年代初，随着 MOS 集成电路开始量产，C. M. Osburn、D. L. Crook 等人系统研究了栅氧化层的经时击穿统计规律。1985 年 I. C. Chen、S. Holland 与胡正明提出了阳极空穴注入 $1/E$ 模型，J. W. McPherson 完善了热化学 $E$ 模型；1995–1998 年 R. Degraeve 与 J. H. Stathis 建立的渗流模型则成功统一了超薄栅氧的威布尔斜率减薄效应与软击穿现象。",
    "applications": "TDDB 直接限定了先进逻辑器件的最高工作电压 $V_{\\text{max}}$、栅介质最小等效厚度，以及高压功率器件和后道低-$\\kappa$ 金属间介质（BEOL TDDB）的最小线间距规则。",
    "misconceptions": [
@@ -13698,8 +13913,8 @@ window.DevText.zh = {
     "维持点处总电源电流等于 $Q_1$ 发射极电流与 $R_w$ 分流之和：$I_H = I_{E1} + I_{R_w} = (\\beta_p + 1) I_{B1} + I_{R_w}$。",
     "代入 $I_{B1}$ 并通分：$\\frac{\\beta_n(\\beta_p+1)I_{R_s} + [(\\beta_p+1)+(\\beta_n\\beta_p-1)]I_{R_w}}{\\beta_n\\beta_p - 1} = \\frac{\\beta_n(\\beta_p+1)I_{R_s} + \\beta_p(\\beta_n+1)I_{R_w}}{\\beta_n\\beta_p - 1}$，即得含并联电阻的经典维持电流公式。"
    ],
-   "example": "某体硅 CMOS I/O 单元在 $300\\text{ K}$ 下寄生参数为 $\\beta_p = 4$、$\\beta_n = 3$、$R_w = 500\\,\\Omega$、$R_s = 200\\,\\Omega$，开启压降 $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$。求衬底触发电流与维持电流，并计算改用外延衬底与密集接触将 $R_s$ 降至 $20\\,\\Omega$ 后的变化。\\n第一步，检查环路增益：$\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$，存在自锁风险。\\n第二步，计算分流电流：$I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$（亦近似为衬底最小触发电流），$I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$。\\n第三步，计算维持电流：$I_H = \\frac{3\\times(4+1)\\times 3.5 + 4\\times(3+1)\\times 1.4}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$。\\n第四步，将 $R_s$ 减至 $20\\,\\Omega$ 后，$I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$（触发阈值提高 $10$ 倍），新维持电流 $I_H' = \\frac{15\\times 35 + 16\\times 1.4}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$，抗闩锁能力提升 $7$ 倍以上；若再通过保护环使 $\\beta_n$ 降至 $0.2$，则 $\\beta_n \\beta_p = 0.8 < 1$，实现无条件抗闩锁。",
-   "numbers": "典型寄生增益 $\\beta_p \\sim 1\\text{–}20$、$\\beta_n \\sim 0.5\\text{–}10$；维持电压 $V_H \\approx 0.9\\text{–}1.5\\text{ V}$；JEDEC 闩锁考核（JESD78）通常要求 I/O 引脚承受 $\\pm 100\\text{ mA}$ 以上注入电流与 $1.5 V_{DD}$ 过压脉冲而不触发闩锁。",
+   "example": "某体硅 CMOS I/O 单元在 $300\\text{ K}$ 下寄生参数为 $\\beta_p = 4$、$\\beta_n = 3$、$R_w = 500\\,\\Omega$、$R_s = 200\\,\\Omega$，开启压降 $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$。求衬底触发电流与维持电流，并计算改用外延衬底与密集接触将 $R_s$ 降至 $20\\,\\Omega$ 后的变化。\\n第一步，检查环路增益：$\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$，可形成再生反馈。\\n第二步，计算分流电流：$I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$（亦近似为衬底最小触发电流），$I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$。\\n第三步，计算维持电流：$I_H = \\frac{3\\times(4+1)\\times 3.5 + 4\\times(3+1)\\times 1.4}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$。\\n第四步，将 $R_s$ 减至 $20\\,\\Omega$ 后，$I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$（触发阈值提高 $10$ 倍），新维持电流 $I_H' = \\frac{15\\times 35 + 16\\times 1.4}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$，抗闩锁能力提升 $7$ 倍以上；若再通过保护环使 $\\beta_n$ 降至 $0.2$，则 $\\beta_n \\beta_p = 0.8 < 1$，该寄生路径在给定增益下无法维持再生。 自锁还要求供电负载线在导通支路上提供 $V\\ge V_H$ 且 $I\\ge I_H$ 的工作点。",
+   "numbers": "寄生增益与维持电压随工艺和布局而变。JESD78F.02 将最高工作结温测试列为 Class II。信号引脚在规定的 $V_{\\max\\mathrm{OP}}$ 等偏置下按 I-Test 或 E-Test 施加应力，并受相应电压或电流钳位限制；电源测试以 $V_{\\max\\mathrm{SUP}}$ 和最大应力电压 MSV 为依据。合格条件应注明器件类别、应力级和引脚限值。",
    "history": "20 世纪 70 年代中期，随着体硅 CMOS 从航天走向商用大规模集成电路，B. L. Gregory、B. D. Shafer（1973）与 D. B. Estreich、R. W. Dutton（1976–1978）系统建模了辐射与电脉冲诱导的 CMOS 闩锁机理。1986 年 R. R. Troutman 的经典专著奠定了保护环、外延衬底与版图设计规则的工程体系，使体硅 CMOS 得以安全迈入超大规模时代。",
    "applications": "几乎所有体硅 CMOS 芯片的版图设计规则（DRC）都包含严格的阱接触间距（Tap Rule）和 I/O 双保护环规范；在航天抗辐射芯片或高压隔离芯片中，则常直接选用 SOI 或深沟槽隔离工艺根除闩锁。",
    "misconceptions": [
@@ -13711,13 +13926,13 @@ window.DevText.zh = {
     {
      "q": "在标准体硅 n 阱 CMOS 结构中，触发闩锁后必须满足哪项条件才能靠正反馈持续自锁？",
      "options": [
-      "寄生双极增益满足 $\\beta_n \\beta_p > 1$，且电源能提供超过 $V_H$ 与 $I_H$ 的偏置",
+      "$\\beta_n\\beta_p>1$，且供电负载线在导通支路上有 $V\\ge V_H$、$I\\ge I_H$ 的工作点。",
       "MOSFET 栅氧化层必须先发生硬击穿",
       "环境温度必须低于 $0\\,^\\circ\\text{C}$",
       "必须同时给所有输入引脚施加零电平"
      ],
      "answer": 0,
-     "explain": "只有当交叉耦合寄生 NPN 与 PNP 的环路增益满足 $\\beta_n \\beta_p > 1$，且外部供电超过维持电压 $V_H$ 和维持电流 $I_H$ 时，正反馈才能自我维持。"
+     "explain": "环路增益允许再生，电源和串联阻抗共同决定能否维持导通支路的电压与电流。"
     },
     {
      "q": "芯片版图中经常强制要求每隔一定距离插入 n 阱接触（$n^+$ tap）和 p 衬底接触（$p^+$ tap），其对抑制闩锁最直接的作用是什么？",
@@ -13787,8 +14002,8 @@ window.DevText.zh = {
     },
     {
      "name": "ESD 钳位电压与设计窗口条件",
-     "tex": "V_{DD,\\max} < V_h < V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}} < V_{\\text{fail}}, \\quad I_{\\text{ESD}} < I_{t2}",
-     "meaning": "安全 ESD 保护必须同时满足的无闩锁下限、栅氧保护上限及热二次击穿电流裕量条件，适用于恒流 TLP 或 HBM 峰值评估。",
+     "tex": "V_{DD,\\max}<V_h,\\quad V_{t1}<V_{\\text{fail}},\\quad V_{\\text{peak}}<V_{\\text{fail}},\\quad V_{\\text{clamp}}=V_h+I_{\\text{ESD}}R_{\\text{on}}<V_{\\text{fail}},\\quad I_{\\text{ESD}}<I_{t2}",
+     "meaning": "分别检查正常供电时的维持电压余量、触发电压、触发瞬态的峰值过冲、导通钳位电压与热失效电流。比较时需采用和脉冲宽度、波形相符的极限。",
      "vars": [
       [
        "V_h",
@@ -13814,13 +14029,23 @@ window.DevText.zh = {
        "I_{t2}",
        "钳位器件发生热二次击穿的极限电流",
        "\\text{A}"
+      ],
+      [
+       "V_{t1}",
+       "静态或准静态触发电压",
+       "V"
+      ],
+      [
+       "V_{\\text{peak}}",
+       "含触发过冲的实测或模拟焊盘峰值",
+       "V"
       ]
      ]
     },
     {
      "name": "Wunsch-Bell 热二次击穿定律",
-     "tex": "\\frac{P_f}{A} = \\frac{I_{t2} V_{t2}}{A} = \\sqrt{\\pi k \\rho c_p}\\,(T_{\\text{crit}} - T_0)\\, t_p^{-1/2}",
-     "meaning": "基于一维半无限大硅块瞬态热扩散方程导出的热失效功率密度公式，适用于脉宽约 $10\\text{ ns}\\text{–}10\\,\\mu\\text{s}$ 的扩散主导区；更短脉冲趋近绝热区（$\\propto t_p^{-1}$），更长脉冲趋近稳态。",
+     "tex": "\\frac{P_f}{A}=\\frac{I_{t2}V_{t2}}{A}=\\frac12\\sqrt{\\pi k\\rho c_p}(T_{\\text{crit}}-T_0)t_p^{-1/2}",
+     "meaning": "单侧半无限固体、均匀恒定表面热通量的瞬态热扩散结果。若热量均匀流入两个相同半空间，式中的功率密度系数加倍；$t_p^{-1/2}$ 缩放不变。",
      "vars": [
       [
        "P_f / A",
@@ -13853,7 +14078,7 @@ window.DevText.zh = {
     "其表面温升解析解为 $\\Delta T(t_p) = \\frac{2 q''}{\\sqrt{\\pi k \\rho c_p}}\\sqrt{t_p}$（若热量向结区两侧双向对称扩散，则系数为 $1$ 而非 $2$）。",
     "令 $\\Delta T(t_p) = T_{\\text{crit}} - T_0$，即得双向扩散下的 Wunsch-Bell 公式 $P_f/A = \\sqrt{\\pi k \\rho c_p}(T_{\\text{crit}} - T_0) t_p^{-1/2}$，揭示失效功率与脉冲宽度的平方根成反比。"
    ],
-   "example": "某 $3.3\\text{ V}$ I/O 接口需通过 $2\\text{ kV}$ HBM 静电测试（$R_{\\text{HBM}} = 1.5\\text{ k}\\Omega$，$C_{\\text{HBM}} = 100\\text{ pF}$），被保护内部栅氧的脉冲失效电压 $V_{\\text{fail}} = 8.5\\text{ V}$。现采用多指 ggNMOS 钳位，参数为 $V_{t1} = 7.2\\text{ V}$、$V_h = 4.5\\text{ V}$、$R_{\\text{on}} = 1.8\\,\\Omega$，单位宽度二次击穿能力 $I_{t2}/W = 8\\text{ mA}/\\mu\\text{m}$（$100\\text{ ns}$ TLP 脉冲）。校验钳位电压并计算所需最小总宽度 $W_{\\min}$。\\n第一步，计算 HBM 峰值电流：$I_{\\text{ESD}} \\approx 2000\\text{ V} / 1500\\,\\Omega = 1.33\\text{ A}$。\\n第二步，校核设计窗口与钳位电压：$V_h = 4.5\\text{ V} > 3.3\\text{ V}$（满足无闩锁条件）；峰值电流下的钳位电压 $V_{\\text{clamp}} = 4.5 + 1.33 \\times 1.8 = 6.90\\text{ V} < 8.5\\text{ V}$（留有 $1.6\\text{ V}$ 栅氧安全裕量）。\\n第三步，计算最小总栅宽：$W_{\\min} = I_{\\text{ESD}} / (I_{t2}/W) = 1.33\\text{ A} / (8\\times 10^{-3}\\text{ A}/\\mu\\text{m}) \\approx 167\\,\\mu\\text{m}$；工程上通常取 $200\\text{–}250\\,\\mu\\text{m}$ 并配非硅化镇流区以保证多指均匀导通。\\n第四步，顺便估算热量：静电源总储能 $\\frac{1}{2} C_{\\text{HBM}} V_{\\text{ESD}}^2 = 200\\,\\mu\\text{J}$，但绝大部分消耗在 $1.5\\text{ k}\\Omega$ 电阻中，钳位管自身仅吸收 $V_h C V_{\\text{ESD}} + \\frac{1}{2} R_{\\text{on}} I_{\\text{ESD}}^2 \\tau \\approx 0.90 + 0.24 = 1.14\\,\\mu\\text{J}$（峰值瞬时功率约 $9.2\\text{ W}$）。",
+   "example": "某 3.3 V I/O 的内部氧化层脉冲失效电压为 8.5 V。用 $V_{t1}=7.2\\text{ V}$、$V_h=4.5\\text{ V}$、$R_{\\text{on}}=1.8\\,\\Omega$ 的 ggNMOS 钳位。简化的 2 kV HBM 源取 1.5 k$\\Omega$、100 pF，理想峰值电流 $2000/1500\\approx1.33\\text{ A}$。稳态钳位估计 $V_h+I_{\\text{ESD}}R_{\\text{on}}\\approx6.90\\text{ V}$，且 4.5 V 的维持电压高于 3.3 V。静态触发电压低于 8.5 V，触发过冲仍需用瞬态波形单独核查。若用 100 ns TLP 的 8 mA/$\\mu\\text{m}$ 强度做一阶估计，宽度约 $167\\,\\mu\\text{m}$。实验成形波形约 1.04 A，与这里的理想电阻峰值对应不同波形。",
    "numbers": "标准 HBM：$100\\text{ pF} + 1.5\\text{ k}\\Omega$（$2\\text{ kV} \\Rightarrow 1.33\\text{ A}$，$\\tau = 150\\text{ ns}$）；CDM 脉宽 $1\\text{–}5\\text{ ns}$、峰值 $5\\text{–}15\\text{ A}$；典型 ggNMOS 单位宽度耐流 $I_{t2}/W \\approx 5\\text{–}12\\text{ mA}/\\mu\\text{m}$，SCR 可达 $30\\text{–}80\\text{ mA}/\\mu\\text{m}$；芯片级通常考核 $\\ge 2\\text{ kV}$ HBM 与 $\\ge 500\\text{ V}$ CDM。",
    "history": "20 世纪 70–80 年代，随着 MOS 栅氧化层减薄至百纳米以下，静电毁伤成为电子制造中最大的隐形杀手；D. C. Wunsch 与 R. R. Bell（1968）奠定了半导体热脉冲失效模型，1985 年 T. J. Maloney 与 N. Khurana 引入的传输线脉冲（TLP）测试技术则彻底革新了片上 ESD 器件（如 ggNMOS、双二极管与 ESD-SCR）的定量表征与设计。",
    "applications": "几乎每颗现代集成电路的每个外部焊盘（I/O、电源与地）都必须配备片上 ESD 保护网络；在高速射频（RF）与 SerDes 接口中，设计者还必须在强泄放能力与极低寄生电容（几十 fF 级）之间精妙折中。",
@@ -13905,7 +14130,7 @@ window.DevText.zh = {
     "当器件导通并承受偏压时，电功率 $P = I_D V_{DS}$ 主要通过焦耳热释放：载流子在漏端高场夹断区获得动能后，经由发射光学声子与声学声子将能量传递给晶格，使局部晶格温度 $T_L$ 升高至 $T_0 + \\Delta T$。在集总参数一阶热阻—热容（$R_{\\mathrm{th}}$–$C_{\\mathrm{th}}$）近似下（假设沟道温度均匀、材料导热率 $\\kappa$ 随温升变化可线性化），稳态温升正比于热阻与功耗之积 $\\Delta T = R_{\\mathrm{th}} P$。在交互动画中拉大 $V_{DS}$ 或 $V_{GS}$ 提高功耗时，可以看到沟道热点颜色迅速变亮、温度曲线抬升。",
     "自热效应在绝缘体上硅（SOI）MOSFET、FinFET 与全环绕栅（GAA）纳米片器件中尤为严峻。室温 $300\\text{ K}$ 下体硅导热率约为 $\\kappa_{\\mathrm{Si}} \\approx 148\\text{ W/(m}\\cdot\\text{K)}$，而埋氧层（BOX）及浅槽隔离所用的 $\\mathrm{SiO}_2$ 导热率仅约 $\\kappa_{\\mathrm{SiO}_2} \\approx 1.4\\text{ W/(m}\\cdot\\text{K)}$，相差约两个数量级；此外，当硅膜厚度或鳍片宽度缩至 $20\\text{ nm}$ 以下时，声子边界散射会进一步把硅的有效导热率压低至 $10\\text{–}40\\text{ W/(m}\\cdot\\text{K)}$。拖动动画中的热阻 $R_{\\mathrm{th}}$ 或从体硅切换至 SOI/FinFET 结构时，相同功耗下的稳态 $\\Delta T$ 会骤增一个数量级。",
     "晶格升温通过两条相反途径反馈到电流：一方面声子散射加剧，反型层载流子迁移率按 $\\mu(T) \\propto T^{-\\alpha}$ 下降（硅中声学声子主导近似下 $\\alpha \\approx 1.5$，室温反型层实测通常为 $1.5\\text{–}2.4$）；另一方面本征载流子浓度 $n_i(T)$ 指数级上升使费米势绝对值 $|\\phi_F|$ 减小，阈值电压以 $\\mathrm{d}V_{th}/\\mathrm{d}T \\approx -(1\\text{–}2)\\text{ mV/K}$ 下降。在高于零温度系数（ZTC）点的高过驱动电压下，迁移率退化占主导，$\\partial I_D / \\partial T < 0$，因此在直流 $I_D\\text{–}V_{DS}$ 输出曲线的饱和区会出现电流随 $V_{DS}$ 增大反而下降的负微分电导（NDC）；而在低于 ZTC 点的弱反型区或功率双极器件中，$\\partial I_D / \\partial T > 0$，若正反馈过强将诱发热失控（thermal runaway）。",
-    "自热具有有限的热时间常数 $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}}$（典型值从数纳秒到数百纳秒）。当器件工作在高频交流信号或极窄脉冲（脉宽 $t_p \\ll \\tau_{\\mathrm{th}}$、频率 $f \\gg f_{\\mathrm{th}} = 1/(2\\pi \\tau_{\\mathrm{th}})$）下时，晶格温度来不及跟随瞬时功耗起伏，仅响应平均功耗；在动画中缩短脉宽或提高频率，直流曲线上的负斜率会消失，恢复为真正的等温（isothermal）$I_D\\text{–}V_{DS}$ 特性。同时，由于偏置温度不稳定性（BTI）、热载流子注入（HCI）与电迁移（EM）等退化速率均服从阿伦尼乌斯（Arrhenius）规律，几十开尔文的自热温升即可将器件寿命缩短一个数量级。"
+    "自热具有有限的热时间常数 $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}}$（典型值从数纳秒到数百纳秒）。当器件工作在高频交流信号或极窄脉冲（脉宽 $t_p \\ll \\tau_{\\mathrm{th}}$、频率 $f \\gg f_{\\mathrm{th}} = 1/(2\\pi \\tau_{\\mathrm{th}})$）下时，晶格温度来不及跟随瞬时功耗起伏，仅响应平均功耗；在动画中缩短脉宽或提高频率，直流曲线上的负斜率会消失，恢复为真正的等温（isothermal）$I_D\\text{–}V_{DS}$ 特性。 自热通常加快 BTI 和电迁移。HCI 的温度依赖随机制和偏置而变；经典单载流子 HCI 可在较低温度下更强。"
    ],
    "equations": [
     {
@@ -14087,7 +14312,7 @@ window.DevText.zh = {
     {
      "name": "电阻热噪声（Johnson-Nyquist）",
      "tex": "S_V = 4 k_B T R, \\quad S_I = \\frac{4 k_B T}{R}",
-     "meaning": "热平衡下电阻的单边电压与电流噪声功率谱密度；在 $hf \\ll k_B T$（室温下远低于太赫兹）的瑞利—金斯近似下成立，与直流偏置无关。",
+     "meaning": "热平衡下电阻的单边电压与电流噪声功率谱密度；在 $hf \\ll k_B T$（室温下远低于太赫兹）的瑞利—金斯近似下成立，与直流偏置无关。 采用正频率 $f>0$ 的单边功率谱密度约定。",
      "vars": [
       [
        "S_V",
@@ -14119,7 +14344,7 @@ window.DevText.zh = {
     {
      "name": "MOSFET 沟道热噪声",
      "tex": "S_{I_d,\\mathrm{th}} = 4 k_B T \\gamma g_{d0} \\approx 4 k_B T \\gamma g_m, \\quad S_{V_g,\\mathrm{th}} = \\frac{4 k_B T \\gamma}{g_m}",
-     "meaning": "饱和区 MOSFET 的漏极热噪声电流谱及折合至栅极的等效输入噪声电压谱；长沟道缓变沟道近似下 $\\gamma = 2/3$ 且 $g_{d0} = g_m$，短沟道器件中 $\\gamma$ 典型值为 $1\\text{–}2$。",
+     "meaning": "饱和区 MOSFET 的漏极热噪声电流谱及折合至栅极的等效输入噪声电压谱；长沟道缓变沟道近似下 $\\gamma = 2/3$ 且 $g_{d0} = g_m$，短沟道器件中 $\\gamma$ 典型值为 $1\\text{–}2$。 采用正频率 $f>0$ 的单边功率谱密度约定。",
      "vars": [
       [
        "S_{I_d,\\mathrm{th}}",
@@ -14150,8 +14375,8 @@ window.DevText.zh = {
     },
     {
      "name": "势垒散粒噪声（Schottky 公式）",
-     "tex": "S_{I,\\mathrm{shot}} = 2 q I_{\\mathrm{DC}}",
-     "meaning": "无关联离散载流子越过势垒（如 p-n 结、BJT 基射结）产生的全散粒噪声单边电流 PSD；假设载流子到达服从独立泊松过程（法诺因子 $F = 1$）且频率远低于渡越时间倒数 $1/\\tau_t$。",
+     "tex": "S_{I,\\mathrm{shot}}=2q|I_{\\mathrm{DC}}|",
+     "meaning": "无关联离散载流子越过势垒（如 p-n 结、BJT 基射结）产生的全散粒噪声单边电流 PSD；假设载流子到达服从独立泊松过程（法诺因子 $F = 1$）且频率远低于渡越时间倒数 $1/\\tau_t$。 采用正频率 $f>0$ 的单边功率谱密度约定。",
      "vars": [
       [
        "S_{I,\\mathrm{shot}}",
@@ -14173,7 +14398,7 @@ window.DevText.zh = {
     {
      "name": "MOSFET 1/f 噪声与拐角频率",
      "tex": "S_{V_g,1/f}(f) = \\frac{K_f}{C_{ox} W L f}, \\quad f_c = \\frac{K_f g_m}{4 k_B T \\gamma C_{ox} W L}",
-     "meaning": "折合至栅极的经验紧凑 $1/f$ 噪声电压谱及其与热噪声相等的拐角频率 $f_c$（在 McWhorter 物理模型中，$K_f/C_{ox} \\propto q^2 k_B T N_{ot}/(\\alpha_t C_{ox}^2)$）；要求器件面积足够大以对大量独立陷阱做统计平均，极小器件会退化为分立 RTN。",
+     "meaning": "折合至栅极的经验紧凑 $1/f$ 噪声电压谱及其与热噪声相等的拐角频率 $f_c$（在 McWhorter 物理模型中，$K_f/C_{ox} \\propto q^2 k_B T N_{ot}/(\\alpha_t C_{ox}^2)$）；要求器件面积足够大以对大量独立陷阱做统计平均，极小器件会退化为分立 RTN。 采用正频率 $f>0$ 的单边功率谱密度约定。",
      "vars": [
       [
        "S_{V_g,1/f}(f)",

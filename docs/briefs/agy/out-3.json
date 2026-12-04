@@ -457,7 +457,7 @@
      "同理求得注入 P 区的电子扩散电流密度 $J_n(-x_p) = \\frac{q D_n n_{p0}}{L_n}(e^{V_a/V_T} - 1)$。",
      "因假设耗尽区内无产生与复合，$J_p$ 和 $J_n$ 穿过耗尽区时守恒，总电流 $I = A[J_p(x_n) + J_n(-x_p)] = I_S (e^{V_a/V_T} - 1)$，代回 $p_{n0} = n_i^2/N_D$ 与 $n_{p0} = n_i^2/N_A$ 即得 $I_S$ 表达式。"
     ],
-    "example": "计算 $300\\text{ K}$ 下长基区硅 $p^+n$ 二极管的 $I_S$ 与正向电流：面积 $A = 10^{-4}\\text{ cm}^2$，$N_A = 10^{18}\\text{ cm}^{-3} \\gg N_D = 10^{16}\\text{ cm}^{-3}$，$n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$，N 区空穴 $D_p = 12\\text{ cm}^2/\\text{s}$、$\\tau_p = 1.0\\ \\mu\\text{s}$，$V_T = 0.02585\\text{ V}$。第一步求扩散长度：$L_p = \\sqrt{12 \\times 10^{-6}} = 3.46\\times 10^{-3}\\text{ cm} = 34.6\\ \\mu\\text{m}$。第二步因 $N_A \\gg N_D$，空穴项占主导（$>97\\%$），得 $I_S \\approx q A n_i^2 \\frac{D_p}{L_p N_D} = (1.602\\times 10^{-19})(10^{-4})(10^{20}) \\frac{12}{3.464\\times 10^{-3}\\times 10^{16}} = 5.55\\times 10^{-16}\\text{ A} = 0.555\\text{ fA}$。第三步在 $V_a = 0.60\\text{ V}$ 下，$e^{V_a/V_T} = e^{0.60/0.02585} = e^{23.211} = 1.203\\times 10^{10}$，故 $I = 5.55\\times 10^{-16} \\times 1.203\\times 10^{10} = 6.68\\ \\mu\\text{A}$（此时边界少子 $p_n(x_n) = 1.20\\times 10^{14}\\text{ cm}^{-3} \\ll N_D$，满足小注入）。若正向偏压提高 $60\\text{ mV}$ 至 $0.66\\text{ V}$，电流跃升至 $68.0\\ \\mu\\text{A}$，正好放大约 10 倍；而在 $-5\\text{ V}$ 反偏下，理想方程预测 $I \\approx -0.555\\text{ fA}$（实际硅器件因耗尽区产生电流会远大于此值）。",
+    "example": "取 300 K 的长基区 Si $p^+n$ 二极管，$A=10^{-4}\\text{ cm}^2$，$N_A=10^{18}\\text{ cm}^{-3}$，$N_D=10^{16}\\text{ cm}^{-3}$，$n_i=10^{10}\\text{ cm}^{-3}$，$D_p=12\\text{ cm}^2/\\text{s}$，$\\tau_p=1.0\\,\\mu\\text{s}$。得到 $L_p=\\sqrt{D_p\\tau_p}=34.6\\,\\mu\\text{m}$。在单边注入近似 $D_n/(L_nN_A)\\ll D_p/(L_pN_D)$ 下，$I_S\\approx qAn_i^2D_p/(L_pN_D)=0.555\\text{ fA}$。例如取 $D_n=35\\text{ cm}^2/\\text{s}$、$\\tau_n=1\\,\\mu\\text{s}$，空穴项约占总电流 98.3%。用单边结果，在 $V_a=0.60\\text{ V}$ 时 $I\\approx6.68\\,\\mu\\text{A}$，结边缘空穴浓度约 $1.20\\times10^{14}\\text{ cm}^{-3}$。升至 0.66 V 的理想 Shockley 外推为约 $68.0\\,\\mu\\text{A}$；此时结边缘空穴浓度约 $1.22\\times10^{15}\\text{ cm}^{-3}$，已达 $N_D$ 的 12%，接近低注入近似的边界。理想模型在反偏 5 V 时给出 $-0.555\\text{ fA}$，实际器件还存在耗尽区产生等漏电。",
     "numbers": "室温硅二极管：理想 $I_S \\sim 10^{-16}\\text{–}10^{-12}\\text{ A}$；典型导通压降 $V_F \\approx 0.6\\text{–}0.75\\text{ V}$；理想亚斜率 $2.303 V_T \\approx 59.5\\text{ mV/dec}$；定电流温度系数 $\\approx -2\\text{ mV/K}$。",
     "history": "1949 年 William Shockley 将玻尔兹曼边界条件与少数载流子扩散连续性方程相结合，首次推导出理想二极管方程。该模型不仅定量解释了半导体单向整流，还直接孕育了双极结型晶体管（BJT）的放大理论，是半导体器件物理最核心的里程碑之一。",
     "applications": "用于电源整流、信号检波、钳位与 ESD 保护电路，同时利用 $V_F(T)$ 的高线性负温度系数可制作集成温度传感器与带隙基准源（Bandgap Reference）。",
@@ -490,7 +490,7 @@
       "explain": "$p^+n$ 结中 $I_S \\approx q A n_i^2 D_p / (L_p N_D)$，反比于轻掺杂侧浓度 $N_D$；$N_D$ 增大 10 倍会使 N 区平衡空穴浓度 $p_{n0} = n_i^2/N_D$ 降至 1/10，故 $I_S$ 降至 1/10。"
      },
      {
-      "q": "保持正向电流 $I_F$ 恒定，将硅二极管从 $300\\text{ K}$ 升温至 $350\\text{ K}$，其正向压降 $V_F$ 会怎样变化？",
+      "q": "某硅二极管在给定正向电流 $I_F$ 下，300–350 K 的正向电压温度系数约为 $-2\\text{ mV/K}$。升温 50 K 后，$V_F$ 怎样变化？",
       "options": [
        "升高约 100 mV",
        "降低约 100 mV",
@@ -498,7 +498,7 @@
        "先降低后升高"
       ],
       "answer": 1,
-      "explain": "温度升高使 $I_S \\propto n_i^2$ 呈指数剧增，为维持电流恒定，正向压降 $V_F$ 必须下降，典型温度系数约为 $-2\\text{ mV/K}$，升温 $50\\text{ K}$ 约下降 $100\\text{ mV}$。"
+      "explain": "用给定温度系数乘以 50 K，正向电压约降低 100 mV。系数随工作电流和器件结构而变。"
      }
     ]
    },
@@ -620,7 +620,7 @@
      "By symmetry, the electron diffusion current density at the P-side edge is $J_n(-x_p) = \\frac{q D_n n_{p0}}{L_n}(e^{V_a/V_T} - 1)$.",
      "Neglecting recombination/generation inside the depletion region makes both currents constant across it, so $I = A[J_p(x_n) + J_n(-x_p)] = I_S(e^{V_a/V_T} - 1)$, with $p_{n0} = n_i^2/N_D$ and $n_{p0} = n_i^2/N_A$."
     ],
-    "example": "Consider a long-base Si $p^+n$ diode at $300\\text{ K}$ with $A = 10^{-4}\\text{ cm}^2$, $N_A = 10^{18}\\text{ cm}^{-3} \\gg N_D = 10^{16}\\text{ cm}^{-3}$, $n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $D_p = 12\\text{ cm}^2/\\text{s}$, $\\tau_p = 1.0\\ \\mu\\text{s}$, and $V_T = 0.02585\\text{ V}$. First, $L_p = \\sqrt{12\\times 10^{-6}} = 3.46\\times 10^{-3}\\text{ cm} = 34.6\\ \\mu\\text{m}$. Since $N_A \\gg N_D$, hole injection provides $>97\\%$ of the current: $I_S \\approx q A n_i^2 \\frac{D_p}{L_p N_D} = (1.602\\times 10^{-19})(10^{-4})(10^{20}) \\frac{12}{3.464\\times 10^{-3}\\times 10^{16}} = 5.55\\times 10^{-16}\\text{ A} = 0.555\\text{ fA}$. At $V_a = 0.60\\text{ V}$, $e^{V_a/V_T} = e^{23.211} = 1.203\\times 10^{10}$, giving $I = 5.55\\times 10^{-16}\\times 1.203\\times 10^{10} = 6.68\\ \\mu\\text{A}$ (here $p_n(x_n) = 1.20\\times 10^{14}\\text{ cm}^{-3} \\ll N_D$, confirming low-level injection). Raising $V_a$ by $60\\text{ mV}$ to $0.66\\text{ V}$ increases $I$ by $10.2\\times$ to $68.0\\ \\mu\\text{A}$. Under $-5\\text{ V}$ reverse bias, the ideal formula predicts $-0.555\\text{ fA}$ (real Si diodes leak much more due to depletion-region generation).",
+    "example": "Take a long-base Si $p^+n$ diode at 300 K with $A=10^{-4}\\text{ cm}^2$, $N_A=10^{18}\\text{ cm}^{-3}$, $N_D=10^{16}\\text{ cm}^{-3}$, $n_i=10^{10}\\text{ cm}^{-3}$, $D_p=12\\text{ cm}^2/\\text{s}$, and $\\tau_p=1.0\\,\\mu\\text{s}$. Then $L_p=\\sqrt{D_p\\tau_p}=34.6\\,\\mu\\text{m}$. In the one-sided limit $D_n/(L_nN_A)\\ll D_p/(L_pN_D)$, $I_S\\approx qAn_i^2D_p/(L_pN_D)=0.555\\text{ fA}$. For example, $D_n=35\\text{ cm}^2/\\text{s}$ and $\\tau_n=1\\,\\mu\\text{s}$ give a hole share of 98.3%. With the one-sided result, $V_a=0.60\\text{ V}$ gives $I\\approx6.68\\,\\mu\\text{A}$ and a junction-edge hole density near $1.20\\times10^{14}\\text{ cm}^{-3}$. At 0.66 V the ideal Shockley extrapolation gives about $68.0\\,\\mu\\text{A}$. The edge hole density is then $1.22\\times10^{15}\\text{ cm}^{-3}$, about 12% of $N_D$, approaching the edge of low injection. At 5 V reverse bias the ideal current is $-0.555\\text{ fA}$; real devices also have depletion-region generation leakage.",
     "numbers": "Si at 300 K: ideal $I_S \\sim 10^{-16}\\text{–}10^{-12}\\text{ A}$; typical forward drop $V_F \\approx 0.6\\text{–}0.75\\text{ V}$; ideal slope $2.303 V_T \\approx 59.5\\text{ mV/dec}$; constant-current tempco $\\approx -2\\text{ mV/K}$.",
     "history": "In 1949, William Shockley coupled Boltzmann boundary conditions with minority-carrier diffusion continuity equations to derive the ideal diode equation. It provided the first quantitative explanation of semiconductor rectification and immediately underpinned the physics of the bipolar junction transistor (BJT).",
     "applications": "Used in power rectification, signal detection, clamping, and ESD protection, while the highly linear $-2\\text{ mV/K}$ forward voltage drift serves as the sensing core of integrated temperature sensors and bandgap voltage references.",
@@ -653,7 +653,7 @@
       "explain": "In a $p^+n$ diode, $I_S \\approx q A n_i^2 D_p / (L_p N_D)$; increasing $N_D$ by $10\\times$ cuts the equilibrium minority density $p_{n0} = n_i^2/N_D$ by $10\\times$, lowering $I_S$ by $10\\times$."
      },
      {
-      "q": "At a fixed forward current $I_F$, heating a silicon diode from $300\\text{ K}$ to $350\\text{ K}$ causes its forward voltage $V_F$ to:",
+      "q": "At the given forward current $I_F$, a Si diode has a forward-voltage temperature coefficient of about $-2\\text{ mV/K}$ from 300 to 350 K. How does $V_F$ change for a 50 K increase?",
       "options": [
        "Increase by about 100 mV",
        "Decrease by about 100 mV",
@@ -661,7 +661,7 @@
        "Drop first and then rise"
       ],
       "answer": 1,
-      "explain": "Higher temperature increases $I_S \\propto n_i^2$ exponentially, so maintaining constant current requires a lower $V_F$—roughly $-2\\text{ mV/K}$, or about $-100\\text{ mV}$ for a $50\\text{ K}$ rise."
+      "explain": "Multiply the specified coefficient by 50 K to obtain a drop of about 100 mV. The coefficient depends on current and diode structure."
      }
     ]
    }
@@ -748,7 +748,7 @@
        ],
        [
         "\\tau_g",
-        "有效产生寿命（中带陷阱时约为 $2\\tau_0$）",
+        "中间能级陷阱的有效产生寿命 $\\tau_g=\\tau_{n0}+\\tau_{p0}$，两俘获寿命相同时等于 $2\\tau_0$",
         "s"
        ]
       ]
@@ -784,7 +784,7 @@
      "在反偏（$V_a \\ll -V_T$）下，耗尽区内载流子被强电场抽空（$n, p \\ll n_i$），SRH 公式退化为均匀产生率 $U \\approx -\\frac{n_i}{2\\tau_0} = -\\frac{n_i}{\\tau_g}$，积分即得 $I_{\\text{gen}} = \\frac{q A n_i W(V_R)}{\\tau_g}$。",
      "在极高正偏下，将 $n_n \\approx p_n$ 代入 $p n = n_i^2 e^{V_a/V_T}$ 得 $p_n \\approx n_i e^{V_a/(2V_T)}$；再计入中性区与接触的欧姆压降 $V_j = V_a - I R_s$，即可完整串联四个工作区。"
     ],
-    "example": "某 $300\\text{ K}$ 硅二极管参数为：理想扩散饱和电流 $I_S = 1.0\\times 10^{-15}\\text{ A}$，耗尽区复合前置项 $I_{R0} = \\frac{q A n_i W}{2\\tau_0} = 1.0\\times 10^{-10}\\text{ A}$，串联电阻 $R_s = 10\\ \\Omega$，$V_T = 0.02585\\text{ V}$。在低正偏 $V_a = 0.30\\text{ V}$ 时，$I_{\\text{diff}} = 10^{-15} e^{11.605} = 0.11\\text{ nA}$，而 $I_{\\text{rec}} = 10^{-10} e^{5.803} = 33.1\\text{ nA}$，复合电流是扩散电流的 300 倍，实测 $n \\approx 2$。两项相等的拐点电压为 $V_c = 2 V_T \\ln(I_{R0}/I_S) = 2\\times 0.02585 \\times \\ln(10^5) = 0.595\\text{ V}$；到 $V_a = 0.70\\text{ V}$ 时，$I_{\\text{diff}} = 0.576\\text{ mA}$ 已达 $I_{\\text{rec}} = 0.076\\text{ mA}$ 的 7.6 倍，曲线进入 $n \\approx 1$ 理想段（此时 $I R_s \\approx 6\\text{ mV}$ 可忽略）。但当正向电流升至 $I = 50\\text{ mA}$ 时，仅 $R_s$ 上的压降就高达 $I R_s = 0.050\\times 10 = 0.50\\text{ V}$，端电压需达到 $V_a \\approx 0.815 + 0.50 = 1.32\\text{ V}$，近四成外压消耗在串联电阻上，使 $\\ln I\\text{–}V$ 曲线明显下弯。",
+    "example": "取 300 K 的 Si 二极管，$I_S=10^{-15}\\text{ A}$、$I_{R0}=qAn_iW/(2\\tau_0)=10^{-10}\\text{ A}$、$R_s=10\\,\\Omega$、$V_T=0.02585\\text{ V}$。设内部结电压为 $V_j$，端电压为 $V_a=V_j+IR_s$。在 $V_j=0.30\\text{ V}$ 时，扩散和复合电流分别约为 0.11 nA 和 33.1 nA，复合电流占优。两项在 $V_j=2V_T\\ln(I_{R0}/I_S)\\approx0.595\\text{ V}$ 相等。当 $V_j=0.70\\text{ V}$ 时，两项分别约为 0.576 mA 和 0.076 mA，故端电压约为 0.707 V。若端电压固定为 0.70 V，需自洽计入串联压降，得到约 0.539 mA。在 50 mA 时串联压降达 0.50 V，端电压约为 1.32 V。",
     "numbers": "室温硅二极管：低正偏 $n \\approx 1.8\\text{–}2.0$，中段 $n \\approx 1.0\\text{–}1.2$；反偏产生漏电通常比理想 $I_S$ 高 $10^3\\text{–}10^6$ 倍（nA 级对比 fA 级）；典型信号二极管 $R_s \\sim 1\\text{–}20\\ \\Omega$，功率二极管 $R_s \\sim 0.01\\text{–}0.1\\ \\Omega$。",
     "history": "1957 年萨支唐（C. T. Sah）、Robert Noyce 与 William Shockley 在《IRE 会刊》发表论文，将 1952 年提出的 SRH 陷阱复合统计引入 PN 结空间电荷区，成功解释了硅二极管长期令人困惑的 $n \\approx 2$ 斜率与远高于理论的反向漏电流；同期 Webster（1954）与 Fletcher（1957）则完善了大注入物理分析。",
     "applications": "在太阳能电池、LED 与光电探测器中，降低耗尽区陷阱密度（抑制 $n=2$ 复合与暗电流）并减小串联电阻 $R_s$ 是提升填充因子、内量子效率与灵敏度的核心工艺目标。",
@@ -910,7 +910,7 @@
        ],
        [
         "\\tau_g",
-        "Effective generation lifetime ($\\approx 2\\tau_0$ for mid-gap traps)",
+        "Effective midgap generation lifetime $\\tau_g=\\tau_{n0}+\\tau_{p0}$, equal to $2\\tau_0$ for matched capture lifetimes",
         "s"
        ]
       ]
@@ -946,7 +946,7 @@
      "Under reverse bias ($V_a \\ll -V_T$), carriers are swept out ($n, p \\ll n_i$), reducing $U$ to a uniform generation rate $U \\approx -\\frac{n_i}{2\\tau_0} = -\\frac{n_i}{\\tau_g}$, whose integral gives $I_{\\text{gen}} = \\frac{q A n_i W(V_R)}{\\tau_g}$.",
      "At high forward bias, enforcing $n_n \\approx p_n$ in $p n = n_i^2 e^{V_a/V_T}$ gives $p_n \\approx n_i e^{V_a/(2V_T)}$, and replacing $V_a$ with internal junction voltage $V_j = V_a - I R_s$ completes all four regimes."
     ],
-    "example": "Consider a $300\\text{ K}$ Si diode with ideal diffusion $I_S = 1.0\\times 10^{-15}\\text{ A}$, SCR recombination prefactor $I_{R0} = \\frac{q A n_i W}{2\\tau_0} = 1.0\\times 10^{-10}\\text{ A}$, series resistance $R_s = 10\\ \\Omega$, and $V_T = 0.02585\\text{ V}$. At low bias $V_a = 0.30\\text{ V}$, $I_{\\text{diff}} = 10^{-15} e^{11.605} = 0.11\\text{ nA}$ while $I_{\\text{rec}} = 10^{-10} e^{5.803} = 33.1\\text{ nA}$—recombination dominates by $300\\times$ ($n \\approx 2$). The two terms cross at $V_c = 2 V_T \\ln(I_{R0}/I_S) = 2\\times 0.02585\\times\\ln(10^5) = 0.595\\text{ V}$. By $V_a = 0.70\\text{ V}$, $I_{\\text{diff}} = 0.576\\text{ mA}$ exceeds $I_{\\text{rec}} = 0.076\\text{ mA}$ by $7.6\\times$ ($n \\approx 1$, with negligible $I R_s \\approx 6\\text{ mV}$). At $I = 50\\text{ mA}$, however, $I R_s = 0.050\\times 10 = 0.50\\text{ V}$, raising the terminal voltage to $V_a \\approx 0.815 + 0.50 = 1.32\\text{ V}$—nearly $40\\%$ of the applied voltage is lost across $R_s$, visibly bending the $\\ln I\\text{–}V$ curve downward.",
+    "example": "Take a Si diode at 300 K with $I_S=10^{-15}\\text{ A}$, $I_{R0}=qAn_iW/(2\\tau_0)=10^{-10}\\text{ A}$, $R_s=10\\,\\Omega$, and $V_T=0.02585\\text{ V}$. Let $V_j$ be the internal junction bias and $V_a=V_j+IR_s$ the terminal voltage. At $V_j=0.30\\text{ V}$, diffusion current is about 0.11 nA and recombination current is about 33.1 nA. The two terms cross at $V_j=2V_T\\ln(I_{R0}/I_S)\\approx0.595\\text{ V}$. At $V_j=0.70\\text{ V}$, they are 0.576 mA and 0.076 mA, respectively, so the terminal voltage is about 0.707 V. At a fixed 0.70 V terminal bias, solving with the series drop gives about 0.539 mA. At 50 mA, the series drop is 0.50 V and terminal voltage is about 1.32 V.",
     "numbers": "Si at 300 K: low-bias $n \\approx 1.8\\text{–}2.0$, mid-bias $n \\approx 1.0\\text{–}1.2$; reverse generation leakage typically $10^3\\text{–}10^6\\times$ larger than ideal $I_S$ (nA vs. fA); typical $R_s \\sim 1\\text{–}20\\ \\Omega$ (signal diodes), $0.01\\text{–}0.1\\ \\Omega$ (power diodes).",
     "history": "In 1957, C. T. Sah, R. N. Noyce, and W. Shockley published their landmark Proc. IRE paper incorporating SRH trap-assisted recombination and generation inside the depletion region, resolving why silicon diodes showed $n \\approx 2$ slopes and much higher reverse leakage than ideal theory; Webster (1954) and Fletcher (1957) similarly elucidated high-level injection.",
     "applications": "Suppressing SCR traps ($n=2$ recombination and dark current) while minimizing $R_s$ is central to achieving high fill factor in solar cells, high internal quantum efficiency in LEDs, and low noise in photodiodes.",
@@ -1060,7 +1060,7 @@
      {
       "name": "长基区低频扩散电容（$p^+n$）",
       "tex": "C_d = \\frac{g_d \\tau_p}{2} = \\frac{\\tau_p I_F}{2 V_T}",
-      "meaning": "正偏下由少子存储调制产生的小信号电容；适用于长基区（$W_n \\gg L_p$）、小注入与低频（$\\omega\\tau_p \\ll 1$）。系数 $1/2$ 源于小信号交流扩散解的相移效应（并非简单准静态 $dQ_p/dV$）。",
+      "meaning": "正偏下由少子存储调制产生的小信号电容；适用于长基区（$W_n \\gg L_p$）、小注入与低频（$\\omega\\tau_p \\ll 1$）。系数 $1/2$ 源于小信号交流扩散解的相移效应（并非简单准静态 $dQ_p/dV$）。 若使用电流密度 $J$，相同模型给出单位面积电容 $C_d/A=(\\tau_p/2)dJ/dV$。",
       "vars": [
        [
         "C_d",
@@ -1121,7 +1121,7 @@
      "由此算得边界小信号电流 $\\tilde{I} = q A \\frac{D_p}{L_p^*} \\tilde{p}(0) = g_d \\sqrt{1 + j\\omega\\tau_p}\\,\\tilde{v}$，即扩散导纳 $Y_d(\\omega) = g_d\\sqrt{1 + j\\omega\\tau_p}$。",
      "在低频条件 $\\omega\\tau_p \\ll 1$ 下作一阶泰勒展开 $\\sqrt{1 + j\\omega\\tau_p} \\approx 1 + j\\frac{\\omega\\tau_p}{2}$，对比 $Y_d = g_d + j\\omega C_d$ 即得 $C_d = \\frac{g_d \\tau_p}{2} = \\frac{\\tau_p I_F}{2 V_T}$。"
     ],
-    "example": "某 $300\\text{ K}$ 单边突变硅 $p^+n$ 二极管：$A = 10^{-4}\\text{ cm}^2$，$N_A = 10^{18}\\text{ cm}^{-3}$，$N_D = 10^{16}\\text{ cm}^{-3}$，$n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$，$\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$，$\\tau_p = 100\\text{ ns}$。第一步求 $V_{bi} = 0.02585\\ln(10^{34}/10^{20}) = 0.833\\text{ V}$。第二步算零偏势垒电容：$C_{j0} = A\\sqrt{\\frac{q\\varepsilon_s N_D}{2 V_{bi}}} = 10^{-4}\\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{16}}{2\\times 0.833}} = 10^{-4}\\times 3.156\\times 10^{-8} = 3.16\\text{ pF}$。第三步在反偏 $V_R = 5\\text{ V}$ 下：$C_j(-5\\text{ V}) = \\frac{3.16}{\\sqrt{1 + 5/0.833}} = \\frac{3.16}{2.646} = 1.19\\text{ pF}$，此时 $1/C_j^2$ 斜率为 $(1/1.194^2 - 1/3.156^2)/5 = 0.120\\text{ pF}^{-2}\\text{V}^{-1}$，反算即可精准验证 $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$。第四步对比正偏 $I_F = 1.0\\text{ mA}$ 下的低频扩散电容：$C_d = \\frac{\\tau_p I_F}{2 V_T} = \\frac{10^{-7}\\times 10^{-3}}{2\\times 0.02585} = 1.93\\text{ nF} = 1934\\text{ pF}$，比同偏压下约 $6.7\\text{ pF}$ 的 $C_j$ 高出近 300 倍！",
+    "example": "某 $300\\text{ K}$ 单边突变硅 $p^+n$ 二极管：$A = 10^{-4}\\text{ cm}^2$，$N_A = 10^{18}\\text{ cm}^{-3}$，$N_D = 10^{16}\\text{ cm}^{-3}$，$n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$，$\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$，$\\tau_p = 100\\text{ ns}$。第一步求 $V_{bi} = 0.02585\\ln(10^{34}/10^{20}) = 0.833\\text{ V}$。第二步算零偏势垒电容：$C_{j0} = A\\sqrt{\\frac{q\\varepsilon_s N_D}{2 V_{bi}}} = 10^{-4}\\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{16}}{2\\times 0.833}} = 10^{-4}\\times 3.156\\times 10^{-8} = 3.16\\text{ pF}$。第三步在反偏 $V_R = 5\\text{ V}$ 下：$C_j(-5\\text{ V}) = \\frac{3.16}{\\sqrt{1 + 5/0.833}} = \\frac{3.16}{2.646} = 1.19\\text{ pF}$，此时 $1/C_j^2$ 斜率为 $(1/1.194^2 - 1/3.156^2)/5 = 0.120\\text{ pF}^{-2}\\text{V}^{-1}$，反算即可精准验证 $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$。第四步对比正偏 $I_F = 1.0\\text{ mA}$ 下的低频扩散电容：$C_d = \\frac{\\tau_p I_F}{2 V_T} = \\frac{10^{-7}\\times 10^{-3}}{2\\times 0.02585} = 1.93\\text{ nF} = 1934\\text{ pF}$，比同偏压下约 $6.7\\text{ pF}$ 的 $C_j$ 高出近 300 倍！ 这里另给工作点的端电压 $V_a\\approx0.647\\text{ V}$，代入耗尽电容式可得 6.7 pF。仅给出 $I_F$ 时，还需要该二极管的正向 $I$–$V$ 关系才能确定 $C_j$。",
     "numbers": "典型小信号硅二极管：反偏 $C_j \\sim 0.5\\text{–}20\\text{ pF}$（单位面积约 $10\\text{–}100\\text{ nF/cm}^2$）；毫安正偏下 $C_d \\sim 0.1\\text{–}10\\text{ nF}$，可比 $C_j$ 高 $10^2\\text{–}10^3$ 倍。",
     "history": "1949 年 William Shockley 在提出 PN 结理论时就同时定义了过渡电容（势垒电容）与扩散电容，并导出了频率相关的复导纳公式。20 世纪 50 年代初至 60 年代，Giacoletto、Hilibrand 与 Gold 等人将 $C\\text{–}V$ 曲线发展为非破坏性掺杂剖面表征标准，同时也催生了射频变容二极管（Varactor）。",
     "applications": "反偏势垒电容被广泛用于射频压控振荡器（VCO）中的变容二极管以及半导体工艺线上的 $C\\text{–}V$ 掺杂浓度检测；而抑制正偏扩散电容则是高速开关二极管（如掺金减寿命或改用无少子存储的肖特基二极管）的核心设计要点。",
@@ -1233,7 +1233,7 @@
      {
       "name": "Low-frequency diffusion capacitance (long-base $p^+n$)",
       "tex": "C_d = \\frac{g_d \\tau_p}{2} = \\frac{\\tau_p I_F}{2 V_T}",
-      "meaning": "Small-signal minority-storage capacitance under forward bias; valid for long bases ($W_n \\gg L_p$), low injection, and $\\omega\\tau_p \\ll 1$. The factor of $1/2$ reflects AC diffusion phase lag rather than naive $dQ_p/dV$.",
+      "meaning": "Small-signal minority-storage capacitance under forward bias; valid for long bases ($W_n \\gg L_p$), low injection, and $\\omega\\tau_p \\ll 1$. The factor of $1/2$ reflects AC diffusion phase lag rather than naive $dQ_p/dV$. With current density $J$, the same model gives capacitance per unit area $C_d/A=(\\tau_p/2)dJ/dV$.",
       "vars": [
        [
         "C_d",
@@ -1294,7 +1294,7 @@
      "The resulting AC hole current is $\\tilde{I} = q A (D_p / L_p^*)\\tilde{p}(0) = g_d\\sqrt{1 + j\\omega\\tau_p}\\,\\tilde{v}$, giving diffusion admittance $Y_d(\\omega) = g_d\\sqrt{1 + j\\omega\\tau_p}$.",
      "Expanding for $\\omega\\tau_p \\ll 1$ gives $\\sqrt{1 + j\\omega\\tau_p} \\approx 1 + j\\omega\\tau_p/2$, so comparing with $Y_d = g_d + j\\omega C_d$ yields $C_d = \\frac{g_d \\tau_p}{2} = \\frac{\\tau_p I_F}{2 V_T}$."
     ],
-    "example": "Take a one-sided abrupt Si $p^+n$ diode at $300\\text{ K}$ with $A = 10^{-4}\\text{ cm}^2$, $N_A = 10^{18}\\text{ cm}^{-3}$, $N_D = 10^{16}\\text{ cm}^{-3}$, $n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$, and $\\tau_p = 100\\text{ ns}$. First, $V_{bi} = 0.02585\\ln(10^{34}/10^{20}) = 0.833\\text{ V}$. Second, zero-bias junction capacitance is $C_{j0} = A\\sqrt{\\frac{q\\varepsilon_s N_D}{2 V_{bi}}} = 10^{-4}\\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{16}}{2\\times 0.833}} = 3.16\\text{ pF}$. Third, at reverse bias $V_R = 5\\text{ V}$, $C_j(-5\\text{ V}) = \\frac{3.16}{\\sqrt{1 + 5/0.833}} = 1.19\\text{ pF}$; the $1/C_j^2$ slope $(1/1.194^2 - 1/3.156^2)/5 = 0.120\\text{ pF}^{-2}\\text{V}^{-1}$ recovers $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$. Fourth, at forward current $I_F = 1.0\\text{ mA}$, low-frequency diffusion capacitance is $C_d = \\frac{\\tau_p I_F}{2 V_T} = \\frac{10^{-7}\\times 10^{-3}}{2\\times 0.02585} = 1.93\\text{ nF} = 1934\\text{ pF}$—nearly $300\\times$ larger than the $\\approx 6.7\\text{ pF}$ junction capacitance at the same forward bias.",
+    "example": "Take a one-sided abrupt Si $p^+n$ diode at $300\\text{ K}$ with $A = 10^{-4}\\text{ cm}^2$, $N_A = 10^{18}\\text{ cm}^{-3}$, $N_D = 10^{16}\\text{ cm}^{-3}$, $n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$, and $\\tau_p = 100\\text{ ns}$. First, $V_{bi} = 0.02585\\ln(10^{34}/10^{20}) = 0.833\\text{ V}$. Second, zero-bias junction capacitance is $C_{j0} = A\\sqrt{\\frac{q\\varepsilon_s N_D}{2 V_{bi}}} = 10^{-4}\\sqrt{\\frac{1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{16}}{2\\times 0.833}} = 3.16\\text{ pF}$. Third, at reverse bias $V_R = 5\\text{ V}$, $C_j(-5\\text{ V}) = \\frac{3.16}{\\sqrt{1 + 5/0.833}} = 1.19\\text{ pF}$; the $1/C_j^2$ slope $(1/1.194^2 - 1/3.156^2)/5 = 0.120\\text{ pF}^{-2}\\text{V}^{-1}$ recovers $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$. Fourth, at forward current $I_F = 1.0\\text{ mA}$, low-frequency diffusion capacitance is $C_d = \\frac{\\tau_p I_F}{2 V_T} = \\frac{10^{-7}\\times 10^{-3}}{2\\times 0.02585} = 1.93\\text{ nF} = 1934\\text{ pF}$—nearly $300\\times$ larger than the $\\approx 6.7\\text{ pF}$ junction capacitance at the same forward bias. The operating point additionally specifies $V_a\\approx0.647\\text{ V}$. Substituting that voltage into the depletion-capacitance formula gives 6.7 pF. With $I_F$ alone, determining $C_j$ also requires the diode’s forward $I$–$V$ relation.",
     "numbers": "Typical small-signal Si diode: reverse $C_j \\sim 0.5\\text{–}20\\text{ pF}$ ($10\\text{–}100\\text{ nF/cm}^2$); forward $C_d \\sim 0.1\\text{–}10\\text{ nF}$ at mA bias, exceeding $C_j$ by $10^2\\text{–}10^3\\times$.",
     "history": "William Shockley introduced both transition (junction) and diffusion capacitances along with the frequency-dependent admittance in his 1949 paper. Through the 1950s (e.g., Giacoletto & O'Connell, Hilibrand & Gold), $C\\text{–}V$ profiling became the standard non-destructive method for extracting doping profiles, while voltage-tuned junction capacitors spawned RF varactors.",
     "applications": "Reverse-biased $C_j$ powers voltage-controlled oscillators (varactors) and semiconductor fab $C\\text{–}V$ doping metrology, whereas minimizing forward $C_d$ drives fast-recovery diode design (gold lifetime-killing or majority-carrier Schottky diodes).",
@@ -1392,8 +1392,8 @@
      },
      {
       "name": "单边突变结雪崩击穿电压",
-      "tex": "V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B} \\approx 60\\left(\\frac{E_g}{1.1\\text{ eV}}\\right)^{3/2}\\left(\\frac{N_B}{10^{16}\\text{ cm}^{-3}}\\right)^{-3/4}\\text{ V}",
-      "meaning": "适用于非穿通（NPT）平面单边突变结，忽略结边缘曲率集中效应；$E_{\\text{crit}}$ 随 $N_B$ 缓慢增加（约 $N_B^{1/8}$），故 $V_{BR}$ 近似按 $N_B^{-3/4}$ 标度而非严格的 $N_B^{-1}$。",
+      "tex": "V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B}-V_{bi} \\approx 60\\left(\\frac{E_g}{1.1\\text{ eV}}\\right)^{3/2}\\left(\\frac{N_B}{10^{16}\\text{ cm}^{-3}}\\right)^{-3/4}\\text{ V}",
+      "meaning": "适用于非穿通（NPT）平面单边突变结，忽略结边缘曲率集中效应；$E_{\\text{crit}}$ 随 $N_B$ 缓慢增加（约 $N_B^{1/8}$），故 $V_{BR}$ 近似按 $N_B^{-3/4}$ 标度而非严格的 $N_B^{-1}$。 经验近似适用于击穿电压远大于内建势的情形。",
       "vars": [
        [
         "V_{BR}",
@@ -1414,6 +1414,11 @@
         "E_g",
         "半导体禁带宽度（Si 300 K 为 1.12）",
         "eV"
+       ],
+       [
+        "V_{bi}",
+        "内建电势",
+        "V"
        ]
       ]
      },
@@ -1448,7 +1453,7 @@
      "令 $M_n \\to \\infty$，立即得到精确的雪崩击穿积分判据；当 $\\alpha_n = \\alpha_p = \\alpha$ 时化简为 $\\int_0^W \\alpha\\,dx = 1$。",
      "对于单边突变结，电场呈线性分布 $E(x) = E_m(1 - x/W)$ 且 $V_R = \\frac{1}{2} E_m W = \\frac{\\varepsilon_s E_m^2}{2 q N_B}$；将临界峰值电场 $E_m = E_{\\text{crit}}$ 代入即得 $V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B}$。"
     ],
-    "example": "估算 $300\\text{ K}$ 下单边突变硅 $p^+n$ 二极管（$N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$，$\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$）的雪崩击穿电压与倍增效应。该掺杂下硅的临界电场 $E_{\\text{crit}} \\approx 4.0\\times 10^5\\text{ V/cm}$，代入得 $V_{BR} = \\frac{1.036\\times 10^{-12} \\times (4.0\\times 10^5)^2}{2 \\times 1.602\\times 10^{-19} \\times 10^{16}} = \\frac{0.1658}{3.204\\times 10^{-3}} = 51.7\\text{ V}$（与巴利加经验值 $53\\text{ V}$ 及施敏估算 $\\approx 60\\text{ V}$ 一致），击穿时耗尽区宽度 $W_{BR} = 2 V_{BR} / E_{\\text{crit}} = 2.59\\ \\mu\\text{m}$。取米勒指数 $n = 4$，当反偏升至 $V_R = 45\\text{ V}$ 时，$M = [1 - (45/51.7)^4]^{-1} = 2.35$；到 $V_R = 50\\text{ V}$ 时，倍增因子骤增至 $M = 8.0$。若需制作高压功率二极管而将 $N_D$ 降至 $10^{15}\\text{ cm}^{-3}$，$E_{\\text{crit}}$ 仅微降至约 $3.0\\times 10^5\\text{ V/cm}$，而 $V_{BR}$ 跃升至约 $290\\text{–}300\\text{ V}$，耗尽宽扩展至约 $19\\ \\mu\\text{m}$。",
+    "example": "300 K 的单边突变 Si $p^+n$ 结，取 $\\varepsilon_s=1.036\\times10^{-12}\\text{ F/cm}$、$N_D=10^{16}\\text{ cm}^{-3}$，估取 $E_{\\text{crit}}=400\\text{ kV/cm}$。忽略 $V_{bi}$ 时，$V_{BR}\\approx\\varepsilon_s E_{\\text{crit}}^2/(2qN_D)=51.7\\text{ V}$，$W_{BR}\\approx2.59\\,\\mu\\text{m}$。若取 Miller 指数 $n=4$，则 45 V 和 50 V 反偏下 $M$ 约为 2.35 和 8.0。把 $N_D$ 降至 $10^{15}\\text{ cm}^{-3}$ 并采用 300 kV/cm 的固定临界场，得到约 291 V、$W_{BR}\\approx19.4\\,\\mu\\text{m}$。实验用碰撞电离积分求临界场，两种掺杂下分别约为 51.7 V 和 251 V，后者对应约 279 kV/cm。",
     "numbers": "室温硅：$E_{\\text{crit}} \\approx 2\\text{–}6\\times 10^5\\text{ V/cm}$（$10^{14}\\text{–}10^{17}\\text{ cm}^{-3}$）；$N_B = 10^{16}\\text{ cm}^{-3}$ 时 $V_{BR} \\approx 52\\text{–}60\\text{ V}$，$10^{14}\\text{ cm}^{-3}$ 时 $V_{BR} \\approx 1.6\\text{–}1.9\\text{ kV}$；SiC/GaN 的 $E_{\\text{crit}} \\approx 2.5\\text{–}3.5\\times 10^6\\text{ V/cm}$。",
     "history": "1953 年贝尔实验室的 Kenneth G. McKay 与 Kenneth B. McAfee 首次在硅和锗 PN 结中实验证实了碰撞电离引起的载流子倍增，McKay 于 1954 年进一步建立了硅雪崩击穿的定量模型，明确将其与齐纳隧穿区分开来；1955–1957 年 Stewart L. Miller 提出了广泛沿用的倍增因子经验式。",
     "applications": "雪崩效应既是功率 MOSFET/IGBT 与高压二极管的耐压上限，也被主动用于高灵敏度光通信雪崩光电二极管（APD）、激光雷达单光子探测（SPAD）、稳压二极管及 TVS 静电浪涌保护器件。",
@@ -1484,12 +1489,12 @@
       "q": "为什么相同掺杂浓度下，碳化硅（SiC，$E_g \\approx 3.26\\text{ eV}$）PN 结的雪崩击穿电压远高于硅（Si，$E_g = 1.12\\text{ eV}$）？",
       "options": [
        "因为 SiC 的介电常数比硅大 10 倍",
-       "因为宽禁带要求更高的电离阈值动能，使临界击穿电场 $E_{\\text{crit}}$ 显著提高（约 8–10 倍）",
+       "较宽的带隙提高碰撞电离的能量门槛，SiC 的临界场通常显著高于 Si。",
        "因为 SiC 中没有声子散射",
        "因为 SiC 的本征载流子浓度远高于硅"
       ],
       "answer": 1,
-      "explain": "禁带越宽，碰撞电离所需动能阈值越高，临界击穿电场 $E_{\\text{crit}}$ 大幅抬高；而 $V_{BR} \\propto E_{\\text{crit}}^2 / N_B$，因此宽禁带半导体在同等耐压下可采用更高掺杂和更薄漂移区，大幅降低导通电阻。"
+      "explain": "临界场升高会提高击穿电压，因为单边结近似有 $V_{BR}+V_{bi}\\propto E_{\\text{crit}}^2/N_B$。两种材料的临界场之比随掺杂、晶向和电离系数而变。"
      }
     ]
    },
@@ -1544,8 +1549,8 @@
      },
      {
       "name": "One-sided abrupt breakdown voltage",
-      "tex": "V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B} \\approx 60\\left(\\frac{E_g}{1.1\\text{ eV}}\\right)^{3/2}\\left(\\frac{N_B}{10^{16}\\text{ cm}^{-3}}\\right)^{-3/4}\\text{ V}",
-      "meaning": "Valid for planar non-punch-through one-sided abrupt junctions, neglecting edge-curvature field crowding; because $E_{\\text{crit}}$ increases weakly as $N_B^{1/8}$, $V_{BR}$ scales roughly as $N_B^{-3/4}$.",
+      "tex": "V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B}-V_{bi} \\approx 60\\left(\\frac{E_g}{1.1\\text{ eV}}\\right)^{3/2}\\left(\\frac{N_B}{10^{16}\\text{ cm}^{-3}}\\right)^{-3/4}\\text{ V}",
+      "meaning": "Valid for planar non-punch-through one-sided abrupt junctions, neglecting edge-curvature field crowding; because $E_{\\text{crit}}$ increases weakly as $N_B^{1/8}$, $V_{BR}$ scales roughly as $N_B^{-3/4}$. The empirical approximation applies when the breakdown voltage is large compared with the built-in potential.",
       "vars": [
        [
         "V_{BR}",
@@ -1566,6 +1571,11 @@
         "E_g",
         "Bandgap energy (1.12 for Si at 300 K)",
         "eV"
+       ],
+       [
+        "V_{bi}",
+        "Built-in potential",
+        "V"
        ]
       ]
      },
@@ -1600,7 +1610,7 @@
      "Setting $M_n \\to \\infty$ yields the exact ionization integral condition, which reduces to $\\int_0^W \\alpha\\,dx = 1$ when $\\alpha_n = \\alpha_p = \\alpha$.",
      "For a one-sided abrupt junction with triangular field $E(x) = E_m(1 - x/W)$ and $V_R = \\frac{1}{2} E_m W = \\frac{\\varepsilon_s E_m^2}{2 q N_B}$, setting $E_m = E_{\\text{crit}}$ gives $V_{BR} = \\frac{\\varepsilon_s E_{\\text{crit}}^2}{2 q N_B}$."
     ],
-    "example": "Estimate the avalanche breakdown of a one-sided abrupt Si $p^+n$ diode at $300\\text{ K}$ with $N_D = 1.0\\times 10^{16}\\text{ cm}^{-3}$ and $\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$. At this doping, $E_{\\text{crit}} \\approx 4.0\\times 10^5\\text{ V/cm}$, yielding $V_{BR} = \\frac{1.036\\times 10^{-12} \\times (4.0\\times 10^5)^2}{2 \\times 1.602\\times 10^{-19} \\times 10^{16}} = \\frac{0.1658}{3.204\\times 10^{-3}} = 51.7\\text{ V}$ (consistent with Baliga's $53\\text{ V}$ and Sze's $\\approx 60\\text{ V}$ estimates), with breakdown depletion width $W_{BR} = 2 V_{BR}/E_{\\text{crit}} = 2.59\\ \\mu\\text{m}$. Using Miller exponent $n = 4$, the multiplication factor is $M = [1 - (45/51.7)^4]^{-1} = 2.35$ at $V_R = 45\\text{ V}$, jumping to $M = 8.0$ at $V_R = 50\\text{ V}$. Lowering $N_D$ tenfold to $10^{15}\\text{ cm}^{-3}$ reduces $E_{\\text{crit}}$ only slightly (to $\\approx 3.0\\times 10^5\\text{ V/cm}$) while boosting $V_{BR}$ to $\\approx 290\\text{–}300\\text{ V}$ and widening $W_{BR}$ to $\\approx 19\\ \\mu\\text{m}$.",
+    "example": "For a one-sided abrupt Si $p^+n$ diode at 300 K, take $\\varepsilon_s=1.036\\times10^{-12}\\text{ F/cm}$, $N_D=10^{16}\\text{ cm}^{-3}$, and an estimated $E_{\\text{crit}}=400\\text{ kV/cm}$. Neglecting $V_{bi}$ gives $V_{BR}\\approx\\varepsilon_s E_{\\text{crit}}^2/(2qN_D)=51.7\\text{ V}$ and $W_{BR}\\approx2.59\\,\\mu\\text{m}$. With Miller exponent $n=4$, $M$ is about 2.35 at 45 V and 8.0 at 50 V. At $N_D=10^{15}\\text{ cm}^{-3}$, assuming a fixed critical field of 300 kV/cm gives about 291 V and $W_{BR}\\approx19.4\\,\\mu\\text{m}$. The lab solves an impact-ionization integral and gives about 51.7 V and 251 V at the two dopings, with about 279 kV/cm for the latter.",
     "numbers": "Si at 300 K: $E_{\\text{crit}} \\approx 2\\text{–}6\\times 10^5\\text{ V/cm}$ ($10^{14}\\text{–}10^{17}\\text{ cm}^{-3}$); $V_{BR} \\approx 52\\text{–}60\\text{ V}$ at $10^{16}\\text{ cm}^{-3}$ and $\\approx 1.6\\text{–}1.9\\text{ kV}$ at $10^{14}\\text{ cm}^{-3}$; SiC/GaN $E_{\\text{crit}} \\approx 2.5\\text{–}3.5\\times 10^6\\text{ V/cm}$.",
     "history": "In 1953, Kenneth G. McKay and Kenneth B. McAfee at Bell Labs experimentally discovered carrier multiplication by impact ionization in silicon and germanium junctions, followed by McKay's 1954 quantitative theory distinguishing avalanche from Zener tunneling; Stewart L. Miller (1955–1957) then introduced the empirical multiplication factor $M$.",
     "applications": "Avalanche breakdown sets the voltage rating of power MOSFETs, IGBTs, and high-voltage diodes, while controlled avalanche multiplication powers fiber-optic avalanche photodiodes (APDs), LiDAR single-photon detectors (SPADs), voltage regulators, and TVS surge protectors.",
@@ -1636,12 +1646,12 @@
       "q": "Why does a silicon carbide (SiC, $E_g \\approx 3.26\\text{ eV}$) PN junction achieve a vastly higher avalanche breakdown voltage than a silicon ($E_g = 1.12\\text{ eV}$) junction at the same doping concentration?",
       "options": [
        "SiC has a dielectric constant 10× larger than silicon",
-       "Its wider bandgap raises the ionization energy threshold and boosts $E_{\\text{crit}}$ by roughly 8–10×",
+       "Its wider gap raises the impact-ionization energy threshold, and SiC typically sustains a much higher critical field than Si.",
        "SiC has no phonon scattering",
        "SiC has a much higher intrinsic carrier concentration than silicon"
       ],
       "answer": 1,
-      "explain": "A wider bandgap demands greater kinetic energy for impact ionization, raising $E_{\\text{crit}}$ nearly an order of magnitude; since $V_{BR} \\propto E_{\\text{crit}}^2/N_B$, SiC supports much higher voltage per unit thickness and doping."
+      "explain": "A higher critical field raises breakdown voltage because $V_{BR}+V_{bi}\\propto E_{\\text{crit}}^2/N_B$ in the one-sided model. The field ratio depends on doping, orientation and the ionization coefficients."
      }
     ]
    }

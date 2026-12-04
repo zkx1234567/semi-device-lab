@@ -8,13 +8,13 @@
      "在长沟道低场近似下，载流子与晶格保持热平衡，平均漂移速度与横向电场 $\\mathcal{E}$ 成正比，即 $v_d = \\mu_{\\mathrm{eff}}\\mathcal{E}$。随着沟道长度 $L$ 缩短至亚微米量级，即使施加 $1\\text{ V}$ 左右的漏源电压 $V_{DS}$，横向电场也能轻松超过 $10^4\\text{ V/cm}$。此时电子在两次散射之间从电场获得的动能远大于热平衡能 $\\frac{3}{2}k_B T$，成为“热载流子”。",
      "一旦热电子动能超过硅的光学声子能量 $\\hbar\\omega_{\\mathrm{op}} \\approx 63\\text{ meV}$，自发发射光学声子的散射通道迅速打开，成为极高效的能量耗散机制。进一步增大电场不再显著提升定向漂移速度，而是将额外能量几乎全部转化为晶格热振动，使漂移速度渐近于饱和速度 $v_{\\mathrm{sat}}$（$300\\text{ K}$ 下硅中电子约 $1.0\\times 10^7\\text{ cm/s}$，空穴约 $8\\times 10^6\\text{ cm/s}$）。",
      "在短沟道 MOSFET 中，速度饱和改变了器件的饱和机制：夹断尚未发生前，漏端附近的横向电场就率先达到饱和临界场 $\\mathcal{E}_{\\mathrm{sat}} = 2v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$，使沟道载流子以最大速度 $v_{\\mathrm{sat}}$ 通过，从而在更低的漏压 $V_{DS,\\mathrm{sat}} < V_{GS}-V_T$ 下提前进入饱和。在交互动画中拖动沟道长度 $L$ 滑块使其变短，或增大过驱动电压 $V_{GS}-V_T$，你会看到输出特性曲线 $I_D\\text{–}V_{DS}$ 的膝点明显左移，且等步长增大 $V_{GS}$ 时，饱和电流曲线的垂直间距由二次递增逐渐变为等间距的线性增长。",
-     "此外，在动画中升高温度 $T$ 滑块时，晶格声子数增多，不仅低场迁移率 $\\mu_{\\mathrm{eff}}$ 下降，饱和速度 $v_{\\mathrm{sat}}$ 也会略有降低（硅中从 $300\\text{ K}$ 升至 $400\\text{ K}$ 约下降 $10\\%$），因此饱和驱动电流随之减小；而在极度速度饱和极限下，跨导 $g_{m,\\mathrm{sat}} \\approx W C_{\\mathrm{ox}} v_{\\mathrm{sat}}$ 不再随 $1/L$ 增长，也不再依赖低场迁移率 $\\mu_{\\mathrm{eff}}$。"
+     "在硅中升温通常加强声子散射，降低低场迁移率，并可降低饱和速度。强速度饱和极限下，跨导趋近 $g_{m,\\mathrm{sat}}\\approx WC_{\\mathrm{ox}}v_{\\mathrm{sat}}$，对沟道长度和低场迁移率的直接依赖减弱。"
     ],
     "equations": [
      {
       "name": "分段速度-电场关系",
       "tex": "v_d(\\mathcal{E}) = \\begin{cases} \\dfrac{\\mu_{\\mathrm{eff}}\\mathcal{E}}{1 + \\mathcal{E}/\\mathcal{E}_{\\mathrm{sat}}}, & \\mathcal{E} < \\mathcal{E}_{\\mathrm{sat}} \\\\ v_{\\mathrm{sat}}, & \\mathcal{E} \\ge \\mathcal{E}_{\\mathrm{sat}} \\end{cases}, \\quad \\mathcal{E}_{\\mathrm{sat}} = \\frac{2v_{\\mathrm{sat}}}{\\mu_{\\mathrm{eff}}}",
-      "meaning": "Taur & Ning 常用分段解析模型，将低场线性漂移平滑过渡至高场饱和速度 $v_{\\mathrm{sat}}$。适用条件：稳态均匀场传输、忽略非稳态速度过冲，且需区分经验 Caughey–Thomas 公式中的特征场 $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$（本分段式含因子 2 以保证在 $\\mathcal{E}=\\mathcal{E}_{\\mathrm{sat}}$ 处连续）。",
+      "meaning": "Taur & Ning 常用分段解析模型，将低场线性漂移平滑过渡至高场饱和速度 $v_{\\mathrm{sat}}$。适用条件：稳态均匀场传输、忽略非稳态速度过冲，且需区分经验 Caughey–Thomas 公式中的特征场 $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$（本分段式含因子 2 以保证在 $\\mathcal{E}=\\mathcal{E}_{\\mathrm{sat}}$ 处连续）。 取 $\\mu_{\\mathrm{eff}}=300\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ 和 $v_{\\mathrm{sat}}=10^7\\text{ cm/s}$，速度曲线的参考起始尺度为 33.3 kV/cm，分段 I–V 模型的拼接场为 66.7 kV/cm。",
       "vars": [
        [
         "v_d",
@@ -165,13 +165,13 @@
      "Under the long-channel, low-field approximation, carriers remain in thermal equilibrium with the lattice and drift linearly with lateral field, $v_d = \\mu_{\\mathrm{eff}}\\mathcal{E}$. As channel length $L$ shrinks into the sub-micron regime, even a modest $1\\text{ V}$ drain bias creates fields well above $10^4\\text{ V/cm}$. Electrons then absorb energy from the field faster than acoustic phonons can dissipate it, becoming \"hot carriers\" with effective temperatures far above the lattice.",
      "Once carrier kinetic energy surpasses the optical phonon energy ($\\hbar\\omega_{\\mathrm{op}} \\approx 63\\text{ meV}$ in Si), spontaneous optical phonon emission opens as a highly efficient energy-loss channel. Further increases in electric field mostly heat the lattice rather than boosting directed drift, so the drift velocity asymptotically flattens at $v_{\\mathrm{sat}}$ (at $300\\text{ K}$ in Si, $\\approx 1.0\\times 10^7\\text{ cm/s}$ for electrons and $\\approx 8\\times 10^6\\text{ cm/s}$ for holes).",
      "In a short-channel MOSFET, velocity saturation fundamentally alters current saturation: before the channel can pinch off, the field near the drain reaches $\\mathcal{E}_{\\mathrm{sat}} = 2v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$, capping carrier speed at $v_{\\mathrm{sat}}$ and causing saturation at a reduced drain voltage $V_{DS,\\mathrm{sat}} < V_{GS}-V_T$. In the interactive animation, when you drag the channel length $L$ slider shorter or raise the overdrive voltage $V_{GS}-V_T$, watch the knee of the $I_D\\text{–}V_{DS}$ curves shift left and notice that evenly spaced $V_{GS}$ steps transition from quadratic spacing to nearly uniform linear spacing.",
-     "Try raising the temperature $T$ slider as well: increased phonon populations degrade both low-field mobility $\\mu_{\\mathrm{eff}}$ and $v_{\\mathrm{sat}}$ (dropping roughly $10\\%$ from $300\\text{ K}$ to $400\\text{ K}$ in Si), pulling the output curves downward. In the extreme velocity-saturation limit, transconductance approaches $g_{m,\\mathrm{sat}} \\approx W C_{\\mathrm{ox}} v_{\\mathrm{sat}}$, becoming independent of both $L$ and low-field mobility."
+     "Heating Si generally increases phonon scattering, lowering low-field mobility and potentially saturation velocity. In the strong velocity-saturation limit, transconductance approaches $g_{m,\\mathrm{sat}}\\approx WC_{\\mathrm{ox}}v_{\\mathrm{sat}}$, with less direct dependence on channel length and low-field mobility."
     ],
     "equations": [
      {
       "name": "Piecewise Velocity–Field Model",
       "tex": "v_d(\\mathcal{E}) = \\begin{cases} \\dfrac{\\mu_{\\mathrm{eff}}\\mathcal{E}}{1 + \\mathcal{E}/\\mathcal{E}_{\\mathrm{sat}}}, & \\mathcal{E} < \\mathcal{E}_{\\mathrm{sat}} \\\\ v_{\\mathrm{sat}}, & \\mathcal{E} \\ge \\mathcal{E}_{\\mathrm{sat}} \\end{cases}, \\quad \\mathcal{E}_{\\mathrm{sat}} = \\frac{2v_{\\mathrm{sat}}}{\\mu_{\\mathrm{eff}}}",
-      "meaning": "The analytical piecewise model (Taur & Ning) connecting linear drift to constant saturation velocity $v_{\\mathrm{sat}}$. Validity: steady-state transport without velocity overshoot; note the factor of 2 ensures continuity at $\\mathcal{E} = \\mathcal{E}_{\\mathrm{sat}}$, unlike the Caughey–Thomas scale field $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$.",
+      "meaning": "The analytical piecewise model (Taur & Ning) connecting linear drift to constant saturation velocity $v_{\\mathrm{sat}}$. Validity: steady-state transport without velocity overshoot; note the factor of 2 ensures continuity at $\\mathcal{E} = \\mathcal{E}_{\\mathrm{sat}}$, unlike the Caughey–Thomas scale field $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$. With $\\mu_{\\mathrm{eff}}=300\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ and $v_{\\mathrm{sat}}=10^7\\text{ cm/s}$, the characteristic onset scale is 33.3 kV/cm and the piecewise I–V splice field is 66.7 kV/cm.",
       "vars": [
        [
         "v_d",
@@ -612,12 +612,12 @@
      {
       "name": "DIBL 系数定义",
       "tex": "\\mathrm{DIBL} = -\\frac{\\Delta V_T}{\\Delta V_{DS}} = \\frac{V_T(V_{DS,\\mathrm{low}}) - V_T(V_{DS,\\mathrm{high}})}{V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}}}",
-      "meaning": "工程上表征漏致势垒降低的标准优值，单位常写为 $\\text{mV/V}$（通常取 $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$，$V_{DS,\\mathrm{high}} = V_{DD}$）。适用条件：弱反型/阈值提取电流恒定法、未进入穿通或雪崩区。",
+      "meaning": "工程上表征漏致势垒降低的标准优值，单位常写为 $\\text{mV/V}$（通常取 $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$，$V_{DS,\\mathrm{high}} = V_{DD}$）。适用条件：弱反型/阈值提取电流恒定法、未进入穿通或雪崩区。 将式中以 V/V 表示的比值乘以 1000 可得到 mV/V。",
       "vars": [
        [
         "\\mathrm{DIBL}",
         "漏致势垒降低系数（也记作 $\\eta$ 或 $\\sigma$）",
-        "\\text{mV/V}"
+        "\\text{V/V}"
        ],
        [
         "V_T",
@@ -670,7 +670,7 @@
      },
      {
       "name": "关态漏电放大倍数",
-      "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-q V_{DS,\\mathrm{high}}/(k_B T)}}{1 - e^{-q V_{DS,\\mathrm{low}}/(k_B T)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
+      "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-V_{DS,\\mathrm{high}}/(k_BT/q)}}{1 - e^{-V_{DS,\\mathrm{low}}/(k_BT/q)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
       "meaning": "由亚阈值摆幅 $S = n (k_B T/q)\\ln 10$ 直接估算高漏压引起的关态漏电暴增倍率；即使 $V_T$ 仅下降 $80\\text{–}100\\text{ mV}$，漏电也会跃升十倍以上。适用条件：亚阈值摆幅 $S$ 在该偏压区间近似恒定。",
       "vars": [
        [
@@ -681,7 +681,17 @@
        [
         "S",
         "亚阈值摆幅（$300\\text{ K}$ 理想下限 $60\\text{ mV/dec}$）",
-        "\\text{mV/dec}"
+        "\\text{V/dec}"
+       ],
+       [
+        "\\eta",
+        "DIBL 系数，取上一式直接得到的比值",
+        "V/V"
+       ],
+       [
+        "k_BT/q",
+        "热电压，指数中的电压比以伏特计",
+        "V"
        ]
       ]
      }
@@ -752,12 +762,12 @@
      {
       "name": "DIBL Figure of Merit",
       "tex": "\\mathrm{DIBL} = -\\frac{\\Delta V_T}{\\Delta V_{DS}} = \\frac{V_T(V_{DS,\\mathrm{low}}) - V_T(V_{DS,\\mathrm{high}})}{V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}}}",
-      "meaning": "Standard metric of drain-induced barrier lowering, usually quoted in $\\text{mV/V}$ between $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$ and $V_{DS,\\mathrm{high}} = V_{DD}$. Validity: constant-current $V_T$ extraction in subthreshold, prior to punch-through or avalanche breakdown.",
+      "meaning": "Standard metric of drain-induced barrier lowering, usually quoted in $\\text{mV/V}$ between $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$ and $V_{DS,\\mathrm{high}} = V_{DD}$. Validity: constant-current $V_T$ extraction in subthreshold, prior to punch-through or avalanche breakdown. Multiply the result in V/V by 1000 to report mV/V.",
       "vars": [
        [
         "\\mathrm{DIBL}",
         "Drain-induced barrier lowering coefficient (also written $\\eta$ or $\\sigma$)",
-        "\\text{mV/V}"
+        "\\text{V/V}"
        ],
        [
         "V_T",
@@ -810,7 +820,7 @@
      },
      {
       "name": "Off-State Leakage Multiplier",
-      "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-q V_{DS,\\mathrm{high}}/(k_B T)}}{1 - e^{-q V_{DS,\\mathrm{low}}/(k_B T)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
+      "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-V_{DS,\\mathrm{high}}/(k_BT/q)}}{1 - e^{-V_{DS,\\mathrm{low}}/(k_BT/q)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
       "meaning": "Quantifies the exponential jump in standby leakage from low to high $V_{DS}$ via subthreshold swing $S = n(k_B T/q)\\ln 10$; even an $80\\text{–}100\\text{ mV}$ shift increases $I_{\\mathrm{off}}$ by over an order of magnitude. Validity: roughly constant $S$ over the bias range.",
       "vars": [
        [
@@ -821,7 +831,17 @@
        [
         "S",
         "Subthreshold swing (ideal $60\\text{ mV/dec}$ at $300\\text{ K}$)",
-        "\\text{mV/dec}"
+        "\\text{V/dec}"
+       ],
+       [
+        "\\eta",
+        "DIBL coefficient, using the ratio as returned by the preceding card",
+        "V/V"
+       ],
+       [
+        "k_BT/q",
+        "Thermal voltage, so the exponential contains a ratio of voltages",
+        "V"
        ]
       ]
      }
@@ -931,7 +951,7 @@
      {
       "name": "一维穿通电压估算",
       "tex": "V_{PT} = \\frac{q N_A}{2\\varepsilon_s} (L - W_S)^2 - V_{bi} - V_{SB}",
-      "meaning": "由 $W_D = L - W_S$ 直接解出的穿通起始电压；当 $L \\gg W_S$ 且 $V_{SB}=0$ 时近似满足 $V_{PT} \\propto N_A L^2$，表明缩短沟道时 $V_{PT}$ 急剧下降，而提高 $N_A$ 可迅速抬高 $V_{PT}$。适用条件：一维突变结近似，通常给出实际二维器件的下界估计。",
+      "meaning": "由 $W_D = L - W_S$ 直接解出的穿通起始电压；当 $L \\gg W_S$ 且 $V_{SB}=0$ 时近似满足 $V_{PT} \\propto N_A L^2$，表明缩短沟道时 $V_{PT}$ 急剧下降，而提高 $N_A$ 可迅速抬高 $V_{PT}$。适用条件：一维突变结近似，通常给出实际二维器件的下界估计。 要得到正的起始电压，需 $L>W_S$ 且 $W_S+W_D(0)<L$；否则在零漏极偏压时已发生耗尽区重叠。",
       "vars": [
        [
         "V_{PT}",
@@ -1070,7 +1090,7 @@
      {
       "name": "1D Punch-Through Voltage Estimate",
       "tex": "V_{PT} = \\frac{q N_A}{2\\varepsilon_s} (L - W_S)^2 - V_{bi} - V_{SB}",
-      "meaning": "Approximate drain voltage for punch-through onset obtained from $W_D = L - W_S$; when $L \\gg W_S$ and $V_{SB}=0$, it scales as $V_{PT} \\propto N_A L^2$, highlighting strong sensitivity to $L$ and $N_A$. Validity: 1D abrupt step-junction estimate (typically a conservative lower bound for subsurface onset).",
+      "meaning": "Approximate drain voltage for punch-through onset obtained from $W_D = L - W_S$; when $L \\gg W_S$ and $V_{SB}=0$, it scales as $V_{PT} \\propto N_A L^2$, highlighting strong sensitivity to $L$ and $N_A$. Validity: 1D abrupt step-junction estimate (typically a conservative lower bound for subsurface onset). A positive onset voltage requires $L>W_S$ and $W_S+W_D(0)<L$. Otherwise the depletion regions already overlap at zero drain bias.",
       "vars": [
        [
         "V_{PT}",
@@ -1166,9 +1186,9 @@
     "analogy": "把栅极和沟道之间的绝缘层想象成一堵隔音防漏墙：为了听清对方（维持高栅电容），工程师不断把普通的砖墙（$\\mathrm{SiO}_2$）削薄，薄到只剩几层原子时，电子就像能“穿墙而过”的幽灵，直接隧穿过去造成严重漏水。改用高 $k$ 介质好比换成高透声率的厚混凝土墙——它让电场依然轻松穿透（电容不变），却靠厚实的物理厚度把“穿墙幽灵”牢牢挡住。这个类比的局限在于：隧穿概率不仅取决于墙的厚度，还指数级敏感于材料势垒高度 $\\Phi_B$ 与隧穿有效质量 $m^*$，而高 $k$ 材料往往势垒更低，必须在高 $k$ 与高 $\\Phi_B$ 之间权衡。",
     "principle": [
      "为了在缩短沟道时抑制 DIBL 和 $V_T$ 滚降，Dennard 缩放要求同步减薄 $\\mathrm{SiO}_2$ 栅氧化层厚度 $t_{\\mathrm{ox}}$ 以增大 $C_{\\mathrm{ox}} = \\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}}$。$\\mathrm{SiO}_2$ 拥有高达 $9\\text{ eV}$ 的禁带宽度，相对硅导带具有 $\\Phi_B \\approx 3.1\\text{ eV}$ 的高势垒，在经典物理下 $300\\text{ K}$ 的热电子（$k_B T \\approx 26\\text{ meV}$）绝对不可能翻越。",
-     "然而在量子力学中，电子波函数在势垒内并非瞬间归零，而是以衰减常数 $\\kappa = \\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}/\\hbar$ 呈指数衰减。当氧化层电压 $q V_{\\mathrm{ox}} > \\Phi_B$（较厚氧化层加高场，如闪存擦写）时，电子穿过三角形势垒，称为 **Fowler–Nordheim（FN）隧穿**；而当逻辑器件 $t_{\\mathrm{ox}}$ 缩至 $3\\text{ nm}$ 以下且工作在低电压（$q V_{\\mathrm{ox}} < \\Phi_B$）时，电子直接穿透整个梯形势垒到达另一侧，称为**直接隧穿**（direct tunneling）。由 WKB 近似可知，在 $\\mathrm{SiO}_2$ 中，厚度每减小区区 $0.2\\text{ nm}$（不到一个分子层），栅极隧穿电流密度 $J_G$ 就暴增约 $1$ 个数量级！",
-     "到 $1.2\\text{ nm}$ 左右时，$\\mathrm{SiO}_2$ 厚度仅约 $4\\text{–}5$ 层原子，静态栅漏电密度超过 $10\\text{–}100\\text{ A/cm}^2$，芯片哪怕不计算也会迅速过热，宣告了传统 $\\mathrm{SiO}_2$ 缩放的终结。解决之道是引入高 $k$ 介质（如 $\\mathrm{HfO}_2$，$k \\approx 22\\text{–}25$，约为 $\\mathrm{SiO}_2$ 介电常数 $3.9$ 的 $6$ 倍）：在维持相同电容（即相同等效氧化层厚度 $\\mathrm{EOT} = t_{\\mathrm{hk}} \\cdot k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}}$）的前提下，物理厚度 $t_{\\mathrm{hk}}$ 可增大数倍，从而令 WKB 指数项 $-2\\kappa t$ 急剧加深，将栅漏电削减 $10^3\\text{–}10^5$ 倍。",
-     "在交互动画中，先保持介质为 $\\mathrm{SiO}_2$（$k=3.9$），向左拖动氧化层厚度 $t_{\\mathrm{ox}}$ 滑块从 $3\\text{ nm}$ 降至 $1\\text{ nm}$：你会看到波函数穿透势垒后的振幅显著抬升，漏电仪表盘沿对数坐标狂飙数个数量级；接着切换或调高介电常数 $k$ 滑块（固定 EOT 不变），观察势垒的物理宽度大幅拉宽——尽管高 $k$ 材料的势垒高度 $\\Phi_B$ 略低于 $\\mathrm{SiO}_2$，更厚的物理势垒依然使透射波函数迅速衰减、漏电流骤降。同时需注意，实用工艺必须搭配金属栅（HKMG）取代多晶硅栅，以消除多晶硅耗尽效应及界面费米能级钉扎。"
+     "电子波函数进入绝缘层后衰减。对矩形势垒，衰减常数为 $\\kappa=\\sqrt{2m_{\\mathrm{ox}}^*\\Phi_B}/\\hbar$。氧化层压降小于势垒对应的电压时，电子可直接穿过梯形势垒。偏压较高、势垒成为三角形时，常用 Fowler–Nordheim 模型。按低偏压 WKB 估计，减薄 0.2 nm 可使 $\\mathrm{SiO}_2$ 势垒的透射系数增大约一个数量级。",
+     "物理厚度越小，直接隧穿的贡献越强；给出漏电流密度还需要堆栈结构、氧化层偏压和载流子供给。高介电常数材料可在相同 EOT 下保持较大物理厚度，例如单层介质有 $\\mathrm{EOT}=t_{\\mathrm{hk}}k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}}$。实际漏电还取决于势垒与缺陷。",
+     "在实验中保持氧化层压降不变，先选 SiO₂ 并减小 EOT，观察示意透射和电流的上升。再固定 EOT 切换到高介电常数材料，观察物理厚度及势垒改变。电流读数采用示意标定。"
     ],
     "equations": [
      {
@@ -1199,29 +1219,44 @@
        [
         "\\Phi_B",
         "硅-介质导带势垒高度",
-        "\\text{J} \\text{ 或 } \\text{eV}"
+        "J"
        ]
       ]
      },
      {
       "name": "Fowler–Nordheim 隧穿电流密度",
       "tex": "J_{\\mathrm{FN}} = \\frac{q^3 \\mathcal{E}_{\\mathrm{ox}}^2}{16\\pi^2 \\hbar \\Phi_B} \\exp\\!\\left( -\\frac{4 \\sqrt{2 m_{\\mathrm{ox}}^*} \\Phi_B^{3/2}}{3 q \\hbar \\mathcal{E}_{\\mathrm{ox}}} \\right)",
-      "meaning": "高氧化层电场下电子穿透三角形势垒的电流密度，仅取决于氧化层电场 $\\mathcal{E}_{\\mathrm{ox}}$ 而与物理厚度无直接关系。适用条件：$q V_{\\mathrm{ox}} > \\Phi_B$（厚氧化层高压区，常见于 NAND 闪存编程/擦除）、WKB 近似、忽略镜像力势垒降低。",
+      "meaning": "高氧化层电场下电子穿透三角形势垒的电流密度，仅取决于氧化层电场 $\\mathcal{E}_{\\mathrm{ox}}$ 而与物理厚度无直接关系。适用条件：$q V_{\\mathrm{ox}} > \\Phi_B$（厚氧化层高压区，常见于 NAND 闪存编程/擦除）、WKB 近似、忽略镜像力势垒降低。 用 SI 输入时得到 $\\text{A/m}^2$，乘 $10^{-4}$ 可换成 $\\text{A/cm}^2$。",
       "vars": [
        [
         "J_{\\mathrm{FN}}",
         "Fowler–Nordheim 隧穿电流密度",
-        "\\text{A/cm}^2"
+        "\\text{A/m}^2"
        ],
        [
         "\\mathcal{E}_{\\mathrm{ox}}",
         "氧化层内电场 $V_{\\mathrm{ox}}/t_{\\mathrm{ox}}$",
-        "\\text{V/cm}"
+        "V/m"
        ],
        [
         "\\hbar",
         "约化普朗克常数（$1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$）",
         "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "\\Phi_B",
+        "注入势垒能量",
+        "J"
+       ],
+       [
+        "q",
+        "元电荷",
+        "C"
+       ],
+       [
+        "m_{\\mathrm{ox}}^*",
+        "氧化层隧穿质量",
+        "kg"
        ]
       ]
      },
@@ -1265,8 +1300,8 @@
      "为了维持栅电容 $C_{\\mathrm{ox}} = \\frac{\\varepsilon_0 k_{\\mathrm{SiO}_2}}{\\mathrm{EOT}}$ 不变，用高 $k$ 叠层替代纯 $\\mathrm{SiO}_2$ 时，由串联电容关系 $\\frac{1}{C_{\\mathrm{ox}}} = \\frac{t_{\\mathrm{IL}}}{\\varepsilon_0 k_{\\mathrm{SiO}_2}} + \\frac{t_{\\mathrm{hk}}}{\\varepsilon_0 k_{\\mathrm{hk}}}$ 可得 $t_{\\mathrm{hk}} = (\\mathrm{EOT} - t_{\\mathrm{IL}})\\frac{k_{\\mathrm{hk}}}{k_{\\mathrm{SiO}_2}}$。",
      "叠层的总 WKB 指数变为 $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{IL}} + 2\\kappa_{\\mathrm{hk}} t_{\\mathrm{hk}}$；只要高 $k$ 材料满足品质因数 $k_{\\mathrm{hk}}\\sqrt{m_{\\mathrm{hk}}^* \\Phi_{B,\\mathrm{hk}}} > k_{\\mathrm{SiO}_2}\\sqrt{m_{\\mathrm{SiO}_2}^* \\Phi_{B,\\mathrm{SiO}_2}}$，总指数便大于纯 $\\mathrm{SiO}_2$，隧穿漏电呈指数级下降。"
     ],
-    "example": "设定目标等效氧化层厚度 $\\mathrm{EOT} = 1.0\\text{ nm}$（对应 $C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$），比较低偏压矩形势垒近似下纯 $\\mathrm{SiO}_2$ 与 $\\mathrm{HfO}_2$ 高 $k$ 叠层的隧穿透射率。方案 A（纯 $\\mathrm{SiO}_2$，$t_{\\mathrm{ox}} = 1.0\\text{ nm}$）：取 $\\Phi_B = 3.1\\text{ eV}$，$m_{\\mathrm{ox}}^* = 0.50 m_0$，则 $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$，指数项 $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$。方案 B（实际高 $k$ 叠层：$t_{\\mathrm{IL}} = 0.5\\text{ nm}$ $\\mathrm{SiO}_2$ 界面层 + $\\mathrm{HfO}_2$，取 $k_{\\mathrm{hk}} = 22$，$\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$，$m_{\\mathrm{hk}}^* = 0.20 m_0$）：维持 $\\mathrm{EOT} = 1.0\\text{ nm}$ 需 $\\mathrm{HfO}_2$ 物理厚度 $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$（总物理厚 $3.32\\text{ nm}$）。计算 $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$，叠层总指数为 $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$。透射比 $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$——在电容完全相同的前提下，高 $k$ 叠层将隧穿漏电骤降了超过 $1.2\\times 10^4$ 倍！",
-    "numbers": "$\\mathrm{SiO}_2$（$k=3.9,\\, \\Phi_B\\approx 3.1\\text{ eV}$）厚度每减薄 $0.2\\text{ nm}$，直接隧穿电流约增 $10\\times$；$t_{\\mathrm{ox}} = 1.2\\text{ nm}$ 时 $J_G \\sim 10\\text{–}100\\text{ A/cm}^2$。$\\mathrm{HfO}_2$（$k\\approx 22\\text{–}25,\\, E_g\\approx 5.7\\text{ eV},\\, \\Phi_B\\approx 1.5\\text{ eV}$）在相同 EOT 下可将栅漏电降低 $10^3\\text{–}10^5$ 倍。",
+    "example": "设定目标等效氧化层厚度 $\\mathrm{EOT} = 1.0\\text{ nm}$（对应 $C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$），比较低偏压矩形势垒近似下纯 $\\mathrm{SiO}_2$ 与 $\\mathrm{HfO}_2$ 高 $k$ 叠层的隧穿透射率。方案 A（纯 $\\mathrm{SiO}_2$，$t_{\\mathrm{ox}} = 1.0\\text{ nm}$）：取 $\\Phi_B = 3.1\\text{ eV}$，$m_{\\mathrm{ox}}^* = 0.50 m_0$，则 $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$，指数项 $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$。方案 B（实际高 $k$ 叠层：$t_{\\mathrm{IL}} = 0.5\\text{ nm}$ $\\mathrm{SiO}_2$ 界面层 + $\\mathrm{HfO}_2$，取 $k_{\\mathrm{hk}} = 22$，$\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$，$m_{\\mathrm{hk}}^* = 0.20 m_0$）：维持 $\\mathrm{EOT} = 1.0\\text{ nm}$ 需 $\\mathrm{HfO}_2$ 物理厚度 $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$（总物理厚 $3.32\\text{ nm}$）。计算 $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$，叠层总指数为 $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$。透射比 $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$。 这是相同栅电容下的无量纲透射比；由透射换算绝对电流还需要载流子供给与偏压模型。",
+    "numbers": "对 Si/$\\mathrm{SiO}_2$，取 $\\Phi_B\\approx3.1\\text{ eV}$、$\\kappa\\approx6.4\\text{ nm}^{-1}$。低偏压矩形势垒减薄 0.2 nm 时，WKB 透射系数约增大 $e^{2\\kappa(0.2\\,\\text{nm})}\\approx13$ 倍。要报告绝对 $J_G$，还需给出堆栈、氧化层偏压和经校准的载流子供给或量测条件。高介电常数有利于在相同 EOT 下增加物理厚度。",
     "history": "1990 年代中期，随着 $\\mathrm{SiO}_2$ 栅氧逼近 $2\\text{ nm}$ 量子隧穿墙（Lo 等 1997；Wilk 等 2001 综述），产业界展开了长达十年的高 $k$ 替代材料攻关。2007 年 Intel 率先在 $45\\text{ nm}$ 节点量产铪基高 $k$/金属栅（HKMG）晶体管，被誉为 MOSFET 诞生以来最具革命性的材料变革。",
     "applications": "高 $k$/金属栅（HKMG）已成为所有 $45\\text{ nm}$ 及以下先进逻辑工艺的标准配置；而在非易失性存储器（NAND 闪存）中，工程师则巧妙利用厚氧化层下的 Fowler–Nordheim 隧穿来实现浮栅/电荷俘获层的编程与擦除。",
     "misconceptions": [
@@ -1315,9 +1350,9 @@
     "analogy": "Think of the gate insulator as a wall separating the gate from the channel: to keep strong electrostatic coupling (high capacitance), engineers kept shaving the conventional brick wall ($\\mathrm{SiO}_2$) thinner until only a few atomic layers remained, allowing electrons to ghost straight through it by quantum tunneling. Switching to a high-$k$ dielectric is like building a much thicker wall out of a material that lets electric fields pass effortlessly while physically blocking the ghosts. The analogy breaks down because tunneling probability depends exponentially not only on physical thickness, but also on barrier height $\\Phi_B$ and tunneling effective mass $m^*$—and higher-$k$ materials typically have lower barriers, forcing a careful materials trade-off.",
     "principle": [
      "To preserve gate control and suppress DIBL and $V_T$ roll-off, Dennard scaling thinned the $\\mathrm{SiO}_2$ gate dielectric in step with channel length $L$, boosting $C_{\\mathrm{ox}} = \\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}}$. With a wide bandgap ($\\approx 9\\text{ eV}$) and a large conduction-band offset ($\\Phi_B \\approx 3.1\\text{ eV}$ relative to Si), $\\mathrm{SiO}_2$ completely blocks classical thermionic emission at $300\\text{ K}$ ($k_B T \\approx 26\\text{ meV}$).",
-     "Quantum mechanically, however, an electron's wavefunction does not vanish abruptly at the barrier; it decays exponentially inside the insulator with decay constant $\\kappa = \\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}/\\hbar$. At high oxide bias ($q V_{\\mathrm{ox}} > \\Phi_B$, typical of thick oxides in flash memory), electrons tunnel through a triangular barrier via **Fowler–Nordheim (FN) tunneling**. When logic oxides thin below $\\sim 3\\text{ nm}$ at low bias ($q V_{\\mathrm{ox}} < \\Phi_B$), electrons penetrate the entire trapezoidal barrier via **direct tunneling**. Under the WKB approximation, thinning $\\mathrm{SiO}_2$ by just $0.2\\text{ nm}$ (less than one monolayer) multiplies gate leakage density $J_G$ by roughly $10\\times$.",
-     "By $t_{\\mathrm{ox}} \\approx 1.2\\text{ nm}$ (only 4–5 atomic layers), direct tunneling pushes $J_G$ past $10\\text{–}100\\text{ A/cm}^2$, making standby power unsustainable and ending pure $\\mathrm{SiO}_2$ scaling. High-$k$ dielectrics such as $\\mathrm{HfO}_2$ ($k \\approx 22\\text{–}25$, roughly $6\\times$ larger than $\\mathrm{SiO}_2$'s $3.9$) break this bottleneck: to achieve the same capacitance—expressed as Equivalent Oxide Thickness $\\mathrm{EOT} = t_{\\mathrm{hk}}(k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}})$—the physical layer can be made several times thicker, deepening the WKB exponent $-2\\kappa t$ and cutting leakage by $10^3\\text{–}10^5\\times$.",
-     "In the interactive animation, first keep $\\mathrm{SiO}_2$ ($k=3.9$) and slide $t_{\\mathrm{ox}}$ down from $3\\text{ nm}$ to $1\\text{ nm}$: watch the transmitted electron wavefunction grow rapidly and the logarithmic leakage meter soar by orders of magnitude. Then increase the dielectric constant $k$ slider at fixed EOT: even though the barrier height $\\Phi_B$ drops slightly for high-$k$ oxides, the much wider physical barrier chokes off the evanescent wave and drops leakage dramatically. In real CMOS, a metal gate (HKMG) must replace polysilicon alongside $\\mathrm{HfO}_2$ to eliminate poly-depletion and interface Fermi-level pinning."
+     "The electron wavefunction decays into the insulator. For a rectangular barrier, $\\kappa=\\sqrt{2m_{\\mathrm{ox}}^*\\Phi_B}/\\hbar$. At oxide voltages below the barrier energy divided by charge, electrons can tunnel directly through a trapezoidal barrier. The Fowler–Nordheim model applies at higher bias when the barrier is triangular. In the low-bias WKB estimate, thinning $\\mathrm{SiO}_2$ by 0.2 nm can increase transmission by roughly an order of magnitude.",
+     "A thinner dielectric increases direct tunneling. Predicting current density also requires the stack, oxide bias and carrier supply. A high-permittivity dielectric can be physically thicker at the same EOT, with $\\mathrm{EOT}=t_{\\mathrm{hk}}k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}}$ for a single layer. Actual leakage also depends on the barriers and defects.",
+     "At fixed oxide voltage, select SiO₂ and reduce EOT to observe the rise in modeled transmission and current. Then hold EOT fixed and switch to a high-permittivity dielectric to see how physical thickness and barrier height change. The current readout uses an illustrative calibration."
     ],
     "equations": [
      {
@@ -1348,29 +1383,44 @@
        [
         "\\Phi_B",
         "Si-to-dielectric conduction-band barrier height",
-        "\\text{J} \\text{ or } \\text{eV}"
+        "J"
        ]
       ]
      },
      {
       "name": "Fowler–Nordheim Tunneling Current Density",
       "tex": "J_{\\mathrm{FN}} = \\frac{q^3 \\mathcal{E}_{\\mathrm{ox}}^2}{16\\pi^2 \\hbar \\Phi_B} \\exp\\!\\left( -\\frac{4 \\sqrt{2 m_{\\mathrm{ox}}^*} \\Phi_B^{3/2}}{3 q \\hbar \\mathcal{E}_{\\mathrm{ox}}} \\right)",
-      "meaning": "Tunneling current density through a triangular barrier at high oxide fields, depending solely on $\\mathcal{E}_{\\mathrm{ox}}$ rather than thickness directly. Validity: $q V_{\\mathrm{ox}} > \\Phi_B$ (e.g., NAND flash program/erase), WKB approximation, neglecting image-force barrier lowering.",
+      "meaning": "Tunneling current density through a triangular barrier at high oxide fields, depending solely on $\\mathcal{E}_{\\mathrm{ox}}$ rather than thickness directly. Validity: $q V_{\\mathrm{ox}} > \\Phi_B$ (e.g., NAND flash program/erase), WKB approximation, neglecting image-force barrier lowering. SI inputs give $\\text{A/m}^2$. Multiply by $10^{-4}$ to report $\\text{A/cm}^2$.",
       "vars": [
        [
         "J_{\\mathrm{FN}}",
         "Fowler–Nordheim tunneling current density",
-        "\\text{A/cm}^2"
+        "\\text{A/m}^2"
        ],
        [
         "\\mathcal{E}_{\\mathrm{ox}}",
         "Oxide electric field $V_{\\mathrm{ox}}/t_{\\mathrm{ox}}$",
-        "\\text{V/cm}"
+        "V/m"
        ],
        [
         "\\hbar",
         "Reduced Planck constant ($1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$)",
         "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "\\Phi_B",
+        "Injection barrier energy",
+        "J"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "C"
+       ],
+       [
+        "m_{\\mathrm{ox}}^*",
+        "Oxide tunneling mass",
+        "kg"
        ]
       ]
      },
@@ -1414,8 +1464,8 @@
      "To keep $C_{\\mathrm{ox}} = \\frac{\\varepsilon_0 k_{\\mathrm{SiO}_2}}{\\mathrm{EOT}}$ constant with a high-$k$ stack, series capacitance $\\frac{1}{C_{\\mathrm{ox}}} = \\frac{t_{\\mathrm{IL}}}{\\varepsilon_0 k_{\\mathrm{SiO}_2}} + \\frac{t_{\\mathrm{hk}}}{\\varepsilon_0 k_{\\mathrm{hk}}}$ dictates $t_{\\mathrm{hk}} = (\\mathrm{EOT} - t_{\\mathrm{IL}})\\frac{k_{\\mathrm{hk}}}{k_{\\mathrm{SiO}_2}}$.",
      "The combined WKB exponent becomes $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{IL}} + 2\\kappa_{\\mathrm{hk}} t_{\\mathrm{hk}}$; whenever a candidate dielectric satisfies $k_{\\mathrm{hk}}\\sqrt{m_{\\mathrm{hk}}^* \\Phi_{B,\\mathrm{hk}}} > k_{\\mathrm{SiO}_2}\\sqrt{m_{\\mathrm{SiO}_2}^* \\Phi_{B,\\mathrm{SiO}_2}}$, the stack suppresses leakage exponentially at identical EOT."
     ],
-    "example": "Compare low-bias rectangular-barrier WKB transmission at a target $\\mathrm{EOT} = 1.0\\text{ nm}$ ($C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$). Case A (pure $\\mathrm{SiO}_2$, $t_{\\mathrm{ox}} = 1.0\\text{ nm}$): with $\\Phi_B = 3.1\\text{ eV}$ and $m_{\\mathrm{ox}}^* = 0.50 m_0$, $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$, giving exponent $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$. Case B (realistic high-$k$ stack: $t_{\\mathrm{IL}} = 0.5\\text{ nm}$ interfacial $\\mathrm{SiO}_2$ plus $\\mathrm{HfO}_2$ with $k_{\\mathrm{hk}} = 22$, $\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$, $m_{\\mathrm{hk}}^* = 0.20 m_0$): matching $\\mathrm{EOT} = 1.0\\text{ nm}$ requires $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$ (total physical thickness $3.32\\text{ nm}$). Here $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$, yielding a total exponent $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$. The transmission ratio is $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$—over $1.2\\times 10^4\\times$ lower leakage at the exact same gate capacitance!",
-    "numbers": "In $\\mathrm{SiO}_2$ ($k=3.9,\\, \\Phi_B \\approx 3.1\\text{ eV}$), thinning by $0.2\\text{ nm}$ increases direct tunneling by $\\sim 10\\times$, reaching $J_G \\sim 10\\text{–}100\\text{ A/cm}^2$ at $1.2\\text{ nm}$. $\\mathrm{HfO}_2$ ($k \\approx 22\\text{–}25,\\, E_g \\approx 5.7\\text{ eV},\\, \\Phi_B \\approx 1.5\\text{ eV}$) cuts leakage by $10^3\\text{–}10^5\\times$ at equal EOT.",
+    "example": "Compare low-bias rectangular-barrier WKB transmission at a target $\\mathrm{EOT} = 1.0\\text{ nm}$ ($C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$). Case A (pure $\\mathrm{SiO}_2$, $t_{\\mathrm{ox}} = 1.0\\text{ nm}$): with $\\Phi_B = 3.1\\text{ eV}$ and $m_{\\mathrm{ox}}^* = 0.50 m_0$, $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$, giving exponent $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$. Case B (realistic high-$k$ stack: $t_{\\mathrm{IL}} = 0.5\\text{ nm}$ interfacial $\\mathrm{SiO}_2$ plus $\\mathrm{HfO}_2$ with $k_{\\mathrm{hk}} = 22$, $\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$, $m_{\\mathrm{hk}}^* = 0.20 m_0$): matching $\\mathrm{EOT} = 1.0\\text{ nm}$ requires $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$ (total physical thickness $3.32\\text{ nm}$). Here $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$, yielding a total exponent $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$. The transmission ratio is $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$. This is a dimensionless transmission ratio at equal gate capacitance. Converting transmission to absolute current also requires a carrier-supply and bias model.",
+    "numbers": "For Si/$\\mathrm{SiO}_2$, take $\\Phi_B\\approx3.1\\text{ eV}$ and $\\kappa\\approx6.4\\text{ nm}^{-1}$. Thinning a low-bias rectangular barrier by 0.2 nm increases WKB transmission by about $e^{2\\kappa(0.2\\,\\text{nm})}\\approx13$. Absolute $J_G$ also requires the stack, oxide bias and a calibrated carrier-supply model or measurement conditions. A high dielectric constant allows greater physical thickness at a given EOT.",
     "history": "As $\\mathrm{SiO}_2$ neared the $2\\text{ nm}$ direct-tunneling wall in the mid-1990s (Lo et al. 1997; Wilk, Wallace & Anthony 2001), the industry spent a decade screening alternative oxides. In 2007, Intel introduced hafnium-based High-$k$/Metal Gate (HKMG) stacks in 45 nm volume production, marking the biggest materials shift in CMOS since the 1960s.",
     "applications": "HKMG stacks are universal in 45 nm and smaller logic CMOS to keep standby gate power in check, while NAND flash memory intentionally harnesses Fowler–Nordheim tunneling through thicker oxides to program and erase stored charge.",
     "misconceptions": [

@@ -5,36 +5,36 @@
     "summary": "当大量原子规则排列成周期性晶体时，孤立原子的分立能级因波函数交叠分裂并展宽为连续的允许能带与禁止出现的禁带，从根本上决定了材料是导体、半导体还是绝缘体。",
     "analogy": "把两个完全相同的耦合单摆连在一起，原本单一的共振频率会分裂成一高一低两个模式；若把约 $10^{23}$ 个硅原子排成晶体，每个原子能级就分裂成极其致密的“楼层”（能带），楼层之间是电子无法停留的“中空层”（禁带）。然而这一经典类比有两处失效：第一，经典摆球不受泡利不相容原理限制，而电子必须逐级填满低能态；第二，真实晶体中的电子是带有波矢 $k$ 的量子布洛赫波，能带不仅有高低，还存在动量空间中的直接与间接带隙之分。",
     "principle": [
-     "在孤立硅原子中，价电子处于分立的 $3s$ 与 $3p$ 轨道。当你在交互动画中拖动原子间距滑块、把原子逐步拉近至硅的平衡晶格常数 $a = 5.43\\text{ Å}$ 时，相邻原子的电子波函数发生交叠并形成 $sp^3$ 杂化共价键，原本简并的能级分裂成成键态（价带，Valence Band）和反键态（导带，Conduction Band），其间被宽度为 $E_g = E_c - E_v$ 的禁带（Bandgap）隔开。在绝对零度下，泡利不相容原理使硅的价带恰好被电子填满、导带完全空置。",
+     "孤立硅原子的四个价电子占据离散的 $3s$ 与 $3p$ 轨道。成晶后，近邻轨道重叠形成 $sp^3$ 共价键，能级展宽为成键价带和反键导带，两者之间的能隙为 $E_g=E_c-E_v$。本实验用一维周期势说明能带如何形成。调节势垒高度和宽度可观察能带与禁带的变化，默认约 2.23 eV 是该模型的第一禁带。",
      "从波动视角看，规则晶格构成周期势场 $V(x+a)=V(x)$。根据布洛赫定理，晶体中的单电子本征态可写为平面波乘以晶格周期函数 $\\psi_{n,k}(x)=u_{n,k}(x)e^{ikx}$。在布里渊区边界 $k=\\pm\\pi/a$ 处，电子波发生布拉格反射形成两种驻波：一种概率密度集中在正离子实附近（势能更低），另一种集中在离子实之间（势能更高），两者能量差便打开了禁带。这一经典能带模型建立在单电子近似（忽略电子间强关联）、绝热近似（先固定离子实位置）以及理想无限周期晶格（忽略缺陷与表面态）的基础之上。",
      "在动量空间 $E(k)$ 能带图中，若导带底（CBM）与价带顶（VBM）位于同一波矢 $k$（如 GaAs 均在 $\\Gamma$ 点 $k=0$），称为直接带隙半导体，电子跃迁可直接发射或吸收光子；而硅的价带顶在 $\\Gamma$ 点，导带底却位于沿 $\\langle 100\\rangle$ 方向约 $85\\%$ 布里渊区处的六个等价能谷，属于间接带隙半导体，带间光学跃迁必须借助晶格振动（声子，Phonon）来满足动量守恒，因此硅发光效率极低。",
-     "在动画中提高温度 $T$ 时，你会观察到禁带宽度 $E_g$ 略微收窄。这是因为热膨胀增大了原子间距，同时更剧烈的电子–声子相互作用使能带边缘发生移动，这一变化通常用经验性的 Varshni 公式定量描述。"
+     "真实硅的带隙通常随温度升高而减小，主要与晶格热膨胀及电子与声子的相互作用有关。下方习题用独立的 Varshni 经验关系计算硅的带隙。"
     ],
     "equations": [
      {
       "name": "布洛赫定理（一维）",
       "tex": "\\psi_{n,k}(x) = u_{n,k}(x)e^{ikx}, \\quad u_{n,k}(x+a) = u_{n,k}(x)",
-      "meaning": "周期势场中电子波函数必为晶格周期调幅的平面波；要求理想无限周期晶格及单电子独立近似。",
+      "meaning": "周期势场中电子波函数必为晶格周期调幅的平面波；要求理想无限周期晶格及单电子独立近似。 振幅单位适用于沿以 cm 计的坐标归一化的一维波函数。",
       "vars": [
        [
         "\\psi_{n,k}",
         "第 $n$ 能带、波矢为 $k$ 的电子波函数",
-        "\\text{m}^{-1/2}"
+        "\\text{cm}^{-1/2}"
        ],
        [
         "u_{n,k}",
         "具有晶格周期 $a$ 的布洛赫调制函数",
-        "\\text{m}^{-1/2}"
+        "\\text{cm}^{-1/2}"
        ],
        [
         "k",
         "简约布里渊区内的波矢（晶格动量为 $\\hbar k$）",
-        "\\text{m}^{-1}"
+        "\\text{cm}^{-1}"
        ],
        [
         "a",
         "晶格常数",
-        "\\text{m}"
+        "\\text{cm}"
        ]
       ]
      },
@@ -62,8 +62,8 @@
      },
      {
       "name": "本征光吸收截止波长",
-      "tex": "\\lambda_c = \\frac{hc}{E_g} \\approx \\frac{1.24\\ \\mu\\text{m}\\cdot\\text{eV}}{E_g}",
-      "meaning": "能量低于 $E_g$（即波长大于 $\\lambda_c$）的光子无法激发带间跃迁，材料对该波段近似透明；忽略了激子束缚能及间接带隙中的声子能量。",
+      "tex": "\\lambda_c = \\frac{hc}{E_g}, \\qquad hc = 1.239842\\ \\text{eV}\\cdot\\mu\\text{m}",
+      "meaning": "用 $hc/E_g$ 给出带隙对应的参考波长。声子辅助过程与激子等效应可改变实际吸收边。",
       "vars": [
        [
         "\\lambda_c",
@@ -71,14 +71,14 @@
         "\\mu\\text{m}"
        ],
        [
-        "h",
-        "普朗克常数（$6.626\\times 10^{-34}$）",
-        "\\text{J}\\cdot\\text{s}"
+        "hc",
+        "普朗克常量与真空光速之积",
+        "\\text{eV}\\cdot\\mu\\text{m}"
        ],
        [
-        "c",
-        "真空光速（$2.998\\times 10^8$）",
-        "\\text{m/s}"
+        "E_g",
+        "带隙能量",
+        "eV"
        ]
       ]
      },
@@ -117,7 +117,7 @@
      "利用微扰理论对这两个简并平面波组合求解 $2\\times 2$ 本征值方程，得到两个驻波本征态 $\\psi_+ \\propto \\cos(\\pi x/a)$（电荷聚集在离子实处）与 $\\psi_- \\propto \\sin(\\pi x/a)$（电荷聚集在离子实间隙）。",
      "两驻波的平均势能差为 $2|V_1|$，在 $k=\\pm\\pi/a$ 处将连续抛物线劈裂开宽为 $E_g = 2|V_1|$ 的禁带，从而形成分立的允许能带。"
     ],
-    "example": "用 Varshni 公式计算硅在 $T=300\\text{ K}$ 与 $T=400\\text{ K}$ 时的禁带宽度（$E_g(0)=1.166\\text{ eV}$，$\\alpha=4.73\\times 10^{-4}\\text{ eV/K}$，$\\beta=636\\text{ K}$），并求 300 K 时的光吸收截止波长。在 $300\\text{ K}$ 时，$E_g(300)=1.166 - \\frac{4.73\\times 10^{-4}\\times 300^2}{300+636}=1.166 - \\frac{42.57}{936}=1.1205\\approx 1.12\\text{ eV}$；在 $400\\text{ K}$ 时，$E_g(400)=1.166 - \\frac{4.73\\times 10^{-4}\\times 400^2}{400+636}=1.166 - \\frac{75.68}{1036}=1.093\\approx 1.09\\text{ eV}$。300 K 截止波长为 $\\lambda_c = 1.24 / 1.12 \\approx 1.11\\ \\mu\\text{m}$（近红外），说明硅吸收全部可见光（0.4–0.7 $\\mu\\text{m}$）因而呈不透明金属灰，却对光纤通信常用的 $1.55\\ \\mu\\text{m}$ 红外光透明。",
+    "example": "用 Varshni 公式计算硅在 $T=300\\text{ K}$ 与 $T=400\\text{ K}$ 时的禁带宽度（$E_g(0)=1.166\\text{ eV}$，$\\alpha=4.73\\times 10^{-4}\\text{ eV/K}$，$\\beta=636\\text{ K}$），并求 300 K 时的光吸收截止波长。在 $300\\text{ K}$ 时，$E_g(300)=1.166 - \\frac{4.73\\times 10^{-4}\\times 300^2}{300+636}=1.166 - \\frac{42.57}{936}=1.1205\\approx 1.12\\text{ eV}$；在 $400\\text{ K}$ 时，$E_g(400)=1.166 - \\frac{4.73\\times 10^{-4}\\times 400^2}{400+636}=1.166 - \\frac{75.68}{1036}=1.093\\approx 1.09\\text{ eV}$。300 K 截止波长为 $\\lambda_c = 1.24 / 1.12 \\approx 1.11\\ \\mu\\text{m}$，位于近红外。可见光光子可驱动带间吸收，足够厚的硅样品对可见光不透明。",
     "numbers": "300 K 常见材料禁带：Ge 0.66 eV（间接）、Si 1.12 eV（间接，$a=5.43\\text{ Å}$，$\\varepsilon_r=11.7$，原子密度 $5.0\\times 10^{22}\\text{ cm}^{-3}$）、GaAs 1.42 eV（直接）、4H-SiC 3.26 eV（间接）、GaN 3.4 eV（直接）、$\\text{SiO}_2 \\approx 9\\text{ eV}$（绝缘体）。",
     "history": "1928 年费利克斯·布洛赫（Felix Bloch）建立了周期势中的电子波函数理论；随后鲁道夫·派尔斯（Rudolf Peierls，1930）与艾伦·威尔逊（Alan Wilson，1931）将能带填充规则系统化，首次用量子力学解释了金属、半导体和绝缘体的本质差异，奠定了现代固体电子学的理论基石。",
     "applications": "能带结构直接决定了太阳能电池的光谱响应极限、发光二极管与激光器的波长选择（需采用 GaAs/GaN 等直接带隙材料），以及 SiC/GaN 宽禁带功率器件的耐高压与耐高温能力。",
@@ -166,36 +166,36 @@
     "summary": "When a macroscopic number of atoms arrange into a periodic crystal lattice, their discrete atomic orbitals overlap and split into continuous allowed energy bands separated by forbidden bandgaps, fundamentally distinguishing metals, semiconductors, and insulators.",
     "analogy": "Coupling two identical pendulums splits their single resonant frequency into two closely spaced modes; bringing $N \\sim 10^{23}$ silicon atoms together splits each atomic level into $N$ densely packed levels forming continuous 'floors' (energy bands) separated by unreachable 'voids' (bandgaps). This classical picture breaks down in two crucial ways: classical oscillators do not obey the Pauli exclusion principle that forces electrons to fill the valence band from the bottom up, and real crystal electrons are quantum Bloch waves carrying crystal momentum $k$, which creates the distinction between direct and indirect bandgaps.",
     "principle": [
-     "In an isolated silicon atom, the four valence electrons occupy discrete $3s$ and $3p$ orbitals. When you drag the interatomic spacing slider in the interactive animation down to silicon's equilibrium lattice constant ($a = 5.43\\text{ Å}$), neighboring orbitals overlap to form $sp^3$ covalent bonds, splitting the degenerate levels into a bonding valence band and an antibonding conduction band separated by an energy gap $E_g = E_c - E_v$. At $T = 0\\text{ K}$, the Pauli exclusion principle leaves the valence band completely full and the conduction band completely empty.",
+     "An isolated Si atom has four valence electrons in discrete $3s$ and $3p$ orbitals. In the crystal, orbital overlap forms $sp^3$ bonds, and the levels broaden into bonding valence and antibonding conduction bands separated by $E_g=E_c-E_v$. The lab illustrates band formation in a one-dimensional periodic potential. Adjust the barrier height and width to see the bands and gaps change. Its first gap is about 2.23 eV at the default settings.",
      "From a wave-mechanics perspective, the periodic lattice creates a potential $V(x+a) = V(x)$. By Bloch's theorem, every electron eigenstate takes the form of a plane wave modulated by a lattice-periodic function, $\\psi_{n,k}(x) = u_{n,k}(x)e^{ikx}$. At the Brillouin zone boundaries ($k = \\pm\\pi/a$), Bragg reflection mixes counter-propagating waves into two standing waves—one concentrating electron density on the positive ion cores (lower potential energy) and the other between them (higher energy)—opening the bandgap. Note the underlying approximations: an ideal infinite periodic crystal (no defects or surfaces), the independent one-electron approximation, and the Born–Oppenheimer adiabatic separation of heavy ions from electrons.",
      "Plotting allowed energies versus wavevector yields the $E(k)$ band structure. In a direct-bandgap semiconductor such as GaAs ($E_g = 1.42\\text{ eV}$), the conduction-band minimum (CBM) and valence-band maximum (VBM) sit at the same $k$ (the $\\Gamma$ point, $k=0$), allowing efficient direct emission or absorption of photons. In silicon ($E_g = 1.12\\text{ eV}$), the VBM lies at $\\Gamma$ whereas the CBM resides in six equivalent $\\Delta$ valleys about $85\\%$ of the way along $\\langle 100\\rangle$; because a photon carries negligible momentum, band-to-band radiative recombination in Si requires a lattice vibration (phonon) to conserve crystal momentum, making Si a very poor light emitter.",
-     "As you raise the temperature slider $T$ in the animation, you will see the bandgap narrow slightly. Thermal lattice expansion and stronger electron–phonon interactions shift the band edges closer together, an effect captured accurately over normal device operating ranges by the empirical Varshni relation."
+     "The bandgap of bulk Si typically shrinks with heating as lattice expansion and electron–phonon interactions shift the band edges. The worked example calculates this material property separately with the empirical Varshni relation."
     ],
     "equations": [
      {
       "name": "Bloch's Theorem (1D)",
       "tex": "\\psi_{n,k}(x) = u_{n,k}(x)e^{ikx}, \\quad u_{n,k}(x+a) = u_{n,k}(x)",
-      "meaning": "Electron eigenstates in a periodic crystal are lattice-modulated plane waves; assumes an ideal infinite crystal and the one-electron approximation.",
+      "meaning": "Electron eigenstates in a periodic crystal are lattice-modulated plane waves; assumes an ideal infinite crystal and the one-electron approximation. The amplitude units assume a wavefunction normalized along the one-dimensional coordinate measured in cm.",
       "vars": [
        [
         "\\psi_{n,k}",
         "Electron wavefunction in band $n$ at wavevector $k$",
-        "\\text{m}^{-1/2}"
+        "\\text{cm}^{-1/2}"
        ],
        [
         "u_{n,k}",
         "Cell-periodic Bloch amplitude with period $a$",
-        "\\text{m}^{-1/2}"
+        "\\text{cm}^{-1/2}"
        ],
        [
         "k",
         "Wavevector in the first Brillouin zone (crystal momentum $\\hbar k$)",
-        "\\text{m}^{-1}"
+        "\\text{cm}^{-1}"
        ],
        [
         "a",
         "Lattice constant",
-        "\\text{m}"
+        "\\text{cm}"
        ]
       ]
      },
@@ -223,8 +223,8 @@
      },
      {
       "name": "Optical Absorption Cutoff Wavelength",
-      "tex": "\\lambda_c = \\frac{hc}{E_g} \\approx \\frac{1.24\\ \\mu\\text{m}\\cdot\\text{eV}}{E_g}",
-      "meaning": "Photons with wavelength $\\lambda > \\lambda_c$ carry less energy than $E_g$ and cannot drive band-to-band absorption; neglects excitonic binding and phonon assistance.",
+      "tex": "\\lambda_c = \\frac{hc}{E_g}, \\qquad hc = 1.239842\\ \\text{eV}\\cdot\\mu\\text{m}",
+      "meaning": "The ratio $hc/E_g$ gives the wavelength corresponding to the bandgap. Phonon assistance and excitonic effects can shift the actual absorption edge.",
       "vars": [
        [
         "\\lambda_c",
@@ -232,14 +232,14 @@
         "\\mu\\text{m}"
        ],
        [
-        "h",
-        "Planck's constant ($6.626\\times 10^{-34}$)",
-        "\\text{J}\\cdot\\text{s}"
+        "hc",
+        "Planck constant times the speed of light in vacuum",
+        "\\text{eV}\\cdot\\mu\\text{m}"
        ],
        [
-        "c",
-        "Speed of light in vacuum ($2.998\\times 10^8$)",
-        "\\text{m/s}"
+        "E_g",
+        "Bandgap energy",
+        "eV"
        ]
       ]
      },
@@ -278,7 +278,7 @@
      "Solving the resulting $2\\times 2$ degenerate perturbation secular equation yields two standing waves: $\\psi_+ \\propto \\cos(\\pi x/a)$ (charge piled on ion cores) and $\\psi_- \\propto \\sin(\\pi x/a)$ (charge piled between ions).",
      "Their potential-energy difference splits the energy at $k = \\pm\\pi/a$ by $E_g = 2|V_1|$, opening the forbidden bandgap between consecutive allowed bands."
     ],
-    "example": "Using Varshni's relation for silicon ($E_g(0)=1.166\\text{ eV}$, $\\alpha=4.73\\times 10^{-4}\\text{ eV/K}$, $\\beta=636\\text{ K}$), compute $E_g$ at $T=300\\text{ K}$ and $T=400\\text{ K}$, plus the 300 K optical cutoff wavelength. At $300\\text{ K}$: $E_g(300) = 1.166 - \\frac{4.73\\times 10^{-4}\\times 300^2}{300+636} = 1.166 - \\frac{42.57}{936} = 1.1205 \\approx 1.12\\text{ eV}$. At $400\\text{ K}$: $E_g(400) = 1.166 - \\frac{4.73\\times 10^{-4}\\times 400^2}{400+636} = 1.166 - \\frac{75.68}{1036} = 1.093 \\approx 1.09\\text{ eV}$. At $300\\text{ K}$, $\\lambda_c = 1.24 / 1.12 \\approx 1.11\\ \\mu\\text{m}$ (near-infrared), explaining why silicon absorbs all visible light ($0.4\\text{–}0.7\\ \\mu\\text{m}$) and looks opaque gray, yet transmits $1.55\\ \\mu\\text{m}$ telecom fiber light.",
+    "example": "Using Varshni's relation for silicon ($E_g(0)=1.166\\text{ eV}$, $\\alpha=4.73\\times 10^{-4}\\text{ eV/K}$, $\\beta=636\\text{ K}$), compute $E_g$ at $T=300\\text{ K}$ and $T=400\\text{ K}$, plus the 300 K optical cutoff wavelength. At $300\\text{ K}$: $E_g(300) = 1.166 - \\frac{4.73\\times 10^{-4}\\times 300^2}{300+636} = 1.166 - \\frac{42.57}{936} = 1.1205 \\approx 1.12\\text{ eV}$. At $400\\text{ K}$: $E_g(400) = 1.166 - \\frac{4.73\\times 10^{-4}\\times 400^2}{400+636} = 1.166 - \\frac{75.68}{1036} = 1.093 \\approx 1.09\\text{ eV}$. At $300\\text{ K}$, $\\lambda_c = 1.24 / 1.12 \\approx 1.11\\ \\mu\\text{m}$, in the near infrared. Visible photons can drive interband absorption, and a sufficiently thick Si sample is opaque in the visible.",
     "numbers": "Bandgaps at 300 K: Ge 0.66 eV (indirect), Si 1.12 eV (indirect; $a=5.43\\text{ Å}$, $\\varepsilon_r=11.7$, atomic density $5.0\\times 10^{22}\\text{ cm}^{-3}$), GaAs 1.42 eV (direct), 4H-SiC 3.26 eV (indirect), GaN 3.4 eV (direct), $\\text{SiO}_2 \\approx 9\\text{ eV}$ (insulator).",
     "history": "Felix Bloch formulated the wavefunctions of electrons in periodic crystals in 1928; Rudolf Peierls (1930) and Alan Wilson (1931) then built band-filling theory to explain why solids divide sharply into metals, semiconductors, and insulators, turning semiconductor physics into a predictive quantum discipline.",
     "applications": "Bandgap engineering sets solar-cell efficiency limits, selects emission colors in direct-gap GaAs/GaN LEDs and lasers, and enables high-voltage, high-temperature operation in SiC and GaN power electronics.",
@@ -338,7 +338,7 @@
      {
       "name": "波包群速度",
       "tex": "v_g = \\frac{1}{\\hbar}\\frac{dE}{dk}",
-      "meaning": "晶体中布洛赫电子波包的平均输运速度；适用于缓变外场下的半经典波包描述。",
+      "meaning": "晶体中布洛赫电子波包的平均输运速度；适用于缓变外场下的半经典波包描述。 本组前三式采用 SI。若色散数据以 eV 和 $\\text{cm}^{-1}$ 给出，分别乘 $1.602176634\\times10^{-19}$ 和 $100$，换算为 J 和 $\\text{m}^{-1}$。",
       "vars": [
        [
         "v_g",
@@ -473,7 +473,7 @@
        "测量温度不同导致的误差"
       ],
       "answer": 1,
-      "explain": "多个等价能谷直接倍增可用态密度（乘以 $M_c^{2/3}$），而电导是并联通道的平均值，受轻质量方向 $m_t^*=0.19m_0$ 主导。"
+      "explain": "$M_c$ 个等价能谷使总态密度成为单谷的 $M_c$ 倍。因为态密度正比于 $m^{3/2}$，等效态密度质量乘以 $M_c^{2/3}$；电导质量则是调和平均，更偏向较轻的横向质量。"
      },
      {
       "q": "在均匀向右（$+x$ 方向）的外电场中，价带中的空穴向哪个方向加速？",
@@ -501,7 +501,7 @@
      {
       "name": "Wavepacket Group Velocity",
       "tex": "v_g = \\frac{1}{\\hbar}\\frac{dE}{dk}",
-      "meaning": "Mean velocity of a Bloch electron wavepacket in a crystal; valid in the semiclassical limit of slowly varying external fields.",
+      "meaning": "Mean velocity of a Bloch electron wavepacket in a crystal; valid in the semiclassical limit of slowly varying external fields. The first three cards use SI. Multiply plotted energies in eV by $1.602176634\\times10^{-19}$ and wavevectors in $\\text{cm}^{-1}$ by $100$ to obtain J and $\\text{m}^{-1}$.",
       "vars": [
        [
         "v_g",
@@ -636,7 +636,7 @@
        "They are measured at different temperatures"
       ],
       "answer": 1,
-      "explain": "Six equivalent valleys multiply the available states (entering as $M_c^{2/3}$), whereas harmonic averaging for conductivity weights the smaller transverse mass $m_t^* = 0.19m_0$ most heavily."
+      "explain": "$M_c$ equivalent valleys multiply the density of states by $M_c$. Since the DOS scales as $m^{3/2}$, the equivalent DOS mass gains a factor $M_c^{2/3}$. The conductivity mass instead uses a harmonic average that gives more weight to the light transverse mass."
      },
      {
       "q": "Under a uniform electric field pointing in the $+x$ direction, which way do holes in the valence band accelerate?",
@@ -719,8 +719,8 @@
      },
      {
       "name": "导带有效态密度",
-      "tex": "N_c = 2\\left(\\frac{2\\pi m_{dn}^* k_B T}{h^2}\\right)^{3/2}",
-      "meaning": "三维抛物线能带近似下导带的有效态密度，随温度按 $T^{3/2}$ 增长；价带 $N_v$ 形式相同，仅以 $m_{dp}^*$ 替换 $m_{dn}^*$。",
+      "tex": "N_c = 10^{-6}\\cdot 2\\left(\\frac{2\\pi m_{dn}^* k_B T}{h^2}\\right)^{3/2}",
+      "meaning": "三维抛物线能带近似下导带的有效态密度，随温度按 $T^{3/2}$ 增长；价带 $N_v$ 形式相同，仅以 $m_{dp}^*$ 替换 $m_{dn}^*$。 系数将 SI 结果从每立方米换算为每立方厘米。",
       "vars": [
        [
         "m_{dn}^*",
@@ -731,6 +731,26 @@
         "h",
         "普朗克常数",
         "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "N_c,N_v",
+        "有效态密度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "m_{dp}^*",
+        "空穴态密度有效质量",
+        "kg"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常量",
+        "\\text{J/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
        ]
       ]
      },
@@ -776,8 +796,8 @@
      "整理系数得到 $n_0 = N_c \\exp\\left(-\\frac{E_c-E_F}{k_B T}\\right)$，其中 $N_c = 2(2\\pi m_{dn}^* k_B T / h^2)^{3/2}$；同理对价带空穴得 $p_0 = N_v \\exp\\left(-\\frac{E_F-E_v}{k_B T}\\right)$。",
      "将 $n_0$ 与 $p_0$ 相乘，指数中的 $E_F$ 精确抵消，导出质量作用定律 $n_0 p_0 = N_c N_v \\exp\\left(-\\frac{E_c-E_v}{k_B T}\\right) = n_i^2$；令 $n_0 = p_0$ 即得 $E_i$ 表达式。"
     ],
-    "example": "在 $300\\text{ K}$ 的硅中（$k_B T = 0.02585\\text{ eV}$，$N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$，教材常用 $n_i \\approx 1.0\\times 10^{10}\\text{ cm}^{-3}$，现代精密值为 $9.65\\times 10^9\\text{ cm}^{-3}$），设费米能级位于导带底下方 $E_c - E_F = 0.25\\text{ eV}$。先检验近似条件：$(E_c - E_F)/(k_B T) = 0.25 / 0.02585 = 9.67 \\gg 3$，玻尔兹曼近似高度精确（$f(E_c) = 1/(1+e^{9.67}) = 6.31\\times 10^{-5}$）。由此得 $n_0 = 2.86\\times 10^{19} \\times e^{-9.67} = 2.86\\times 10^{19} \\times 6.31\\times 10^{-5} \\approx 1.80\\times 10^{15}\\text{ cm}^{-3}$。再由质量作用定律得空穴浓度 $p_0 = n_i^2 / n_0 = (1.0\\times 10^{10})^2 / (1.80\\times 10^{15}) \\approx 5.54\\times 10^4\\text{ cm}^{-3}$（若采用 $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$，则 $p_0 \\approx 5.16\\times 10^4\\text{ cm}^{-3}$）。",
-    "numbers": "300 K：$k_B T \\approx 25.85\\text{ meV}$；Si：$N_c \\approx 2.86\\times 10^{19}\\text{ cm}^{-3}$，$N_v \\approx 3.10\\times 10^{19}\\text{ cm}^{-3}$（传统教材亦常用 $2.8\\times 10^{19}$ 与 $1.04\\times 10^{19}$），$n_i \\approx 1.0\\times 10^{10}\\text{ cm}^{-3}$（现代精密值 $9.65\\times 10^9\\text{ cm}^{-3}$）；Ge：$n_i \\approx 2.0\\times 10^{13}\\text{ cm}^{-3}$；GaAs：$n_i \\approx 2.1\\times 10^6\\text{ cm}^{-3}$。",
+    "example": "Si 在 300 K 时取 $N_c=2.86\\times10^{19}\\text{ cm}^{-3}$、$N_v=3.10\\times10^{19}\\text{ cm}^{-3}$、$E_g=1.12\\text{ eV}$ 和 $k_BT=0.02585\\text{ eV}$。设 $E_c-E_F=0.25\\text{ eV}$，则 $(E_c-E_F)/(k_BT)=9.67$，满足非简并条件，得到 $n_0=N_ce^{-9.67}\\approx1.81\\times10^{15}\\text{ cm}^{-3}$。同组参数给出 $n_i=\\sqrt{N_cN_v}\\exp[-E_g/(2k_BT)]\\approx1.17\\times10^{10}\\text{ cm}^{-3}$，故 $p_0=n_i^2/n_0\\approx7.6\\times10^4\\text{ cm}^{-3}$。",
+    "numbers": "300 K 时 $k_BT=25.85\\text{ meV}$。Si 算例采用 $N_c=2.86\\times10^{19}$、$N_v=3.10\\times10^{19}\\text{ cm}^{-3}$（Green，高价带态密度估计）及 $E_g=1.12\\text{ eV}$，在同一玻尔兹曼模型中得到 $n_i\\approx1.17\\times10^{10}\\text{ cm}^{-3}$。旧教材常取 $N_v=1.04\\times10^{19}\\text{ cm}^{-3}$；搭配 $N_c=2.8\\times10^{19}\\text{ cm}^{-3}$ 和 $E_g=1.12\\text{ eV}$ 时得到 $n_i\\approx6.7\\times10^9\\text{ cm}^{-3}$。Altermatt 等独立重估得到 $9.65\\times10^9\\text{ cm}^{-3}$。联合计算请使用同一组 $N_c,N_v,E_g,n_i$。Ge 和 GaAs 的典型 $n_i$ 约为 $2.0\\times10^{13}$ 和 $2.1\\times10^6\\text{ cm}^{-3}$。",
     "history": "1926 年恩里科·费米（Enrico Fermi）与保罗·狄拉克（Paul Dirac）各自独立推导出费米子量子统计分布；阿诺德·索末菲（1928）将其用于金属电子气，艾伦·威尔逊（1931）进一步将其与半导体能带结合，首次定量预测了半导体载流子浓度随温度的指数规律。",
     "applications": "质量作用定律与载流子浓度对 $E_F$ 的指数敏感性，是计算 PN 结内建电势、二极管反向漏电流以及 MOSFET 阈值电压与亚阈值摆幅的核心定量工具。",
     "misconceptions": [
@@ -887,8 +907,8 @@
      },
      {
       "name": "Effective Density of States",
-      "tex": "N_c = 2\\left(\\frac{2\\pi m_{dn}^* k_B T}{h^2}\\right)^{3/2}",
-      "meaning": "Effective conduction-band density of states for a 3D parabolic band, scaling as $T^{3/2}$; $N_v$ has the identical form with $m_{dp}^*$.",
+      "tex": "N_c = 10^{-6}\\cdot 2\\left(\\frac{2\\pi m_{dn}^* k_B T}{h^2}\\right)^{3/2}",
+      "meaning": "Effective conduction-band density of states for a 3D parabolic band, scaling as $T^{3/2}$; $N_v$ has the identical form with $m_{dp}^*$. The factor converts the SI result from inverse cubic metres to inverse cubic centimetres.",
       "vars": [
        [
         "m_{dn}^*",
@@ -899,6 +919,26 @@
         "h",
         "Planck's constant",
         "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "N_c,N_v",
+        "Effective densities of states",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "m_{dp}^*",
+        "Hole DOS effective mass",
+        "kg"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\text{J/K}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "K"
        ]
       ]
      },
@@ -944,8 +984,8 @@
      "Collect prefactors to obtain $n_0 = N_c\\exp\\left(-\\frac{E_c - E_F}{k_B T}\\right)$ with $N_c = 2(2\\pi m_{dn}^* k_B T / h^2)^{3/2}$, and analogously $p_0 = N_v\\exp\\left(-\\frac{E_F - E_v}{k_B T}\\right)$.",
      "Multiply $n_0$ and $p_0$ so $E_F$ cancels identically, yielding the mass-action law $n_0 p_0 = N_c N_v \\exp\\left(-\\frac{E_g}{k_B T}\\right) = n_i^2$; setting $n_0 = p_0$ yields $E_i$."
     ],
-    "example": "In silicon at $300\\text{ K}$ ($k_B T = 0.02585\\text{ eV}$, $N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$, textbook $n_i \\approx 1.0\\times 10^{10}\\text{ cm}^{-3}$ vs. modern precision $9.65\\times 10^9\\text{ cm}^{-3}$), suppose $E_F$ lies $0.25\\text{ eV}$ below $E_c$. Checking non-degeneracy: $(E_c - E_F)/(k_B T) = 0.25/0.02585 = 9.67 \\gg 3$, so Boltzmann statistics are highly accurate ($f(E_c) = 1/(1+e^{9.67}) = 6.31\\times 10^{-5}$). Thus $n_0 = 2.86\\times 10^{19} \\times e^{-9.67} = 2.86\\times 10^{19} \\times 6.31\\times 10^{-5} \\approx 1.80\\times 10^{15}\\text{ cm}^{-3}$. From the mass-action law, $p_0 = n_i^2 / n_0 = (1.0\\times 10^{10})^2 / (1.80\\times 10^{15}) \\approx 5.54\\times 10^4\\text{ cm}^{-3}$ (or $5.16\\times 10^4\\text{ cm}^{-3}$ using $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$).",
-    "numbers": "At 300 K: $k_B T \\approx 25.85\\text{ meV}$; Si: $N_c \\approx 2.86\\times 10^{19}\\text{ cm}^{-3}$, $N_v \\approx 3.10\\times 10^{19}\\text{ cm}^{-3}$ (older texts also list $2.8\\times 10^{19}$ and $1.04\\times 10^{19}$), $n_i \\approx 1.0\\times 10^{10}\\text{ cm}^{-3}$ (modern $9.65\\times 10^9\\text{ cm}^{-3}$); Ge: $n_i \\approx 2.0\\times 10^{13}\\text{ cm}^{-3}$; GaAs: $n_i \\approx 2.1\\times 10^6\\text{ cm}^{-3}$.",
+    "example": "For Si at 300 K, take $N_c=2.86\\times10^{19}\\text{ cm}^{-3}$, $N_v=3.10\\times10^{19}\\text{ cm}^{-3}$, $E_g=1.12\\text{ eV}$, and $k_BT=0.02585\\text{ eV}$. With $E_c-E_F=0.25\\text{ eV}$, $(E_c-E_F)/(k_BT)=9.67$, so the nondegenerate approximation gives $n_0=N_ce^{-9.67}\\approx1.81\\times10^{15}\\text{ cm}^{-3}$. The same inputs give $n_i=\\sqrt{N_cN_v}\\exp[-E_g/(2k_BT)]\\approx1.17\\times10^{10}\\text{ cm}^{-3}$ and $p_0=n_i^2/n_0\\approx7.6\\times10^4\\text{ cm}^{-3}$.",
+    "numbers": "At 300 K, $k_BT=25.85\\text{ meV}$. The Si example uses $N_c=2.86\\times10^{19}$, $N_v=3.10\\times10^{19}\\text{ cm}^{-3}$ (Green's higher valence-band DOS estimate), and $E_g=1.12\\text{ eV}$. Together they give $n_i\\approx1.17\\times10^{10}\\text{ cm}^{-3}$ in the Boltzmann model. An older textbook pair, $N_c=2.8\\times10^{19}$ and $N_v=1.04\\times10^{19}\\text{ cm}^{-3}$, gives $n_i\\approx6.7\\times10^9\\text{ cm}^{-3}$ at the same gap. Altermatt and colleagues independently estimated $9.65\\times10^9\\text{ cm}^{-3}$. Use a single consistent set of $N_c,N_v,E_g,n_i$ when combining equilibrium formulas. Typical $n_i$ for Ge and GaAs is about $2.0\\times10^{13}$ and $2.1\\times10^6\\text{ cm}^{-3}$, respectively.",
     "history": "Enrico Fermi and Paul Dirac independently derived quantum statistics for spin-1/2 particles in 1926; Arnold Sommerfeld applied them to metals in 1928, and Alan Wilson (1931) united Fermi–Dirac statistics with band theory to predict the exponential temperature dependence of semiconductor carrier densities.",
     "applications": "The mass-action law and exponential sensitivity of carrier densities to $E_F$ underlie PN-junction built-in potentials, diode saturation currents, and MOSFET threshold and subthreshold behavior.",
     "misconceptions": [
@@ -1105,7 +1145,7 @@
      "取物理正根得 $n_0 = \\frac{N_D - N_A}{2} + \\sqrt{\\left(\\frac{N_D - N_A}{2}\\right)^2 + n_i^2}$；在常见外征极限 $N_D - N_A \\gg n_i$ 下化简为 $n_0 \\approx N_D - N_A$、$p_0 \\approx n_i^2/(N_D-N_A)$，代回玻尔兹曼公式即得 $E_F - E_i = k_B T \\ln[(N_D-N_A)/n_i]$。"
     ],
     "example": "某硅片在 $300\\text{ K}$（$n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$，$N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$，$k_B T = 0.02585\\text{ eV}$）下掺入磷施主 $N_D = 5.0\\times 10^{16}\\text{ cm}^{-3}$，同时存在硼受主补偿 $N_A = 1.0\\times 10^{16}\\text{ cm}^{-3}$。净掺杂 $N_D - N_A = 4.0\\times 10^{16}\\text{ cm}^{-3} \\gg n_i$，故多子电子 $n_0 \\approx 4.0\\times 10^{16}\\text{ cm}^{-3}$，少子空穴 $p_0 = n_i^2 / n_0 = (1.0\\times 10^{10})^2 / (4.0\\times 10^{16}) = 2.5\\times 10^3\\text{ cm}^{-3}$（按 $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$ 为 $2.33\\times 10^3\\text{ cm}^{-3}$），相差 13 个数量级！费米能级位置：$E_F - E_i = 0.02585\\times \\ln(4.0\\times 10^6) = 0.02585\\times 15.202 \\approx 0.393\\text{ eV}$；距导带底 $E_c - E_F = 0.02585\\times \\ln(2.86\\times 10^{19}/4.0\\times 10^{16}) = 0.02585\\times 6.572 \\approx 0.170\\text{ eV} \\approx 6.6 k_B T > 3k_B T$，验证了非简并假设自洽。",
-    "numbers": "硅原子密度 $5.0\\times 10^{22}\\text{ cm}^{-3}$；典型器件掺杂 $10^{14}\\text{–}10^{20}\\text{ cm}^{-3}$（每 $10^8$ 至 $10^3$ 个硅原子掺入 1 个杂质）；硅中浅杂质电离能：P $45\\text{ meV}$、As $54\\text{ meV}$、Sb $39\\text{ meV}$、B $45\\text{ meV}$；施主束缚电子玻尔半径约 $2\\text{–}3\\text{ nm}$。",
+    "numbers": "硅原子密度约为 $5.0\\times10^{22}\\text{ cm}^{-3}$。器件掺杂浓度可从 $10^{14}$ 到 $10^{20}\\text{ cm}^{-3}$，相当于每 $5\\times10^8$ 到 $500$ 个硅原子有一个杂质。Si 中浅杂质电离能约为 P 45 meV、As 54 meV、Sb 39 meV、B 45 meV，施主玻尔半径约 2–3 nm。",
     "history": "20 世纪 40 年代贝尔实验室的拉塞尔·奥尔（Russell Ohl）在铸造硅棒中意外发现天然 PN 结；随后戈登·蒂尔、摩根·斯帕克斯与威廉·肖克利（1948–1951）掌握了区熔提纯与可控掺杂技术，将半导体从不可重复的矿石检波器推进到可大规模制造的晶体管时代。",
     "applications": "掺杂分布构筑了所有现代微电子器件的骨架：PN 结耗尽区、MOSFET 沟道阈值调节、轻掺杂漏（LDD）以及重掺杂 $n^+/p^+$ 欧姆接触区，一颗先进 CMOS 芯片往往需要数十道跨越六个数量级的离子注入工艺。",
     "misconceptions": [
@@ -1118,12 +1158,12 @@
       "q": "为什么磷在硅中的电离能仅约 $45\\text{ meV}$，远小于孤立氢原子的 $13.6\\text{ eV}$？",
       "options": [
        "磷原子本身比氢原子轻",
-       "硅的高介电常数（$\\varepsilon_r=11.7$）将库仑束缚能削弱约 $\\varepsilon_r^2\\approx 137$ 倍，加上较小的电子有效质量进一步降低了束缚能",
+       "硅将库仑势按 $1/\\varepsilon_r$ 屏蔽。在类氢模型中，束缚能正比于 $m^*/\\varepsilon_r^2$。",
        "磷原子位于晶格间隙而不参与成键",
        "硅晶格把电子直接推到导带以上"
       ],
       "answer": 1,
-      "explain": "按类氢模型 $\\Delta E_D = (m^*/m_0)(1/\\varepsilon_r^2)\\times 13.6\\text{ eV}$，介电屏蔽与小有效质量共同造就了数十 meV 的浅能级。"
+      "explain": "按类氢模型 $\\Delta E_D = (m^*/m_0)(1/\\varepsilon_r^2)\\times 13.6\\text{ eV}$，介电屏蔽与小有效质量共同造就了数十 meV 的浅能级。 实测约 45 meV 还包含各向异性和中心胞修正等效应。"
      },
      {
       "q": "一块在热平衡下均匀掺入 $N_D = 10^{17}\\text{ cm}^{-3}$ 磷原子的 n 型硅片，其内部净电荷密度是多少？",
@@ -1262,8 +1302,8 @@
      "Rearrange into the quadratic equation $n_0^2 - (N_D - N_A)n_0 - n_i^2 = 0$.",
      "Take the physical positive root $n_0 = \\frac{N_D - N_A}{2} + \\sqrt{\\left(\\frac{N_D - N_A}{2}\\right)^2 + n_i^2}$; in the extrinsic limit $N_D - N_A \\gg n_i$, this simplifies to $n_0 \\approx N_D - N_A$, $p_0 \\approx n_i^2/(N_D - N_A)$, and $E_F - E_i = k_B T \\ln[(N_D - N_A)/n_i]$."
     ],
-    "example": "A silicon wafer at $300\\text{ K}$ ($n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$, $k_B T = 0.02585\\text{ eV}$) is doped with $N_D = 5.0\\times 10^{16}\\text{ cm}^{-3}$ phosphorus and compensated with $N_A = 1.0\\times 10^{16}\\text{ cm}^{-3}$ boron. The net doping is $N_D - N_A = 4.0\\times 10^{16}\\text{ cm}^{-3} \\gg n_i$, giving majority electrons $n_0 \\approx 4.0\\times 10^{16}\\text{ cm}^{-3}$ and minority holes $p_0 = n_i^2/n_0 = (1.0\\times 10^{10})^2/(4.0\\times 10^{16}) = 2.5\\times 10^3\\text{ cm}^{-3}$ ($2.33\\times 10^3\\text{ cm}^{-3}$ using $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$)—13 orders of magnitude smaller! The Fermi level sits at $E_F - E_i = 0.02585\\times \\ln(4.0\\times 10^6) = 0.02585\\times 15.202 \\approx 0.393\\text{ eV}$ above midgap, and $E_c - E_F = 0.02585\\times \\ln(2.86\\times 10^{19}/4.0\\times 10^{16}) = 0.02585\\times 6.572 \\approx 0.170\\text{ eV} \\approx 6.6 k_B T > 3k_B T$, confirming non-degeneracy.",
-    "numbers": "Si atomic density $5.0\\times 10^{22}\\text{ cm}^{-3}$; device doping spans $10^{14}\\text{–}10^{20}\\text{ cm}^{-3}$ (1 dopant per $10^8$ to $10^3$ Si atoms); shallow ionization energies in Si: P $45\\text{ meV}$, As $54\\text{ meV}$, Sb $39\\text{ meV}$, B $45\\text{ meV}$; donor Bohr radius $\\sim 2\\text{–}3\\text{ nm}$.",
+    "example": "A silicon wafer at $300\\text{ K}$ ($n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$, $N_c = 2.86\\times 10^{19}\\text{ cm}^{-3}$, $k_B T = 0.02585\\text{ eV}$) is doped with $N_D = 5.0\\times 10^{16}\\text{ cm}^{-3}$ phosphorus and compensated with $N_A = 1.0\\times 10^{16}\\text{ cm}^{-3}$ boron. The net doping is $N_D - N_A = 4.0\\times 10^{16}\\text{ cm}^{-3} \\gg n_i$, giving majority electrons $n_0 \\approx 4.0\\times 10^{16}\\text{ cm}^{-3}$ and minority holes $p_0 = n_i^2/n_0 = (1.0\\times 10^{10})^2/(4.0\\times 10^{16}) = 2.5\\times 10^3\\text{ cm}^{-3}$ ($2.33\\times 10^3\\text{ cm}^{-3}$ using $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$)—13 orders of magnitude smaller! The Fermi level sits at $E_F - E_i = 0.02585\\times \\ln(4.0\\times 10^6) = 0.02585\\times 15.202 \\approx 0.393\\text{ eV}$ above the intrinsic level $E_i$, and $E_c - E_F = 0.02585\\times \\ln(2.86\\times 10^{19}/4.0\\times 10^{16}) = 0.02585\\times 6.572 \\approx 0.170\\text{ eV} \\approx 6.6 k_B T > 3k_B T$, confirming non-degeneracy.",
+    "numbers": "Si has about $5.0\\times10^{22}$ atoms per $\\text{cm}^3$. Device doping from $10^{14}$ to $10^{20}\\text{ cm}^{-3}$ corresponds to one dopant per $5\\times10^8$ to $500$ Si atoms. Approximate shallow ionization energies in Si are 45 meV for P, 54 meV for As, 39 meV for Sb, and 45 meV for B. The donor Bohr radius is about 2–3 nm.",
     "history": "In the 1940s at Bell Labs, Russell Ohl discovered accidental p/n regions in cast silicon, and Gordon Teal, Morgan Sparks, and William Shockley (1948–1951) perfected zone refining and controlled impurity doping, transforming semiconductors into reproducible transistors and integrated circuits.",
     "applications": "Tailored doping profiles build every active structure in microelectronics—PN junctions, MOSFET threshold channels, lightly doped drains (LDD), and heavily doped $n^+/p^+$ ohmic contacts—via dozens of ion-implantation steps spanning six orders of magnitude in modern CMOS.",
     "misconceptions": [
@@ -1276,12 +1316,12 @@
       "q": "Why is the ionization energy of phosphorus in silicon only $\\sim 45\\text{ meV}$ instead of $13.6\\text{ eV}$ as in an isolated hydrogen atom?",
       "options": [
        "Phosphorus atoms are lighter than hydrogen atoms",
-       "Silicon's high dielectric constant ($\\varepsilon_r = 11.7$) screens the Coulomb attraction by $\\varepsilon_r^2 \\approx 137$, and the smaller electron effective mass lowers binding energy further",
+       "Si screens the Coulomb potential by $1/\\varepsilon_r$. In the hydrogenic model, the binding energy scales as $m^*/\\varepsilon_r^2$.",
        "Phosphorus sits at interstitial sites without forming bonds",
        "The silicon lattice pushes electrons directly above $E_c$"
       ],
       "answer": 1,
-      "explain": "In the hydrogenic model $\\Delta E_D = (m^*/m_0)(1/\\varepsilon_r^2)\\cdot 13.6\\text{ eV}$, dielectric screening and small effective mass shrink the binding energy by over two orders of magnitude."
+      "explain": "In the hydrogenic model $\\Delta E_D = (m^*/m_0)(1/\\varepsilon_r^2)\\cdot 13.6\\text{ eV}$, dielectric screening and small effective mass shrink the binding energy by over two orders of magnitude. The measured 45 meV also reflects effects beyond the scalar hydrogenic model, including anisotropy and central-cell corrections."
      },
      {
       "q": "What is the net electrical charge density inside a uniform n-type silicon wafer doped with $N_D = 10^{17}\\text{ cm}^{-3}$ phosphorus in thermal equilibrium?",
@@ -1395,8 +1435,8 @@
      "极低温时括号中第二项远大于 1，解得深冻析区规律 $n_0 \\approx \\sqrt{\\frac{N_c N_D}{g_D}}\\exp\\left(-\\frac{\\Delta E_D}{2k_B T}\\right)$；中温时第二项远小于 1，得到外征饱和平台 $n_0 \\approx N_D$。",
      "高温时恢复价带热激发项 $p_0 = n_i^2(T)/n_0$，回到 $n_0 = \\frac{N_D}{2} + \\sqrt{(N_D/2)^2 + n_i^2(T)}$；当 $n_i(T) \\gg N_D$ 时趋近本征区 $n_0 \\approx p_0 \\approx n_i(T)$。"
     ],
-    "example": "考虑掺磷 n 型硅（$N_D = 1.0\\times 10^{15}\\text{ cm}^{-3}$，$\\Delta E_D = 0.045\\text{ eV}$，$g_D = 2$，$N_c(300\\text{ K})=2.86\\times 10^{19}\\text{ cm}^{-3}$，$N_v(300\\text{ K})=3.10\\times 10^{19}\\text{ cm}^{-3}$）。(1) 低温 $T=40\\text{ K}$ 冻析区：$k_B T = 3.447\\text{ meV}$，$N_c(40\\text{ K}) = 2.86\\times 10^{19}\\times(40/300)^{3/2} = 1.39\\times 10^{18}\\text{ cm}^{-3}$，由深冻析公式得 $n_0 \\approx \\sqrt{\\frac{1.39\\times 10^{18}\\times 10^{15}}{2}}\\exp\\left(-\\frac{0.045}{2\\times 0.003447}\\right) = 2.64\\times 10^{16}\\times 1.46\\times 10^{-3} \\approx 3.86\\times 10^{13}\\text{ cm}^{-3}$，仅约 $3.9\\%$ 的施主电离！(2) 高温 $T=550\\text{ K}$（$277\\ ^\\circ\\text{C}$）：由 Varshni 公式 $E_g(550\\text{ K})=1.045\\text{ eV}$，$k_B T=0.0474\\text{ eV}$，$\\sqrt{N_c N_v}(550\\text{ K}) = 2.98\\times 10^{19}\\times(550/300)^{3/2} = 7.39\\times 10^{19}\\text{ cm}^{-3}$，算得 $n_i(550\\text{ K}) = 7.39\\times 10^{19}\\times e^{-11.03} \\approx 1.20\\times 10^{15}\\text{ cm}^{-3}$ 已超过 $N_D$！此时 $n_0 = (0.5 + \\sqrt{0.5^2+1.2^2})\\times 10^{15} = 1.80\\times 10^{15}\\text{ cm}^{-3}$，$p_0 = 0.80\\times 10^{15}\\text{ cm}^{-3}$，材料已步入本征区，掺杂控制基本失效。",
-    "numbers": "硅（$N_D = 10^{15}\\text{ cm}^{-3}$）：冻析区 $<100\\text{ K}$、外征平台约 $150\\text{–}450\\text{ K}$、本征转变 $T_i \\approx 543\\text{ K}$（$270\\ ^\\circ\\text{C}$）；$N_D = 10^{17}\\text{ cm}^{-3}$ 时 $T_i \\approx 750\\text{ K}$；4H-SiC（$E_g=3.26\\text{ eV}$）$T_i > 1200\\text{ K}$，但铝受主较深（$\\sim 190\\text{ meV}$），室温即存在明显不完全电离。",
+    "example": "考虑掺磷 n 型硅（$N_D = 1.0\\times 10^{15}\\text{ cm}^{-3}$，$\\Delta E_D = 0.045\\text{ eV}$，$g_D = 2$，$N_c(300\\text{ K})=2.86\\times 10^{19}\\text{ cm}^{-3}$，$N_v(300\\text{ K})=3.10\\times 10^{19}\\text{ cm}^{-3}$）。(1) 低温 $T=40\\text{ K}$ 冻析区：$k_B T = 3.447\\text{ meV}$，$N_c(40\\text{ K}) = 2.86\\times 10^{19}\\times(40/300)^{3/2} = 1.39\\times 10^{18}\\text{ cm}^{-3}$，由深冻析公式得 $n_0 \\approx \\sqrt{\\frac{1.39\\times 10^{18}\\times 10^{15}}{2}}\\exp\\left(-\\frac{0.045}{2\\times 0.003447}\\right) = 2.64\\times 10^{16}\\times 1.46\\times 10^{-3} \\approx 3.86\\times 10^{13}\\text{ cm}^{-3}$，仅约 $3.9\\%$ 的施主电离！(2) 高温 $T=550\\text{ K}$（$277\\ ^\\circ\\text{C}$）：由 Varshni 公式 $E_g(550\\text{ K})=1.045\\text{ eV}$，$k_B T=0.0474\\text{ eV}$，$\\sqrt{N_c N_v}(550\\text{ K}) = 2.98\\times 10^{19}\\times(550/300)^{3/2} = 7.39\\times 10^{19}\\text{ cm}^{-3}$，算得 $n_i(550\\text{ K}) = 7.39\\times 10^{19}\\times e^{-11.03} \\approx 1.20\\times 10^{15}\\text{ cm}^{-3}$ 已超过 $N_D$！此时 $n_0 = (0.5 + \\sqrt{0.5^2+1.2^2})\\times 10^{15} = 1.80\\times 10^{15}\\text{ cm}^{-3}$，$p_0 = 0.80\\times 10^{15}\\text{ cm}^{-3}$，材料已步入本征区，掺杂控制基本失效。 这里的高温计算采用较高的 $N_v$ 并按态密度和带隙直接算 $n_i$。实验采用独立锚定的 $n_i(T)$ 曲线，在 550 K 给出约 $1.04\\times10^{15}\\text{ cm}^{-3}$。",
+    "numbers": "以 $n_i(T_i)=N_D$ 定义本征过渡。实验的硅标定在 $N_D=10^{15}$ 和 $10^{17}\\text{ cm}^{-3}$ 时分别给出约 549 K 和 792 K。在 $N_D=10^{15}\\text{ cm}^{-3}$ 的 4H-SiC 模型中，过渡温度高于 1200 K；Al 受主较深（约 190 meV），室温仍可能部分电离。",
     "history": "1949–1954 年间，贝尔实验室的皮尔逊与巴丁（Pearson & Bardeen）以及莫林与迈塔（Morin & Maita）通过宽温区霍尔效应测量，系统绘制出硅和锗的三段式 $\\ln n_0$–$1/T$ 曲线，首次精确测定了浅杂质电离能并揭示了重掺杂杂质带合并现象。",
     "applications": "载流子温度依赖决定了商用硅芯片的工作温限（典型 $-55\\ ^\\circ\\text{C}$ 至 $+150\\ ^\\circ\\text{C}$），指导着量子计算用 $4\\text{ K}$ 低温 CMOS（Cryo-CMOS）的防冻析设计，也是汽车与航空高温功率电子转向 SiC/GaN 宽禁带半导体的核心驱动力。",
     "misconceptions": [
@@ -1417,15 +1457,15 @@
       "explain": "外征区 $n_0 \\approx N_D$ 随掺杂抬高 100 倍，本征浓度 $n_i(T)$ 需在更高温度下才能追上并超越 $N_D$，因此高温工作上限显著提高。"
      },
      {
-      "q": "为什么轻掺杂硅 PN 二极管在超过约 $250\\text{–}300\\ ^\\circ\\text{C}$ 时会丧失单向导电（整流）能力？",
+      "q": "对两侧等浓度掺杂的硅 PN 结，当 $n_i(T)$ 接近或超过掺杂浓度时，为什么整流变差？",
       "options": [
        "硅在 $300\\ ^\\circ\\text{C}$ 时熔化",
-       "高温下热激发的 $n_i(T)$ 超越掺杂浓度，p 区和 n 区均趋于本征态（$n_0 \\approx p_0 \\approx n_i$），结势垒瓦解且漏电流剧增",
+       "热生载流子接近或超过掺杂贡献，内建势垒降低，反向漏电增大。",
        "掺杂磷原子在 $300\\ ^\\circ\\text{C}$ 瞬间蒸发",
        "电子有效质量变为无穷大"
       ],
       "answer": 1,
-      "explain": "进入本征区后 $E_F$ 回到禁带中央，p/n 两侧费米能级差与内建电势消失，器件退化为普通电阻并可能发生热失控。"
+      "explain": "当 $n_i$ 远大于掺杂时，两侧 $E_F$ 都趋向 $E_i$，因此内建势差趋于减小。过渡温度随掺杂浓度而变。"
      },
      {
       "q": "施主电离公式 $N_D^+ = N_D / [1 + g_D \\exp((E_F-E_D)/k_B T)]$ 中为何要引入简并因子 $g_D = 2$？",
@@ -1526,8 +1566,8 @@
      "In the deep freeze-out limit where the second term in brackets dominates, solve directly for $n_0 \\approx \\sqrt{\\frac{N_c N_D}{g_D}}\\exp\\left(-\\frac{\\Delta E_D}{2k_B T}\\right)$; at moderate $T$ where the second term is negligible, recover the extrinsic plateau $n_0 \\approx N_D$.",
      "At high temperature, restore $p_0 = n_i^2(T)/n_0$ so $n_0 = \\frac{N_D}{2} + \\sqrt{(N_D/2)^2 + n_i^2(T)}$, which crosses over to $n_0 \\approx p_0 \\approx n_i(T)$ once $n_i(T) \\gg N_D$."
     ],
-    "example": "Consider phosphorus-doped Si with $N_D = 1.0\\times 10^{15}\\text{ cm}^{-3}$ ($\\Delta E_D = 0.045\\text{ eV}$, $g_D = 2$, $N_c(300\\text{ K}) = 2.86\\times 10^{19}\\text{ cm}^{-3}$, $N_v(300\\text{ K}) = 3.10\\times 10^{19}\\text{ cm}^{-3}$). (1) Freeze-out at $T = 40\\text{ K}$: $k_B T = 3.447\\text{ meV}$ and $N_c(40\\text{ K}) = 2.86\\times 10^{19}\\times(40/300)^{3/2} = 1.39\\times 10^{18}\\text{ cm}^{-3}$; the deep freeze-out formula gives $n_0 \\approx \\sqrt{\\frac{1.39\\times 10^{18}\\times 10^{15}}{2}}\\exp\\left(-\\frac{0.045}{2\\times 0.003447}\\right) = 2.64\\times 10^{16}\\times 1.46\\times 10^{-3} \\approx 3.86\\times 10^{13}\\text{ cm}^{-3}$—only $\\approx 3.9\\%$ of donors remain ionized! (2) High temperature at $T = 550\\text{ K}$ ($277\\ ^\\circ\\text{C}$): Varshni gives $E_g(550\\text{ K}) = 1.045\\text{ eV}$, $k_B T = 0.0474\\text{ eV}$, and $\\sqrt{N_c N_v}(550\\text{ K}) = 2.98\\times 10^{19}\\times(550/300)^{3/2} = 7.39\\times 10^{19}\\text{ cm}^{-3}$, yielding $n_i(550\\text{ K}) = 7.39\\times 10^{19}\\times e^{-11.03} \\approx 1.20\\times 10^{15}\\text{ cm}^{-3} > N_D$. Then $n_0 = (0.5 + \\sqrt{0.5^2 + 1.2^2})\\times 10^{15} = 1.80\\times 10^{15}\\text{ cm}^{-3}$ and $p_0 = 0.80\\times 10^{15}\\text{ cm}^{-3}$—doping control is already overwhelmed.",
-    "numbers": "Si ($N_D = 10^{15}\\text{ cm}^{-3}$): freeze-out $<100\\text{ K}$, extrinsic plateau $\\sim 150\\text{–}450\\text{ K}$, intrinsic onset $T_i \\approx 543\\text{ K}$ ($270\\ ^\\circ\\text{C}$); Si ($N_D = 10^{17}\\text{ cm}^{-3}$): $T_i \\approx 750\\text{ K}$; 4H-SiC ($E_g = 3.26\\text{ eV}$): $T_i > 1200\\text{ K}$, though deep Al acceptors ($\\sim 190\\text{ meV}$) remain only partially ionized even at $300\\text{ K}$.",
+    "example": "Consider phosphorus-doped Si with $N_D = 1.0\\times 10^{15}\\text{ cm}^{-3}$ ($\\Delta E_D = 0.045\\text{ eV}$, $g_D = 2$, $N_c(300\\text{ K}) = 2.86\\times 10^{19}\\text{ cm}^{-3}$, $N_v(300\\text{ K}) = 3.10\\times 10^{19}\\text{ cm}^{-3}$). (1) Freeze-out at $T = 40\\text{ K}$: $k_B T = 3.447\\text{ meV}$ and $N_c(40\\text{ K}) = 2.86\\times 10^{19}\\times(40/300)^{3/2} = 1.39\\times 10^{18}\\text{ cm}^{-3}$; the deep freeze-out formula gives $n_0 \\approx \\sqrt{\\frac{1.39\\times 10^{18}\\times 10^{15}}{2}}\\exp\\left(-\\frac{0.045}{2\\times 0.003447}\\right) = 2.64\\times 10^{16}\\times 1.46\\times 10^{-3} \\approx 3.86\\times 10^{13}\\text{ cm}^{-3}$—only $\\approx 3.9\\%$ of donors remain ionized! (2) High temperature at $T = 550\\text{ K}$ ($277\\ ^\\circ\\text{C}$): Varshni gives $E_g(550\\text{ K}) = 1.045\\text{ eV}$, $k_B T = 0.0474\\text{ eV}$, and $\\sqrt{N_c N_v}(550\\text{ K}) = 2.98\\times 10^{19}\\times(550/300)^{3/2} = 7.39\\times 10^{19}\\text{ cm}^{-3}$, yielding $n_i(550\\text{ K}) = 7.39\\times 10^{19}\\times e^{-11.03} \\approx 1.20\\times 10^{15}\\text{ cm}^{-3} > N_D$. Then $n_0 = (0.5 + \\sqrt{0.5^2 + 1.2^2})\\times 10^{15} = 1.80\\times 10^{15}\\text{ cm}^{-3}$ and $p_0 = 0.80\\times 10^{15}\\text{ cm}^{-3}$—doping control is already overwhelmed. This high-temperature calculation uses the higher $N_v$ set and derives $n_i$ from DOS and gap. The lab uses an independently anchored $n_i(T)$ curve and gives about $1.04\\times10^{15}\\text{ cm}^{-3}$ at 550 K.",
+    "numbers": "Define the intrinsic crossover by $n_i(T_i)=N_D$. The lab's Si calibration gives about 549 K at $N_D=10^{15}\\text{ cm}^{-3}$ and 792 K at $10^{17}\\text{ cm}^{-3}$. For modeled 4H-SiC at $N_D=10^{15}\\text{ cm}^{-3}$, the crossover is above 1200 K. Deep Al acceptors (about 190 meV) can remain partly ionized at room temperature.",
     "history": "Between 1949 and 1954, Bell Labs researchers Pearson & Bardeen and Morin & Maita mapped the full three-regime $\\ln n_0$ vs. $1/T$ curves of silicon and germanium via wide-temperature Hall measurements, establishing accurate dopant ionization energies and discovering impurity-band merging at heavy doping.",
     "applications": "Carrier temperature dependence sets the thermal envelope of commercial silicon ICs (typically $-55\\ ^\\circ\\text{C}$ to $+150\\ ^\\circ\\text{C}$), guides cryogenic CMOS design at $4\\text{ K}$ for quantum computing, and drives the shift to wide-bandgap SiC and GaN in high-temperature automotive and aerospace power electronics.",
     "misconceptions": [
@@ -1548,15 +1588,15 @@
       "explain": "In the extrinsic regime $n_0 \\approx N_D$ increases $100\\times$, so $n_i(T)$ must reach a much higher temperature before overtaking $N_D$."
      },
      {
-      "q": "Why does a lightly doped silicon PN diode stop rectifying above roughly $250\\text{–}300\\ ^\\circ\\text{C}$?",
+      "q": "Why does rectification weaken in a symmetrically doped Si PN diode as $n_i(T)$ approaches or exceeds the doping concentration?",
       "options": [
        "Silicon melts at $300\\ ^\\circ\\text{C}$",
-       "Thermally generated $n_i(T)$ overwhelms the doping, turning both p- and n-regions intrinsic ($n_0 \\approx p_0 \\approx n_i$), collapsing the built-in barrier and flooding the junction with leakage",
+       "Thermal carriers become comparable to or outnumber the dopant contribution, reducing the built-in barrier and increasing reverse leakage.",
        "Phosphorus dopants evaporate instantly at $300\\ ^\\circ\\text{C}$",
        "Electron effective mass becomes infinite"
       ],
       "answer": 1,
-      "explain": "Once $n_i(T)$ exceeds doping, $E_F$ collapses to $E_i$ on both sides, erasing the junction barrier and inviting thermal runaway."
+      "explain": "As $n_i$ grows well beyond the doping, $E_F$ on each side approaches $E_i$ and the built-in potential shrinks. The crossover temperature depends on the doping."
      },
      {
       "q": "Why does the donor ionization formula $N_D^+ = N_D / [1 + g_D \\exp((E_F-E_D)/k_B T)]$ include the degeneracy factor $g_D = 2$?",

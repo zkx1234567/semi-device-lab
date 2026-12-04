@@ -13,8 +13,8 @@
     "equations": [
      {
       "name": "特征频率与混合 π 模型关系",
-      "tex": "f_T = \\beta_0 f_\\beta = \\frac{g_m}{2\\pi (C_\\pi + C_\\mu)} = \\frac{1}{2\\pi \\tau_{ec}}",
-      "meaning": "给出共发射极单位电流增益截止频率 $f_T$ 与低频电流增益 $\\beta_0$、$-3\\text{ dB}$ 带宽 $f_\\beta$、跨导 $g_m$ 及总发射极-集电极延迟 $\\tau_{ec}$ 的关系；适用于准静态小信号混合 $\\pi$ 模型、低注入且频率远低于右半平面零点 $g_m / (2\\pi C_\\mu)$ 的正向放大区。",
+      "tex": "f_T=f_\\beta\\sqrt{\\beta_0^2-1}\\approx\\beta_0 f_\\beta\\approx\\frac{g_m}{2\\pi(C_\\pi+C_\\mu)}=\\frac{1}{2\\pi\\tau_{ec}}",
+      "meaning": "单极点电流增益模型中，首个等式要求 $\\beta_0>1$，高增益时有 $f_T\\approx\\beta_0f_\\beta$。电容表达式为正向有源区低注入下的准静态小信号近似，忽略右半平面零点的影响。",
       "vars": [
        [
         "f_T",
@@ -221,8 +221,8 @@
     "equations": [
      {
       "name": "Cutoff Frequency in Hybrid-Pi Model",
-      "tex": "f_T = \\beta_0 f_\\beta = \\frac{g_m}{2\\pi (C_\\pi + C_\\mu)} = \\frac{1}{2\\pi \\tau_{ec}}",
-      "meaning": "Relates the short-circuit unity current-gain frequency $f_T$ to low-frequency gain $\\beta_0$, $-3\\text{ dB}$ bandwidth $f_\\beta$, transconductance $g_m$, and total delay $\\tau_{ec}$; valid in forward-active low-level injection under the quasi-static hybrid-$\\pi$ model well below the right-half-plane zero $g_m / (2\\pi C_\\mu)$.",
+      "tex": "f_T=f_\\beta\\sqrt{\\beta_0^2-1}\\approx\\beta_0 f_\\beta\\approx\\frac{g_m}{2\\pi(C_\\pi+C_\\mu)}=\\frac{1}{2\\pi\\tau_{ec}}",
+      "meaning": "The first equality is for one-pole current gain with $\\beta_0>1$. High gain gives $f_T\\approx\\beta_0f_\\beta$. The capacitance form is a quasi-static small-signal approximation in forward-active low injection that neglects the right-half-plane zero.",
       "vars": [
        [
         "f_T",
@@ -566,7 +566,7 @@
      "结合集电结边界条件 $n(1) = 0$ 求解该一阶线性微分方程，得到基区电子分布 $n(u) = \\frac{A}{\\zeta}\\left[1 - e^{-\\zeta(1-u)}\\right]$。令 $u = 0$，解出 $J_n = \\frac{q D_{n,\\text{SiGe}} n_B(0)}{W_B} \\frac{\\zeta}{1 - e^{-\\zeta}}$，与硅均匀基区电流对比即得增益提升公式。",
      "最后对少子电荷积分求基区渡越时间：$\\tau_{b,\\text{SiGe}} = \\frac{q W_B \\int_0^1 n(u)\\,du}{J_n} = \\frac{W_B^2}{D_{n,\\text{SiGe}} \\zeta}\\left[1 - \\frac{1 - e^{-\\zeta}}{\\zeta}\\right]$。除以均匀硅基区渡越时间 $\\tau_{b,\\text{Si}} = \\frac{W_B^2}{2 D_{n,\\text{Si}}}$，便得到渡越时间缩减比公式。"
     ],
-    "example": "在 $T = 300\\text{ K}$（$k_B T = 25.85\\text{ meV}$）下，设计一只中性基区宽度 $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$ 的梯形 Ge 分布 SiGe HBT，Ge 组分从发射结端 $x(0) = 0.08$（$8\\%$）线性增至集电结端 $x(W_B) = 0.22$（$22\\%$），取 $\\tilde{\\gamma}\\tilde{\\eta} \\approx 1$ 与 $D_n = 10\\text{ cm}^2/\\text{s}$ 做一阶估算。(1) 禁带变窄量：发射结端 $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$；跨基区梯度 $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$。(2) 归一化参数：$\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$（$e^{2.321} \\approx 10.19$），$\\zeta = 105 / 25.85 \\approx 4.062$（$e^{-\\zeta} \\approx 0.0172$）。(3) 增益提升比：$\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1$ 倍，这意味着即使把基区掺杂 $N_B$ 提高 $5$ 倍以压低 $R_B$，增益仍是同尺寸硅 BJT 的约 $8.4$ 倍。(4) 基区准电场与渡越时间：$\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$；同宽度硅 BJT 基区渡越时间为 $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$，而 SiGe HBT 缩减比为 $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$，故 $\\tau_{b,\\text{SiGe}} \\approx 0.30\\text{ ps}$（提速约 $2.7$ 倍）。",
+    "example": "在 $T = 300\\text{ K}$（$k_B T = 25.85\\text{ meV}$）下，设计一只中性基区宽度 $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$ 的梯形 Ge 分布 SiGe HBT，Ge 组分从发射结端 $x(0) = 0.08$（$8\\%$）线性增至集电结端 $x(W_B) = 0.22$（$22\\%$），取 $\\tilde{\\gamma} \\approx 1,\\quad \\tilde{\\eta} \\approx 1$ 与 $D_n = 10\\text{ cm}^2/\\text{s}$ 做一阶估算。(1) 禁带变窄量：发射结端 $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$；跨基区梯度 $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$。(2) 归一化参数：$\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$（$e^{2.321} \\approx 10.19$），$\\zeta = 105 / 25.85 \\approx 4.062$（$e^{-\\zeta} \\approx 0.0172$）。(3) 增益提升比：$\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1$ 倍，这意味着即使把基区掺杂 $N_B$ 提高 $5$ 倍以压低 $R_B$，增益仍是同尺寸硅 BJT 的约 $8.4$ 倍。(4) 基区准电场与渡越时间：$\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$；同宽度硅 BJT 基区渡越时间为 $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$，而 SiGe HBT 缩减比为 $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$，故 $\\tau_{b,\\text{SiGe}} \\approx 0.30\\text{ ps}$（提速约 $2.7$ 倍）。",
     "numbers": "商用 SiGe BiCMOS HBT：$W_B \\approx 15\\text{–}40\\text{ nm}$，$N_B \\sim 10^{19}\\text{ cm}^{-3}$，$f_T / f_{\\max} \\approx 250\\text{–}450\\text{ GHz} / 350\\text{–}700\\text{ GHz}$；InP/InGaAs DHBT：$f_T \\approx 400\\text{–}600\\text{ GHz}$、$f_{\\max} > 1\\text{ THz}$，$BV_{CEO} \\approx 3\\text{–}6\\text{ V}$；GaAs/InGaP 功放 HBT：$BV_{CEO} \\approx 12\\text{–}20\\text{ V}$。",
     "history": "1951 年 W. Shockley 曾在专利中构想宽禁带发射区，1957 年 Herbert Kroemer 完整提出 HBT 理论与漂移基区思想（并因此与 Zhores Alferov 等共享 2000 年诺贝尔物理学奖）。受限于高质量外延生长技术，HBT 直到 1970–1980 年代分子束外延（MBE）与金属有机化学气相沉积（MOCVD）成熟后才在 GaAs/AlGaAs 上实用化；1987 年 IBM 团队演示首只 SiGe HBT 并推动其与硅 CMOS 融合，彻底改写了高频通信与雷达芯片格局。",
     "applications": "GaAs/InGaP HBT 主导智能手机射频功率放大器（PA）；SiGe BiCMOS HBT 广泛用于 77 GHz 车载毫米波雷达、5G/6G 射频前端与高速光互连芯片；InP DHBT 则面向太赫兹成像、射电天文与超高速测试仪器等极限频段。",
@@ -581,12 +581,12 @@
       "q": "相比传统硅 BJT，HBT 设计师利用禁带差 $\\Delta E_g$ 带来的指数级增益红利，最核心的器件结构改变是：",
       "options": [
        "把发射区掺杂提高到 $10^{21}\\text{ cm}^{-3}$ 以追求 $\\beta > 10^5$",
-       "大幅提高基区掺杂（使 $N_B \\gg N_E$）并压薄基区，从而显著降低 $R_B$、提升 $f_{\\max}$ 与厄利电压 $V_A$",
+       "允许提高基区掺杂并减薄基区，在降低 $R_B$、缩短渡越时间的同时保留实用的电流增益。",
        "将基区做厚以增加载流子存储时间",
        "取消集电结反偏电压，使器件在饱和区工作"
       ],
       "answer": 1,
-      "explain": "HBT 并非为了盲目追求超高 $\\beta$，而是把 $\\exp(\\Delta E_g / k_B T)$ 提供的巨大注入效率余量用于倒置掺杂（$N_B \\gg N_E$）和极薄基区，直接压低基区电阻 $R_B$、防止穿通并提高 $f_T$、$f_{\\max}$ 与 $V_A$。"
+      "explain": "带隙差抑制空穴反注入，提供增益余量。最佳发射区与基区的掺杂比例取决于器件设计。"
      },
      {
       "q": "在梯形 Ge 分布的 SiGe HBT 中，发射结边界 Ge 含量 $x(0)$ 与横跨基区的 Ge 梯度 $\\Delta x = x(W_B) - x(0)$ 分别主要起什么作用？",
@@ -759,7 +759,7 @@
      "Solving with the collector-edge boundary condition $n(1) = 0$ yields $n(u) = \\frac{A}{\\zeta}\\left[1 - e^{-\\zeta(1-u)}\\right]$. Evaluating at $u = 0$ gives $J_n = \\frac{q D_{n,\\text{SiGe}} n_B(0)}{W_B} \\frac{\\zeta}{1 - e^{-\\zeta}}$, which divided by the uniform Si expression yields the gain-enhancement ratio.",
      "Integrating stored minority charge gives $\\tau_{b,\\text{SiGe}} = \\frac{q W_B \\int_0^1 n(u)\\,du}{J_n} = \\frac{W_B^2}{D_{n,\\text{SiGe}} \\zeta}\\left[1 - \\frac{1 - e^{-\\zeta}}{\\zeta}\\right]$. Dividing by $\\tau_{b,\\text{Si}} = \\frac{W_B^2}{2 D_{n,\\text{Si}}}$ produces the transit-time reduction formula."
     ],
-    "example": "At $T = 300\\text{ K}$ ($k_B T = 25.85\\text{ meV}$), design a trapezoidal-Ge SiGe HBT with neutral base width $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$, ramping Ge linearly from $x(0) = 0.08$ ($8\\%$) at the E-B edge to $x(W_B) = 0.22$ ($22\\%$) at the B-C edge, taking $\\tilde{\\gamma}\\tilde{\\eta} \\approx 1$ and $D_n = 10\\text{ cm}^2/\\text{s}$ for a first-order estimate. (1) Bandgap offsets: $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$, and $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$. (2) Dimensionless factors: $\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$ ($e^{2.321} \\approx 10.19$), and $\\zeta = 105 / 25.85 \\approx 4.062$ ($e^{-\\zeta} \\approx 0.0172$). (3) Gain enhancement: $\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1\\times$—so even after raising $N_B$ by $5\\times$ to slash $R_B$, $\\beta$ remains $\\approx 8.4\\times$ higher than an equivalent Si BJT. (4) Base drift field and transit time: $\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$; compared with the uniform Si base $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$, the reduction factor is $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$, cutting $\\tau_{b,\\text{SiGe}}$ to $\\approx 0.30\\text{ ps}$ (a $2.7\\times$ speedup).",
+    "example": "At $T = 300\\text{ K}$ ($k_B T = 25.85\\text{ meV}$), design a trapezoidal-Ge SiGe HBT with neutral base width $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$, ramping Ge linearly from $x(0) = 0.08$ ($8\\%$) at the E-B edge to $x(W_B) = 0.22$ ($22\\%$) at the B-C edge, taking $\\tilde{\\gamma} \\approx 1,\\quad \\tilde{\\eta} \\approx 1$ and $D_n = 10\\text{ cm}^2/\\text{s}$ for a first-order estimate. (1) Bandgap offsets: $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$, and $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$. (2) Dimensionless factors: $\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$ ($e^{2.321} \\approx 10.19$), and $\\zeta = 105 / 25.85 \\approx 4.062$ ($e^{-\\zeta} \\approx 0.0172$). (3) Gain enhancement: $\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1\\times$—so even after raising $N_B$ by $5\\times$ to slash $R_B$, $\\beta$ remains $\\approx 8.4\\times$ higher than an equivalent Si BJT. (4) Base drift field and transit time: $\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$; compared with the uniform Si base $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$, the reduction factor is $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$, cutting $\\tau_{b,\\text{SiGe}}$ to $\\approx 0.30\\text{ ps}$ (a $2.7\\times$ speedup).",
     "numbers": "Production SiGe BiCMOS HBTs: $W_B \\approx 15\\text{–}40\\text{ nm}$, $N_B \\sim 10^{19}\\text{ cm}^{-3}$, $f_T / f_{\\max} \\approx 250\\text{–}450\\text{ GHz} / 350\\text{–}700\\text{ GHz}$; InP/InGaAs DHBTs: $f_T \\approx 400\\text{–}600\\text{ GHz}$, $f_{\\max} > 1\\text{ THz}$, $BV_{CEO} \\approx 3\\text{–}6\\text{ V}$; GaAs/InGaP PA HBTs: $BV_{CEO} \\approx 12\\text{–}20\\text{ V}$.",
     "history": "After W. Shockley patented the wide-gap emitter concept in 1951, Herbert Kroemer formulated the full HBT and drift-base theory in 1957 (earning a share of the 2000 Nobel Prize in Physics alongside Zhores Alferov). Practical devices waited until MBE and MOCVD epitaxy matured in the 1970s–1980s for AlGaAs/GaAs, followed by IBM's 1987 demonstration of the SiGe HBT that brought heterojunction speed into mainstream Si BiCMOS manufacturing.",
     "applications": "GaAs/InGaP HBTs dominate smartphone RF power amplifiers (PAs); SiGe BiCMOS HBTs power 77 GHz automotive radar, 5G/6G millimeter-wave front-ends, and high-speed optical transceivers; InP DHBTs enable THz imaging, radio astronomy, and ultra-high-bandwidth test instrumentation.",
@@ -774,12 +774,12 @@
       "q": "How do HBT designers primarily exploit the exponential emitter-injection-efficiency margin provided by $\\Delta E_g$?",
       "options": [
        "By pushing emitter doping to $10^{21}\\text{ cm}^{-3}$ to obtain $\\beta > 10^5$",
-       "By heavily doping the base ($N_B \\gg N_E$) and thinning $W_B$ to slash $R_B$ and boost $f_{\\max}$, $f_T$, and Early voltage $V_A$",
+       "It permits higher base doping and a thinner base, lowering $R_B$ and transit time while retaining useful current gain.",
        "By thickening the base to increase minority-carrier charge storage",
        "By removing collector-base reverse bias so the transistor runs in saturation"
       ],
       "answer": 1,
-      "explain": "Rather than chasing extreme $\\beta$, HBT design invests the $\\exp(\\Delta E_g / k_B T)$ headroom in inverted doping ($N_B \\gg N_E$) and ultra-thin bases—slashing $R_B$, preventing punchthrough, and maximizing $f_T$, $f_{\\max}$, and $V_A$."
+      "explain": "The gap difference suppresses hole back-injection and provides extra gain margin. The best emitter-to-base doping ratio depends on the design."
      },
      {
       "q": "In a trapezoidal-Ge SiGe HBT, what are the distinct roles of the emitter-edge Ge fraction $x(0)$ and the Ge grade $\\Delta x = x(W_B) - x(0)$ across the base?",

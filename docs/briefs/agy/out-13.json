@@ -340,7 +340,7 @@
      {
       "name": "矩形环栅静电特征长度",
       "tex": "\\lambda_{\\text{GAA}} = \\left[\\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)\\right]^{-1/2}",
-      "meaning": "在全耗尽硅片与双方向抛物线电势近似下的环栅自然长度。当 $W_{\\text{sh}} \\gg T_{\\text{sh}}$ 时退化为以 $T_{\\text{sh}}$ 决定的双栅极限；当 $W_{\\text{sh}} = T_{\\text{sh}} = d$（方纳米线）时退化为 $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$。",
+      "meaning": "在全耗尽硅片与双方向抛物线电势近似下的环栅自然长度。当 $W_{\\text{sh}} \\gg T_{\\text{sh}}$ 时退化为以 $T_{\\text{sh}}$ 决定的双栅极限；当 $W_{\\text{sh}} = T_{\\text{sh}} = d$（方纳米线）时退化为 $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$。 实验采用固定 EOT = 1 nm 的仅含厚度的示意模型。其 $\\lambda=\\sqrt{3T_{\\text{sh}}\\,\\text{EOT}/4}$，因此调节宽度会改变 $W_{\\text{eff}}$，但在片厚 5 nm 时仍显示约 1.94 nm。",
       "vars": [
        [
         "\\lambda_{\\text{GAA}}",
@@ -377,12 +377,12 @@
      {
       "name": "量子限域基态能级抬升",
       "tex": "\\Delta E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* T_{\\text{sh}}^2}",
-      "meaning": "无限深势阱近似下，沿超薄厚度方向 $T_{\\text{sh}}$ 的一维量子限域使导带底抬升，直接推高有效带隙与阈值电压 $V_{\\text{th}}$；当 $T_{\\text{sh}} < 5\\text{ nm}$ 时，哪怕 $1\\text{ nm}$ 的厚度涨落也会引起显著的 $V_{\\text{th}}$ 漂移。",
+      "meaning": "无限深势阱近似下，沿超薄厚度方向 $T_{\\text{sh}}$ 的一维量子限域使导带底抬升，直接推高有效带隙与阈值电压 $V_{\\text{th}}$；当 $T_{\\text{sh}} < 5\\text{ nm}$ 时，哪怕 $1\\text{ nm}$ 的厚度涨落也会引起显著的 $V_{\\text{th}}$ 漂移。 将结果除以 $1.602176634\\times10^{-19}\\text{ J/eV}$ 可得 eV。",
       "vars": [
        [
         "\\Delta E_1",
         "最低子带量子限域能级偏移",
-        "eV"
+        "J"
        ],
        [
         "\\hbar",
@@ -410,7 +410,7 @@
      "将 $\\frac{\\partial^2 \\psi}{\\partial y^2} + \\frac{\\partial^2 \\psi}{\\partial z^2} = 2c_y + 2c_z$ 代回泊松方程，得到一维方程 $\\frac{d^2 \\psi_c}{dx^2} - \\frac{\\psi_c - \\psi_g'}{\\lambda_{\\text{GAA}}^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$，其中 $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)$。",
      "由此可见，上下栅与左右栅的静电约束能力以“平方倒数相加”方式叠加；$T_{\\text{sh}}$ 决定静电控制下限，而 $W_{\\text{sh}}$ 可独立拉宽以换取大驱动电流。"
     ],
-    "example": "考虑一款 2 nm 级工艺的 3 层堆叠硅 GAA 纳米片晶体管：$N_{\\text{sh}} = 3$，$W_{\\text{sh}} = 25\\text{ nm}$，$T_{\\text{sh}} = 5\\text{ nm}$，$L_g = 12\\text{ nm}$，$t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$，$\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$。\n1. 总有效沟道宽度：$W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$，在仅 $25\\text{ nm}$ 宽的横向硅区域内实现了 $7.2$ 倍的宽度折叠密度。\n2. 静电特征长度：$\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$，故 $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$。\n3. 检验 $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$，即使栅长缩至 $12\\text{ nm}$ 仍具备良好短沟道抑制。对比同等 3 层、$W_{\\text{sh}} = T_{\\text{sh}} = 5\\text{ nm}$ 的方形纳米线：虽然 $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$（静电更优），但总有效宽度仅 $3 \\times 4 \\times 5 = 60\\text{ nm}$，驱动电流只有纳米片的 $1/3$。",
+    "example": "考虑一款 2 nm 级工艺的 3 层堆叠硅 GAA 纳米片晶体管：$N_{\\text{sh}} = 3$，$W_{\\text{sh}} = 25\\text{ nm}$，$T_{\\text{sh}} = 5\\text{ nm}$，$L_g = 12\\text{ nm}$，$t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$，$\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$。\n1. 总有效沟道宽度：$W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$，在仅 $25\\text{ nm}$ 宽的横向硅区域内实现了 $7.2$ 倍的宽度折叠密度。\n2. 静电特征长度：$\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$，故 $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$。\n3. 检验 $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$，即使栅长缩至 $12\\text{ nm}$ 仍具备良好短沟道抑制。对比同等 3 层、$W_{\\text{sh}} = T_{\\text{sh}} = 5\\text{ nm}$ 的方形纳米线：虽然 $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$（静电更优），但总有效宽度仅 $3 \\times 4 \\times 5 = 60\\text{ nm}$，即纳米片总栅周长的 $1/3$。 只有在单位栅周长的电流相同的简化估计中，电流也为三分之一；实际还受迁移率、量子限域和接触影响。",
     "numbers": "典型 3 nm/2 nm GAA 纳米片：$N_{\\text{sh}} = 3\\text{--}4$，$T_{\\text{sh}} \\approx 5\\text{--}6\\text{ nm}$，$W_{\\text{sh}} \\approx 15\\text{--}50\\text{ nm}$，$L_g \\approx 12\\text{--}15\\text{ nm}$，$\\text{EOT} \\approx 0.7\\text{--}0.85\\text{ nm}$，$SS \\approx 63\\text{--}70\\text{ mV/dec}$，$V_{DD} \\approx 0.6\\text{--}0.75\\text{ V}$。",
     "history": "环绕栅晶体管概念最早可追溯至 1988 年舛冈富士雄（Fujio Masuoka）的 SGT 与 1990 年 Jean-Pierre Colinge 的 GAA SOI 器件；三星于 2003 年提出多桥沟道 MBCFET，IBM 与产业界于 2017 年展示可量产的堆叠硅纳米片工艺。2022 年三星在 3 nm 节点率先将 GAA 纳米片投入量产，台积电 N2 与 Intel 18A（RibbonFET）随后全面切换至该架构。",
     "applications": "已成为 3 nm/2 nm 及以下尖端逻辑工艺的主力晶体管架构，用于旗舰移动处理器、数据中心 CPU/GPU 及高能效 AI 计算芯片。",
@@ -494,7 +494,7 @@
      {
       "name": "Rectangular GAA Natural Length",
       "tex": "\\lambda_{\\text{GAA}} = \\left[\\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)\\right]^{-1/2}",
-      "meaning": "Electrostatic natural length under full depletion and 2D transverse parabolic-potential approximation. Reduces to the double-gate limit set by $T_{\\text{sh}}$ when $W_{\\text{sh}} \\gg T_{\\text{sh}}$, and to $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$ for a square nanowire ($W_{\\text{sh}} = T_{\\text{sh}} = d$).",
+      "meaning": "Electrostatic natural length under full depletion and 2D transverse parabolic-potential approximation. Reduces to the double-gate limit set by $T_{\\text{sh}}$ when $W_{\\text{sh}} \\gg T_{\\text{sh}}$, and to $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$ for a square nanowire ($W_{\\text{sh}} = T_{\\text{sh}} = d$). The lab uses a width-independent proxy with fixed EOT = 1 nm. It takes $\\lambda=\\sqrt{3T_{\\text{sh}}\\,\\text{EOT}/4}$, so changing width varies $W_{\\text{eff}}$ while $\\lambda$ stays near 1.94 nm at 5 nm thickness.",
       "vars": [
        [
         "\\lambda_{\\text{GAA}}",
@@ -531,12 +531,12 @@
      {
       "name": "Quantum-Confinement Ground-State Shift",
       "tex": "\\Delta E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* T_{\\text{sh}}^2}",
-      "meaning": "In the infinite-well approximation, vertical confinement across ultra-thin $T_{\\text{sh}}$ raises the lowest subband energy and widens the effective bandgap, shifting $V_{\\text{th}}$ upward and magnifying sensitivity to thickness fluctuations below $5\\text{ nm}$.",
+      "meaning": "In the infinite-well approximation, vertical confinement across ultra-thin $T_{\\text{sh}}$ raises the lowest subband energy and widens the effective bandgap, shifting $V_{\\text{th}}$ upward and magnifying sensitivity to thickness fluctuations below $5\\text{ nm}$. Divide by $1.602176634\\times10^{-19}\\text{ J/eV}$ to report eV.",
       "vars": [
        [
         "\\Delta E_1",
         "Ground-state subband energy shift",
-        "eV"
+        "J"
        ],
        [
         "\\hbar",
@@ -564,7 +564,7 @@
      "Substituting $\\frac{\\partial^2 \\psi}{\\partial y^2} + \\frac{\\partial^2 \\psi}{\\partial z^2} = 2c_y + 2c_z$ into Poisson's equation produces $\\frac{d^2 \\psi_c}{dx^2} - \\frac{\\psi_c - \\psi_g'}{\\lambda_{\\text{GAA}}^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$ with $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)$.",
      "Thus vertical and lateral gate confinement add in inverse-square form: epitaxially controlled $T_{\\text{sh}}$ anchors electrostatic integrity while $W_{\\text{sh}}$ can be widened independently for high drive current."
     ],
-    "example": "Consider a 2 nm-class 3-sheet silicon GAA nanosheet FET with $N_{\\text{sh}} = 3$, $W_{\\text{sh}} = 25\\text{ nm}$, $T_{\\text{sh}} = 5\\text{ nm}$, $L_g = 12\\text{ nm}$, $t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$, and $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$.\n1. Effective channel width: $W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$, achieving a $7.2\\times$ width density over a $25\\text{ nm}$ lateral silicon footprint.\n2. Natural length: $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$, so $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$.\n3. Short-channel check: $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$, preserving strong SCE immunity at $12\\text{ nm}$ gate length. For comparison, 3 stacked $5\\text{ nm} \\times 5\\text{ nm}$ square nanowires achieve an even tighter $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$, but offer only $W_{\\text{eff}} = 3 \\times 4 \\times 5 = 60\\text{ nm}$—just one-third the drive current.",
+    "example": "Consider a 2 nm-class 3-sheet silicon GAA nanosheet FET with $N_{\\text{sh}} = 3$, $W_{\\text{sh}} = 25\\text{ nm}$, $T_{\\text{sh}} = 5\\text{ nm}$, $L_g = 12\\text{ nm}$, $t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$, and $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$.\n1. Effective channel width: $W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$, achieving a $7.2\\times$ width density over a $25\\text{ nm}$ lateral silicon footprint.\n2. Natural length: $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$, so $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$.\n3. Short-channel check: $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$, preserving strong SCE immunity at $12\\text{ nm}$ gate length. For comparison, 3 stacked $5\\text{ nm} \\times 5\\text{ nm}$ square nanowires achieve an even tighter $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$, but offer only $W_{\\text{eff}} = 3 \\times 4 \\times 5 = 60\\text{ nm}$—one-third the gated perimeter. This gives one-third the current if current per gated perimeter is held constant. Mobility, confinement and contacts can change that ratio.",
     "numbers": "Typical 3 nm/2 nm GAA nanosheets: $N_{\\text{sh}} = 3\\text{--}4$, $T_{\\text{sh}} \\approx 5\\text{--}6\\text{ nm}$, $W_{\\text{sh}} \\approx 15\\text{--}50\\text{ nm}$, $L_g \\approx 12\\text{--}15\\text{ nm}$, $\\text{EOT} \\approx 0.7\\text{--}0.85\\text{ nm}$, $SS \\approx 63\\text{--}70\\text{ mV/dec}$, $V_{DD} \\approx 0.6\\text{--}0.75\\text{ V}$.",
     "history": "Surrounding-gate concepts emerged with Fujio Masuoka's SGT (1988) and Jean-Pierre Colinge's GAA SOI FET (1990), followed by Samsung's MBCFET (2003) and IBM's manufacturable stacked nanosheet demonstration (2017). Samsung launched volume GAA production at 3 nm in 2022, with TSMC N2 and Intel 18A (RibbonFET) adopting nanosheets as the industry standard for 2 nm-class logic.",
     "applications": "Primary logic transistor architecture at 3 nm, 2 nm, and beyond for flagship mobile SoCs, data-center CPUs/GPUs, and high-efficiency AI accelerators.",
@@ -623,7 +623,7 @@
      {
       "name": "标准单元高度缩放比",
       "tex": "\\frac{H_{\\text{CFET}}}{H_{\\text{planar}}} = \\frac{\\max(W_n, W_p) + H_{\\text{margin}}}{W_n + W_p + S_{np} + H_{\\text{margin}}}",
-      "meaning": "理想零额外布线开销极限下，垂直堆叠互补器件带来的标准单元高度压缩比（常配合背面供电实现）；实际芯片受垂直接触与布线裕度影响，面积缩减通常在 35%–45%。",
+      "meaning": "这是忽略新增布线开销的几何高度比。实际面积还取决于单元宽度、金属轨数与节距、垂直接触和布线。",
       "vars": [
        [
         "H_{\\text{CFET}}",
@@ -714,7 +714,7 @@
      "底层结温由自身产热与来自顶层的热流共同注入衬底热阻 $R_{\\text{th,sub}}$ 决定：$\\Delta T_{\\text{bot}} = T_{\\text{bot}} - T_{\\text{amb}} = (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$。",
      "将两式相加即得顶层温升 $\\Delta T_{\\text{top}} = P_{\\text{top}} R_{\\text{th,iso}} + (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$；它定量揭示了为何即使单管功耗不变，CFET 顶层器件的热可靠性与迁移率退化也会远严峻于平面并排器件。"
     ],
-    "example": "1. 面积缩放估算：设并排 GAA 单元中 $W_n = W_p = 25\\text{ nm}$，$S_{np} = 35\\text{ nm}$，$H_{\\text{margin}} = 35\\text{ nm}$，则 $H_{\\text{planar}} = 25 + 25 + 35 + 35 = 120\\text{ nm}$。理想 CFET 单元高度为 $H_{\\text{CFET}} = \\max(25, 25) + 35 = 60\\text{ nm}$，高度压缩 $50\\%$（计入实际垂直接触裕度后通常约 $35\\%\\text{--}45\\%$）。\n2. 热耦合与寄生电容估算：设上下两层在导通峰值各耗散 $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$，有效热阻 $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$，$R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$。则底层温升 $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$，顶层温升 $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$——是同等单管孤立散热温升（$4.0\\text{ K}$）的 $2.75$ 倍！同时，若层间采用 $\\text{SiO}_2$（$\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$）、$t_{\\text{iso}} = 20\\text{ nm}$、重叠面积 $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$，垂直寄生电容为 $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$（约占百阿法级栅电容的 $5\\%$，多节点叠加后不可忽视）。",
+    "example": "1. 高度估算。并排 GAA 单元取 $W_n=W_p=25\\text{ nm}$、$S_{np}=35\\text{ nm}$ 和 $H_{\\text{margin}}=35\\text{ nm}$，得到 120 nm。理想堆叠后高度为 60 nm，减少 50%。若单元宽度不变，且接触和布线能在该高度内实现，则模型面积也减少 50%。Imec 的一项研究选用 4 轨、16 nm 金属节距，实际单元须按相应布局约束评估。\n2. 热耦合与寄生电容估算：设上下两层在导通峰值各耗散 $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$，有效热阻 $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$，$R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$。则底层温升 $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$，顶层温升 $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$——是同等单管孤立散热温升（$4.0\\text{ K}$）的 $2.75$ 倍！同时，若层间采用 $\\text{SiO}_2$（$\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$）、$t_{\\text{iso}} = 20\\text{ nm}$、重叠面积 $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$，垂直寄生电容为 $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$（约占百阿法级栅电容的 $5\\%$，多节点叠加后不可忽视）。",
     "numbers": "研究阶段目标（预计 ~2030 年 A10/A7 节点）：逻辑单元面积缩减约 35%–50%，SRAM 面积缩减约 20%–40%，总堆叠高度约 150–250 nm，层间垂直隔离 $t_{\\text{iso}} \\approx 20\\text{--}40\\text{ nm}$。",
     "history": "垂直堆叠互补晶体管的构想最早由 Gibbons 与 Lee 在 1980 年（JMOS）提出，但受制于早期工艺精度长期停留在探索阶段。2018 年比利时微电子研究中心（imec）系统提出基于堆叠纳米片的现代 CFET 路线图；2020–2024 年间 Intel、台积电、三星与 imec 相继在 IEDM 展示了单片与顺序集成 CFET 反相器原型，确立其为后 GAA 时代的核心候选。",
     "applications": "目前处于研发与试产探索阶段，目标面向 2030 年前后的 sub-1 nm（A10/A7）超大规模逻辑芯片、超高密度片上 SRAM 及 AI 算力芯片。",
@@ -725,7 +725,7 @@
     ],
     "quiz": [
      {
-      "q": "CFET 相比并排 GAA 纳米片实现 35%–50% 标准单元面积缩减的最直接物理/版图机制是什么？",
+      "q": "在金属节距和接触布线可实现的前提下，CFET 采用什么布局机制降低单元高度？",
       "options": [
        "将栅长 $L_g$ 进一步缩短至 2 nm 以下",
        "把 nFET 与 pFET 垂直堆叠，消除了并排布局中的水平 n-p 隔离间距并重叠了有源区占地",
@@ -771,7 +771,7 @@
      {
       "name": "Standard-Cell Height Scaling Ratio",
       "tex": "\\frac{H_{\\text{CFET}}}{H_{\\text{planar}}} = \\frac{\\max(W_n, W_p) + H_{\\text{margin}}}{W_n + W_p + S_{np} + H_{\\text{margin}}}",
-      "meaning": "Ideal zero-routing-overhead limit for vertical CMOS folding (assisted by backside power delivery); accounting for practical vertical via and routing margins, typical cell-area savings are 35%–45%.",
+      "meaning": "This is a geometric height ratio with no added routing overhead. Real cell area also depends on cell width, metal tracks and pitch, vertical contacts and routing.",
       "vars": [
        [
         "H_{\\text{CFET}}",
@@ -862,7 +862,7 @@
      "Both heat fluxes combine through the bottom-to-substrate thermal resistance $R_{\\text{th,sub}}$, raising the bottom tier by $\\Delta T_{\\text{bot}} = (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$.",
      "Summing the two drops gives $\\Delta T_{\\text{top}} = P_{\\text{top}} R_{\\text{th,iso}} + (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$, showing quantitatively why thermal coupling penalizes the upper tier even when per-transistor power stays unchanged."
     ],
-    "example": "1. Area scaling: Take a side-by-side GAA cell with $W_n = W_p = 25\\text{ nm}$, $S_{np} = 35\\text{ nm}$, and $H_{\\text{margin}} = 35\\text{ nm}$, giving $H_{\\text{planar}} = 25 + 25 + 35 + 35 = 120\\text{ nm}$. In the ideal CFET limit, $H_{\\text{CFET}} = \\max(25, 25) + 35 = 60\\text{ nm}$—a $50\\%$ height reduction (typically $35\\%\\text{--}45\\%$ after vertical contact margins).\n2. Thermal coupling and parasitics: Let each tier dissipate $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$ with effective thermal resistances $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$ and $R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$. Then $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$ and $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$—$2.75\\times$ higher than an isolated single transistor ($4.0\\text{ K}$). Meanwhile, for $\\text{SiO}_2$ isolation ($\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$), $t_{\\text{iso}} = 20\\text{ nm}$, and overlap area $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$, $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$ (roughly $5\\%$ of a ~100 aF gate capacitance per overlap, accumulating across dense local vias).",
+    "example": "1. Cell-height estimate. A side-by-side GAA cell with $W_n=W_p=25\\text{ nm}$, $S_{np}=35\\text{ nm}$ and $H_{\\text{margin}}=35\\text{ nm}$ is 120 nm high. Ideal stacking gives 60 nm, a 50% height reduction. The modeled area also halves if cell width stays fixed and contacts and routing fit. An Imec study used four tracks at a 16 nm metal pitch, an example of the layout constraints needed for a real projection.\n2. Thermal coupling and parasitics: Let each tier dissipate $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$ with effective thermal resistances $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$ and $R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$. Then $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$ and $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$—$2.75\\times$ higher than an isolated single transistor ($4.0\\text{ K}$). Meanwhile, for $\\text{SiO}_2$ isolation ($\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$), $t_{\\text{iso}} = 20\\text{ nm}$, and overlap area $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$, $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$ (roughly $5\\%$ of a ~100 aF gate capacitance per overlap, accumulating across dense local vias).",
     "numbers": "Research targets (~2030 A10/A7 nodes): ~35%–50% logic cell area reduction, ~20%–40% SRAM area reduction, total vertical stack height ~150–250 nm, interlayer isolation $t_{\\text{iso}} \\approx 20\\text{--}40\\text{ nm}$.",
     "history": "Vertically stacked complementary transistors were first conceived by Gibbons and Lee in 1980 (JMOS), but waited decades for nanometer-scale epitaxy and etching. In 2018, imec formalized the modern nanosheet-based CFET roadmap, and between 2020 and 2024 Intel, TSMC, Samsung, and imec demonstrated functional monolithic and sequential CFET inverters at IEDM.",
     "applications": "Currently in advanced R&D, targeted at sub-1 nm (A10/A7) high-density logic processors, ultra-compact on-chip SRAM, and AI compute engines around ~2030.",
@@ -873,7 +873,7 @@
     ],
     "quiz": [
      {
-      "q": "What is the primary physical and layout mechanism by which CFET shrinks standard-cell area by 35%–50% compared to side-by-side GAA?",
+      "q": "What layout mechanism can reduce standard-cell height in a CFET when the metal pitch and contact routing permit it?",
       "options": [
        "Shrinking individual gate lengths below 2 nm",
        "Stacking nFET and pFET vertically to eliminate horizontal n-to-p isolation spacing and overlap active areas",
@@ -936,23 +936,28 @@
        [
         "E_g",
         "半导体禁带宽度",
-        "J\\text{ (或 eV)}"
+        "J"
        ],
        [
         "\\mathcal{E}",
         "源-沟道隧穿结有效电场",
-        "V/cm"
+        "V/m"
        ],
        [
         "\\hbar",
         "约化普朗克常数",
         "J\\cdot s"
+       ],
+       [
+        "q",
+        "元电荷",
+        "C"
        ]
       ]
      },
      {
       "name": "Kane 局域带间隧穿产生率",
-      "tex": "G_{\\text{BTBT}} = A_{\\text{K}} \\mathcal{E}^{D} \\exp\\left(-\\frac{B_{\\text{K}}}{\\mathcal{E}}\\right), \\quad B_{\\text{K}} = \\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar}",
+      "tex": "G_{\\text{BTBT}}=A_K\\mathcal{E}^D e^{-B_K/\\mathcal{E}},\\qquad B_K=\\frac{1}{100}\\frac{4\\sqrt{2m_r^*}E_g^{3/2}}{3q\\hbar}",
       "meaning": "均匀电场 WKB 近似下的单位体积载流子隧穿产生率；直接带隙材料取 $D = 2$，硅等间接带隙声子辅助隧穿取 $D = 2.5$。",
       "vars": [
        [
@@ -961,9 +966,9 @@
         "cm^{-3}\\cdot s^{-1}"
        ],
        [
-        "A_{\\text{K}},\\,B_{\\text{K}}",
-        "与材料能带和有效质量相关的 Kane 系数",
-        "依赖 D / V\\cdot cm^{-1}"
+        "B_K",
+        "特征隧穿电场，式中 1/100 将 SI 值换算为 V/cm",
+        "V/cm"
        ],
        [
         "D",
@@ -974,13 +979,28 @@
         "\\mathcal{E}",
         "隧穿结局域电场",
         "V/cm"
+       ],
+       [
+        "A_K",
+        "生成率前因子，其单位取决于场指数",
+        "\\text{cm}^{-3}\\text{s}^{-1}(\\text{cm/V})^D"
+       ],
+       [
+        "m_r^*,E_g",
+        "约化质量和带隙，计算特征场时采用 SI 数值",
+        "kg, J"
+       ],
+       [
+        "q,\\hbar",
+        "元电荷和约化普朗克常量",
+        "\\text{C},\\ \\text{J}\\cdot\\text{s}"
        ]
       ]
      },
      {
       "name": "直接带隙 TFET 点亚阈值摆幅",
-      "tex": "SS_{\\text{TFET}} = \\frac{\\ln(10)}{\\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}}",
-      "meaning": "由 $I_D \\propto \\mathcal{E}^2 \\exp(-B_{\\text{K}}/\\mathcal{E})$ 推导的理想点摆幅（忽略陷阱辅助隧穿与带尾展宽）。公式不含温度 $T$，且随 $V_{GS}$ 和 $\\mathcal{E}$ 增大而劣化；需要极短的静电屏蔽长度 $\\lambda_{\\text{tun}}$（大的 $d\\mathcal{E}/dV_{GS} \\approx 1/\\lambda_{\\text{tun}}$）才能获得深 sub-60 mV/dec。",
+      "tex": "SS_{\\text{TFET}}=\\frac{\\ln(10)}{\\left(\\frac D{\\mathcal E}+\\frac{B_K}{\\mathcal E^2}\\right)\\frac{d\\mathcal E}{dV_{GS}}}",
+      "meaning": "取 $A_K$、$B_K$ 和有效产生体积不变，并假定漏电流正比于局部产生率。对 $\\mathcal E^D\\exp(-B_K/\\mathcal E)$ 的对数求导，得到理想工作点摆幅。",
       "vars": [
        [
         "SS_{\\text{TFET}}",
@@ -1001,6 +1021,11 @@
         "d\\mathcal{E}/dV_{GS}",
         "栅压对结电场的调制效率（$\\approx 1/\\lambda_{\\text{tun}}$）",
         "cm^{-1}"
+       ],
+       [
+        "D",
+        "Kane 模型的电场幂指数",
+        "1"
        ]
       ]
      }
@@ -1085,23 +1110,28 @@
        [
         "E_g",
         "Semiconductor bandgap",
-        "J\\text{ (or eV)}"
+        "J"
        ],
        [
         "\\mathcal{E}",
         "Effective source-channel tunnel junction field",
-        "V/cm"
+        "V/m"
        ],
        [
         "\\hbar",
         "Reduced Planck constant",
         "J\\cdot s"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "C"
        ]
       ]
      },
      {
       "name": "Kane Local BTBT Generation Rate",
-      "tex": "G_{\\text{BTBT}} = A_{\\text{K}} \\mathcal{E}^{D} \\exp\\left(-\\frac{B_{\\text{K}}}{\\mathcal{E}}\\right), \\quad B_{\\text{K}} = \\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar}",
+      "tex": "G_{\\text{BTBT}}=A_K\\mathcal{E}^D e^{-B_K/\\mathcal{E}},\\qquad B_K=\\frac{1}{100}\\frac{4\\sqrt{2m_r^*}E_g^{3/2}}{3q\\hbar}",
       "meaning": "Local volumetric tunneling generation rate under uniform-field WKB approximation; $D = 2$ for direct-gap materials and $D = 2.5$ for phonon-assisted indirect-gap tunneling such as Si.",
       "vars": [
        [
@@ -1110,9 +1140,9 @@
         "cm^{-3}\\cdot s^{-1}"
        ],
        [
-        "A_{\\text{K}},\\,B_{\\text{K}}",
-        "Material-dependent Kane tunneling parameters",
-        "depends on D / V\\cdot cm^{-1}"
+        "B_K",
+        "Characteristic tunneling field with 1/100 converting the SI result to V/cm",
+        "V/cm"
        ],
        [
         "D",
@@ -1123,13 +1153,28 @@
         "\\mathcal{E}",
         "Local electric field at the tunnel junction",
         "V/cm"
+       ],
+       [
+        "A_K",
+        "Generation prefactor whose units depend on the field exponent",
+        "\\text{cm}^{-3}\\text{s}^{-1}(\\text{cm/V})^D"
+       ],
+       [
+        "m_r^*,E_g",
+        "Reduced mass and gap, in SI when computing the characteristic field",
+        "kg, J"
+       ],
+       [
+        "q,\\hbar",
+        "Elementary charge and reduced Planck constant",
+        "\\text{C},\\ \\text{J}\\cdot\\text{s}"
        ]
       ]
      },
      {
       "name": "Direct-Gap TFET Point Subthreshold Swing",
-      "tex": "SS_{\\text{TFET}} = \\frac{\\ln(10)}{\\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}}",
-      "meaning": "Ideal point swing derived from $I_D \\propto \\mathcal{E}^2 \\exp(-B_{\\text{K}}/\\mathcal{E})$ (neglecting TAT and band tails). Temperature $T$ does not appear explicitly, $SS$ worsens as $\\mathcal{E}$ grows, and ultra-short electrostatic screening length $\\lambda_{\\text{tun}}$ (large $d\\mathcal{E}/dV_{GS} \\approx 1/\\lambda_{\\text{tun}}$) is essential for sub-60 mV/dec operation.",
+      "tex": "SS_{\\text{TFET}}=\\frac{\\ln(10)}{\\left(\\frac D{\\mathcal E}+\\frac{B_K}{\\mathcal E^2}\\right)\\frac{d\\mathcal E}{dV_{GS}}}",
+      "meaning": "For fixed $A_K$, $B_K$, and effective generation volume, assume drain current is proportional to the local generation rate. The logarithmic derivative of $\\mathcal E^D\\exp(-B_K/\\mathcal E)$ gives the ideal point swing.",
       "vars": [
        [
         "SS_{\\text{TFET}}",
@@ -1150,6 +1195,11 @@
         "d\\mathcal{E}/dV_{GS}",
         "Gate modulation efficiency of junction field ($\\approx 1/\\lambda_{\\text{tun}}$)",
         "cm^{-1}"
+       ],
+       [
+        "D",
+        "Field exponent of the Kane model",
+        "1"
        ]
       ]
      }
@@ -1214,14 +1264,14 @@
     "analogy": "想象把一颗钢球放在两座山谷之间高耸的山顶（铁电体的双势阱能垒顶）——只要轻轻一推，钢球就会滚进山谷（普通铁电体发生迟滞翻转）。现在给钢球绑上一根足够硬的弹簧（串联 MOSFET 的正电容）把球拉在山顶正中央：当弹簧劲度系数恰到好处地略大于山顶的“向外推力”时，整个系统竟在山顶变成了一个稳定的新洼地！此时你从外部稍微拉动一点点，山顶本身的向外推力就会帮你把位移放大，这就是“负电容电压放大”。但这个类比在真实器件里极易失效：MOSFET 的“弹簧硬度”（电容 $C_{\\text{mos}}$）在关态和开态之间剧烈变化，很难在全偏压范围内保持完美匹配；且真实铁电薄膜由众多晶粒与电畴组成，在 GHz 高频下的极化翻转阻尼往往让“无迟滞准静态负电容”难以兑现。",
     "principle": [
      "与 TFET 从热电压项 $\\frac{k_B T}{q}\\ln(10)$ 入手不同，NCFET 保留了传统 MOSFET 高开态电流的热电子输运沟道，转而向亚阈值摆幅公式 $SS = m \\cdot \\frac{k_B T}{q}\\ln(10)$ 中的**体因子** $m = \\frac{\\partial V_{GS}}{\\partial \\psi_s}$ 开刀。在常规 MOSFET 中，栅氧化层电容 $C_{\\text{ox}}$ 与半导体电容 $C_s$ 均为正值，分压结果必然满足 $m = 1 + C_s/C_{\\text{ox}} > 1$。2008 年 Salahuddin 与 Datta 提出：若在栅极中串联一层工作于负微分电容区（$C_{\\text{fe}} = dQ/dV_{\text{fe}} < 0$）的铁电材料，便可使沟道表面电势变化量 $d\\psi_s$ **大于**外加栅压变化量 $dV_{GS}$（内部电压放大），从而实现 $m < 1$ 与 $SS < 60\\text{ mV/dec}$。",
-     "在单畴朗道-金兹堡-德文希尔（LGD）准静态近似下，居里温度以下的铁电体自由能 $U_{\\text{fe}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4 + \\gamma Q^6) - Q V_{\\text{fe}}$ 具有双势阱形状（$\\alpha < 0, \\beta > 0$）。在 $Q = 0$ 附近曲率为负，对应的微分电容 $C_{\\text{fe}} \\approx \\frac{1}{2\\alpha t_{\\text{fe}}} < 0$ 本身是不稳定的；但将它与下方正电容 $C_{\\text{mos}}$ 串联后，总自由能二次项变为 $(\\alpha t_{\\text{fe}} + \\frac{1}{2C_{\\text{mos}}}) Q^2$。只要满足**稳定性条件** $|C_{\\text{fe}}| > C_{\\text{mos}}$，总能量在 $Q = 0$ 处就变为极小值，体系在理论上可无迟滞地稳定运行于负电容区，使总栅电容反而大于原有的 $C_{\\text{mos}}$。",
-     "在交互界面中调节铁电层厚度 $t_{\\text{fe}}$ 滑块，可以直接体验 NCFET 最苛刻的**电容匹配窗口**：无迟滞运行要求 $|C_{\\text{fe}}| > C_{\\text{mos}}$，而要获得低于 $60\\text{ mV/dec}$ 的摆幅（$m_{\\text{NC}} < 1$）又要求 $|C_{\\text{fe}}| < C_{\\text{ox}}$，即必须夹在 $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$ 之间。增大 $t_{\\text{fe}}$ 会减小 $|C_{\\text{fe}}|$、增强电压放大并压低 $SS$，但一旦 $t_{\\text{fe}}$ 过厚使 $|C_{\\text{fe}}| < C_{\\text{mos}}$，器件立即失稳出现铁电磁滞回线（变成类似铁电存储器 FeFET 的锁存开关）！更棘手的是，$C_{\\text{mos}}$ 在亚阈值区很小而在强反型区剧增，极难在全偏压范围内同时兼顾深亚阈值放大与无迟滞；加之真实多晶掺杂 $\\text{HfO}_2$（HZO）薄膜中的多畴翻转与朗道-哈拉特尼科夫黏滞阻尼 $\\rho$，准静态无迟滞高频 NCFET 至今仍是学术界争论激烈的前沿课题。"
+     "单畴Landau模型在低于居里温度、$\\alpha<0$ 时可在 $Q=0$ 附近给出负曲率，$C_{\\text{fe}}\\approx(2\\alpha t_{\\text{fe}})^{-1}<0$。正的串联电容可抵消该负曲率。当 $|C_{\\text{fe}}|>C_{\\text{mos}}$ 时，工作点的总曲率为正。",
+     "改变铁电层厚度可观察局部电容匹配。若 $C_{\\text{mos}}<|C_{\\text{fe}}|<C_{\\text{ox}}$，则该工作点稳定且摆幅低于热发射基准。预测整个转移曲线是否有迟滞，需要检查全偏压范围的自由能极小值和可达路径，并考虑畴切换与动态效应。"
     ],
     "equations": [
      {
       "name": "单畴朗道自由能与 S 形电压特性",
       "tex": "V_{\\text{fe}} = t_{\\text{fe}}\\left(2\\alpha Q + 4\\beta Q^3 + 6\\gamma Q^5\\right)",
-      "meaning": "单畴均匀极化、准静态平衡（$\\partial U_{\\text{fe}}/\\partial Q = 0$，$P \\approx Q$）下的铁电体电压-电荷关系；$\\alpha < 0$ 使 $Q = 0$ 附近斜率 $dV_{\\text{fe}}/dQ < 0$，产生负微分电容 $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$。",
+      "meaning": "单畴均匀极化、准静态平衡（$\\partial U_{\\text{fe}}/\\partial Q = 0$，$P \\approx Q$）下的铁电体电压-电荷关系；$\\alpha < 0$ 使 $Q = 0$ 附近斜率 $dV_{\\text{fe}}/dQ < 0$，产生负微分电容 $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$。 由 SI 式得面电容 $\\text{F/m}^2$，乘以 $10^{-4}$ 后再与 $\\text{F/cm}^2$ 下的电容比较。",
       "vars": [
        [
         "V_{\\text{fe}}",
@@ -1239,16 +1289,26 @@
         "C/m^2"
        ],
        [
-        "\\alpha,\\,\\beta,\\,\\gamma",
-        "铁电体朗道展开系数（$T < T_C$ 时 $\\alpha < 0$）",
-        "m/F\\text{ 等}"
+        "\\alpha",
+        "二次 Landau 系数",
+        "m/F"
+       ],
+       [
+        "\\beta",
+        "四次 Landau 系数",
+        "\\text{m}^5/(\\text{F}\\cdot\\text{C}^2)"
+       ],
+       [
+        "\\gamma",
+        "六次 Landau 系数",
+        "\\text{m}^9/(\\text{F}\\cdot\\text{C}^4)"
        ]
       ]
      },
      {
-      "name": "无迟滞稳定与电容匹配窗口",
+      "name": "局部稳定与亚热摆幅的电容匹配窗口",
       "tex": "C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}, \\quad C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}",
-      "meaning": "总自由能二次曲率为正（$|C_{\\text{fe}}| > C_{\\text{mos}}$）保证无迟滞稳定，而 $|C_{\\text{fe}}| < C_{\\text{ox}}$ 保证 $m_{\\text{NC}} < 1$（即 $SS < 60\\text{ mV/dec}$）；二者共同限定了允许的铁电厚度 $t_{\\text{fe}}$ 窗口。",
+      "meaning": "在准静态工作点，左不等式给出正总曲率，右不等式给出 $m_{\\text{NC}}<1$。全局稳定性与迟滞须检查整个偏压路径的自由能极小值及切换。",
       "vars": [
        [
         "C_{\\text{mos}}",
@@ -1275,7 +1335,7 @@
      {
       "name": "NCFET 体因子与亚阈值摆幅",
       "tex": "m_{\\text{NC}} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right), \\quad SS_{\\text{NC}} = m_{\\text{NC}}\\frac{k_B T}{q}\\ln(10)",
-      "meaning": "忽略界面态且满足 $|C_{\\text{fe}}| > C_{\\text{mos}}$ 时的准静态体因子与亚阈值摆幅；当 $|C_{\\text{fe}}| < C_{\\text{ox}}$ 时括号内为负，得到 $m_{\\text{NC}} < 1$ 与低于 $60\\text{ mV/dec}$ 的摆幅。",
+      "meaning": "固定工作点、忽略界面态的准静态关系。在匹配窗口内 $0<m_{\\text{NC}}<1$，摆幅低于该温度的热发射基准。300 K 时基准约为 $59.53\\text{ mV/dec}$。",
       "vars": [
        [
         "m_{\\text{NC}}",
@@ -1285,7 +1345,7 @@
        [
         "SS_{\\text{NC}}",
         "NCFET 亚阈值摆幅",
-        "mV/dec"
+        "V/dec"
        ],
        [
         "k_B T / q",
@@ -1297,24 +1357,24 @@
     ],
     "derivation": [
      "考虑铁电层（电容 $C_{\\text{fe}} < 0$）与底层基线 MOSFET（由界面氧化层 $C_{\\text{ox}}$ 与半导体电容 $C_s$ 串联构成，总电容 $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$）串联的系统，总自由能 $U_{\\text{tot}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4) + \\frac{Q^2}{2 C_{\\text{mos}}} - Q V_{GS}$。",
-     "对 $Q$ 求二阶导数判断 $Q = 0$ 处稳定性：$\\left.\\frac{d^2 U_{\\text{tot}}}{d Q^2}\\right|_{Q=0} = 2\\alpha t_{\\text{fe}} + \\frac{1}{C_{\\text{mos}}} = -\\frac{1}{|C_{\\text{fe}}|} + \\frac{1}{C_{\\text{mos}}} > 0$，即得无迟滞稳定条件 $|C_{\\text{fe}}| > C_{\\text{mos}}$。",
+     "在 $Q=0$ 为平衡点时，总能量曲率为 $d^2U_{\\text{tot}}/dQ^2=2\\alpha t_{\\text{fe}}+1/C_{\\text{mos}}$。若 $|C_{\\text{fe}}|>C_{\\text{mos}}$，则曲率为正，得到局部稳定条件。",
      "记界面氧化层与半导体两端总压降为内部栅压 $V_{\\text{int}} = V_{\\text{ox}} + \\psi_s$，由串联电荷守恒 $dQ = C_{\\text{fe}} dV_{\\text{fe}} = C_{\\text{mos}} dV_{\\text{int}}$ 及 $dV_{GS} = dV_{\\text{fe}} + dV_{\\text{int}}$，得内部电压增益 $A_{V,\\text{int}} = \\frac{d V_{\\text{int}}}{d V_{GS}} = \\frac{C_{\\text{fe}}}{C_{\\text{fe}} + C_{\\text{mos}}} = \\frac{|C_{\\text{fe}}|}{|C_{\\text{fe}}| - C_{\\text{mos}}} > 1$。",
      "底层 MOSFET 自身的体因子为 $m_0 = \\frac{d V_{\\text{int}}}{d\\psi_s} = 1 + \\frac{C_s}{C_{\\text{ox}}}$，故 NCFET 总有效体因子为 $m_{\\text{NC}} = \\frac{d V_{GS}}{d\\psi_s} = \\frac{m_0}{A_{V,\\text{int}}} = \\left(1 + \\frac{C_s}{C_{\\text{ox}}}\\right)\\left(1 - \\frac{C_{\\text{mos}}}{|C_{\\text{fe}}|}\\right)$。",
      "将 $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$ 代入化简，交叉项恰好约去，得到极其简洁的表达式：$m_{\\text{NC}} = 1 + \\frac{C_s}{C_{\\text{ox}}} - \\frac{C_s}{|C_{\\text{fe}}|} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right)$。",
-     "令 $m_{\\text{NC}} < 1$ 立得 $|C_{\\text{fe}}| < C_{\\text{ox}}$；与稳定条件联立，即得无迟滞 sub-60 mV/dec 的核心匹配窗口 $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$。"
+     "再令 $m_{\\text{NC}}<1$，得到局部稳定、亚热匹配窗口 $C_{\\text{mos}}<|C_{\\text{fe}}|<C_{\\text{ox}}$。"
     ],
-    "example": "设 300 K 下一颗基线硅 MOSFET 具有界面氧化层电容 $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$（$\\text{EOT} \\approx 0.86\\text{ nm}$），亚阈值耗尽电容 $C_s = 1.2\\ \\mu\\text{F/cm}^2$。\n1. 基线性能：$m_0 = 1 + 1.2/4.0 = 1.30$，$SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$，$C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{4.0 + 1.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$。\n2. 串联一层铁电 HZO 薄膜，取朗道系数 $\\alpha = -1.0\\times 10^9\\text{ m/F}$、厚度 $t_{\\text{fe}} = 25\\text{ nm}$，则 $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$。\n3. 检验匹配窗口：$C_{\\text{mos}} (0.923) < |C_{\\text{fe}}| (2.0) < C_{\\text{ox}} (4.0)\\ \\mu\\text{F/cm}^2$，在亚阈值区满足无迟滞且实现电压放大（$A_{V,\\text{int}} = \\frac{2.0}{2.0 - 0.923} \\approx 1.86$）。\n4. NCFET 摆幅：$m_{\\text{NC}} = 1 + 1.2\\left(\\frac{1}{4.0} - \\frac{1}{2.0}\\right) = 0.70$，故 $SS_{\\text{NC}} = 0.70 \\times 59.5 \\approx 41.7\\text{ mV/dec} < 60\\text{ mV/dec}$。\n5. 失稳预警：一旦器件进入强反型区使 $C_{\\text{mos}}$ 升至 $3.5\\ \\mu\\text{F/cm}^2 > |C_{\\text{fe}}| = 2.0\\ \\mu\\text{F/cm}^2$，稳定条件被打破，转移曲线将出现迟滞回线——直观体现了全偏压电容匹配的工程难题。",
+    "example": "设 300 K 下一颗基线硅 MOSFET 具有界面氧化层电容 $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$（$\\text{EOT} \\approx 0.86\\text{ nm}$），亚阈值耗尽电容 $C_s = 1.2\\ \\mu\\text{F/cm}^2$。\n1. 基线性能：$m_0 = 1 + 1.2/4.0 = 1.30$，$SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$，$C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{4.0 + 1.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$。\n2. 串联一层铁电 HZO 薄膜，取朗道系数 $\\alpha = -1.0\\times 10^9\\text{ m/F}$、厚度 $t_{\\text{fe}} = 25\\text{ nm}$，则 $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$。\n3. 工作点匹配满足 $0.923<2.0<4.0$（单位均为 $\\mu\\text{F/cm}^2$），故局部稳定，且 $A_{V,\\text{int}}=2.0/(2.0-0.923)\\approx1.86$。$m_{\\text{NC}}=1+1.2(1/4.0-1/2.0)=0.70$，300 K 时得到约 41.7 mV/dec，低于 59.53 mV/dec 的热发射基准。\n4. 如果在强反型下 $C_{\\text{mos}}$ 升至 $3.5\\,\\mu\\text{F/cm}^2$ 而铁电电容幅值仍为 2.0，该工作点失去局部稳定性。须比较全偏压路径的能量极小值来判断迟滞。",
     "numbers": "典型研究参数：铁电层多采用 CMOS 兼容的 $\\text{Hf}_{0.5}\\text{Zr}_{0.5}\\text{O}_2$（HZO），$t_{\\text{fe}} \\approx 3\\text{--}20\\text{ nm}$，剩余极化 $P_r \\approx 10\\text{--}25\\ \\mu\\text{C/cm}^2$，矫顽场 $E_c \\approx 1\\text{--}2\\text{ MV/cm}$；文献报道的亚阈值摆幅可低至 $20\\text{--}55\\text{ mV/dec}$，但其中不少存在迟滞或受限于慢速测试频率。",
     "history": "2008 年普渡大学的 Sayeef Salahuddin 与 Supriyo Datta 在《Nano Letters》首次提出利用稳定化铁电负电容实现 sub-60 mV/dec 晶体管；2011 年 Böscke 等人发现 CMOS 兼容的掺杂 $\\text{HfO}_2$ 铁电性，2015 年 Khan 等人在铁电/介质双层中直接观测到瞬态负电容效应，推动了 HZO 基 NCFET 集成研究，但准静态无迟滞与 GHz 速度仍是未解关键难题。",
     "applications": "仍处于学术与产业预研阶段，若能解决多畴迟滞与高频黏滞损耗，有望作为“即插即用”的栅堆叠升级方案，直接赋能 FinFET/GAA 降低低功耗逻辑芯片的工作电压（与此同时，同类 HZO 铁电栅堆叠已在非易失铁电存储器 FeFET 方向率先走向实用）。",
     "misconceptions": [
      "误区：“负电容意味着器件能够凭空制造能量，违背能量守恒定律。” 纠正：负电容仅是铁电体在能量势垒顶附近的局部负斜率微分特性，体系仍需与正电容串联使总电容为正、总自由能处于极小值，严格遵守热力学与能量守恒。",
      "误区：“只要实验测出低于 60 mV/dec 的曲线，就证明实现了可用于高速逻辑电路的准静态 NCFET。” 纠正：铁电畴在超过矫顽场时发生的瞬态雪崩翻转（伴随明显迟滞回线）也能在慢速扫描下测出极陡的假象 $SS$，但这类动态迟滞开关能耗高且速度慢，不适合普通组合逻辑。",
-     "误区：“铁电层越厚，负电容放大越强，所以应该把铁电层做得很厚。” 纠正：$|C_{\\text{fe}}| \\propto 1/t_{\\text{fe}}$，铁电层过厚会导致 $|C_{\\text{fe}}| < C_{\\text{mos}}$，直接破坏稳定条件并引发严重迟滞，同时恶化短沟道静电控制。"
+     "增厚铁电层会降低 $|C_{\\text{fe}}|$。若其低于 $C_{\\text{mos}}$，该工作点会失去局部稳定性；迟滞需由全偏压路径评估。"
     ],
     "quiz": [
      {
-      "q": "在 NCFET 中，为了同时满足“无迟滞稳定”和“室温下 $SS < 60\\text{ mV/dec}$”，铁电负电容绝对值 $|C_{\\text{fe}}|$ 必须满足什么条件？",
+      "q": "在准静态模型的一个工作点，要同时获得局部稳定和 $m_{\\text{NC}}<1$ 的亚热摆幅，$|C_{\\text{fe}}|$ 应满足什么条件？",
       "options": [
        "$|C_{\\text{fe}}| < C_{\\text{mos}}$",
        "$C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$",
@@ -1322,7 +1382,7 @@
        "$|C_{\\text{fe}}| = 0$"
       ],
       "answer": 1,
-      "explain": "稳定无迟滞要求总能量二阶导为正即 $|C_{\\text{fe}}| > C_{\\text{mos}}$，而实现 $m_{\\text{NC}} = 1 + C_s(C_{\\text{ox}}^{-1} - |C_{\\text{fe}}|^{-1}) < 1$ 要求 $|C_{\\text{fe}}| < C_{\\text{ox}}$。"
+      "explain": "正总曲率要求 $|C_{\\text{fe}}|>C_{\\text{mos}}$，而 $m_{\\text{NC}}=1+C_s(C_{\\text{ox}}^{-1}-|C_{\\text{fe}}|^{-1})<1$ 要求 $|C_{\\text{fe}}|<C_{\\text{ox}}$。迟滞取决于全偏压路径的能量极小值及切换。"
      },
      {
       "q": "NCFET 与 TFET 同样致力于突破 300 K 下 $60\\text{ mV/dec}$ 的亚阈值摆幅限制，二者在物理机制上的根本区别是？",
@@ -1339,12 +1399,12 @@
       "q": "若某 NCFET 恰在亚阈值区满足 $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$，当栅压继续升高使沟道进入强反型区导致 $C_{\\text{mos}}$ 大幅上升并超过 $|C_{\\text{fe}}|$ 时，最可能发生什么现象？",
       "options": [
        "亚阈值摆幅进一步降至 0 mV/dec",
-       "器件失去准静态稳定并出现转移特性迟滞（hysteresis）",
+       "该工作点失去局部稳定性，是否出现迟滞取决于整个偏压路径。",
        "铁电层立即永久击穿变为金属",
        "内部电压增益消失且 $m_{\\text{NC}}$ 趋近于 1"
       ],
       "answer": 1,
-      "explain": "当 $C_{\\text{mos}} > |C_{\\text{fe}}|$ 时，总自由能二阶导变负，系统无法稳定在负电容区，极化发生跃变从而产生迟滞回线。"
+      "explain": "此时总能量的局部曲率为负。要预测扫描曲线，还需确定其可达极小值与跃迁。"
      }
     ]
    },
@@ -1353,14 +1413,14 @@
     "analogy": "Imagine balancing a steel ball right on the crest of a hill between two valleys (a ferroelectric's double-well energy barrier)—normally the slightest nudge sends it tumbling into a valley (hysteretic switching). Now attach a stiff spring (the positive capacitance of the underlying MOSFET) pulling the ball toward the center: if the spring is just stiff enough to overpower the hill's outward push, the crest becomes a stable valley for the combined system, and a small external tug gets amplified by the hill's outward slope! The analogy breaks down in real transistors because a MOSFET's \"spring stiffness\" ($C_{\\text{mos}}$) changes dramatically between off-state and strong inversion, and real polycrystalline ferroelectric films contain multiple domains with switching viscosity that make hysteresis-free GHz quasi-static operation notoriously difficult.",
     "principle": [
      "Unlike a TFET—which attacks the thermal factor $\\frac{k_B T}{q}\\ln(10)$—an NCFET keeps a conventional high-current thermionic MOSFET channel and attacks the body factor $m = \\frac{\\partial V_{GS}}{\\partial \\psi_s}$ in $SS = m \\cdot \\frac{k_B T}{q}\\ln(10)$. In ordinary MOSFETs, positive gate-oxide ($C_{\\text{ox}}$) and semiconductor ($C_s$) capacitances form a capacitive voltage divider forcing $m = 1 + C_s/C_{\\text{ox}} > 1$. Salahuddin and Datta (2008) proposed inserting a ferroelectric operating in its negative differential capacitance regime ($C_{\\text{fe}} = dQ/dV_{\\text{fe}} < 0$) so that surface potential changes faster than applied gate bias ($d\\psi_s > dV_{GS}$), pushing $m < 1$ and $SS < 60\\text{ mV/dec}$.",
-     "Under the quasi-static single-domain Landau–Ginzburg–Devonshire (LGD) approximation below the Curie temperature ($\\alpha < 0$, $\\beta > 0$), a ferroelectric's free energy $U_{\\text{fe}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4 + \\gamma Q^6) - Q V_{\\text{fe}}$ forms a double well whose barrier peak at $Q = 0$ exhibits negative curvature and $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$. Although unstable in isolation, placing it in series with a positive capacitance $C_{\\text{mos}}$ shifts the quadratic energy term to $(\\alpha t_{\\text{fe}} + \\frac{1}{2C_{\\text{mos}}})Q^2$. Whenever the stability criterion $|C_{\\text{fe}}| > C_{\\text{mos}}$ holds, $Q = 0$ becomes a stable global minimum, making the total series capacitance larger than $C_{\\text{mos}}$ without hysteresis.",
-     "Adjusting the ferroelectric thickness ($t_{\\text{fe}}$) slider in the interactive animation reveals the narrow capacitance-matching window: hysteresis-free stability requires $|C_{\\text{fe}}| > C_{\\text{mos}}$, while achieving $SS < 60\\text{ mV/dec}$ ($m_{\\text{NC}} < 1$) requires $|C_{\\text{fe}}| < C_{\\text{ox}}$, sandwiching $|C_{\\text{fe}}|$ inside $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$. Thickening $t_{\\text{fe}}$ lowers $|C_{\\text{fe}}|$, boosting voltage amplification and steepening $SS$—until $|C_{\\text{fe}}|$ drops below $C_{\\text{mos}}$ and hysteresis snaps open (like a ferroelectric memory FeFET). Because $C_{\\text{mos}}$ rises sharply from subthreshold to strong inversion—and real doped $\\text{HfO}_2$ (HZO) films exhibit multi-domain switching and Landau–Khalatnikov viscosity $\\rho$—whether true hysteresis-free GHz quasi-static NCFETs can be realized remains a lively research debate."
+     "Below the Curie temperature, a single-domain Landau model with $\\alpha<0$ can give negative curvature near $Q=0$, with $C_{\\text{fe}}\\approx(2\\alpha t_{\\text{fe}})^{-1}<0$. A positive series capacitance can offset that negative curvature. The total curvature is positive at an operating point where $|C_{\\text{fe}}|>C_{\\text{mos}}$.",
+     "Varying the ferroelectric thickness illustrates local capacitance matching. If $C_{\\text{mos}}<|C_{\\text{fe}}|<C_{\\text{ox}}$, the operating point is locally stable and has subthermal swing. Predicting hysteresis across the transfer curve requires tracing free-energy minima and accessible paths over bias, including domain switching and dynamics where relevant."
     ],
     "equations": [
      {
       "name": "Single-Domain Landau S-Curve",
       "tex": "V_{\\text{fe}} = t_{\\text{fe}}\\left(2\\alpha Q + 4\\beta Q^3 + 6\\gamma Q^5\\right)",
-      "meaning": "Equilibrium voltage-charge relation ($\\partial U_{\\text{fe}}/\\partial Q = 0$, $P \\approx Q$) in the single-domain quasi-static approximation; $\\alpha < 0$ produces negative slope $dV_{\\text{fe}}/dQ < 0$ near $Q = 0$, giving $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$.",
+      "meaning": "Equilibrium voltage-charge relation ($\\partial U_{\\text{fe}}/\\partial Q = 0$, $P \\approx Q$) in the single-domain quasi-static approximation; $\\alpha < 0$ produces negative slope $dV_{\\text{fe}}/dQ < 0$ near $Q = 0$, giving $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$. The SI expression gives capacitance per area in $\\text{F/m}^2$. Multiply by $10^{-4}$ before matching to capacitances in $\\text{F/cm}^2$.",
       "vars": [
        [
         "V_{\\text{fe}}",
@@ -1378,16 +1438,26 @@
         "C/m^2"
        ],
        [
-        "\\alpha,\\,\\beta,\\,\\gamma",
-        "Landau free-energy coefficients ($\\alpha < 0$ for $T < T_C$)",
-        "m/F\\text{ etc.}"
+        "\\alpha",
+        "Quadratic Landau coefficient",
+        "m/F"
+       ],
+       [
+        "\\beta",
+        "Quartic Landau coefficient",
+        "\\text{m}^5/(\\text{F}\\cdot\\text{C}^2)"
+       ],
+       [
+        "\\gamma",
+        "Sixth-order Landau coefficient",
+        "\\text{m}^9/(\\text{F}\\cdot\\text{C}^4)"
        ]
       ]
      },
      {
-      "name": "Hysteresis-Free Capacitance-Matching Window",
+      "name": "Capacitance window for local stability and subthermal swing",
       "tex": "C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}, \\quad C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}",
-      "meaning": "Stability without hysteresis requires $|C_{\\text{fe}}| > C_{\\text{mos}}$, while sub-60 mV/dec amplification ($m_{\\text{NC}} < 1$) requires $|C_{\\text{fe}}| < C_{\\text{ox}}$; together they tightly bound allowable $t_{\\text{fe}}$.",
+      "meaning": "At the quasi-static operating point, the lower bound gives positive total curvature and the upper bound gives $m_{\\text{NC}}<1$. To assess global stability and hysteresis, check the free-energy minima and switching over the bias path.",
       "vars": [
        [
         "C_{\\text{mos}}",
@@ -1414,7 +1484,7 @@
      {
       "name": "NCFET Body Factor and Subthreshold Swing",
       "tex": "m_{\\text{NC}} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right), \\quad SS_{\\text{NC}} = m_{\\text{NC}}\\frac{k_B T}{q}\\ln(10)",
-      "meaning": "Quasi-static body factor and subthreshold swing (neglecting interface traps, for $|C_{\\text{fe}}| > C_{\\text{mos}}$); when $|C_{\\text{fe}}| < C_{\\text{ox}}$, the parenthetical term turns negative, yielding $m_{\\text{NC}} < 1$ and $SS < 60\\text{ mV/dec}$.",
+      "meaning": "This is the quasi-static operating-point relation with interface traps neglected. Inside the matching window, $0<m_{\\text{NC}}<1$ gives a swing below the thermal reference at that temperature, about $59.53\\text{ mV/dec}$ at 300 K.",
       "vars": [
        [
         "m_{\\text{NC}}",
@@ -1424,7 +1494,7 @@
        [
         "SS_{\\text{NC}}",
         "NCFET subthreshold swing",
-        "mV/dec"
+        "V/dec"
        ],
        [
         "k_B T / q",
@@ -1436,24 +1506,24 @@
     ],
     "derivation": [
      "Place a ferroelectric ($C_{\\text{fe}} < 0$) in series with a baseline MOSFET of capacitance $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$. The total free energy per unit area is $U_{\\text{tot}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4) + \\frac{Q^2}{2C_{\\text{mos}}} - Q V_{GS}$.",
-     "Requiring positive curvature at $Q = 0$ for hysteresis-free stability gives $\\left.\\frac{d^2 U_{\\text{tot}}}{d Q^2}\\right|_{Q=0} = 2\\alpha t_{\\text{fe}} + \\frac{1}{C_{\\text{mos}}} = -\\frac{1}{|C_{\\text{fe}}|} + \\frac{1}{C_{\\text{mos}}} > 0$, i.e., $|C_{\\text{fe}}| > C_{\\text{mos}}$.",
+     "When $Q=0$ is an equilibrium, total energy curvature there is $d^2U_{\\text{tot}}/dQ^2=2\\alpha t_{\\text{fe}}+1/C_{\\text{mos}}$. The positive-curvature condition for local stability is $|C_{\\text{fe}}|>C_{\\text{mos}}$.",
      "Define the internal gate voltage across the baseline MOSFET as $V_{\\text{int}} = V_{\\text{ox}} + \\psi_s$. From series charge continuity $dQ = C_{\\text{fe}} dV_{\\text{fe}} = C_{\\text{mos}} dV_{\\text{int}}$ and $dV_{GS} = dV_{\\text{fe}} + dV_{\\text{int}}$, the internal voltage gain is $A_{V,\\text{int}} = \\frac{dV_{\\text{int}}}{dV_{GS}} = \\frac{C_{\\text{fe}}}{C_{\\text{fe}} + C_{\\text{mos}}} = \\frac{|C_{\\text{fe}}|}{|C_{\\text{fe}}| - C_{\\text{mos}}} > 1$.",
      "Since the baseline MOSFET has body factor $m_0 = \\frac{dV_{\\text{int}}}{d\\psi_s} = 1 + \\frac{C_s}{C_{\\text{ox}}}$, the NCFET body factor becomes $m_{\\text{NC}} = \\frac{dV_{GS}}{d\\psi_s} = \\frac{m_0}{A_{V,\\text{int}}} = \\left(1 + \\frac{C_s}{C_{\\text{ox}}}\\right)\\left(1 - \\frac{C_{\\text{mos}}}{|C_{\\text{fe}}|}\\right)$.",
      "Substituting $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$ cancels the factor $(C_{\\text{ox}} + C_s)$ cleanly to yield $m_{\\text{NC}} = 1 + \\frac{C_s}{C_{\\text{ox}}} - \\frac{C_s}{|C_{\\text{fe}}|} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right)$.",
-     "Setting $m_{\\text{NC}} < 1$ requires $|C_{\\text{fe}}| < C_{\\text{ox}}$; combining with stability defines the key operating window $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$."
+     "Requiring $m_{\\text{NC}}<1$ gives the locally stable, subthermal window $C_{\\text{mos}}<|C_{\\text{fe}}|<C_{\\text{ox}}$."
     ],
-    "example": "Take a baseline 300 K silicon MOSFET with interfacial oxide capacitance $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$ ($\\text{EOT} \\approx 0.86\\text{ nm}$) and subthreshold depletion capacitance $C_s = 1.2\\ \\mu\\text{F/cm}^2$.\n1. Baseline MOSFET: $m_0 = 1 + 1.2/4.0 = 1.30$, $SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$, and $C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{5.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$.\n2. Add a ferroelectric HZO layer with $\\alpha = -1.0\\times 10^9\\text{ m/F}$ and $t_{\\text{fe}} = 25\\text{ nm}$: $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$.\n3. Matching check: $C_{\\text{mos}} (0.923) < |C_{\\text{fe}}| (2.0) < C_{\\text{ox}} (4.0)\\ \\mu\\text{F/cm}^2$—stable without hysteresis in subthreshold, with internal voltage gain $A_{V,\\text{int}} = \\frac{2.0}{2.0 - 0.923} \\approx 1.86$.\n4. NCFET swing: $m_{\\text{NC}} = 1 + 1.2\\left(\\frac{1}{4.0} - \\frac{1}{2.0}\\right) = 0.70$, giving $SS_{\\text{NC}} = 0.70 \\times 59.5 \\approx 41.7\\text{ mV/dec} < 60\\text{ mV/dec}$.\n5. Instability warning: Once the channel enters strong inversion and $C_{\\text{mos}}$ jumps to $3.5\\ \\mu\\text{F/cm}^2 > |C_{\\text{fe}}| = 2.0\\ \\mu\\text{F/cm}^2$, stability fails and hysteresis appears—highlighting the core full-bias matching dilemma.",
+    "example": "Take a baseline 300 K silicon MOSFET with interfacial oxide capacitance $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$ ($\\text{EOT} \\approx 0.86\\text{ nm}$) and subthreshold depletion capacitance $C_s = 1.2\\ \\mu\\text{F/cm}^2$.\n1. Baseline MOSFET: $m_0 = 1 + 1.2/4.0 = 1.30$, $SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$, and $C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{5.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$.\n2. Add a ferroelectric HZO layer with $\\alpha = -1.0\\times 10^9\\text{ m/F}$ and $t_{\\text{fe}} = 25\\text{ nm}$: $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$.\n3. At this operating point, $0.923<2.0<4.0$ in $\\mu\\text{F/cm}^2$ gives local stability and $A_{V,\\text{int}}=2.0/(2.0-0.923)\\approx1.86$. Then $m_{\\text{NC}}=1+1.2(1/4.0-1/2.0)=0.70$, or about 41.7 mV/dec at 300 K, below the 59.53 mV/dec thermal reference.\n4. If strong inversion raises $C_{\\text{mos}}$ to $3.5\\,\\mu\\text{F/cm}^2$ while the ferroelectric magnitude stays at 2.0, that operating point loses local stability. Assess hysteresis by comparing energy minima along the full bias path.",
     "numbers": "Typical research values: CMOS-compatible $\\text{Hf}_{0.5}\\text{Zr}_{0.5}\\text{O}_2$ (HZO) films with $t_{\\text{fe}} \\approx 3\\text{--}20\\text{ nm}$, $P_r \\approx 10\\text{--}25\\ \\mu\\text{C/cm}^2$, $E_c \\approx 1\\text{--}2\\text{ MV/cm}$; reported experimental $SS$ reaches $20\\text{--}55\\text{ mV/dec}$, though many demonstrations exhibit hysteresis or slow-sweep transient effects.",
     "history": "Sayeef Salahuddin and Supriyo Datta (Purdue University) proposed the NCFET in *Nano Letters* in 2008. The discovery of CMOS-compatible ferroelectricity in doped $\\text{HfO}_2$ (Böscke et al., 2011) and direct observation of transient negative capacitance in ferroelectric–dielectric bilayers (Khan et al., 2015) fueled intense research on HZO NCFETs, though hysteresis-free GHz operation remains an open challenge.",
     "applications": "Currently in academic and industrial pre-production research as a potential drop-in gate-stack booster to lower $V_{DD}$ in FinFET/GAA logic—while closely related HZO gate stacks have already moved toward commercialization as nonvolatile ferroelectric memory (FeFETs).",
     "misconceptions": [
      "Misconception: \"Negative capacitance creates free energy and violates energy conservation.\" Correction: Negative capacitance is only the local negative curvature near a ferroelectric energy barrier peak; when stabilized by a series positive capacitor, total capacitance remains positive and total free energy stays at a thermodynamic minimum.",
      "Misconception: \"Measuring a sub-60 mV/dec slope in the lab proves quasi-static NCFET operation suitable for GHz logic.\" Correction: Transient hysteretic domain switching during slow DC sweeps can easily produce steep apparent slopes, yet incurs switching energy losses and latency unsuitable for standard combinational logic.",
-     "Misconception: \"Making the ferroelectric layer thicker always improves NCFET performance.\" Correction: Because $|C_{\\text{fe}}| \\propto 1/t_{\\text{fe}}$, an overly thick film pushes $|C_{\\text{fe}}|$ below $C_{\\text{mos}}$, breaking stability into severe hysteresis while also degrading short-channel electrostatics."
+     "A thicker ferroelectric reduces $|C_{\\text{fe}}|$. If it drops below $C_{\\text{mos}}$, the operating point loses local stability. Assess hysteresis along the full bias path."
     ],
     "quiz": [
      {
-      "q": "For an NCFET to achieve both hysteresis-free stability and $SS < 60\\text{ mV/dec}$ at 300 K, what condition must $|C_{\\text{fe}}|$ satisfy?",
+      "q": "At a quasi-static operating point, which condition on $|C_{\\text{fe}}|$ gives local stability and subthermal swing with $m_{\\text{NC}}<1$?",
       "options": [
        "$|C_{\\text{fe}}| < C_{\\text{mos}}$",
        "$C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$",
@@ -1461,7 +1531,7 @@
        "$|C_{\\text{fe}}| = 0$"
       ],
       "answer": 1,
-      "explain": "Positive total free-energy curvature requires $|C_{\\text{fe}}| > C_{\\text{mos}}$, while achieving $m_{\\text{NC}} = 1 + C_s(C_{\\text{ox}}^{-1} - |C_{\\text{fe}}|^{-1}) < 1$ requires $|C_{\\text{fe}}| < C_{\\text{ox}}$."
+      "explain": "Positive total curvature requires $|C_{\\text{fe}}|>C_{\\text{mos}}$, while $m_{\\text{NC}}=1+C_s(C_{\\text{ox}}^{-1}-|C_{\\text{fe}}|^{-1})<1$ requires $|C_{\\text{fe}}|<C_{\\text{ox}}$. Hysteresis depends on free-energy minima and switching along the full bias path."
      },
      {
       "q": "How do NCFET and TFET fundamentally differ in how they try to beat the 60 mV/dec room-temperature subthreshold limit?",
@@ -1478,12 +1548,12 @@
       "q": "If an NCFET satisfies $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$ in subthreshold, what happens if strong inversion raises $C_{\\text{mos}}$ above $|C_{\\text{fe}}|$ at higher gate voltage?",
       "options": [
        "Subthreshold swing drops to $0\\text{ mV/dec}$",
-       "Quasi-static stability breaks down and the transfer curve develops hysteresis",
+       "The operating point loses local stability. Hysteresis depends on the full bias path.",
        "The ferroelectric permanently breaks down into a metal",
        "Internal voltage gain disappears and $m_{\\text{NC}}$ approaches $1$"
       ],
       "answer": 1,
-      "explain": "Once $C_{\\text{mos}} > |C_{\\text{fe}}|$, the curvature of the total free energy turns negative, causing abrupt polarization switching and hysteretic $I_D\\text{–}V_{GS}$ loops."
+      "explain": "Total energy curvature is negative at that point. Predicting the sweep requires identifying accessible minima and transitions."
      }
     ]
    }

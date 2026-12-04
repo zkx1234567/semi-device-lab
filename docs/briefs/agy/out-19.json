@@ -14,7 +14,7 @@
      {
       "name": "单元比与上拉比",
       "tex": "CR = \\frac{(W/L)_{\\text{PD}}}{(W/L)_{\\text{PG}}}, \\quad PR = \\frac{(W/L)_{\\text{PU}}}{(W/L)_{\\text{PG}}}",
-      "meaning": "分别表征读稳定性（需 $CR > 1$）与可写性（需 $PR \\le 1$）的核心尺寸比。在 FinFET 工艺中宽长比离散化为鳍片数比（如 PU:PG:PD = 1:1:2），且需计入沟道载流子迁移率差异。",
+      "meaning": "单元比和上拉比是读写设计的尺寸指标。读写裕度还取决于管的工艺、偏置、阈值及失配。鳍式器件的有效宽度按鳍片数离散。",
       "vars": [
        [
         "CR",
@@ -36,7 +36,7 @@
      {
       "name": "读操作节点电压抬升（长沟道平方律近似）",
       "tex": "V_{\\text{read}} = (V_{DD} - V_{th})\\left(1 - \\sqrt{\\frac{CR}{1 + CR}}\\right)",
-      "meaning": "给出读初期储存 '0' 的内部节点电压抬升值。前提假设：长沟道平方律模型、PG 处于饱和区且 PD 处于线性区、二者 $V_{th}$ 近似相等并忽略体效应与沟道长度调制；必须满足 $V_{\\text{read}} < V_{th}$ 以避免读破坏。",
+      "meaning": "在长沟道平方律模型中，访问管取饱和区，下拉管取线性区，并假定阈值匹配、体效应和沟道长度调制可忽略。比较 $V_{\\text{read}}$ 与阈值是一项保守检查；读噪声容限由加载后的反相器特性决定。",
       "vars": [
        [
         "V_{\\text{read}}",
@@ -96,7 +96,7 @@
      "展开整理为关于 $V_{\\text{read}}$ 的一元二次方程：$(1 + CR)V_{\\text{read}}^2 - 2(1 + CR)V_{ov}V_{\\text{read}} + V_{ov}^2 = 0$，即 $V_{\\text{read}}^2 - 2V_{ov}V_{\\text{read}} + \\frac{V_{ov}^2}{1 + CR} = 0$。",
      "取物理上满足 $V_{\\text{read}} < V_{ov}$ 的较小根，即得 $V_{\\text{read}} = V_{ov}\\left(1 - \\sqrt{1 - \\frac{1}{1+CR}}\\right) = (V_{DD}-V_{th})\\left(1 - \\sqrt{\\frac{CR}{1+CR}}\\right)$。"
     ],
-    "example": "设某 6T SRAM 单元在 $T = 300\\text{ K}$ 下工作于 $V_{DD} = 1.0\\text{ V}$，NMOS 阈值电压 $V_{th} = 0.30\\text{ V}$，单元比 $CR = 1.5$。先算过驱动电压 $V_{ov} = 1.0 - 0.30 = 0.70\\text{ V}$。代入公式得 $\\sqrt{CR/(1+CR)} = \\sqrt{1.5/2.5} = \\sqrt{0.6} \\approx 0.7746$，于是读抬升电压 $V_{\\text{read}} = 0.70 \\times (1 - 0.7746) \\approx 0.158\\text{ V}$。由于 $0.158\\text{ V}$ 远低于 $V_{th} = 0.30\\text{ V}$，对面反相器的下拉管保持关断，读操作安全。若设计失误将 $CR$ 减至 $0.5$，则 $\\sqrt{0.5/1.5} \\approx 0.5774$，$V_{\\text{read}} = 0.70 \\times 0.4226 \\approx 0.296\\text{ V} \\approx V_{th}$，读噪声容限几乎归零，极易发生读破坏。",
+    "example": "在简化 6T SRAM 读模型中，取 $V_{DD}=1.0\\text{ V}$、$V_{th}=0.30\\text{ V}$。访问管（PG）取饱和区平方律，下拉管（PD）取线性区电流，使用相等的 NMOS 阈值并忽略体效应。由 $V_{\\text{read}}=(V_{DD}-V_{th})(1-\\sqrt{CR/(1+CR)})$，取 $CR=1.5$ 得 158 mV，取 $CR=0.5$ 得 296 mV。与另一侧下拉管阈值相比只给出简单的保守检查。读稳定性应以读负载下的反相器转折点或蝴蝶曲线的读静态噪声容限评估。",
     "numbers": "读写延迟 0.3–2 ns；先进 FinFET/GAA 节点单比特面积约 0.02–0.05 $\\mu\\text{m}^2$；读静态噪声容限（RSNM）约 120–250 mV（$V_{DD} \\approx 0.7\\text{--}1.0\\text{ V}$）；单单元待机漏电 10 pA–1 nA（300 K）。",
     "history": "1964 年，仙童半导体（Fairchild Semiconductor）的 John Schmidt 设计出早期 64 比特 MOS 静态存储器；1969 年 Intel 推出商用双极型 3101 与 PMOS 1101 SRAM。随着 CMOS 工艺成熟，6T CMOS SRAM 以近乎零静态直流偏置功耗与纳秒级访问速度成为微处理器片上缓存不可替代的基石。",
     "applications": "广泛用于 CPU/GPU 的 L1、L2、L3 片上高速缓存（Cache）、寄存器堆以及 FPGA 查找表和片上缓冲区。受限于每比特 6 个晶体管的较大面积，通常不用于大容量主存。",
@@ -129,15 +129,15 @@
       "explain": "弱化 PG 能减小读操作对存储节点的扰动（提高 $CR$），但写操作时需要 PG 压倒上拉管 PU 把原 '1' 节点拉低（要求减小 $PR$），二者对 PG 强度的要求正好相反。"
      },
      {
-      "q": "当芯片温度从 300 K 升高到 360 K 时，6T SRAM 的哪一项指标通常会显著恶化？",
+      "q": "若 6T SRAM 的关态电流由亚阈值导电主导，升温时通常预期怎样的变化？",
       "options": [
        "逻辑功能变成易失性（常温下本是非易失的）",
        "需要像 DRAM 一样每 64 ms 刷新一次",
-       "亚阈值漏电流呈指数级增大，同时阈值电压下降使噪声容限收窄",
+       "待机漏电通常增大。读噪声容限随具体单元和工艺角而变。",
        "单元面积因热膨胀翻倍"
       ],
       "answer": 2,
-      "explain": "温度升高会增大热电压 $V_T=k_BT/q$ 并降低 $V_{th}$，使关断态亚阈值漏电流 $I_{\\text{sub}}$ 呈指数增长，并压缩蝴蝶曲线的静态噪声容限。"
+      "explain": "升温通常增大热电压并降低阈值幅值，使关态泄漏增大。需在相应温度提取读负载转移曲线来评估噪声容限。"
      }
     ]
    },
@@ -154,7 +154,7 @@
      {
       "name": "Cell Ratio and Pull-Up Ratio",
       "tex": "CR = \\frac{(W/L)_{\\text{PD}}}{(W/L)_{\\text{PG}}}, \\quad PR = \\frac{(W/L)_{\\text{PU}}}{(W/L)_{\\text{PG}}}",
-      "meaning": "Key transistor sizing ratios governing read stability (requires $CR > 1$) and writability (requires $PR \\le 1$). In FinFET technologies, widths are quantized in fin counts (e.g., PU:PG:PD = 1:1:2), and electron-hole mobility asymmetry also helps writability.",
+      "meaning": "The cell and pull-up ratios are sizing guides. Read and write margins also depend on process, bias, thresholds and mismatch. FinFET widths are quantized by fin count.",
       "vars": [
        [
         "CR",
@@ -176,7 +176,7 @@
      {
       "name": "Read Node Voltage Rise (Long-Channel Square-Law)",
       "tex": "V_{\\text{read}} = (V_{DD} - V_{th})\\left(1 - \\sqrt{\\frac{CR}{1 + CR}}\\right)",
-      "meaning": "Peak voltage bump on the '0' storage node at the onset of a read. Assumes long-channel square-law MOSFET behavior, PG in saturation and PD in the linear region, matched $V_{th}$, and negligible body effect or channel-length modulation; keeping $V_{\\text{read}} < V_{th}$ prevents read disturb.",
+      "meaning": "This long-channel square-law model assumes pass-gate saturation, a linear-region pull-down, matched thresholds and negligible body effect and channel-length modulation. Comparing $V_{\\text{read}}$ with threshold is a conservative check. The read noise margin follows from the loaded inverter characteristics.",
       "vars": [
        [
         "V_{\\text{read}}",
@@ -236,7 +236,7 @@
      "Collecting terms produces the quadratic equation $(1+CR)V_{\\text{read}}^2 - 2(1+CR)V_{ov}V_{\\text{read}} + V_{ov}^2 = 0$, or $V_{\\text{read}}^2 - 2V_{ov}V_{\\text{read}} + \\frac{V_{ov}^2}{1+CR} = 0$.",
      "Selecting the physical root with $V_{\\text{read}} < V_{ov}$ gives $V_{\\text{read}} = V_{ov}\\left(1 - \\sqrt{1 - \\frac{1}{1+CR}}\\right) = (V_{DD}-V_{th})\\left(1 - \\sqrt{\\frac{CR}{1+CR}}\\right)$."
     ],
-    "example": "Consider a 6T SRAM cell at $T = 300\\text{ K}$ with $V_{DD} = 1.0\\text{ V}$, $V_{th} = 0.30\\text{ V}$, and $CR = 1.5$. The overdrive is $V_{ov} = 1.0 - 0.30 = 0.70\\text{ V}$. Computing $\\sqrt{CR/(1+CR)} = \\sqrt{1.5/2.5} = \\sqrt{0.6} \\approx 0.7746$ gives $V_{\\text{read}} = 0.70 \\times (1 - 0.7746) \\approx 0.158\\text{ V}$. Because $0.158\\text{ V}$ is well below $V_{th} = 0.30\\text{ V}$, the opposite pull-down stays off and the read is safe. If $CR$ were reduced to $0.5$, then $\\sqrt{0.5/1.5} \\approx 0.5774$ and $V_{\\text{read}} = 0.70 \\times 0.4226 \\approx 0.296\\text{ V} \\approx V_{th}$, nearly eliminating the read margin.",
+    "example": "For a simplified 6T SRAM read, take $V_{DD}=1.0\\text{ V}$ and $V_{th}=0.30\\text{ V}$. Use square-law saturation for the pass gate (PG), linear-region current for the pull-down (PD), equal NMOS thresholds and negligible body effect. Then $V_{\\text{read}}=(V_{DD}-V_{th})(1-\\sqrt{CR/(1+CR)})$ gives 158 mV for $CR=1.5$ and 296 mV for $CR=0.5$. Comparing with the opposite pull-down threshold is a conservative check in this model. Assess read stability using the read-loaded inverter trip point or butterfly read static noise margin.",
     "numbers": "Access latency 0.3–2 ns; cell area 0.02–0.05 $\\mu\\text{m}^2$ in advanced FinFET/GAA nodes; read SNM 120–250 mV at $V_{DD} \\approx 0.7\\text{--}1.0\\text{ V}$; standby leakage 10 pA–1 nA/cell at 300 K.",
     "history": "John Schmidt at Fairchild Semiconductor designed an early 64-bit p-channel MOS static memory in 1964, followed by Intel's commercial 3101 (bipolar) and 1101 (MOS) SRAMs in 1969. Once CMOS technology matured, the 6T CMOS SRAM became the universal on-chip cache cell thanks to its speed and absence of static DC bias paths.",
     "applications": "Used for CPU/GPU L1, L2, and L3 caches, register files, and FPGA lookup tables where nanosecond latency is critical. Its six-transistor footprint makes it too area-intensive for gigabyte-scale main memory.",
@@ -269,15 +269,15 @@
       "explain": "A weaker PG limits the read voltage bump (larger $CR$), whereas writing requires PG to overpower PU to pull a '1' node down (smaller $PR$)."
      },
      {
-      "q": "When operating temperature rises from 300 K to 360 K, what happens to a 6T SRAM array?",
+      "q": "For a 6T SRAM array whose off-state current is dominated by subthreshold conduction, what trend is usually expected as temperature rises?",
       "options": [
        "It becomes non-volatile",
        "It requires periodic 64 ms refresh cycles like DRAM",
-       "Subthreshold standby leakage increases exponentially and noise margins shrink",
+       "Standby leakage generally rises. The read noise margin depends on the cell design and process corner.",
        "Cell capacitance doubles and halts switching"
       ],
       "answer": 2,
-      "explain": "Higher temperature increases thermal voltage $V_T$ and lowers $V_{th}$, driving an exponential surge in subthreshold leakage and tightening the butterfly-curve SNM."
+      "explain": "Heating typically raises the thermal voltage and reduces threshold magnitude, increasing off-state leakage. Evaluate the read-loaded transfer curves at temperature to determine noise margin."
      }
     ]
    }
@@ -296,8 +296,8 @@
     "equations": [
      {
       "name": "电荷共享位线电压摆幅",
-      "tex": "\\Delta V_{\\text{BL}} = \\frac{C_s}{C_s + C_{\\text{BL}}}\\left(V_s - \\frac{V_{DD}}{2}\\right) = \\pm\\frac{V_{DD}}{2}\\frac{C_s}{C_s + C_{\\text{BL}}}",
-      "meaning": "采用 $V_{DD}/2$ 预充方案时，打开字线后位线产生的读出信号幅度。后一等式假设字线已升压（$V_{PP} > V_{DD}+V_{th}$）使存储节点满摆幅充至 $V_{DD}$ 或 $0$，且忽略电荷共享瞬间的漏电与字线耦合噪声。",
+      "tex": "\\Delta V_{\\text{BL}}=\\frac{C_s}{C_s+C_{\\text{BL}}}\\left(V_s-\\frac{V_{DD}}2\\right),\\qquad \\Delta V_{\\text{BL,full}}=\\pm\\frac{V_{DD}}2\\frac{C_s}{C_s+C_{\\text{BL}}}",
+      "meaning": "采用 $V_{DD}/2$ 预充方案时，打开字线后位线产生的读出信号幅度。后一等式假设字线已升压（$V_{PP} > V_{DD}+V_{th}$）使存储节点满摆幅充至 $V_{DD}$ 或 $0$，且忽略电荷共享瞬间的漏电与字线耦合噪声。 带 full 下标的式子只适用于满摆幅存储，电荷泄漏后的读出应代入实际存储电压。",
       "vars": [
        [
         "\\Delta V_{\\text{BL}}",
@@ -345,8 +345,8 @@
      },
      {
       "name": "反偏结 SRH 热产生漏电流",
-      "tex": "I_{\\text{gen}} = \\frac{q A W_d n_i}{2\\tau_g} \\propto T^{3/2}\\exp\\!\\left(-\\frac{E_g}{2k_B T}\\right)",
-      "meaning": "描述耗尽区热产生导致的反偏 pn 结漏电（耗尽近似与单能级禁带中央复合中心假设）。因指数项含 $E_g/(2k_BT)$，漏电随温度急剧上升，主导高温下的 DRAM 保持时间退化。",
+      "tex": "I_{\\text{gen}}=\\frac{qAW_dn_i}{\\tau_{n0}+\\tau_{p0}}=\\frac{qAW_dn_i}{\\tau_g}",
+      "meaning": "中间能级陷阱主导且自由载流子耗尽时的 SRH 产生漏电。这里 $\\tau_g=\\tau_{n0}+\\tau_{p0}$。若两种俘获寿命均为 $\\tau_0$，分母是 $2\\tau_0$。温升导致 $n_i$ 快速增加，从而缩短保持时间。",
       "vars": [
        [
         "I_{\\text{gen}}",
@@ -370,7 +370,7 @@
        ],
        [
         "\\tau_g",
-        "有效载流子产生寿命",
+        "电子与空穴俘获寿命之和 $\\tau_{n0}+\\tau_{p0}$",
         "\\text{s}"
        ]
       ]
@@ -441,8 +441,8 @@
     "equations": [
      {
       "name": "Charge-Sharing Bitline Swing",
-      "tex": "\\Delta V_{\\text{BL}} = \\frac{C_s}{C_s + C_{\\text{BL}}}\\left(V_s - \\frac{V_{DD}}{2}\\right) = \\pm\\frac{V_{DD}}{2}\\frac{C_s}{C_s + C_{\\text{BL}}}",
-      "meaning": "Bitline voltage signal produced during read under half-$V_{DD}$ precharge. The second form assumes full-rail storage ($V_s = V_{DD}$ or $0$ via boosted wordline $V_{PP} > V_{DD}+V_{th}$) and neglects leakage or wordline coupling during sharing.",
+      "tex": "\\Delta V_{\\text{BL}}=\\frac{C_s}{C_s+C_{\\text{BL}}}\\left(V_s-\\frac{V_{DD}}2\\right),\\qquad \\Delta V_{\\text{BL,full}}=\\pm\\frac{V_{DD}}2\\frac{C_s}{C_s+C_{\\text{BL}}}",
+      "meaning": "Bitline voltage signal produced during read under half-$V_{DD}$ precharge. The second form assumes full-rail storage ($V_s = V_{DD}$ or $0$ via boosted wordline $V_{PP} > V_{DD}+V_{th}$) and neglects leakage or wordline coupling during sharing. The full-rail expression applies only at the two rail voltages. After leakage, use the general formula with the actual stored voltage.",
       "vars": [
        [
         "\\Delta V_{\\text{BL}}",
@@ -490,8 +490,8 @@
      },
      {
       "name": "Reverse-Junction SRH Generation Current",
-      "tex": "I_{\\text{gen}} = \\frac{q A W_d n_i}{2\\tau_g} \\propto T^{3/2}\\exp\\!\\left(-\\frac{E_g}{2k_B T}\\right)",
-      "meaning": "Thermal generation leakage in the storage-node depletion region (depletion approximation, mid-gap trap level). Its exponential dependence on $-E_g/(2k_B T)$ drives rapid retention loss at elevated temperature.",
+      "tex": "I_{\\text{gen}}=\\frac{qAW_dn_i}{\\tau_{n0}+\\tau_{p0}}=\\frac{qAW_dn_i}{\\tau_g}",
+      "meaning": "SRH generation leakage in a depleted junction with traps at the intrinsic level. Here $\\tau_g=\\tau_{n0}+\\tau_{p0}$. If both capture lifetimes equal $\\tau_0$, the denominator is $2\\tau_0$. Rising $n_i$ with temperature shortens retention.",
       "vars": [
        [
         "I_{\\text{gen}}",
@@ -515,7 +515,7 @@
        ],
        [
         "\\tau_g",
-        "Effective carrier generation lifetime",
+        "Sum of electron and hole capture lifetimes $\\tau_{n0}+\\tau_{p0}$",
         "\\text{s}"
        ]
       ]
@@ -637,27 +637,47 @@
      {
       "name": "Fowler-Nordheim 隧穿电流密度",
       "tex": "J_{\\text{FN}} = A_{\\text{FN}} E_{\\text{ox}}^2 \\exp\\!\\left(-\\frac{B_{\\text{FN}}}{E_{\\text{ox}}}\\right), \\quad B_{\\text{FN}} = \\frac{4\\sqrt{2m_{\\text{ox}}^*}\\,\\Phi_B^{3/2}}{3 q \\hbar}",
-      "meaning": "WKB 近似下的三角形势垒量子隧穿电流公式，适用于高电场下电子隧穿入氧化层导带（$q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$）。对 $\\text{Si}/\\text{SiO}_2$ 界面（$\\Phi_B \\approx 3.1\\text{ eV}$，$m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$），$B_{\\text{FN}} \\approx 240\\text{ MV/cm}$。",
+      "meaning": "WKB 近似下的三角形势垒量子隧穿电流公式，适用于高电场下电子隧穿入氧化层导带（$q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$）。对 $\\text{Si}/\\text{SiO}_2$ 界面（$\\Phi_B \\approx 3.1\\text{ eV}$，$m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$），$B_{\\text{FN}} \\approx 240\\text{ MV/cm}$。 SI 输出电流密度乘 $10^{-4}$ 后为 $\\text{A/cm}^2$。",
       "vars": [
        [
         "J_{\\text{FN}}",
         "FN 隧穿电流密度",
-        "\\text{A/cm}^2"
+        "\\text{A/m}^2"
        ],
        [
         "E_{\\text{ox}}",
         "隧穿氧化层中的电场强度",
-        "\\text{V/cm}"
+        "V/m"
        ],
        [
         "\\Phi_B",
         "Si/SiO2 导带势垒高度（约 3.1 eV）",
-        "\\text{eV}"
+        "J"
        ],
        [
         "m_{\\text{ox}}^*",
         "电子在氧化层中的有效隧穿质量",
         "\\text{kg}"
+       ],
+       [
+        "A_{\\text{FN}}",
+        "与 SI 电场配套的电流前因子",
+        "\\text{A/V}^2"
+       ],
+       [
+        "B_{\\text{FN}}",
+        "SI 特征场，数值除以 100 可用 V/cm 表示",
+        "V/m"
+       ],
+       [
+        "q,\\hbar",
+        "元电荷和约化普朗克常量",
+        "\\text{C},\\ \\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "t_{\\text{tun}}",
+        "隧穿绝缘层厚度",
+        "m"
        ]
       ]
      }
@@ -777,27 +797,47 @@
      {
       "name": "Fowler-Nordheim Tunneling Current Density",
       "tex": "J_{\\text{FN}} = A_{\\text{FN}} E_{\\text{ox}}^2 \\exp\\!\\left(-\\frac{B_{\\text{FN}}}{E_{\\text{ox}}}\\right), \\quad B_{\\text{FN}} = \\frac{4\\sqrt{2m_{\\text{ox}}^*}\\,\\Phi_B^{3/2}}{3 q \\hbar}",
-      "meaning": "WKB triangular-barrier tunneling current density valid in the high-field regime ($q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$). For $\\text{Si}/\\text{SiO}_2$ ($\\Phi_B \\approx 3.1\\text{ eV}$, $m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$), $B_{\\text{FN}} \\approx 240\\text{ MV/cm}$.",
+      "meaning": "WKB triangular-barrier tunneling current density valid in the high-field regime ($q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$). For $\\text{Si}/\\text{SiO}_2$ ($\\Phi_B \\approx 3.1\\text{ eV}$, $m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$), $B_{\\text{FN}} \\approx 240\\text{ MV/cm}$. Multiply the SI current density by $10^{-4}$ to report $\\text{A/cm}^2$.",
       "vars": [
        [
         "J_{\\text{FN}}",
         "FN tunneling current density",
-        "\\text{A/cm}^2"
+        "\\text{A/m}^2"
        ],
        [
         "E_{\\text{ox}}",
         "Electric field in the tunnel oxide",
-        "\\text{V/cm}"
+        "V/m"
        ],
        [
         "\\Phi_B",
         "Si/SiO2 conduction-band barrier height ($\\approx 3.1\\text{ eV}$)",
-        "\\text{eV}"
+        "J"
        ],
        [
         "m_{\\text{ox}}^*",
         "Electron effective tunneling mass in oxide",
         "\\text{kg}"
+       ],
+       [
+        "A_{\\text{FN}}",
+        "Current prefactor for an SI input field",
+        "\\text{A/V}^2"
+       ],
+       [
+        "B_{\\text{FN}}",
+        "SI characteristic field, divide the value by 100 to report V/cm",
+        "V/m"
+       ],
+       [
+        "q,\\hbar",
+        "Elementary charge and reduced Planck constant",
+        "\\text{C},\\ \\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "t_{\\text{tun}}",
+        "Tunnel dielectric thickness",
+        "m"
        ]
       ]
      }
@@ -924,7 +964,7 @@
      {
       "name": "圆柱 GAA 栅叠层电场比",
       "tex": "\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}}\\,r_{\\text{block}}}{\\varepsilon_{\\text{tun}}\\,r_{\\text{tun}}}",
-      "meaning": "由圆柱对称高斯定律给出（忽略俘获层内净体电荷分布的修正）。因 $r_{\\text{block}} > r_{\\text{tun}}$ 且常采用高-$k$ 阻挡层 $\\varepsilon_{\\text{block}} > \\varepsilon_{\\text{tun}}$，内侧隧穿层电场显著强于外侧阻挡层，有利于抑制擦除时的栅极电子回注。",
+      "meaning": "在未充电的圆柱栅介质中，两取样半径之间没有自由面电荷且忽略体电荷时，径向电位移通量守恒。储存电荷会改变通量与电场比。",
       "vars": [
        [
         "E_{\\text{tun}}, E_{\\text{block}}",
@@ -952,8 +992,8 @@
      "在隧穿层半径 $r_{\\text{tun}}$ 与阻挡层半径 $r_{\\text{block}}$ 处分别应用该守恒式：$\\varepsilon_{\\text{tun}} r_{\\text{tun}} E_{\\text{tun}} = \\varepsilon_{\\text{block}} r_{\\text{block}} E_{\\text{block}}$。",
      "移项即得径向电场增强比 $\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}} r_{\\text{block}}}{\\varepsilon_{\\text{tun}} r_{\\text{tun}}}$。"
     ],
-    "example": "某 232 层 TLC（$b = 3$）3D NAND 芯片的单孔有效水平晶胞面积 $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$，采用外围下置/混合键合使阵列效率达 $\\eta = 0.75$。（1）面积比特密度：$D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$，一片约 $59\\text{ mm}^2$ 的裸片即可实现 $1\\text{ Tb}$（128 GB）容量。（2）若总阈值窗口 $W_V = 6.0\\text{ V}$，TLC 有 $2^3 = 8$ 态（7 个间隔），平均间距 $\\Delta V_{\\text{step}} = 6.0 / 7 \\approx 0.857\\text{ V}$；若改为 QLC（$b=4$，15 个间隔），间距骤降至 $6.0 / 15 = 0.40\\text{ V}$。（3）在 $r_{\\text{tun}} = 45\\text{ nm}$、$r_{\\text{block}} = 58\\text{ nm}$ 且 $\\varepsilon_{\\text{tun}} = 3.9$（$\\text{SiO}_2$）、$\\varepsilon_{\\text{block}} = 9.0$（$\\text{Al}_2\\text{O}_3$）时，电场比 $E_{\\text{tun}}/E_{\\text{block}} = (9.0 \\times 58)/(3.9 \\times 45) \\approx 2.97$，隧穿侧电场接近阻挡侧的 3 倍。",
-    "numbers": "商用量产层数 128–300+ 层；面积比特密度 10–25+ $\\text{Gb/mm}^2$；沟道孔深宽比 60:1–100:1；单颗 1 Tb（128 GB）裸片面积约 50–70 $\\text{mm}^2$；TLC 寿命约 1000–3000 P/E，QLC 约 300–1000 P/E。",
+    "example": "某 232 层 TLC（$b = 3$）3D NAND 芯片的单孔有效水平晶胞面积 $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$，采用外围下置/混合键合使阵列效率达 $\\eta = 0.75$。（1）面积比特密度：$D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$。按十进制 1 Tb 计算，所需面积约 $57.5\\text{ mm}^2$；若容量取 $1024\\times10^9$ bit，同一密度下需 $58.9\\text{ mm}^2$。（2）若总阈值窗口 $W_V = 6.0\\text{ V}$，TLC 有 $2^3 = 8$ 态（7 个间隔），平均间距 $\\Delta V_{\\text{step}} = 6.0 / 7 \\approx 0.857\\text{ V}$；若改为 QLC（$b=4$，15 个间隔），间距骤降至 $6.0 / 15 = 0.40\\text{ V}$。（3）在 $r_{\\text{tun}} = 45\\text{ nm}$、$r_{\\text{block}} = 58\\text{ nm}$ 且 $\\varepsilon_{\\text{tun}} = 3.9$（$\\text{SiO}_2$）、$\\varepsilon_{\\text{block}} = 9.0$（$\\text{Al}_2\\text{O}_3$）时，电场比 $E_{\\text{tun}}/E_{\\text{block}} = (9.0 \\times 58)/(3.9 \\times 45) \\approx 2.97$，隧穿侧电场接近阻挡侧的 3 倍。",
+    "numbers": "商用量产层数 128–300+ 层；面积比特密度 10–25+ $\\text{Gb/mm}^2$；沟道孔深宽比 60:1–100:1；单颗 1 Tb（128 GB）裸片面积约 50–70 $\\text{mm}^2$；TLC 寿命约 1000–3000 P/E，QLC 约 300–1000 P/E。 232 层 TLC 的本算例取 $A_{\\text{cell}}=0.030\\,\\mu\\text{m}^2$ 与 $\\eta=0.75$，得到 17.4 Gb/mm²。实验采用每层每比特固定密度系数 0.0105，在相同层数和位数下为 7.308 Gb/mm²。",
     "history": "2007 年东芝的田中英明（Hideaki Tanaka）团队首次提出垂直堆叠 BiCS 3D NAND 概念，突破了二维光刻微缩瓶颈；2013 年三星率先量产全球首款 24 层 3D V-NAND。此后各大存储厂商通过多栈串联（String Stacking）与晶圆混合键合，在十余年间将堆叠层数推升逾十倍。",
     "applications": "几乎垄断了消费级与企业级 NVMe SSD、智能手机 UFS 闪存及超大规模云数据中心全闪存阵列，是支撑 AI 训练数据集与现代数字存储的核心物理载体。",
     "misconceptions": [
@@ -1064,7 +1104,7 @@
      {
       "name": "Cylindrical GAA Oxide Field Ratio",
       "tex": "\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}}\\,r_{\\text{block}}}{\\varepsilon_{\\text{tun}}\\,r_{\\text{tun}}}",
-      "meaning": "Radial electric-field ratio from cylindrical Gauss's law (neglecting space charge inside the trap layer). Because $r_{\\text{block}} > r_{\\text{tun}}$ and $\\varepsilon_{\\text{block}} > \\varepsilon_{\\text{tun}}$, the field concentrates at the tunnel oxide while protecting the blocking oxide against gate back-tunneling.",
+      "meaning": "In an uncharged cylindrical gate stack, radial displacement flux is conserved when there is no intervening free sheet charge and volume charge is negligible. Stored charge changes the flux and the field ratio.",
       "vars": [
        [
         "E_{\\text{tun}}, E_{\\text{block}}",
@@ -1092,8 +1132,8 @@
      "Evaluating this conserved product at the inner tunnel oxide ($r_{\\text{tun}}$) and outer blocking oxide ($r_{\\text{block}}$) gives $\\varepsilon_{\\text{tun}} r_{\\text{tun}} E_{\\text{tun}} = \\varepsilon_{\\text{block}} r_{\\text{block}} E_{\\text{block}}$.",
      "Rearranging yields the cylindrical field-enhancement ratio $\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}} r_{\\text{block}}}{\\varepsilon_{\\text{tun}} r_{\\text{tun}}}$."
     ],
-    "example": "Consider a 232-layer TLC ($b=3$) 3D NAND die with channel-hole cell footprint $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$ and array efficiency $\\eta = 0.75$. (1) Areal density is $D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$, fitting 1 Tb (128 GB) onto a ~$59\\text{ mm}^2$ die. (2) Across a $W_V = 6.0\\text{ V}$ window, TLC ($2^3=8$ states, 7 gaps) has $\\Delta V_{\\text{step}} = 6.0/7 \\approx 0.857\\text{ V}$, whereas QLC ($2^4=16$ states, 15 gaps) shrinks to $6.0/15 = 0.40\\text{ V}$. (3) With $r_{\\text{tun}} = 45\\text{ nm}$, $r_{\\text{block}} = 58\\text{ nm}$, $\\varepsilon_{\\text{tun}} = 3.9$ ($\\text{SiO}_2$), and $\\varepsilon_{\\text{block}} = 9.0$ ($\\text{Al}_2\\text{O}_3$), $E_{\\text{tun}}/E_{\\text{block}} = (9.0\\times 58)/(3.9\\times 45) \\approx 2.97$—nearly 3× stronger field at the tunnel oxide.",
-    "numbers": "Commercial layer counts 128–300+ layers; areal density 10–25+ $\\text{Gb/mm}^2$; channel-hole aspect ratio 60:1–100:1; 1 Tb die size ~50–70 $\\text{mm}^2$; endurance ~1000–3000 P/E (TLC) and ~300–1000 P/E (QLC).",
+    "example": "Consider a 232-layer TLC ($b=3$) 3D NAND die with channel-hole cell footprint $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$ and array efficiency $\\eta = 0.75$. (1) Areal density is $D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$, requiring about $57.5\\text{ mm}^2$ for decimal 1 Tb. A capacity of $1024\\times10^9$ bits gives $58.9\\text{ mm}^2$ in the same density units. (2) Across a $W_V = 6.0\\text{ V}$ window, TLC ($2^3=8$ states, 7 gaps) has $\\Delta V_{\\text{step}} = 6.0/7 \\approx 0.857\\text{ V}$, whereas QLC ($2^4=16$ states, 15 gaps) shrinks to $6.0/15 = 0.40\\text{ V}$. (3) With $r_{\\text{tun}} = 45\\text{ nm}$, $r_{\\text{block}} = 58\\text{ nm}$, $\\varepsilon_{\\text{tun}} = 3.9$ ($\\text{SiO}_2$), and $\\varepsilon_{\\text{block}} = 9.0$ ($\\text{Al}_2\\text{O}_3$), $E_{\\text{tun}}/E_{\\text{block}} = (9.0\\times 58)/(3.9\\times 45) \\approx 2.97$—nearly 3× stronger field at the tunnel oxide.",
+    "numbers": "Commercial layer counts 128–300+ layers; areal density 10–25+ $\\text{Gb/mm}^2$; channel-hole aspect ratio 60:1–100:1; 1 Tb die size ~50–70 $\\text{mm}^2$; endurance ~1000–3000 P/E (TLC) and ~300–1000 P/E (QLC). The 232-layer TLC example uses $A_{\\text{cell}}=0.030\\,\\mu\\text{m}^2$ and $\\eta=0.75$ to obtain 17.4 Gb/mm². The lab’s fixed per-layer per-bit density factor of 0.0105 gives 7.308 Gb/mm² at the same layer count and bits per cell.",
     "history": "Hideaki Tanaka and colleagues at Toshiba introduced the vertically stacked BiCS 3D NAND concept in 2007, breaking the planar scaling barrier. Samsung entered mass production with the first 24-layer 3D V-NAND in 2013, and multi-deck string stacking has since pushed commercial devices past 200–300 layers.",
     "applications": "Dominates consumer and enterprise NVMe SSDs, smartphone UFS storage, and hyperscale cloud all-flash data centers powering AI training datasets and bulk digital archives.",
     "misconceptions": [
@@ -1173,12 +1213,12 @@
      },
      {
       "name": "MFIS 叠层退极化场",
-      "tex": "E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
-      "meaning": "零栅压保持状态（$V_G = 0$，忽略功函数差与衬底表面势压降）下，由有限串联界面层电容 $C_{\\text{IL}}$ 引起的铁电层内部反向电场。若 $E_{\\text{dep}}$ 接近或超过 $E_c$，极化将迅速退化；提高 $C_{\\text{IL}}$（减薄或高-$k$ 化界面层）可压低 $E_{\\text{dep}}$。",
+      "tex": "|E_{\\text{dep}}| = \\frac{|P|}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
+      "meaning": "零栅压保持状态（$V_G = 0$，忽略功函数差与衬底表面势压降）下，由有限串联界面层电容 $C_{\\text{IL}}$ 引起的铁电层内部反向电场。若 $E_{\\text{dep}}$ 接近或超过 $E_c$，极化将迅速退化；提高 $C_{\\text{IL}}$（减薄或高-$k$ 化界面层）可压低 $E_{\\text{dep}}$。 式中使用幅值，退极化场方向与极化相反。",
       "vars": [
        [
-        "E_{\\text{dep}}",
-        "铁电层内的反向退极化电场",
+        "|E_{\\text{dep}}|",
+        "退极化场的幅值",
         "\\text{V/cm}"
        ],
        [
@@ -1229,9 +1269,9 @@
      "代入电位移连续方程：$-\\varepsilon_0 \\varepsilon_{\\text{IL}}\\frac{t_{\\text{FE}}}{t_{\\text{IL}}} E_{\\text{FE}} = \\varepsilon_0 \\varepsilon_{\\text{FE}} E_{\\text{FE}} + P$。",
      "定义反向退极化场 $E_{\\text{dep}} = -E_{\\text{FE}}$ 并结合 $C_{\\text{IL}}/C_{\\text{FE}} = (\\varepsilon_{\\text{IL}} t_{\\text{FE}})/(\\varepsilon_{\\text{FE}} t_{\\text{IL}})$，解得 $E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}(1 + C_{\\text{IL}}/C_{\\text{FE}})}$。"
     ],
-    "example": "设某 HZO FeFET 参数为 $t_{\\text{FE}} = 10\\text{ nm}$，$E_c = 1.0\\text{ MV/cm}$，$\\varepsilon_{\\text{FE}} = 30$，$P_r = 15\\text{ }\\mu\\text{C/cm}^2$，界面层为 $t_{\\text{IL}} = 1.0\\text{ nm}$ 的 $\\text{SiO}_2$（$\\varepsilon_{\\text{IL}} = 3.9$）。（1）理想存储窗口：$MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$（因 $2P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$，确属矫顽场受限区；计入界面电荷俘获后实测窗口通常约 1.0–1.5 V）。（2）电容比：$C_{\\text{FE}} = \\frac{8.854\\times 10^{-14}\\times 30}{10^{-6}} = 2.66\\text{ }\\mu\\text{F/cm}^2$，$C_{\\text{IL}} = \\frac{8.854\\times 10^{-14}\\times 3.9}{10^{-7}} = 3.45\\text{ }\\mu\\text{F/cm}^2$，故 $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$。若极化 $P = 10\\text{ }\\mu\\text{C/cm}^2$ 未被界面电荷屏蔽，退极化场高达 $E_{\\text{dep}} = \\frac{10\\times 10^{-6}}{8.854\\times 10^{-14}\\times 30\\times (1+1.30)} \\approx 1.64\\text{ MV/cm} > E_c$，这定量解释了为何必须严格控制界面层厚度与介电常数以保障保持性能。（3）同样 HZO 用于面积 $A = 0.05\\text{ }\\mu\\text{m}^2 = 5\\times 10^{-10}\\text{ cm}^2$ 的 FeRAM 电容，开关电荷 $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$，已媲美 25 fF DRAM 电容的信号量。",
+    "example": "设某 HZO FeFET 参数为 $t_{\\text{FE}} = 10\\text{ nm}$，$E_c = 1.0\\text{ MV/cm}$，$\\varepsilon_{\\text{FE}} = 30$，$P_r = 15\\text{ }\\mu\\text{C/cm}^2$，界面层为 $t_{\\text{IL}} = 1.0\\text{ nm}$ 的 $\\text{SiO}_2$（$\\varepsilon_{\\text{IL}} = 3.9$）。（1）理想存储窗口：$MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$（因 $2P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$，确属矫顽场受限区；计入界面电荷俘获后实测窗口通常约 1.0–1.5 V）。（2）电容比：$C_{\\text{FE}} = \\frac{8.854\\times 10^{-14}\\times 30}{10^{-6}} = 2.66\\text{ }\\mu\\text{F/cm}^2$，$C_{\\text{IL}} = \\frac{8.854\\times 10^{-14}\\times 3.9}{10^{-7}} = 3.45\\text{ }\\mu\\text{F/cm}^2$，故 $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$。若极化 $P = 10\\text{ }\\mu\\text{C/cm}^2$ 未被界面电荷屏蔽，退极化场高达 $|E_{\\text{dep}}| = \\frac{10\\times 10^{-6}}{8.854\\times 10^{-14}\\times 30\\times (1+1.30)} \\approx 1.64\\text{ MV/cm} > E_c$，这定量解释了为何必须严格控制界面层厚度与介电常数以保障保持性能。（3）同样 HZO 用于面积 $A = 0.05\\text{ }\\mu\\text{m}^2 = 5\\times 10^{-10}\\text{ cm}^2$ 的 FeRAM 电容，开关电荷 $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$。作为对比，25 fF 的 DRAM 电容在 0.60 V 存储摆幅下，电荷共享前的存储电荷变化为 $25\\text{ fF}\\times0.60\\text{ V}=15\\text{ fC}$。",
     "numbers": "HZO 膜厚 5–10 nm；矫顽场 $E_c \\approx 1.0\\text{--}1.5\\text{ MV/cm}$；剩余极化 $P_r \\approx 10\\text{--}25\\text{ }\\mu\\text{C/cm}^2$；写入电压 2.5–4 V、脉宽 10–100 ns；FeFET 存储窗口 0.8–1.5 V、寿命 $10^5\\text{--}10^8$ 次；FeRAM 寿命 $10^{12}\\text{--}10^{15}$ 次。",
-    "history": "贝尔实验室的 Ian Ross 早在 1957 年就申请了铁电场效应晶体管专利，90 年代基于钙钛矿（PZT）的 FeRAM 实现商用，但因铅污染、薄膜过厚与 CMOS 工艺不兼容而难以微缩。2011 年，德国 NaMLab 的 Tim Böscke 团队意外发现标准 CMOS 高-$k$ 栅介质 $\\text{HfO}_2$ 在掺杂并形成正交相（$Pca2_1$）后在 10 nm 尺度具有强铁电性，彻底点燃了现代先进节点嵌入式 FeFET 与 3D FeNAND 的研发浪潮。",
+    "history": "Ian Ross 于 1957 年申请铁电场效应晶体管专利，基于 PZT 的 FeRAM 在 1990 年代进入部分商业应用。2011 年，Böscke 等报道了掺 $\\text{SiO}_2$ 的 $\\text{HfO}_2$ 薄膜铁电性。铪锆氧化物（HZO）是随后发展的材料体系之一。",
     "applications": "适合作为微控制器与边缘 AI 芯片的超低功耗嵌入式非易失存储器（eNVM）、存内计算（CIM）模拟权重单元，以及高可靠工业/汽车级数据记录仪（FeRAM）。",
     "misconceptions": [
      "误区：“铁电存储器（Ferroelectric）里一定含有铁（Fe），而且是靠磁性存储数据的。”纠正：名称中的“铁（Ferro-）”仅源于其电滞回线 $P\\text{--}E$ 在数学形式上类比铁磁体的磁滞回线 $B\\text{--}H$；主流铁电材料（PZT、HZO）不含铁元素，完全依赖电偶极子极化而非磁性。",
@@ -1240,7 +1280,7 @@
     ],
     "quiz": [
      {
-      "q": "2011 年发现掺杂二氧化铪（如 HZO）具有铁电性之所以具有里程碑意义，最核心的原因是什么？",
+      "q": "为什么 2011 年 Böscke 等在掺 $\\text{SiO}_2$ 的 $\\text{HfO}_2$ 薄膜中发现的铁电性对铁电存储重要？",
       "options": [
        "它含有大量铁元素，磁屏蔽效果更好",
        "$\\text{HfO}_2$ 本身就是先进 CMOS 产线标准高-$k$ 栅介质，且在 5–10 nm 超薄尺度仍保持强铁电性",
@@ -1308,12 +1348,12 @@
      },
      {
       "name": "MFIS Depolarization Field",
-      "tex": "E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
-      "meaning": "Internal field opposing polarization at $V_G = 0$ (neglecting work-function difference and silicon surface potential) due to incomplete screening across the finite series interfacial capacitance $C_{\\text{IL}}$. Keeping $E_{\\text{dep}} \\ll E_c$ requires a very thin or high-$k$ IL.",
+      "tex": "|E_{\\text{dep}}| = \\frac{|P|}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
+      "meaning": "Internal field opposing polarization at $V_G = 0$ (neglecting work-function difference and silicon surface potential) due to incomplete screening across the finite series interfacial capacitance $C_{\\text{IL}}$. Keeping $E_{\\text{dep}} \\ll E_c$ requires a very thin or high-$k$ IL. The displayed quantity is a magnitude. The field is directed opposite to polarization.",
       "vars": [
        [
-        "E_{\\text{dep}}",
-        "Depolarization electric field inside the ferroelectric",
+        "|E_{\\text{dep}}|",
+        "Magnitude of the depolarization field",
         "\\text{V/cm}"
        ],
        [
@@ -1364,9 +1404,9 @@
      "Substituting into displacement continuity yields $-\\varepsilon_0 \\varepsilon_{\\text{IL}}(t_{\\text{FE}}/t_{\\text{IL}}) E_{\\text{FE}} = \\varepsilon_0 \\varepsilon_{\\text{FE}} E_{\\text{FE}} + P$.",
      "Defining $E_{\\text{dep}} = -E_{\\text{FE}}$ and using $C_{\\text{IL}}/C_{\\text{FE}} = (\\varepsilon_{\\text{IL}} t_{\\text{FE}})/(\\varepsilon_{\\text{FE}} t_{\\text{IL}})$ gives $E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}(1 + C_{\\text{IL}}/C_{\\text{FE}})}$. "
     ],
-    "example": "Take an HZO FeFET with $t_{\\text{FE}} = 10\\text{ nm}$, $E_c = 1.0\\text{ MV/cm}$, $\\varepsilon_{\\text{FE}} = 30$, $P_r = 15\\text{ }\\mu\\text{C/cm}^2$, and a $t_{\\text{IL}} = 1.0\\text{ nm}$ $\\text{SiO}_2$ interfacial layer ($\\varepsilon_{\\text{IL}} = 3.9$). (1) Ideal memory window: $MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$ (since $2 P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$, the coercive-field limit applies; interface charge trapping typically trims practical MW to 1.0–1.5 V). (2) Areal capacitances are $C_{\\text{FE}} = (8.854\\times 10^{-14}\\times 30)/10^{-6} = 2.66\\text{ }\\mu\\text{F/cm}^2$ and $C_{\\text{IL}} = (8.854\\times 10^{-14}\\times 3.9)/10^{-7} = 3.45\\text{ }\\mu\\text{F/cm}^2$, giving $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$. An unscreened polarization $P = 10\\text{ }\\mu\\text{C/cm}^2$ produces $E_{\\text{dep}} = (10\\times 10^{-6})/[8.854\\times 10^{-14}\\times 30\\times (1+1.30)] \\approx 1.64\\text{ MV/cm} > E_c$, quantitatively showing why ultra-thin/high-$k$ IL engineering is vital for retention. (3) In a $0.05\\text{ }\\mu\\text{m}^2$ ($5\\times 10^{-10}\\text{ cm}^2$) HZO FeRAM capacitor, $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$—matching a 25 fF DRAM cell's charge signal.",
+    "example": "Take an HZO FeFET with $t_{\\text{FE}} = 10\\text{ nm}$, $E_c = 1.0\\text{ MV/cm}$, $\\varepsilon_{\\text{FE}} = 30$, $P_r = 15\\text{ }\\mu\\text{C/cm}^2$, and a $t_{\\text{IL}} = 1.0\\text{ nm}$ $\\text{SiO}_2$ interfacial layer ($\\varepsilon_{\\text{IL}} = 3.9$). (1) Ideal memory window: $MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$ (since $2 P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$, the coercive-field limit applies; interface charge trapping typically trims practical MW to 1.0–1.5 V). (2) Areal capacitances are $C_{\\text{FE}} = (8.854\\times 10^{-14}\\times 30)/10^{-6} = 2.66\\text{ }\\mu\\text{F/cm}^2$ and $C_{\\text{IL}} = (8.854\\times 10^{-14}\\times 3.9)/10^{-7} = 3.45\\text{ }\\mu\\text{F/cm}^2$, giving $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$. An unscreened polarization $P = 10\\text{ }\\mu\\text{C/cm}^2$ produces $|E_{\\text{dep}}| = (10\\times 10^{-6})/[8.854\\times 10^{-14}\\times 30\\times (1+1.30)] \\approx 1.64\\text{ MV/cm} > E_c$, quantitatively showing why ultra-thin/high-$k$ IL engineering is vital for retention. (3) In a $0.05\\text{ }\\mu\\text{m}^2$ ($5\\times 10^{-10}\\text{ cm}^2$) HZO FeRAM capacitor, $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$. For comparison, a 25 fF DRAM capacitor with a 0.60 V storage swing holds a charge difference of $25\\text{ fF}\\times0.60\\text{ V}=15\\text{ fC}$ before bitline charge sharing.",
     "numbers": "HZO thickness 5–10 nm; $E_c \\approx 1.0\\text{--}1.5\\text{ MV/cm}$; $P_r \\approx 10\\text{--}25\\text{ }\\mu\\text{C/cm}^2$; write pulse 2.5–4 V for 10–100 ns; FeFET MW 0.8–1.5 V, endurance $10^5\\text{--}10^8$ cycles; FeRAM endurance $10^{12}\\text{--}10^{15}$ cycles.",
-    "history": "Ian Ross at Bell Labs patented the ferroelectric FET concept in 1957, and perovskite (PZT) FeRAM reached commercial niches in the 1990s but failed to scale due to thick films and CMOS contamination. The modern breakthrough arrived in 2011 when Tim Böscke and colleagues (NaMLab, Dresden) discovered orthorhombic-phase ($Pca2_1$) ferroelectricity in ~10 nm doped $\\text{HfO}_2$—a standard CMOS high-$k$ gate dielectric—igniting scaled FeFET and 3D FeNAND development.",
+    "history": "Ian Ross patented the FeFET concept in 1957, and PZT-based FeRAM reached commercial niches in the 1990s. In 2011 Böscke and colleagues reported ferroelectricity in $\\text{SiO}_2$-doped $\\text{HfO}_2$ thin films. Hafnium zirconium oxide (HZO) was developed as a subsequent material system.",
     "applications": "Targeted for ultra-low-power embedded non-volatile memory (eNVM) in microcontrollers and edge-AI SoCs, analog compute-in-memory (CIM) synaptic weights, and high-endurance automotive/industrial logging (FeRAM).",
     "misconceptions": [
      "Misconception: 'Ferroelectric memory contains iron (Fe) and stores data magnetically.' Correction: 'Ferro-' refers purely to the formal analogy between electrical $P\\text{--}E$ hysteresis and ferromagnetic $B\\text{--}H$ loops; mainstream ferroelectrics like HZO and PZT contain no iron and rely entirely on electric dipoles.",
@@ -1375,7 +1415,7 @@
     ],
     "quiz": [
      {
-      "q": "Why was the 2011 discovery of ferroelectricity in doped $\\text{HfO}_2$ (such as HZO) a turning point for ferroelectric memory?",
+      "q": "Why was the 2011 report of ferroelectricity in $\\text{SiO}_2$-doped $\\text{HfO}_2$ thin films important for ferroelectric memory?",
       "options": [
        "It contains iron that provides built-in magnetic shielding",
        "$\\text{HfO}_2$ is already a standard CMOS high-$k$ gate dielectric and stays strongly ferroelectric down to 5–10 nm",

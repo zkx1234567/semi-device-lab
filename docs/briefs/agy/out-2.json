@@ -13,7 +13,7 @@
     "equations": [
      {
       "name": "洛伦兹力平衡方程",
-      "tex": "\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v}_d \\times \\mathbf{B}) = 0",
+      "tex": "\\mathbf F=q_c(\\mathbf E+\\mathbf v_d\\times\\mathbf B)=0",
       "meaning": "稳态下横向静电力与磁场洛伦兹力抵消，横向净电流为零；适用于单载流子、稳态开路边界与弱磁场近似（$\\mu B \\ll 1$）。",
       "vars": [
        [
@@ -22,8 +22,8 @@
         "N"
        ],
        [
-        "q",
-        "载流子电荷量（空穴 $+q$，电子 $-q$）",
+        "q_c",
+        "有符号载流子电荷，电子为 $-q$，空穴为 $+q$",
         "C"
        ],
        [
@@ -45,8 +45,8 @@
      },
      {
       "name": "霍尔电压",
-      "tex": "V_H = \\frac{R_H I_x B_z}{t}",
-      "meaning": "横向测得的霍尔电压与电流 $I_x$、磁场 $B_z$ 和霍尔系数 $R_H$ 成正比，与样品厚度 $t$ 成反比，且与宽度 $W$ 无关（忽略长宽比带来的接触短接几何效应）。",
+      "tex": "V_H=10^{-4}\\frac{R_H I_x B_z}{t}",
+      "meaning": "横向测得的霍尔电压与电流 $I_x$、磁场 $B_z$ 和霍尔系数 $R_H$ 成正比，与样品厚度 $t$ 成反比，且与宽度 $W$ 无关（忽略长宽比带来的接触短接几何效应）。 采用表中的厘米单位时，系数对应体积和厚度的 SI 换算。",
       "vars": [
        [
         "V_H",
@@ -104,8 +104,8 @@
      },
      {
       "name": "双载流子霍尔系数",
-      "tex": "R_H = \\frac{r_H (p \\mu_p^2 - n \\mu_n^2)}{q (p \\mu_p + n \\mu_n)^2}",
-      "meaning": "当电子和空穴浓度可比（如本征半导体或高温区）时适用；迁移率以平方加权，因此在硅（$\\mu_n > \\mu_p$）的本征区 $R_H$ 为负值。假设电子与空穴散射因子相同且处于弱磁场区。",
+      "tex": "R_H=\\frac{r_p p\\mu_p^2-r_n n\\mu_n^2}{q(p\\mu_p+n\\mu_n)^2}",
+      "meaning": "电子和空穴都导电时采用此弱场式。迁移率以平方加权，硅中较高的电子迁移率常使本征样品呈负霍尔系数。",
       "vars": [
        [
         "n, p",
@@ -118,9 +118,9 @@
         "cm²/(V·s)"
        ],
        [
-        "r_H",
-        "霍尔散射因子",
-        "无量纲"
+        "r_n,r_p",
+        "电子、空穴霍尔散射因子",
+        "1"
        ],
        [
         "q",
@@ -221,7 +221,7 @@
     "equations": [
      {
       "name": "Steady-State Lorentz Force Balance",
-      "tex": "\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v}_d \\times \\mathbf{B}) = 0",
+      "tex": "\\mathbf F=q_c(\\mathbf E+\\mathbf v_d\\times\\mathbf B)=0",
       "meaning": "In transverse open-circuit steady state, the Hall electric force cancels the magnetic Lorentz force; valid for single-carrier conduction and weak magnetic fields ($\\mu B \\ll 1$).",
       "vars": [
        [
@@ -230,8 +230,8 @@
         "N"
        ],
        [
-        "q",
-        "Carrier charge ($+q$ for holes, $-q$ for electrons)",
+        "q_c",
+        "Signed carrier charge, $-q$ for electrons and $+q$ for holes",
         "C"
        ],
        [
@@ -253,8 +253,8 @@
      },
      {
       "name": "Hall Voltage",
-      "tex": "V_H = \\frac{R_H I_x B_z}{t}",
-      "meaning": "Transverse Hall voltage scales linearly with current $I_x$, field $B_z$, and Hall coefficient $R_H$, and inversely with thickness $t$ (independent of width $W$ for long bars with $L \\gg W$).",
+      "tex": "V_H=10^{-4}\\frac{R_H I_x B_z}{t}",
+      "meaning": "Transverse Hall voltage scales linearly with current $I_x$, field $B_z$, and Hall coefficient $R_H$, and inversely with thickness $t$ (independent of width $W$ for long bars with $L \\gg W$). The factor accounts for the volume and thickness conversions from the listed centimetre units to SI.",
       "vars": [
        [
         "V_H",
@@ -312,8 +312,8 @@
      },
      {
       "name": "Two-Carrier Hall Coefficient",
-      "tex": "R_H = \\frac{r_H (p \\mu_p^2 - n \\mu_n^2)}{q (p \\mu_p + n \\mu_n)^2}",
-      "meaning": "Required when electrons and holes both contribute (near-intrinsic or high-temperature regime). Mobilities enter squared, making intrinsic Si ($\\mu_n > \\mu_p$) appear n-type; assumes equal $r_H$ and $\\mu B \\ll 1$.",
+      "tex": "R_H=\\frac{r_p p\\mu_p^2-r_n n\\mu_n^2}{q(p\\mu_p+n\\mu_n)^2}",
+      "meaning": "Use this weak-field expression when electrons and holes both conduct. The mobility weighting is quadratic, so the higher electron mobility in Si often gives an intrinsic sample a negative Hall coefficient.",
       "vars": [
        [
         "n, p",
@@ -326,9 +326,9 @@
         "cm²/(V·s)"
        ],
        [
-        "r_H",
-        "Hall scattering factor",
-        "dimensionless"
+        "r_n,r_p",
+        "Electron and hole Hall scattering factors",
+        "1"
        ],
        [
         "q",
@@ -522,7 +522,7 @@
      },
      {
       "name": "间接带隙吸收系数",
-      "tex": "\\alpha_{\\text{ind}}(h\\nu) = C \\left[ \\frac{(h\\nu - E_g + E_p)^2}{\\exp(E_p / k_B T) - 1} + \\frac{(h\\nu - E_g - E_p)^2}{1 - \\exp(-E_p / k_B T)} \\right]",
+      "tex": "\\alpha_{\\text{ind}}(h\\nu)=C\\left[\\frac{\\max(0,h\\nu-E_g+E_p)^2}{e^{E_p/(k_BT)}-1}+\\frac{\\max(0,h\\nu-E_g-E_p)^2}{1-e^{-E_p/(k_BT)}}\\right]",
       "meaning": "第一项为吸收声子通道（仅在 $h\\nu \\ge E_g - E_p$ 时生效，低温趋零），第二项为发射声子通道（仅在 $h\\nu \\ge E_g + E_p$ 时生效）；抛物线能带二阶微扰近似下呈平方律缓慢上升。",
       "vars": [
        [
@@ -555,7 +555,7 @@
      "在间接带隙半导体中，导带底位于 $\\mathbf{k}_0 \\neq 0$，一阶垂直跃迁在带边被禁止。电子必须通过中间虚态完成二阶微扰跃迁：吸收一个光子同时吸收或发射一个波矢 $\\mathbf{q}_p \\approx \\pm\\mathbf{k}_0$ 的声子。",
      "由于声子可以提供任意所需的 $\\Delta\\mathbf{k}$，价带任意能量 $E_i$ 都可跃迁到导带任意满足能量守恒的 $E_f$；对初态与末态三维态密度（各为平方根分布）作卷积积分，得到吸收系数按能量余量的平方 $(h\\nu - E_g \\pm E_p)^2$ 增长，并分别乘以声子数因子 $N_p$ 与 $N_p + 1$。"
     ],
-    "example": "在 $300\\text{ K}$ 下对比间接带隙硅（$E_g = 1.12\\text{ eV}$，$a = 0.543\\text{ nm}$，$n_r \\approx 3.5$，导带底 $k_0 \\approx 0.85\\times 2\\pi/a$）与直接带隙砷化镓（$E_g = 1.42\\text{ eV}$）：① 动量对比：硅带边光子的真空波长 $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$，硅内光子波矢 $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$；而导带底偏离 $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$。两者之比 $k_0 / k_{\\text{ph}} \\approx 500$，光子仅能提供所需动量的 $0.2\\%$，必须借助声子。② 吸收厚度对比：对波长 $\\lambda_0 = 800\\text{ nm}$（$h\\nu = 1.55\\text{ eV}$，均高于两者带隙）的近红外光，GaAs 吸收系数约 $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$，吸收 $90\\%$ 入射光（$1 - e^{-\\alpha d} = 0.90$）仅需厚度 $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$；而硅在 $800\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$，需 $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$（厚 16 倍以上），在更靠近带边的 $1000\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$，甚至需要 $360\\ \\mu\\text{m}$。",
+    "example": "在 $300\\text{ K}$ 下对比间接带隙硅（$E_g = 1.12\\text{ eV}$，$a = 0.543\\text{ nm}$，$n_r \\approx 3.5$，导带底 $k_0 \\approx 0.85\\times 2\\pi/a$）与直接带隙砷化镓（$E_g = 1.42\\text{ eV}$）：① 动量对比：硅带边光子的真空波长 $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$，硅内光子波矢 $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$；而导带底偏离 $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$。两者之比 $k_0 / k_{\\text{ph}} \\approx 500$，光子仅能提供所需动量的 $0.2\\%$，必须借助声子。② 吸收厚度对比：对波长 $\\lambda_0 = 800\\text{ nm}$（$h\\nu = 1.55\\text{ eV}$，均高于两者带隙）的近红外光，GaAs 吸收系数约 $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$，吸收 $90\\%$ 进入材料的光（$1 - e^{-\\alpha d} = 0.90$）仅需厚度 $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$；而硅在 $800\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$，需 $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$（厚 16 倍以上），在更靠近带边的 $1000\\text{ nm}$ 处 $\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$，甚至需要 $360\\ \\mu\\text{m}$。 上述吸收比例以进入材料的光为分母，为单程估计。硅的吸收系数取自 Green（2008）的 300 K 数据表。",
     "numbers": "$300\\text{ K}$ 典型带隙：直接带隙 GaAs $1.42\\text{ eV}$、InP $1.34\\text{ eV}$、GaN $3.4\\text{ eV}$；间接带隙 Si $1.12\\text{ eV}$（直接跃迁阈在 $\\Gamma$ 点约 $3.4\\text{ eV}$）、Ge $0.66\\text{ eV}$、4H-SiC $3.26\\text{ eV}$。辐射复合系数 $B_{\\text{rad}}$：GaAs 约 $10^{-10}\\text{ cm}^3/\\text{s}$，Si 仅约 $10^{-14}\\text{–}10^{-15}\\text{ cm}^3/\\text{s}$。",
     "history": "1954–1956 年间，巴丁（J. Bardeen）、布拉特（F. J. Blatt）与霍尔（L. H. Hall）建立了声子辅助间接光跃迁理论，麦克法兰（G. G. Macfarlane）与罗伯茨（V. Roberts）则在 1955 年通过锗和硅的低温吸收谱实验清晰观测到声子吸收与发射双台阶结构。这一发现从根本上解释了为何硅难以做成高效发光器件，直接推动了以 GaAs、GaN 等 III-V 族直接带隙化合物为核心的光电子产业。",
     "applications": "LED、半导体激光器与高速光通信发射端必须依赖直接带隙材料（GaAs、InP、InGaN 等）以实现高内量子效率；间接带隙硅虽不适合发光，但凭借极弱的辐射复合获得微秒至毫秒级少数载流子寿命，反而成就了晶体硅太阳电池（约 $150\\text{–}200\\ \\mu\\text{m}$ 吸收层）与双极/功率电子器件的主导地位。",
@@ -703,7 +703,7 @@
      },
      {
       "name": "Indirect-Bandgap Absorption Coefficient",
-      "tex": "\\alpha_{\\text{ind}}(h\\nu) = C \\left[ \\frac{(h\\nu - E_g + E_p)^2}{\\exp(E_p / k_B T) - 1} + \\frac{(h\\nu - E_g - E_p)^2}{1 - \\exp(-E_p / k_B T)} \\right]",
+      "tex": "\\alpha_{\\text{ind}}(h\\nu)=C\\left[\\frac{\\max(0,h\\nu-E_g+E_p)^2}{e^{E_p/(k_BT)}-1}+\\frac{\\max(0,h\\nu-E_g-E_p)^2}{1-e^{-E_p/(k_BT)}}\\right]",
       "meaning": "The first term represents phonon absorption (active for $h\\nu \\ge E_g - E_p$, vanishing as $T \\to 0$) and the second represents phonon emission (active for $h\\nu \\ge E_g + E_p$); derived from second-order perturbation theory with parabolic bands.",
       "vars": [
        [
@@ -736,7 +736,7 @@
      "For an indirect bandgap with CBM at $\\mathbf{k}_0 \\neq 0$, vertical transitions at $h\\nu \\approx E_g$ are forbidden. The electron must transition via a virtual intermediate state in second-order perturbation theory, exchanging a phonon of wavevector $\\mathbf{q}_p \\approx \\pm\\mathbf{k}_0$ and energy $E_p$.",
      "Because the phonon relaxes the $\\mathbf{k}$-matching constraint, all initial valence states can couple to all energy-conserving final conduction states; convolving the two square-root 3D densities of states yields the quadratic threshold $(h\\nu - E_g \\pm E_p)^2$, weighted by the phonon occupation factors $N_p$ (absorption) and $N_p + 1$ (emission)."
     ],
-    "example": "Compare indirect Si ($E_g = 1.12\\text{ eV}$, $a = 0.543\\text{ nm}$, $n_r \\approx 3.5$, CBM at $k_0 \\approx 0.85\\times 2\\pi/a$) with direct GaAs ($E_g = 1.42\\text{ eV}$) at $300\\text{ K}$. Part 1 (Momentum gap): A bandgap photon in Si has $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$, giving an internal wavevector $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$. The CBM offset is $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$, so $k_0/k_{\\text{ph}} \\approx 500$—the photon supplies only $0.2\\%$ of the required momentum, proving a phonon is essential. Part 2 (Absorption depth): At $\\lambda_0 = 800\\text{ nm}$ ($h\\nu = 1.55\\text{ eV}$, above both bandgaps), $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$, so $90\\%$ absorption ($1 - e^{-\\alpha d} = 0.90$) requires $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$. In Si at $800\\text{ nm}$, $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$, requiring $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$ ($>16\\times$ thicker), and near Si's band edge at $1000\\text{ nm}$ ($\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$), $d_{90}$ reaches $360\\ \\mu\\text{m}$.",
+    "example": "Compare indirect Si ($E_g = 1.12\\text{ eV}$, $a = 0.543\\text{ nm}$, $n_r \\approx 3.5$, CBM at $k_0 \\approx 0.85\\times 2\\pi/a$) with direct GaAs ($E_g = 1.42\\text{ eV}$) at $300\\text{ K}$. Part 1 (Momentum gap): A bandgap photon in Si has $\\lambda_0 = hc/E_g = 1.240/1.12 = 1.11\\ \\mu\\text{m}$, giving an internal wavevector $k_{\\text{ph}} = 2\\pi n_r/\\lambda_0 = 2\\pi(3.5)/(1.11\\times 10^{-6}\\text{ m}) \\approx 1.98\\times 10^7\\text{ m}^{-1}$. The CBM offset is $k_0 = 0.85\\times 2\\pi/(5.43\\times 10^{-10}\\text{ m}) \\approx 9.84\\times 10^9\\text{ m}^{-1}$, so $k_0/k_{\\text{ph}} \\approx 500$—the photon supplies only $0.2\\%$ of the required momentum, proving a phonon is essential. Part 2 (Absorption depth): At $\\lambda_0 = 800\\text{ nm}$ ($h\\nu = 1.55\\text{ eV}$, above both bandgaps), $\\alpha_{\\text{GaAs}} \\approx 1.4\\times 10^4\\text{ cm}^{-1}$, so $90\\%$ absorption ($1 - e^{-\\alpha d} = 0.90$) requires $d_{90} = \\ln(10)/\\alpha \\approx 2.303/(1.4\\times 10^4\\text{ cm}^{-1}) = 1.65\\ \\mu\\text{m}$. In Si at $800\\text{ nm}$, $\\alpha_{\\text{Si}} \\approx 850\\text{ cm}^{-1}$, requiring $d_{90} = 2.303/850 = 27.1\\ \\mu\\text{m}$ ($>16\\times$ thicker), and near Si's band edge at $1000\\text{ nm}$ ($\\alpha_{\\text{Si}} \\approx 64\\text{ cm}^{-1}$), $d_{90}$ reaches $360\\ \\mu\\text{m}$. The absorption fractions refer to light entering the material on a single pass. The Si coefficients are from Green’s 300 K tabulation (2008).",
     "numbers": "Bandgaps at $300\\text{ K}$: direct GaAs $1.42\\text{ eV}$, InP $1.34\\text{ eV}$, GaN $3.4\\text{ eV}$; indirect Si $1.12\\text{ eV}$ (direct gap at $\\Gamma$ is $\\sim 3.4\\text{ eV}$), Ge $0.66\\text{ eV}$, 4H-SiC $3.26\\text{ eV}$. Radiative coefficient $B_{\\text{rad}}$: $\\sim 10^{-10}\\text{ cm}^3/\\text{s}$ in GaAs vs. $\\sim 10^{-14}\\text{–}10^{-15}\\text{ cm}^3/\\text{s}$ in Si.",
     "history": "Between 1954 and 1956, John Bardeen, Frank Blatt, and L. H. Hall formulated the theory of phonon-assisted indirect transitions, while G. G. Macfarlane and V. Roberts (1955) experimentally resolved the dual phonon-absorption and phonon-emission thresholds in Ge and Si. Understanding this distinction explained why silicon is an inherently poor light emitter and launched III-V direct-bandgap optoelectronics.",
     "applications": "LEDs, laser diodes, and optical communication emitters rely on direct-bandgap III-V alloys (GaAs, InP, InGaN) for high internal quantum efficiency. Conversely, silicon's weak radiative recombination yields microsecond-to-millisecond minority carrier lifetimes that benefit bipolar/power devices and crystalline Si solar cells (which use $150\\text{–}200\\ \\mu\\text{m}$ wafers with light trapping to compensate for weaker near-IR absorption).",
@@ -816,12 +816,17 @@
        [
         "U(x)",
         "势能剖面",
-        "J 或 eV"
+        "J"
        ],
        [
         "E",
         "入射电子能量",
-        "J 或 eV"
+        "J"
+       ],
+       [
+        "x",
+        "沿势垒的坐标",
+        "m"
        ]
       ]
      },
@@ -855,49 +860,64 @@
        [
         "d",
         "矩形势垒物理厚度",
-        "m 或 nm"
+        "m"
        ],
        [
         "\\kappa",
         "禁区内波函数衰减常数",
-        "m⁻¹ 或 nm⁻¹"
+        "\\text{m}^{-1}"
        ],
        [
         "\\Phi_B",
         "势垒高度 $U_0 - E$",
-        "eV"
+        "J"
        ],
        [
         "U_0",
         "势垒总势能高度",
-        "eV"
+        "J"
+       ],
+       [
+        "E",
+        "入射电子能量",
+        "J"
        ]
       ]
      },
      {
       "name": "福勒-诺德海姆（FN）隧穿电流密度",
       "tex": "J_{\\text{FN}} = A \\mathcal{E}^2 \\exp\\!\\left( -\\frac{B}{\\mathcal{E}} \\right), \\qquad B = \\frac{4 \\sqrt{2 m^*} \\Phi_B^{3/2}}{3 q \\hbar}",
-      "meaning": "高电场三角形势垒（$q V_{\\text{ox}} > \\Phi_B$）下的隧穿电流公式，实验上作 $\\ln(J/\\mathcal{E}^2)$ 对 $1/\\mathcal{E}$ 的直线即可拟合势垒高度；假设零温费米分布且忽略镜像力势垒降低。",
+      "meaning": "高电场三角形势垒（$q V_{\\text{ox}} > \\Phi_B$）下的隧穿电流公式，实验上作 $\\ln(J/\\mathcal{E}^2)$ 对 $1/\\mathcal{E}$ 的直线即可拟合势垒高度；假设零温费米分布且忽略镜像力势垒降低。 将 SI 电流密度乘以 $10^{-4}$ 可换算成 $\\text{A/cm}^2$。",
       "vars": [
        [
         "J_{\\text{FN}}",
         "FN 隧穿电流密度",
-        "A/cm²"
+        "\\text{A/m}^2"
        ],
        [
         "\\mathcal{E}",
         "势垒（氧化层）内部电场强度",
-        "V/cm 或 MV/cm"
+        "V/m"
        ],
        [
         "A, B",
         "FN 系数（与 $m^*$ 和 $\\Phi_B$ 相关）",
-        "A/V², V/cm"
+        "\\text{A/V}^2,\\ \\text{V/m}"
        ],
        [
         "\\Phi_B",
         "发射界面势垒高度",
-        "eV"
+        "J"
+       ],
+       [
+        "q",
+        "元电荷",
+        "C"
+       ],
+       [
+        "m^*,\\ \\hbar",
+        "隧穿质量和约化普朗克常量",
+        "\\text{kg},\\ \\text{J}\\cdot\\text{s}"
        ]
       ]
      }
@@ -911,7 +931,7 @@
      "再结合入射到界面的电子供给函数在能量上积分，即可得到完整的福勒-诺德海姆电流公式 $J_{\\text{FN}} = A\\mathcal{E}^2\\exp(-B/\\mathcal{E})$。"
     ],
     "example": "估算低偏压下硅沟道电子通过超薄 $\\text{SiO}_2$ 栅氧发生直接隧穿的透射率变化：取 $\\text{Si/SiO}_2$ 导带势垒 $\\Phi_B = 3.1\\text{ eV} = 4.97\\times 10^{-19}\\text{ J}$，氧化层隧穿有效质量 $m^* = 0.50\\,m_0 = 4.55\\times 10^{-31}\\text{ kg}$，$\\hbar = 1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$。① 先求衰减常数：$\\kappa = \\frac{\\sqrt{2 m^* \\Phi_B}}{\\hbar} = \\frac{\\sqrt{2(4.55\\times 10^{-31}\\text{ kg})(4.97\\times 10^{-19}\\text{ J})}}{1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}} = \\frac{6.73\\times 10^{-25}}{1.055\\times 10^{-34}} \\approx 6.38\\times 10^9\\text{ m}^{-1} = 6.38\\text{ nm}^{-1}$，故 $2\\kappa \\approx 12.76\\text{ nm}^{-1}$。② 采用 WKB 指数近似 $T \\approx e^{-2\\kappa d}$：当 $d_1 = 2.0\\text{ nm}$ 时，$T_1 \\approx e^{-12.76\\times 2.0} = e^{-25.51} \\approx 8.3\\times 10^{-12}$；当氧化层减半至 $d_2 = 1.0\\text{ nm}$ 时，$T_2 \\approx e^{-12.76\\times 1.0} = e^{-12.76} \\approx 2.9\\times 10^{-6}$。③ 比值 $T_2 / T_1 = e^{12.76} \\approx 3.5\\times 10^5$！仅将栅氧减薄 $1.0\\text{ nm}$，隧穿概率就猛增逾 35 万倍（每减薄 $0.18\\text{ nm}$ 即增大约 10 倍），这正是先进 CMOS 在 $45\\text{ nm}$ 节点不得不以高 $k$ 介质 $\\text{HfO}_2$ 替代超薄 $\\text{SiO}_2$ 的物理根源。",
-    "numbers": "$\\text{Si/SiO}_2$ 势垒高度 $\\Phi_B \\approx 3.1\\text{ eV}$，衰减常数 $\\kappa \\approx 6.4\\text{ nm}^{-1}$；当 $t_{\\text{ox}} < 1.5\\text{ nm}$ 时直接隧穿栅漏电可超过 $1\\text{–}100\\text{ A/cm}^2$；NAND 闪存 FN 隧穿通常工作在氧化层电场 $\\mathcal{E} \\approx 8\\text{–}12\\text{ MV/cm}$、氧化层厚约 $7\\text{–}9\\text{ nm}$。",
+    "numbers": "Si/$\\text{SiO}_2$ 的电子注入势垒约 3.1 eV；若取氧化层隧穿质量 $0.5m_0$，低偏压下的 $\\kappa$ 约为 $6.4\\text{ nm}^{-1}$。厚度决定透射的指数变化，电流密度还取决于氧化层压降、堆栈和载流子供给。NAND 的 FN 编程示例可用 7–9 nm 隧穿氧化层和 8–12 MV/cm 的电场。",
     "history": "1928 年，伽莫夫（G. Gamow）及格尼-康登（R. W. Gurney & E. U. Condon）用量子隧穿解释了原子核 $\\alpha$ 衰变，同年福勒（R. H. Fowler）和诺德海姆（L. Nordheim）解释了金属的冷场致电子发射。此后齐纳（C. Zener，1934）提出固体带间隧穿理论，江崎玲于奈（Leo Esaki，1957，1973 年诺贝尔奖）则在重掺杂锗 pn 结中做出具有负阻特性的隧穿二极管，将隧穿效应正式带入半导体器件工程。",
     "applications": "在数字集成电路中，工程师通过高 $k$ 金属栅（HKMG）增厚物理介质层来抑制栅氧直接隧穿漏电；同时，隧穿效应被主动用于 NAND 闪存浮栅/电荷俘获单元的编程擦除（FN 隧穿）、齐纳稳压二极管（带间隧穿）、金属-重掺杂半导体欧姆接触以及自旋电子磁隧道结（MTJ / MRAM）。",
     "misconceptions": [
@@ -988,12 +1008,17 @@
        [
         "U(x)",
         "Potential energy profile",
-        "J or eV"
+        "J"
        ],
        [
         "E",
         "Incident electron energy",
-        "J or eV"
+        "J"
+       ],
+       [
+        "x",
+        "Position along the barrier",
+        "m"
        ]
       ]
      },
@@ -1027,49 +1052,64 @@
        [
         "d",
         "Physical thickness of the rectangular barrier",
-        "m or nm"
+        "m"
        ],
        [
         "\\kappa",
         "Wavefunction decay constant inside the barrier",
-        "m⁻¹ or nm⁻¹"
+        "\\text{m}^{-1}"
        ],
        [
         "\\Phi_B",
         "Effective barrier height $U_0 - E$",
-        "eV"
+        "J"
        ],
        [
         "U_0",
         "Total barrier potential height",
-        "eV"
+        "J"
+       ],
+       [
+        "E",
+        "Incident electron energy",
+        "J"
        ]
       ]
      },
      {
       "name": "Fowler–Nordheim Tunneling Current Density",
       "tex": "J_{\\text{FN}} = A \\mathcal{E}^2 \\exp\\!\\left( -\\frac{B}{\\mathcal{E}} \\right), \\qquad B = \\frac{4 \\sqrt{2 m^*} \\Phi_B^{3/2}}{3 q \\hbar}",
-      "meaning": "Describes high-field triangular-barrier tunneling ($qV_{\\text{ox}} > \\Phi_B$); plotting $\\ln(J/\\mathcal{E}^2)$ vs. $1/\\mathcal{E}$ yields a straight line whose slope extracts $\\Phi_B$. Assumes $T = 0\\text{ K}$ Fermi statistics and neglects image-force barrier lowering.",
+      "meaning": "Describes high-field triangular-barrier tunneling ($qV_{\\text{ox}} > \\Phi_B$); plotting $\\ln(J/\\mathcal{E}^2)$ vs. $1/\\mathcal{E}$ yields a straight line whose slope extracts $\\Phi_B$. Assumes $T = 0\\text{ K}$ Fermi statistics and neglects image-force barrier lowering. Multiply the SI current density by $10^{-4}$ to report $\\text{A/cm}^2$.",
       "vars": [
        [
         "J_{\\text{FN}}",
         "Fowler–Nordheim current density",
-        "A/cm²"
+        "\\text{A/m}^2"
        ],
        [
         "\\mathcal{E}",
         "Electric field inside the barrier/oxide",
-        "V/cm or MV/cm"
+        "V/m"
        ],
        [
         "A, B",
         "FN parameters determined by $m^*$ and $\\Phi_B$",
-        "A/V², V/cm"
+        "\\text{A/V}^2,\\ \\text{V/m}"
        ],
        [
         "\\Phi_B",
         "Injection interface barrier height",
-        "eV"
+        "J"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "C"
+       ],
+       [
+        "m^*,\\ \\hbar",
+        "Tunneling mass and reduced Planck constant",
+        "\\text{kg},\\ \\text{J}\\cdot\\text{s}"
        ]
       ]
      }
@@ -1083,7 +1123,7 @@
      "Integrating this transmission probability over the incident electron supply function from the cathode yields the Fowler–Nordheim current law $J_{\\text{FN}} = A\\mathcal{E}^2\\exp(-B/\\mathcal{E})$."
     ],
     "example": "Estimate direct-tunneling transmission of Si channel electrons through an ultrathin $\\text{SiO}_2$ gate oxide at low bias, using barrier height $\\Phi_B = 3.1\\text{ eV} = 4.97\\times 10^{-19}\\text{ J}$, tunneling effective mass $m^* = 0.50\\,m_0 = 4.55\\times 10^{-31}\\text{ kg}$, and $\\hbar = 1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$. Step 1: Decay constant $\\kappa = \\frac{\\sqrt{2m^*\\Phi_B}}{\\hbar} = \\frac{\\sqrt{2(4.55\\times 10^{-31}\\text{ kg})(4.97\\times 10^{-19}\\text{ J})}}{1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}} = \\frac{6.73\\times 10^{-25}}{1.055\\times 10^{-34}} \\approx 6.38\\times 10^9\\text{ m}^{-1} = 6.38\\text{ nm}^{-1}$, so $2\\kappa \\approx 12.76\\text{ nm}^{-1}$. Step 2: Using the WKB exponential $T \\approx e^{-2\\kappa d}$, at $d_1 = 2.0\\text{ nm}$ we get $T_1 \\approx e^{-12.76\\times 2.0} = e^{-25.51} \\approx 8.3\\times 10^{-12}$. Step 3: Halving the thickness to $d_2 = 1.0\\text{ nm}$ yields $T_2 \\approx e^{-12.76\\times 1.0} = e^{-12.76} \\approx 2.9\\times 10^{-6}$. Step 4: The ratio is $T_2/T_1 = e^{12.76} \\approx 3.5\\times 10^5$—cutting oxide thickness by $1.0\\text{ nm}$ amplifies tunneling by over 350,000 times ($\\sim 10\\times$ per $0.18\\text{ nm}$), explaining why CMOS had to adopt physically thicker high-$k$ $\\text{HfO}_2$ gate dielectrics at the $45\\text{ nm}$ node.",
-    "numbers": "For $\\text{Si/SiO}_2$, $\\Phi_B \\approx 3.1\\text{ eV}$ and $\\kappa \\approx 6.4\\text{ nm}^{-1}$; direct-tunneling gate leakage exceeds $1\\text{–}100\\text{ A/cm}^2$ once $t_{\\text{ox}} < 1.5\\text{ nm}$. NAND Flash FN programming typically operates at oxide fields of $8\\text{–}12\\text{ MV/cm}$ across $7\\text{–}9\\text{ nm}$ tunnel oxides.",
+    "numbers": "The electron injection barrier in Si/$\\text{SiO}_2$ is about 3.1 eV. With an oxide tunneling mass of $0.5m_0$, $\\kappa$ is about $6.4\\text{ nm}^{-1}$ at low bias. Thickness sets the exponential transmission dependence. Current density also depends on the oxide voltage, stack and carrier supply. Example NAND FN programming conditions are 8–12 MV/cm across a 7–9 nm tunnel oxide.",
     "history": "In 1928, George Gamow (and independently Ronald Gurney and Edward Condon) explained nuclear alpha decay via tunneling, while Ralph Fowler and Lothar Nordheim explained cold field emission from metals in the same year. Clarence Zener proposed interband tunneling in 1934, and Leo Esaki's 1957 tunnel diode in heavily doped Ge (1973 Nobel Prize) transformed tunneling into an engineered semiconductor device mechanism.",
     "applications": "Advanced logic MOSFETs deploy high-$k$/metal-gate stacks to keep gate dielectrics physically thick and suppress unwanted direct tunneling. Meanwhile, engineered tunneling drives NAND Flash program/erase (FN tunneling), Zener voltage references (BTBT), low-resistance ohmic contacts to heavily doped semiconductors, and magnetic tunnel junctions (MTJs) in MRAM.",
     "misconceptions": [

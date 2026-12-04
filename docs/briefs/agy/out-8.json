@@ -93,8 +93,8 @@
      },
      {
       "name": "理想 MOS 电压分配方程",
-      "tex": "V_G = V_{\\text{ox}} + \\psi_s = -\\frac{Q_s}{C_{\\text{ox}}} + \\psi_s",
-      "meaning": "由高斯定律与电势叠加给出：外加栅压分配在氧化层压降 $V_{\\text{ox}}$ 与半导体表面势 $\\psi_s$ 两部分；假设理想 MOS 结构（$V_{FB}=0$）且氧化层完全绝缘无漏电。",
+      "tex": "V_G=V_{FB}+\\psi_s+V_{\\text{ox}}=V_{FB}+\\psi_s-\\frac{Q_s}{C_{\\text{ox}}}",
+      "meaning": "相对于平带电压的过驱动分配给表面势和氧化层压降。假设 $V_{FB}$ 固定，忽略栅漏电。",
       "vars": [
        [
         "V_G",
@@ -115,6 +115,16 @@
         "C_{\\text{ox}}",
         "单位面积氧化层电容",
         "F/cm^2"
+       ],
+       [
+        "V_{FB}",
+        "平带电压",
+        "V"
+       ],
+       [
+        "\\psi_s",
+        "相对体区的半导体表面势",
+        "V"
        ]
       ]
      }
@@ -264,8 +274,8 @@
      },
      {
       "name": "Ideal MOS Voltage Partition",
-      "tex": "V_G = V_{\\text{ox}} + \\psi_s = -\\frac{Q_s}{C_{\\text{ox}}} + \\psi_s",
-      "meaning": "Follows from Gauss's law and potential superposition: applied gate bias splits between the oxide voltage drop $V_{\\text{ox}}$ and semiconductor surface potential $\\psi_s$, assuming an ideal MOS ($V_{FB}=0$) with zero gate leakage.",
+      "tex": "V_G=V_{FB}+\\psi_s+V_{\\text{ox}}=V_{FB}+\\psi_s-\\frac{Q_s}{C_{\\text{ox}}}",
+      "meaning": "The bias relative to flat band divides between surface potential and oxide drop. This assumes a fixed $V_{FB}$ and negligible gate leakage.",
       "vars": [
        [
         "V_G",
@@ -286,6 +296,16 @@
         "C_{\\text{ox}}",
         "oxide capacitance per unit area",
         "F/cm^2"
+       ],
+       [
+        "V_{FB}",
+        "Flat-band voltage",
+        "V"
+       ],
+       [
+        "\\psi_s",
+        "Semiconductor surface potential relative to the bulk",
+        "V"
        ]
       ]
      }
@@ -701,7 +721,7 @@
      {
       "name": "平带电压",
       "tex": "V_{FB} = \\phi_{MS} - \\frac{Q_f}{C_{\\text{ox}}}, \\quad \\phi_{MS} = \\Phi_M - \\left(\\chi_{\\text{Si}} + \\frac{E_g}{2q} + \\phi_F\\right)",
-      "meaning": "使半导体表面能带完全拉平（$\\psi_s = 0$）所需的栅压；第二式针对 p 型衬底，假设氧化层电荷集中于界面处且界面态贡献可忽略。",
+      "meaning": "使半导体表面能带完全拉平（$\\psi_s = 0$）所需的栅压；第二式针对 p 型衬底，假设氧化层电荷集中于界面处且界面态贡献可忽略。 此处取 $E_i\\approx(E_c+E_v)/2$；保留本征能级偏移时用 $(E_c-E_i)/q$ 代替 $E_g/(2q)$。",
       "vars": [
        [
         "V_{FB}",
@@ -726,12 +746,22 @@
        [
         "E_g",
         "硅的禁带宽度（1.12 eV）",
-        "eV"
+        "J"
        ],
        [
         "Q_f",
         "单位面积固定氧化层电荷",
         "C/cm^2"
+       ],
+       [
+        "q",
+        "元电荷",
+        "C"
+       ],
+       [
+        "E_c-E_i",
+        "导带边缘与本征能级之差，用于超出禁带中点近似时",
+        "J"
        ]
       ]
      },
@@ -788,7 +818,7 @@
      "将 $\\psi_s = 2\\phi_F$ 与 $Q_s = Q_{d,\\max}$ 代回电压分配式，即得 $V_{th0} = V_{FB} + 2\\phi_F + \\frac{\\sqrt{2\\varepsilon_{\\text{Si}} q N_A (2\\phi_F)}}{C_{\\text{ox}}}$。",
      "当施加源–衬反偏 $V_{SB} > 0$ 时，电子准费米能级相对空穴准费米能级下移 $qV_{SB}$，强反型所需的总耗尽区压降变为 $2\\phi_F + V_{SB}$，耗尽电荷增至 $\\sqrt{2\\varepsilon_{\\text{Si}} q N_A (2\\phi_F + V_{SB})}$，与零衬偏值作差即得体效应项 $\\gamma(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F})$。"
     ],
-    "example": "计算 $T = 300\\text{ K}$ 下 $n^+$ 多晶硅栅（$\\Phi_M \\approx \\chi_{\\text{Si}} = 4.05\\text{ V}$）n-MOSFET 的阈值电压：已知 $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$，$t_{\\text{ox}} = 10\\text{ nm}$（$C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$），$Q_f/q = +1.0 \\times 10^{11}\\text{ cm}^{-2}$。第一步求体费米势：$\\phi_F = 0.02585 \\times \\ln(10^{17}/10^{10}) = 0.417\\text{ V}$，故 $2\\phi_F = 0.833\\text{ V}$。第二步求功函数差与平带电压：$\\phi_{MS} = -\\frac{E_g}{2q} - \\phi_F = -0.560 - 0.417 = -0.977\\text{ V}$；$-Q_f/C_{\\text{ox}} = -1.602 \\times 10^{-8} / 3.45 \\times 10^{-7} = -0.046\\text{ V}$；因此 $V_{FB} = -1.023\\text{ V}$。第三步求耗尽项：$|Q_{d,\\max}| = \\sqrt{2 \\times 1.036 \\times 10^{-12} \\times 1.602 \\times 10^{-19} \\times 10^{17} \\times 0.833} = 1.66 \\times 10^{-7}\\text{ C/cm}^2$，$|Q_{d,\\max}|/C_{\\text{ox}} = 0.482\\text{ V}$。第四步求零衬偏阈值电压：$V_{th0} = -1.023 + 0.833 + 0.482 = +0.292\\text{ V}$。若施加源–衬反偏 $V_{SB} = 1.0\\text{ V}$，由 $\\gamma = \\frac{\\sqrt{2\\varepsilon_{\\text{Si}} q N_A}}{C_{\\text{ox}}} = 0.528\\text{ V}^{1/2}$，阈值电压抬升 $\\Delta V_{th} = 0.528 \\times (\\sqrt{1.833} - \\sqrt{0.833}) = +0.233\\text{ V}$，最终 $V_{th} = 0.525\\text{ V}$。",
+    "example": "计算 $T = 300\\text{ K}$ 下 $n^+$ 多晶硅栅（$\\Phi_M \\approx \\chi_{\\text{Si}} = 4.05\\text{ V}$）n-MOSFET 的阈值电压：已知 $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$，$t_{\\text{ox}} = 10\\text{ nm}$（$C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$），$Q_f/q = +1.0 \\times 10^{11}\\text{ cm}^{-2}$。第一步求体费米势：$\\phi_F = 0.02585 \\times \\ln(10^{17}/10^{10}) = 0.417\\text{ V}$，故 $2\\phi_F = 0.833\\text{ V}$。第二步求功函数差与平带电压：$\\phi_{MS} = -\\frac{E_g}{2q} - \\phi_F = -0.560 - 0.417 = -0.977\\text{ V}$；$-Q_f/C_{\\text{ox}} = -1.602 \\times 10^{-8} / 3.45 \\times 10^{-7} = -0.046\\text{ V}$；因此 $V_{FB} = -1.023\\text{ V}$。第三步求耗尽项：$|Q_{d,\\max}| = \\sqrt{2 \\times 1.036 \\times 10^{-12} \\times 1.602 \\times 10^{-19} \\times 10^{17} \\times 0.833} = 1.66 \\times 10^{-7}\\text{ C/cm}^2$，$|Q_{d,\\max}|/C_{\\text{ox}} = 0.482\\text{ V}$。第四步求零衬偏阈值电压：$V_{th0} = -1.023 + 0.833 + 0.482 = +0.292\\text{ V}$。若施加源–衬反偏 $V_{SB} = 1.0\\text{ V}$，由 $\\gamma = \\frac{\\sqrt{2\\varepsilon_{\\text{Si}} q N_A}}{C_{\\text{ox}}} = 0.528\\text{ V}^{1/2}$，阈值电压抬升 $\\Delta V_{th} = 0.528 \\times (\\sqrt{1.833} - \\sqrt{0.833}) = +0.233\\text{ V}$，最终 $V_{th} = 0.525\\text{ V}$。 数值采用本征能级位于禁带中点的近似。",
     "numbers": "现代数字逻辑 CMOS 典型阈值电压 $|V_{th}| \\approx 0.25\\text{–}0.45\\text{ V}$（低功耗/高阈值单元可达 $0.5\\text{–}0.7\\text{ V}$）；功率 MOSFET 常为 $2\\text{–}4\\text{ V}$；典型体效应系数 $\\gamma \\approx 0.3\\text{–}0.6\\text{ V}^{1/2}$；温度系数 $dV_{th}/dT \\approx -1\\text{ 至 }-3\\text{ mV/K}$。",
     "history": "1960 年 Kahng 与 Atalla 制出首个硅 MOSFET 后，早期器件常饱受阈值电压不稳定之苦。1964–1967 年间，仙童半导体的 A. S. Grove、B. E. Deal、E. H. Snow 与 C. T. Sah 系统建立了包含 $\\phi_{MS}$ 与氧化层电荷的 $V_{FB}/V_{th}$ 解析理论，并揪出可动钠离子（$\\text{Na}^+$）是漂移元凶；1970 年代引入沟道离子注入与多晶硅自对准栅，使 $V_{th}$ 得以在毫伏精度上按需定制。",
     "applications": "阈值电压是集成电路设计中功耗与速度的核心权衡旋钮（如多阈值 Multi-$V_{th}$ 单元库与动态体偏压调节），也是判断器件可靠性退化（漂移 $\\Delta V_{th}$）的关键指标。",
@@ -845,7 +875,7 @@
      {
       "name": "Flat-Band Voltage",
       "tex": "V_{FB} = \\phi_{MS} - \\frac{Q_f}{C_{\\text{ox}}}, \\quad \\phi_{MS} = \\Phi_M - \\left(\\chi_{\\text{Si}} + \\frac{E_g}{2q} + \\phi_F\\right)",
-      "meaning": "Gate bias that flattens the semiconductor bands ($\\psi_s = 0$); the second expression applies to p-type Si assuming oxide charge is located at the interface and interface traps are negligible.",
+      "meaning": "Gate bias that flattens the semiconductor bands ($\\psi_s = 0$); the second expression applies to p-type Si assuming oxide charge is located at the interface and interface traps are negligible. This uses the midgap approximation $E_i\\approx(E_c+E_v)/2$. To retain the intrinsic-level offset, use $(E_c-E_i)/q$ in place of $E_g/(2q)$.",
       "vars": [
        [
         "V_{FB}",
@@ -870,12 +900,22 @@
        [
         "E_g",
         "silicon bandgap (1.12 eV)",
-        "eV"
+        "J"
        ],
        [
         "Q_f",
         "fixed oxide charge per unit area",
         "C/cm^2"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "C"
+       ],
+       [
+        "E_c-E_i",
+        "Conduction-band edge minus intrinsic level for use beyond the midgap approximation",
+        "J"
        ]
       ]
      },
@@ -932,7 +972,7 @@
      "Plugging $\\psi_s = 2\\phi_F$ and $Q_s = Q_{d,\\max}$ into the voltage balance yields $V_{th0} = V_{FB} + 2\\phi_F + \\frac{\\sqrt{2\\varepsilon_{\\text{Si}} q N_A (2\\phi_F)}}{C_{\\text{ox}}}$.",
      "Under reverse body bias $V_{SB} > 0$, the electron quasi-Fermi level shifts down by $qV_{SB}$ relative to the hole quasi-Fermi level, raising the depletion-layer potential to $2\\phi_F + V_{SB}$ and increasing $|Q_d|$ to $\\sqrt{2\\varepsilon_{\\text{Si}} q N_A (2\\phi_F + V_{SB})}$; subtracting the $V_{SB}=0$ value gives $\\Delta V_{th} = \\gamma(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F})$."
     ],
-    "example": "Find $V_{th}$ at $T = 300\\text{ K}$ for an $n^+$-polysilicon-gate ($\\Phi_M \\approx \\chi_{\\text{Si}} = 4.05\\text{ V}$) n-MOSFET with $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$, $t_{\\text{ox}} = 10\\text{ nm}$ ($C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$), and $Q_f/q = +1.0 \\times 10^{11}\\text{ cm}^{-2}$. First, $\\phi_F = 0.02585 \\times \\ln(10^{17}/10^{10}) = 0.417\\text{ V}$, so $2\\phi_F = 0.833\\text{ V}$. Second, $\\phi_{MS} = -E_g/(2q) - \\phi_F = -0.560 - 0.417 = -0.977\\text{ V}$ and $-Q_f/C_{\\text{ox}} = -1.602 \\times 10^{-8}/(3.45 \\times 10^{-7}) = -0.046\\text{ V}$, giving $V_{FB} = -1.023\\text{ V}$. Third, $|Q_{d,\\max}| = \\sqrt{2 \\times 1.036 \\times 10^{-12} \\times 1.602 \\times 10^{-19} \\times 10^{17} \\times 0.833} = 1.66 \\times 10^{-7}\\text{ C/cm}^2$, so $|Q_{d,\\max}|/C_{\\text{ox}} = 0.482\\text{ V}$. Hence $V_{th0} = -1.023 + 0.833 + 0.482 = +0.292\\text{ V}$. With $V_{SB} = 1.0\\text{ V}$, $\\gamma = \\sqrt{2\\varepsilon_{\\text{Si}} q N_A}/C_{\\text{ox}} = 0.528\\text{ V}^{1/2}$, yielding $\\Delta V_{th} = 0.528(\\sqrt{1.833} - \\sqrt{0.833}) = +0.233\\text{ V}$ and $V_{th} = 0.525\\text{ V}$.",
+    "example": "Find $V_{th}$ at $T = 300\\text{ K}$ for an $n^+$-polysilicon-gate ($\\Phi_M \\approx \\chi_{\\text{Si}} = 4.05\\text{ V}$) n-MOSFET with $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$, $t_{\\text{ox}} = 10\\text{ nm}$ ($C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$), and $Q_f/q = +1.0 \\times 10^{11}\\text{ cm}^{-2}$. First, $\\phi_F = 0.02585 \\times \\ln(10^{17}/10^{10}) = 0.417\\text{ V}$, so $2\\phi_F = 0.833\\text{ V}$. Second, $\\phi_{MS} = -E_g/(2q) - \\phi_F = -0.560 - 0.417 = -0.977\\text{ V}$ and $-Q_f/C_{\\text{ox}} = -1.602 \\times 10^{-8}/(3.45 \\times 10^{-7}) = -0.046\\text{ V}$, giving $V_{FB} = -1.023\\text{ V}$. Third, $|Q_{d,\\max}| = \\sqrt{2 \\times 1.036 \\times 10^{-12} \\times 1.602 \\times 10^{-19} \\times 10^{17} \\times 0.833} = 1.66 \\times 10^{-7}\\text{ C/cm}^2$, so $|Q_{d,\\max}|/C_{\\text{ox}} = 0.482\\text{ V}$. Hence $V_{th0} = -1.023 + 0.833 + 0.482 = +0.292\\text{ V}$. With $V_{SB} = 1.0\\text{ V}$, $\\gamma = \\sqrt{2\\varepsilon_{\\text{Si}} q N_A}/C_{\\text{ox}} = 0.528\\text{ V}^{1/2}$, yielding $\\Delta V_{th} = 0.528(\\sqrt{1.833} - \\sqrt{0.833}) = +0.233\\text{ V}$ and $V_{th} = 0.525\\text{ V}$. The calculation uses the midgap approximation for the intrinsic level.",
     "numbers": "Modern logic CMOS: $|V_{th}| \\approx 0.25\\text{–}0.45\\text{ V}$ ($0.5\\text{–}0.7\\text{ V}$ for low-leakage cells); power MOSFETs: $2\\text{–}4\\text{ V}$; typical body-effect coefficient $\\gamma \\approx 0.3\\text{–}0.6\\text{ V}^{1/2}$; temperature coefficient $dV_{th}/dT \\approx -1\\text{ to }-3\\text{ mV/K}$.",
     "history": "After Kahng and Atalla's 1960 MOSFET, unstable threshold voltages plagued early devices. Between 1964 and 1967, A. S. Grove, B. E. Deal, E. H. Snow, and C. T. Sah at Fairchild established the analytic theory linking $\\phi_{MS}$ and oxide charges to $V_{FB}$ and $V_{th}$ and pinpointed mobile sodium ions ($\\text{Na}^+$) as the drift culprit; ion implantation in the 1970s then unlocked millivolt-level $V_{th}$ tailoring.",
     "applications": "Threshold voltage is the primary speed-versus-leakage tuning knob in CMOS circuit design (multi-$V_{th}$ standard-cell libraries, adaptive body biasing) and a core reliability metric for monitoring bias-temperature instability.",
@@ -1049,7 +1089,7 @@
      },
      {
       "name": "饱和区跨导",
-      "tex": "g_m = \\left.\\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}}\\right|_{V_{DS}} = \\mu_n C_{\\text{ox}} \\frac{W}{L} (V_{GS} - V_{th}) = \\sqrt{2 \\mu_n C_{\\text{ox}} \\frac{W}{L} I_{D,\\text{sat}}}",
+      "tex": "g_m\\big|_{\\lambda=0}=\\left.\\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}}\\right|_{V_{DS},\\,\\lambda=0}=\\mu_n C_{\\text{ox}}\\frac WL(V_{GS}-V_{th})=\\sqrt{2\\mu_n C_{\\text{ox}}\\frac WL I_{D,\\text{sat}}}",
       "meaning": "衡量栅压控制漏极电流的放大灵敏度（忽略 $\\lambda$ 项）；在短沟道载流子速度饱和器件中，$I_{D,\\text{sat}}$ 趋向与 $(V_{GS}-V_{th})$ 线性相关，$g_m$ 趋于常数。",
       "vars": [
        [
@@ -1184,7 +1224,7 @@
      },
      {
       "name": "Saturation Transconductance",
-      "tex": "g_m = \\left.\\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}}\\right|_{V_{DS}} = \\mu_n C_{\\text{ox}} \\frac{W}{L} (V_{GS} - V_{th}) = \\sqrt{2 \\mu_n C_{\\text{ox}} \\frac{W}{L} I_{D,\\text{sat}}}",
+      "tex": "g_m\\big|_{\\lambda=0}=\\left.\\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}}\\right|_{V_{DS},\\,\\lambda=0}=\\mu_n C_{\\text{ox}}\\frac WL(V_{GS}-V_{th})=\\sqrt{2\\mu_n C_{\\text{ox}}\\frac WL I_{D,\\text{sat}}}",
       "meaning": "Small-signal gate-to-drain amplification gain (neglecting $\\lambda$); in short-channel velocity-saturated devices, $I_{D,\\text{sat}}$ becomes roughly linear in overdrive and $g_m$ approaches a constant.",
       "vars": [
        [
@@ -1323,7 +1363,7 @@
      "因此在弱反型工作区间内，$\\Delta\\psi_s \\approx \\Delta V_{GS} / n$，代入电流式即得 $I_D \\propto \\exp\\left(\\frac{q V_{GS}}{n k_B T}\\right) \\left(1 - e^{-qV_{DS}/(k_B T)}\\right)$。",
      "对电流取以 10 为底的对数并求倒数导数：$SS = \\left(\\frac{d \\log_{10} I_D}{d V_{GS}}\\right)^{-1} = \\ln 10 \\cdot \\frac{n k_B T}{q}$；300 K 时 $\\frac{k_B T}{q}\\ln 10 = 0.02585 \\times 2.3026 = 59.5\\text{ mV/dec}$。"
     ],
-    "example": "某平面硅 n-MOSFET 在 $T = 300\\text{ K}$ 下 $t_{\\text{ox}} = 10\\text{ nm}$（$C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$），$N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$（$\\phi_F = 0.417\\text{ V}$）。取弱反型代表表面势 $\\psi_s \\approx 1.5\\phi_F = 0.625\\text{ V}$，求得耗尽宽度 $W_d = \\sqrt{\\frac{2 \\times 1.036 \\times 10^{-12} \\times 0.625}{1.602 \\times 10^{-19} \\times 10^{17}}} = 89.9\\text{ nm}$，耗尽电容 $C_d = \\varepsilon_{\\text{Si}}/W_d = 1.15 \\times 10^{-7}\\text{ F/cm}^2$。无界面态（$C_{it}=0$）时，体因子 $n = 1 + 1.15/3.45 = 1.33$，亚阈值摆幅 $SS = 1.33 \\times 59.5 = 79.4\\text{ mV/dec}$。若引入界面陷阱 $D_{it} = 5 \\times 10^{11}\\text{ cm}^{-2}\\text{eV}^{-1}$（$C_{it} = qD_{it} = 8.01 \\times 10^{-8}\\text{ F/cm}^2$），则 $n' = 1 + (1.15 + 0.80)/3.45 = 1.57$，$SS'$ 恶化至 $93.2\\text{ mV/dec}$。若 $V_{th} = 0.40\\text{ V}$ 且 $I_D(V_{th}) = 1\\ \\mu\\text{A}$，在 $V_{GS} = 0\\text{ V}$ 时，静态漏电从 $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0794} = 9.2\\text{ pA}$ 飙升至 $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0932} = 51\\text{ pA}$（增大逾 5.5 倍）。",
+    "example": "某平面硅 n-MOSFET 在 $T = 300\\text{ K}$ 下 $t_{\\text{ox}} = 10\\text{ nm}$（$C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$），$N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$（$\\phi_F = 0.417\\text{ V}$）。取弱反型代表表面势 $\\psi_s \\approx 1.5\\phi_F = 0.625\\text{ V}$，求得耗尽宽度 $W_d = \\sqrt{\\frac{2 \\times 1.036 \\times 10^{-12} \\times 0.625}{1.602 \\times 10^{-19} \\times 10^{17}}} = 89.9\\text{ nm}$，耗尽电容 $C_d = \\varepsilon_{\\text{Si}}/W_d = 1.15 \\times 10^{-7}\\text{ F/cm}^2$。无界面态（$C_{it}=0$）时，体因子 $n = 1 + 1.15/3.45 = 1.33$，亚阈值摆幅 $SS = 1.33 \\times 59.5 = 79.4\\text{ mV/dec}$。若引入界面陷阱 $D_{it} = 5 \\times 10^{11}\\text{ cm}^{-2}\\text{eV}^{-1}$（$C_{it} = qD_{it} = 8.01 \\times 10^{-8}\\text{ F/cm}^2$），则 $n' = 1 + (1.15 + 0.80)/3.45 = 1.57$，$SS'$ 恶化至 $93.2\\text{ mV/dec}$。若 $V_{th} = 0.40\\text{ V}$ 且 $I_D(V_{th}) = 1\\ \\mu\\text{A}$，在 $V_{GS} = 0\\text{ V}$ 时，静态漏电从 $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0794} = 9.2\\text{ pA}$ 飙升至 $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0932} = 51\\text{ pA}$（增大逾 5.5 倍）。 这是固定共同参考点 $(V_{th},I_D(V_{th}))$ 的摆幅对比。实际界面态也可能移动该参考点。",
     "numbers": "300 K 理论极限 $59.5\\text{ mV/dec}$；传统平面体硅 MOSFET 典型 $SS \\approx 80\\text{–}100\\text{ mV/dec}$；先进 FinFET 与环绕栅（GAA）纳米片借助极强静电控制将 $SS$ 压低至 $63\\text{–}70\\text{ mV/dec}$；芯片升至 $87\\,^\\circ\\text{C}$（$360\\text{ K}$）时热力学下限升至 $71.4\\text{ mV/dec}$。",
     "history": "1972 年，M. B. Barron 以及 R. M. Swanson 与 J. D. Meindl 独立建立了弱反型亚阈值导通理论，揭示了扩散机制与室温 $60\\text{ mV/dec}$ 基本极限。1977 年 E. Vittoz 将亚阈值区化害为利，开创了超低功耗手表与生物医学模拟电路；2000 年代登纳德缩放定律受阻后，亚阈值漏电与玻尔兹曼极限成为推动 FinFET、全耗尽 SOI 与 GAA 器件诞生的头号驱动力。",
     "applications": "在数字芯片中，最小化 $SS$ 是降低电源电压 $V_{DD}$ 与控制待机静态功耗的关键；在超低功耗物联网传感器与类脑神经形态芯片中，工程师则主动让 MOSFET 工作在亚阈值区，利用其纳瓦级电流与指数特性模拟生物神经元。",
@@ -1440,7 +1480,7 @@
      "Thus $\\Delta\\psi_s \\approx \\Delta V_{GS}/n$ over weak inversion, giving $I_D \\propto \\exp\\left(\\frac{qV_{GS}}{n k_B T}\\right)[1 - e^{-qV_{DS}/(k_B T)}]$.",
      "Taking the inverse derivative of $\\log_{10} I_D$ yields $SS = \\ln 10 \\cdot \\frac{n k_B T}{q}$; at 300 K, $(k_B T/q)\\ln 10 = 0.02585 \\times 2.3026 = 59.5\\text{ mV/dec}$."
     ],
-    "example": "Take a planar Si n-MOSFET at $T = 300\\text{ K}$ with $t_{\\text{ox}} = 10\\text{ nm}$ ($C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$) and $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$ ($\\phi_F = 0.417\\text{ V}$). Evaluating depletion at a representative weak-inversion potential $\\psi_s \\approx 1.5\\phi_F = 0.625\\text{ V}$ gives $W_d = \\sqrt{\\frac{2 \\times 1.036 \\times 10^{-12} \\times 0.625}{1.602 \\times 10^{-19} \\times 10^{17}}} = 89.9\\text{ nm}$ and $C_d = \\varepsilon_{\\text{Si}}/W_d = 1.15 \\times 10^{-7}\\text{ F/cm}^2$. With negligible traps ($C_{it} = 0$), $n = 1 + 1.15/3.45 = 1.33$ and $SS = 1.33 \\times 59.5 = 79.4\\text{ mV/dec}$. Adding interface traps $D_{it} = 5 \\times 10^{11}\\text{ cm}^{-2}\\text{eV}^{-1}$ ($C_{it} = qD_{it} = 8.01 \\times 10^{-8}\\text{ F/cm}^2$) raises $n'$ to $1 + (1.15 + 0.80)/3.45 = 1.57$ and $SS'$ to $93.2\\text{ mV/dec}$. For $V_{th} = 0.40\\text{ V}$ and $I_D(V_{th}) = 1\\ \\mu\\text{A}$, zero-bias leakage jumps from $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0794} = 9.2\\text{ pA}$ to $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0932} = 51\\text{ pA}$ (a $>5.5\\times$ penalty).",
+    "example": "Take a planar Si n-MOSFET at $T = 300\\text{ K}$ with $t_{\\text{ox}} = 10\\text{ nm}$ ($C_{\\text{ox}} = 3.45 \\times 10^{-7}\\text{ F/cm}^2$) and $N_A = 1.0 \\times 10^{17}\\text{ cm}^{-3}$ ($\\phi_F = 0.417\\text{ V}$). Evaluating depletion at a representative weak-inversion potential $\\psi_s \\approx 1.5\\phi_F = 0.625\\text{ V}$ gives $W_d = \\sqrt{\\frac{2 \\times 1.036 \\times 10^{-12} \\times 0.625}{1.602 \\times 10^{-19} \\times 10^{17}}} = 89.9\\text{ nm}$ and $C_d = \\varepsilon_{\\text{Si}}/W_d = 1.15 \\times 10^{-7}\\text{ F/cm}^2$. With negligible traps ($C_{it} = 0$), $n = 1 + 1.15/3.45 = 1.33$ and $SS = 1.33 \\times 59.5 = 79.4\\text{ mV/dec}$. Adding interface traps $D_{it} = 5 \\times 10^{11}\\text{ cm}^{-2}\\text{eV}^{-1}$ ($C_{it} = qD_{it} = 8.01 \\times 10^{-8}\\text{ F/cm}^2$) raises $n'$ to $1 + (1.15 + 0.80)/3.45 = 1.57$ and $SS'$ to $93.2\\text{ mV/dec}$. For $V_{th} = 0.40\\text{ V}$ and $I_D(V_{th}) = 1\\ \\mu\\text{A}$, zero-bias leakage jumps from $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0794} = 9.2\\text{ pA}$ to $1\\ \\mu\\text{A} \\times 10^{-0.40/0.0932} = 51\\text{ pA}$ (a $>5.5\\times$ penalty). This comparison isolates swing by imposing a common reference point $(V_{th},I_D(V_{th}))$. Interface traps can also shift that point in an actual device.",
     "numbers": "300 K thermodynamic limit: $59.5\\text{ mV/dec}$; classic planar bulk MOSFETs: $SS \\approx 80\\text{–}100\\text{ mV/dec}$; modern FinFETs and gate-all-around (GAA) nanosheets: $63\\text{–}70\\text{ mV/dec}$. At $87\\,^\\circ\\text{C}$ ($360\\text{ K}$), the ideal limit rises to $71.4\\text{ mV/dec}$.",
     "history": "In 1972, M. B. Barron and independently R. M. Swanson and J. D. Meindl formulated weak-inversion MOSFET theory, identifying diffusion transport and the $60\\text{ mV/dec}$ room-temperature floor. E. Vittoz (1977) harnessed subthreshold operation for micropower watch and biomedical circuits, while in the 2000s subthreshold leakage halted classic Dennard voltage scaling and drove the industry's transition to FinFETs, FD-SOI, and GAA nanosheets.",
     "applications": "Minimizing $SS$ is vital for scaling supply voltage $V_{DD}$ and curbing standby leakage in billion-transistor processors, while ultra-low-power IoT and neuromorphic circuits deliberately bias MOSFETs in the subthreshold regime for nanowatt exponential computation.",

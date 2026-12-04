@@ -470,7 +470,7 @@
     ],
     "quiz": [
      {
-      "q": "保持过驱动电压 $V_{GS}-V_T$ 和电流 $I_{D,\\text{sat}}$ 不变（同步将 $W$ 与 $L$ 一起放大为原来的 2 倍），小信号输出电阻 $r_o$ 近似如何变化？",
+      "q": "在饱和区、沟道较长且 $\\Delta L\\ll L$ 时，若同时将 $W$ 和 $L$ 加倍，并保持偏置、电流和漏端横向耗尽宽度近似不变，$r_o$ 如何变化？",
       "options": [
        "减小为原来的 $1/2$",
        "保持不变",
@@ -637,7 +637,7 @@
     ],
     "quiz": [
      {
-      "q": "If you double both $W$ and $L$ of a saturated MOSFET while holding $V_{GS}-V_T$ and $I_{D,\\text{sat}}$ constant, how does $r_o$ approximately change?",
+      "q": "In saturation with a long channel and $\\Delta L\\ll L$, double $W$ and $L$ while keeping bias, current and the lateral drain depletion width approximately fixed. How does $r_o$ scale?",
       "options": [
        "It halves",
        "It stays unchanged",
@@ -756,6 +756,11 @@
         "\\nu",
         "经验幂指数",
         "无量纲"
+       ],
+       [
+        "E_{\\text{eff}}",
+        "有效横向电场，需与特征场单位一致",
+        "MV/cm"
        ]
       ]
      },
@@ -785,7 +790,7 @@
      "在强反型区，将 $|Q_i| \\approx C_{ox}(V_{GS} - V_T)$ 代入 $E_{\\text{eff}}$，并在 $\\mu_{\\text{eff}}(E_{\\text{eff}})$ 关于 $V_{GS} - V_T$ 做一阶倒数展开，即得到紧凑电路模型 $\\mu_{\\text{eff}} \\approx \\mu_0 / [1 + \\theta(V_{GS} - V_T)]$，其中 $\\theta \\propto C_{ox}/\\varepsilon_s \\propto 1/t_{ox}$。",
      "将 $\\mu_{\\text{eff}}$ 代入线性区电流 $I_D = \\mu_{\\text{eff}} C_{ox}\\frac{W}{L}(V_{GS}-V_T)V_{DS}$ 并对 $V_{GS}$ 求导，可见 $g_m \\propto \\frac{1}{[1 + \\theta(V_{GS}-V_T)]^2}$，说明垂直场退化会使高栅压下的跨导明显衰减。"
     ],
-    "example": "某 300 K 的 Si(100) NMOS 器件参数为 $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$，$t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$，$V_{SB} = 0\\text{ V}$。计算过驱动电压 $V_{GS} - V_T$ 从 $1.0\\text{ V}$ 升高到 $2.0\\text{ V}$ 时的有效垂直电场 $E_{\\text{eff}}$ 与有效电子迁移率 $\\mu_{\\text{eff}}$（采用经验公式 $\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$E_0 = 0.67\\text{ MV/cm}$，$\\nu = 1.6$）。\n1. 栅氧电容：$C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$。\n2. 耗尽电荷面密度（$2\\phi_F = 0.833\\text{ V}$）：$|Q_d| = \\sqrt{2 q \\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$。\n3. 当 $V_{GS}-V_T = 1.0\\text{ V}$ 时：$|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$，电子取 $\\eta = 0.5$，得 $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$。代入经验式：$(0.494/0.67)^{1.6} = 0.614$，$\\mu_{\\text{eff}} = 670 / (1 + 0.614) = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$（已远低于本征体硅的 $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$）。\n4. 当 $V_{GS}-V_T = 2.0\\text{ V}$ 时：$|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$，$E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$；$(0.827/0.67)^{1.6} = 1.401$，$\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，过驱动翻倍使迁移率再下降约 $33\\%$。",
+    "example": "某 300 K 的 Si(100) NMOS 器件参数为 $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$，$t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$，$V_{SB} = 0\\text{ V}$。计算过驱动电压 $V_{GS} - V_T$ 从 $1.0\\text{ V}$ 升高到 $2.0\\text{ V}$ 时的有效垂直电场 $E_{\\text{eff}}$ 与有效电子迁移率 $\\mu_{\\text{eff}}$（采用经验公式 $\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$E_0 = 0.67\\text{ MV/cm}$，$\\nu = 1.6$）。\n1. 栅氧电容：$C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$。\n2. 耗尽电荷面密度（$2\\phi_F = 0.833\\text{ V}$）：$|Q_d| = \\sqrt{2 q \\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$。\n3. 当 $V_{GS}-V_T = 1.0\\text{ V}$ 时：$|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$，电子取 $\\eta = 0.5$，得 $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$。代入经验式：$(0.494/0.67)^{1.6} = 0.614$，$\\mu_{\\text{eff}} = 670 / (1 + 0.614) = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$（已远低于本征体硅的 $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$）。\n4. 当 $V_{GS}-V_T = 2.0\\text{ V}$ 时：$|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$，$E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$；$(0.827/0.67)^{1.6} = 1.401$，$\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，过驱动翻倍使迁移率再下降约 $33\\%$。 本例采用前述强反型经验拟合。实验采用另一条示意曲线，在相同 $0.80\\text{ MV/cm}$ 附近给出约 565，而本拟合约为 $287\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。",
     "numbers": "300 K 下本征体硅电子迁移率约 $1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$、空穴约 $450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$；在 MOSFET 反型层中，当 $E_{\\text{eff}} = 0.5\\text{--}1.0\\text{ MV/cm}$ 时，Si(100) 电子 $\\mu_{\\text{eff}}$ 降至约 $400\\text{--}220\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，空穴降至约 $120\\text{--}70\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$；典型 $\\theta \\approx 0.1\\text{--}0.5\\text{ V}^{-1}$。",
     "history": "1955 年，J. R. Schrieffer 最早建立了半导体表面反型层的漫散射理论；1979 年，A. G. Sabnis 与 J. T. Clemens 发现不同掺杂 MOSFET 的沟道迁移率按 $E_{\\text{eff}}$ 绘制时会汇聚为一条普适曲线，1994 年高木信一（S. Takagi）团队进一步系统揭示了不同晶面和温度下的各散射机制标度律。这一规律成为现代 BSIM 紧凑模型及应变硅、高-$\\kappa$ 介质沟道工程的物理基石。",
     "applications": "为突破表面散射引起的迁移率天花板，现代逻辑工艺广泛采用应变硅（张应变提升 NMOS 电子迁移率、压应变提升 PMOS 空穴迁移率）、选择性晶面取向以及界面层优化来降低高-$\\kappa$ 栅堆叠的远程声子与库仑散射。",
@@ -913,6 +918,11 @@
         "\\nu",
         "Empirical exponent",
         "dimensionless"
+       ],
+       [
+        "E_{\\text{eff}}",
+        "Effective transverse field, in the same units as the characteristic field",
+        "MV/cm"
        ]
       ]
      },
@@ -942,7 +952,7 @@
      "In strong inversion, inserting $|Q_i| \\approx C_{ox}(V_{GS} - V_T)$ into $E_{\\text{eff}}$ and expanding $1/\\mu_{\\text{eff}}$ to first order in $V_{GS} - V_T$ gives the compact relation $\\mu_{\\text{eff}} \\approx \\mu_0 / [1 + \\theta(V_{GS} - V_T)]$ with $\\theta \\propto C_{ox}/\\varepsilon_s \\propto 1/t_{ox}$.",
      "Plugging this into the linear-region current $I_D = \\mu_{\\text{eff}} C_{ox}\\frac{W}{L}(V_{GS}-V_T)V_{DS}$ and differentiating with respect to $V_{GS}$ yields $g_m \\propto [1 + \\theta(V_{GS}-V_T)]^{-2}$, showing why transconductance degrades at high overdrive."
     ],
-    "example": "A Si(100) NMOS at $300\\text{ K}$ has $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$, $t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$, and $V_{SB} = 0\\text{ V}$. Find $E_{\\text{eff}}$ and $\\mu_{\\text{eff}}$ at $V_{GS} - V_T = 1.0\\text{ V}$ and $2.0\\text{ V}$ using the universal fit ($\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $E_0 = 0.67\\text{ MV/cm}$, $\\nu = 1.6$).\n1. Oxide capacitance: $C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$.\n2. Depletion charge ($2\\phi_F = 0.833\\text{ V}$): $|Q_d| = \\sqrt{2q\\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$.\n3. At $V_{GS}-V_T = 1.0\\text{ V}$: $|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$. With $\\eta = 0.5$, $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$. Then $(0.494/0.67)^{1.6} = 0.614$, giving $\\mu_{\\text{eff}} = 670 / 1.614 = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (well below intrinsic bulk silicon's $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n4. At $V_{GS}-V_T = 2.0\\text{ V}$: $|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$, $E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$, $(0.827/0.67)^{1.6} = 1.401$, and $\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$—a further $33\\%$ drop when overdrive doubles.",
+    "example": "A Si(100) NMOS at $300\\text{ K}$ has $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$, $t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$, and $V_{SB} = 0\\text{ V}$. Find $E_{\\text{eff}}$ and $\\mu_{\\text{eff}}$ at $V_{GS} - V_T = 1.0\\text{ V}$ and $2.0\\text{ V}$ using the universal fit ($\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $E_0 = 0.67\\text{ MV/cm}$, $\\nu = 1.6$).\n1. Oxide capacitance: $C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$.\n2. Depletion charge ($2\\phi_F = 0.833\\text{ V}$): $|Q_d| = \\sqrt{2q\\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$.\n3. At $V_{GS}-V_T = 1.0\\text{ V}$: $|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$. With $\\eta = 0.5$, $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$. Then $(0.494/0.67)^{1.6} = 0.614$, giving $\\mu_{\\text{eff}} = 670 / 1.614 = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (well below intrinsic bulk silicon's $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n4. At $V_{GS}-V_T = 2.0\\text{ V}$: $|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$, $E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$, $(0.827/0.67)^{1.6} = 1.401$, and $\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$—a further $33\\%$ drop when overdrive doubles. The values above use the stated strong-inversion fit. The lab uses a separate illustrative curve. Near the same $0.80\\text{ MV/cm}$ it gives about 565, compared with $287\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ from this fit.",
     "numbers": "At 300 K, intrinsic bulk silicon mobilities are $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (electrons) and $\\sim 450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (holes); in Si(100) MOSFET inversion layers at $E_{\\text{eff}} = 0.5\\text{--}1.0\\text{ MV/cm}$, electron $\\mu_{\\text{eff}}$ drops to $\\sim 400\\text{--}220\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ and hole $\\mu_{\\text{eff}}$ to $\\sim 120\\text{--}70\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, with typical $\\theta \\approx 0.1\\text{--}0.5\\text{ V}^{-1}$.",
     "history": "J. R. Schrieffer first analyzed diffuse surface scattering in inversion layers in 1955; in 1979, A. G. Sabnis and J. T. Clemens discovered that Si(100) MOSFET mobility collapses onto a universal curve versus $E_{\\text{eff}}$, and S. Takagi et al. (1994) mapped the full temperature and orientation scaling of each scattering mechanism. This framework underpins modern BSIM compact models and motivated strained-silicon and high-$\\kappa$ interface engineering.",
     "applications": "To overcome surface-scattering limits, modern CMOS technologies apply uniaxial channel strain (tensile for NMOS electrons, compressive for PMOS holes), tailor crystal orientations, and optimize interfacial oxides to curb remote phonon and Coulomb scattering in high-$\\kappa$/metal-gate stacks.",

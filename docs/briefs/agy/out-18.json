@@ -400,7 +400,7 @@
      {
       "name": "像素积分光生电子数",
       "tex": "N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}",
-      "meaning": "给出曝光时间内单个像素收集到的平均光生电子数；适用于未达满阱饱和（$N_s + N_{\\text{dark}} < N_{\\text{FWC}}$）的恒定单色光照线性区。",
+      "meaning": "给出曝光时间内单个像素收集到的平均光生电子数；适用于未达满阱饱和（$N_s + N_{\\text{dark}} < N_{\\text{FWC}}$）的恒定单色光照线性区。 若使用实测的整像素外部量子效率，即以整个像素面积上的入射光归一化，则式中取 $\\text{FF}=1$。",
       "vars": [
        [
         "N_s",
@@ -409,7 +409,7 @@
        ],
        [
         "\\text{QE}(\\lambda)",
-        "波长相关的外量子效率",
+        "进入有效收集面积的光子在波长 $\\lambda$ 的电子转换效率",
         "1"
        ],
        [
@@ -436,12 +436,12 @@
      },
      {
       "name": "浮置扩散节点转换增益与信号电压",
-      "tex": "\\Delta V_{\\text{FD}} = \\frac{q N_s}{C_{\\text{FD}}} = \\text{CG}\\cdot N_s, \\quad \\text{CG} = \\frac{q}{C_{\\text{FD}}}",
-      "meaning": "电荷包完全转移到浮置扩散电容 $C_{\\text{FD}}$ 时产生的电压摆幅；假设完全电荷转移（如 PPD 结构）且忽略结电容随电压变化的非线性。",
+      "tex": "\\Delta V_{\\text{FD}}=-\\frac{qN_s}{C_{\\text{FD}}},\\qquad |\\Delta V_{\\text{FD}}|=\\text{CG}\\cdot N_s,\\quad \\text{CG}=\\frac{q}{C_{\\text{FD}}}",
+      "meaning": "电子转入浮置扩散节点后电压降低，转换增益按幅值给出。假定电荷完全转移且节点电容线性。",
       "vars": [
        [
         "\\Delta V_{\\text{FD}}",
-        "浮置扩散节点的信号电压变化",
+        "浮置扩散节点转移后的电压减去转移前电压",
         "\\text{V}"
        ],
        [
@@ -519,11 +519,11 @@
     "derivation": [
      "在单色光子通量 $\\Phi_{\\text{ph}}$ 照射下，有效感光面积为 $A_{\\text{pix}}\\cdot\\text{FF}$ 的像素在曝光时间 $t_{\\text{int}}$ 内接收的平均光子数为 $\\Phi_{\\text{ph}} A_{\\text{pix}} \\text{FF}\\, t_{\\text{int}}$，乘以量子效率 $\\text{QE}(\\lambda)$ 即得平均信号电子数 $N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}$。",
      "与此同时，硅耗尽区内的热产生（以 SRH 产生为主，速率正比于 $n_i$）会贡献平均暗电子数 $N_{\\text{dark}} = I_{\\text{dark}} t_{\\text{int}} / q$。由于光子到达与热电子激发均服从独立泊松分布，它们的方差分别等于各自均值：$\\sigma_{\\text{shot}}^2 = N_s$，\\ $\\sigma_{\\text{dark}}^2 = N_{\\text{dark}}$。",
-     "电荷转移至浮置扩散电容 $C_{\\text{FD}}$ 后形成信号电压 $\\Delta V_{\\text{FD}} = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$。减小 $C_{\\text{FD}}$ 可提高转换增益 $\\text{CG}$，从而在后级放大器与 ADC 等效电压噪声 $v_n$ 给定的情况下，压低输入折合读出噪声 $\\sigma_{\\text{read}} = v_n / \\text{CG}$。",
+     "电荷转移至浮置扩散电容 $C_{\\text{FD}}$ 后形成信号电压 $|\\Delta V_{\\text{FD}}| = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$。减小 $C_{\\text{FD}}$ 可提高转换增益 $\\text{CG}$，从而在后级放大器与 ADC 等效电压噪声 $v_n$ 给定的情况下，压低输入折合读出噪声 $\\sigma_{\\text{read}} = v_n / \\text{CG}$。",
      "对 $C_{\\text{FD}}$ 复位时，复位管沟道热噪声会在节点上冻结下均方根值 $\\sigma_{V,\\text{rst}} = \\sqrt{k_B T / C_{\\text{FD}}}$ 的随机电压（折合电子数 $\\sigma_{e,\\text{rst}} = \\sqrt{k_B T C_{\\text{FD}}}/q$）。在 4T-APS 中，相关双采样（CDS）在转移前先采一次 $V_{\\text{rst}}$，转移后再采 $V_{\\text{sig}}$ 并作差，同一份冻结的 $kTC$ 偏置被精确消去，仅剩源随器热/闪烁噪声与 ADC 噪声构成的 $\\sigma_{\\text{read}}$。",
      "将互不相关的各噪声源方差相加得总噪声 $\\sigma_{\\text{tot}} = \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$，即 $\\text{SNR} = N_s / \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$。强光下（$N_s \\gg N_{\\text{dark}} + \\sigma_{\\text{read}}^2$）趋近散粒噪声极限 $\\text{SNR} \\to \\sqrt{N_s}$；而最大不饱和信号 $N_{\\text{FWC}}$ 与噪底 $\\sigma_{\\text{read}}$ 之比即定义了动态范围 $\\text{DR} = 20\\log_{10}(N_{\\text{FWC}} / \\sigma_{\\text{read}})$。"
     ],
-    "example": "某 $300\\ \\text{K}$ 下的背照式（BSI）4T-APS CMOS 像素尺寸为 $2\\ \\mu\\text{m}\\times 2\\ \\mu\\text{m}$（$A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$，微透镜+BSI 有效 $\\text{FF} \\approx 1.0$），在 $\\lambda = 550\\ \\text{nm}$ 处 $\\text{QE} = 0.80$，浮置扩散电容 $C_{\\text{FD}} = 2.0\\ \\text{fF}$，满阱容量 $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$，暗电流 $I_{\\text{dark}} = 1.6\\ \\text{aA}$（对应 $10\\ \\text{e}^-/\\text{s}$），经 CDS 后读出噪声 $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$。设入射光子通量 $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$，曝光时间 $t_{\\text{int}} = 10\\ \\text{ms}$。计算信号电子数、转换增益、FD 电压摆幅、信噪比以及 CDS 带来的动态范围提升：（1）信号电子数 $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$，暗电子数 $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$（可忽略）；（2）转换增益 $\\text{CG} = \\frac{1.602\\times 10^{-19}}{2.0\\times 10^{-15}} \\approx 80.1\\ \\mu\\text{V/e}^-$，信号电压 $\\Delta V_{\\text{FD}} = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$；（3）总噪声 $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$（处于光子散粒噪声极限），信噪比 $\\text{SNR} = 3200 / 56.6 \\approx 56.5$（$35.0\\ \\text{dB}$）；（4）启用 CDS 时的动态范围 $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$；若没有 CDS，仅复位 $kTC$ 噪声就达 $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21}\\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$，动态范围将跌至 $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$，可见 CDS 提升了约 $19\\ \\text{dB}$。",
+    "example": "某 $300\\ \\text{K}$ 下的背照式（BSI）4T-APS CMOS 像素尺寸为 $2\\ \\mu\\text{m}\\times 2\\ \\mu\\text{m}$（$A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$，微透镜+BSI 有效 $\\text{FF} \\approx 1.0$），在 $\\lambda = 550\\ \\text{nm}$ 处 $\\text{QE} = 0.80$，浮置扩散电容 $C_{\\text{FD}} = 2.0\\ \\text{fF}$，满阱容量 $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$，暗电流 $I_{\\text{dark}} = 1.6\\ \\text{aA}$（对应 $10\\ \\text{e}^-/\\text{s}$），经 CDS 后读出噪声 $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$。设入射光子通量 $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$，曝光时间 $t_{\\text{int}} = 10\\ \\text{ms}$。计算信号电子数、转换增益、FD 电压摆幅、信噪比以及 CDS 带来的动态范围提升：（1）信号电子数 $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$，暗电子数 $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$（可忽略）；（2）转换增益 $\\text{CG} = \\frac{1.602\\times 10^{-19}}{2.0\\times 10^{-15}} \\approx 80.1\\ \\mu\\text{V/e}^-$，信号电压 $|\\Delta V_{\\text{FD}}| = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$；（3）总噪声 $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$（处于光子散粒噪声极限），信噪比 $\\text{SNR} = 3200 / 56.6 \\approx 56.5$（$35.0\\ \\text{dB}$）；（4）启用 CDS 时的动态范围 $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$；若没有 CDS，仅复位 $kTC$ 噪声就达 $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21}\\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$，动态范围将跌至 $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$，可见 CDS 提升了约 $19\\ \\text{dB}$。",
     "numbers": "现代手机与相机 BSI CMOS 像素：间距 $0.56\\text{–}6\\ \\mu\\text{m}$，峰值 $\\text{QE} \\sim 70\\%\\text{–}90\\%$，转换增益 $50\\text{–}200\\ \\mu\\text{V/e}^-$，满阱容量 $3{,}000\\text{–}80{,}000\\ \\text{e}^-$，读出噪声 $0.5\\text{–}3\\ \\text{e}^-\\ \\text{rms}$，单帧动态范围 $65\\text{–}85\\ \\text{dB}$；科学级埋沟道 CCD：$\\text{CTE} > 0.999995$，液氮/帕尔贴制冷后暗电流可低至 $< 0.001\\ \\text{e}^-\\cdot\\text{pixel}^{-1}\\cdot\\text{s}^{-1}$。",
     "history": "1969 年，贝尔实验室的 Willard Boyle 和 George Smith 发明了电荷耦合器件（CCD），最初构想是移位寄存器存储器，但很快展现出卓越的光学成像能力，彻底革新了天文观测与数字摄影（二人获 2009 年诺贝尔物理学奖）。1993 年，NASA 喷气推进实验室的 Eric Fossum 团队结合日本 NEC 寺西信一等人（1982 年）发明的钉扎光电二极管，提出了内置电荷转移与相关双采样的 CMOS 有源像素传感器（APS）；依托先进 CMOS 逻辑工艺、片上 ADC 与背照式（BSI）堆栈技术，CMOS 传感器在速度、功耗和成本上全面超越 CCD，成为当今绝对主流。",
     "applications": "CMOS 图像传感器广泛应用于智能手机摄像头、无反/电影摄影机、车载自动驾驶视觉、工业机器视觉及医疗内窥镜；高端科学级 CCD 与 sCMOS 仍广泛服务于天文望远镜、荧光显微与 X 射线探测。",
@@ -581,7 +581,7 @@
      {
       "name": "Integrated Photoelectron Signal",
       "tex": "N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}",
-      "meaning": "Mean number of signal electrons accumulated per pixel during exposure; valid in the linear regime below saturation ($N_s + N_{\\text{dark}} < N_{\\text{FWC}}$) under constant monochromatic illumination.",
+      "meaning": "Mean number of signal electrons accumulated per pixel during exposure; valid in the linear regime below saturation ($N_s + N_{\\text{dark}} < N_{\\text{FWC}}$) under constant monochromatic illumination. With measured external pixel QE referenced to light incident on the full pixel area, set $\\text{FF}=1$ in this expression.",
       "vars": [
        [
         "N_s",
@@ -590,7 +590,7 @@
        ],
        [
         "\\text{QE}(\\lambda)",
-        "External quantum efficiency at wavelength $\\lambda$",
+        "Conversion efficiency at wavelength $\\lambda$ for photons incident on the effective collection area",
         "1"
        ],
        [
@@ -617,12 +617,12 @@
      },
      {
       "name": "Floating-Diffusion Conversion Gain",
-      "tex": "\\Delta V_{\\text{FD}} = \\frac{q N_s}{C_{\\text{FD}}} = \\text{CG}\\cdot N_s, \\quad \\text{CG} = \\frac{q}{C_{\\text{FD}}}",
-      "meaning": "Voltage swing generated at the sense node when a charge packet $q N_s$ is transferred onto $C_{\\text{FD}}$; assumes complete charge transfer (as in a PPD) and linear sense-node capacitance.",
+      "tex": "\\Delta V_{\\text{FD}}=-\\frac{qN_s}{C_{\\text{FD}}},\\qquad |\\Delta V_{\\text{FD}}|=\\text{CG}\\cdot N_s,\\quad \\text{CG}=\\frac{q}{C_{\\text{FD}}}",
+      "meaning": "Transferring electrons onto the floating diffusion lowers its voltage. Conversion gain is given as a magnitude, with complete charge transfer and a linear sense-node capacitance.",
       "vars": [
        [
         "\\Delta V_{\\text{FD}}",
-        "Signal voltage swing at the floating diffusion",
+        "Floating-diffusion voltage after charge transfer minus its voltage before transfer",
         "\\text{V}"
        ],
        [
@@ -700,11 +700,11 @@
     "derivation": [
      "Under monochromatic photon flux $\\Phi_{\\text{ph}}$, a pixel of area $A_{\\text{pix}}$ and effective fill factor $\\text{FF}$ intercepts $\\Phi_{\\text{ph}} A_{\\text{pix}} \\text{FF}\\, t_{\\text{int}}$ photons during exposure $t_{\\text{int}}$; multiplying by quantum efficiency $\\text{QE}(\\lambda)$ gives the mean signal $N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}$.",
      "Concurrently, thermal SRH generation in the depleted silicon adds $N_{\\text{dark}} = I_{\\text{dark}} t_{\\text{int}} / q$ dark electrons. Because photon arrivals and thermal generation follow independent Poisson statistics, their variances equal their means: $\\sigma_{\\text{shot}}^2 = N_s$ and $\\sigma_{\\text{dark}}^2 = N_{\\text{dark}}$.",
-     "Transferring $Q_s = q N_s$ onto the floating-diffusion capacitance $C_{\\text{FD}}$ creates a voltage $\\Delta V_{\\text{FD}} = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$. A smaller $C_{\\text{FD}}$ boosts conversion gain $\\text{CG}$, reducing the input-referred readout noise $\\sigma_{\\text{read}} = v_n / \\text{CG}$ contributed by downstream amplifier and ADC voltage noise $v_n$.",
+     "Transferring $Q_s = q N_s$ onto the floating-diffusion capacitance $C_{\\text{FD}}$ creates a voltage $|\\Delta V_{\\text{FD}}| = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$. A smaller $C_{\\text{FD}}$ boosts conversion gain $\\text{CG}$, reducing the input-referred readout noise $\\sigma_{\\text{read}} = v_n / \\text{CG}$ contributed by downstream amplifier and ADC voltage noise $v_n$.",
      "Resetting $C_{\\text{FD}}$ through the reset MOSFET freezes a thermal $kTC$ voltage fluctuation $\\sigma_{V,\\text{rst}} = \\sqrt{k_B T / C_{\\text{FD}}}$ (equivalent to $\\sigma_{e,\\text{rst}} = \\sqrt{k_B T C_{\\text{FD}}}/q$ electrons). In a 4T-APS with an isolated pinned photodiode, Correlated Double Sampling (CDS) samples $V_{\\text{rst}}$ immediately after reset and subtracts it from $V_{\\text{sig}}$ after transfer; the identical frozen $kTC$ offset cancels out.",
      "Adding the remaining uncorrelated noise variances in quadrature yields $\\sigma_{\\text{tot}} = \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$ and $\\text{SNR} = N_s / \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$. At high signal ($N_s \\gg N_{\\text{dark}} + \\sigma_{\\text{read}}^2$), $\\text{SNR} \\to \\sqrt{N_s}$ (the shot-noise limit), while the ratio of saturation capacity $N_{\\text{FWC}}$ to the noise floor $\\sigma_{\\text{read}}$ defines $\\text{DR} = 20\\log_{10}(N_{\\text{FWC}} / \\sigma_{\\text{read}})$."
     ],
-    "example": "Consider a $300\\ \\text{K}$ back-side illuminated (BSI) 4T-APS CMOS pixel with $2\\ \\mu\\text{m} \\times 2\\ \\mu\\text{m}$ pitch ($A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$, effective $\\text{FF} \\approx 1.0$), $\\text{QE} = 0.80$ at $\\lambda = 550\\ \\text{nm}$, $C_{\\text{FD}} = 2.0\\ \\text{fF}$, $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$, dark current $I_{\\text{dark}} = 1.6\\ \\text{aA}$ ($10\\ \\text{e}^-/\\text{s}$), and post-CDS read noise $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$. Under $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$ for $t_{\\text{int}} = 10\\ \\text{ms}$: (1) Signal electrons $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$, while $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$ (negligible). (2) Conversion gain $\\text{CG} = (1.602\\times 10^{-19}) / (2.0\\times 10^{-15}) \\approx 80.1\\ \\mu\\text{V/e}^-$, producing $\\Delta V_{\\text{FD}} = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$. (3) Total noise $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$ (photon shot-noise limited), giving $\\text{SNR} = 3200 / 56.6 \\approx 56.5$ ($35.0\\ \\text{dB}$). (4) With CDS, $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$; without CDS, $kTC$ reset noise alone is $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21} \\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$, slashing DR to $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$—a $\\sim 19\\ \\text{dB}$ gain from CDS.",
+    "example": "Consider a $300\\ \\text{K}$ back-side illuminated (BSI) 4T-APS CMOS pixel with $2\\ \\mu\\text{m} \\times 2\\ \\mu\\text{m}$ pitch ($A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$, effective $\\text{FF} \\approx 1.0$), $\\text{QE} = 0.80$ at $\\lambda = 550\\ \\text{nm}$, $C_{\\text{FD}} = 2.0\\ \\text{fF}$, $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$, dark current $I_{\\text{dark}} = 1.6\\ \\text{aA}$ ($10\\ \\text{e}^-/\\text{s}$), and post-CDS read noise $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$. Under $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$ for $t_{\\text{int}} = 10\\ \\text{ms}$: (1) Signal electrons $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$, while $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$ (negligible). (2) Conversion gain $\\text{CG} = (1.602\\times 10^{-19}) / (2.0\\times 10^{-15}) \\approx 80.1\\ \\mu\\text{V/e}^-$, producing $|\\Delta V_{\\text{FD}}| = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$. (3) Total noise $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$ (photon shot-noise limited), giving $\\text{SNR} = 3200 / 56.6 \\approx 56.5$ ($35.0\\ \\text{dB}$). (4) With CDS, $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$; without CDS, $kTC$ reset noise alone is $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21} \\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$, slashing DR to $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$—a $\\sim 19\\ \\text{dB}$ gain from CDS.",
     "numbers": "Modern BSI CMOS pixels: pitch $0.56\\text{–}6\\ \\mu\\text{m}$, peak $\\text{QE} \\sim 70\\%\\text{–}90\\%$, conversion gain $50\\text{–}200\\ \\mu\\text{V/e}^-$, full-well capacity $3{,}000\\text{–}80{,}000\\ \\text{e}^-$, read noise $0.5\\text{–}3\\ \\text{e}^-\\ \\text{rms}$, single-frame DR $65\\text{–}85\\ \\text{dB}$; scientific buried-channel CCDs: $\\text{CTE} > 0.999995$ and cooled dark current $< 0.001\\ \\text{e}^-\\cdot\\text{pixel}^{-1}\\cdot\\text{s}^{-1}$.",
     "history": "In 1969, Willard Boyle and George Smith at Bell Labs invented the Charge-Coupled Device (CCD)—conceived as a shift-register memory before transforming astronomy and digital imaging (2009 Nobel Prize in Physics). In 1993, Eric Fossum's team at NASA JPL combined intra-pixel charge transfer and Correlated Double Sampling with the pinned photodiode (invented by Nobukazu Teranishi et al. at NEC in 1982) to create the modern CMOS Active Pixel Sensor (APS), which leveraged standard CMOS scaling, on-chip ADCs, and back-side illumination (BSI) to surpass CCDs in speed, power, and cost.",
     "applications": "CMOS image sensors dominate smartphones, mirrorless and cinema cameras, automotive ADAS vision, industrial machine vision, and medical endoscopes, while cooled scientific CCDs and sCMOS sensors serve astronomy, fluorescence microscopy, and X-ray imaging.",

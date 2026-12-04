@@ -579,16 +579,44 @@
       eta: Pmax / positive(options.Pin, 0.1) };
   }
 
-  // Bulk 300 K near-edge absorption, cm^-1. Direct allowed alpha~sqrt(hnu−Eg);
-  // indirect alpha~(hnu−Eg±Ephonon)^2 weighted by phonon occupation (Sze & Ng ch. 13).
-  // Amplitudes are representative; excludes tails, excitons, multiple valleys and transitions.
+  // Green, Sol. Energy Mater. Sol. Cells 92 (2008), Table 1.
+  // DOI 10.1016/j.solmat.2008.06.009. Intrinsic Si at 300 K, alpha in cm^-1,
+  // sampled every 10 nm from 250 to 1450 nm (vacuum wavelength).
+  const siAlpha300K = [
+    1.84e+6, 1.97e+6, 2.18e+6, 2.37e+6, 2.29e+6, 1.77e+6, 1.46e+6, 1.3e+6, 1.18e+6, 1.1e+6,
+    1.06e+6, 1.04e+6, 7.37e+5, 3.13e+5, 1.43e+5, 93000, 69500, 52700, 40200, 30700,
+    24100, 19500, 16600, 14400, 12600, 11100, 9700, 8800, 7850, 7050,
+    6390, 5780, 5320, 4880, 4490, 4175, 3800, 3520, 3280, 3030,
+    2790, 2570, 2390, 2200, 2040, 1890, 1780, 1680, 1540, 1420,
+    1310, 1190, 1100, 1030, 928, 850, 775, 707, 647, 590,
+    534, 479, 431, 383, 343, 303, 271, 240, 209, 183,
+    156, 134, 113, 96, 79, 64, 51.1, 39.9, 30.2, 22.6,
+    16.3, 11.1, 8, 6.2, 4.7, 3.5, 2.7, 2, 1.5, 1,
+    0.68, 0.42, 0.22, 0.065, 0.036, 0.022, 0.013, 0.0082, 0.0047, 0.0024,
+    0.001, 3.6e-4, 2e-4, 1.2e-4, 7.1e-5, 4.5e-5, 2.7e-5, 1.6e-5, 8e-6, 3.5e-6,
+    1.7e-6, 9.5e-7, 6e-7, 3.8e-7, 2.3e-7, 1.4e-7, 8.5e-8, 5e-8, 2.5e-8, 1.8e-8,
+    1.2e-8,
+  ];
+  function alphaSilicon(lambda) {
+    const position = Math.max(0, (lambda - 250) / 10);
+    const index = Math.min(Math.floor(position), siAlpha300K.length - 2);
+    const low = siAlpha300K[index], high = siAlpha300K[index + 1];
+    // Interpolate in log(alpha). Below the table hold its first value; above
+    // its last point continue the vanishing tail using the last interval slope.
+    return low * (high / low) ** (position - index);
+  }
+
+  // Bulk 300 K absorption in cm^-1. Other materials use representative near-edge
+  // models with direct or phonon-assisted thresholds (Sze & Ng ch. 13).
   function alphaOptical(id, lambda_nm) {
-    const m = bulk(id), photon = C.hc / val(lambda_nm, 850, 1, 1e7), excess = photon - Eg(m);
+    const m = bulk(id), lambda = val(lambda_nm, 850, 1, 1e7);
+    if (m.id === 'si') return alphaSilicon(lambda);
+    const photon = C.hc / lambda, excess = photon - Eg(m);
     if (m.direct) {
       const coefficient = { gaas: 2.8e4, gan: 1e5, inp: 3.8e4 }[m.id];
       return Math.min(2e6, coefficient * Math.sqrt(Math.max(0, excess)));
     }
-    const phonon = m.id === 'ge' ? 0.030 : m.id === 'si' ? 0.0578 : 0.10;
+    const phonon = m.id === 'ge' ? 0.030 : 0.10;
     const occupation = 1 / expm1(phonon / (k * 300));
     const indirect = 3.5e3 * (occupation * Math.max(0, excess + phonon) ** 2 +
       (occupation + 1) * Math.max(0, excess - phonon) ** 2);
