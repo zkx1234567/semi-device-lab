@@ -65,7 +65,14 @@
       if (o.bg) { const m = ctx.measureText(s), pw = m.width + 6, ph = (o.size || 12) + 4;
         const x0 = o.align === 'center' ? x - pw / 2 : o.align === 'right' ? x - pw + 3 : x - 3;
         ctx.fillStyle = o.bg; ctx.fillRect(x0, y - ph / 2, pw, ph); ctx.fillStyle = o.color || COL.text; }
-      ctx.fillText(s, x, y);
+      if (o.maxW && ctx.measureText(s).width > o.maxW) {   // wrap (words, or single CJK characters)
+        const tok = String(s).match(/[⺀-鿿＀-￯]|[^\s⺀-鿿＀-￯]+\s*|\s+/g) || [];
+        const lines = []; let cur = '';
+        tok.forEach((t) => { if (cur && ctx.measureText(cur + t).width > o.maxW) { lines.push(cur.trimEnd()); cur = t.trimStart(); } else cur += t; });
+        if (cur) lines.push(cur);
+        const lh = (o.size || 12) * 1.3; lines.forEach((ln, i) => ctx.fillText(ln, x, y + i * lh)); return lines.length;
+      }
+      ctx.fillText(s, x, y); return 1;
     };
     g.line = (x1, y1, x2, y2, c, lw, dash) => {
       ctx.strokeStyle = c || COL.axis; ctx.lineWidth = lw || 1; ctx.setLineDash(dash || []);

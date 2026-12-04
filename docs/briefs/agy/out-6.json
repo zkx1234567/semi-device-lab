@@ -1,0 +1,1652 @@
+{
+ "topic": {
+  "bjt_basic": {
+   "zh": {
+    "summary": "双极结型晶体管（BJT）通过正向偏置的发射结向极薄基区注入少数载流子，再由反向偏置的集电结收集，从而用微小的基区控制电流调控大得多的集电极电流。",
+    "analogy": "可以把 NPN 晶体管想象成一座高水位水库（发射区）通过极薄的水坝（基区）流向深谷（集电区）：把坝顶稍微压低一点（增大 $V_{BE}$），大量水流便跨过薄坝倾泻入谷（$I_C$），只有极少水在坝顶渗漏或蒸发（$I_B$）。但这个类比在物理机制上有两处失效：其一，电子穿过中性基区靠的不是重力或水压，而是纯热运动驱动的浓度梯度扩散；其二，集电极电流本质上受发射结电压 $V_{BE}$ 指数控制，而非把基极电流 $I_B$“机械放大”出来，$I_B$ 只是维持该 $V_{BE}$ 所需的副产物。",
+    "principle": [
+     "以最常见的硅 NPN 型 BJT 为例，它由重掺杂的 $N^+$ 发射区、极薄且中等掺杂的 $P$ 型基区以及轻掺杂的 $N^-$ 集电区背靠背构成。在正向放大（有源）工作状态下，发射结（EB 结）正偏（$V_{BE}>0$），集电结（CB 结）反偏（$V_{BC}<0$）。BJT 之所以称为“双极”，是因为导电过程同时涉及电子与空穴两种载流子：正向偏置使发射区电子大量注入基区，同时基区空穴也会反向注入发射区。",
+     "在耗尽近似、玻尔兹曼统计、小注入（$n_B \\ll N_B$）与一维稳态均匀掺杂假设下，EB 结正偏使基区发射结边界处的电子浓度升至 $n_p(0)=n_{p0}\\exp(V_{BE}/V_T)$，而反偏的 CB 结耗尽区强电场将到达边界的电子迅速抽走，使 $n_p(W_B)\\approx 0$。由于中性基区宽度 $W_B$ 远小于基区电子扩散长度 $L_{nB}$（$W_B \\ll L_{nB}$），电子在基区几乎来不及复合，浓度呈近似线性下降，形成陡峭的扩散电流 $I_C \\propto n_p(0)/W_B$。在交互动画中向右拖动 $V_{BE}$ 滑块，会看到 EB 结势垒降低、基区少子浓度三角分布陡然拔高，$I_C$ 呈指数飙升；减小 $W_B$ 滑块，三角形斜率变陡，不仅 $I_C$ 增大，基区复合也同步减少。",
+     "要获得高共发射极电流增益 $\\beta_F=I_C/I_B$，必须同时抑制两项基极电流来源：一是基区向发射区反向注入的空穴电流 $I_{pE}$，为此工程上采用非对称重掺杂（$N_E \\gg N_B$）以提高发射极注入效率 $\\gamma$（提高动画中的 $N_E/N_B$ 比值可见空穴逆流箭束显著变细）；二是电子在基区扩散过程中的复合电流 $I_{rB}$，为此将基区做得很薄（$W_B \\ll L_{nB}$）以提高基区输运系数 $\\alpha_T$。注意实际工艺中过高的 $N_E$（$>10^{19}\\,\\text{cm}^{-3}$）会引发禁带变窄效应（BGN），使 $n_{ie}^2$ 增大，反而限制了 $\\gamma$ 的无限提升。",
+     "温度对 BJT 影响极为显著：当在动画中升高温度 $T$ 时，硅的本征载流子浓度 $n_i$（300 K 时教科书常用 $1\\times 10^{10}\\,\\text{cm}^{-3}$，现代精确值约 $9.65\\times 10^{9}\\,\\text{cm}^{-3}$）随 $\\exp(-E_g/2k_BT)$ 剧增，导致固定 $V_{BE}$ 下的 $I_C$ 急剧增大（每升高约 10 K 翻倍），而在恒定 $I_C$ 下 $V_{BE}$ 具有约 $-2\\,\\text{mV/K}$ 的负温度系数。"
+    ],
+    "equations": [
+     {
+      "name": "理想集电极扩散电流",
+      "tex": "I_C = \\frac{q A D_{nB} n_i^2}{N_B W_B}\\exp\\!\\left(\\frac{V_{BE}}{V_T}\\right)",
+      "meaning": "给出正向放大区（$V_{BE}\\gg V_T$）由基区少子扩散决定的集电极电流；成立条件为一维稳态、均匀基区、小注入、玻尔兹曼统计及可忽略基区复合（$W_B\\ll L_{nB}$）。",
+      "vars": [
+       [
+        "I_C",
+        "集电极电流",
+        "A"
+       ],
+       [
+        "q",
+        "基本电荷（$1.602\\times 10^{-19}$）",
+        "C"
+       ],
+       [
+        "A",
+        "有效发射结面积",
+        "\\text{cm}^2"
+       ],
+       [
+        "D_{nB}",
+        "基区电子扩散系数",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "n_i",
+        "本征载流子浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_B",
+        "基区受主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "W_B",
+        "中性基区宽度",
+        "cm"
+       ],
+       [
+        "V_{BE}",
+        "基极-发射极正向电压",
+        "V"
+       ],
+       [
+        "V_T",
+        "热电压 $k_B T/q$（300 K 约 25.85 mV）",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "发射极注入效率",
+      "tex": "\\gamma = \\frac{I_{nE}}{I_{nE}+I_{pE}} \\approx \\frac{1}{1 + \\frac{D_{pE} N_B W_B}{D_{nB} N_E L_{pE}}}",
+      "meaning": "衡量发射结注入电流中“有用”电子所占比例；适用于长发射区（$W_E\\gg L_{pE}$）、短基区（$W_B\\ll L_{nB}$）、忽略禁带变窄与耗尽区复合的情形。",
+      "vars": [
+       [
+        "\\gamma",
+        "发射极注入效率",
+        "1"
+       ],
+       [
+        "I_{nE}",
+        "发射区注入基区的电子电流",
+        "A"
+       ],
+       [
+        "I_{pE}",
+        "基区注入发射区的空穴电流",
+        "A"
+       ],
+       [
+        "D_{pE}",
+        "发射区空穴扩散系数",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "N_E",
+        "发射区施主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "L_{pE}",
+        "发射区空穴扩散长度",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "基区输运系数",
+      "tex": "\\alpha_T = \\frac{I_{nC}}{I_{nE}} = \\frac{1}{\\cosh(W_B/L_{nB})} \\approx 1 - \\frac{W_B^2}{2 L_{nB}^2}",
+      "meaning": "表征注入基区的电子成功穿过基区到达集电结的比例；近似式在 $W_B\\ll L_{nB}$ 时高度准确。",
+      "vars": [
+       [
+        "\\alpha_T",
+        "基区输运系数",
+        "1"
+       ],
+       [
+        "I_{nC}",
+        "到达集电结的电子电流",
+        "A"
+       ],
+       [
+        "L_{nB}",
+        "基区电子扩散长度",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "共基极与共发射极电流增益",
+      "tex": "\\alpha_F = \\gamma \\alpha_T, \\quad \\beta_F = \\frac{I_C}{I_B} = \\frac{\\alpha_F}{1 - \\alpha_F}",
+      "meaning": "建立直流共基极增益 $\\alpha_F$ 与共发射极增益 $\\beta_F$ 的换算关系（忽略耗尽区复合与反向漏电流）；$\\alpha_F$ 越接近 1，$\\beta_F$ 对其微小变化越敏感。",
+      "vars": [
+       [
+        "\\alpha_F",
+        "正向共基极直流电流增益",
+        "1"
+       ],
+       [
+        "\\beta_F",
+        "正向共发射极直流电流增益",
+        "1"
+       ],
+       [
+        "I_B",
+        "基极电流",
+        "A"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在中性 $P$ 型基区（$0 \\le x \\le W_B$）内，小注入且无内建电场条件下，稳态少数载流子（电子）连续性方程化简为扩散方程：$D_{nB}\\frac{d^2\\Delta n_p}{dx^2} - \\frac{\\Delta n_p}{\\tau_{nB}} = 0$，其中 $L_{nB}=\\sqrt{D_{nB}\\tau_{nB}}$。",
+     "由玻尔兹曼边界条件，正偏发射结处过剩电子浓度 $\\Delta n_p(0) = n_{p0}(e^{V_{BE}/V_T}-1)$，反偏集电结处 $\\Delta n_p(W_B) = -n_{p0} \\approx 0$（相对于 $\\Delta n_p(0)$ 可忽略）。",
+     "求解双曲函数解得 $\\Delta n_p(x) = \\Delta n_p(0)\\frac{\\sinh[(W_B-x)/L_{nB}]}{\\sinh(W_B/L_{nB})}$。",
+     "利用扩散电流公式 $I_n(x) = -q A D_{nB}\\frac{d\\Delta n_p}{dx}$，分别在 $x=0$ 与 $x=W_B$ 取值，得到基区输运系数 $\\alpha_T = \\frac{I_n(W_B)}{I_n(0)} = \\frac{1}{\\cosh(W_B/L_{nB})} \\approx 1 - \\frac{W_B^2}{2L_{nB}^2}$。",
+     "在短基区近似 $W_B \\ll L_{nB}$ 下，$\\sinh(W_B/L_{nB}) \\approx W_B/L_{nB}$，基区电子分布退化为直线，集电极电流化为 $I_C \\approx \\frac{q A D_{nB} n_{p0}}{W_B} e^{V_{BE}/V_T}$，代入平衡少子浓度 $n_{p0}=n_i^2/N_B$ 即得理想 $I_C$ 公式。",
+     "同样写出长发射区空穴扩散电流 $I_{pE} = \\frac{q A D_{pE} n_i^2}{N_E L_{pE}} e^{V_{BE}/V_T}$，求比值 $I_{pE}/I_{nE} = \\frac{D_{pE}N_B W_B}{D_{nB}N_E L_{pE}}$，进而得到 $\\gamma$、$\\alpha_F=\\gamma\\alpha_T$ 以及 $\\beta_F=\\alpha_F/(1-\\alpha_F)$。"
+    ],
+    "example": "已知 300 K 硅 NPN BJT 参数（取 $n_i=1.0\\times 10^{10}\\,\\text{cm}^{-3}$，$V_T=25.85\\,\\text{mV}$，忽略禁带变窄）：$N_E=1.0\\times 10^{18}\\,\\text{cm}^{-3}$，$N_B=2.0\\times 10^{16}\\,\\text{cm}^{-3}$，$W_B=0.50\\,\\mu\\text{m}=5.0\\times 10^{-5}\\,\\text{cm}$，$L_{pE}=0.50\\,\\mu\\text{m}$，$L_{nB}=15\\,\\mu\\text{m}$，$D_{nB}=20\\,\\text{cm}^2/\\text{s}$，$D_{pE}=5.0\\,\\text{cm}^2/\\text{s}$，面积 $A=1.0\\times 10^{-4}\\,\\text{cm}^2$，偏置 $V_{BE}=0.65\\,\\text{V}$。计算：（1）注入效率缺陷 $\\frac{D_{pE}N_B W_B}{D_{nB}N_E L_{pE}} = \\frac{5.0\\times 2.0\\times 10^{16}\\times 0.50}{20\\times 1.0\\times 10^{18}\\times 0.50} = 0.0050$，故 $\\gamma = 1/1.005 = 0.9950$；（2）基区输运系数 $\\alpha_T \\approx 1 - \\frac{0.50^2}{2\\times 15^2} = 0.9994$；（3）$\\alpha_F = 0.9950\\times 0.9994 = 0.9945$，$\\beta_F = \\frac{0.9945}{1-0.9945} \\approx 180$；（4）饱和电流 $I_S = \\frac{1.602\\times 10^{-19}\\times 10^{-4}\\times 20\\times 10^{20}}{2.0\\times 10^{16}\\times 5.0\\times 10^{-5}} = 3.20\\times 10^{-14}\\,\\text{A}$，于是 $I_C = 3.20\\times 10^{-14}\\times\\exp(0.65/0.02585) = 3.20\\times 10^{-14}\\times 8.325\\times 10^{10} = 2.67\\,\\text{mA}$（若采用现代 $n_i=9.65\\times 10^9\\,\\text{cm}^{-3}$，则 $I_C\\approx 2.48\\,\\text{mA}$），基极电流 $I_B = I_C/\\beta_F \\approx 14.8\\,\\mu\\text{A}$。",
+    "numbers": "典型硅 BJT 参数（300 K）：$N_E \\sim 10^{19}\\text{–}10^{20}\\,\\text{cm}^{-3}$，$N_B \\sim 10^{16}\\text{–}10^{18}\\,\\text{cm}^{-3}$，$N_C \\sim 10^{15}\\text{–}10^{16}\\,\\text{cm}^{-3}$；中性基区宽度 $W_B \\sim 0.05\\text{–}1\\,\\mu\\text{m}$（高频 SiGe HBT 可薄至 $10\\text{–}30\\,\\text{nm}$）；$\\beta_F \\sim 50\\text{–}300$，导通 $V_{BE} \\approx 0.6\\text{–}0.75\\,\\text{V}$。",
+    "history": "1947 年底，贝尔实验室的约翰·巴丁（John Bardeen）与沃尔特·布拉顿（Walter Brattain）发明了点接触晶体管；1948 年初，威廉·肖克利（William Shockley）提出基于 PN 结少子注入与扩散理论的双极结型晶体管（BJT），并于 1949 年发表奠基论文。1950—1951 年贝尔实验室成功制备出生长结晶体管，三人因发明晶体管共同荣获 1956 年诺贝尔物理学奖，彻底开启了固态电子时代。",
+    "applications": "广泛用于高精度模拟放大器、带隙基准电压源（Bandgap Reference）、低噪声音频/射频前端、功率开关及高速光通信中的 SiGe 异质结双极晶体管（HBT）电路。",
+    "misconceptions": [
+     "误区：“把两个分立 PN 二极管背靠背焊在一起就能当 BJT 用。” 纠正：分立二极管之间的金属导线使两侧载流子彻底复合，失去少子跨基区耦合；BJT 的核心在于共用同一单晶极薄基区（$W_B \\ll L_{nB}$），使发射结注入的少子能直接扩散到集电结。",
+     "误区：“BJT 是纯粹的电流控制器件，集电极电流是由基极电流物理放大的结果。” 纠正：虽然电路设计常写成 $I_C=\\beta_F I_B$，但在器件物理层面，是发射结电压 $V_{BE}$ 指数决定了注入电子流 $I_C$，而 $I_B$ 只是同时伴随的空穴逆流与少子复合；电压控制视角能自然解释跨导 $g_m=I_C/V_T$ 与热漂移。",
+     "误区：“发射区掺杂越高，注入效率 $\\gamma$ 就必然越接近 1。” 纠正：当 $N_E > 10^{19}\\,\\text{cm}^{-3}$ 时，高掺杂引发禁带变窄效应（BGN），使发射区有效本征浓度 $n_{ie}^2$ 剧增，导致基区向发射区的空穴逆流反而上升，从而限制了普通硅同质结 BJT 的 $\\beta_F$ 上限。"
+    ],
+    "quiz": [
+     {
+      "q": "在硅 NPN BJT 中，为了同时获得高发射极注入效率 $\\gamma$ 和高基区输运系数 $\\alpha_T$，下列哪项结构设计最合理？",
+      "options": [
+       "$N_E \\gg N_B$ 且 $W_B \\ll L_{nB}$",
+       "$N_B \\gg N_E$ 且 $W_B \\gg L_{nB}$",
+       "$N_E \\approx N_B \\approx N_C$ 且 $W_B \\approx L_{nB}$",
+       "$N_C \\gg N_E \\gg N_B$ 且 $W_B \\gg L_{nB}$"
+      ],
+      "answer": 0,
+      "explain": "$N_E \\gg N_B$ 可抑制基区向发射区反向注入空穴从而提高 $\\gamma$；$W_B \\ll L_{nB}$ 可大幅减少电子在基区的复合从而使 $\\alpha_T$ 趋近 1。"
+     },
+     {
+      "q": "若某 BJT 的正向共基极直流电流增益 $\\alpha_F = 0.992$，则其共发射极直流电流增益 $\\beta_F$ 约为多少？",
+      "options": [
+       "99",
+       "124",
+       "198",
+       "250"
+      ],
+      "answer": 1,
+      "explain": "由 $\\beta_F = \\alpha_F / (1 - \\alpha_F) = 0.992 / 0.008 = 124$。可见当 $\\alpha_F$ 接近 1 时，$\\alpha_F$ 的微小变化会引起 $\\beta_F$ 剧烈变化。"
+     },
+     {
+      "q": "在正向放大区，电子穿过无内建电场的均匀掺杂中性基区主要依靠哪种输运机制？",
+      "options": [
+       "集电结延伸过来的强电场漂移",
+       "浓度梯度驱动的扩散运动",
+       "热电子发射越过集电结势垒",
+       "基区多数载流子空穴的拖拽"
+      ],
+      "answer": 1,
+      "explain": "中性基区几乎没有电场，电子从发射结侧高浓度处向集电结侧近零浓度处靠扩散运动穿过基区，到达集电结耗尽区后才被强电场漂移扫入集电区。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A bipolar junction transistor (BJT) injects minority carriers across a forward-biased emitter–base junction into an ultrathin base and collects them at a reverse-biased collector–base junction, allowing a tiny base current to regulate a much larger collector current.",
+    "analogy": "Picture an NPN transistor as a high reservoir (emitter) separated from a deep canyon (collector) by a razor-thin dam (base): lowering the dam crest slightly (raising $V_{BE}$) sends a torrent over the wall into the canyon ($I_C$), while only a tiny trickle leaks sideways ($I_B$). This picture breaks down in two essential ways: electrons do not cross the neutral base via gravity or pressure, but purely by thermal diffusion down a steep concentration gradient; furthermore, $I_C$ is fundamentally controlled exponentially by the junction voltage $V_{BE}$ rather than being mechanically \"multiplied\" from $I_B$, which is simply the unavoidable recombination and back-injection toll required to hold that $V_{BE}$.",
+    "principle": [
+     "A silicon NPN BJT consists of three alternating regions: a heavily doped $N^+$ emitter, an ultrathin moderately doped $P$ base, and a lightly doped $N^-$ collector. In the forward-active regime, the emitter–base (EB) junction is forward-biased ($V_{BE}>0$) while the collector–base (CB) junction is reverse-biased ($V_{BC}<0$). The device is \"bipolar\" because both carrier types participate: forward bias injects electrons from emitter into base while simultaneously injecting holes from base back into emitter.",
+     "Under the depletion approximation, Boltzmann statistics, low-level injection ($n_B \\ll N_B$), and 1D steady-state uniform doping, forward-biasing the EB junction elevates the minority electron concentration at the emitter edge of the base to $n_p(0)=n_{p0}\\exp(V_{BE}/V_T)$, whereas the reverse-biased CB depletion field sweeps arriving electrons away so that $n_p(W_B)\\approx 0$. Because the neutral base width $W_B$ is much shorter than the electron diffusion length $L_{nB}$ ($W_B \\ll L_{nB}$), negligible recombination occurs across the base; the electron profile forms a straight triangle whose slope drives a diffusion current $I_C \\propto n_p(0)/W_B$. In the interactive animation, dragging $V_{BE}$ upward lowers the EB barrier and steeply raises this triangular profile so $I_C$ surges exponentially, while shrinking $W_B$ sharpens the gradient and cuts base recombination simultaneously.",
+     "Achieving a high common-emitter current gain $\\beta_F=I_C/I_B$ requires minimizing both components of $I_B$: hole back-injection into the emitter ($I_{pE}$) is suppressed by heavy asymmetric doping ($N_E \\gg N_B$) to maximize emitter injection efficiency $\\gamma$ (increasing $N_E/N_B$ in the animation visibly thins the reverse hole stream), while base recombination ($I_{rB}$) is suppressed by keeping $W_B \\ll L_{nB}$ to push the base transport factor $\\alpha_T$ close to unity. Note that extreme emitter doping ($>10^{19}\\,\\text{cm}^{-3}$) triggers bandgap narrowing (BGN), raising the effective intrinsic concentration $n_{ie}^2$ and capping $\\gamma$ in real silicon homojunction BJTs.",
+     "Temperature strongly modulates BJT operation: raising the temperature slider $T$ drives up silicon's intrinsic concentration $n_i$ (textbook value $1\\times 10^{10}\\,\\text{cm}^{-3}$ at 300 K; modern value $9.65\\times 10^9\\,\\text{cm}^{-3}$) via $\\exp(-E_g/2k_BT)$, roughly doubling $I_C$ every $\\sim 10\\,\\text{K}$ at fixed $V_{BE}$, or lowering the $V_{BE}$ needed for constant $I_C$ at roughly $-2\\,\\text{mV/K}$."
+    ],
+    "equations": [
+     {
+      "name": "Ideal Collector Diffusion Current",
+      "tex": "I_C = \\frac{q A D_{nB} n_i^2}{N_B W_B}\\exp\\!\\left(\\frac{V_{BE}}{V_T}\\right)",
+      "meaning": "Collector diffusion current in forward-active mode ($V_{BE}\\gg V_T$), valid for 1D steady-state, uniform base doping, low-level injection, Boltzmann statistics, and short base ($W_B\\ll L_{nB}$).",
+      "vars": [
+       [
+        "I_C",
+        "Collector current",
+        "A"
+       ],
+       [
+        "q",
+        "Elementary charge ($1.602\\times 10^{-19}$)",
+        "C"
+       ],
+       [
+        "A",
+        "Effective emitter junction area",
+        "\\text{cm}^2"
+       ],
+       [
+        "D_{nB}",
+        "Electron diffusivity in the base",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "n_i",
+        "Intrinsic carrier concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_B",
+        "Base acceptor doping concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "W_B",
+        "Neutral base width",
+        "cm"
+       ],
+       [
+        "V_{BE}",
+        "Base–emitter forward bias",
+        "V"
+       ],
+       [
+        "V_T",
+        "Thermal voltage $k_BT/q$ ($\\approx 25.85\\,\\text{mV}$ at 300 K)",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Emitter Injection Efficiency",
+      "tex": "\\gamma = \\frac{I_{nE}}{I_{nE}+I_{pE}} \\approx \\frac{1}{1 + \\frac{D_{pE} N_B W_B}{D_{nB} N_E L_{pE}}}",
+      "meaning": "Fraction of emitter current carried by desired injected electrons; assumes a long emitter ($W_E\\gg L_{pE}$), short base ($W_B\\ll L_{nB}$), no bandgap narrowing, and negligible space-charge recombination.",
+      "vars": [
+       [
+        "\\gamma",
+        "Emitter injection efficiency",
+        "1"
+       ],
+       [
+        "I_{nE}",
+        "Electron current injected into base",
+        "A"
+       ],
+       [
+        "I_{pE}",
+        "Hole current back-injected into emitter",
+        "A"
+       ],
+       [
+        "D_{pE}",
+        "Hole diffusivity in the emitter",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "N_E",
+        "Emitter donor doping concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "L_{pE}",
+        "Hole diffusion length in the emitter",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "Base Transport Factor",
+      "tex": "\\alpha_T = \\frac{I_{nC}}{I_{nE}} = \\frac{1}{\\cosh(W_B/L_{nB})} \\approx 1 - \\frac{W_B^2}{2 L_{nB}^2}",
+      "meaning": "Fraction of injected electrons that traverse the neutral base without recombining; the quadratic approximation holds accurately when $W_B\\ll L_{nB}$.",
+      "vars": [
+       [
+        "\\alpha_T",
+        "Base transport factor",
+        "1"
+       ],
+       [
+        "I_{nC}",
+        "Electron current reaching the CB junction",
+        "A"
+       ],
+       [
+        "L_{nB}",
+        "Electron diffusion length in the base",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "Common-Base & Common-Emitter Gains",
+      "tex": "\\alpha_F = \\gamma \\alpha_T, \\quad \\beta_F = \\frac{I_C}{I_B} = \\frac{\\alpha_F}{1 - \\alpha_F}",
+      "meaning": "Relates DC common-base current gain $\\alpha_F$ to common-emitter gain $\\beta_F$ (neglecting depletion-region recombination and reverse leakage).",
+      "vars": [
+       [
+        "\\alpha_F",
+        "Forward common-base DC current gain",
+        "1"
+       ],
+       [
+        "\\beta_F",
+        "Forward common-emitter DC current gain",
+        "1"
+       ],
+       [
+        "I_B",
+        "Base current",
+        "A"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the quasi-neutral $P$-type base ($0 \\le x \\le W_B$) under low-level injection and zero electric field, the steady-state electron continuity equation reduces to $D_{nB}\\frac{d^2\\Delta n_p}{dx^2} - \\frac{\\Delta n_p}{\\tau_{nB}} = 0$, with $L_{nB}=\\sqrt{D_{nB}\\tau_{nB}}$.",
+     "Applying Boltzmann boundary conditions gives $\\Delta n_p(0) = n_{p0}(e^{V_{BE}/V_T}-1)$ at the forward-biased EB edge and $\\Delta n_p(W_B) = -n_{p0} \\approx 0$ at the reverse-biased CB edge.",
+     "Solving yields the hyperbolic profile $\\Delta n_p(x) = \\Delta n_p(0)\\frac{\\sinh[(W_B-x)/L_{nB}]}{\\sinh(W_B/L_{nB})}$.",
+     "Evaluating the electron diffusion current $I_n(x) = -q A D_{nB}\\frac{d\\Delta n_p}{dx}$ at $x=0$ and $x=W_B$ gives the base transport factor $\\alpha_T = I_n(W_B)/I_n(0) = 1/\\cosh(W_B/L_{nB}) \\approx 1 - W_B^2/(2L_{nB}^2)$.",
+     "In the short-base limit ($W_B \\ll L_{nB}$), $\\sinh(W_B/L_{nB}) \\approx W_B/L_{nB}$, the electron profile becomes linear, and substituting $n_{p0}=n_i^2/N_B$ produces $I_C \\approx \\frac{q A D_{nB} n_i^2}{N_B W_B}e^{V_{BE}/V_T}$.",
+     "Writing the analogous long-emitter hole diffusion current $I_{pE} = \\frac{q A D_{pE} n_i^2}{N_E L_{pE}}e^{V_{BE}/V_T}$ gives $I_{pE}/I_{nE} = \\frac{D_{pE}N_B W_B}{D_{nB}N_E L_{pE}}$, yielding $\\gamma$, $\\alpha_F=\\gamma\\alpha_T$, and $\\beta_F=\\alpha_F/(1-\\alpha_F)$."
+    ],
+    "example": "Consider a Si NPN BJT at 300 K ($n_i=1.0\\times 10^{10}\\,\\text{cm}^{-3}$, $V_T=25.85\\,\\text{mV}$, neglecting BGN) with $N_E=1.0\\times 10^{18}\\,\\text{cm}^{-3}$, $N_B=2.0\\times 10^{16}\\,\\text{cm}^{-3}$, $W_B=0.50\\,\\mu\\text{m}=5.0\\times 10^{-5}\\,\\text{cm}$, $L_{pE}=0.50\\,\\mu\\text{m}$, $L_{nB}=15\\,\\mu\\text{m}$, $D_{nB}=20\\,\\text{cm}^2/\\text{s}$, $D_{pE}=5.0\\,\\text{cm}^2/\\text{s}$, $A=1.0\\times 10^{-4}\\,\\text{cm}^2$, and $V_{BE}=0.65\\,\\text{V}$. (1) Injection defect: $\\frac{D_{pE}N_B W_B}{D_{nB}N_E L_{pE}} = \\frac{5.0\\times 2.0\\times 10^{16}\\times 0.50}{20\\times 1.0\\times 10^{18}\\times 0.50}=0.0050$, so $\\gamma = 1/1.005 = 0.9950$. (2) Base transport factor: $\\alpha_T \\approx 1 - 0.50^2/(2\\times 15^2) = 0.9994$. (3) Gain: $\\alpha_F = 0.9950\\times 0.9994 = 0.9945$ and $\\beta_F = 0.9945/(1-0.9945) \\approx 180$. (4) Saturation current $I_S = \\frac{1.602\\times 10^{-19}\\times 10^{-4}\\times 20\\times 10^{20}}{2.0\\times 10^{16}\\times 5.0\\times 10^{-5}} = 3.20\\times 10^{-14}\\,\\text{A}$, giving $I_C = 3.20\\times 10^{-14}\\times\\exp(0.65/0.02585) = 3.20\\times 10^{-14}\\times 8.325\\times 10^{10} = 2.67\\,\\text{mA}$ (or $2.48\\,\\text{mA}$ with the modern $n_i=9.65\\times 10^9\\,\\text{cm}^{-3}$) and $I_B = I_C/\\beta_F \\approx 14.8\\,\\mu\\text{A}$.",
+    "numbers": "Typical Si BJT (300 K): $N_E \\sim 10^{19}\\text{–}10^{20}\\,\\text{cm}^{-3}$, $N_B \\sim 10^{16}\\text{–}10^{18}\\,\\text{cm}^{-3}$, $N_C \\sim 10^{15}\\text{–}10^{16}\\,\\text{cm}^{-3}$; $W_B \\sim 0.05\\text{–}1\\,\\mu\\text{m}$ (down to $10\\text{–}30\\,\\text{nm}$ in RF SiGe HBTs); $\\beta_F \\sim 50\\text{–}300$, forward turn-on $V_{BE} \\approx 0.6\\text{–}0.75\\,\\text{V}$.",
+    "history": "Following John Bardeen and Walter Brattain's point-contact transistor at Bell Labs in December 1947, William Shockley formulated the minority-carrier junction transistor theory in early 1948 (published 1949), and Gordon Teal and Morgan Sparks fabricated the first grown-junction transistor in 1950–1951. The trio shared the 1956 Nobel Prize in Physics for launching solid-state electronics.",
+    "applications": "Widely used in precision analog amplifiers, bandgap voltage references, low-noise audio/RF front ends, power switching, and ultra-high-speed SiGe heterojunction bipolar transistors (HBTs) for optical and millimeter-wave communications.",
+    "misconceptions": [
+     "Misconception: \"Soldering two discrete PN diodes back-to-back makes a BJT.\" Correction: The metal interconnect between discrete diodes forces complete carrier recombination, destroying minority-carrier coupling; a BJT requires one continuous, ultrathin single-crystal base ($W_B \\ll L_{nB}$) so injected carriers diffuse directly to the collector.",
+     "Misconception: \"A BJT is purely current-controlled and physically multiplies $I_B$ into $I_C$.\" Correction: While $I_C=\\beta_F I_B$ is convenient for biasing, physically $V_{BE}$ exponentially sets electron injection ($I_C$), while $I_B$ is the accompanying back-injection and recombination loss; the voltage-controlled view directly yields $g_m=I_C/V_T$ and thermal behavior.",
+     "Misconception: \"Raising emitter doping $N_E$ arbitrarily always pushes $\\gamma$ closer to 1.\" Correction: Above $\\sim 10^{19}\\,\\text{cm}^{-3}$, heavy-doping bandgap narrowing (BGN) increases the effective $n_{ie}^2$ in the emitter, boosting hole back-injection and capping $\\beta_F$ in homojunction silicon BJTs."
+    ],
+    "quiz": [
+     {
+      "q": "In a silicon NPN BJT, which structural condition simultaneously maximizes emitter injection efficiency $\\gamma$ and base transport factor $\\alpha_T$?",
+      "options": [
+       "$N_E \\gg N_B$ and $W_B \\ll L_{nB}$",
+       "$N_B \\gg N_E$ and $W_B \\gg L_{nB}$",
+       "$N_E \\approx N_B \\approx N_C$ and $W_B \\approx L_{nB}$",
+       "$N_C \\gg N_E \\gg N_B$ and $W_B \\gg L_{nB}$"
+      ],
+      "answer": 0,
+      "explain": "$N_E \\gg N_B$ suppresses hole back-injection into the emitter (raising $\\gamma$), while $W_B \\ll L_{nB}$ minimizes electron recombination across the base (pushing $\\alpha_T$ toward 1)."
+     },
+     {
+      "q": "If a BJT has a forward common-base DC current gain $\\alpha_F = 0.992$, what is its common-emitter DC gain $\\beta_F$?",
+      "options": [
+       "99",
+       "124",
+       "198",
+       "250"
+      ],
+      "answer": 1,
+      "explain": "Using $\\beta_F = \\alpha_F / (1 - \\alpha_F) = 0.992 / 0.008 = 124$. When $\\alpha_F$ is near 1, small fractional shifts in $\\alpha_F$ produce large changes in $\\beta_F$."
+     },
+     {
+      "q": "In forward-active operation, what is the primary transport mechanism carrying injected electrons across a uniformly doped neutral base?",
+      "options": [
+       "Drift in a strong electric field extending from the collector",
+       "Diffusion driven by the minority-carrier concentration gradient",
+       "Thermionic emission over the collector–base barrier",
+       "Drag from majority-carrier holes flowing to the emitter"
+      ],
+      "answer": 1,
+      "explain": "A uniformly doped quasi-neutral base is nearly field-free, so electrons traverse it primarily by diffusion from the high concentration at the EB edge to nearly zero concentration at the CB edge, where the depletion field sweeps them into the collector."
+     }
+    ]
+   }
+  },
+  "bjt_modes": {
+   "zh": {
+    "summary": "根据发射结与集电结各自正偏或反偏的四种组合，BJT 工作在正向放大、饱和、截止与倒置放大四个区域，分别对应受控电流源、闭合开关、断开开关和反向低增益放大。",
+    "analogy": "可以把 BJT 想象成两端各装有一道闸门的运河（发射结闸门和集电结闸门）：只开上游闸门、下游形成瀑布就是“正向放大”（流量由上游开度线性控制）；两道闸门都打开、下游水位顶上来就是“饱和”（水流受外部河道阻力限制，槽里蓄满水）；两道闸门都关死就是“截止”；倒过来只开下游闸门就是“倒置放大”。类比失效之处在于：真实 BJT 在饱和时两结同时向基区注入过剩少子，关断时必须先抽走这些存储电荷（产生存储延迟时间），而普通水闸并不会因为逆向注水而卡死延迟。",
+    "principle": [
+     "BJT 内部有两个 PN 结——发射结（EB）与集电结（CB），每个结均可处于正向偏置或反向偏置，由此精确划出四个工作区，这直接决定了基区少数载流子浓度分布的几何形状。在交互动画的 $I_C\\text{–}V_{CE}$ 输出特性曲线上拖动偏置滑块，可以看到工作点（Q 点）沿着外部负载线在截止、放大与饱和三区之间滑动，同时基区少子浓度分布实时从零平线、三角形演变为高台梯形。",
+     "**正向放大区（Forward-Active，EB 正偏、CB 反偏）**：$V_{BE}>0$ 且 $V_{BC}<0$（即 $V_{CE}>V_{BE}$）。基区发射结侧少子浓度 $n_p(0)$ 高、集电结侧 $n_p(W_B)\\approx 0$，呈三角形分布，理想情况下 $I_C \\approx \\beta_F I_B$，几乎与 $V_{CE}$ 无关，构成受控电流源，是模拟放大的核心区域。**截止区（Cutoff，EB 反偏、CB 反偏）**：两结均反偏（实际硅管 $V_{BE} < 0.5\\,\\text{V}$ 即基本无注入），基区少子浓度被抽空至接近零，仅有极微小的漏电流（共发射极开路基极漏电流 $I_{CEO}=(\\beta_F+1)I_{CBO}$，比单结漏电流放大了 $\\beta_F+1$ 倍），等效为断开的开关。",
+     "**饱和区（Saturation，EB 正偏、CB 正偏）**：当负载电阻限制了集电极电流，或 $I_B$ 过大把 $V_{CE}$ 拉低到小于 $V_{BE}$ 时，CB 结由反偏转为正偏（$V_{BC}=V_{BE}-V_{CE}>0$）。严格区分两个节点：$V_{BC}=0$（$V_{CE}=V_{BE}$）是放大与饱和的边界（软饱和），此时集电结尚未显著注入；当 $V_{CE}$ 进一步降至 $0.1\\text{–}0.2\\,\\text{V}$（$V_{BC}\\approx 0.5\\,\\text{V}$）进入深饱和后，集电区也向基区反向注入大量电子，使 $n_p(W_B)>0$，基区少子分布抬升为梯形。梯度变缓使净集电极电流小于 $\\beta_F I_B$（强迫增益 $\\beta_{\\text{forced}}=I_C/I_B < \\beta_F$），BJT 表现为低阻闭合开关，但基区储存了大量过剩电荷 $Q_S$，会严重拖慢高速开关的关断速度。",
+     "**倒置放大区（Reverse-Active，EB 反偏、CB 正偏）**：发射极与集电极角色互换，由集电结向基区注入电子、发射结收集。由于结构高度不对称（集电区掺杂轻得多且面积更大），反向注入效率极低，大量空穴反而涌入集电区，导致反向共发射极增益 $\\beta_R$ 通常只有 $0.1\\text{–}5$（远小于 $\\beta_F$）。尽管不适合普通放大，但在传统 TTL 逻辑门的多发射极输入级以及低失调电压模拟开关中仍有巧妙应用。"
+    ],
+    "equations": [
+     {
+      "name": "四个工作区偏置判据（NPN）",
+      "tex": "\\begin{aligned} &\\text{Active: } V_{BE}>0,\\; V_{BC}<0 \\quad &\\text{Saturation: } V_{BE}>0,\\; V_{BC}>0 \\\\ &\\text{Cutoff: } V_{BE}\\le 0,\\; V_{BC}\\le 0 \\quad &\\text{Reverse: } V_{BE}<0,\\; V_{BC}>0 \\end{aligned}",
+      "meaning": "以两结偏压符号划分 NPN BJT 的四个工作区（PNP 全部反号）；工程上硅管常以 $V_{BE}\\approx 0.5\\,\\text{V}$、$V_{BC}\\approx 0.4\\text{–}0.5\\,\\text{V}$ 作为显著导通与深饱和门槛。",
+      "vars": [
+       [
+        "V_{BE}",
+        "基极-发射极电压",
+        "V"
+       ],
+       [
+        "V_{BC}",
+        "基极-集电极电压（$V_{BE}-V_{CE}$）",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "饱和压降解析式（本征部分）",
+      "tex": "V_{CE,\\text{sat}} = V_T \\ln\\!\\left[\\frac{\\beta_R + 1 + I_C/I_B}{\\beta_R\\left(1 - \\frac{I_C}{\\beta_F I_B}\\right)}\\right]",
+      "meaning": "由小注入一维 Ebers–Moll 模型导出的本征饱和压降，仅在 $I_C/I_B < \\beta_F$（饱和区）成立；实际器件端电压还需加上集电极与发射极串联体电阻压降 $I_C r_C + I_E r_E$。",
+      "vars": [
+       [
+        "V_{CE,\\text{sat}}",
+        "集电极-发射极本征饱和压降",
+        "V"
+       ],
+       [
+        "V_T",
+        "热电压 $k_BT/q$",
+        "V"
+       ],
+       [
+        "\\beta_F",
+        "正向共发射极电流增益",
+        "1"
+       ],
+       [
+        "\\beta_R",
+        "反向共发射极电流增益",
+        "1"
+       ],
+       [
+        "I_C/I_B",
+        "强迫电流增益 $\\beta_{\\text{forced}}$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "共发射极截止漏电流",
+      "tex": "I_{CEO} = (\\beta_F + 1) I_{CBO}",
+      "meaning": "基极开路（$I_B=0$）时集电极到发射极的反向漏电流；由于集电结漏电流 $I_{CBO}$ 流入基区并微弱正偏发射结，被晶体管自身放大了 $\\beta_F+1$ 倍。",
+      "vars": [
+       [
+        "I_{CEO}",
+        "基极开路时集-射漏电流",
+        "A"
+       ],
+       [
+        "I_{CBO}",
+        "发射极开路时集-基反向饱和漏电流",
+        "A"
+       ]
+      ]
+     },
+     {
+      "name": "共发射极直流负载线",
+      "tex": "I_C = \\frac{V_{CC} - V_{CE}}{R_C}",
+      "meaning": "外部电源 $V_{CC}$ 与集电极电阻 $R_C$ 施加的电路约束；它与晶体管 $I_C\\text{–}V_{CE}$ 输出特性族的交点即静态工作点 Q。",
+      "vars": [
+       [
+        "V_{CC}",
+        "集电极供电电压",
+        "V"
+       ],
+       [
+        "V_{CE}",
+        "集电极-发射极电压",
+        "V"
+       ],
+       [
+        "R_C",
+        "集电极负载电阻",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在 Ebers–Moll 传输关系（小注入、一维稳态且 $V_{BE},V_{BC}\\gg V_T$）下，将两结正向分量记为 $X=I_{ES}e^{V_{BE}/V_T}$ 与 $Y=I_{CS}e^{V_{BC}/V_T}$，有 $I_C = \\alpha_F X - Y$ 及 $I_B = (1-\\alpha_F)X + (1-\\alpha_R)Y$。",
+     "联立消去 $Y$ 得 $X = \\frac{I_B + (1-\\alpha_R)I_C}{1-\\alpha_F\\alpha_R}$，消去 $X$ 得 $Y = \\frac{\\alpha_F I_B - (1-\\alpha_F)I_C}{1-\\alpha_F\\alpha_R}$。",
+     "由于 $V_{CE}=V_{BE}-V_{BC}$，取比值可得 $\\exp(V_{CE,\\text{sat}}/V_T) = \\frac{X/I_{ES}}{Y/I_{CS}} = \\frac{I_{CS}}{I_{ES}}\\cdot\\frac{X}{Y}$。",
+     "代入互易关系 $\\alpha_F I_{ES} = \\alpha_R I_{CS}$（即 $I_{CS}/I_{ES}=\\alpha_F/\\alpha_R$），整理得 $\\exp(V_{CE,\\text{sat}}/V_T) = \\frac{1 + (1-\\alpha_R)(I_C/I_B)}{\\alpha_R[1 - (I_C/(\\beta_F I_B))]}$。",
+     "再利用 $\\alpha_R = \\beta_R/(\\beta_R+1)$ 与 $1-\\alpha_R=1/(\\beta_R+1)$ 化简并两边取自然对数，即得 $V_{CE,\\text{sat}} = V_T \\ln\\!\\left[\\frac{\\beta_R + 1 + I_C/I_B}{\\beta_R(1 - I_C/(\\beta_F I_B))}\\right]$。",
+     "当 $I_C=0$ 时该式给出零电流失调电压 $V_{CE,\\text{offset}} = V_T\\ln(1+1/\\beta_R)$，解释了为何在倒置接法中互换 $\\beta_R$ 与 $\\beta_F$ 可获得极小失调电压。"
+    ],
+    "example": "某硅 NPN 共发射极开关电路在 300 K 下工作：$V_{CC}=5.0\\,\\text{V}$，$R_C=2.0\\,\\text{k}\\Omega$，$\\beta_F=100$，$\\beta_R=2.0$，集电极寄生串联电阻 $r_C=20\\,\\Omega$。（1）当 $I_B=10\\,\\mu\\text{A}$ 时，假设在放大区则 $I_C=\\beta_F I_B=1.0\\,\\text{mA}$，于是 $V_{CE}=5.0 - 1.0\\times 2.0=3.0\\,\\text{V} > V_{BE}(\\approx 0.65\\,\\text{V})$，确处于正向放大区。（2）将 $I_B$ 增至 $200\\,\\mu\\text{A}$，若仍在放大区需 $I_C=20\\,\\text{mA}$，远超最大短路电流 $V_{CC}/R_C=2.5\\,\\text{mA}$，故器件进入饱和区。先估 $V_{CE,\\text{sat}}\\approx 0.10\\,\\text{V}$，得 $I_C=(5.0-0.10)/2.0\\,\\text{k}\\Omega=2.45\\,\\text{mA}$，强迫增益 $I_C/I_B=2.45/0.20=12.25$。代入公式得本征压降 $V_{CE,\\text{sat,int}}=25.85\\,\\text{mV}\\times\\ln\\!\\left[\\frac{2+1+12.25}{2(1-12.25/100)}\\right]=25.85\\,\\text{mV}\\times\\ln(8.69)=55.9\\,\\text{mV}$，加上集电极体电阻压降 $I_C r_C = 2.45\\,\\text{mA}\\times 20\\,\\Omega = 49.0\\,\\text{mV}$，端电压 $V_{CE,\\text{sat}}\\approx 0.105\\,\\text{V}$，与初始估计自洽。",
+    "numbers": "典型硅小信号 BJT（300 K）：截止区 $I_{CEO} \\sim 1\\text{–}100\\,\\text{nA}$；深饱和 $V_{CE,\\text{sat}} \\approx 0.05\\text{–}0.2\\,\\text{V}$（功率管可达 $0.5\\text{–}1.5\\,\\text{V}$）；$\\beta_F \\sim 50\\text{–}300$，而倒置增益 $\\beta_R \\sim 0.1\\text{–}5$。",
+    "history": "20 世纪 50 年代初随着结型晶体管迈入脉冲数字电路与模拟放大器应用，工程师急需统一的四象限工作区描述。1954 年贝尔实验室的 Ebers 与 Moll 将四种偏置状态纳入统一大信号框架，同时 Moll 深入分析了饱和存储电荷对开关速度的限制，直接催生了后来避免饱和的 ECL（发射极耦合逻辑）与肖特基钳位 TTL 逻辑家族。",
+    "applications": "正向放大区用于各类线性模拟放大与电流镜，截止与饱和区用于继电器驱动、电源开关与经典数字逻辑，倒置放大区用于 TTL 输入级及超低失调电压的斩波模拟开关。",
+    "misconceptions": [
+     "误区：“只要 $V_{CE}$ 一降到 $V_{BE}$ 以下，$I_C$ 就立刻暴跌且管子进入深饱和。” 纠正：$V_{CE}=V_{BE}$（$V_{BC}=0$）只是放大区边缘；因为硅 PN 结需正偏约 $0.4\\text{–}0.5\\,\\text{V}$ 才开始显著注入，BJT 在 $V_{CE}\\approx 0.3\\text{–}0.6\\,\\text{V}$ 仍接近放大行为，直到 $V_{CE}\\lesssim 0.2\\,\\text{V}$ 才进入深饱和。",
+     "误区：“饱和意味着集电极电流达到了器件物理极限，再增大 $V_{CC}$ 也升不上去。” 纠正：BJT 的“饱和”是指集电极电流不再随 $I_B$ 增大而按 $\\beta_F I_B$ 增长，受限于外部电路 $V_{CC}/R_C$；若提高 $V_{CC}$ 或减小 $R_C$，$I_C$ 会继续线性上升直至脱离饱和。",
+     "误区：“把 NPN 晶体管的发射极和集电极接反了完全不能工作。” 纠正：接反后它工作在倒置放大区，依然具有晶体管放大作用，只是因为集电区掺杂轻、面积大导致 $\\beta_R$ 极低且击穿电压 $BV_{EBO}$（通常仅 $5\\text{–}7\\,\\text{V}$）远低于 $BV_{CBO}$。"
+    ],
+    "quiz": [
+     {
+      "q": "当 NPN BJT 工作在深饱和区（$V_{CE}\\approx 0.15\\,\\text{V}$）时，其发射结（EB）与集电结（CB）的偏置状态分别是？",
+      "options": [
+       "EB 正偏，CB 反偏",
+       "EB 正偏，CB 正偏",
+       "EB 反偏，CB 反偏",
+       "EB 反偏，CB 正偏"
+      ],
+      "answer": 1,
+      "explain": "在深饱和区 $V_{BE}\\approx 0.7\\,\\text{V}$ 而 $V_{CE}\\approx 0.15\\,\\text{V}$，因此 $V_{BC}=V_{BE}-V_{CE}\\approx 0.55\\,\\text{V}>0$，两结均处于正向偏置。"
+     },
+     {
+      "q": "为什么高速双极数字电路（如肖特基 TTL 或 ECL）要极力避免 BJT 进入深饱和区？",
+      "options": [
+       "深饱和区器件功耗远大于放大区",
+       "深饱和区两结同时向基区注入大量过剩少子，关断时抽取存储电荷会造成严重延迟",
+       "深饱和区 $\\beta_F$ 会突然增大导致电路自激",
+       "深饱和区容易发生发射结雪崩击穿"
+      ],
+      "answer": 1,
+      "explain": "深饱和时集电结也向基区注入电子，形成额外的基区存储电荷 $Q_S$；关断时必须先将这些过剩电荷复合或抽走，导致较长的存储延迟时间 $t_s$。"
+     },
+     {
+      "q": "若强迫电流增益 $I_C/I_B$ 从 20 降低到 5（加大基极过驱动），本征饱和压降 $V_{CE,\\text{sat}}$ 将如何变化？",
+      "options": [
+       "增大",
+       "减小",
+       "保持不变",
+       "先增大后减小"
+      ],
+      "answer": 1,
+      "explain": "由 $V_{CE,\\text{sat}} = V_T\\ln\\left[\\frac{\\beta_R+1+I_C/I_B}{\\beta_R(1-I_C/(\\beta_F I_B))}\\right]$ 可知，减小 $I_C/I_B$ 使分子减小、分母增大，故本征 $V_{CE,\\text{sat}}$ 降低。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Depending on whether its emitter–base and collector–base junctions are forward- or reverse-biased, a BJT operates in four distinct regions—forward-active, saturation, cutoff, and reverse-active—acting as a controlled current source, closed switch, open switch, or low-gain reverse amplifier.",
+    "analogy": "Imagine a BJT as a canal with two sluice gates (the EB and CB junctions): opening only the upstream gate while the downstream drops off a waterfall gives the forward-active mode (flow controlled cleanly by the upstream gate); opening both gates so downstream water backs up into the channel gives saturation (net flow is choked by the external channel while the basin fills up); closing both gates gives cutoff; opening only the downstream gate gives reverse-active flow. Where the analogy breaks is dynamic switching: in saturation, both junctions flood the base with excess minority charge $Q_S$ that must be swept out or recombined before the transistor can turn off, causing a storage-time delay absent in a simple mechanical gate.",
+    "principle": [
+     "A BJT contains two PN junctions (EB and CB), each of which may be forward- or reverse-biased, creating four operating regions distinguished directly by the minority-carrier profile across the base. Moving the bias sliders on the interactive $I_C\\text{–}V_{CE}$ output characteristic slides the operating point (Q-point) along the load line between cutoff, active, and saturation while reshaping the base electron profile from flat zero to a triangle to an elevated trapezoid.",
+     "**Forward-Active (EB forward, CB reverse)**: $V_{BE}>0$ and $V_{BC}<0$ ($V_{CE}>V_{BE}$). High electron concentration $n_p(0)$ at the EB edge drops linearly to $n_p(W_B)\\approx 0$ at the CB edge, producing $I_C \\approx \\beta_F I_B$ nearly independent of $V_{CE}$—ideal for linear amplification. **Cutoff (EB reverse, CB reverse)**: both junctions block injection (practically $V_{BE}<0.5\\,\\text{V}$ in Si), emptying the base of minority carriers. Only tiny leakage flows; with the base open, collector–emitter leakage $I_{CEO}=(\\beta_F+1)I_{CBO}$ is amplified because $I_{CBO}$ feeds the base and slightly forward-biases the EB junction.",
+     "**Saturation (EB forward, CB forward)**: when the external load limits $I_C$ or large $I_B$ pulls $V_{CE}$ below $V_{BE}$, the CB junction becomes forward-biased ($V_{BC}=V_{BE}-V_{CE}>0$). Two thresholds matter: $V_{BC}=0$ ($V_{CE}=V_{BE}$) marks the mathematical edge of saturation, whereas significant collector back-injection occurs only in hard saturation ($V_{BC}\\approx 0.5\\,\\text{V}$, $V_{CE}\\approx 0.1\\text{–}0.2\\,\\text{V}$). Collector injection raises $n_p(W_B)>0$, lifting the base profile into a trapezoid, flattening the diffusion slope so $I_C < \\beta_F I_B$ (forced gain $\\beta_{\\text{forced}}=I_C/I_B < \\beta_F$), and storing excess minority charge $Q_S$ that slows turn-off.",
+     "**Reverse-Active (EB reverse, CB forward)**: emitter and collector swap roles. Because the collector is far more lightly doped and wider in area than the emitter, reverse injection efficiency is poor and many holes flow into the collector, leaving the reverse gain $\\beta_R$ typically between $0.1$ and $5$ (versus $50\\text{–}300$ for $\\beta_F$). While unsuitable for ordinary amplification, reverse-active behavior is exploited in classic TTL multi-emitter input stages and ultra-low-offset analog switches."
+    ],
+    "equations": [
+     {
+      "name": "Four-Region Bias Criteria (NPN)",
+      "tex": "\\begin{aligned} &\\text{Active: } V_{BE}>0,\\; V_{BC}<0 \\quad &\\text{Saturation: } V_{BE}>0,\\; V_{BC}>0 \\\\ &\\text{Cutoff: } V_{BE}\\le 0,\\; V_{BC}\\le 0 \\quad &\\text{Reverse: } V_{BE}<0,\\; V_{BC}>0 \\end{aligned}",
+      "meaning": "Bias polarity definitions separating the four NPN operating modes (all inequalities flip for PNP); practically, Si junctions require $\\sim 0.4\\text{–}0.5\\,\\text{V}$ of forward bias before strong injection begins.",
+      "vars": [
+       [
+        "V_{BE}",
+        "Base–emitter voltage",
+        "V"
+       ],
+       [
+        "V_{BC}",
+        "Base–collector voltage ($V_{BE}-V_{CE}$)",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Intrinsic Saturation Voltage",
+      "tex": "V_{CE,\\text{sat}} = V_T \\ln\\!\\left[\\frac{\\beta_R + 1 + I_C/I_B}{\\beta_R\\left(1 - \\frac{I_C}{\\beta_F I_B}\\right)}\\right]",
+      "meaning": "Intrinsic $V_{CE}$ in saturation derived from the 1D low-injection Ebers–Moll model (valid for $I_C/I_B < \\beta_F$); terminal $V_{CE,\\text{sat}}$ adds parasitic series resistance drops $I_C r_C + I_E r_E$.",
+      "vars": [
+       [
+        "V_{CE,\\text{sat}}",
+        "Intrinsic collector–emitter saturation voltage",
+        "V"
+       ],
+       [
+        "V_T",
+        "Thermal voltage $k_BT/q$",
+        "V"
+       ],
+       [
+        "\\beta_F",
+        "Forward common-emitter current gain",
+        "1"
+       ],
+       [
+        "\\beta_R",
+        "Reverse common-emitter current gain",
+        "1"
+       ],
+       [
+        "I_C/I_B",
+        "Forced current gain $\\beta_{\\text{forced}}$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Open-Base Cutoff Leakage",
+      "tex": "I_{CEO} = (\\beta_F + 1) I_{CBO}",
+      "meaning": "Collector–emitter leakage current when the base terminal is open ($I_B=0$); the CB reverse leakage $I_{CBO}$ flows into the base and triggers emitter injection amplified by $\\beta_F+1$.",
+      "vars": [
+       [
+        "I_{CEO}",
+        "Collector–emitter leakage with base open",
+        "A"
+       ],
+       [
+        "I_{CBO}",
+        "Collector–base reverse leakage with emitter open",
+        "A"
+       ]
+      ]
+     },
+     {
+      "name": "DC Load Line",
+      "tex": "I_C = \\frac{V_{CC} - V_{CE}}{R_C}",
+      "meaning": "Circuit constraint imposed by supply $V_{CC}$ and collector resistor $R_C$; its intersection with the $I_C\\text{–}V_{CE}$ curve for a given $I_B$ fixes the DC Q-point.",
+      "vars": [
+       [
+        "V_{CC}",
+        "Collector supply voltage",
+        "V"
+       ],
+       [
+        "V_{CE}",
+        "Collector–emitter voltage",
+        "V"
+       ],
+       [
+        "R_C",
+        "Collector load resistance",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under 1D low-injection Ebers–Moll equations with both junctions strongly forward-biased ($V_{BE},V_{BC}\\gg V_T$), define $X=I_{ES}e^{V_{BE}/V_T}$ and $Y=I_{CS}e^{V_{BC}/V_T}$ so that $I_C=\\alpha_F X - Y$ and $I_B=(1-\\alpha_F)X + (1-\\alpha_R)Y$.",
+     "Eliminating $Y$ gives $X = \\frac{I_B + (1-\\alpha_R)I_C}{1-\\alpha_F\\alpha_R}$, and eliminating $X$ gives $Y = \\frac{\\alpha_F I_B - (1-\\alpha_F)I_C}{1-\\alpha_F\\alpha_R}$.",
+     "Since $V_{CE}=V_{BE}-V_{BC}$, take the ratio $\\exp(V_{CE,\\text{sat}}/V_T) = \\frac{X/I_{ES}}{Y/I_{CS}} = \\frac{I_{CS}}{I_{ES}}\\cdot\\frac{X}{Y}$.",
+     "Apply the reciprocity identity $\\alpha_F I_{ES} = \\alpha_R I_{CS}$ ($I_{CS}/I_{ES}=\\alpha_F/\\alpha_R$) to obtain $\\exp(V_{CE,\\text{sat}}/V_T) = \\frac{1 + (1-\\alpha_R)(I_C/I_B)}{\\alpha_R[1 - I_C/(\\beta_F I_B)]}$.",
+     "Substitute $\\alpha_R = \\beta_R/(\\beta_R+1)$ and $1-\\alpha_R = 1/(\\beta_R+1)$, then take the natural logarithm to arrive at $V_{CE,\\text{sat}} = V_T\\ln\\!\\left[\\frac{\\beta_R+1+I_C/I_B}{\\beta_R(1-I_C/(\\beta_F I_B))}\\right]$.",
+     "Setting $I_C=0$ reveals the zero-current offset voltage $V_{CE,\\text{offset}} = V_T\\ln(1+1/\\beta_R)$, which explains why swapping emitter and collector (replacing $\\beta_R$ with $\\beta_F$) yields millivolt-level offsets in chopper switches."
+    ],
+    "example": "A Si NPN common-emitter switch at 300 K has $V_{CC}=5.0\\,\\text{V}$, $R_C=2.0\\,\\text{k}\\Omega$, $\\beta_F=100$, $\\beta_R=2.0$, and collector series resistance $r_C=20\\,\\Omega$. (1) At $I_B=10\\,\\mu\\text{A}$, assuming active mode gives $I_C=1.0\\,\\text{mA}$ and $V_{CE}=5.0-2.0=3.0\\,\\text{V}>V_{BE}(\\approx 0.65\\,\\text{V})$, confirming forward-active operation. (2) Raising $I_B$ to $200\\,\\mu\\text{A}$ would demand $\\beta_F I_B=20\\,\\text{mA}$, exceeding $V_{CC}/R_C=2.5\\,\\text{mA}$, so the BJT saturates. Estimating $V_{CE,\\text{sat}}\\approx 0.10\\,\\text{V}$ yields $I_C=(5.0-0.10)/2.0\\,\\text{k}\\Omega=2.45\\,\\text{mA}$ and forced gain $I_C/I_B=12.25$. The intrinsic saturation drop is $V_{CE,\\text{sat,int}}=25.85\\,\\text{mV}\\times\\ln\\!\\left[\\frac{2+1+12.25}{2(1-12.25/100)}\\right]=25.85\\,\\text{mV}\\times\\ln(8.69)=55.9\\,\\text{mV}$; adding $I_C r_C=2.45\\,\\text{mA}\\times 20\\,\\Omega=49.0\\,\\text{mV}$ gives a terminal $V_{CE,\\text{sat}}\\approx 0.105\\,\\text{V}$, self-consistent with our estimate.",
+    "numbers": "Typical small-signal Si BJT (300 K): cutoff $I_{CEO}\\sim 1\\text{–}100\\,\\text{nA}$; hard saturation $V_{CE,\\text{sat}}\\approx 0.05\\text{–}0.2\\,\\text{V}$ ($0.5\\text{–}1.5\\,\\text{V}$ in power BJTs); $\\beta_F\\sim 50\\text{–}300$ vs. $\\beta_R\\sim 0.1\\text{–}5$.",
+    "history": "As junction transistors entered digital pulse circuits in the early 1950s, engineers needed a unified framework covering all four bias regimes. In 1954, J. J. Ebers and J. L. Moll at Bell Labs unified all four modes in one large-signal model, and Moll analyzed the saturation storage-time bottleneck—directly inspiring non-saturating logic families such as ECL and Schottky-clamped TTL.",
+    "applications": "Forward-active mode drives analog amplifiers and current mirrors, cutoff and saturation implement digital switches and power drivers, and reverse-active mode serves in classic TTL multi-emitter inputs and low-offset analog chopper switches.",
+    "misconceptions": [
+     "Misconception: \"As soon as $V_{CE}$ drops below $V_{BE}$, $I_C$ immediately collapses into deep saturation.\" Correction: $V_{CE}=V_{BE}$ ($V_{BC}=0$) is only the mathematical boundary; a Si CB junction needs $\\sim 0.4\\text{–}0.5\\,\\text{V}$ of forward bias to inject heavily, so $I_C$ stays fairly flat down to $V_{CE}\\approx 0.2\\text{–}0.3\\,\\text{V}$.",
+     "Misconception: \"Saturation means the transistor has hit its maximum physical current capacity.\" Correction: Saturation means $I_C$ is capped by the external circuit ($V_{CC}/R_C$) rather than $\\beta_F I_B$; raising $V_{CC}$ or lowering $R_C$ increases $I_C$ until the device exits saturation.",
+     "Misconception: \"Swapping emitter and collector destroys transistor action completely.\" Correction: The BJT still amplifies in reverse-active mode, but light collector doping and wider area severely lower $\\beta_R$ and the emitter–base breakdown voltage $BV_{EBO}$ ($\\sim 5\\text{–}7\\,\\text{V}$) is much smaller than $BV_{CBO}$."
+    ],
+    "quiz": [
+     {
+      "q": "In a silicon NPN BJT biased deep in saturation ($V_{CE}\\approx 0.15\\,\\text{V}$), how are the EB and CB junctions biased?",
+      "options": [
+       "EB forward, CB reverse",
+       "EB forward, CB forward",
+       "EB reverse, CB reverse",
+       "EB reverse, CB forward"
+      ],
+      "answer": 1,
+      "explain": "With $V_{BE}\\approx 0.7\\,\\text{V}$ and $V_{CE}\\approx 0.15\\,\\text{V}$, we have $V_{BC}=V_{BE}-V_{CE}\\approx 0.55\\,\\text{V}>0$, so both junctions are forward-biased."
+     },
+     {
+      "q": "Why do high-speed bipolar logic families (such as ECL and Schottky TTL) prevent transistors from entering deep saturation?",
+      "options": [
+       "Power dissipation is higher in deep saturation than in active mode",
+       "Forward-biasing the CB junction stores excess minority charge in the base that causes a turn-off storage delay",
+       "Current gain $\\beta_F$ spikes unpredictably in deep saturation",
+       "Deep saturation triggers avalanche breakdown of the emitter junction"
+      ],
+      "answer": 1,
+      "explain": "In saturation, both junctions inject minority carriers into the base; removing that stored charge $Q_S$ during turn-off creates a long storage delay time $t_s$."
+     },
+     {
+      "q": "If base overdrive is increased so that the forced gain $I_C/I_B$ drops from 20 to 5, what happens to the intrinsic saturation voltage $V_{CE,\\text{sat}}$?",
+      "options": [
+       "It increases",
+       "It decreases",
+       "It stays constant",
+       "It rises then falls"
+      ],
+      "answer": 1,
+      "explain": "In $V_{CE,\\text{sat}} = V_T\\ln\\left[\\frac{\\beta_R+1+I_C/I_B}{\\beta_R(1-I_C/(\\beta_F I_B))}\\right]$, reducing $I_C/I_B$ shrinks the numerator and enlarges the denominator, lowering $V_{CE,\\text{sat}}$."
+     }
+    ]
+   }
+  },
+  "ebers_moll": {
+   "zh": {
+    "summary": "Ebers–Moll 模型利用小注入下基区扩散方程的线性叠加原理，仅用三个独立参数（$I_S$、$\\beta_F$、$\\beta_R$）统一描述 BJT 全工作区的直流大信号特性，而 Gummel 图则是提取这些参数并诊断非理想效应的半对数指纹图谱。",
+    "analogy": "可以把任意偏置下的 BJT 想象成两台背向对吹的风扇（正向模式和反向模式）共用同一条细长走廊（基区）：在小风速（小注入）下，走廊里任意一点的风速分布正好是两台风扇各自单独开启时的线性叠加。Gummel 图则像是把发射结电压当油门，用对数坐标同时记录“主风道流量”（$I_C$）与“漏风流量”（$I_B$），两者的竖直间距就是放大倍数 $\\log_{10}\\beta_F$。但这个类比在强风（大注入）与高阻（串联电阻）下失效：载流子浓度过高会改变基区有效掺杂并引起电荷耦合，线性叠加不再成立，两条对数直线也会在两端偏离理想斜率。",
+    "principle": [
+     "在低水平注入（$n_B \\ll N_B$）、一维稳态、忽略空间电荷区复合与串联电阻的条件下，中性基区的少数载流子扩散方程是线性微分方程，且两边界条件分别由 $V_{BE}$ 和 $V_{BC}$ 独立给定。Ebers 与 Moll（1954）敏锐地指出：任意偏置 $(V_{BE}, V_{BC})$ 下的载流子分布与端电流，都可以精确分解为“仅加 $V_{BE}$、令 $V_{BC}=0$”的正向分量与“仅加 $V_{BC}$、令 $V_{BE}=0$”的反向分量之和。",
+     "尽管发射区与集电区的掺杂浓度和几何面积高度不对称（$I_{ES}\\neq I_{CS}$ 且 $\\alpha_F \\neq \\alpha_R$），扩散算子的自伴性保证了一条极为深刻的**互易定理（Reciprocity）**：$\\alpha_F I_{ES} = \\alpha_R I_{CS} = I_S$，哪怕基区掺杂是非均匀分布 $N_B(x)$ 也严格成立！因此，整个 Ebers–Moll 模型只需三个独立直流参数——传输饱和电流 $I_S$、正向增益 $\\beta_F$ 和反向增益 $\\beta_R$——便能写出简洁对称的传输形式（SPICE 的核心起点）。其中 $I_S = \\frac{q A \\overline{D}_{nB} n_i^2}{G_B}$ 反比于**基区古梅尔数（Base Gummel Number）** $G_B = \\int_0^{W_B} N_B(x)\\,dx$（单位面积基区总掺杂剂量）。",
+     "**Gummel 图**是在 $V_{BC}=0$（零集-基偏压，消除厄利效应干扰）条件下，以半对数坐标同时绘制 $\\log_{10} I_C$ 与 $\\log_{10} I_B$ 随 $V_{BE}$ 变化的曲线。在中间理想区，两曲线呈两条平行直线，斜率为 $\\frac{1}{V_T\\ln 10} \\approx \\frac{1}{59.5\\,\\text{mV/dec}}$（300 K 时约每增大 60 mV 电流增加 10 倍，理想因子 $n=1$）；两直线间的纵向高度差直接等于 $\\log_{10}\\beta_F$，把 $I_C$ 直线外推至 $V_{BE}=0$ 即可读出 $I_S$。",
+     "在交互动画中调节非理想参数滑块观察 Gummel 图的三个区域变化尤为直观：（1）**低 $V_{BE}$ 区**：发射结耗尽区复合电流（$I_{B,\\text{rec}} \\propto \\exp(V_{BE}/n_E V_T)$，$n_E\\approx 2$，斜率约 $120\\,\\text{mV/dec}$）主导 $I_B$，使 $I_B$ 上翘、$\\beta_F$ 在小电流下骤降；（2）**中 $V_{BE}$ 区**：$I_C$ 与 $I_B$ 保持理想 $n=1$ 平行，获得平坦的峰值 $\\beta_F$；（3）**高 $V_{BE}$ 区**：基区大注入（Webster 效应，斜率转为 $n=2$）、柯克效应以及基极/发射极寄生串联电阻 $R_B, R_E$ 导致内部结压降 $V_{BE}' = V_{BE} - I_B R_B - I_E R_E$ 小于外加电压，两曲线双双弯折下垂，$\\beta_F$ 再次跌落。"
+    ],
+    "equations": [
+     {
+      "name": "Ebers–Moll 注入形式与互易关系",
+      "tex": "\\begin{aligned} I_E &= I_{ES}(e^{V_{BE}/V_T}-1) - \\alpha_R I_{CS}(e^{V_{BC}/V_T}-1) \\\\ I_C &= \\alpha_F I_{ES}(e^{V_{BE}/V_T}-1) - I_{CS}(e^{V_{BC}/V_T}-1), \\quad \\alpha_F I_{ES} = \\alpha_R I_{CS} = I_S \\end{aligned}",
+      "meaning": "将 BJT 视为两个相互耦合的二极管；在一维小注入、无耗尽区复合与无串联电阻条件下，适用于全部四个工作区，互易关系对任意一维基区掺杂分布均成立。",
+      "vars": [
+       [
+        "I_{ES}",
+        "集电结短路时发射结饱和电流",
+        "A"
+       ],
+       [
+        "I_{CS}",
+        "发射结短路时集电结饱和电流",
+        "A"
+       ],
+       [
+        "I_S",
+        "公共传输饱和电流",
+        "A"
+       ],
+       [
+        "\\alpha_F,\\alpha_R",
+        "正向与反向共基极增益",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Ebers–Moll 传输形式（SPICE 标准）",
+      "tex": "I_C = I_S\\left(e^{V_{BE}/V_T} - e^{V_{BC}/V_T}\\right) - \\frac{I_S}{\\beta_R}\\left(e^{V_{BC}/V_T}-1\\right), \\quad I_B = \\frac{I_S}{\\beta_F}\\left(e^{V_{BE}/V_T}-1\\right) + \\frac{I_S}{\\beta_R}\\left(e^{V_{BC}/V_T}-1\\right)",
+      "meaning": "显式分离出主传输电流 $I_{CT}=I_S(e^{V_{BE}/V_T}-e^{V_{BC}/V_T})$ 与两结二极管基极电流，仅需三个参数 $(I_S,\\beta_F,\\beta_R)$，便于电路仿真器收敛。",
+      "vars": [
+       [
+        "\\beta_F",
+        "正向共发射极增益",
+        "1"
+       ],
+       [
+        "\\beta_R",
+        "反向共发射极增益",
+        "1"
+       ],
+       [
+        "V_T",
+        "热电压 $k_BT/q$",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Moll–Ross 关系与基区古梅尔数",
+      "tex": "I_S = \\frac{q A n_i^2}{\\int_0^{W_B} \\frac{N_B(x)}{D_{nB}(x)}\\,dx} \\approx \\frac{q A \\overline{D}_{nB} n_i^2}{G_B}, \\quad G_B = \\int_0^{W_B} N_B(x)\\,dx",
+      "meaning": "将 $I_S$ 推广至任意非均匀掺杂基区（如离子注入或缓变基区）；表明 $I_S$ 只取决于基区总多数载流子剂量 $G_B$，而与具体掺杂轮廓形状无关（低注入且 $D_{nB}$ 近似常数时）。",
+      "vars": [
+       [
+        "G_B",
+        "基区古梅尔数（基区积分掺杂剂量）",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "\\overline{D}_{nB}",
+        "基区平均电子扩散系数",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "N_B(x)",
+        "基区位置相关掺杂浓度",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "Gummel 图对数斜率（300 K）",
+      "tex": "\\frac{d(\\log_{10} I_C)}{d V_{BE}} = \\frac{1}{n V_T \\ln 10} \\approx \\frac{1}{59.5\\,n\\,\\text{mV/dec}}",
+      "meaning": "描述半对数 Gummel 图的局部斜率：理想扩散段 $n=1$（约 60 mV/dec），低偏压耗尽区复合段或高偏压大注入段 $n\\approx 2$（约 120 mV/dec）。",
+      "vars": [
+       [
+        "n",
+        "理想因子（Ideality Factor）",
+        "1"
+       ],
+       [
+        "V_T\\ln 10",
+        "十倍电流所需电压（300 K 为 59.52 mV）",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在低注入稳态下，中性基区一维少子连续性方程 $\\mathcal{L}[\\Delta n_p]=0$ 为线性齐次方程，其边界值 $\\Delta n_p(0)=n_{p0}(e^{V_{BE}/V_T}-1)$ 与 $\\Delta n_p(W_B)=n_{p0}(e^{V_{BC}/V_T}-1)$ 分别受 $V_{BE}$ 和 $V_{BC}$ 独立控制。",
+     "将解分解为 $\\Delta n_p(x) = \\Delta n_1(x) + \\Delta n_2(x)$：其中 $\\Delta n_1$ 满足 $x=W_B$ 处为零（正向分量），$\\Delta n_2$ 满足 $x=0$ 处为零（反向分量）。",
+     "分别求两端扩散电流并叠加，得到耦合的注入形式 $I_E = I_{ES}(e^{V_{BE}/V_T}-1) - \\alpha_R I_{CS}(e^{V_{BC}/V_T}-1)$ 与 $I_C = \\alpha_F I_{ES}(e^{V_{BE}/V_T}-1) - I_{CS}(e^{V_{BC}/V_T}-1)$。",
+     "对任意一维掺杂分布 $N_B(x)$，利用稳态电子电流密度 $J_n = q D_n(x)\\frac{n_i^2}{p(x)}\\frac{d}{dx}\\!\\left(\\frac{p(x)n(x)}{n_i^2}\\right)$ 在忽略复合时为常数，两边乘以 $\\frac{p(x)}{q D_n(x)n_i^2}$ 并从 $x=0$ 积分到 $W_B$。",
+     "代入两端 pn 乘积边界条件 $p(0)n(0)=n_i^2 e^{V_{BE}/V_T}$ 与 $p(W_B)n(W_B)=n_i^2 e^{V_{BC}/V_T}$，直接得出传输电流 $I_{CT} = \\frac{q A n_i^2}{\\int_0^{W_B} \\frac{p(x)}{D_n(x)}\\,dx}\\left(e^{V_{BE}/V_T} - e^{V_{BC}/V_T}\\right)$，这不仅证明了互易定理 $\\alpha_F I_{ES}=\\alpha_R I_{CS}=I_S$，也给出了 Moll–Ross 关系与古梅尔数 $G_B$。",
+     "把 $I_{CS}=I_S/\\alpha_R=I_S(1+1/\\beta_R)$ 与 $I_{ES}=I_S(1+1/\\beta_F)$ 代回注入形式，即得传输形式与 $V_{BC}=0$ 时的 Gummel 图方程 $I_C = I_S e^{V_{BE}/V_T}$、$I_B = (I_S/\\beta_F)e^{V_{BE}/V_T}$。"
+    ],
+    "example": "对某硅 NPN BJT 在 300 K（$V_T=25.85\\,\\text{mV}$）下实测 Gummel 图（$V_{BC}=0$）：理想段 $V_{BE}=0.600\\,\\text{V}$ 处测得 $I_C=120\\,\\mu\\text{A}$，$I_B=1.00\\,\\mu\\text{A}$；反向测量 $V_{BC}=0.600\\,\\text{V}$、$V_{BE}=0$ 时测得 $|I_E|=120\\,\\mu\\text{A}$，$I_B=60.0\\,\\mu\\text{A}$。提取 Ebers–Moll 参数：（1）$\\beta_F = I_C/I_B = 120/1.00 = 120$（$\\alpha_F=120/121=0.9917$）；（2）$\\beta_R = |I_E|/I_B = 120/60.0 = 2.0$（$\\alpha_R=2/3=0.6667$）；（3）由于 $\\exp(0.600/0.02585)=\\exp(23.211)=1.203\\times 10^{10}$，传输饱和电流 $I_S = 1.20\\times 10^{-4}/(1.203\\times 10^{10}) = 9.97\\times 10^{-15}\\,\\text{A}\\approx 10.0\\,\\text{fA}$，进而 $I_{ES}=I_S/\\alpha_F=10.1\\,\\text{fA}$，$I_{CS}=I_S/\\alpha_R=15.0\\,\\text{fA}$；（4）若保持理想斜率，当 $V_{BE}$ 增至 $0.720\\,\\text{V}$（增加 $0.120\\,\\text{V}$），预测 $I_C = 120\\,\\mu\\text{A}\\times\\exp(0.120/0.02585) = 120\\,\\mu\\text{A}\\times 103.8 = 12.5\\,\\text{mA}$；若实测低于此值，即可据此提取发射极与基极串联电阻及大注入拐点电流 $I_{KF}$。",
+    "numbers": "典型硅微电子 BJT（300 K）：$I_S \\sim 10^{-17}\\text{–}10^{-13}\\,\\text{A}$（与面积成正比），基区古梅尔数 $G_B \\sim 10^{12}\\text{–}10^{13}\\,\\text{cm}^{-2}$，理想 Gummel 斜率 $59.5\\,\\text{mV/dec}$（300 K），SCR 复合段 $n_E\\approx 1.5\\text{–}2.0$。",
+    "history": "1954 年，贝尔实验室的 J. J. Ebers 与 J. L. Moll 在《Proc. IRE》发表经典论文，首次建立了适用于全工作区的晶体管大信号等效模型；1956 年 Moll 与 Ross 推广至非均匀基区。1970 年，同样在贝尔实验室的 H. K. Gummel 与 H. C. Poon 提出基于基区总多数载流子电荷 $Q_B$ 的 Gummel–Poon 积分电荷控制模型，将厄利效应、大注入与耗尽区复合纳入其中，奠定了现代 SPICE BJT 紧凑模型的基石。",
+    "applications": "Ebers–Moll 与 Gummel–Poon 模型内置于几乎所有电路仿真器（SPICE、Spectre 等）中；Gummel 图是半导体晶圆厂量产监控、工艺良率诊断及 SPICE 模型参数提取（如 $I_S, \\beta_F, I_{SE}, I_{KF}, R_E, R_B$）的标准电学测试手段。",
+    "misconceptions": [
+     "误区：“因为发射区和集电区面积、掺杂完全不同，所以反向饱和电流 $I_{ES}$ 乘以 $\\alpha_F$ 不可能等于 $I_{CS}$ 乘以 $\\alpha_R$。” 纠正：虽然 $I_{ES}\\neq I_{CS}$ 且 $\\alpha_F\\neq\\alpha_R$，但扩散输运的互易定理严格保证 $\\alpha_F I_{ES} = \\alpha_R I_{CS} = I_S$，这一对称性由两结共用的基区电荷决定。",
+     "误区：“在 Gummel 图的高 $V_{BE}$ 段，只要 $I_C$ 曲线向下弯曲就一定是因为基区大注入或柯克效应。” 纠正：寄生串联电阻 $R_E$ 和 $R_B$ 会使内部真实结压降 $V_{BE}' = V_{BE} - I_B R_B - I_E R_E$ 落后于外加电压，同样造成 $I_C$ 与 $I_B$ 同时下弯；只有区分 $I_C$ 与 $I_B$ 的弯曲差异才能剥离电阻压降与大注入效应。",
+     "误区：“理想 Ebers–Moll 模型给出的直流电流增益 $\\beta_F$ 随集电极电流变化。” 纠正：基础 Ebers–Moll 模型假设 $\\beta_F$ 为常数；实际 $\\beta_F(I_C)$ 在低电流（SCR 复合）和高电流（大注入/柯克效应）两端下降的钟形曲线，需要 Gummel–Poon 模型来刻画。"
+    ],
+    "quiz": [
+     {
+      "q": "在 300 K 的理想 Gummel 图（$V_{BC}=0$）中，$V_{BE}$ 每增加约 60 mV，理想扩散段的集电极电流 $I_C$ 大约增大为原来的几倍？",
+      "options": [
+       "2 倍",
+       "e 倍（约 2.72 倍）",
+       "10 倍",
+       "100 倍"
+      ],
+      "answer": 2,
+      "explain": "300 K 时 $V_T\\ln 10 \\approx 25.85\\,\\text{mV}\\times 2.303 = 59.5\\,\\text{mV}$，故每增加约 60 mV，理想段（$n=1$）电流上升一个数量级（10 倍）。"
+     },
+     {
+      "q": "在 Gummel 图的低 $V_{BE}$ 区域，常见 $I_B$ 曲线斜率变缓（理想因子 $n_E \\approx 2$），从而导致小电流下 $\\beta_F$ 下降，其主要物理根源是？",
+      "options": [
+       "发射结耗尽区（空间电荷区）内的 Shockley–Read–Hall 复合电流占主导",
+       "集电结发生雪崩倍增",
+       "发射极串联电阻 $R_E$ 压降过大",
+       "基区宽度被反向偏压压缩"
+      ],
+      "answer": 0,
+      "explain": "小正向偏压下，扩散电流（$\\propto e^{V_{BE}/V_T}$）很小，而发射结空间电荷区内的陷阱辅助复合电流（$\\propto e^{V_{BE}/2V_T}$）衰减更慢，成为 $I_B$ 的主要成分，拉低小电流 $\\beta_F$。"
+     },
+     {
+      "q": "根据 Moll–Ross 关系，对一个基区掺杂不均匀的 NPN BJT（小注入、常数 $D_{nB}$），若保持基区总掺杂积分 $G_B = \\int_0^{W_B} N_B(x)\\,dx$ 不变而仅改变掺杂分布梯度，传输饱和电流 $I_S$ 将？",
+      "options": [
+       "按指数剧烈增大",
+       "基本保持不变",
+       "减小为原来的一半",
+       "变为零"
+      ],
+      "answer": 1,
+      "explain": "在小注入且 $D_{nB}$ 近似恒定时，$I_S = q A \\overline{D}_{nB} n_i^2 / G_B$ 仅取决于基区总多数载流子剂量 $G_B$，与掺杂分布的具体形状无关。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Ebers–Moll model exploits the linearity of low-injection base diffusion to unify all four BJT operating regimes using just three independent parameters ($I_S$, $\\beta_F$, $\\beta_R$), while the Gummel plot provides the semilog electrical fingerprint for extracting those parameters and diagnosing non-idealities.",
+    "analogy": "Picture a BJT under arbitrary bias as two opposing fans (forward mode and reverse mode) sharing one narrow hallway (the base): at low airflow (low injection), the wind profile anywhere in the hallway is simply the linear sum of each fan running alone. A Gummel plot is like plotting both main corridor flow ($I_C$) and leakage ($I_B$) on a log scale against throttle voltage ($V_{BE}$), where the vertical gap directly reads out $\\log_{10}\\beta_F$. The analogy breaks down at high flow and high resistance: heavy carrier injection alters the hallway itself (modifying base majority charge and breaking linearity), and parasitic series resistances throttle the true voltage reaching the junction.",
+    "principle": [
+     "Under low-level injection ($n_B \\ll N_B$), 1D steady-state transport, and negligible space-charge recombination or series resistance, the minority-carrier continuity equation in the neutral base is linear with boundary values set independently by $V_{BE}$ and $V_{BC}$. Ebers and Moll (1954) recognized that the carrier profile and terminal currents for any bias pair $(V_{BE}, V_{BC})$ equal the exact superposition of a forward-only solution ($V_{BC}=0$) and a reverse-only solution ($V_{BE}=0$).",
+     "Despite stark structural asymmetry between emitter and collector ($I_{ES}\\neq I_{CS}$ and $\\alpha_F\\neq\\alpha_R$), the self-adjoint symmetry of 1D diffusion enforces a fundamental **reciprocity relation**: $\\alpha_F I_{ES} = \\alpha_R I_{CS} = I_S$, holding even for arbitrary nonuniform base doping $N_B(x)$. Consequently, the full four-quadrant DC model reduces to just three independent parameters—transport saturation current $I_S$, forward gain $\\beta_F$, and reverse gain $\\beta_R$—written cleanly in the transport form used by circuit simulators. Physically, $I_S = \\frac{q A \\overline{D}_{nB} n_i^2}{G_B}$ is inversely proportional to the **base Gummel number** $G_B = \\int_0^{W_B} N_B(x)\\,dx$, the integrated majority-carrier dose in the base.",
+     "A **Gummel plot** graphs $\\log_{10} I_C$ and $\\log_{10} I_B$ versus $V_{BE}$ at fixed $V_{BC}=0$ (eliminating Early-effect distortion). Across the middle ideal decade range, both curves form parallel straight lines with slope $\\frac{1}{V_T\\ln 10} \\approx \\frac{1}{59.5\\,\\text{mV/dec}}$ at 300 K (ideality factor $n=1$); their vertical spacing equals $\\log_{10}\\beta_F$, and extrapolating the ideal $I_C$ line to $V_{BE}=0$ directly yields $I_S$.",
+     "Adjusting the non-ideality sliders in the animation reveals the three canonical Gummel-plot regimes: (1) **Low $V_{BE}$**: EB space-charge-region (SCR) recombination ($I_{B,\\text{rec}}\\propto \\exp(V_{BE}/n_E V_T)$ with $n_E\\approx 2$, slope $\\sim 120\\,\\text{mV/dec}$) lifts $I_B$ above the $n=1$ line, causing $\\beta_F$ to roll off at low current; (2) **Mid $V_{BE}$**: parallel $n=1$ diffusion yields peak, flat $\\beta_F$; (3) **High $V_{BE}$**: base high-level injection (Webster effect, $n\\to 2$), Kirk base push-out, and emitter/base series resistances ($R_E, R_B$, lowering internal bias $V_{BE}'=V_{BE}-I_B R_B-I_E R_E$) bend both curves downward and roll off $\\beta_F$ again."
+    ],
+    "equations": [
+     {
+      "name": "Ebers–Moll Injection Form & Reciprocity",
+      "tex": "\\begin{aligned} I_E &= I_{ES}(e^{V_{BE}/V_T}-1) - \\alpha_R I_{CS}(e^{V_{BC}/V_T}-1) \\\\ I_C &= \\alpha_F I_{ES}(e^{V_{BE}/V_T}-1) - I_{CS}(e^{V_{BC}/V_T}-1), \\quad \\alpha_F I_{ES} = \\alpha_R I_{CS} = I_S \\end{aligned}",
+      "meaning": "Coupled-diode representation valid across all four operating modes under 1D low-injection, zero SCR recombination, and zero series resistance; reciprocity holds for any 1D base doping profile.",
+      "vars": [
+       [
+        "I_{ES}",
+        "Emitter–base saturation current (CB shorted)",
+        "A"
+       ],
+       [
+        "I_{CS}",
+        "Collector–base saturation current (EB shorted)",
+        "A"
+       ],
+       [
+        "I_S",
+        "Common transport saturation current",
+        "A"
+       ],
+       [
+        "\\alpha_F,\\alpha_R",
+        "Forward and reverse common-base gains",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Ebers–Moll Transport Form (SPICE Standard)",
+      "tex": "I_C = I_S\\left(e^{V_{BE}/V_T} - e^{V_{BC}/V_T}\\right) - \\frac{I_S}{\\beta_R}\\left(e^{V_{BC}/V_T}-1\\right), \\quad I_B = \\frac{I_S}{\\beta_F}\\left(e^{V_{BE}/V_T}-1\\right) + \\frac{I_S}{\\beta_R}\\left(e^{V_{BC}/V_T}-1\\right)",
+      "meaning": "Separates the single bidirectional transport current $I_{CT}=I_S(e^{V_{BE}/V_T}-e^{V_{BC}/V_T})$ from the two base diode currents using only three parameters $(I_S,\\beta_F,\\beta_R)$.",
+      "vars": [
+       [
+        "\\beta_F",
+        "Forward common-emitter gain",
+        "1"
+       ],
+       [
+        "\\beta_R",
+        "Reverse common-emitter gain",
+        "1"
+       ],
+       [
+        "V_T",
+        "Thermal voltage $k_BT/q$",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Moll–Ross Relation & Base Gummel Number",
+      "tex": "I_S = \\frac{q A n_i^2}{\\int_0^{W_B} \\frac{N_B(x)}{D_{nB}(x)}\\,dx} \\approx \\frac{q A \\overline{D}_{nB} n_i^2}{G_B}, \\quad G_B = \\int_0^{W_B} N_B(x)\\,dx",
+      "meaning": "Generalizes $I_S$ to arbitrary nonuniform base doping profiles; under low injection and nearly constant $D_{nB}$, $I_S$ depends solely on the integrated base dose $G_B$, not the profile shape.",
+      "vars": [
+       [
+        "G_B",
+        "Base Gummel number (integrated base dose)",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "\\overline{D}_{nB}",
+        "Average base electron diffusivity",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "N_B(x)",
+        "Position-dependent base doping",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "Gummel Plot Semilog Slope (300 K)",
+      "tex": "\\frac{d(\\log_{10} I_C)}{d V_{BE}} = \\frac{1}{n V_T \\ln 10} \\approx \\frac{1}{59.5\\,n\\,\\text{mV/dec}}",
+      "meaning": "Local logarithmic slope of the Gummel plot: $n=1$ ($\\approx 60\\,\\text{mV/dec}$) in ideal diffusion, shifting toward $n\\approx 2$ ($\\approx 120\\,\\text{mV/dec}$) in SCR recombination or high-level injection.",
+      "vars": [
+       [
+        "n",
+        "Ideality factor",
+        "1"
+       ],
+       [
+        "V_T\\ln 10",
+        "Voltage per current decade ($59.52\\,\\text{mV}$ at 300 K)",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In steady-state low injection, the 1D base continuity equation $\\mathcal{L}[\\Delta n_p]=0$ is linear and homogeneous with independent boundary concentrations $\\Delta n_p(0)=n_{p0}(e^{V_{BE}/V_T}-1)$ and $\\Delta n_p(W_B)=n_{p0}(e^{V_{BC}/V_T}-1)$.",
+     "Decompose the solution into $\\Delta n_p(x)=\\Delta n_1(x)+\\Delta n_2(x)$, where $\\Delta n_1(W_B)=0$ (forward component) and $\\Delta n_2(0)=0$ (reverse component).",
+     "Differentiating at both edges and superposing currents yields the injection equations $I_E = I_{ES}(e^{V_{BE}/V_T}-1) - \\alpha_R I_{CS}(e^{V_{BC}/V_T}-1)$ and $I_C = \\alpha_F I_{ES}(e^{V_{BE}/V_T}-1) - I_{CS}(e^{V_{BC}/V_T}-1)$.",
+     "For a general 1D base profile $N_B(x)$ with negligible base recombination, the constant electron current density $J_n = q D_n(x)\\frac{n_i^2}{p(x)}\\frac{d}{dx}\\!\\left(\\frac{p(x)n(x)}{n_i^2}\\right)$ is multiplied by $\\frac{p(x)}{q D_n(x) n_i^2}$ and integrated from $0$ to $W_B$.",
+     "Inserting the quasi-equilibrium pn-product boundaries $p(0)n(0)=n_i^2 e^{V_{BE}/V_T}$ and $p(W_B)n(W_B)=n_i^2 e^{V_{BC}/V_T}$ gives $I_{CT} = \\frac{q A n_i^2}{\\int_0^{W_B}[p(x)/D_n(x)]\\,dx}(e^{V_{BE}/V_T}-e^{V_{BC}/V_T})$, directly proving reciprocity $\\alpha_F I_{ES}=\\alpha_R I_{CS}=I_S$ and the Moll–Ross relation.",
+     "Substituting $I_{CS}=I_S(1+1/\\beta_R)$ and $I_{ES}=I_S(1+1/\\beta_F)$ yields the transport equations, which at $V_{BC}=0$ reduce to the ideal Gummel lines $I_C=I_S e^{V_{BE}/V_T}$ and $I_B=(I_S/\\beta_F)e^{V_{BE}/V_T}$."
+    ],
+    "example": "A Si NPN BJT measured at 300 K ($V_T=25.85\\,\\text{mV}$) in a forward Gummel sweep ($V_{BC}=0$) gives $I_C=120\\,\\mu\\text{A}$ and $I_B=1.00\\,\\mu\\text{A}$ at $V_{BE}=0.600\\,\\text{V}$ (ideal region). A reverse measurement ($V_{BC}=0.600\\,\\text{V}$, $V_{BE}=0$) gives $|I_E|=120\\,\\mu\\text{A}$ and $I_B=60.0\\,\\mu\\text{A}$. Extracting Ebers–Moll parameters: (1) $\\beta_F=120/1.00=120$ ($\\alpha_F=120/121=0.9917$); (2) $\\beta_R=120/60.0=2.0$ ($\\alpha_R=2/3=0.6667$); (3) since $\\exp(0.600/0.02585)=1.203\\times 10^{10}$, $I_S = 1.20\\times 10^{-4}/(1.203\\times 10^{10}) = 9.97\\times 10^{-15}\\,\\text{A}\\approx 10.0\\,\\text{fA}$, yielding $I_{ES}=I_S/\\alpha_F=10.1\\,\\text{fA}$ and $I_{CS}=I_S/\\alpha_R=15.0\\,\\text{fA}$. (4) Extrapolating ideally to $V_{BE}=0.720\\,\\text{V}$ ($+0.120\\,\\text{V}$) predicts $I_C = 120\\,\\mu\\text{A}\\times\\exp(0.120/0.02585) = 120\\,\\mu\\text{A}\\times 103.8 = 12.5\\,\\text{mA}$; any measured shortfall at $0.720\\,\\text{V}$ quantifies parasitic series resistance ($R_E, R_B$) and high-injection roll-off.",
+    "numbers": "Typical microelectronic Si BJT (300 K): $I_S \\sim 10^{-17}\\text{–}10^{-13}\\,\\text{A}$ (scales with emitter area), base Gummel number $G_B\\sim 10^{12}\\text{–}10^{13}\\,\\text{cm}^{-2}$, ideal Gummel slope $59.5\\,\\text{mV/dec}$ (300 K), SCR recombination slope $n_E\\approx 1.5\\text{–}2.0$.",
+    "history": "In December 1954, J. J. Ebers and J. L. Moll at Bell Labs published their landmark large-signal coupled-diode model in Proc. IRE, followed by Moll and Ross's 1956 generalization to graded bases. In 1970, H. K. Gummel and H. C. Poon (also at Bell Labs) formulated the integral charge-control model based on total base majority charge $Q_B$, incorporating Early effect, high-level injection, and SCR recombination to form the backbone of modern SPICE BJT models.",
+    "applications": "Ebers–Moll and Gummel–Poon formulations power virtually all circuit simulators (SPICE, Spectre), while Gummel plots are a universal wafer-level diagnostic in semiconductor fabs for extracting $I_S$, $\\beta_F$, recombination currents, knee currents, and parasitic resistances.",
+    "misconceptions": [
+     "Misconception: \"Because the emitter and collector have totally different areas and dopings, $\\alpha_F I_{ES}$ cannot equal $\\alpha_R I_{CS}$.\" Correction: Even though $I_{ES}\\neq I_{CS}$ and $\\alpha_F\\neq\\alpha_R$, diffusion reciprocity strictly enforces $\\alpha_F I_{ES} = \\alpha_R I_{CS} = I_S$ because both forward and reverse transport share the exact same base Gummel number.",
+     "Misconception: \"Downward bending of $I_C$ at high $V_{BE}$ on a Gummel plot always proves Webster high-level injection or Kirk effect.\" Correction: Series resistances $R_E$ and $R_B$ drop voltage before the junction ($V_{BE}'=V_{BE}-I_B R_B-I_E R_E$), bending both $I_C$ and $I_B$ downward; comparing $I_C$ and $I_B$ curvature is essential to separate IR drop from high injection.",
+     "Misconception: \"The basic Ebers–Moll model predicts that $\\beta_F$ falls off at very low and very high currents.\" Correction: Basic Ebers–Moll assumes a constant $\\beta_F$; capturing the real bell-shaped $\\beta_F(I_C)$ curve requires adding SCR recombination and Gummel–Poon base-charge modulation."
+    ],
+    "quiz": [
+     {
+      "q": "In an ideal 300 K Gummel plot ($V_{BC}=0$), by roughly what factor does $I_C$ increase for every $+60\\,\\text{mV}$ increase in $V_{BE}$?",
+      "options": [
+       "2×",
+       "e× (about 2.72×)",
+       "10×",
+       "100×"
+      ],
+      "answer": 2,
+      "explain": "At 300 K, $V_T\\ln 10 \\approx 25.85\\,\\text{mV}\\times 2.303 = 59.5\\,\\text{mV}$, so every $\\sim 60\\,\\text{mV}$ increase raises ideal ($n=1$) diffusion current by one full decade (10×)."
+     },
+     {
+      "q": "What is the primary physical cause of the shallower $I_B$ slope ($n_E\\approx 2$) and declining $\\beta_F$ at low $V_{BE}$ on a Gummel plot?",
+      "options": [
+       "Shockley–Read–Hall recombination inside the emitter–base space-charge region",
+       "Avalanche multiplication at the collector–base junction",
+       "Excessive voltage drop across emitter series resistance $R_E$",
+       "Base-width narrowing under reverse bias"
+      ],
+      "answer": 0,
+      "explain": "At low forward bias, ideal diffusion current ($\\propto e^{V_{BE}/V_T}$) falls faster than EB space-charge recombination current ($\\propto e^{V_{BE}/2V_T}$), so SCR recombination dominates $I_B$ and lowers $\\beta_F$."
+     },
+     {
+      "q": "By the Moll–Ross relation for a nonuniformly doped base under low injection and constant $D_{nB}$, if the doping gradient is reshaped while keeping the total integrated base dose $G_B = \\int_0^{W_B} N_B(x)\\,dx$ constant, how does $I_S$ change?",
+      "options": [
+       "It increases exponentially",
+       "It remains unchanged",
+       "It drops by half",
+       "It vanishes"
+      ],
+      "answer": 1,
+      "explain": "In low injection with constant $D_{nB}$, $I_S = q A \\overline{D}_{nB} n_i^2 / G_B$ depends strictly on the integrated base dose $G_B$, independent of the spatial doping shape."
+     }
+    ]
+   }
+  },
+  "early_effect": {
+   "zh": {
+    "summary": "厄利效应（基区宽度调制）是指增大反偏集电结电压使耗尽区向基区扩张、压缩有效中性基区宽度 $W_B$，从而导致放大区集电极电流随 $V_{CE}$ 上扬并产生有限输出电阻 $r_o$。",
+    "analogy": "可以把中性基区想象成一块被两侧弹簧夹板（EB 与 CB 耗尽区）夹住的薄海绵：把右侧的集电极电压 $V_{CE}$ 拉得越高，右侧夹板就越用力往海绵里挤压，海绵有效厚度 $W_B$ 变薄，水分（电子扩散流）穿过它就变得更容易，流速 $I_C$ 随之增大。这个类比在物理细节上的局限是：耗尽区向基区伸展并非机械压缩原子晶格，而是反向电压抽走了边界处的自由空穴，暴露出固定的负电离受主离子；并且 $W_B$ 对电压呈平方根依赖，因此不同 $V_{CE}$ 下的切线反向延长严格来说只在近似意义下交于单一的厄利电压 $-V_A$。",
+    "principle": [
+     "理想 BJT 在正向放大区的集电极电流 $I_C$ 与 $V_{CE}$ 无关，输出特性曲线呈水平直线。然而在实际器件中，增大 $V_{CE}$ 会直接增大集电结的反向偏压 $V_{CB}=V_{CE}-V_{BE}$，使 CB 结耗尽区宽度 $W_{\\text{dep},C}$ 按 $\\sqrt{V_{bi,C}+V_{CB}}$ 扩张。耗尽区同时向集电区和基区两侧伸展，其侵蚀入中性基区的深度 $x_{pC}$ 增大，导致有效中性基区宽度 $W_B(V_{CB}) = W_{B,\\text{met}} - x_{pE} - x_{pC}(V_{CB})$ 缩短——这就是 1952 年由厄利（J. M. Early）阐明的**基区宽度调制效应**。",
+     "在交互动画中向右拖动 $V_{CE}$ 滑块，能清晰看到 CB 耗尽区边界向左推移、中性基区变窄，基区少子浓度三角形的底边 $W_B$ 缩短而斜边变陡。由于 $I_C \\propto 1/W_B$，即使保持 $V_{BE}$ 恒定，$I_C$ 也会随 $V_{CE}$ 增大而上升；在恒定 $I_B$ 曲线上同样如此（现代硅 BJT 的 $I_B$ 主要由发射结空穴逆流决定，与 $W_B$ 无关，故固定 $I_B$ 基本等同于固定 $V_{BE}$；若计入基区复合减小，上扬幅度还会略大）。",
+     "将正向放大区不同 $I_B$ 对应的 $I_C\\text{–}V_{CE}$ 斜线反向延长，它们近似汇聚于负 $V_{CE}$ 轴上的同一点 $-V_A$，由此定义**厄利电压（Early Voltage）** $V_A>0$。在耗尽近似与小调制（$V_{CE}\\ll V_A$）条件下，可写出简洁的一阶修正公式 $I_C \\approx I_S e^{V_{BE}/V_T}(1+V_{CE}/V_A)$，相应的小信号输出电阻 $r_o = (\\partial I_C/\\partial V_{CE})^{-1} \\approx V_A/I_C$。物理上 $V_A = Q_B'/C_{jC}'$，等于单位面积中性基区总电荷除以集电结单位面积势垒电容，这直接揭示了提高 $V_A$ 的途径：增加基区掺杂或厚度（增大 $N_B W_B$），或降低集电区掺杂 $N_C$（使耗尽区主要向集电区而非基区扩张）。",
+     "在器件设计中厄利效应带来了经典的折中关系：提高 $N_B W_B$ 虽然增大了 $V_A$ 和单管本征电压增益 $g_m r_o = V_A/V_T$，却会降低电流增益 $\\beta_F$ 并延长基区渡越时间（降低特征频率 $f_T$），因此工程上常用 $\\beta_F V_A$ 乘积衡量工艺优劣。当 $V_{CE}$ 过高以致 $W_B(V_{CB})$ 被压缩到零、CB 与 EB 两个耗尽区直接相碰时，还会发生灾难性的**基区穿通（Punch-through）**，电流骤增失控。"
+    ],
+    "equations": [
+     {
+      "name": "中性基区宽度调制（突变结耗尽近似）",
+      "tex": "W_B(V_{CB}) = W_{B0} - \\Delta x_{pC}(V_{CB}), \\quad x_{pC} = \\sqrt{\\frac{2\\varepsilon_s(V_{bi,C}+V_{CB})}{q N_B}\\cdot\\frac{N_C}{N_B+N_C}}",
+      "meaning": "给出反偏集电结耗尽区向均匀掺杂基区的侵入深度；基于突变结与耗尽近似，可见 $N_B \\gg N_C$ 时 $x_{pC}$ 显著减小。",
+      "vars": [
+       [
+        "W_B",
+        "有效中性基区宽度",
+        "cm"
+       ],
+       [
+        "x_{pC}",
+        "CB 耗尽区伸入基区的宽度",
+        "cm"
+       ],
+       [
+        "\\varepsilon_s",
+        "硅介电常数（$11.7\\varepsilon_0\\approx 1.036\\times 10^{-12}$）",
+        "\\text{F/cm}"
+       ],
+       [
+        "V_{bi,C}",
+        "集电结内建电势",
+        "V"
+       ],
+       [
+        "N_B, N_C",
+        "基区与集电区掺杂浓度",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "厄利效应一阶电流模型",
+      "tex": "I_C \\approx I_S\\exp\\!\\left(\\frac{V_{BE}}{V_T}\\right)\\left(1 + \\frac{V_{CE}}{V_A}\\right)",
+      "meaning": "放大区 $I_C$ 随 $V_{CE}$ 近似线性上扬的常用紧凑公式；适用于小调制（$V_{CE} \\ll V_A$）与恒定基区近似。",
+      "vars": [
+       [
+        "V_A",
+        "厄利电压（正值）",
+        "V"
+       ],
+       [
+        "V_{CE}",
+        "集电极-发射极电压",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "厄利电压的电荷-电容物理表达式",
+      "tex": "V_A = -\\frac{W_B}{\\partial W_B / \\partial V_{CB}} = \\frac{q N_B W_B}{C_{jC}'} = \\frac{Q_B'}{C_{jC}'}",
+      "meaning": "精确揭示 $V_A$ 由单位面积中性基区电荷 $Q_B'$ 与 CB 结单位面积耗尽电容 $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C}$ 之比决定；适用于任意一维基区（将 $qN_B W_B$ 推广为积分电荷 $Q_B'$）。",
+      "vars": [
+       [
+        "Q_B'",
+        "单位面积中性基区多数载流子电荷",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "C_{jC}'",
+        "单位面积 CB 结势垒电容",
+        "\\text{F/cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "小信号输出电阻与本征增益",
+      "tex": "r_o = \\left(\\frac{\\partial I_C}{\\partial V_{CE}}\\right)^{-1} = \\frac{V_A + V_{CE}}{I_C} \\approx \\frac{V_A}{I_C}, \\quad g_m r_o \\approx \\frac{V_A}{V_T}",
+      "meaning": "给出共发射极输出电阻 $r_o$ 及单管最大无负载电压增益 $g_m r_o$；表明单级 BJT 放大器的本征增益极限几乎只由 $V_A$ 与温度决定。",
+      "vars": [
+       [
+        "r_o",
+        "小信号输出电阻",
+        "\\Omega"
+       ],
+       [
+        "g_m",
+        "跨导 $I_C/V_T$",
+        "S"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从正向放大区理想集电极电流 $I_C = \\frac{q A D_{nB} n_i^2}{N_B W_B(V_{CB})} e^{V_{BE}/V_T}$ 出发，在固定 $V_{BE}$ 下对 $V_{CB}$（近似等于对 $V_{CE}$）求偏导。",
+     "得到相对变化率 $\\frac{1}{I_C}\\frac{\\partial I_C}{\\partial V_{CB}} = -\\frac{1}{W_B}\\frac{\\partial W_B}{\\partial V_{CB}}$。",
+     "在基区边缘，中性宽度减少 $-dW_B$ 所暴露出的负电离受主电荷变化量恰等于 CB 结耗尽电容充放电量：$dQ_{\\text{dep}}' = q N_B (-dW_B) = C_{jC}' dV_{CB}$，因此 $-\\frac{\\partial W_B}{\\partial V_{CB}} = \\frac{C_{jC}'}{q N_B}$。",
+     "按厄利电压定义 $\\frac{1}{V_A} \\equiv \\frac{1}{I_C}\\frac{\\partial I_C}{\\partial V_{CB}}$，代入上式立得 $V_A = \\frac{q N_B W_B}{C_{jC}'} = \\frac{Q_B'}{C_{jC}'}$。",
+     "对 $I_C(V_{CE})$ 在工作点附近做一阶泰勒展开，得 $I_C \\approx I_{C0}\\left(1 + \\frac{V_{CE}}{V_A}\\right)$，从而切线斜率 $\\frac{\\partial I_C}{\\partial V_{CE}} = \\frac{I_{C0}}{V_A} \\approx \\frac{I_C}{V_A+V_{CE}}$，倒数即为 $r_o \\approx V_A/I_C$。",
+     "结合跨导 $g_m = \\frac{\\partial I_C}{\\partial V_{BE}} = \\frac{I_C}{V_T}$，立得单管本征增益 $g_m r_o \\approx \\frac{V_A}{V_T}$。"
+    ],
+    "example": "某硅 NPN BJT 在 300 K（$\\varepsilon_s=1.036\\times 10^{-12}\\,\\text{F/cm}$，$n_i=1.0\\times 10^{10}\\,\\text{cm}^{-3}$，$V_T=25.85\\,\\text{mV}$）具有均匀掺杂 $N_B=5.0\\times 10^{16}\\,\\text{cm}^{-3}$、$N_C=2.0\\times 10^{15}\\,\\text{cm}^{-3}$。在偏置 $V_{CB}=5.0\\,\\text{V}$ 时测得有效中性基区宽度 $W_B=0.40\\,\\mu\\text{m}=4.0\\times 10^{-5}\\,\\text{cm}$，工作电流 $I_C=1.0\\,\\text{mA}$。计算：（1）CB 结内建电势 $V_{bi,C} = 0.02585\\ln\\!\\left(\\frac{5\\times 10^{16}\\times 2\\times 10^{15}}{10^{20}}\\right)=0.714\\,\\text{V}$；（2）总 CB 耗尽宽度 $W_{\\text{dep},C}=\\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times (0.714+5.0)}{1.602\\times 10^{-19}}\\left(\\frac{1}{5\\times 10^{16}}+\\frac{1}{2\\times 10^{15}}\\right)} = \\sqrt{7.39\\times 10^7\\times 5.20\\times 10^{-16}} = 1.96\\,\\mu\\text{m}$，其中伸入基区 $x_{pC}=1.96\\times\\frac{2}{52}=0.075\\,\\mu\\text{m}$；（3）单位面积结电容 $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C} = 5.29\\,\\text{nF/cm}^2$；（4）基区电荷 $Q_B' = 1.602\\times 10^{-19}\\times 5.0\\times 10^{16}\\times 4.0\\times 10^{-5} = 3.20\\times 10^{-7}\\,\\text{C/cm}^2$；（5）厄利电压 $V_A = Q_B'/C_{jC}' = 60.6\\,\\text{V}$；小信号输出电阻 $r_o \\approx 60.6\\,\\text{V}/1.0\\,\\text{mA} = 60.6\\,\\text{k}\\Omega$；单管本征电压增益 $g_m r_o = 60.6/0.02585 \\approx 2340$。",
+    "numbers": "典型硅 BJT 厄利电压：$V_A \\sim 30\\text{–}150\\,\\text{V}$（高压/模拟 NPN 可达 $>100\\,\\text{V}$，超薄基区高频管常降至 $15\\text{–}40\\,\\text{V}$；SiGe 缓变基区 HBT 借 Ge 组分抑制调制可实现 $V_A > 100\\,\\text{V}$ 且保持高 $f_T$）；典型本征增益 $g_m r_o \\sim 1000\\text{–}5000$。",
+    "history": "1952 年 11 月，贝尔实验室的詹姆斯·厄利（James M. Early）在《Proc. IRE》发表论文《结型晶体管中空间电荷层展宽的影响》，首次定量解释了实测晶体管有限输出电导与基区反馈电导的物理根源。该发现随后启发他提出了内置本征层的 PNIP/NPIN 晶体管结构，显著提升了晶体管的高频与高压性能。",
+    "applications": "厄利效应直接决定了模拟集成电路中电流镜的匹配精度、共发射极放大器的开环电压增益上限；电路中常通过共源共栅（Cascode）结构固定下管的 $V_{CE}$ 来有效屏蔽厄利效应。",
+    "misconceptions": [
+     "误区：“厄利电压 $V_A$ 是晶体管能承受的反向击穿电压，超过它就会烧毁。” 纠正：$-V_A$ 只是将正向放大区 $I_C\\text{–}V_{CE}$ 斜线反向延长到负半轴的交点，是一个表征输出曲线平坦程度的抽象参数（越大越理想），与集电结雪崩击穿电压 $BV_{CEO}$ 完全不同（通常 $BV_{CEO} < V_A$）。",
+     "误区：“在模拟设计中，提高 $V_A$ 没有任何代价。” 纠正：在普通同质结硅 BJT 中，通过增加 $N_B$ 或 $W_B$ 来提高 $V_A$ 会直接压低 $\\beta_F$ 并增加基区渡越时间从而降低 $f_T$；降低 $N_C$ 虽能提高 $V_A$，但又会提前诱发高电流下的柯克效应。",
+     "误区：“厄利效应是 $I_C\\text{–}V_{CE}$ 曲线上扬的唯一原因。” 纠正：在较高功率下，器件自热效应（$P=I_C V_{CE}$ 导致结温升高、$n_i^2$ 增大）以及接近击穿区的弱雪崩倍增也会使 $I_C$ 随 $V_{CE}$ 陡峭上扬，实测提取 $V_A$ 时常需采用脉冲测试以排除自热干扰。"
+    ],
+    "quiz": [
+     {
+      "q": "在均匀掺杂硅 NPN BJT 中，若保持其他参数不变而将集电区掺杂浓度 $N_C$ 降低一半，厄利电压 $V_A$ 将如何变化？",
+      "options": [
+       "增大",
+       "减小",
+       "完全不变",
+       "先减小后变为负值"
+      ],
+      "answer": 0,
+      "explain": "降低 $N_C$ 使集电结耗尽区更多地向集电区而非基区扩张（$C_{jC}'$ 减小），削弱了对中性基区宽度 $W_B$ 的调制，由 $V_A=Q_B'/C_{jC}'$ 可知 $V_A$ 增大。"
+     },
+     {
+      "q": "某 BJT 的厄利电压 $V_A=80\\,\\text{V}$，在 300 K（$V_T\\approx 25.9\\,\\text{mV}$）、$I_C=2.0\\,\\text{mA}$ 处工作，其小信号输出电阻 $r_o$（取 $r_o\\approx V_A/I_C$）与本征增益 $g_m r_o$ 分别约为多少？",
+      "options": [
+       "$40\\,\\text{k}\\Omega$，约 3090",
+       "$80\\,\\text{k}\\Omega$，约 1545",
+       "$40\\,\\text{k}\\Omega$，约 80",
+       "$160\\,\\text{k}\\Omega$，约 6180"
+      ],
+      "answer": 0,
+      "explain": "$r_o \\approx V_A/I_C = 80\\,\\text{V}/2.0\\,\\text{mA} = 40\\,\\text{k}\\Omega$；$g_m r_o \\approx V_A/V_T = 80/0.02585 \\approx 3095$（约 3090）。"
+     },
+     {
+      "q": "当反向偏压 $V_{CE}$ 持续增大，以致集电结耗尽区完全吞并中性基区并与发射结耗尽区接触时，这种现象称为？",
+      "options": [
+       "柯克效应（Kirk Effect）",
+       "基区穿通（Punch-through）",
+       "韦伯斯特效应（Webster Effect）",
+       "齐纳击穿（Zener Breakdown）"
+      ],
+      "answer": 1,
+      "explain": "当 $W_B(V_{CB})\\to 0$ 时，CB 与 EB 两个耗尽区直接相连，发射结势垒被集电极电压直接拉低导致电流剧增，称为基区穿通（Punch-through）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Early effect (base-width modulation) occurs when increasing the reverse bias on the collector–base junction widens its depletion region into the base, narrowing the neutral base width $W_B$, causing $I_C$ to slope upward with $V_{CE}$ and imposing a finite output resistance $r_o$.",
+    "analogy": "Think of the neutral base as a thin sponge squeezed between two spring-loaded plates (the EB and CB depletion regions): increasing $V_{CE}$ pushes the right plate harder into the sponge, thinning $W_B$ so water (diffusing electrons) flows through faster ($I_C$ rises). Where the picture breaks is the mechanism: the lattice is not mechanically compressed—instead, reverse voltage strips mobile holes from the base edge, uncovering fixed ionized acceptors; moreover, because $x_{pC}$ varies as a square root of voltage, the extrapolated lines only converge to a single Early voltage $-V_A$ as a first-order approximation.",
+    "principle": [
+     "An ideal BJT in forward-active mode delivers a collector current $I_C$ independent of $V_{CE}$, producing flat horizontal output curves. In a real device, increasing $V_{CE}$ increases the collector–base reverse bias $V_{CB}=V_{CE}-V_{BE}$, expanding the CB depletion region $W_{\\text{dep},C} \\propto \\sqrt{V_{bi,C}+V_{CB}}$. Because depletion widens into both sides of the junction, its penetration $x_{pC}$ into the base grows and shrinks the effective neutral base width $W_B(V_{CB})=W_{B,\\text{met}}-x_{pE}-x_{pC}(V_{CB})$—the **base-width modulation** first analyzed by J. M. Early in 1952.",
+     "Dragging the $V_{CE}$ slider rightward in the interactive animation shifts the CB depletion boundary left into the base, shrinking the base of the minority-electron concentration triangle and steepening its slope. Because $I_C \\propto 1/W_B$, $I_C$ climbs with $V_{CE}$ at fixed $V_{BE}$; the same upward tilt appears on constant-$I_B$ curves because $I_B$ in modern Si BJTs is dominated by emitter hole back-injection (insensitive to $W_B$, so fixed $I_B$ holds $V_{BE}$ nearly fixed, while reduced base recombination slightly boosts $\\beta_F$ as well).",
+     "Extrapolating the active-region tangents backward intersects the negative $V_{CE}$ axis near a common point $-V_A$, defining the **Early voltage** $V_A>0$. Under the depletion approximation for modest modulation ($V_{CE}\\ll V_A$), $I_C \\approx I_S e^{V_{BE}/V_T}(1+V_{CE}/V_A)$, yielding small-signal output resistance $r_o = (\\partial I_C/\\partial V_{CE})^{-1} \\approx V_A/I_C$. Physically, $V_A = Q_B'/C_{jC}'$—the neutral base charge per unit area divided by the CB depletion capacitance per unit area—showing immediately that $V_A$ increases with larger base dose ($N_B W_B$) or lighter collector doping ($N_C$, which shifts depletion into the collector instead of the base).",
+     "Base-width modulation sets a classic BJT design trade-off: raising $N_B W_B$ boosts $V_A$ and single-transistor intrinsic gain $g_m r_o = V_A/V_T$, but lowers $\\beta_F$ and lengthens base transit time (reducing $f_T$), making the $\\beta_F V_A$ product a standard figure of merit. At extreme $V_{CE}$, $W_B(V_{CB})$ can collapse to zero so the CB and EB depletion layers touch—**base punch-through**—causing an uncontrolled current surge."
+    ],
+    "equations": [
+     {
+      "name": "Base-Width Modulation (Abrupt Depletion)",
+      "tex": "W_B(V_{CB}) = W_{B0} - \\Delta x_{pC}(V_{CB}), \\quad x_{pC} = \\sqrt{\\frac{2\\varepsilon_s(V_{bi,C}+V_{CB})}{q N_B}\\cdot\\frac{N_C}{N_B+N_C}}",
+      "meaning": "Penetration of the reverse-biased CB depletion layer into a uniformly doped base under the abrupt-junction depletion approximation; $N_B \\gg N_C$ keeps $x_{pC}$ small.",
+      "vars": [
+       [
+        "W_B",
+        "Effective neutral base width",
+        "cm"
+       ],
+       [
+        "x_{pC}",
+        "CB depletion penetration into the base",
+        "cm"
+       ],
+       [
+        "\\varepsilon_s",
+        "Si permittivity ($11.7\\varepsilon_0\\approx 1.036\\times 10^{-12}$)",
+        "\\text{F/cm}"
+       ],
+       [
+        "V_{bi,C}",
+        "Collector–base built-in potential",
+        "V"
+       ],
+       [
+        "N_B, N_C",
+        "Base and collector doping concentrations",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "First-Order Early Current Model",
+      "tex": "I_C \\approx I_S\\exp\\!\\left(\\frac{V_{BE}}{V_T}\\right)\\left(1 + \\frac{V_{CE}}{V_A}\\right)",
+      "meaning": "Compact linear approximation for the upward-sloping active-region $I_C(V_{CE})$ curve, valid for small modulation ($V_{CE}\\ll V_A$).",
+      "vars": [
+       [
+        "V_A",
+        "Early voltage (positive parameter)",
+        "V"
+       ],
+       [
+        "V_{CE}",
+        "Collector–emitter voltage",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Charge–Capacitance Expression for $V_A$",
+      "tex": "V_A = -\\frac{W_B}{\\partial W_B / \\partial V_{CB}} = \\frac{q N_B W_B}{C_{jC}'} = \\frac{Q_B'}{C_{jC}'}",
+      "meaning": "Relates $V_A$ directly to neutral base charge per unit area $Q_B'$ divided by CB junction capacitance per unit area $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C}$; generalizes to any 1D base profile.",
+      "vars": [
+       [
+        "Q_B'",
+        "Neutral base majority charge per unit area",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "C_{jC}'",
+        "CB depletion capacitance per unit area",
+        "\\text{F/cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Output Resistance & Intrinsic Voltage Gain",
+      "tex": "r_o = \\left(\\frac{\\partial I_C}{\\partial V_{CE}}\\right)^{-1} = \\frac{V_A + V_{CE}}{I_C} \\approx \\frac{V_A}{I_C}, \\quad g_m r_o \\approx \\frac{V_A}{V_T}",
+      "meaning": "Small-signal output resistance $r_o$ and unloaded single-stage voltage gain limit $g_m r_o$, showing that intrinsic gain is set primarily by $V_A$ and temperature.",
+      "vars": [
+       [
+        "r_o",
+        "Small-signal output resistance",
+        "\\Omega"
+       ],
+       [
+        "g_m",
+        "Transconductance $I_C/V_T$",
+        "S"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start with the forward-active diffusion current $I_C = \\frac{q A D_{nB} n_i^2}{N_B W_B(V_{CB})} e^{V_{BE}/V_T}$ and differentiate with respect to $V_{CB}$ (approximately $V_{CE}$) at fixed $V_{BE}$.",
+     "This yields the fractional sensitivity $\\frac{1}{I_C}\\frac{\\partial I_C}{\\partial V_{CB}} = -\\frac{1}{W_B}\\frac{\\partial W_B}{\\partial V_{CB}}$.",
+     "By charge conservation across the CB depletion boundary, uncovering a slice $-dW_B$ of base acceptors equals the incremental depletion charge $dQ_{\\text{dep}}' = q N_B (-dW_B) = C_{jC}' dV_{CB}$, giving $-\\frac{\\partial W_B}{\\partial V_{CB}} = \\frac{C_{jC}'}{q N_B}$.",
+     "Defining $\\frac{1}{V_A} \\equiv \\frac{1}{I_C}\\frac{\\partial I_C}{\\partial V_{CB}}$ immediately gives $V_A = \\frac{q N_B W_B}{C_{jC}'} = \\frac{Q_B'}{C_{jC}'}$.",
+     "A first-order expansion around the operating point yields $I_C \\approx I_{C0}(1 + V_{CE}/V_A)$, whose reciprocal slope is $r_o = (V_A + V_{CE})/I_C \\approx V_A/I_C$.",
+     "Multiplying by transconductance $g_m = I_C/V_T$ produces the bias-independent intrinsic gain $g_m r_o \\approx V_A/V_T$."
+    ],
+    "example": "A uniformly doped Si NPN BJT at 300 K ($\\varepsilon_s=1.036\\times 10^{-12}\\,\\text{F/cm}$, $n_i=1.0\\times 10^{10}\\,\\text{cm}^{-3}$, $V_T=25.85\\,\\text{mV}$) has $N_B=5.0\\times 10^{16}\\,\\text{cm}^{-3}$ and $N_C=2.0\\times 10^{15}\\,\\text{cm}^{-3}$. At $V_{CB}=5.0\\,\\text{V}$, the neutral base width is $W_B=0.40\\,\\mu\\text{m}=4.0\\times 10^{-5}\\,\\text{cm}$ and $I_C=1.0\\,\\text{mA}$. (1) Built-in potential: $V_{bi,C}=0.02585\\ln\\!\\left(\\frac{5\\times 10^{16}\\times 2\\times 10^{15}}{10^{20}}\\right)=0.714\\,\\text{V}$. (2) Total CB depletion width: $W_{\\text{dep},C}=\\sqrt{\\frac{2\\times 1.036\\times 10^{-12}\\times (0.714+5.0)}{1.602\\times 10^{-19}}\\left(\\frac{1}{5\\times 10^{16}}+\\frac{1}{2\\times 10^{15}}\\right)} = \\sqrt{7.39\\times 10^7\\times 5.20\\times 10^{-16}} = 1.96\\,\\mu\\text{m}$, penetrating $x_{pC}=1.96\\times(2/52)=0.075\\,\\mu\\text{m}$ into the base. (3) Area capacitance: $C_{jC}'=\\varepsilon_s/W_{\\text{dep},C}=5.29\\,\\text{nF/cm}^2$. (4) Base charge: $Q_B'=1.602\\times 10^{-19}\\times 5.0\\times 10^{16}\\times 4.0\\times 10^{-5}=3.20\\times 10^{-7}\\,\\text{C/cm}^2$. (5) Early voltage $V_A=Q_B'/C_{jC}'=60.6\\,\\text{V}$, output resistance $r_o\\approx 60.6\\,\\text{V}/1.0\\,\\text{mA}=60.6\\,\\text{k}\\Omega$, and intrinsic gain $g_m r_o=60.6/0.02585\\approx 2340$.",
+    "numbers": "Typical Si BJT Early voltages: $V_A\\sim 30\\text{–}150\\,\\text{V}$ ($>100\\,\\text{V}$ in precision analog NPNs, $15\\text{–}40\\,\\text{V}$ in ultrathin-base RF devices; graded-base SiGe HBTs achieve $V_A>100\\,\\text{V}$ alongside high $f_T$); intrinsic gain $g_m r_o\\sim 1000\\text{–}5000$.",
+    "history": "In November 1952, James M. Early at Bell Labs published \"Effects of Space-Charge Layer Widening in Junction Transistors\" in Proc. IRE, explaining the finite output conductance and base feedback of real junction transistors. The insight also led him to invent the PNIP/NPIN intrinsic-collector transistor for higher speed and voltage handling.",
+    "applications": "The Early effect limits current-mirror accuracy and single-stage open-loop voltage gain in analog ICs; designers routinely employ cascode stages to pin the lower transistor's $V_{CE}$ and suppress Early-effect errors.",
+    "misconceptions": [
+     "Misconception: \"The Early voltage $V_A$ is the transistor's breakdown voltage.\" Correction: $-V_A$ is merely the extrapolated negative-axis intercept of active-region $I_C\\text{–}V_{CE}$ slopes—a flatness figure of merit (higher is better)—and is unrelated to avalanche breakdown $BV_{CEO}$ (which is often smaller than $V_A$).",
+     "Misconception: \"Maximizing $V_A$ in a silicon BJT comes with no penalty.\" Correction: Increasing $N_B$ or $W_B$ to raise $V_A$ directly reduces $\\beta_F$ and $f_T$, while lowering $N_C$ makes the device more susceptible to high-current Kirk base push-out.",
+     "Misconception: \"Base-width modulation is the only reason active-region $I_C\\text{–}V_{CE}$ curves slope upward.\" Correction: At higher power, self-heating ($P=I_C V_{CE}$ raising $T$ and $n_i^2$) and weak avalanche multiplication near breakdown also bend $I_C$ upward; pulsed measurements are often required to extract true $V_A$."
+    ],
+    "quiz": [
+     {
+      "q": "In a uniformly doped silicon NPN BJT, if the collector doping $N_C$ is cut in half while all other parameters remain fixed, how does the Early voltage $V_A$ change?",
+      "options": [
+       "It increases",
+       "It decreases",
+       "It stays exactly the same",
+       "It drops and turns negative"
+      ],
+      "answer": 0,
+      "explain": "Lowering $N_C$ widens the CB depletion layer primarily into the collector rather than the base, reducing $C_{jC}'$ and thus increasing $V_A = Q_B'/C_{jC}'$."
+     },
+     {
+      "q": "A BJT with $V_A=80\\,\\text{V}$ operates at $I_C=2.0\\,\\text{mA}$ and 300 K ($V_T\\approx 25.9\\,\\text{mV}$). What are its approximate $r_o \\approx V_A/I_C$ and intrinsic gain $g_m r_o$?",
+      "options": [
+       "$40\\,\\text{k}\\Omega$ and $\\approx 3090$",
+       "$80\\,\\text{k}\\Omega$ and $\\approx 1545$",
+       "$40\\,\\text{k}\\Omega$ and $\\approx 80$",
+       "$160\\,\\text{k}\\Omega$ and $\\approx 6180$"
+      ],
+      "answer": 0,
+      "explain": "$r_o \\approx V_A/I_C = 80\\,\\text{V}/2.0\\,\\text{mA} = 40\\,\\text{k}\\Omega$, and $g_m r_o \\approx V_A/V_T = 80/0.02585 \\approx 3095$ ($\\approx 3090$)."
+     },
+     {
+      "q": "What phenomenon occurs if reverse bias $V_{CE}$ becomes large enough for the CB depletion region to consume the entire neutral base and touch the EB depletion region?",
+      "options": [
+       "Kirk effect",
+       "Base punch-through",
+       "Webster effect",
+       "Zener breakdown"
+      ],
+      "answer": 1,
+      "explain": "When $W_B(V_{CB})\\to 0$, the CB and EB depletion layers merge, lowering the emitter barrier directly with $V_{CE}$ and causing punch-through current runaway."
+     }
+    ]
+   }
+  },
+  "kirk_effect": {
+   "zh": {
+    "summary": "在大集电极电流密度下，基区大注入（Webster 效应）与高速穿越轻掺杂集电区的移动电子中和空间电荷引发的柯克效应（基区向集电区展宽）共同导致 BJT 电流增益 $\\beta_F$ 与特征频率 $f_T$ 急剧跌落。",
+    "analogy": "可以把集电结耗尽区想象成一条原本空旷的下坡高速通道（正电离施主形成向下的陡坡电场），进入通道的电子以限速 $v_{\\text{sat}}$ 飞驰而下。当车流（$J_C$）太密时，大量带负电的“电子车队”抵消了路面原本的正电荷坡度，使入口处的下坡变平甚至消失；原本留在山顶（基区）的空穴便趁机涌入通道维持电中性，相当于把平坦的基区硬生生往集电区推出了一大截（基区展宽）。该类比的局限在于：车流拥堵并不会改变道路本身的斜率，而在半导体中，移动电子的电荷直接作为源项进入泊松方程 $\\nabla\\cdot E = \\rho/\\varepsilon_s$，实实在在地重塑了电场分布。",
+    "principle": [
+     "真实 BJT 的直流增益 $\\beta_F(I_C)$ 与特征频率 $f_T(I_C)$ 在高电流下都会出现显著滚降（Roll-off），背后由两种截然不同但常相继或协同发生的高电流物理机制主导：**基区大注入（Webster 效应）**与**集电区空间电荷调制（柯克效应 / Kirk Effect）**。",
+     "**基区大注入（Webster 效应，1954）**：当注入基区的少数载流子电子浓度 $n_B(0)$ 接近甚至超过基区受主掺杂 $N_B$ 时，小注入假设失效。为维持基区电中性，多数载流子空穴浓度被迫同步抬升至 $p_B = N_B + n_B \\approx n_B$。这导致两个直接后果：其一，由 $p_B n_B = n_i^2 e^{V_{BE}/V_T}$ 可知 $n_B \\approx n_i e^{V_{BE}/(2V_T)}$，集电极电流斜率从 $n=1$ 折半为 $n=2$（尽管基区同时出现辅助扩散的内建电场使有效扩散系数翻倍至 $2D_{nB}$）；其二，基区空穴浓度剧增推动反向注入发射区的空穴电流 $I_B$ 仍按 $e^{V_{BE}/V_T}$ 增长，于是 $\\beta_F = I_C/I_B \\propto 1/I_C$ 迅速下滑。",
+     "**柯克效应（基区展宽，1962）**：现代平面与双扩散 BJT 为承受高集电结击穿电压，普遍采用较轻掺杂的 $N^-$ 集电区外延层（厚度 $W_C$、掺杂 $N_C$）。在高电流密度 $J_C$ 下，以饱和速度 $v_{\\text{sat}}$（300 K 硅中约 $1.0\\times 10^7\\,\\text{cm/s}$）穿越集电结耗尽区的电子具有不可忽略的移动负电荷密度 $n_C = J_C/(q v_{\\text{sat}})$，使集电区净空间电荷密度降为 $\\rho = q(N_C - n_C)$。在交互动画中向右拖动 $J_C$（或 $V_{BE}$）滑块，可以看到集电区电场分布 $E(x)$ 的斜率从正变平、再反转为负——电场峰值从冶金 CB 结（$x=0$）一路迁移到 $N^-/N^+$ 埋层界面（$x=W_C$）。",
+     "当 $J_C$ 达到临界**柯克电流密度 $J_K$** 时，冶金结处的电场 $E(0)$ 坍缩为零；若 $J_C$ 继续增大，原本被电场阻挡在基区的空穴涌入 $N^-$ 集电区以中和多余电子，使准中性基区的有效宽度急剧向集电区延伸（$W_{B,\\text{eff}} = W_B + \\Delta W_B$，即 Base Push-out）。有效基区瞬间变宽使基区渡越时间 $\\tau_B \\propto W_{B,\\text{eff}}^2/(2D_n)$ 按平方律暴增，导致 $f_T$ 断崖式跌落，同时扩大的准中性基区储存更多空穴、增加有效古梅尔数并拉低 $\\beta_F$。若在动画中提高 $V_{CB}$ 滑块或增大 $N_C$（减小 $W_C$），可看到 $J_K$ 右移、柯克效应被有效推迟，但代价是集电结击穿电压 $BV_{CBO}$ 下降与电容 $C_{jC}$ 增大。"
+    ],
+    "equations": [
+     {
+      "name": "集电区移动电荷修正的泊松方程",
+      "tex": "\\frac{dE}{dx} = \\frac{q}{\\varepsilon_s}\\left(N_C - \\frac{J_C}{q v_{\\text{sat}}}\\right)",
+      "meaning": "描述速度饱和假设下（$|E|$ 足够强使电子以 $v_{\\text{sat}}$ 漂移）$N^-$ 集电外延层内的电场梯度；当 $J_C > q v_{\\text{sat}} N_C$ 时斜率反号，电场峰值移向 $N^-/N^+$ 边界。",
+      "vars": [
+       [
+        "E",
+        "集电区电场（沿 $x$ 方向）",
+        "\\text{V/cm}"
+       ],
+       [
+        "N_C",
+        "集电外延层施主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "J_C",
+        "集电极电流密度",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "电子饱和漂移速度（300 K 硅约 $1.0\\times 10^7$）",
+        "\\text{cm/s}"
+       ],
+       [
+        "\\varepsilon_s",
+        "硅介电常数（$1.036\\times 10^{-12}$）",
+        "\\text{F/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "临界柯克电流密度",
+      "tex": "J_K = q v_{\\text{sat}}\\left[N_C + \\frac{2\\varepsilon_s(V_{CB} + V_{bi,C})}{q W_C^2}\\right]",
+      "meaning": "给出冶金 CB 结处电场降为零（基区开始向集电区展宽）的临界电流密度；假设整个 $N^-$ 外延层 $W_C$ 完全耗尽且载流子处于速度饱和。",
+      "vars": [
+       [
+        "J_K",
+        "柯克效应起始电流密度",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "W_C",
+        "$N^-$ 集电外延层厚度",
+        "cm"
+       ],
+       [
+        "V_{CB}",
+        "集-基反向偏压",
+        "V"
+       ],
+       [
+        "V_{bi,C}",
+        "集电结内建电势",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Webster 大注入近似关系",
+      "tex": "n_B(0) \\approx n_i \\exp\\!\\left(\\frac{V_{BE}}{2 V_T}\\right), \\quad I_C \\propto \\exp\\!\\left(\\frac{V_{BE}}{2 V_T}\\right) \\;\\Rightarrow\\; \\beta_F \\propto \\frac{1}{I_C}",
+      "meaning": "当 $n_B(0) \\gg N_B$ 时基区电中性迫使 $p_B\\approx n_B$，使 $I_C$ 理想因子趋近 2，而空穴逆流仍近似按 $e^{V_{BE}/V_T}$ 增长，导致 $\\beta_F$ 随 $I_C$ 反比下降。",
+      "vars": [
+       [
+        "n_B(0)",
+        "发射结边缘基区电子浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "V_{BE}",
+        "基-射正向结压降",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "基区展宽对基区渡越时间的影响",
+      "tex": "\\tau_B = \\frac{W_{B,\\text{eff}}^2}{2 D_{nB}}, \\quad f_T = \\frac{1}{2\\pi \\tau_{ec}}",
+      "meaning": "基区展宽使 $W_{B,\\text{eff}}$ 增大，而基区渡越时间 $\\tau_B$ 与其平方成正比，从而迅速主导总渡越时间 $\\tau_{ec}$ 并造成特征频率 $f_T$ 骤降。",
+      "vars": [
+       [
+        "\\tau_B",
+        "基区少子渡越时间",
+        "s"
+       ],
+       [
+        "W_{B,\\text{eff}}",
+        "展宽后的有效中性基区宽度",
+        "cm"
+       ],
+       [
+        "f_T",
+        "单位电流增益特征频率",
+        "Hz"
+       ],
+       [
+        "\\tau_{ec}",
+        "总发射极-集电极渡越时间",
+        "s"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在厚度为 $W_C$、掺杂为 $N_C$ 的 $N^-$ 集电外延层中（$x=0$ 为冶金 CB 结，$x=W_C$ 为 $N^-/N^+$ 埋层界面），电子以饱和速度 $v_{\\text{sat}}$ 穿越，其浓度为 $n_C = J_C/(q v_{\\text{sat}})$。",
+     "以电场幅值 $|E(x)|$（方向从集电区指向基区）写出泊松方程：$\\frac{d|E|}{dx} = \\frac{q}{\\varepsilon_s}(n_C - N_C)$。",
+     "当 $n_C < N_C$ 时 $|E(x)|$ 在 $x=0$ 处最大；随着 $J_C$ 增大至 $n_C = N_C$（$J_0 = q v_{\\text{sat}} N_C$），净空间电荷为零，$|E(x)|$ 在外延层内变为常数。",
+     "继续增大 $J_C$ 使 $n_C > N_C$，$|E(x)|$ 随 $x$ 线性上升，最低点落在 $x=0$、最高点落在 $x=W_C$。",
+     "柯克效应的临界判据为冶金结处电场恰好归零：$|E(0)| = 0$，此时整个外延层呈三角形电场分布，峰值 $|E(W_C)| = \\frac{q}{\\varepsilon_s}(n_C - N_C)W_C$。",
+     "电场积分必等于总集电结压降：$V_{CB}+V_{bi,C} = \\int_0^{W_C}|E(x)|\\,dx = \\frac{1}{2}|E(W_C)|W_C = \\frac{q(n_C - N_C)W_C^2}{2\\varepsilon_s}$。",
+     "解出临界电子浓度 $n_{C,K} = N_C + \\frac{2\\varepsilon_s(V_{CB}+V_{bi,C})}{q W_C^2}$，两边同乘 $q v_{\\text{sat}}$ 即得临界柯克电流密度 $J_K$。"
+    ],
+    "example": "考虑 300 K 硅 NPN 高频晶体管（$v_{\\text{sat}}=1.0\\times 10^7\\,\\text{cm/s}$，$\\varepsilon_s=1.036\\times 10^{-12}\\,\\text{F/cm}$），其 $N^-$ 集电外延层参数为 $N_C=1.0\\times 10^{16}\\,\\text{cm}^{-3}$、$W_C=1.0\\,\\mu\\text{m}=1.0\\times 10^{-4}\\,\\text{cm}$，内建电势 $V_{bi,C}=0.75\\,\\text{V}$，工作于 $V_{CB}=2.25\\,\\text{V}$（$V_{CB}+V_{bi,C}=3.00\\,\\text{V}$），发射结面积 $A_E=1.0\\times 10^{-6}\\,\\text{cm}^2$。（1）电荷中和基准电流密度 $J_0 = q v_{\\text{sat}} N_C = 1.602\\times 10^{-19}\\times 10^7\\times 10^{16} = 1.60\\times 10^4\\,\\text{A/cm}^2$（$16.0\\,\\text{kA/cm}^2$）；（2）偏压修正项 $\\Delta n_C = \\frac{2\\times 1.036\\times 10^{-12}\\times 3.00}{1.602\\times 10^{-19}\\times (10^{-4})^2} = 3.88\\times 10^{15}\\,\\text{cm}^{-3}$；（3）临界柯克电流密度 $J_K = 1.602\\times 10^{-12}\\times (1.0\\times 10^{16}+3.88\\times 10^{15}) = 2.22\\times 10^4\\,\\text{A/cm}^2$（$22.2\\,\\text{kA/cm}^2$），对应临界集电极电流 $I_K = J_K A_E = 22.2\\,\\text{mA}$。若该管基区 $N_B=1.0\\times 10^{17}\\,\\text{cm}^{-3}$、$W_B=0.10\\,\\mu\\text{m}$、$D_{nB}=15\\,\\text{cm}^2/\\text{s}$，其基区 Webster 大注入起始密度约为 $J_W\\approx q D_{nB}N_B/W_B = 24.0\\,\\text{kA/cm}^2$，可见在此结构中柯克效应略早于 Webster 效应触发；一旦超过 $22.2\\,\\text{mA}$ 使 $W_{B,\\text{eff}}$ 展宽至 3 倍，基区渡越时间 $\\tau_B$ 将骤增 9 倍，导致 $f_T$ 与 $\\beta_F$ 剧跌。",
+    "numbers": "典型硅 BJT / SiGe HBT 柯克阈值：$J_K \\sim 10^3\\text{–}10^4\\,\\text{A/cm}^2$（常规模拟管），经选择性集电区注入（SIC）优化的高速射频 SiGe HBT 可达 $J_K \\sim 1\\text{–}20\\,\\text{mA}/\\mu\\text{m}^2$（即 $10^5\\text{–}2\\times 10^6\\,\\text{A/cm}^2$）；300 K 硅电子饱和速度 $v_{\\text{sat}}\\approx 1.0\\times 10^7\\,\\text{cm/s}$。",
+    "history": "1954 年，RCA 实验室的 W. M. Webster 率先提出基区高水平注入对 $\\beta_F$ 滚降的解释；1962 年，麻省理工学院林肯实验室的 C. T. Kirk Jr. 在《IRE Trans. Electron Devices》发表里程碑论文，揭示了轻掺杂集电区在高电流密度下因移动电荷中和导致的基区展宽机制。这一理论指导了数十年来射频 BJT 与 SiGe HBT 的集电区工程设计（如选择性集电区注入 SIC）。",
+    "applications": "决定射频功率放大器、毫米波 SiGe HBT 及大电流功率晶体管的峰值 $f_T$ 与最大线性工作电流；现代 BiCMOS 工艺普遍采用自对准选择性集电区注入（SIC）在发射极正下方局部提高 $N_C$，以拉高 $J_K$ 而不显著增加外基区-集电区寄生电容。",
+    "misconceptions": [
+     "误区：“柯克效应和普通电路饱和一样，都是因为外电路把 $V_{CE}$ 拉低了才发生的。” 纠正：柯克效应完全可以发生在较高的外加反偏压 $V_{CB}$ 下（器件远未进入电路饱和），它是由集电结耗尽区内部高速移动电子的负电荷抵消固定正电荷、造成局部内建电场坍缩引起的“内部准饱和”。",
+     "误区：“高电流下 $\\beta_F$ 下降全部归咎于发射极与基极串联电阻压降。” 纠正：串联电阻只会压低相同外加 $V_{BE}$ 下的 $I_C$ 和 $I_B$ 绝对值，但不会改变相同内部结压降下的比值 $I_C/I_B$；真正令 $\\beta_F$ 在大电流下骤降的物理机制是 Webster 大注入与柯克基区展宽。",
+     "误区：“为了彻底消灭柯克效应，应该把整个集电外延层都做成极重掺杂。” 纠正：全面提高 $N_C$ 会大幅压低集电结雪崩击穿电压 $BV_{CBO}$ 并显著增大寄生电容 $C_{jC}$（恶化高频增益与 $f_{\\max}$），因此工程上采用局部选择性注入（SIC）来折中平衡 $J_K$、$BV_{CEO}$ 与 $C_{jC}$。"
+    ],
+    "quiz": [
+     {
+      "q": "柯克效应（Kirk Effect）发生时，有效中性基区向轻掺杂集电区展宽的直接物理触发条件是？",
+      "options": [
+       "基区掺杂浓度超过发射区掺杂浓度",
+       "高电流密度下穿越 CB 耗尽区的电子电荷中和了施主正电荷，使冶金 CB 结处电场降为零",
+       "集电结发生齐纳隧穿击穿",
+       "发射结耗尽区宽度缩小到零"
+      ],
+      "answer": 1,
+      "explain": "当移动电子密度 $n_C = J_C/(q v_{\\text{sat}})$ 足够大、使 $J_C \\ge J_K$ 时，净空间电荷反转并使冶金 CB 结处电场归零，基区空穴涌入 $N^-$ 集电区造成基区展宽。"
+     },
+     {
+      "q": "若在动画中提高反向偏压 $V_{CB}$ 或提高集电区掺杂 $N_C$，临界柯克电流密度 $J_K$ 将如何变化？",
+      "options": [
+       "增大（推迟柯克效应发生）",
+       "减小（提前触发柯克效应）",
+       "保持不变",
+       "先减小后增大"
+      ],
+      "answer": 0,
+      "explain": "由 $J_K = q v_{\\text{sat}}\\left[N_C + \\frac{2\\varepsilon_s(V_{CB}+V_{bi,C})}{q W_C^2}\\right]$ 可知，增大 $V_{CB}$ 或 $N_C$ 均会提高 $J_K$，推迟基区展宽。"
+     },
+     {
+      "q": "发生柯克效应后，为什么 BJT 的特征频率 $f_T$ 会比电流增益 $\\beta_F$ 更剧烈地骤降？",
+      "options": [
+       "因为特征频率与集电极电阻成反比",
+       "因为有效基区展宽使基区渡越时间 $\\tau_B \\propto W_{B,\\text{eff}}^2$ 按平方律剧增",
+       "因为电子饱和速度 $v_{\\text{sat}}$ 在大电流下突然归零",
+       "因为发射结电容 $C_{jE}$ 变为无穷大"
+      ],
+      "answer": 1,
+      "explain": "基区渡越时间 $\\tau_B = W_{B,\\text{eff}}^2/(2 D_{nB})$ 对有效基区宽度呈平方敏感；基区向集电区展宽后，$\\tau_B$ 急剧增大，迅速拉低 $f_T = 1/(2\\pi\\tau_{ec})$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "At high collector current densities, base high-level injection (Webster effect) and mobile-electron space-charge neutralization in the lightly doped collector (Kirk effect, or base push-out) combine to sharply degrade both current gain $\\beta_F$ and cutoff frequency $f_T$.",
+    "analogy": "Imagine the collector–base depletion region as a steep downhill expressway built of fixed positive donor charges, down which electrons race at a speed limit $v_{\\text{sat}}$. When traffic ($J_C$) gets too dense, the negative charge of the packed electron convoy cancels the road's built-in slope until the entrance flattens out; holes waiting in the base then spill onto the flattened collector highway to maintain neutrality, stretching the base deep into the collector. Where the analogy breaks is physics: real cars cannot tilt asphalt, whereas mobile electrons enter Poisson's equation $\\nabla\\cdot E = \\rho/\\varepsilon_s$ directly and physically reshape the electric field.",
+    "principle": [
+     "Both DC current gain $\\beta_F(I_C)$ and unity-gain cutoff frequency $f_T(I_C)$ roll off steeply at high collector current due to two distinct—often overlapping—high-current mechanisms: **base high-level injection (Webster effect)** and **collector space-charge modulation (Kirk effect)**.",
+     "**Webster Effect (Base High-Level Injection, 1954)**: Once the injected electron density $n_B(0)$ approaches or exceeds base doping $N_B$, low-injection assumptions break down. Quasi-neutrality forces the base hole density to rise in tandem ($p_B = N_B + n_B \\approx n_B$). From the junction law $p_B n_B = n_i^2 e^{V_{BE}/V_T}$, $n_B$ scales only as $n_i e^{V_{BE}/(2V_T)}$, halving the logarithmic slope of $I_C$ to $n\\approx 2$ (even though an induced aiding field doubles the effective diffusivity to $2D_{nB}$). Meanwhile, the elevated base hole concentration drives emitter back-injection $I_B \\propto e^{V_{BE}/V_T}$, causing $\\beta_F = I_C/I_B \\propto 1/I_C$ to drop rapidly.",
+     "**Kirk Effect (Base Push-Out, 1962)**: Modern planar and double-diffused BJTs use a lightly doped $N^-$ collector epilayer (thickness $W_C$, doping $N_C$) to sustain high breakdown voltage. At large current density $J_C$, electrons crossing the CB depletion layer at saturation velocity $v_{\\text{sat}}$ ($\\approx 1.0\\times 10^7\\,\\text{cm/s}$ in Si at 300 K) carry a significant negative charge density $n_C = J_C/(q v_{\\text{sat}})$, reducing the net space charge to $\\rho = q(N_C - n_C)$. Dragging the $J_C$ (or $V_{BE}$) slider upward in the animation visibly tilts the collector field profile $E(x)$ from positive slope to flat to negative slope, shifting the peak electric field from the metallurgical CB junction ($x=0$) to the $N^-/N^+$ buried-collector interface ($x=W_C$).",
+     "At the critical **Kirk current density $J_K$**, the electric field at the metallurgical junction collapses to zero ($E(0)=0$). Above $J_K$, holes spill out of the $P$-base into the $N^-$ epilayer to neutralize the excess electrons, pushing the effective neutral base boundary into the collector ($W_{B,\\text{eff}} = W_B + \\Delta W_B$). Because base transit time scales quadratically as $\\tau_B = W_{B,\\text{eff}}^2/(2D_{nB})$, $f_T$ plummets immediately while extra stored base charge lowers $\\beta_F$. Increasing the $V_{CB}$ or $N_C$ slider (or thinning $W_C$) shifts $J_K$ higher and delays Kirk onset, at the classic cost of lower breakdown voltage $BV_{CBO}$ and higher $C_{jC}$."
+    ],
+    "equations": [
+     {
+      "name": "Collector Poisson Equation with Mobile Charge",
+      "tex": "\\frac{dE}{dx} = \\frac{q}{\\varepsilon_s}\\left(N_C - \\frac{J_C}{q v_{\\text{sat}}}\\right)",
+      "meaning": "Electric field gradient across the $N^-$ collector epilayer assuming velocity saturation; once $J_C > q v_{\\text{sat}} N_C$, the field slope reverses and the peak field migrates to the $N^-/N^+$ boundary.",
+      "vars": [
+       [
+        "E",
+        "Collector electric field along $x$",
+        "\\text{V/cm}"
+       ],
+       [
+        "N_C",
+        "Collector epilayer donor doping",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "J_C",
+        "Collector current density",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "Electron saturation velocity ($\\approx 1.0\\times 10^7$ in Si at 300 K)",
+        "\\text{cm/s}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Silicon permittivity ($1.036\\times 10^{-12}$)",
+        "\\text{F/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Critical Kirk Current Density",
+      "tex": "J_K = q v_{\\text{sat}}\\left[N_C + \\frac{2\\varepsilon_s(V_{CB} + V_{bi,C})}{q W_C^2}\\right]",
+      "meaning": "Collector current density at which the electric field at the metallurgical CB junction vanishes and base push-out begins; assumes full depletion of the $N^-$ epilayer $W_C$ and carrier velocity saturation.",
+      "vars": [
+       [
+        "J_K",
+        "Kirk onset current density",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "W_C",
+        "$N^-$ collector epilayer thickness",
+        "cm"
+       ],
+       [
+        "V_{CB}",
+        "Collector–base reverse bias",
+        "V"
+       ],
+       [
+        "V_{bi,C}",
+        "Collector–base built-in potential",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Webster High-Injection Scaling",
+      "tex": "n_B(0) \\approx n_i \\exp\\!\\left(\\frac{V_{BE}}{2 V_T}\\right), \\quad I_C \\propto \\exp\\!\\left(\\frac{V_{BE}}{2 V_T}\\right) \\;\\Rightarrow\\; \\beta_F \\propto \\frac{1}{I_C}",
+      "meaning": "When $n_B(0)\\gg N_B$, base neutrality forces $p_B\\approx n_B$, shifting the $I_C$ ideality factor toward 2 while hole back-injection still scales as $e^{V_{BE}/V_T}$, driving $\\beta_F \\propto 1/I_C$.",
+      "vars": [
+       [
+        "n_B(0)",
+        "Base electron density at EB edge",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "V_{BE}",
+        "Forward base–emitter voltage",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Base Transit Time & Cutoff Frequency",
+      "tex": "\\tau_B = \\frac{W_{B,\\text{eff}}^2}{2 D_{nB}}, \\quad f_T = \\frac{1}{2\\pi \\tau_{ec}}",
+      "meaning": "Because base transit time grows as the square of effective base width $W_{B,\\text{eff}}$, base push-out rapidly inflates total transit time $\\tau_{ec}$ and causes $f_T$ to plunge.",
+      "vars": [
+       [
+        "\\tau_B",
+        "Base transit time",
+        "s"
+       ],
+       [
+        "W_{B,\\text{eff}}",
+        "Pushed-out effective neutral base width",
+        "cm"
+       ],
+       [
+        "f_T",
+        "Unity-gain cutoff frequency",
+        "Hz"
+       ],
+       [
+        "\\tau_{ec}",
+        "Total emitter-to-collector delay",
+        "s"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Consider an $N^-$ collector epilayer of width $W_C$ and doping $N_C$ ($x=0$ at the metallurgical CB junction, $x=W_C$ at the $N^-/N^+$ buried layer) traversed by electrons at saturation velocity $v_{\\text{sat}}$, giving mobile density $n_C = J_C/(q v_{\\text{sat}})$.",
+     "Write Poisson's equation for the field magnitude $|E(x)|$ (pointing from collector to base): $\\frac{d|E|}{dx} = \\frac{q}{\\varepsilon_s}(n_C - N_C)$.",
+     "At low current ($n_C < N_C$), $|E(x)|$ peaks at $x=0$; at $J_0 = q v_{\\text{sat}} N_C$ ($n_C=N_C$), the net space charge vanishes and $|E(x)|$ is flat across $W_C$.",
+     "For $n_C > N_C$, $|E(x)|$ rises linearly with $x$, placing its minimum at $x=0$ and its peak at $x=W_C$.",
+     "Kirk base push-out begins precisely when the metallurgical-junction field collapses to zero, $|E(0)|=0$, creating a triangular field profile peaking at $|E(W_C)| = \\frac{q}{\\varepsilon_s}(n_C - N_C)W_C$.",
+     "Integrating $|E(x)|$ across $W_C$ must equal the total junction voltage: $V_{CB}+V_{bi,C} = \\frac{1}{2}|E(W_C)|W_C = \\frac{q(n_C - N_C)W_C^2}{2\\varepsilon_s}$.",
+     "Solving for the critical density $n_{C,K} = N_C + \\frac{2\\varepsilon_s(V_{CB}+V_{bi,C})}{q W_C^2}$ and multiplying by $q v_{\\text{sat}}$ yields $J_K$."
+    ],
+    "example": "Take a 300 K Si NPN RF transistor ($v_{\\text{sat}}=1.0\\times 10^7\\,\\text{cm/s}$, $\\varepsilon_s=1.036\\times 10^{-12}\\,\\text{F/cm}$) with an $N^-$ collector epilayer $N_C=1.0\\times 10^{16}\\,\\text{cm}^{-3}$, $W_C=1.0\\,\\mu\\text{m}=1.0\\times 10^{-4}\\,\\text{cm}$, $V_{bi,C}=0.75\\,\\text{V}$, biased at $V_{CB}=2.25\\,\\text{V}$ ($V_{CB}+V_{bi,C}=3.00\\,\\text{V}$), with emitter area $A_E=1.0\\times 10^{-6}\\,\\text{cm}^2$. (1) Neutralization density: $J_0 = q v_{\\text{sat}} N_C = 1.602\\times 10^{-19}\\times 10^7\\times 10^{16} = 16.0\\,\\text{kA/cm}^2$. (2) Voltage term: $\\Delta n_C = \\frac{2\\times 1.036\\times 10^{-12}\\times 3.00}{1.602\\times 10^{-19}\\times (10^{-4})^2} = 3.88\\times 10^{15}\\,\\text{cm}^{-3}$. (3) Critical Kirk current density: $J_K = 1.602\\times 10^{-12}\\times (1.0\\times 10^{16}+3.88\\times 10^{15}) = 22.2\\,\\text{kA/cm}^2$, corresponding to $I_K = J_K A_E = 22.2\\,\\text{mA}$. Comparing with a base of $N_B=1.0\\times 10^{17}\\,\\text{cm}^{-3}$, $W_B=0.10\\,\\mu\\text{m}$, and $D_{nB}=15\\,\\text{cm}^2/\\text{s}$, Webster onset occurs near $J_W\\approx q D_{nB}N_B/W_B = 24.0\\,\\text{kA/cm}^2$—so Kirk effect strikes first; pushing $W_{B,\\text{eff}}$ out by $3\\times$ above $22.2\\,\\text{mA}$ inflates $\\tau_B$ by $9\\times$ and crashes $f_T$ and $\\beta_F$.",
+    "numbers": "Typical Kirk threshold $J_K$: $10^3\\text{–}10^4\\,\\text{A/cm}^2$ in standard analog Si BJTs, pushed up to $1\\text{–}20\\,\\text{mA}/\\mu\\text{m}^2$ ($10^5\\text{–}2\\times 10^6\\,\\text{A/cm}^2$) in selectively implanted RF SiGe HBTs; 300 K Si electron $v_{\\text{sat}}\\approx 1.0\\times 10^7\\,\\text{cm/s}$.",
+    "history": "W. M. Webster (RCA Laboratories, 1954) first explained high-current $\\beta_F$ fall-off via high-level injection in the base, and C. T. Kirk Jr. (MIT Lincoln Laboratory, 1962) published the landmark collector space-charge base-push-out analysis in IRE Trans. Electron Devices. Kirk's theory has guided collector profile engineering—including selectively implanted collectors (SIC)—across decades of high-speed BJT and SiGe HBT scaling.",
+    "applications": "Sets the peak-$f_T$ current density and linear drive ceiling of RF power amplifiers, millimeter-wave SiGe HBTs, and high-current power BJTs; modern BiCMOS processes use a self-aligned selectively implanted collector (SIC) to boost $N_C$ strictly beneath the emitter, raising $J_K$ without bloating extrinsic $C_{jC}$.",
+    "misconceptions": [
+     "Misconception: \"Kirk effect is just ordinary circuit saturation caused by low $V_{CE}$.\" Correction: Kirk effect occurs even under substantial reverse bias $V_{CB}$ (well inside active external biasing); mobile electrons internally collapse the junction field, producing a quasi-saturation state driven by high current density.",
+     "Misconception: \"High-current $\\beta_F$ fall-off is caused primarily by emitter and base series resistances.\" Correction: Parasitic $R_E$ and $R_B$ lower both $I_C$ and $I_B$ at a given terminal $V_{BE}$ without altering their ratio at a fixed internal junction bias; true high-current $\\beta_F$ roll-off stems from Webster high injection and Kirk base push-out.",
+     "Misconception: \"Heavily doping the entire collector epilayer eliminates Kirk effect with no downside.\" Correction: Uniformly raising $N_C$ slashes collector breakdown voltage $BV_{CBO}$ and inflates parasitic capacitance $C_{jC}$ (degrading $f_{\\max}$), which is why fabs use localized SIC implants to balance $J_K$, $BV_{CEO}$, and $C_{jC}$."
+    ],
+    "quiz": [
+     {
+      "q": "What physical event directly triggers base push-out (Kirk effect) into a lightly doped $N^-$ collector epilayer?",
+      "options": [
+       "Base doping exceeding emitter doping",
+       "Mobile electrons at high $J_C$ neutralizing fixed donor charge until the electric field at the metallurgical CB junction drops to zero",
+       "Zener tunneling breakdown of the collector–base junction",
+       "The emitter–base depletion width shrinking to zero"
+      ],
+      "answer": 1,
+      "explain": "Once mobile electron charge $n_C=J_C/(q v_{\\text{sat}})$ exceeds $N_C$ sufficiently ($J_C\\ge J_K$), the electric field at the metallurgical CB junction collapses to zero, letting holes spill into the collector to widen the effective base."
+     },
+     {
+      "q": "If you raise the collector–base reverse bias $V_{CB}$ or collector doping $N_C$ in the animation, what happens to the critical Kirk current density $J_K$?",
+      "options": [
+       "It increases, delaying Kirk onset",
+       "It decreases, triggering Kirk onset earlier",
+       "It stays unchanged",
+       "It first decreases then increases"
+      ],
+      "answer": 0,
+      "explain": "From $J_K = q v_{\\text{sat}}\\left[N_C + \\frac{2\\varepsilon_s(V_{CB}+V_{bi,C})}{q W_C^2}\\right]$, raising either $V_{CB}$ or $N_C$ increases $J_K$ and postpones base push-out."
+     },
+     {
+      "q": "Why does the cutoff frequency $f_T$ plunge so steeply once Kirk base push-out begins?",
+      "options": [
+       "Because $f_T$ is inversely proportional to collector resistance",
+       "Because base transit time grows quadratically with effective base width ($\\tau_B \\propto W_{B,\\text{eff}}^2$)",
+       "Because electron saturation velocity drops abruptly to zero at high current",
+       "Because emitter depletion capacitance $C_{jE}$ diverges to infinity"
+      ],
+      "answer": 1,
+      "explain": "Since $\\tau_B = W_{B,\\text{eff}}^2/(2D_{nB})$, widening the effective neutral base into the collector causes $\\tau_B$ to soar quadratically and pulls down $f_T = 1/(2\\pi\\tau_{ec})$."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "bjt": {
+   "zh": "双极型晶体管（BJT）是最早开启固态电子革命的三端有源器件，通过电子与空穴两种载流子在背靠背 PN 结间的注入、扩散与收集，实现了指数级跨导、高电流驱动能力与极低的 $1/f$ 噪声。本模块将带你从发射结注入与基区少子扩散的核心机理出发，依次掌握四个工作区与输出特性、统一的 Ebers–Moll 模型与 Gummel 图诊断方法，并深入剖析限制实际放大增益与高频极限的厄利效应与柯克效应。",
+   "en": "Bipolar junction transistors (BJTs) launched the solid-state revolution by harnessing both electrons and holes across coupled PN junctions to deliver exponential transconductance, high current drive, and ultra-low $1/f$ noise. This section takes you from core minority-carrier injection and diffusion physics through the four operating regions, unified Ebers–Moll modeling and Gummel-plot diagnostics, and into the key non-ideal limits—Early base-width modulation and high-current Kirk base push-out."
+  }
+ }
+}
