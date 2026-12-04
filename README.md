@@ -1,6 +1,6 @@
 # 芯理 DeviceLab — 半导体器件实验室
 
-[English](README.en.md) · 姊妹项目：[FabPath 芯路 — 半导体工艺实验室](https://github.com/zkx1234567/semi-process-lab)
+[English](README.en.md) · 姊妹项目：[FabPath 芯路 — 半导体工艺实验室](https://github.com/zkx1234567/semi-process-lab) · **在线体验：<https://zkx1234567.github.io/semi-device-lab/>**
 
 **芯理 DeviceLab** 是一个纯静态、离线可用的交互式半导体**器件**教学实验室。FabPath 讲“芯片怎么造”，DeviceLab 讲“造出来的器件为什么这样工作”：从能带与载流子统计，到 pn 结、BJT、MOSFET，再到 FinFET/GAA、功率与宽禁带器件、光电器件、存储器和可靠性。每个器件、原理和效应都配有**可调参数的实时动画**、**带变量说明的公式**和**通俗讲解**，力求易懂而不失严谨。
 

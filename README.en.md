@@ -1,6 +1,6 @@
 # DeviceLab 芯理 — Semiconductor Device Lab
 
-[中文](README.md) · Sister project: [FabPath — Semiconductor Process Lab](https://github.com/zkx1234567/semi-process-lab)
+[中文](README.md) · Sister project: [FabPath — Semiconductor Process Lab](https://github.com/zkx1234567/semi-process-lab) · **Live demo: <https://zkx1234567.github.io/semi-device-lab/>**
 
 **DeviceLab** is a static, offline-capable interactive lab for learning semiconductor **devices**. FabPath shows how chips are made; DeviceLab explains why the devices behave as they do. It runs from band theory and carrier statistics through pn junctions, BJTs and MOSFETs to FinFET/GAA, power and wide-bandgap devices, optoelectronics, memories and reliability. Every device, principle and effect comes with a **live animation you can tune**, **equations with every variable defined**, and a **plain-language explanation**. The aim is to stay accessible without losing rigour.
 
