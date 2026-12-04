@@ -51,14 +51,14 @@
       const w = g.w, h = g.h, lw = Math.round(w * 0.42), s = M.s;
       const r = g.panel(6, 6, lw - 8, h - 12, tr('MOS 电容剖面', 'MOS capacitor cross-section'));
       const gx = r.x + 30, gw = r.w - 60, gy = r.y + 40;
-      g.rect(gx, gy, gw, 34, '#5b6573'); g.text(`V_G = ${P.Vg.toFixed(2)} V`, gx + gw / 2, gy + 17, { align: 'center', bold: true });
+      g.rect(gx, gy, gw, 34, '#5b6573'); g.text(`V_G = ${P.Vg.toFixed(2)} V`, gx + gw / 2, gy + 10, { align: 'center', bold: true, size: 11 });
       g.rect(gx, gy + 34, gw, 12, COL.ox); g.text('SiO₂', gx + gw + 6, gy + 40, { size: 10, color: COL.ox });
       const sy = gy + 46, sh = r.h - (sy - r.y) - 20;
       g.rect(gx, sy, gw, sh, COL.p);
       const reg = s.regime;
       const nOx = clamp(Math.round(Math.abs(s.Qs) / 1e-7 * 3), 0, 18);
       // gate charge (opposite to semiconductor)
-      for (let i = 0; i < nOx; i++) g.text(s.Qs < 0 ? '+' : '−', gx + 10 + i * (gw - 20) / Math.max(1, nOx - 1), gy + 10, { size: 13, bold: true, color: s.Qs < 0 ? COL.donor : COL.acceptor, align: 'center' });
+      for (let i = 0; i < nOx; i++) g.text(s.Qs < 0 ? '+' : '−', gx + 10 + i * (gw - 20) / Math.max(1, nOx - 1), gy + 26, { size: 13, bold: true, color: s.Qs < 0 ? COL.donor : COL.acceptor, align: 'center' });
       if (reg === 'accumulation') { for (let i = 0; i < nOx; i++) g.hole(gx + 10 + i * (gw - 20) / Math.max(1, nOx - 1), sy + 7 + 3 * Math.sin(S.t * 3 + i), 4); }
       const Wd = reg === 'depletion' || reg === 'inversion' ? Math.sqrt(2 * 11.7 * eps0 * Math.max(0, s.psis) / (q * P.Na)) : 0;
       const dpx = clamp(Wd / 3e-5, 0, 1) * (sh - 30);
@@ -192,8 +192,8 @@
       rows.forEach(([a, b], i) => { g.text(a, rp.x + 12, rp.y + 32 + i * 20, { color: COL.dim, size: 11.5 }); g.text(b, rp.x + rp.w - 12, rp.y + 32 + i * 20, { align: 'right', size: 12 }); });
       const ih = Math.round((h - 18) * 0.58);
       const Pf = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: ih }, { x: [0, 3], y: [0, M.Imax * 1.1], title: tr('输出特性 I_D–V_DS（V_GS = 1…3 V）', 'Output I_D–V_DS (V_GS = 1…3 V)'), xl: 'V_DS (V)', yl: 'I_D (mA/µm)' });
-      Pf.fn((v) => fet(P, 0, 0) * 0 + (v >= 0 ? Math.max(0, v) : 0) * 0 + NaN, COL.dim);
-      M.fam.forEach((f) => Pf.curve(f.V, f.I, Math.abs(f.vg - P.Vgs) < 0.26 ? COL.a4 : 'rgba(121,192,255,0.4)', Math.abs(f.vg - P.Vgs) < 0.26 ? 2.4 : 1.3));
+      M.fam.forEach((f) => { Pf.curve(f.V, f.I, 'rgba(121,192,255,0.35)', 1.2); Pf.label(3, f.I[f.I.length - 1], f.vg + ' V', COL.dim, { size: 9, align: 'right', base: 'bottom' }); });
+      Pf.fn((v) => fet(P, P.Vgs, v) * 1e3, COL.a4, 2.5);   // the selected V_GS — the operating point lies on this trace
       const vds = []; const ids = []; for (let i = 0; i <= 40; i++) { const vg = 0.5 + i * 2.5 / 40; vds.push(vg - 0.5); ids.push(fet(P, vg, vg - 0.5) * 1e3); } Pf.curve(vds, ids, COL.dim, 1, [3, 3]);
       Pf.dot(P.Vds, M.Id * 1e3, COL.ef);
       const Pt = g.plot({ x: lw + 2, y: ih + 12, w: w - lw - 8, h: h - ih - 18 }, { x: [0, 3], y: [0, Math.max(1e-6, ...M.tr2.map((t) => t[1])) * 1.1], title: tr('转移特性 I_D–V_GS', 'Transfer I_D–V_GS'), xl: 'V_GS (V)', yl: 'I_D (mA/µm)' });
@@ -239,7 +239,9 @@
       g.text(tr('越过势垒的电子数 ∝ e^(−E_b/kT)：玻尔兹曼尾巴', 'electrons over the barrier ∝ e^(−E_b/kT): the Boltzmann tail'), r.x + r.w / 2, r.y + r.h - 40, { size: 11, align: 'center', color: COL.dim });
       const Pl = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: h - 12 }, { x: [-0.2, 1], y: [1e-13, 1e-3], logy: true, title: tr(`log I_D–V_GS：SS = ${(M.SS * 1000).toFixed(0)} mV/dec`, `log I_D–V_GS: SS = ${(M.SS * 1000).toFixed(0)} mV/dec`), xl: 'V_GS (V)', yl: 'I_D (A/µm)', ny: 5 });
       Pl.fn(M.fn, COL.a4, 2.5, null, 150); Pl.vline(M.Vt, COL.dim, [3, 3], 'V_T'); Pl.dot(P.Vgs, M.I, COL.ef);
-      const v1 = M.Vt - 0.35, v2 = v1 + M.SS; Pl.curve([v1, v2, v2], [M.fn(v1), M.fn(v1), M.fn(v1) * 10], COL.ef, 1.2);
+      // decade marker: start where the current is visible (≥ 1e-10 A/µm) so it stays inside the plot at any T
+      let v1 = M.Vt - 0.35; if (!(M.fn(v1) >= 1e-10)) { let lo = v1, hi = M.Vt; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; M.fn(m) < 1e-10 ? lo = m : hi = m; } v1 = hi; }
+      const v2 = v1 + M.SS; Pl.curve([v1, v2, v2], [M.fn(v1), M.fn(v1), M.fn(v1) * 10], COL.ef, 1.2);
       Pl.label(v2 + 0.02, M.fn(v1) * 3, tr('1 dec', '1 dec'), COL.ef, { size: 10 });
     },
     caption(P, M) {
@@ -430,7 +432,8 @@
       for (let i = 0; i < clamp(Math.round(Id * 8), 0, 14); i++) { const u = (S.t * 0.25 + i / 14) % 1, V = P.Vds * u, open = 1 - M.h(V); const yy = two ? yc + (((i * 0.618) % 1) - 0.5) * 2 * half * open * 0.9 : yc + half - (((i * 0.618) % 1)) * 2 * half * open * 0.9; g.electron(x0 + 30 + u * (x1 - x0 - 60), yy, 3.5); }
       g.text(tr(`夹断电压 V_P ≈ ${M.VP.toFixed(2)} V：V_GS < V_P 时沟道完全耗尽（常开型器件）`, `pinch-off V_P ≈ ${M.VP.toFixed(2)} V: below it the channel is fully depleted (normally-on device)`), r.x + r.w / 2, r.y + r.h - 20, { size: 11, align: 'center', color: COL.dim });
       const Pf = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: h - 12 }, { x: [0, 6], y: [0, M.Id(0.3, 6) * 1.1], title: tr('输出特性：耗尽型，栅压越负电流越小', 'Output: depletion mode, more negative gate → less current'), xl: 'V_DS (V)', yl: tr('I_D（相对）', 'I_D (rel.)') });
-      [0, -0.8, -1.6, -2.4].forEach((vg) => Pf.fn((v) => M.Id(vg, v), Math.abs(vg - P.Vgs) < 0.4 ? COL.a4 : 'rgba(121,192,255,0.4)', Math.abs(vg - P.Vgs) < 0.4 ? 2.4 : 1.3));
+      [0, -0.8, -1.6, -2.4].forEach((vg) => Pf.fn((v) => M.Id(vg, v), 'rgba(121,192,255,0.35)', 1.2));
+      Pf.fn((v) => M.Id(P.Vgs, v), COL.a4, 2.5);   // selected V_GS
       Pf.dot(P.Vds, Id, COL.ef);
     },
     caption(P) {

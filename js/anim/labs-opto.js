@@ -34,14 +34,18 @@
       g.rect(x0, y0, x1 - x0, H, COL.si); g.ctx.fillStyle = grd; g.ctx.fillRect(x0, y0, x1 - x0, H);
       const col = wl2rgb(P.nm);
       S.ph.forEach((p) => { const xpos = p.x * depthMax; const y = y0 + 6 + p.y * (H - 12); if (xpos < p.stop) { if (p.x < 0.02) g.photon(x0 - 50 + p.x * 2500, y, x0 - 20 + p.x * 2500, y, S.t * 8, col); else g.ctx.fillStyle = col, g.ctx.beginPath(), g.ctx.arc(x0 + (x1 - x0) * xpos / depthMax, y, 2.5, 0, 7), g.ctx.fill(); } else if (p.stop < depthMax) { const xx = x0 + (x1 - x0) * p.stop / depthMax; g.electron(xx, y - 4, 2.5); g.hole(xx, y + 4, 2.5); } });
-      const xd = x0 + (x1 - x0) / 10; g.line(xd, y0, xd, y0 + H, COL.ef, 1.5, [4, 3]); g.text('1/α', xd + 3, y0 + 12, { size: 10, color: COL.ef });
-      g.text(tr(`穿透深度 1/α = ${M.depth > 1e-4 ? (M.depth * 1e4).toPrecision(3) + ' µm' : (M.depth * 1e7).toPrecision(3) + ' nm'}；横轴满幅 = 10/α`, `penetration 1/α = ${M.depth > 1e-4 ? (M.depth * 1e4).toPrecision(3) + ' µm' : (M.depth * 1e7).toPrecision(3) + ' nm'}; full width = 10/α`), r.x + r.w / 2, r.y + r.h - 16, { size: 11.5, align: 'center' });
+      const fd = M.depth / depthMax;   // = 0.1 unless the window is capped at 1 mm
+      if (fd <= 1) { const xd = x0 + (x1 - x0) * fd; g.line(xd, y0, xd, y0 + H, COL.ef, 1.5, [4, 3]); g.text('1/α', xd + 3, y0 + 12, { size: 10, color: COL.ef }); }
+      else g.text('1/α →', x1 - 4, y0 + 12, { size: 10, color: COL.ef, align: 'right' });
+      g.text(tr(`穿透深度 1/α = ${M.depth > 1e-4 ? (M.depth * 1e4).toPrecision(3) + ' µm' : (M.depth * 1e7).toPrecision(3) + ' nm'}；横轴满幅 = ${depthMax < 10 * M.depth ? '1 mm（已截断）' : '10/α'}`, `penetration 1/α = ${M.depth > 1e-4 ? (M.depth * 1e4).toPrecision(3) + ' µm' : (M.depth * 1e7).toPrecision(3) + ' nm'}; ${depthMax < 10 * M.depth ? 'full width = 1 mm (capped)' : 'full width = 10/α'}`), r.x + r.w / 2, r.y + r.h - 16, { size: 11.5, align: 'center' });
       const rb = g.panel(6, ih + 12, lw - 8, hh - ih - 18, M.direct ? tr('直接带隙：竖直跃迁，只需光子', 'Direct gap: vertical transition, photon alone') : tr('间接带隙：还需声子提供动量 → 吸收弱', 'Indirect gap: a phonon must supply momentum → weak absorption'));
-      const cx = rb.x + rb.w / 2, cy = rb.y + rb.h / 2 + 10, kk = 60;
-      g.ctx.strokeStyle = COL.ec; g.ctx.lineWidth = 2; g.ctx.beginPath(); for (let i = -40; i <= 40; i++) { const k = i / 40, kc = M.direct ? 0 : 0.7; const y = cy - 30 - 40 * (k - kc) ** 2 * 2.5; i > -40 ? g.ctx.lineTo(cx + k * 1.6 * kk, y) : g.ctx.moveTo(cx + k * 1.6 * kk, y); } g.ctx.stroke();
-      g.ctx.strokeStyle = COL.ev; g.ctx.beginPath(); for (let i = -40; i <= 40; i++) { const k = i / 40; const y = cy + 40 + 60 * k * k; i > -40 ? g.ctx.lineTo(cx + k * 1.6 * kk, y) : g.ctx.moveTo(cx + k * 1.6 * kk, y); } g.ctx.stroke();
-      if (M.direct) g.arrow(cx, cy + 38, cx, cy - 28, col, 2.5);
-      else { g.arrow(cx, cy + 38, cx, cy - 10, col, 2.5); g.arrow(cx, cy - 10, cx + 0.7 * 1.6 * kk - 4, cy - 28, COL.a1, 2); g.text(tr('声子 ħq', 'phonon ħq'), cx + 40, cy - 2, { size: 10, color: COL.a1 }); }
+      const cx = rb.x + rb.w / 2, cy = rb.y + rb.h / 2 + 4, kk = 60;
+      g.ctx.save(); g.ctx.beginPath(); g.ctx.rect(rb.x + 2, rb.y + 22, rb.w - 4, rb.h - 40); g.ctx.clip();
+      g.ctx.strokeStyle = COL.ec; g.ctx.lineWidth = 2; g.ctx.beginPath(); for (let i = -40; i <= 40; i++) { const k = i / 40, kc = M.direct ? 0 : 0.7; const y = cy - 30 - 22 * (k - kc) ** 2; i > -40 ? g.ctx.lineTo(cx + k * 1.6 * kk, y) : g.ctx.moveTo(cx + k * 1.6 * kk, y); } g.ctx.stroke();
+      g.ctx.strokeStyle = COL.ev; g.ctx.beginPath(); for (let i = -40; i <= 40; i++) { const k = i / 40; const y = cy + 30 + 30 * k * k; i > -40 ? g.ctx.lineTo(cx + k * 1.6 * kk, y) : g.ctx.moveTo(cx + k * 1.6 * kk, y); } g.ctx.stroke();
+      if (M.direct) g.arrow(cx, cy + 28, cx, cy - 28, col, 2.5);
+      else { g.arrow(cx, cy + 28, cx, cy - 10, col, 2.5); g.arrow(cx, cy - 10, cx + 0.7 * 1.6 * kk - 4, cy - 28, COL.a1, 2); g.text(tr('声子 ħq', 'phonon ħq'), cx + 40, cy - 2, { size: 10, color: COL.a1 }); }
+      g.ctx.restore();
       g.text('k', rb.x + rb.w - 20, cy + 4, { color: COL.dim }); g.text(`E_g = ${M.Eg.toFixed(2)} eV, hν = ${M.E.toFixed(2)} eV`, cx, rb.y + rb.h - 12, { size: 11, align: 'center', color: M.E > M.Eg ? COL.a1 : COL.h });
       const Pa = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [300, 1800], y: [1, 2e6], logy: true, title: tr('吸收系数 α(λ)', 'Absorption coefficient α(λ)'), xl: 'λ (nm)', yl: 'α (cm⁻¹)', ny: 6 });
       Object.keys(MATS).forEach((k) => Pa.fn((nm) => alpha(k, nm), MATS[k][1], k === P.m ? 2.8 : 1.2));
@@ -77,7 +81,7 @@
     draw(g, S, P, M) {
       const w = g.w, hh = g.h, lw = Math.round(w * 0.5);
       const r = g.panel(6, 6, lw - 8, hh - 12, tr('反偏 p-i-n：光生电子-空穴被内建/外加电场分离', 'Reverse-biased p-i-n: field separates photogenerated e⁻/h⁺'));
-      const x0 = r.x + 30, x1 = r.x + r.w - 30, y0 = r.y + 70, H = r.h - 150, pw = 26;
+      const x0 = r.x + 30, x1 = r.x + r.w - 30, y0 = r.y + 60, H = r.h - 172, pw = 26;
       const wpx = x1 - x0 - 2 * pw, sc = wpx / Math.max(P.W, 1);
       g.rect(x0, y0, pw, H, COL.p); g.rect(x0 + pw, y0, wpx, H, COL.i); g.rect(x1 - pw, y0, pw, H, COL.n);
       g.text('p⁺', x0 + pw / 2, y0 - 10, { align: 'center' }); g.text('i', (x0 + x1) / 2, y0 - 10, { align: 'center' }); g.text('n⁺', x1 - pw / 2, y0 - 10, { align: 'center' });
@@ -287,7 +291,7 @@
       const Pl = g.plot({ x: 6, y: ih + 12, w: lw - 8, h: hh - ih - 18 }, { x: [0, 4], y: [0, M.Pout(4) * 1.05], title: tr('L–I 曲线：阈值处“拐弯”', 'L–I curve: the kink at threshold'), xl: 'I / I_th', yl: 'P (mW)' });
       Pl.fn(M.Pout, COL.a3, 2.5); Pl.vline(1, COL.dim, [3, 3], 'I_th'); Pl.dot(P.r, M.Pout(P.r), COL.ef);
       const tNow = sim.ts[idx];
-      const Pn = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: ih }, { x: [0, 3], y: [0, Math.max(...sim.Ns) * 1.1], title: tr('载流子密度 N(t)：钳位在 N_th', 'Carrier density N(t): clamped at N_th'), xl: 't (ns)', yl: 'N (10¹⁸ cm⁻³)' });
+      const Pn = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: ih }, { x: [0, 3], y: [0, Math.max(...sim.Ns, LD.Nth / 1e18) * 1.12], title: tr('载流子密度 N(t)：钳位在 N_th', 'Carrier density N(t): clamped at N_th'), xl: 't (ns)', yl: 'N (10¹⁸ cm⁻³)' });
       Pn.curve(sim.ts, sim.Ns, COL.e, 2.2); Pn.hline(LD.Nth / 1e18, COL.dim, [3, 3], 'N_th'); Pn.vline(tNow, COL.ef, [2, 2]);
       const Ps = g.plot({ x: lw + 2, y: ih + 12, w: w - lw - 8, h: hh - ih - 18 }, { x: [0, 3], y: [0, Smax * 1.1], title: tr('光子密度 S(t)：开启延迟 + 弛豫振荡', 'Photon density S(t): turn-on delay + relaxation oscillations'), xl: 't (ns)', yl: 'S (10¹⁵ cm⁻³)' });
       Ps.curve(sim.ts, sim.Ss, COL.a3, 2.2); Ps.vline(tNow, COL.ef, [2, 2]);
@@ -336,7 +340,7 @@
       g.text(tr('先读复位电平、再读信号电平，相减 = 相关双采样（CDS），消除 kTC 噪声', 'read reset level then signal level and subtract: correlated double sampling (CDS) kills kTC noise'), r.x + r.w / 2, r.y + r.h - 22, { size: 10.5, align: 'center', color: COL.dim });
       const Pn = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [1, 1e5], y: [0.1, 200], logx: true, logy: true, title: tr(`信噪比 SNR = S/√(S + σ_r²)（当前 ${M.SNR.toFixed(1)}）`, `SNR = S/√(S + σ_r²) (now ${M.SNR.toFixed(1)})`), xl: tr('光子数 / 像素', 'photons / pixel'), yl: 'SNR' });
       Pn.fn(M.snr, COL.a1, 2.5); Pn.fn((ph) => Math.sqrt(ph * P.qe), COL.dim, 1.2, [4, 3]); Pn.fn((ph) => ph * P.qe / P.rn, COL.a3, 1.2, [2, 3]);
-      Pn.vline(M.FW / P.qe, COL.h, [3, 3], tr('满阱', 'full well')); Pn.dot(P.lux, M.SNR, COL.ef);
+      Pn.vline(M.FW / P.qe, COL.h, [3, 3]); Pn.label(M.FW / P.qe, 0.18, tr('满阱 →', 'full well →'), COL.h, { size: 10, align: 'right' }); Pn.dot(P.lux, M.SNR, COL.ef);
       g.legend(Pn.X0 + 8, Pn.Y1 + 10, [[COL.a1, tr('总 SNR', 'total SNR')], [COL.dim, tr('散粒噪声极限 √S', 'shot-noise limit √S'), 'dash'], [COL.a3, tr('读噪声主导 S/σ_r', 'read-noise limit S/σ_r'), 'dash']]);
     },
     caption(P, M) {

@@ -20,13 +20,23 @@ function repairParse(s) {
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
     if (!inStr) {
+      // mismatched closer (e.g. `]` forgotten before `}`): emit the missing closers first
+      if ((c === '}' || c === ']') && stack.length && stack[stack.length - 1] !== c && stack.includes(c)) while (stack[stack.length - 1] !== c) out += stack.pop();
       out += c; if (c === '"') inStr = true;
       else if (c === '{' || c === '[') stack.push(c === '{' ? '}' : ']');
       else if (c === '}' || c === ']') stack.pop();
       if (!stack.length && i > 0) break;
       continue;
     }
-    if (c === '\\') { out += c + (s[i + 1] || ''); i++; continue; }
+    if (c === '\\') {
+      // Valid JSON escapes pass through, except LaTeX commands that happen to start with b/f/n/r/t
+      // (\frac, \beta, \nu, \rho, \tau …): those, and any invalid escape (\s, \(, \alpha …), get a doubled backslash.
+      const rest = s.slice(i + 1, i + 12), nx = rest[0] || '';
+      const latex = /^[bfrt][a-zA-Z]/.test(rest) || /^n(u|abla|eq|e|ot|otin|eg|i|leq|geq|ewline)(?![a-zA-Z])/.test(rest);
+      const ok = /["\\/bfnrt]/.test(nx) || (nx === 'u' && /^u[0-9a-fA-F]{4}/.test(rest));
+      if (ok && !latex) { out += c + nx; i++; } else out += '\\\\';
+      continue;
+    }
     if (c === '"') {
       let j = i + 1; while (j < s.length && /\s/.test(s[j])) j++;
       if (/[,}\]:]/.test(s[j] || '')) { out += c; inStr = false; } else out += '\\"';

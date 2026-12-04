@@ -163,7 +163,7 @@
       const st = nice(b - a, n); for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + st * 1e-6; v += st) out.push(Math.abs(v) < st * 1e-9 ? 0 : v);
       return out;
     };
-    const tf = o.tickFmt || ((v, log) => (log ? sci(v, 1) : +v.toPrecision(4) + ''));
+    const tf = o.tickFmt || ((v, log) => (log ? sci(v, 1) : Math.abs(v) >= 1e5 || (v !== 0 && Math.abs(v) < 1e-3) ? sci(v, 2) : +v.toPrecision(4) + ''));
     if (o.xticks !== false) for (const v of ticks(xA, xB, lx, o.nx || 5)) {
       const px = P.sx(v); g.line(px, Y0, px, Y1, COL.grid, 1);
       g.text(tf(v, lx), px, Y0 + 4, { size: 10, color: COL.dim, align: 'center', base: 'top' });
@@ -193,10 +193,35 @@
       for (let i = 0; i < xs.length; i++) ctx.lineTo(P.sx(xs[i]), P.sy(ys[i]));
       ctx.lineTo(P.sx(xs[xs.length - 1]), P.sy(base)); ctx.closePath(); ctx.fill();
     });
-    P.dot = (x, y, c, rr) => { if (!isFinite(y)) return; ctx.fillStyle = c || COL.ef; ctx.beginPath(); ctx.arc(P.sx(x), clamp(P.sy(y), Y1, Y0), rr || 4, 0, 7); ctx.fill(); };
-    P.vline = (x, c, dash, lab) => { const px = P.sx(x); g.line(px, Y0, px, Y1, c, 1, dash || [4, 3]); if (lab) g.text(lab, px + 3, Y1 + 8, { size: 10, color: c }); };
-    P.hline = (y, c, dash, lab) => { const py = P.sy(y); g.line(X0, py, X1, py, c, 1, dash || [4, 3]); if (lab) g.text(lab, X1 - 3, py - 7, { size: 10, color: c, align: 'right' }); };
-    P.label = (x, y, s, c, o2) => g.text(s, P.sx(x), P.sy(y), Object.assign({ size: 11, color: c }, o2 || {}));
+    // markers & labels never leave the plot: off-scale values are pinned to the edge and drawn hollow / with an arrow
+    const inX = (px) => px >= X0 - 0.5 && px <= X1 + 0.5, inY = (py) => py >= Y1 - 0.5 && py <= Y0 + 0.5;
+    P.dot = (x, y, c, rr) => {
+      if (!isFinite(y) || !isFinite(x) || (ly && y <= 0) || (lx && x <= 0)) return;
+      const px = P.sx(x), py = P.sy(y), off = !inX(px) || !inY(py);
+      ctx.beginPath(); ctx.arc(clamp(px, X0, X1), clamp(py, Y1, Y0), rr || 4, 0, 7);
+      if (off) { ctx.strokeStyle = c || COL.ef; ctx.lineWidth = 2; ctx.stroke(); } else { ctx.fillStyle = c || COL.ef; ctx.fill(); }
+    };
+    const edgeArrow = (px, py, dx, dy, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(px + dx * 7, py + dy * 7); ctx.lineTo(px - dy * 5, py + dx * 5); ctx.lineTo(px + dy * 5, py - dx * 5); ctx.fill(); };
+    P.vline = (x, c, dash, lab) => {
+      if (!isFinite(x) || (lx && x <= 0)) return;
+      const px = P.sx(x);
+      if (inX(px)) { g.line(px, Y0, px, Y1, c, 1, dash || [4, 3]); if (lab) { const right = px > (X0 + X1) / 2; g.text(lab, px + (right ? -3 : 3), Y1 + 8, { size: 10, color: c, align: right ? 'right' : 'left' }); } }
+      else { const ex = px < X0 ? X0 + 4 : X1 - 4, d = px < X0 ? -1 : 1; edgeArrow(ex, Y1 + 8, d, 0, c); if (lab) g.text(lab + (d < 0 ? ' ←' : ' →'), ex - d * 10, Y1 + 8, { size: 10, color: c, align: d < 0 ? 'left' : 'right' }); }
+    };
+    P.hline = (y, c, dash, lab) => {
+      if (!isFinite(y) || (ly && y <= 0)) return;
+      const py = P.sy(y);
+      if (inY(py)) { g.line(X0, py, X1, py, c, 1, dash || [4, 3]); if (lab) { const low = py > Y1 + 14; g.text(lab, X1 - 3, py + (low ? -7 : 8), { size: 10, color: c, align: 'right' }); } }
+      else { const ey = py < Y1 ? Y1 + 4 : Y0 - 4, d = py < Y1 ? -1 : 1; edgeArrow(X1 - 6, ey, 0, d, c); if (lab) g.text(lab + (d < 0 ? ' ↑' : ' ↓'), X1 - 14, ey - d * 6, { size: 10, color: c, align: 'right' }); }
+    };
+    P.label = (x, y, s, c, o2) => {
+      o2 = Object.assign({ size: 11, color: c }, o2 || {}); g.font(o2.size, o2.bold ? '600' : '');
+      const wd = ctx.measureText(s).width, al = o2.align || 'left';
+      let px = P.sx(x); const lo = X0 + 3 + (al === 'center' ? wd / 2 : al === 'right' ? wd : 0), hi = X1 - 3 - (al === 'center' ? wd / 2 : al === 'left' ? wd : 0);
+      px = hi >= lo ? clamp(px, lo, hi) : lo;
+      const py = clamp(P.sy(y), Y1 + o2.size * 0.6, Y0 - o2.size * 0.6);
+      return g.text(s, isFinite(px) ? px : X0 + 3, isFinite(py) ? py : (Y0 + Y1) / 2, o2);
+    };
     return P;
   }
 
@@ -217,7 +242,9 @@
     if (b.EF) P.curve(x, b.EF, COL.ef, 1.6, [6, 4]);
     if (b.EFn) P.curve(x, b.EFn, COL.efn, 1.6, [6, 4]);
     if (b.EFp) P.curve(x, b.EFp, COL.efp, 1.6, [6, 4]);
-    const xe = x[x.length - 1], n = x.length - 1;
+    // end labels sit at the right edge of the VISIBLE range (o.x may crop the sampled profile)
+    let n = x.length - 1; if (o.x) while (n > 0 && x[n] > o.x[1]) n--;
+    const xe = x[n];
     if (o.labels !== false) {
       P.label(xe, b.Ec[n], 'E꜀', COL.ec, { align: 'right', base: 'bottom' });
       P.label(xe, b.Ev[n], 'Eᵥ', COL.ev, { align: 'right', base: 'top' });
@@ -269,9 +296,9 @@
         el('span', 'dl-lbl', row, tr(p.zh, p.en));
         const inp = el('input', '', row); inp.type = 'range';
         const toS = (v) => (p.log ? Math.log10(v) : v), fromS = (s) => (p.log ? Math.pow(10, s) : s);
-        inp.min = toS(p.min); inp.max = toS(p.max); inp.step = p.log ? 0.01 : (p.step || (p.max - p.min) / 200); inp.value = toS(P[p.k]);
+        inp.min = toS(p.min); inp.max = toS(p.max); inp.step = p.log ? (toS(p.max) - toS(p.min)) / 400 : (p.step || (p.max - p.min) / 200); inp.value = toS(P[p.k]);
         const val = el('span', 'dl-val', row, fmtVal(p, P[p.k]));
-        inp.oninput = () => { let v = fromS(+inp.value); if (p.log && p.snap !== false) v = +v.toPrecision(2); P[p.k] = v; val.textContent = fmtVal(p, v); dirty = true; if (spec.resetOn && spec.resetOn.includes(p.k)) restart(); };
+        inp.oninput = () => { let v = fromS(+inp.value); if (p.log && p.snap !== false) v = +v.toPrecision(2); const half = (+inp.step || 0) * 0.51; if (+inp.value >= +inp.max - half) v = p.max; if (+inp.value <= +inp.min + half) v = p.min; /* floating steps may stop one notch short */ P[p.k] = v; val.textContent = fmtVal(p, v); dirty = true; if (spec.resetOn && spec.resetOn.includes(p.k)) restart(); };
         inputs[p.k] = { inp, val, p };
       });
     }

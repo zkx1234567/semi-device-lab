@@ -91,7 +91,7 @@
     init(S) { S.k = 0; S.x = 0; S.trail = []; S.flash = 0; },
     step(S, dt, P) {
       // tight-binding band E = ∓2t cos(ka); ħ dk/dt = −qE for electrons (hole state moves the same way in k)
-      S.k += -P.E * dt * 1.2;
+      S.k += P.E * dt * 1.2;   // field arrow points −x ⇒ ħ dk/dt = −qE > 0 (the hole state shifts the same way in k)
       if (S.k < -1) S.k += 2; if (S.k > 1) S.k -= 2;                      // Bloch: k wraps in the zone
       if (S.R() < dt / P.tau) { S.k = 0; S.flash = 0.3; }                  // scattering resets the distribution
       S.flash = Math.max(0, S.flash - dt);
@@ -147,11 +147,13 @@
     ],
     model(P) {
       const m = X().mat('si'), Eg = X().Eg('si', P.T), ni = X().ni('si', P.T), Nc = X().Nc('si', P.T), Nv = X().Nv('si', P.T);
-      const Ei = Eg / 2 + 0.75 * KT(P.T) * Math.log((m.mp || 0.81) / (m.mn || 1.08)) * 0;   // display: Ei ≈ midgap (offset ~ −0.01 eV in Si)
-      const EF = Ei + P.ef, kT = KT(P.T);
+      const kT = KT(P.T);
+      const Ei = Eg / 2 + 0.5 * kT * Math.log(Nv / Nc);                 // true intrinsic level (slightly below midgap in Si)
+      const niI = Math.sqrt(Nc * Nv) * Math.exp(-Eg / (2 * kT));         // nᵢ consistent with the N꜀, Nᵥ, E_g used here
+      const EF = Ei + P.ef; void m;
       const nB = Nc * Math.exp(-(Eg - EF) / kT), pB = Nv * Math.exp(-EF / kT);
       const n = Nc * X().F12((EF - Eg) / kT), p = Nv * X().F12(-EF / kT);
-      return { Eg, ni, Nc, Nv, EF, kT, n, p, nB, pB };
+      return { Eg, ni, niI, Ei, Nc, Nv, EF, kT, n, p, nB, pB };
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, pw = Math.round(w * 0.62);
@@ -164,7 +166,7 @@
       g.rect(ax - 50, yE(0), 50, yE(-0.45) - yE(0), 'rgba(255,123,114,0.18)');
       g.text('E꜀', ax - 56, yE(M.Eg), { color: COL.ec, align: 'right' }); g.text('Eᵥ', ax - 56, yE(0), { color: COL.ev, align: 'right' });
       g.line(ax - 50, yE(M.EF), r.x + r.w - 10, yE(M.EF), COL.ef, 1.4, [6, 4]); g.text('E_F', ax - 56, yE(M.EF), { color: COL.ef, align: 'right' });
-      g.line(ax - 50, yE(M.Eg / 2), ax, yE(M.Eg / 2), COL.ei, 1, [2, 3]); g.text('Eᵢ', ax - 56, yE(M.Eg / 2) + 1, { color: COL.ei, align: 'right', size: 10 });
+      g.line(ax - 50, yE(M.Ei), ax, yE(M.Ei), COL.ei, 1, [2, 3]); g.text('Eᵢ', ax - 56, yE(M.Ei) + 1, { color: COL.ei, align: 'right', size: 10 });
       // Fermi function
       g.text('f(E)', (ax + f0) / 2, r.y + 26, { color: COL.ef, align: 'center' });
       g.ctx.strokeStyle = COL.ef; g.ctx.lineWidth = 2; g.ctx.beginPath();
@@ -194,9 +196,9 @@
       const rp = g.panel(rx, 6, rw, h - 12, tr('计算结果（Si）', 'Results (Si)'));
       const L1 = [
         ['E_g(T)', M.Eg.toFixed(3) + ' eV'], ['kT', (M.kT * 1000).toFixed(1) + ' meV'],
-        ['N꜀', sci(M.Nc) + ' cm⁻³'], ['Nᵥ', sci(M.Nv) + ' cm⁻³'], ['nᵢ', sci(M.ni) + ' cm⁻³'],
+        ['N꜀', sci(M.Nc) + ' cm⁻³'], ['Nᵥ', sci(M.Nv) + ' cm⁻³'], ['nᵢ = √(N꜀Nᵥ)e^(−E_g/2kT)', sci(M.niI) + ' cm⁻³'], [tr('nᵢ（实验校准）', 'nᵢ (calibrated)'), sci(M.ni) + ' cm⁻³'],
         ['n (FD)', sci(M.n) + ' cm⁻³'], ['p (FD)', sci(M.p) + ' cm⁻³'],
-        ['n (Boltzmann)', sci(M.nB) + ' cm⁻³'], ['n·p / nᵢ²', (M.n * M.p / (M.ni * M.ni)).toPrecision(3)],
+        ['n (Boltzmann)', sci(M.nB) + ' cm⁻³'], ['n·p / nᵢ²', (M.n * M.p / (M.niI * M.niI)).toPrecision(3)],
       ];
       L1.forEach(([a, b], i) => { g.text(a, rp.x + 12, rp.y + 36 + i * 24, { color: COL.dim }); g.text(b, rp.x + rp.w - 12, rp.y + 36 + i * 24, { align: 'right' }); });
       const deg = Math.abs(M.n - M.nB) / M.n > 0.05 || Math.abs(M.p - M.pB) / M.p > 0.05;
@@ -368,16 +370,17 @@
       rows.forEach(([a, b], i) => { g.text(a, r.x + 30, r.y + r.h - 70 + i * 17, { color: COL.dim, size: 11 }); g.text(b, r.x + r.w - 30, r.y + r.h - 70 + i * 17, { align: 'right', size: 11 }); });
       // mobility vs doping
       const rh = Math.round((h - 18) / 2);
-      const Pm = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: rh }, { x: [1e14, 1e20], y: [30, 2000], logx: true, logy: true, title: tr('迁移率 vs 掺杂（Si）', 'Mobility vs doping (Si)'), xl: 'N (cm⁻³)', yl: 'μ' });
+      const Pm = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: rh }, { x: [1e14, 1e20], y: [30, Math.max(2000, X().mob('si', P.T, 1e14, 'n') * 1.6)], logx: true, logy: true, title: tr('迁移率 vs 掺杂（Si）', 'Mobility vs doping (Si)'), xl: 'N (cm⁻³)', yl: 'μ' });
       Pm.fn((N) => X().mob('si', P.T, N, 'n'), COL.e, 2); Pm.fn((N) => X().mob('si', P.T, N, 'p'), COL.h, 2);
       Pm.dot(P.N, M.mu, COL.ef); Pm.label(2e14, X().mob('si', P.T, 1e14, 'n') * 0.75, tr('电子', 'electrons'), COL.e, { size: 10 }); Pm.label(2e14, X().mob('si', P.T, 1e14, 'p') * 0.75, tr('空穴', 'holes'), COL.h, { size: 10 });
       const Pv = g.plot({ x: lw + 2, y: rh + 12, w: w - lw - 8, h: h - rh - 18 }, { x: [1e2, 1e6], y: [1e4, 3e7], logx: true, logy: true, title: tr('漂移速度 vs 电场：高场速度饱和', 'Drift velocity vs field: saturation'), xl: 'E (V/cm)', yl: 'v (cm/s)' });
       Pv.fn((E) => X().vd('si', E, 'n', P.T, P.N), COL.e, 2); Pv.fn((E) => X().vd('si', E, 'p', P.T, P.N), COL.h, 2); Pv.fn((E) => M.mu * E, COL.dim, 1, [4, 4]);
-      Pv.dot(Math.max(P.E, 100), Math.max(M.vd, 1e4), COL.ef); Pv.label(3e2, 1.6e7, 'v_sat ≈ 1×10⁷ cm/s', COL.dim, { size: 10 });
+      if (P.E > 0) Pv.dot(P.E, M.vd, COL.ef); else Pv.label(1.2e2, 2e4, tr('E = 0：v_d = 0（只有热运动）', 'E = 0: v_d = 0 (thermal motion only)'), COL.ef, { size: 10 });
+      Pv.label(1.2e2, 6e4, tr('虚线：低场近似 μE', 'dashed: low-field μE'), COL.dim, { size: 10 }); Pv.label(3e2, 1.6e7, 'v_sat ≈ 1×10⁷ cm/s', COL.dim, { size: 10 });
     },
     caption(P, M) {
-      return [`漂移速度 v_d = μE ≈ ${sci(M.vd, 2)} cm/s，远小于热速度 ~${sci(M.vth, 1)} cm/s：电子是在“乱跑”中被电场缓慢推着走。掺杂越高，电离杂质散射越强，μ 越低；温度越高，晶格（声子）散射越强。`,
-        `Drift velocity v_d = μE ≈ ${sci(M.vd, 2)} cm/s, far below the thermal speed ~${sci(M.vth, 1)} cm/s: carriers wander randomly and the field only biases the walk. Heavier doping → more ionised-impurity scattering → lower μ; higher T → more phonon scattering.`];
+      return [`漂移速度 v_d ≈ ${sci(M.vd, 2)} cm/s（低场时 = μE，高场饱和），远小于热速度 ~${sci(M.vth, 1)} cm/s：电子是在“乱跑”中被电场缓慢推着走。掺杂越高，电离杂质散射越强，μ 越低；温度越高，晶格（声子）散射越强。`,
+        `Drift velocity v_d ≈ ${sci(M.vd, 2)} cm/s (= μE at low field, saturating at high field), far below the thermal speed ~${sci(M.vth, 1)} cm/s: carriers wander randomly and the field only biases the walk. Heavier doping → more ionised-impurity scattering → lower μ; higher T → more phonon scattering.`];
     },
   });
 
@@ -408,7 +411,7 @@
       hist.forEach((c, i) => { const x = -half + i * bw; g.rect(P1.sx(x), P1.sy(c / scale), P1.sx(x + bw) - P1.sx(x) - 1, P1.sy(0) - P1.sy(c / scale), 'rgba(78,168,255,0.35)'); });
       P1.fn((x) => peak * Math.exp(-((x - x0) * (x - x0)) / (2 * sig * sig)), COL.ef, 2, null, 300);
       S.ps.slice(0, 120).forEach((p, i) => { const px = P1.sx(p.x); if (px > P1.X0 && px < P1.X1) g.electron(px, P1.Y1 + 30 + (p.y * (P1.Y0 - P1.Y1 - 60)), 2.5, 0.8); });
-      g.text(`D = μkT/q = ${M.D.toFixed(1)} cm²/s     t = ${(S.time * 1e6).toFixed(2)} µs     σ = √(2Dt) = ${(sig * 1e4).toFixed(0)} µm`, P1.X0 + 8, P1.Y1 + 10, { size: 12, color: COL.ef });
+      g.text(`D = μkT/q = ${M.D.toFixed(1)} cm²/s     t = ${(S.time * 1e6).toFixed(2)} µs     σ = √(σ₀² + 2Dt) = ${(sig * 1e4).toFixed(0)} µm (σ₀ = 40 µm)`, P1.X0 + 8, P1.Y1 + 10, { size: 12, color: COL.ef });
       if (P.E > 0) g.text(tr(`漂移：峰位以 μE = ${sci(P.mu * P.E, 2)} cm/s 向左移动`, `drift: peak moves left at μE = ${sci(P.mu * P.E, 2)} cm/s`), P1.X1 - 8, P1.Y1 + 10, { size: 12, color: COL.field, align: 'right' });
     },
     caption(P, M) {
@@ -601,21 +604,24 @@
       const r = g.panel(6, 6, lw - 8, h - 12, tr('霍尔条：电流 I 沿 +x，磁场 B 垂直纸面向外 (⊙)', 'Hall bar: current I along +x, B out of the page (⊙)'));
       const bx = r.x + 50, by = r.y + 70, bw = r.w - 100, bh = r.h - 170;
       g.rect(bx, by, bw, bh, '#1b2430', '#5a6a80');
-      for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { const cx = bx + 30 + i * (bw - 60) / 5, cy = by + 20 + j * (bh - 40) / 2; g.ctx.strokeStyle = 'rgba(199,146,234,0.25)'; g.ctx.beginPath(); g.ctx.arc(cx, cy, 6, 0, 7); g.ctx.stroke(); g.ctx.fillStyle = 'rgba(199,146,234,0.35)'; g.ctx.beginPath(); g.ctx.arc(cx, cy, 1.8, 0, 7); g.ctx.fill(); }
+      if (P.B > 0) for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { const cx = bx + 30 + i * (bw - 60) / 5, cy = by + 20 + j * (bh - 40) / 2; g.ctx.strokeStyle = 'rgba(199,146,234,0.25)'; g.ctx.beginPath(); g.ctx.arc(cx, cy, 6, 0, 7); g.ctx.stroke(); g.ctx.fillStyle = 'rgba(199,146,234,0.35)'; g.ctx.beginPath(); g.ctx.arc(cx, cy, 1.8, 0, 7); g.ctx.fill(); }
       S.ps.forEach((p) => { const x = bx + p.x * bw, y = by + bh - p.y * bh; P.type === 'n' ? g.electron(x, y, 4) : g.hole(x, y, 4); });
       g.arrow(bx - 40, by + bh / 2, bx - 6, by + bh / 2, COL.ef, 2); g.text('I', bx - 44, by + bh / 2 - 12, { color: COL.ef });
       // accumulated charge on edges
-      const q = S.build;
-      const topSign = P.type === 'n' ? '−' : '+', botSign = P.type === 'n' ? '+' : '−';
-      for (let i = 0; i < Math.round(q * 10); i++) { g.text(topSign, bx + 20 + i * (bw - 40) / 9, by - 10, { color: P.type === 'n' ? COL.e : COL.h, size: 15, align: 'center', bold: true }); g.text(botSign, bx + 20 + i * (bw - 40) / 9, by + bh + 12, { color: P.type === 'n' ? COL.h : COL.e, size: 15, align: 'center', bold: true }); }
+      // F = qv × B with I ∥ +x, B ∥ +z pushes BOTH carrier types toward −y (the bottom edge): n-type bottom becomes −, p-type bottom +
+      const q = P.B > 0 ? S.build : 0;
+      const botSign = P.type === 'n' ? '−' : '+', topSign = P.type === 'n' ? '+' : '−';
+      const cTop = topSign === '−' ? COL.e : COL.h, cBot = botSign === '−' ? COL.e : COL.h;
+      for (let i = 0; i < Math.round(q * 10); i++) { g.text(topSign, bx + 20 + i * (bw - 40) / 9, by - 10, { color: cTop, size: 15, align: 'center', bold: true }); g.text(botSign, bx + 20 + i * (bw - 40) / 9, by + bh + 12, { color: cBot, size: 15, align: 'center', bold: true }); }
       g.text(tr('洛伦兹力 F = qv × B 把两种载流子都推向同一侧', 'Lorentz force F = qv × B pushes both carrier types to the same side'), r.x + r.w / 2, by + bh + 40, { size: 11, color: COL.dim, align: 'center' });
       g.text(tr('→ 霍尔电压符号直接告诉你多子是电子还是空穴', '→ the sign of V_H tells you whether carriers are electrons or holes'), r.x + r.w / 2, by + bh + 58, { size: 11, color: COL.dim, align: 'center' });
       // voltmeter
       const vm = M.VH * q;
-      g.text(`V_H = ${(vm * 1000).toFixed(2)} mV`, r.x + r.w / 2, r.y + 40, { size: 16, align: 'center', color: vm < 0 ? COL.e : COL.h, bold: true });
+      g.text(`V_H = ${(vm * 1000).toFixed(2)} mV`, r.x + r.w / 2, r.y + 40, { size: 16, align: 'center', color: P.B > 0 ? (vm < 0 ? COL.e : COL.h) : COL.dim, bold: true });
+      if (P.B === 0) g.text(tr('B = 0：无洛伦兹力，载流子直线通过，没有霍尔电压', 'B = 0: no Lorentz force, carriers go straight, no Hall voltage'), r.x + r.w / 2, r.y + 58, { size: 11, align: 'center', color: COL.dim });
       const rp = g.panel(lw + 2, 6, w - lw - 8, h - 12, tr('测量出的量', 'What you measure'));
       const RH = 1 / ((P.type === 'n' ? -1 : 1) * 1.602e-19 * P.n);
-      const rows = [['V_H = IB / (q n t)', (M.VH * 1000).toFixed(3) + ' mV'], ['R_H = ±1/(qn)', sci(RH, 2) + ' cm³/C'], ['t', (M.t * 1e4).toFixed(0) + ' µm'], [tr('符号 → 类型', 'sign → type'), P.type === 'n' ? tr('负 → n 型', 'negative → n') : tr('正 → p 型', 'positive → p')], [tr('结合电阻率', 'with resistivity'), 'μ_H = |R_H| / ρ']];
+      const rows = [['V_H = IB / (q n t)', (M.VH * 1000).toFixed(3) + ' mV'], ['R_H = ±1/(qn)', sci(RH, 2) + ' cm³/C'], ['t', (M.t * 1e4).toFixed(0) + ' µm'], [tr('符号 → 类型', 'sign → type'), P.B === 0 ? tr('B = 0：无法判断', 'B = 0: undetermined') : P.type === 'n' ? tr('负 → n 型', 'negative → n') : tr('正 → p 型', 'positive → p')], [tr('结合电阻率', 'with resistivity'), 'μ_H = |R_H| / ρ'], [tr('约定', 'convention'), tr('V_H ≡ V(下) − V(上)', 'V_H ≡ V(bottom) − V(top)')]];
       rows.forEach(([a, b], i) => { g.text(a, rp.x + 12, rp.y + 40 + i * 30, { color: COL.dim, size: 12 }); g.text(b, rp.x + rp.w - 12, rp.y + 40 + i * 30, { align: 'right', size: 12 }); });
     },
     caption(P, M) {

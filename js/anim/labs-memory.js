@@ -22,12 +22,15 @@
         const A = [], B = []; for (let i = 0; i <= 400; i++) { const t = P.Vdd * i / 400, ya = f(t, o1), xb = f(t, o2); A.push([(t - ya) / Math.SQRT2, (t + ya) / Math.SQRT2]); B.push([(xb - t) / Math.SQRT2, (xb + t) / Math.SQRT2]); }
         B.reverse();
         const interp = (arr, u) => { if (u <= arr[0][0]) return arr[0][1]; for (let i = 1; i < arr.length; i++) if (arr[i][0] >= u) { const [u0, v0] = arr[i - 1], [u1, v1] = arr[i]; return v0 + (v1 - v0) * (u - u0) / ((u1 - u0) || 1); } return arr[arr.length - 1][1]; };
-        let l1 = 0, l2 = 0; const lo = Math.max(A[0][0], B[0][0]), hi = Math.min(A[A.length - 1][0], B[B.length - 1][0]);
-        for (let i = 0; i <= 300; i++) { const u = lo + (hi - lo) * i / 300, d = interp(A, u) - interp(B, u); l1 = Math.max(l1, d); l2 = Math.max(l2, -d); }
-        return Math.min(l1, l2) / Math.SQRT2;
+        let l1 = 0, l2 = 0, u1 = 0, u2 = 0; const lo = Math.max(A[0][0], B[0][0]), hi = Math.min(A[A.length - 1][0], B[B.length - 1][0]);
+        for (let i = 0; i <= 300; i++) { const u = lo + (hi - lo) * i / 300, d = interp(A, u) - interp(B, u); if (d > l1) { l1 = d; u1 = u; } if (-d > l2) { l2 = -d; u2 = u; } }
+        // the limiting lobe's two curve points are opposite corners of the inscribed square (diagonal along x = y)
+        const u = l1 < l2 ? u1 : u2, va = interp(A, u), vb = interp(B, u);
+        const xa = (u + va) / Math.SQRT2, ya = (va - u) / Math.SQRT2, xb = (u + vb) / Math.SQRT2, yb = (vb - u) / Math.SQRT2;
+        const out = new Number(Math.min(l1, l2) / Math.SQRT2); out.sq = { x: Math.min(xa, xb), y: Math.min(ya, yb) }; return out;
       };
-      const SNM = snm(-P.dvt * 1e-3 / 2, P.dvt * 1e-3 / 2), SNM0 = snm(0, 0);
-      return { f, SNM, SNM0, Vt, vread };
+      const sn = snm(-P.dvt * 1e-3 / 2, P.dvt * 1e-3 / 2), SNM = +sn, SNM0 = +snm(0, 0);
+      return { f, SNM, SNM0, sq: sn.sq, Vt, vread };
     },
     draw(g, S, P, M) {
       const w = g.w, hh = g.h, lw = Math.round(w * 0.5);
@@ -49,11 +52,11 @@
       if (read) { const u = (S.t * 0.7) % 1; g.electron(xblb, r.y + 60 + u * 40, 3); g.electron(xblb + u * (cx - 70 - xblb) * 0.5, cy, 3); g.text(tr('BL̄ 经 PG→PD 放电：读出“0”', 'BL̄ discharges through PG→PD: read "0"'), cx, r.y + r.h - 70, { size: 11, align: 'center', color: COL.ef }); g.text(tr(`读干扰：Q̄ 节点被抬高到 ≈ ${(M.vread * 1000).toFixed(0)} mV（β 越大越低）`, `read disturb: Q̄ lifts to ≈ ${(M.vread * 1000).toFixed(0)} mV (lower for larger β)`), cx, r.y + r.h - 50, { size: 11, align: 'center', color: COL.h }); }
       void bit; void Q;
       g.text(tr(`静态噪声容限 SNM = ${(M.SNM * 1000).toFixed(0)} mV（无失配 ${(M.SNM0 * 1000).toFixed(0)} mV）`, `static noise margin SNM = ${(M.SNM * 1000).toFixed(0)} mV (no mismatch ${(M.SNM0 * 1000).toFixed(0)} mV)`), cx, r.y + r.h - 22, { size: 12.5, align: 'center', color: M.SNM > 0.05 * P.Vdd ? COL.a1 : COL.h });
-      const Pb = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [0, P.Vdd], y: [0, P.Vdd], title: tr('“蝴蝶曲线”：两条 VTC 互为镜像，内切最大正方形 = SNM', 'Butterfly curve: two mirrored VTCs; the largest inscribed square = SNM'), xl: 'V_Q (V)', yl: 'V_Q̄ (V)' });
+      const side = Math.min(w - lw - 8, hh - 12), Pb = g.plot({ x: lw + 2 + (w - lw - 8 - side) / 2, y: 6, w: side, h: side, margin: { l: 48, r: 48 - 38, t: 22, b: 30 + 8 } }, { x: [0, P.Vdd], y: [0, P.Vdd], title: tr('“蝴蝶曲线”：两条 VTC 互为镜像，内切最大正方形 = SNM', 'Butterfly curve: two mirrored VTCs; the largest inscribed square = SNM'), xl: 'V_Q (V)', yl: 'V_Q̄ (V)' });
       const o1 = -P.dvt * 1e-3 / 2, o2 = P.dvt * 1e-3 / 2;
       Pb.fn((x) => M.f(x, o1), COL.a4, 2.5);
       const ys = [], xs = []; for (let i = 0; i <= 200; i++) { const y = P.Vdd * i / 200; ys.push(y); xs.push(M.f(y, o2)); } Pb.curve(xs, ys, COL.a3, 2.5);
-      const s = M.SNM; if (s > 0) { g.ctx.strokeStyle = COL.ef; g.ctx.lineWidth = 1.5; const x0 = P.Vdd * 0.12, y0 = P.Vdd * 0.55; g.ctx.strokeRect(Pb.sx(x0), Pb.sy(y0 + s), Pb.sx(x0 + s) - Pb.sx(x0), Pb.sy(y0) - Pb.sy(y0 + s)); }
+      const s = M.SNM; if (s > 0) { g.ctx.strokeStyle = COL.ef; g.ctx.lineWidth = 1.5; const x0 = M.sq.x, y0 = M.sq.y; g.ctx.strokeRect(Pb.sx(x0), Pb.sy(y0 + s), Pb.sx(x0 + s) - Pb.sx(x0), Pb.sy(y0) - Pb.sy(y0 + s)); }
     },
     caption(P, M) {
       return [`6T SRAM 用两个交叉耦合的反相器形成双稳态锁存，只要供电就保持数据，速度最快（CPU 缓存）。读操作时字线打开，存“0”的节点被位线电荷抬高；若抬高超过反相器翻转点，数据被破坏——因此下拉管要比传输管强（β = ${P.beta}）。SNM 随 V_DD 降低、晶体管随机失配（σV_T ∝ 1/√(WL)）而减小，是 SRAM 最低工作电压与面积缩放的瓶颈（当前 ${(M.SNM * 1000).toFixed(0)} mV）。`,
@@ -75,8 +78,8 @@
       const sense = 0.05;   // sense-amp minimum (V)
       // retention: time until ΔV for a '1' drops to the sense margin
       const Vmin = Vpre + sense * (P.Cs + P.Cbl) / P.Cs;
-      const tret = (Vdd - Vmin) * P.Cs * 1e-15 / P.Ileak;
-      return { Vdd, Vpre, dV, Vcell, tret, Vmin };
+      const readable = Vmin < Vdd, tret = readable ? (Vdd - Vmin) * P.Cs * 1e-15 / P.Ileak : 0;
+      return { Vdd, Vpre, dV, Vcell, tret, Vmin, readable };
     },
     draw(g, S, P, M) {
       const w = g.w, hh = g.h, lw = Math.round(w * 0.45), ih = Math.round((hh - 18) / 2);
@@ -88,15 +91,15 @@
       g.rect(cx + 30, top + 20, 40, 20, reading ? 'rgba(255,209,102,0.35)' : 'rgba(135,150,168,0.2)', COL.text); g.line(cx + 50, top + 40, cx + 50, top + 60, COL.dim, 1, [2, 2]); g.line(cx + 70, top + 30, cx + 100, top + 30, COL.text, 2); g.line(cx + 30, top + 30, cx, top + 30, COL.text, 2);
       g.line(cx, top + 30, cx, top + 100, COL.text, 2);
       g.line(cx - 30, top + 100, cx + 30, top + 100, COL.text, 3); g.line(cx - 30, top + 110, cx + 30, top + 110, COL.text, 3); g.line(cx, top + 110, cx, top + 140, COL.text, 2); g.line(cx - 14, top + 140, cx + 14, top + 140, COL.text, 2);
-      const tNow = phase * 0.7 * Math.max(M.tret * 1.4, 1e-3), Vc = reading ? M.Vcell(0.7 * M.tret * 1.4) : M.Vcell(tNow);
+      const tNow = phase * 0.7 * Math.max(M.tret * 1.4, 1e-3), Vc = reading ? M.Vcell(Math.max(0, 0.7 * M.tret * 1.4)) : M.Vcell(tNow);
       const frac = clamp(Vc / M.Vdd, 0, 1);
       for (let i = 0; i < Math.round(frac * 10); i++) g.hole(cx - 24 + i * 5.3, top + 94, 2.4);
       if (!reading) { const u = (S.t * 2) % 1; g.hole(cx + 6, top + 100 + u * 40, 2.2, 0.6); g.text(tr('漏电 →', 'leak →'), cx + 10, top + 130, { size: 10, color: COL.dim }); }
       g.text(`C_s = ${P.Cs} fF`, cx - 40, top + 104, { size: 11, align: 'right' });
       g.text(tr(reading ? '读：电荷与位线共享 → 小信号 → 灵敏放大器放大并回写' : `存“1”后经过 ${tNow < 1 ? (tNow * 1000).toFixed(0) + ' ms' : tNow.toFixed(2) + ' s'}`, reading ? 'read: charge shares with the bit line → small signal → sense amp restores' : `after storing '1' for ${tNow < 1 ? (tNow * 1000).toFixed(0) + ' ms' : tNow.toFixed(2) + ' s'}`), r.x + r.w / 2, r.y + r.h - 76, { size: 11.5, align: 'center', color: reading ? COL.ef : COL.text });
       g.text(tr(`电荷共享信号 ΔV = (V_c − V_DD/2)·C_s/(C_s + C_BL) = ${(M.dV(M.Vdd) * 1000).toFixed(0)} mV`, `charge-sharing ΔV = (V_c − V_DD/2)·C_s/(C_s + C_BL) = ${(M.dV(M.Vdd) * 1000).toFixed(0)} mV`), r.x + r.w / 2, r.y + r.h - 46, { size: 11.5, align: 'center' });
-      g.text(tr(`保持时间 ≈ ${M.tret < 1 ? (M.tret * 1000).toFixed(1) + ' ms' : M.tret.toFixed(2) + ' s'}（标准刷新周期 64 ms）`, `retention ≈ ${M.tret < 1 ? (M.tret * 1000).toFixed(1) + ' ms' : M.tret.toFixed(2) + ' s'} (standard refresh 64 ms)`), r.x + r.w / 2, r.y + r.h - 22, { size: 12, align: 'center', color: M.tret > 0.064 ? COL.a1 : COL.h });
-      const Pv = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: ih }, { x: [0, Math.max(0.2, M.tret * 1.5)], y: [0.4, 1.15], title: tr('存储节点电压衰减 V_c(t)', 'Storage-node decay V_c(t)'), xl: 't (s)', yl: 'V_c (V)' });
+      g.text(!M.readable ? tr('即使满电荷也读不出：ΔV < 50 mV（C_s 太小或 C_BL 太大）', 'unreadable even at full charge: ΔV < 50 mV (C_s too small or C_BL too large)') : tr(`保持时间 ≈ ${M.tret < 1 ? (M.tret * 1000).toFixed(1) + ' ms' : M.tret.toFixed(2) + ' s'}（标准刷新周期 64 ms）`, `retention ≈ ${M.tret < 1 ? (M.tret * 1000).toFixed(1) + ' ms' : M.tret.toFixed(2) + ' s'} (standard refresh 64 ms)`), r.x + r.w / 2, r.y + r.h - 22, { size: 12, align: 'center', color: M.tret > 0.064 ? COL.a1 : COL.h });
+      const Pv = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: ih }, { x: [0, Math.max(0.2, M.tret * 1.5)], y: [0.4, Math.max(1.15, M.Vmin + 0.08)], title: tr('存储节点电压衰减 V_c(t)', 'Storage-node decay V_c(t)'), xl: 't (s)', yl: 'V_c (V)' });
       Pv.fn(M.Vcell, COL.a3, 2.5); Pv.hline(M.Vmin, COL.h, [3, 3], tr('可读下限', 'min readable')); Pv.vline(0.064, COL.a1, [3, 3], '64 ms');
       const Ps = g.plot({ x: lw + 2, y: ih + 12, w: w - lw - 8, h: hh - ih - 18 }, { x: [5, 40], y: [0, 300], title: tr('读出信号 ΔV vs C_s（C_BL 固定）', 'Read signal ΔV vs C_s (fixed C_BL)'), xl: 'C_s (fF)', yl: 'ΔV (mV)' });
       Ps.fn((c) => (M.Vdd - M.Vpre) * c / (c + P.Cbl) * 1000, COL.a4, 2.5); Ps.hline(50, COL.h, [3, 3], tr('灵敏放大器需要 ~50 mV', 'sense amp needs ~50 mV')); Ps.dot(P.Cs, M.dV(M.Vdd) * 1000, COL.ef);
@@ -275,7 +278,7 @@
     draw(g, S, P, M) {
       const w = g.w, hh = g.h, lw = Math.round(w * 0.45);
       const on = S.state === 1, rram = P.dev === 'rram';
-      const r = g.panel(6, 6, lw - 8, hh - 12, rram ? tr('金属/HfOₓ/金属：氧空位导电丝的形成与断裂', 'Metal/HfOₓ/metal: forming and rupturing an oxygen-vacancy filament') : tr('相变存储：GST 在晶态（低阻）与非晶态（高阻）间切换', 'Phase-change: GST switches between crystalline (low R) and amorphous (high R)'));
+      const r = g.panel(6, 6, lw - 8, hh - 12, rram ? tr('HfOₓ 中氧空位导电丝的形成与断裂', 'Oxygen-vacancy filament in HfOₓ') : tr('相变存储：GST 晶态 ↔ 非晶态', 'Phase change: GST crystalline ↔ amorphous'));
       const cx = r.x + r.w / 2, yt = r.y + 70, yb = r.y + r.h - 110;
       g.rect(cx - 110, yt - 30, 220, 30, COL.metal); g.rect(cx - 110, yb, 220, 30, COL.metal); g.text(tr('顶电极', 'top electrode'), cx, yt - 15, { align: 'center', size: 11, color: '#1a1a1a' }); g.text(tr('底电极', 'bottom electrode'), cx, yb + 15, { align: 'center', size: 11, color: '#1a1a1a' });
       if (rram) {
@@ -290,10 +293,10 @@
         const mush = 60; g.rect(cx - 12, yb - 30, 24, 30, '#c0c8d0'); g.text(tr('加热电极', 'heater'), cx + 16, yb - 14, { size: 9, color: COL.dim });
         for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) { const x = cx - mush + i * 15, y = yb - 34 - j * 14; const d = Math.hypot(x - cx, (y - yb) * 1.5); if (d > mush) continue; const jit = on ? 0 : ((i * 7 + j * 13) % 5 - 2) * 2.2; g.ctx.fillStyle = on ? COL.a1 : COL.a3; g.ctx.beginPath(); g.ctx.arc(x + jit, y - jit * 0.7, 3, 0, 7); g.ctx.fill(); }
         g.text(on ? tr('晶态（有序）：低阻 SET', 'crystalline (ordered): low R, SET') : tr('非晶态“蘑菇”（无序）：高阻 RESET', 'amorphous "mushroom" (disordered): high R, RESET'), cx, yb + 52, { size: 12, align: 'center', color: on ? COL.a1 : COL.a3 });
-        g.text(tr('SET：中等长脉冲加热至结晶温度 ~150–400 °C；RESET：短强脉冲熔化 >600 °C 后淬火', 'SET: longer moderate pulse to ~150–400 °C crystallises; RESET: short strong pulse melts (>600 °C) then quenches'), cx, yb + 74, { size: 10, align: 'center', color: COL.dim });
+        g.text(tr('SET：中等长脉冲加热至结晶温度 ~150–400 °C；RESET：短强脉冲熔化 >600 °C 后淬火', 'SET: longer moderate pulse to ~150–400 °C crystallises; RESET: short strong pulse melts (>600 °C) then quenches'), r.x + 14, yb + 70, { size: 10, color: COL.dim, maxW: r.w - 28 });
       }
       g.text(`V = ${(S.V || 0).toFixed(2)} V,  R = ${sci(on ? M.Ron : M.Roff, 2)} Ω`, cx, r.y + 34, { size: 12, align: 'center', color: COL.ef });
-      const Pi = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [-2.1, 2.3], y: [1e-7, 1e-3], logy: true, title: rram ? tr('双极 I–V：正向 SET、负向 RESET（限流 100 µA）', 'Bipolar I–V: SET positive, RESET negative (100 µA compliance)') : tr('PCM I–V：阈值开关后结晶（SET）；强脉冲熔化（RESET）', 'PCM I–V: threshold switching then crystallisation (SET); strong pulse melts (RESET)'), xl: 'V (V)', yl: '|I| (A)', ny: 5 });
+      const Pi = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [-2.1, 2.3], y: [1e-7, 1e-3], logy: true, title: rram ? tr('双极 I–V（限流 100 µA）', 'Bipolar I–V (100 µA compliance)') : tr('PCM I–V：阈值开关 / 熔化', 'PCM I–V: threshold switch / melt'), xl: 'V (V)', yl: '|I| (A)', ny: 5 });
       if (S.trace.length > 1) Pi.curve(S.trace.map((p) => p[0]), S.trace.map((p) => Math.max(1e-7, p[1])), COL.a3, 2);
       if (S.V != null) Pi.dot(S.V, Math.max(1e-7, Math.abs(S.I)), COL.ef);
       Pi.vline(M.Vset, COL.a1, [3, 3], 'V_SET'); if (rram) Pi.vline(M.Vreset, COL.h, [3, 3], 'V_RESET');

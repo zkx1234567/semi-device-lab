@@ -32,7 +32,8 @@
       const Vf = (J) => Vjun(J) + Vmid(J);
       const Vres = (J) => 0.7 + J * W / (q * 1350 * Nd);                     // unmodulated resistor
       const BV = 2e5 * W;                                                    // punch-through design, E ≈ 2×10⁵ V/cm
-      return { prof, nav, Vf, Vres, Vmid, Vjun, La, BV, Nd };
+      const strong = nav(P.J) > 3 * Nd;
+      return { prof, nav, Vf, Vres, Vmid, Vjun, La, BV, Nd, strong };
     },
     init(S) { S.c = []; for (let i = 0; i < 60; i++) S.c.push({ x: S.R(), y: S.R(), h: i % 2 }); },
     step(S, dt) { S.c.forEach((c) => { c.x += (c.h ? 1 : -1) * dt * 0.12; if (c.x > 1) c.x -= 1; if (c.x < 0) c.x += 1; }); },
@@ -44,7 +45,7 @@
       g.text('p⁺', x0 + pw / 2, y0 + H / 2, { align: 'center', bold: true }); g.text('n⁺', x1 - pw / 2, y0 + H / 2, { align: 'center', bold: true });
       const dens = clamp(Math.log10(M.nav(P.J) / M.Nd) / 4, 0.05, 1);
       S.c.forEach((c, i) => { if (i / S.c.length > dens) return; const x = x0 + pw + c.x * (x1 - x0 - 2 * pw), y = y0 + 6 + c.y * (H - 12); c.h ? g.hole(x, y, 3) : g.electron(x, y, 3); });
-      g.text(tr(`平均注入浓度 ≈ ${sci(M.nav(P.J), 2)} cm⁻³ ≫ 背景 N_D = 10¹⁴`, `mean injected density ≈ ${sci(M.nav(P.J), 2)} cm⁻³ ≫ background N_D = 10¹⁴`), r.x + r.w / 2, r.y + r.h - 16, { size: 11, align: 'center', color: COL.ef });
+      g.text(M.strong ? tr(`平均注入浓度 ≈ ${sci(M.nav(P.J), 2)} cm⁻³ ≫ 背景 N_D = 10¹⁴`, `mean injected density ≈ ${sci(M.nav(P.J), 2)} cm⁻³ ≫ background N_D = 10¹⁴`) : tr(`注入 ≈ ${sci(M.nav(P.J), 2)} cm⁻³，未远超 N_D：弱注入，调制不明显`, `injection ≈ ${sci(M.nav(P.J), 2)} cm⁻³, not ≫ N_D: weak injection, little modulation`), r.x + r.w / 2, r.y + r.h - 16, { size: 11, align: 'center', color: M.strong ? COL.ef : COL.h });
       const pr = M.prof(P.J);
       const Pp = g.plot({ x: 6, y: ih + 12, w: lw - 8, h: h - ih - 18 }, { x: [0, P.W], y: [1e13, 1e19], logy: true, title: tr(`i 区载流子分布 n ≈ p ∝ cosh(x/L_a)，L_a = ${(M.La * 1e4).toFixed(0)} µm`, `i-region carriers n ≈ p ∝ cosh(x/L_a), L_a = ${(M.La * 1e4).toFixed(0)} µm`), xl: 'x (µm)', yl: 'n, p (cm⁻³)' });
       Pp.curve(pr.xs, pr.ns, COL.a2, 2.5); Pp.hline(M.Nd, COL.dim, [3, 3], tr('背景掺杂', 'background doping'));
@@ -55,8 +56,8 @@
       g.text(tr(`反向耐压（穿通型）≈ ${M.BV.toFixed(0)} V`, `reverse rating (punch-through) ≈ ${M.BV.toFixed(0)} V`), Pv.X0 + 8, Pv.Y1 + 60, { size: 11, color: COL.dim });
     },
     caption(P, M) {
-      return [`高压要求低掺杂、厚的漂移区，但这本应带来巨大电阻。PiN 二极管正向导通时，两端注入的电子和空穴浓度（~${sci(M.nav(P.J), 1)} cm⁻³）远超本底掺杂，i 区电阻下降几个数量级——“电导调制”。此时 V_F ≈ ${M.Vf(P.J).toFixed(2)} V，其中中间区仅 ${M.Vmid(P.J).toFixed(2)} V。代价：关断时储存电荷必须被抽走，产生反向恢复损耗。`,
-        `High voltage needs a thick, lightly doped drift layer, which ought to be very resistive. In forward conduction the PiN diode fills the i-region with injected electrons and holes (~${sci(M.nav(P.J), 1)} cm⁻³), far above the background doping, cutting its resistance by orders of magnitude — conductivity modulation. Now V_F ≈ ${M.Vf(P.J).toFixed(2)} V, of which only ${M.Vmid(P.J).toFixed(2)} V drops in the middle. The price: stored charge must be removed at turn-off — reverse-recovery loss.`];
+      return [`高压要求低掺杂、厚的漂移区，但这本应带来巨大电阻。PiN 二极管正向导通时，两端注入的电子和空穴浓度（~${sci(M.nav(P.J), 1)} cm⁻³）${M.strong ? '远超本底掺杂' : '若远超本底掺杂（当前尚未，属弱注入）'}，i 区电阻下降几个数量级——“电导调制”。此时 V_F ≈ ${M.Vf(P.J).toFixed(2)} V，其中中间区仅 ${M.Vmid(P.J).toFixed(2)} V。代价：关断时储存电荷必须被抽走，产生反向恢复损耗。`,
+        `High voltage needs a thick, lightly doped drift layer, which ought to be very resistive. In forward conduction the PiN diode fills the i-region with injected electrons and holes (~${sci(M.nav(P.J), 1)} cm⁻³)${M.strong ? ', far above the background doping,' : ' — once that is far above the background doping (not yet here: weak injection) —'} cutting its resistance by orders of magnitude — conductivity modulation. Now V_F ≈ ${M.Vf(P.J).toFixed(2)} V, of which only ${M.Vmid(P.J).toFixed(2)} V drops in the middle. The price: stored charge must be removed at turn-off — reverse-recovery loss.`];
     },
   });
 
@@ -173,15 +174,16 @@
       g.text(tr('n 场截止层', 'n field-stop'), cx, bot + 9, { size: 10, align: 'center' }); g.text(tr('p⁺ 集电区 → C', 'p⁺ collector → C'), cx, bot + 30, { size: 11, align: 'center', bold: true });
       const pbw = (x1 - x0) * 0.32; [x0, x1 - pbw].forEach((xb) => g.rect(xb, top, pbw, 30, COL.p));
       g.rect(x0 + pbw - 20, top - 30, x1 - x0 - 2 * pbw + 40, 22, '#5b6573'); g.text('G', cx, top - 19, { align: 'center', bold: true }); g.text('E', x0 + 6, top - 10, { bold: true });
-      S.c.forEach((c) => { const x = x0 + 10 + c.x * (x1 - x0 - 20), y = top + 32 + c.y * (bot - top - 34); c.h ? g.hole(x, y, 3) : g.electron(x, y, 3); });
-      g.arrow(cx + 40, bot + 4, cx + 40, bot - 40, COL.h, 2); g.text(tr('空穴注入', 'hole injection'), cx + 46, bot - 30, { size: 10, color: COL.h });
-      g.text(tr('漂移区被电子+空穴调制', 'drift region modulated by e⁻ + h⁺'), cx, top + (bot - top) / 2, { size: 11, align: 'center', color: COL.ef });
+      const on = M.Isat > 0;
+      if (on) { S.c.forEach((c) => { const x = x0 + 10 + c.x * (x1 - x0 - 20), y = top + 32 + c.y * (bot - top - 34); c.h ? g.hole(x, y, 3) : g.electron(x, y, 3); });
+        g.arrow(cx + 40, bot + 4, cx + 40, bot - 40, COL.h, 2); g.text(tr('空穴注入', 'hole injection'), cx + 46, bot - 30, { size: 10, color: COL.h }); }
+      g.text(on ? tr('漂移区被电子+空穴调制', 'drift region modulated by e⁻ + h⁺') : tr('V_GE < V_T：无沟道 → 无电子 → 无空穴注入（关断）', 'V_GE < V_T: no channel → no electrons → no hole injection (off)'), cx, top + (bot - top) / 2, { size: 11, align: 'center', color: on ? COL.ef : COL.dim });
       const ih = Math.round((h - 18) / 2);
       const Pv = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: ih }, { x: [0, 4], y: [0, Math.max(50, M.Isat * 1.15)], title: tr('输出特性 I_C–V_CE（1200 V 级，同芯片面积）', 'Output I_C–V_CE (1200 V class, same die area)'), xl: 'V_CE (V)', yl: 'J_C (A/cm²)' });
-      Pv.fn(M.igbt, COL.a1, 2.5); Pv.fn(M.mos, COL.a3, 2, [5, 3]); Pv.vline(0.7, COL.dim, [2, 3], tr('~0.7 V 结压降', '~0.7 V knee'));
+      Pv.fn(M.igbt, COL.a1, 2.5); Pv.fn(M.mos, COL.a3, 2, [5, 3]); Pv.vline(0.7, COL.dim, [2, 3]); Pv.label(0.75, Math.max(50, M.Isat * 1.15) * 0.08, tr('~0.7 V 结压降', '~0.7 V knee'), COL.dim, { size: 10 });
       g.legend(Pv.X0 + 8, Pv.Y1 + 10, [[COL.a1, 'IGBT'], [COL.a3, tr('同耐压 Si MOSFET', 'Si MOSFET, same BV'), 'dash']]);
       const Pt = g.plot({ x: lw + 2, y: ih + 12, w: w - lw - 8, h: h - ih - 18 }, { x: [-1, 12], y: [0, 1.1], title: tr(`关断电流：MOS 沟道立刻关断，储存空穴形成“拖尾”（τ = ${P.tau} µs）`, `Turn-off: channel stops at once, stored holes form a tail (τ = ${P.tau} µs)`), xl: 't (µs)', yl: 'I_C / I_0' });
-      Pt.fn(M.tail, COL.a2, 2.5); const tt = (S.t * 2) % 13 - 1; Pt.dot(tt, M.tail(tt), COL.ef);
+      if (M.Isat > 0) { Pt.fn(M.tail, COL.a2, 2.5); const tt = (S.t * 2) % 13 - 1; Pt.dot(tt, M.tail(tt), COL.ef); } else Pt.label(5.5, 0.5, tr('当前处于关断态：无导通电流可关断', 'already off: no on-state current to turn off'), COL.dim, { align: 'center' });
     },
     caption(P, M) {
       return [`IGBT 把 MOSFET 的漏极 n⁺ 换成 p⁺：栅控制电子流入，背面 p⁺ 同时向漂移区注入空穴，像 PiN 一样电导调制——同耐压下导通压降远低于 MOSFET，但多一个 ~0.7 V 结压降，并在关断时出现空穴复合主导的拖尾电流（关断损耗 ∝ τ）。降低寿命可提速但抬高 V_CE(sat)：这是 IGBT 设计的核心折中。`,
@@ -284,7 +286,7 @@
     init(S) { S.tr = []; for (let i = 0; i < 40; i++) S.tr.push({ x: S.R(), f: S.R() }); },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.5), ih = Math.round((h - 18) / 2);
-      const r = g.panel(6, 6, lw - 8, ih, tr('SiO₂/SiC 界面：碳簇与近界面陷阱俘获沟道电子', 'SiO₂/SiC interface: carbon clusters and near-interface traps capture channel electrons'));
+      const r = g.panel(6, 6, lw - 8, ih, tr('SiO₂/SiC 界面陷阱俘获沟道电子', 'SiO₂/SiC interface traps capture electrons'));
       const x0 = r.x + 20, x1 = r.x + r.w - 20, yi = r.y + r.h / 2;
       g.rect(x0, r.y + 34, x1 - x0, yi - r.y - 34, COL.ox); g.text('SiO₂', x0 + 6, r.y + 48, { size: 11, color: '#1a1a1a' }); g.rect(x0, yi, x1 - x0, r.y + r.h - 30 - yi, '#334a35'); g.text('4H-SiC', x0 + 6, r.y + r.h - 40, { size: 11 });
       const nT = Math.round(clamp(Math.log10(P.Dit / 1e11) / 2, 0, 1) * S.tr.length);
@@ -325,7 +327,7 @@
     step(S, dt) { S.e.forEach((e) => { e.u += dt * 0.5; if (e.u > 1) e.u -= 1; }); },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.5);
-      const Pb = g.plot({ x: 6, y: 6, w: lw - 8, h: h - 12 }, { x: [-P.d - 5, 30], y: [-1, 4], title: tr('能带图：AlGaN / GaN 界面形成三角势阱与二维电子气', 'Band diagram: triangular well and 2DEG at the AlGaN/GaN interface'), xl: tr('深度 z (nm)（0 = 界面）', 'depth z (nm) (0 = interface)'), yl: 'E (eV)', zeroX: true });
+      const Pb = g.plot({ x: 6, y: 6, w: lw - 8, h: h - 12 }, { x: [-P.d - 5, 30], y: [-1, Math.max(4, M.phiB - P.Vg + 0.6)], title: tr('能带图：AlGaN / GaN 界面形成三角势阱与二维电子气', 'Band diagram: triangular well and 2DEG at the AlGaN/GaN interface'), xl: tr('深度 z (nm)（0 = 界面）', 'depth z (nm) (0 = interface)'), yl: 'E (eV)', zeroX: true });
       const EF = 0, Ec0 = Math.max(-0.35, -0.35 * M.ns / 1e13);   // GaN Ec at interface (below EF when 2DEG present)
       const EcSurf = M.phiB - P.Vg;
       const zs = [], ec = [], ev = [];
@@ -333,16 +335,16 @@
       for (let i = 0; i <= 60; i++) { const z = 30 * i / 60; zs.push(z); const e = Ec0 + 0.9 * (1 - Math.exp(-z / 6)); ec.push(e); ev.push(e - 3.4); }
       Pb.curve(zs, ec, COL.ec, 2.5); Pb.curve(zs, ev.map((v) => Math.max(v, -1)), COL.ev, 1.5);
       Pb.hline(EF, COL.ef, [4, 3], 'E_F'); Pb.vline(0, COL.dim, [2, 2]);
-      Pb.label(-P.d / 2, 3.7, 'AlGaN', COL.dim, { align: 'center' }); Pb.label(15, 3.7, 'GaN', COL.dim, { align: 'center' });
+      Pb.label(-P.d / 2, -0.8, 'AlGaN', COL.dim, { align: 'center' }); Pb.label(15, -0.8, 'GaN', COL.dim, { align: 'center' });
       if (M.ns > 0) { g.ctx.fillStyle = 'rgba(78,168,255,0.35)'; g.ctx.beginPath(); g.ctx.moveTo(Pb.sx(0), Pb.sy(EF)); for (let i = 0; i <= 20; i++) { const z = 4 * i / 20; g.ctx.lineTo(Pb.sx(z), Pb.sy(Math.min(EF, Ec0 + 0.9 * (1 - Math.exp(-z / 6))))); } g.ctx.lineTo(Pb.sx(4), Pb.sy(EF)); g.ctx.fill(); S.e.slice(0, Math.round(clamp(M.ns / 1.5e13, 0, 1) * 30)).forEach((e) => g.electron(Pb.sx(0.3 + e.y * 2.5), Pb.sy(EF) + 4 - e.u * 6, 2.5, 0.9)); Pb.label(3, EF - 0.25, '2DEG', COL.e); }
       Pb.label(-P.d, EcSurf + 0.2, tr('栅（肖特基）', 'gate (Schottky)'), COL.metal, { size: 10 });
       const rows = [[tr('极化电荷 σ/q', 'polarisation σ/q'), sci(M.sig, 2) + ' cm⁻²'], ['ΔE_c', M.dEc.toFixed(2) + ' eV'], [tr('零栅压 n_s', 'n_s at V_G = 0'), sci(M.ns0, 2) + ' cm⁻²'], [tr('夹断电压 V_off', 'pinch-off V_off'), M.Voff.toFixed(2) + ' V'], [tr('当前 n_s', 'current n_s'), sci(M.ns, 2) + ' cm⁻²'], [tr('饱和电流（v≈1.5×10⁷）', 'sat. current (v≈1.5×10⁷)'), M.Id.toFixed(2) + ' A/mm']];
       const ih = Math.round((h - 18) / 2);
       const rp = g.panel(lw + 2, 6, w - lw - 8, ih, tr('无需掺杂：自发 + 压电极化在界面感生电子', 'No doping needed: spontaneous + piezo polarisation induce electrons'));
       rows.forEach(([a, b], i) => { g.text(a, rp.x + 16, rp.y + 34 + i * 21, { size: 11.5, color: COL.dim }); g.text(b, rp.x + rp.w - 16, rp.y + 34 + i * 21, { size: 12, align: 'right' }); });
-      const Pn = g.plot({ x: lw + 2, y: ih + 12, w: w - lw - 8, h: h - ih - 18 }, { x: [5, 40], y: [0, 2.2e13], title: tr('n_s vs 势垒厚度（V_G = 0）', 'n_s vs barrier thickness (V_G = 0)'), xl: 'd (nm)', yl: 'n_s (cm⁻²)' });
-      [0.15, 0.25, 0.35].forEach((x, k) => Pn.fn((dd) => L.LABS.hemt.model({ x, d: dd, Vg: 0 }).ns0, [COL.a4, COL.a1, COL.a3][k], Math.abs(x - P.x) < 0.05 ? 2.5 : 1.2));
-      Pn.dot(P.d, M.ns0, COL.ef); g.legend(Pn.X0 + 8, Pn.Y1 + 10, [[COL.a4, 'x = 0.15'], [COL.a1, '0.25'], [COL.a3, '0.35']]);
+      const Pn = g.plot({ x: lw + 2, y: ih + 12, w: w - lw - 8, h: h - ih - 18 }, { x: [5, 40], y: [0, 2.2], title: tr('n_s vs 势垒厚度（V_G = 0）', 'n_s vs barrier thickness (V_G = 0)'), xl: 'd (nm)', yl: 'n_s (10¹³ cm⁻²)' });
+      [0.15, 0.25, 0.35].forEach((x, k) => Pn.fn((dd) => L.LABS.hemt.model({ x, d: dd, Vg: 0 }).ns0 / 1e13, [COL.a4, COL.a1, COL.a3][k], Math.abs(x - P.x) < 0.05 ? 2.5 : 1.2));
+      Pn.dot(P.d, M.ns0 / 1e13, COL.ef); g.legend(Pn.X0 + 8, Pn.Y1 + 10, [[COL.a4, 'x = 0.15'], [COL.a1, '0.25'], [COL.a3, '0.35']]);
     },
     caption(P, M) {
       return [`纤锌矿 GaN/AlGaN 具有强自发极化和压电极化，界面处固定极化电荷 σ ≈ ${sci(M.sig, 1)} q/cm² 吸引电子聚集在 GaN 一侧的三角势阱中，形成 ~10¹³ cm⁻² 的二维电子气（2DEG）。电子远离电离杂质，迁移率 ~2000 cm²/V·s，加上高击穿场强，使 GaN HEMT 成为 5G 射频与快充的主力。天然常开（V_off = ${M.Voff.toFixed(1)} V），常关型需 p-GaN 栅或凹槽栅。`,

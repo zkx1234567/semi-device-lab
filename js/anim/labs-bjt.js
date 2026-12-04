@@ -56,7 +56,7 @@
     draw(g, S, P, M) {
       const w = g.w, h = g.h, th = Math.round(h * 0.55);
       const top = g.panel(6, 6, w - 12, th, tr('npn 晶体管：发射区注入电子，穿过薄基区，被集电结电场收集', 'npn: the emitter injects electrons that cross the thin base and are collected'));
-      const r = { x: top.x + 50, y: top.y + 26, w: top.w - 100, h: top.h - 60 };
+      const r = { x: top.x + 50, y: top.y + 26, w: top.w - 100, h: top.h - 78 };
       const fB = clamp(0.05 + P.WB / 3 * 0.3, 0.05, 0.35);
       const x = npnSection(g, r, S, { fB, dep: 26 });
       S.e.forEach((e) => {
@@ -66,9 +66,11 @@
       });
       S.h.forEach((hh) => { const px = x.xB - (hh.u / 0.5) * (x.xB - x.xE - 20); g.hole(px, r.y + 22 + hh.y * (r.h - 30), 4); });
       // terminals & currents
-      g.arrow(x.xE - 4, r.y + r.h + 14, x.xE - 40, r.y + r.h + 14, COL.ef, 2); g.text('I_E', x.xE - 46, r.y + r.h + 14, { color: COL.ef, align: 'right' });
-      g.arrow(x.xR + 40, r.y + r.h + 14, x.xR + 4, r.y + r.h + 14, COL.ef, 2); g.text('I_C', x.xR + 46, r.y + r.h + 14, { color: COL.ef });
-      g.arrow((x.xB + x.xC) / 2, r.y + r.h + 30, (x.xB + x.xC) / 2, r.y + r.h + 6, COL.a3, 1.5, 5); g.text('I_B', (x.xB + x.xC) / 2 + 6, r.y + r.h + 24, { color: COL.a3, size: 11 });
+      // terminal currents (conventional): I_E leaves the emitter, I_C and I_B enter — all drawn inside the panel
+      const yI = r.y + r.h + 16, xEl = Math.max(top.x + 8, x.xE - 40), xRr = Math.min(top.x + top.w - 8, x.xR + 40);
+      g.arrow(x.xE - 2, yI, xEl, yI, COL.ef, 2); g.text('I_E', (x.xE + xEl) / 2, yI - 9, { color: COL.ef, align: 'center', size: 11 });
+      g.arrow(xRr, yI, x.xR + 2, yI, COL.ef, 2); g.text('I_C', (x.xR + xRr) / 2, yI - 9, { color: COL.ef, align: 'center', size: 11 });
+      g.arrow((x.xB + x.xC) / 2, yI + 6, (x.xB + x.xC) / 2, r.y + r.h + 2, COL.a3, 1.5, 5); g.text('I_B', (x.xB + x.xC) / 2 + 6, yI, { color: COL.a3, size: 11 });
       g.text(tr('黄色闪光 = 基区复合（贡献 I_B）；空心红圈 = 基区向发射区反注入的空穴（也贡献 I_B）', 'yellow flash = recombination in the base (part of I_B); hollow red = holes back-injected into the emitter (also I_B)'), top.x + top.w / 2, top.y + top.h - 10, { size: 10.5, color: COL.dim, align: 'center' });
       // bottom: minority electron profile in base + numbers
       const bw = Math.round(w * 0.5);

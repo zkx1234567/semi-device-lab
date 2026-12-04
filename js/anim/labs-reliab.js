@@ -134,7 +134,7 @@
       if (S.bd >= 0) { const x = x0 + (S.bd + 0.5) * cw; g.ctx.strokeStyle = COL.ef; g.ctx.lineWidth = 4; g.ctx.beginPath(); g.ctx.moveTo(x, y0); g.ctx.lineTo(x, y1); g.ctx.stroke(); g.text(tr('击穿！漏电流突增', 'breakdown! leakage jumps'), x, y1 + 44, { align: 'center', color: COL.ef, bold: true }); }
       g.text(tr(`氧化层电场 ${M.E.toFixed(1)} MV/cm；厚 ${P.tox} nm ≈ ${M.nT} 层陷阱即可连通`, `oxide field ${M.E.toFixed(1)} MV/cm; ${P.tox} nm ≈ ${M.nT} trap layers to connect`), r.x + r.w / 2, r.y + 34, { size: 11.5, align: 'center' });
       g.text(tr(`特征寿命 η = ${fmtT(M.eta)}，Weibull 斜率 β = ${M.beta.toFixed(2)}`, `characteristic life η = ${fmtT(M.eta)}, Weibull slope β = ${M.beta.toFixed(2)}`), r.x + r.w / 2, r.y + r.h - 16, { size: 12, align: 'center', color: COL.ef });
-      const Pw = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [1e-2, 1e12], y: [-7, 2], logx: true, title: tr('Weibull 图：ln(−ln(1−F)) vs ln t', 'Weibull plot: ln(−ln(1−F)) vs ln t'), xl: tr('击穿时间 t_BD (s)', 'time to breakdown t_BD (s)'), yl: 'ln(−ln(1−F))' });
+      const Pw = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [1e-2, 1e12], y: [-11, 2], logx: true, title: tr('Weibull 图：ln(−ln(1−F)) vs ln t', 'Weibull plot: ln(−ln(1−F)) vs ln t'), xl: tr('击穿时间 t_BD (s)', 'time to breakdown t_BD (s)'), yl: 'ln(−ln(1−F))' });
       const W = (t, eta, b) => b * Math.log(t / eta);
       [1e-8, 1e-5, 1e-2].forEach((a, k) => { const mm = L.LABS.tddb.model({ Vg: P.Vg, tox: P.tox, area: a }); Pw.fn((t) => W(t, mm.eta, mm.beta), [COL.a4, COL.a1, COL.a3][k], Math.abs(Math.log10(a / P.area)) < 1.5 ? 2.5 : 1.2); });
       Pw.hline(Math.log(-Math.log(1 - 1e-4)), COL.h, [3, 3], tr('100 ppm 失效', '100 ppm fail')); Pw.vline(3.156e8, COL.dim, [3, 3], tr('10 年', '10 yr'));
@@ -161,30 +161,33 @@
       const loopEff = trig ? loop * (1 - Vbe / (P.Itr * 1e-3 * Math.max(P.Rw, P.Rs) + 1e-9)) : 0;
       return { need, loop, trig, bn, bp };
     },
+    init(S) { S.latched = false; },
+    step(S, dt, P, M) { if (M.trig) S.latched = true; },
     draw(g, S, P, M) {
       const w = g.w, hh = g.h, lw = Math.round(w * 0.55);
-      const r = g.panel(6, 6, lw - 8, hh - 12, M.trig ? tr('闩锁！寄生 pnpn 进入正反馈，V_DD 到 GND 直通大电流', 'Latch-up! The parasitic pnpn regenerates: a large V_DD-to-GND current') : tr('CMOS 中寄生的 pnp（PMOS 侧）与 npn（NMOS 侧）', 'Parasitic pnp (PMOS side) and npn (NMOS side) in CMOS'));
+      const on = S.latched;
+      const r = g.panel(6, 6, lw - 8, hh - 12, on ? tr('闩锁！寄生 pnpn 进入正反馈，V_DD 到 GND 直通大电流', 'Latch-up! The parasitic pnpn regenerates: a large V_DD-to-GND current') : tr('CMOS 中寄生的 pnp（PMOS 侧）与 npn（NMOS 侧）', 'Parasitic pnp (PMOS side) and npn (NMOS side) in CMOS'));
       const x0 = r.x + 20, x1 = r.x + r.w - 20, top = r.y + 70, bot = r.y + r.h - 40, mid = (x0 + x1) / 2;
       g.rect(x0, top, x1 - x0, bot - top, COL.p); g.text('p-sub', x0 + 6, bot - 10, { size: 11, color: COL.dim });
       g.rect(mid + 10, top, x1 - mid - 30, (bot - top) * 0.55, '#2b4a6f'); g.text(tr('N 阱', 'N-well'), x1 - 40, top + (bot - top) * 0.5, { size: 11 });
-      const dif = (x, c, t) => { g.rect(x, top, 34, 20, c); g.text(t, x + 17, top - 8, { size: 10, align: 'center' }); };
+      let kd = 0; const dif = (x, c, t) => { g.rect(x, top, 34, 20, c); const ly = top - 8 - (kd++ % 2) * 13; g.text(t, x + 17, ly, { size: 10, align: 'center' }); };
       dif(x0 + 20, '#7a3444', 'p⁺ (GND)'); dif(x0 + 80, '#2b5a8f', 'n⁺ (GND)'); dif(x0 + 160, '#2b5a8f', 'n⁺ out');
       dif(mid + 40, '#7a3444', 'p⁺ out'); dif(mid + 110, '#7a3444', 'p⁺ (V_DD)'); dif(x1 - 80, '#2b5a8f', 'n⁺ (V_DD)');
       // equivalent circuit overlay
       const cx = mid - 30, cy = top + 120;
       g.rect(cx + 40, cy - 30, 60, 40, 'rgba(255,107,107,0.2)', COL.h); g.text('pnp', cx + 70, cy - 10, { align: 'center', size: 11 });
       g.rect(cx - 60, cy + 30, 60, 40, 'rgba(78,168,255,0.2)', COL.e); g.text('npn', cx - 30, cy + 50, { align: 'center', size: 11 });
-      g.line(cx + 40, cy, cx, cy + 40, M.trig ? COL.ef : COL.dim, 2); g.line(cx + 70, cy + 10, cx - 10, cy + 60, M.trig ? COL.ef : COL.dim, 2);
+      g.line(cx + 40, cy, cx, cy + 40, on ? COL.ef : COL.dim, 2); g.line(cx + 70, cy + 10, cx - 10, cy + 60, on ? COL.ef : COL.dim, 2);
       g.text(`R_W = ${P.Rw.toFixed(0)} Ω`, cx + 150, cy - 10, { size: 11, color: COL.a2 }); g.text(`R_S = ${P.Rs.toFixed(0)} Ω`, cx - 140, cy + 80, { size: 11, color: COL.a2 });
-      if (M.trig) for (let i = 0; i < 10; i++) { const u = (S.t * 0.8 + i / 10) % 1; g.hole(mid + 127 - u * 40, top + 20 + u * 140, 3); g.electron(x0 + 97 + u * 120, top + 20 + u * 40, 3); }
+      if (on) { if (!M.trig) g.text(tr('触发已撤去，但仍保持闩锁！按 ↺ 断电重启', 'trigger removed but still latched! press ↺ to power-cycle'), r.x + r.w / 2, r.y + 54, { size: 11, align: 'center', color: COL.h }); } if (on) for (let i = 0; i < 10; i++) { const u = (S.t * 0.8 + i / 10) % 1; g.hole(mid + 127 - u * 40, top + 20 + u * 140, 3); g.electron(x0 + 97 + u * 120, top + 20 + u * 40, 3); }
       g.text(tr(`环路增益 β_npn·β_pnp = ${M.loop} > 1；触发阈值 ≈ V_BE/R = ${M.need.toFixed(2)} mA`, `loop gain β_npn·β_pnp = ${M.loop} > 1; trigger ≈ V_BE/R = ${M.need.toFixed(2)} mA`), r.x + r.w / 2, r.y + 34, { size: 11.5, align: 'center', color: COL.ef });
       const rp = g.panel(lw + 2, 6, w - lw - 8, hh - 12, tr('防护措施', 'Countermeasures'));
       const items = tr(['保护环（guard ring）：在 NMOS/PMOS 周围加接地 p⁺ / 接 V_DD 的 n⁺，收集注入载流子', '多打衬底/阱接触：减小 R_S、R_W，提高触发电流', '增大 n⁺–p⁺ 间距：降低寄生 BJT 的 β', '逆向阱（retrograde well）、外延衬底', 'SOI / 深沟槽隔离：彻底切断 pnpn 通路', '规范：JEDEC JESD78 要求 ±100 mA 注入不触发'], ['Guard rings: grounded p⁺ / V_DD n⁺ around devices collect injected carriers', 'More substrate/well taps: lower R_S, R_W, raise trigger current', 'Wider n⁺–p⁺ spacing: lower parasitic BJT β', 'Retrograde wells, epitaxial substrates', 'SOI / deep-trench isolation: cut the pnpn path entirely', 'JEDEC JESD78: no trigger at ±100 mA injection']);
       let yy = rp.y + 40; items.forEach((t) => { yy += 15 * g.text('• ' + t, rp.x + 14, yy, { size: 11.5, maxW: rp.w - 28 }) + 12; });
     },
-    caption(P, M) {
-      return [`体硅 CMOS 内天然存在 p⁺–N 阱–p 衬底–n⁺ 四层结构，即寄生晶闸管。噪声、ESD 或 I/O 过冲向阱/衬底注入电流，在 R_W 或 R_S 上产生 > 0.7 V 压降，就会打开一个寄生 BJT，它的集电极电流又为另一个提供基极电流——β_npn·β_pnp > 1 时形成自持的大电流，只有断电才能恢复，常常烧毁芯片。${M.trig ? '当前已触发。' : '当前未触发。'}`,
-        `Bulk CMOS contains a p⁺–N-well–p-substrate–n⁺ stack: a parasitic thyristor. Noise, ESD or I/O overshoot injecting into the well/substrate can drop > 0.7 V across R_W or R_S, turning on one parasitic BJT whose collector current feeds the other's base — with β_npn·β_pnp > 1 a self-sustaining large current flows that only power-cycling stops, often destroying the chip. ${M.trig ? 'Triggered now.' : 'Not triggered now.'}`];
+    caption(P, M, S) {
+      return [`体硅 CMOS 内天然存在 p⁺–N 阱–p 衬底–n⁺ 四层结构，即寄生晶闸管。噪声、ESD 或 I/O 过冲向阱/衬底注入电流，在 R_W 或 R_S 上产生 > 0.7 V 压降，就会打开一个寄生 BJT，它的集电极电流又为另一个提供基极电流——β_npn·β_pnp > 1 时形成自持的大电流，只有断电才能恢复，常常烧毁芯片。${S && S.latched ? (M.trig ? '当前已触发。' : '触发已撤去，但器件仍闩锁——只有断电（↺）才能恢复。') : '当前未触发。'}`,
+        `Bulk CMOS contains a p⁺–N-well–p-substrate–n⁺ stack: a parasitic thyristor. Noise, ESD or I/O overshoot injecting into the well/substrate can drop > 0.7 V across R_W or R_S, turning on one parasitic BJT whose collector current feeds the other's base — with β_npn·β_pnp > 1 a self-sustaining large current flows that only power-cycling stops, often destroying the chip. ${S && S.latched ? (M.trig ? 'Triggered now.' : 'Trigger removed but still latched — only a power cycle (↺) recovers it.') : 'Not triggered now.'}`];
     },
   });
 
@@ -194,8 +197,9 @@
     choices: [{ k: 'clamp', zh: '保护器件', en: 'Protection', opts: [['ggnmos', 'GGNMOS（栅接地 NMOS 回滞）', 'GGNMOS (snapback)'], ['none', '无保护', 'unprotected']] }],
     resetOn: ['Vhbm', 'clamp'],
     model(P) {
-      const R = 1500, C = 100e-12, Ipk = P.Vhbm / R;
-      const I = (t) => Ipk * (1 - Math.exp(-t / 10e-9)) * Math.exp(-t / (R * C));   // HBM: τ = RC = 150 ns, ~10 ns rise
+      const R = 1500, C = 100e-12, I0 = P.Vhbm / R;
+      const I = (t) => I0 * (1 - Math.exp(-t / 10e-9)) * Math.exp(-t / (R * C));
+      let Ipk = 0; for (let i = 0; i <= 400; i++) Ipk = Math.max(Ipk, I(i * 0.25e-9));   // actual waveform peak (rise time eats a little of V/R)   // HBM: τ = RC = 150 ns, ~10 ns rise
       const Vt1 = 7, Vh = 4.5, Ron = 2, Vox = 8;   // snapback trigger, holding, on-resistance, oxide breakdown
       const vClamp = (i) => (P.clamp === 'none' ? Math.min(100, i * 1e4) : i < 1e-4 ? Vt1 * i / 1e-4 : Vh + Ron * i);
       const It2 = 1.6;   // second-breakdown (thermal failure) current (A)
@@ -205,7 +209,7 @@
     step(S, dt) { S.k = (S.k + dt * 0.2) % 1; },
     draw(g, S, P, M) {
       const w = g.w, hh = g.h, lw = Math.round(w * 0.5), ih = Math.round((hh - 18) / 2);
-      const t = S.k * 500e-9, i = M.I(t), v = M.vClamp(i), fail = P.clamp === 'none' ? true : M.Ipk > M.It2;
+      const t = S.k * 500e-9, i = M.I(t), v = M.vClamp(i), fail = P.clamp === 'none' ? true : M.Ipk > M.It2, thermal = P.clamp === 'ggnmos' && M.Ipk > M.It2;
       const r = g.panel(6, 6, lw - 8, ih, tr('人体模型 HBM：100 pF 经 1.5 kΩ 放电到芯片管脚', 'Human-body model: 100 pF discharged through 1.5 kΩ into a pin'));
       const cx = r.x + r.w / 2, cy = r.y + r.h / 2 + 10;
       g.rect(r.x + 30, cy - 30, 40, 60, 'rgba(255,209,102,0.2)', COL.ef); g.text('100 pF', r.x + 50, cy, { align: 'center', size: 11 });
@@ -215,7 +219,8 @@
       if (P.clamp === 'ggnmos') { g.rect(cx + 40, cy - 10, 20, 40, 'rgba(126,231,135,0.3)', COL.a1); g.text('GGNMOS', cx + 50, cy + 44, { align: 'center', size: 10, color: COL.a1 }); }
       const n = Math.round(clamp(i / Math.max(M.Ipk, 1e-6), 0, 1) * 8);
       for (let k = 0; k < n; k++) { const u = (S.t * 3 + k / 8) % 1; g.electron(r.x + 70 + u * (cx - r.x - 30), cy - 20, 3); if (P.clamp === 'ggnmos') g.electron(cx + 50, cy - 10 + u * 40, 3); }
-      const burn = v > M.Vox || (fail && P.clamp === 'ggnmos' && i > M.It2);
+      const burn = v > M.Vox; void fail;
+      if (thermal && i > M.It2 * 0.98) { g.ctx.fillStyle = 'rgba(255,166,87,0.6)'; g.ctx.beginPath(); g.ctx.arc(cx + 50, cy + 10, 16, 0, 7); g.ctx.fill(); g.text(tr('钳位管热失效！', 'clamp fails thermally!'), cx + 50, cy - 18, { align: 'center', bold: true, size: 11, color: COL.a3 }); }
       if (burn) { g.ctx.fillStyle = 'rgba(255,107,107,0.6)'; g.ctx.beginPath(); g.ctx.arc(cx + 130, cy, 18 + 4 * Math.sin(S.t * 20), 0, 7); g.ctx.fill(); g.text(tr('氧化层击穿！', 'oxide blown!'), cx + 130, cy + 4, { align: 'center', bold: true, size: 11 }); }
       g.text(`I = ${i.toFixed(2)} A,  V_pin = ${v.toFixed(1)} V`, cx, r.y + 34, { size: 12, align: 'center', color: COL.ef });
       const Pt = g.plot({ x: 6, y: ih + 12, w: lw - 8, h: hh - ih - 18 }, { x: [0, 500], y: [0, Math.max(0.5, M.Ipk * 1.1)], title: tr(`放电电流波形（峰值 ${M.Ipk.toFixed(2)} A，τ = RC = 150 ns）`, `Discharge waveform (peak ${M.Ipk.toFixed(2)} A, τ = RC = 150 ns)`), xl: 't (ns)', yl: 'I (A)' });
@@ -315,7 +320,7 @@
       g.text(tr(`1/f 拐角频率 f_c ≈ ${sci(M.fc, 2)} Hz`, `1/f corner f_c ≈ ${sci(M.fc, 2)} Hz`), r.x + r.w / 2, r.y + r.h - 22, { size: 12, align: 'center', color: COL.a3 });
       if (P.view === 'psd') {
         const Pn = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [1, 1e10], y: [1e-26, 1e-12], logx: true, logy: true, title: tr('电流噪声谱密度 S_I(f) = 1/f + 白噪声', 'Current noise PSD S_I(f) = 1/f + white'), xl: 'f (Hz)', yl: 'S_I (A²/Hz)', ny: 7 });
-        Pn.fn(M.S, COL.a1, 2.5); Pn.fn(M.flicker, COL.a3, 1.3, [5, 3]); Pn.hline(M.thermal, COL.a4, [5, 3]); Pn.vline(M.fc, COL.dim, [2, 3], 'f_c');
+        Pn.fn(M.S, COL.a1, 2.5); Pn.fn(M.flicker, COL.a3, 1.3, [5, 3]); Pn.hline(M.thermal, COL.a4, [5, 3]); Pn.vline(M.fc, COL.dim, [2, 3]); Pn.label(M.fc, 3e-26, ' f_c', COL.dim, { size: 10 });
         g.legend(Pn.X0 + 140, Pn.Y1 + 10, [[COL.a1, tr('总噪声', 'total')], [COL.a3, '1/f (∝ 1/WL)', 'dash'], [COL.a4, tr('热噪声', 'thermal'), 'dash']]);
       } else {
         const Pr = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [0, 300], y: [-0.05, Math.max(0.1, clamp(0.05 / P.WL, 0.002, 0.3) * 2.1)], title: tr('漏电流涨落 ΔI_D/I_D：小面积器件中单个陷阱即可产生离散跳变', 'ΔI_D/I_D: in small devices one trap gives discrete jumps'), xl: tr('时间（任意单位）', 'time (a.u.)'), yl: 'ΔI_D/I_D' });

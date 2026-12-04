@@ -159,14 +159,15 @@
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.58);
       const r = g.panel(6, 6, lw - 8, h - 12, M.gap < 0 ? tr('穿通！源漏耗尽区在体内相连，栅失去控制', 'Punch-through! S and D depletion regions merge in the bulk; the gate loses control') : tr('源、漏耗尽区之间仍有中性区（势垒）', 'A neutral region (barrier) still separates S and D depletion'));
-      const x0 = r.x + 20, x1 = r.x + r.w - 20, top = r.y + 80, H = r.h - 110;
+      const x0 = r.x + 20, x1 = r.x + r.w - 20, top = r.y + 130, H = r.h - 150;
       const sc = (x1 - x0 - 140) / Math.max(P.L, 1), xs = x0 + 70, xd = xs + P.L * sc;
       g.rect(x0, top, x1 - x0, H, COL.p);
       g.rect(xs, top - 8, xd - xs, 8, COL.ox); g.rect(xs, top - 34, xd - xs, 26, '#5b6573');
       g.rect(x0, top, xs - x0, 40, '#2b5a8f'); g.rect(xd, top, x1 - xd, 40, '#2b5a8f');
       const rS = M.ws * sc, rD = M.wd * sc;
+      g.ctx.save(); g.ctx.beginPath(); g.ctx.rect(x0, top, x1 - x0, H); g.ctx.clip();
       g.ctx.fillStyle = 'rgba(255,255,255,0.12)'; g.ctx.beginPath(); g.ctx.ellipse(xs, top + 20, rS, Math.min(H - 20, rS * 1.0 + 20), 0, -Math.PI / 2, Math.PI / 2); g.ctx.fill();
-      g.ctx.beginPath(); g.ctx.ellipse(xd, top + 20, rD, Math.min(H - 20, rD * 1.0 + 20), 0, Math.PI / 2, Math.PI * 1.5); g.ctx.fill();
+      g.ctx.beginPath(); g.ctx.ellipse(xd, top + 20, rD, Math.min(H - 20, rD * 1.0 + 20), 0, Math.PI / 2, Math.PI * 1.5); g.ctx.fill(); g.ctx.restore();
       g.text(tr('源耗尽', 'S depletion'), xs + 4, top + 56, { size: 10, color: COL.dim }); g.text(tr('漏耗尽', 'D depletion'), xd - 4, top + 56, { size: 10, color: COL.dim, align: 'right' });
       S.e.forEach((e) => { const x = xs + e.u * (xd - xs), y = top + 20 + e.d * Math.min(H - 30, (rS + rD) * 0.5) * Math.sin(e.u * Math.PI); g.electron(x, y, 3.5); });
       const rows = [[tr('源耗尽宽度', 'S depletion width'), M.ws.toFixed(0) + ' nm'], [tr('漏耗尽宽度', 'D depletion width'), M.wd.toFixed(0) + ' nm'], [tr('剩余间隙', 'remaining gap'), M.gap.toFixed(0) + ' nm'], [tr('穿通电压 V_PT', 'punch-through V_PT'), M.Vpt > 99 ? '>100 V' : M.Vpt.toFixed(2) + ' V']];
@@ -239,12 +240,12 @@
       const r = g.panel(6, 6, lw - 8, h - 12, tr('栅叠层（物理厚度，按比例）', 'Gate stack (physical thickness, to scale)'));
       const sc = clamp((r.w - 120) / (P.til + P.thk + 3), 20, 90), x = r.x + 40, y0 = r.y + 60, H = r.h - 150;
       let cx = x;
-      const seg = (wd, c, lab) => { g.rect(cx, y0, wd, H, c); g.text(lab, cx + wd / 2, y0 + H + 14, { size: 10, align: 'center', color: COL.dim }); cx += wd; };
-      seg(40, COL.p, 'Si'); if (M.qm) seg(M.qm * sc, 'rgba(78,168,255,0.5)', tr('反型层质心', 'inv. centroid'));
+      let k = 0; const seg = (wd, c, lab) => { if (wd <= 0) return; g.rect(cx, y0, wd, H, c); const yl = y0 + H + 14 + (k++ % 2) * 16; g.line(cx + wd / 2, y0 + H, cx + wd / 2, yl - 6, COL.dim, 1); g.text(lab, cx + wd / 2, yl, { size: 10, align: 'center', color: COL.dim }); cx += wd; };
+      seg(40, COL.p, 'Si'); seg(1.0 * sc, 'rgba(78,168,255,0.5)', tr('反型电荷质心 ~1 nm', 'inversion centroid ~1 nm'));
       seg(P.til * sc, COL.ox, 'SiO₂ IL'); seg(P.thk * sc, 'rgba(126,231,135,0.6)', `HK k=${P.k}`);
       if (P.gate === 'poly') seg(M.polyD * sc * 3, 'rgba(255,255,255,0.15)', tr('多晶耗尽', 'poly depl.'));
       seg(Math.max(30, r.x + r.w - 20 - cx), P.gate === 'poly' ? '#7a6a8a' : '#5b6573', P.gate === 'poly' ? 'n⁺ poly' : 'TiN/W');
-      for (let i = 0; i < 6; i++) g.electron(x + 40 + (M.qm * sc) / 2 + Math.sin(S.t * 3 + i) * 2, y0 + 12 + i * (H - 24) / 5, 3);
+      for (let i = 0; i < 6; i++) g.electron(x + 40 + (1.0 * sc) / 2 + Math.sin(S.t * 3 + i) * 2, y0 + 12 + i * (H - 24) / 5, 3);
       g.text('EOT = t_IL + t_HK·(3.9/k_HK)', r.x + r.w / 2, r.y + 32, { size: 12, align: 'center' });
       const rp = g.panel(lw + 2, 6, w - lw - 8, h - 12, tr('串联电容的“等效 SiO₂ 厚度”预算', 'Budget of series capacitances (SiO₂-equivalent nm)'));
       const items = [[tr('高 k 层', 'high-k'), M.eotHK, COL.a1], [tr('SiO₂ 界面层', 'SiO₂ IL'), P.til, COL.ox], [tr('反型层量子化（暗区）', 'inversion quantisation (dark space)'), M.qm, COL.e], [tr('多晶硅耗尽', 'poly depletion'), M.polyD, COL.a2]];
@@ -276,17 +277,21 @@
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.5);
       const r = g.panel(6, 6, lw - 8, h - 12, tr('栅–漏交叠区：强电场使能带剧烈弯曲 → 带间隧穿', 'Gate–drain overlap: strong field bends bands sharply → band-to-band tunnelling'));
-      const x0 = r.x + 40, x1 = r.x + r.w - 20, yE = (E) => r.y + r.h * 0.48 - E * 90;
-      const bend = clamp((P.Vd - P.Vg) * 0.9, 0, 2.6);
-      const Ec = (u) => 0.56 - bend * Math.exp(-u * 5), Ev = (u) => Ec(u) - 1.12;
+      const x0 = r.x + 40, x1 = r.x + r.w - 20, yE = (E) => r.y + r.h * 0.62 - E * 55;
+      const bend = clamp((P.Vd - P.Vg) * 0.9, 0, 2.6), EcB = -0.05;   // n⁺ drain: E_F ≈ E_c in the bulk
+      const Ec = (u) => EcB + bend * Math.exp(-u * 5), Ev = (u) => Ec(u) - 1.12;
+      const span = 20;   // nm shown
       g.ctx.lineWidth = 2.5; [[Ec, COL.ec], [Ev, COL.ev]].forEach(([f, c]) => { g.ctx.strokeStyle = c; g.ctx.beginPath(); for (let i = 0; i <= 100; i++) { const u = i / 100, x = x0 + u * (x1 - x0); i ? g.ctx.lineTo(x, yE(f(u))) : g.ctx.moveTo(x, yE(f(u))); } g.ctx.stroke(); });
       g.text(tr('← 界面（栅氧下）', '← interface (under oxide)'), x0, r.y + r.h - 40, { size: 10, color: COL.dim }); g.text(tr('漏区体内 →', 'drain bulk →'), x1, r.y + r.h - 40, { size: 10, color: COL.dim, align: 'right' });
-      if (bend > 1.2) {
-        const E0 = Ev(0) - 0.05; const uC = -Math.log(clamp((0.56 - E0) / bend, 1e-3, 1)) / 5;
-        g.line(x0 + 4, yE(E0), x0 + uC * (x1 - x0), yE(E0), COL.ef, 1.5, [3, 3]);
-        const u = (S.t * 0.7) % 1; g.electron(x0 + 4 + u * uC * (x1 - x0), yE(E0), 4); g.hole(x0 + 4, yE(E0) + 8, 4);
-        g.text(tr(`隧穿距离 ≈ ${(uC * 20).toFixed(1)} nm（示意）`, `tunnel distance ≈ ${(uC * 20).toFixed(1)} nm (sketch)`), x0 + 10, yE(E0) + 24, { size: 11, color: COL.ef });
-      } else g.text(tr('弯曲不足 E_g：无隧穿', 'bending < E_g: no tunnelling'), (x0 + x1) / 2, yE(0.2), { align: 'center', color: COL.dim });
+      if (bend > 1.12 + 0.02) {
+        // pick an energy between the bulk CB edge and the surface VB top; find where it meets Ev (surface side) and Ec (bulk side)
+        const E0 = EcB + 0.45 * (Ev(0) - EcB);
+        const uV = -Math.log(clamp((E0 + 1.12 - EcB) / bend, 1e-6, 1)) / 5, uC = -Math.log(clamp((E0 - EcB) / bend, 1e-6, 1)) / 5;
+        const xa = x0 + uV * (x1 - x0), xb = x0 + Math.min(1, uC) * (x1 - x0);
+        g.line(xa, yE(E0), xb, yE(E0), COL.ef, 1.5, [3, 3]); g.text(tr('E_F（漏区体内）', 'E_F (drain bulk)'), x1 - 4, yE(EcB) + 12, { size: 10, color: COL.dim, align: 'right' }); g.ctx.fillStyle = COL.ef; [xa, xb].forEach((xx) => { g.ctx.beginPath(); g.ctx.arc(xx, yE(E0), 3, 0, 7); g.ctx.fill(); });
+        const u = (S.t * 0.7) % 1; g.electron(xa + u * (xb - xa), yE(E0), 4); g.hole(xa - u * Math.max(0, xa - x0 - 4), yE(E0) - 10, 4, 0.8);
+        g.text(tr(`隧穿距离 ≈ ${((uC - uV) * span).toFixed(1)} nm：表面价带电子 → 体内导带；空穴流向衬底`, `tunnel distance ≈ ${((uC - uV) * span).toFixed(1)} nm: surface VB electron → bulk CB; hole to the body`), r.x + r.w / 2, r.y + 34, { size: 11, color: COL.ef, align: 'center' });
+      } else g.text(tr('能带弯曲 < E_g：表面价带仍低于体内导带，无隧穿', 'bending < E_g: surface VB still below bulk CB, no tunnelling'), r.x + r.w / 2, r.y + 34, { align: 'center', color: COL.dim, size: 11 });
       g.text(`ℰ_s ≈ (V_DG − 1.2 V)/(3t_ox) = ${sci(M.Es(P.Vd - P.Vg), 2)} V/cm`, r.x + r.w / 2, r.y + r.h - 16, { size: 12, align: 'center' });
       const Pl = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: h - 12 }, { x: [-1.5, 0.6], y: [1e-14, 1e-4], logy: true, title: tr('log I_D–V_G：负栅压下漏电反而上升（GIDL）', 'log I_D–V_G: leakage rises again at negative V_G (GIDL)'), xl: 'V_G (V)', yl: 'I_D (A/µm)', ny: 5 });
       [0.6, 1.2, 1.8].forEach((vd, i) => Pl.fn((v) => M.Id(v, vd), [COL.a1, COL.a4, COL.a2][i], Math.abs(vd - P.Vd) < 0.31 ? 2.5 : 1.3));
@@ -363,8 +368,9 @@
       const vy = r.y + r.h - 110;
       if (n) {
         g.text(tr('导带 6 个 Δ 谷 → 张应力使 2 个 Δ₂ 谷下降', 'CB: 6 Δ valleys → tension lowers the 2 Δ₂ valleys'), cx, vy - 20, { size: 11, align: 'center' });
-        g.line(cx - 120, vy + 30, cx - 30, vy + 30 + M.split * 300, COL.a1, 3); g.text('Δ₂ (m∥ = 0.19m₀)', cx - 75, vy + 50 + M.split * 300, { size: 10, align: 'center', color: COL.a1 });
-        g.line(cx + 30, vy + 30, cx + 120, vy + 30 - M.split * 150, COL.a3, 3); g.text('Δ₄ (m∥ heavy)', cx + 75, vy + 16 - M.split * 150, { size: 10, align: 'center', color: COL.a3 });
+        const dn = Math.min(40, M.split * 200), up = Math.min(20, M.split * 100);
+        g.line(cx - 120, vy + 30, cx - 30, vy + 30 + dn, COL.a1, 3); g.text('Δ₂ (m∥ = 0.19m₀) ↓', cx - 75, vy + 44 + dn, { size: 10, align: 'center', color: COL.a1 });
+        g.line(cx + 30, vy + 30, cx + 120, vy + 30 - up, COL.a3, 3); g.text(tr('Δ₄（m∥ 重）↑', 'Δ₄ (heavy m∥) ↑'), cx + 75, vy + 44, { size: 10, align: 'center', color: COL.a3 });
       } else {
         g.text(tr('价带：重/轻空穴带劈裂并“翘曲”，沿沟道方向有效质量变轻', 'VB: HH/LH split and warp; lighter mass along the channel'), cx, vy - 20, { size: 11, align: 'center' });
         g.line(cx - 100, vy + 30, cx + 100, vy + 30 - M.split * 200, COL.a1, 3); g.line(cx - 100, vy + 40, cx + 100, vy + 40 + M.split * 200, COL.a3, 3);
@@ -398,22 +404,23 @@
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.56);
       const r = g.panel(6, 6, lw - 8, h - 12, M.full ? tr('全耗尽 FD-SOI：超薄硅膜被栅完全耗尽', 'FD-SOI: the ultra-thin film is fully depleted by the gate') : tr('部分耗尽 PD-SOI：膜下仍有中性体区（浮体效应）', 'PD-SOI: a neutral body remains below (floating-body effects)'));
-      const x0 = r.x + 20, x1 = r.x + r.w - 20, top = r.y + 90, sc = 2.2;
+      const x0 = r.x + 20, x1 = r.x + r.w - 20, top = r.y + 90, avail = r.h - 108 - 90 - 70, sc = Math.min(2.2, avail / (P.tsi + 25));
       const tsiPx = Math.max(10, P.tsi * sc), boxPx = M.tbox * sc;
       g.rect(x0 + 80, top - 40, x1 - x0 - 160, 30, '#5b6573'); g.rect(x0 + 80, top - 10, x1 - x0 - 160, 10, COL.ox); g.text(tr('前栅', 'front gate'), (x0 + x1) / 2, top - 25, { align: 'center', bold: true });
       g.rect(x0, top, x1 - x0, tsiPx, COL.p); g.rect(x0, top, 80, tsiPx, '#2b5a8f'); g.rect(x1 - 80, top, 80, tsiPx, '#2b5a8f');
       g.rect(x0 + 80, top, x1 - x0 - 160, M.full ? tsiPx : Math.min(tsiPx, 18 * sc), 'rgba(255,255,255,0.1)');
       g.rect(x0, top + tsiPx, x1 - x0, boxPx, '#8a7650'); g.text(tr('埋氧 BOX', 'buried oxide BOX'), (x0 + x1) / 2, top + tsiPx + boxPx / 2, { align: 'center', size: 11, color: '#1a1a1a' });
-      g.rect(x0, top + tsiPx + boxPx, x1 - x0, 60, P.Vbg >= 0 ? '#3a4a6a' : '#5a3a4a'); g.text(tr(`衬底 = 背栅  V_BG = ${P.Vbg.toFixed(2)} V`, `substrate = back gate  V_BG = ${P.Vbg.toFixed(2)} V`), (x0 + x1) / 2, top + tsiPx + boxPx + 30, { align: 'center', size: 11 });
+      g.rect(x0, top + tsiPx + boxPx, x1 - x0, 26, P.Vbg >= 0 ? '#3a4a6a' : '#5a3a4a'); g.text(tr(`衬底 = 背栅  V_BG = ${P.Vbg.toFixed(2)} V`, `substrate = back gate  V_BG = ${P.Vbg.toFixed(2)} V`), (x0 + x1) / 2, top + tsiPx + boxPx + 13, { align: 'center', size: 11 });
       for (let i = 0; i < 6; i++) { const u = (S.t * 0.25 + i / 6) % 1; g.electron(x0 + 80 + u * (x1 - x0 - 160), top + 4, 3); }
       const rows = [['t_Si', P.tsi + ' nm'], [tr('自然长度 λ', 'natural length λ'), M.s.lam.toFixed(1) + ' nm'], ['SS', M.s.ss.toFixed(0) + ' mV/dec'], ['DIBL', M.s.dibl.toFixed(0) + ' mV/V'], [tr('背栅调 V_T', 'back-gate ΔV_T'), (M.dVt * 1000).toFixed(0) + ' mV']];
       rows.forEach(([a, b], i) => { g.text(a, r.x + 16, r.y + r.h - 108 + i * 20, { size: 11.5, color: COL.dim }); g.text(b, r.x + r.w - 16, r.y + r.h - 108 + i * 20, { size: 12, align: 'right' }); });
       const Pp = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: h - 12 }, { x: [15, 100], y: [55, 140], title: tr('SS vs 栅长：体硅 vs FD-SOI（t_Si = 6 nm）', 'SS vs L: bulk vs FD-SOI (t_Si = 6 nm)'), xl: 'L (nm)', yl: 'SS (mV/dec)' });
-      Pp.fn((Lm) => sce('planar', Lm, 20, 1.2).ss, COL.a3, 2); Pp.fn((Lm) => sce('dg', Lm, 6, 1.2).ss, COL.a1, 2); Pp.hline(60, COL.dim, [3, 3], '60 mV/dec');
-      Pp.dot(P.L, M.s.ss, COL.ef); g.legend(Pp.X0 + 8, Pp.Y1 + 10, [[COL.a3, tr('体硅平面', 'bulk planar')], [COL.a1, 'FD-SOI']]);
+      Pp.fn((Lm) => sce('planar', Lm, 20, 1.2).ss, COL.a3, 1.5); Pp.fn((Lm) => sce('dg', Lm, 6, 1.2).ss, COL.a1, 1.5, [5, 3]);
+      Pp.fn((Lm) => sce(M.full ? 'dg' : 'planar', Lm, M.full ? P.tsi : 20, 1.2).ss, COL.ef, 2.5); Pp.hline(60, COL.dim, [3, 3], '60 mV/dec');
+      Pp.dot(P.L, M.s.ss, COL.ef); g.legend(Pp.X0 + 8, Pp.Y1 + 10, [[COL.a3, tr('体硅平面', 'bulk planar')], [COL.a1, 'FD-SOI t_Si = 6 nm', 'dash'], [COL.ef, tr(`当前 t_Si = ${P.tsi} nm`, `selected t_Si = ${P.tsi} nm`)]]);
     },
     caption(P, M) {
-      return ['SOI 在硅膜下埋一层氧化物：结电容与闩锁消失、漏电通路被切断。膜足够薄（t_Si < ~L/4）时全耗尽，不需重掺杂就能抑制短沟道效应，迁移率与随机掺杂涨落都更好；背栅（衬底）偏压通过 BOX 线性调节 V_T，可在性能与功耗间动态切换——22FDX、28FD-SOI 即如此。', 'SOI buries an oxide under the film: junction capacitance and latch-up vanish and leakage paths are cut. When the film is thin enough (t_Si < ~L/4) it is fully depleted, suppressing short-channel effects without heavy doping (better mobility and less random dopant fluctuation); back-gate bias through the BOX tunes V_T linearly for dynamic speed/power trade-offs — as in 22FDX and 28 nm FD-SOI.'];
+      return ['SOI 在硅膜下埋一层氧化物：结电容与闩锁消失、漏电通路被切断。膜比最大耗尽宽度还薄（本模型取 t_Si < 20 nm）时全耗尽；再满足 t_Si ≲ L/4 才能有效抑制短沟道效应，且不需重掺杂，迁移率与随机掺杂涨落都更好；背栅（衬底）偏压通过 BOX 线性调节 V_T，可在性能与功耗间动态切换——22FDX、28FD-SOI 即如此。', 'SOI buries an oxide under the film: junction capacitance and latch-up vanish and leakage paths are cut. A film thinner than the maximum depletion width (t_Si < 20 nm in this model) is fully depleted; with t_Si ≲ L/4 it also suppresses short-channel effects without heavy doping (better mobility and less random dopant fluctuation); back-gate bias through the BOX tunes V_T linearly for dynamic speed/power trade-offs — as in 22FDX and 28 nm FD-SOI.'];
     },
   });
 
@@ -477,7 +484,10 @@
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.55);
       const r = g.panel(6, 6, lw - 8, h - 12, tr('GAA 纳米片：栅从四面包住每一层硅片', 'GAA nanosheets: the gate surrounds every Si sheet on four sides'));
-      const I = iso(g, r.x + r.w / 2 - 30, r.y + 170, 2.2), len = 110, tsh = M.tsh, gap = 10;
+      const len = 110, tsh = M.tsh, gap = 10, zTop = 8 + P.n * (tsh + gap) + 6, dyExt = 80 + P.Wns;
+      // fit the isometric box: screen x spans (x−y) ∈ [−80−W, len+40], screen y spans (x+y)/2 − z with x+y ∈ [−80, len+80+W], z ∈ [−12, zTop]
+      const s = Math.min(2.2, (r.w - 40) / ((len + 120 + P.Wns) * 0.87), (r.h - 100) / (40 + zTop + (len + 80 + P.Wns) / 2 + 12));
+      const I = iso(g, r.x + 20 + (80 + P.Wns) * 0.87 * s, r.y + 30 + (40 + zTop) * s, s);
       I.box(-40, -40, -12, 80 + len, 80 + P.Wns, 12, '#3b4757');
       const gx = len / 2 - P.L / 2;
       for (let k = 0; k < P.n; k++) { const z = 8 + k * (tsh + gap); I.box(0, 20, z, len, P.Wns, tsh, '#7d8ea3'); }
@@ -531,21 +541,21 @@
     params: [{ k: 'Vg', zh: '栅压 V_G', en: 'Gate V_G', min: 0, max: 0.8, step: 0.005, def: 0.3, unit: 'V' }],
     model(P) {
       const mos = (v) => 1e-12 * Math.pow(10, v / 0.065) / (1 + 1e-12 * Math.pow(10, v / 0.065) / 5e-5);
-      const tfet = (v) => { const ov = Math.max(0, v - 0.1); return 1e-15 + 2e-6 * Math.pow(ov / 0.7, 2) * Math.exp(-0.25 / Math.max(ov, 1e-4)) * 1.5; };
-      return { mos, tfet };
+      const win = (v) => 0.9 * v - 0.15;   // eV: source VB top minus channel CB bottom (opens at V_G ≈ 0.17 V)
+      const tfet = (v) => { const w = Math.max(0, win(v)); return 1e-15 + 3e-6 * Math.pow(w / 0.57, 2) * Math.exp(-0.2 / Math.max(w, 1e-4)); };
+      return { mos, tfet, win };
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.55);
       const r = g.panel(6, 6, lw - 8, h - 12, tr('p⁺ 源 / 本征沟道 / n⁺ 漏：栅控制“隧穿窗口”', 'p⁺ source / intrinsic channel / n⁺ drain: the gate opens a tunnelling window'));
       const x0 = r.x + 20, x1 = r.x + r.w - 20, xs = x0 + (x1 - x0) * 0.3, xd = x0 + (x1 - x0) * 0.75, yE = (E) => r.y + r.h * 0.45 - E * 140;
-      const ch = 0.4 - P.Vg * 0.9;   // channel Ec relative to source Ev
-      const EcS = 1.12, EvS = 0, EcC = ch + 0.56, EvC = ch - 0.56, EcD = -0.4, EvD = -1.52;
+      const EcS = 1.12, EvS = 0, EcC = EvS - M.win(P.Vg), EvC = EcC - 1.12, EcD = Math.min(EcC, 0) - 0.6, EvD = EcD - 1.12;
       const seg = (xa, xb, a, b, c) => g.line(xa, yE(a), xb, yE(b), c, 2.5);
       seg(x0, xs - 12, EcS, EcS, COL.ec); seg(xs - 12, xs + 12, EcS, EcC, COL.ec); seg(xs + 12, xd - 12, EcC, EcC, COL.ec); seg(xd - 12, xd + 12, EcC, EcD, COL.ec); seg(xd + 12, x1, EcD, EcD, COL.ec);
       seg(x0, xs - 12, EvS, EvS, COL.ev); seg(xs - 12, xs + 12, EvS, EvC, COL.ev); seg(xs + 12, xd - 12, EvC, EvC, COL.ev); seg(xd - 12, xd + 12, EvC, EvD, COL.ev); seg(xd + 12, x1, EvD, EvD, COL.ev);
       g.rect(x0, yE(EvS), xs - 12 - x0, 10, 'rgba(255,107,107,0.35)');
       g.text(tr('p⁺ 源（价带电子满）', 'p⁺ source (full VB)'), (x0 + xs) / 2, yE(EvS) + 24, { size: 10, align: 'center', color: COL.dim });
-      const win = EvS - EcC;
+      const win = EvS - EcC;   // = M.win(V_G), the same quantity the transfer curve uses
       if (win > 0) { g.rect(xs - 12, yE(EvS), 24, yE(EcC) - yE(EvS), 'rgba(255,209,102,0.35)'); for (let i = 0; i < 3; i++) { const E = EcC + win * (i + 0.5) / 3, u = (S.t * 0.8 + i / 3) % 1; g.electron(xs - 14 + u * (xd - xs), yE(E), 3.5); } g.text(tr('隧穿窗口：只有这段能量的电子能通过', 'window: only electrons in this energy range pass'), xs + 20, yE(EvS) - 14, { size: 10, color: COL.ef }); }
       else g.text(tr('沟道导带高于源价带：关断（无热尾巴可越过）', 'channel CB above source VB: off (no thermal tail to leak over)'), (xs + xd) / 2, yE(EcC) - 16, { size: 11, color: COL.dim, align: 'center' });
       g.text(tr('源价带顶以上无电子 → 截断了玻尔兹曼尾巴 → SS 可 < 60 mV/dec', 'no electrons above the source VB edge → Boltzmann tail cut off → SS can beat 60 mV/dec'), r.x + r.w / 2, r.y + r.h - 20, { size: 11, align: 'center', color: COL.a1 });
@@ -567,27 +577,29 @@
       // Landau: V_FE = t(2αQ + 4βQ³), α < 0. HZO-like: α = −1e9 m/F, β = 1e10 m⁵/F/C² (illustrative, per nm scaling)
       const a = -0.9, b = 1.8;   // normalised per-nm coefficients (V per nm at unit Q)
       const Vfe = (Qn) => P.tfe * (2 * a * Qn + 4 * b * Qn * Qn * Qn);
-      const Cfe = P.tfe > 0 ? 1 / (P.tfe * 2 * a) : -Infinity;  // negative small-signal C (normalised)
-      const Cmos = 1 / 1.6;    // normalised series MOS capacitance
-      const m = 1 + (P.tfe > 0 ? Cmos * (2 * a * P.tfe) : 0) * 1;   // body factor with NC (rough)
-      const SS = 60 * Math.max(0.4, 1.25 + 0.8 * 2 * a * P.tfe * 0.18);
-      return { Vfe, SS, m, a, b, Cfe };
+      // normalised to C_ox = 1: 1/C_ins = 1/C_ox + 1/C_FE with C_FE = −1/(k·t_FE) (k = 0.25 nm⁻¹); m = 1 + C_s/C_ins
+      const k = 0.25, Cs = 0.25, CsInv = 2;   // C_s in subthreshold (depletion) and in strong inversion
+      const mOf = (t) => 1 + Cs * (1 - k * t), ssOf = (t) => 60 * mOf(t);
+      const tMax = (1 / CsInv + 1) / k;      // total C stays positive over the whole sweep only for t_FE < tMax (no hysteresis)
+      return { Vfe, SS: ssOf(P.tfe), m: mOf(P.tfe), ssOf, tMax, stable: P.tfe < tMax, a, b };
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.5);
       const Pq = g.plot({ x: 6, y: 6, w: lw - 8, h: h - 12 }, { x: [-1.2, 1.2], y: [-3, 3], title: tr('铁电层 Landau 曲线 V_FE(Q)：中段斜率为负', 'Landau curve of the ferroelectric V_FE(Q): negative slope in the middle'), xl: tr('电荷 Q（归一化）', 'charge Q (norm.)'), yl: 'V_FE (V)', zeroX: true, zeroY: true });
       const xs = [], ys = []; for (let i = 0; i <= 200; i++) { const Q = -1.2 + 2.4 * i / 200; xs.push(Q); ys.push(M.Vfe(Q)); } Pq.curve(xs, ys, COL.a2, 2.5);
-      const Qc = Math.sqrt(-M.a / (6 * M.b)); g.ctx.fillStyle = 'rgba(210,168,255,0.12)'; g.ctx.fillRect(Pq.sx(-Qc), Pq.Y1, Pq.sx(Qc) - Pq.sx(-Qc), Pq.Y0 - Pq.Y1);
-      Pq.label(0, 2.6, tr('负电容区 dV/dQ < 0', 'negative-C region dV/dQ < 0'), COL.a2, { align: 'center', size: 11 });
-      const Q0 = Math.sin(S.t * 0.8) * Qc * 0.9; Pq.dot(Q0, M.Vfe(Q0), COL.ef, 5);
+      const Qc = Math.sqrt(-M.a / (6 * M.b));
+      if (P.tfe > 0) { g.ctx.fillStyle = 'rgba(210,168,255,0.12)'; g.ctx.fillRect(Pq.sx(-Qc), Pq.Y1, Pq.sx(Qc) - Pq.sx(-Qc), Pq.Y0 - Pq.Y1);
+        Pq.label(0, 2.6, tr('负电容区 dV/dQ < 0', 'negative-C region dV/dQ < 0'), COL.a2, { align: 'center', size: 11 });
+        const Q0 = Math.sin(S.t * 0.8) * Qc * 0.9; Pq.dot(Q0, M.Vfe(Q0), COL.ef, 5); }
+      else Pq.label(0, 2.6, tr('t_FE = 0：没有铁电层，普通 MOSFET', 't_FE = 0: no ferroelectric, plain MOSFET'), COL.dim, { align: 'center', size: 11 });
       const Pss = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: h - 12 }, { x: [0, 8], y: [20, 100], title: tr('稳定串联后的 SS vs 铁电厚度（示意）', 'SS vs ferroelectric thickness when stabilised (illustrative)'), xl: 't_FE (nm)', yl: 'SS (mV/dec)' });
-      Pss.fn((t) => 60 * Math.max(0.4, 1.25 + 0.8 * 2 * M.a * t * 0.18), COL.a1, 2.5); Pss.hline(60, COL.h, [3, 3], tr('玻尔兹曼极限 60', 'Boltzmann limit 60'));
-      Pss.dot(P.tfe, M.SS, COL.ef);
-      Pss.label(6.5, 30, tr('太厚 → 失稳、回滞', 'too thick → unstable, hysteresis'), COL.dim, { size: 10, align: 'center' });
+      Pss.fn((t) => (t <= M.tMax ? M.ssOf(t) : NaN), COL.a1, 2.5); Pss.fn((t) => (t >= M.tMax ? M.ssOf(t) : NaN), COL.dim, 1.5, [5, 3]);
+      Pss.hline(60, COL.h, [3, 3], tr('玻尔兹曼极限 60', 'Boltzmann limit 60')); Pss.vline(M.tMax, COL.h, [2, 3], tr('稳定上限', 'stability limit'));
+      if (M.stable) Pss.dot(P.tfe, M.SS, COL.ef); else { Pss.label(P.tfe, M.SS + 8, tr('失稳：回滞，SS 无定义', 'unstable: hysteresis, SS undefined'), COL.h, { size: 10, align: 'center' }); }
     },
     caption(P, M) {
-      return [`SS = 60 mV/dec × m，体因子 m = 1 + C_s/C_ins ≥ 1。若栅绝缘层的电容为负（铁电体的 Landau 双势阱中段），m 可以 < 1，形成“内部电压放大”。当前（示意）SS ≈ ${M.SS.toFixed(0)} mV/dec。负电容只能在与正电容串联、总电容为正时稳定存在；实验中瞬态与准静态解释仍有争议，属研究课题。`,
-        `SS = 60 mV/dec × m with body factor m = 1 + C_s/C_ins ≥ 1. If the gate insulator's capacitance were negative (the middle of a ferroelectric's Landau double well), m < 1 — an internal voltage amplifier. Now (illustrative) SS ≈ ${M.SS.toFixed(0)} mV/dec. Negative capacitance is stable only in series with a positive one so the total stays positive; transient vs quasi-static interpretations are still debated — a research topic.`];
+      return [`SS = 60 mV/dec × m，体因子 m = 1 + C_s/C_ins ≥ 1。若栅绝缘层的电容为负（铁电体的 Landau 双势阱中段），m 可以 < 1，形成“内部电压放大”。${M.stable ? `当前（示意）SS ≈ ${M.SS.toFixed(0)} mV/dec。` : `当前 t_FE 超过稳定上限 ${M.tMax.toFixed(0)} nm，器件出现回滞。`}负电容只能在与正电容串联、总电容为正时稳定存在；实验中瞬态与准静态解释仍有争议，属研究课题。`,
+        `SS = 60 mV/dec × m with body factor m = 1 + C_s/C_ins ≥ 1. If the gate insulator's capacitance were negative (the middle of a ferroelectric's Landau double well), m < 1 — an internal voltage amplifier. ${M.stable ? `Now (illustrative) SS ≈ ${M.SS.toFixed(0)} mV/dec.` : `t_FE now exceeds the ${M.tMax.toFixed(0)} nm stability limit: the device becomes hysteretic.`} Negative capacitance is stable only in series with a positive one so the total stays positive; transient vs quasi-static interpretations are still debated — a research topic.`];
     },
   });
 

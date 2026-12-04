@@ -80,8 +80,9 @@
         if (j.e) g.electron(xr + 8 - go * (xr - xl + 4), y, 4); else g.hole(xl - 8 + go * (xr - xl + 4), y, 4);
         void x0;
       });
-      g.arrow(sx(um(pw.xn)) - 6, r.y - 6, sx(-um(pw.xp)) + 6, r.y - 6, COL.field, 1.5, 6);
-      g.text('ℰ', (sx(um(pw.xn)) + sx(-um(pw.xp))) / 2, r.y - 9, { color: COL.field, align: 'center', size: 11 });
+      const yF = r.y + r.h - 12;   // field arrow inside the cross-section, clear of the panel title
+      g.arrow(sx(um(pw.xn)) - 6, yF, sx(-um(pw.xp)) + 6, yF, COL.field, 1.5, 6);
+      g.text('ℰ', (sx(um(pw.xn)) + sx(-um(pw.xp))) / 2, yF - 9, { color: COL.field, align: 'center', size: 11, bg: 'rgba(15,20,27,0.7)' });
       // band diagram
       const by = top.y + top.h + 6, bh = h - by - 6, bw = Math.round(w * 0.56);
       const Pb = U.bandDiagram(g, { x: 6, y: by, w: bw - 6, h: bh }, pw.x, { Ec: pw.Ec, Ev: pw.Ev, EF: pw.EFn, Ei: pw.Ei }, { title: tr('能带图：E_F 处处水平（平衡）', 'Band diagram: E_F flat everywhere (equilibrium)'), xl: 'x (µm)' });
@@ -237,8 +238,8 @@
       Pi.curve(M.Vs, M.inv, COL.a2, 2); Pi.vline(D().pn.eq(M.o).Vbi, COL.a1, [3, 3], 'V_bi');
     },
     caption(P, M) {
-      return [`单边突变结 1/C² = 2(V_bi − V)/(qε_sN_D)：由斜率可反推轻掺杂侧浓度 N_D（C–V 掺杂剖面测量）。正偏时少子存储带来扩散电容 C_d = τ·dJ/dV，随电流指数增大，决定二极管的开关速度。`,
-        `One-sided abrupt junction: 1/C² = 2(V_bi − V)/(qε_sN_D); the slope gives the light-side doping (C–V profiling). Under forward bias stored minority charge adds the diffusion capacitance C_d = τ·dJ/dV, growing exponentially with current and limiting switching speed.`];
+      return [`突变结 1/C² = 2(V_bi − V)/(qε_sN_eff)，N_eff = N_AN_D/(N_A + N_D) ≈ 轻掺杂侧浓度（当前 ${sci(P.Na * P.Nd / (P.Na + P.Nd), 2)} cm⁻³，${P.Na < P.Nd ? 'p' : 'n'} 侧较轻）：由斜率可反推掺杂（C–V 剖面测量）。正偏时少子存储带来扩散电容 C_d = τ·dJ/dV，随电流指数增大，决定二极管的开关速度。`,
+        `Abrupt junction: 1/C² = 2(V_bi − V)/(qε_sN_eff) with N_eff = N_AN_D/(N_A + N_D) ≈ the lighter side (now ${sci(P.Na * P.Nd / (P.Na + P.Nd), 2)} cm⁻³, ${P.Na < P.Nd ? 'p' : 'n'} side lighter); the slope gives the doping (C–V profiling). Under forward bias stored minority charge adds the diffusion capacitance C_d = τ·dJ/dV, growing exponentially with current and limiting switching speed.`];
     },
   });
 
@@ -252,7 +253,7 @@
       const bd = D().pn.breakdown({ mat: 'si', Na: 1e19, Nd: P.Nd });
       const Vr = P.f * bd.BV, eq = D().pn.eq({ mat: 'si', Na: 1e19, Nd: P.Nd, Va: -Vr });
       const M = 1 / Math.max(0.02, 1 - Math.pow(Math.min(P.f, 0.999), 3));
-      const curve = []; for (let i = 0; i <= 100; i++) { const N = Math.pow(10, 14 + i * 0.04); curve.push([N, D().pn.breakdown({ mat: 'si', Na: 1e19, Nd: N }).BV]); }
+      const curve = []; for (let i = 0; i <= 100; i++) { const N = Math.pow(10, 14 + i * 0.05); curve.push([N, D().pn.breakdown({ mat: 'si', Na: 1e19, Nd: N }).BV]); }
       return { bd, Vr, eq, Mult: P.f >= 1 ? 1e3 : M, curve };
     },
     init(S) { S.c = []; S.cool = 0; },
@@ -279,7 +280,7 @@
       const rows = [[tr('击穿电压 BV（电离积分 = 1）', 'BV (ionisation integral = 1)'), M.bd.BV.toFixed(1) + ' V'], [tr('当前反偏', 'reverse bias'), M.Vr.toFixed(1) + ' V'], [tr('峰值电场', 'peak field'), sci(M.eq.Emax, 2) + ' V/cm'], [tr('倍增因子 M ≈ 1/[1−(V/BV)³]', 'multiplication M ≈ 1/[1−(V/BV)³]'), P.f >= 1 ? '→ ∞' : M.Mult.toFixed(2)]];
       rows.forEach(([a, b], i) => { g.text(a, r.x + 16, r.y + r.h - 78 + i * 18, { color: COL.dim, size: 11 }); g.text(b, r.x + r.w - 16, r.y + r.h - 78 + i * 18, { align: 'right', size: 11 }); });
       const ih = Math.round((h - 18) / 2);
-      const Pb = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: ih }, { x: [1e14, 1e18], y: [1, 2000], logx: true, logy: true, title: tr('单边突变结 Si：BV vs 轻掺杂侧浓度', 'One-sided abrupt Si junction: BV vs light-side doping'), xl: 'N_D (cm⁻³)', yl: 'BV (V)' });
+      const Pb = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: ih }, { x: [1e14, 1e19], y: [1, 2000], logx: true, logy: true, title: tr('单边突变结 Si：BV vs 轻掺杂侧浓度', 'One-sided abrupt Si junction: BV vs light-side doping'), xl: 'N_D (cm⁻³)', yl: 'BV (V)' });
       Pb.curve(M.curve.map((c) => c[0]), M.curve.map((c) => c[1]), COL.a3, 2); Pb.dot(P.Nd, M.bd.BV, COL.ef);
       const Pa = g.plot({ x: lw + 2, y: ih + 12, w: w - lw - 8, h: h - ih - 18 }, { x: [1e5, 1e6], y: [1e0, 1e6], logx: true, logy: true, title: tr('电离系数 α(ℰ)（Chynoweth）', 'Ionisation coefficients α(ℰ) (Chynoweth)'), xl: 'ℰ (V/cm)', yl: 'α (cm⁻¹)' });
       Pa.fn((E) => D().impact.alpha({ mat: 'si', E, carrier: 'n' }), COL.e, 2); Pa.fn((E) => D().impact.alpha({ mat: 'si', E, carrier: 'p' }), COL.h, 2); Pa.vline(M.eq.Emax, COL.ef, [3, 3], 'ℰ_max');
@@ -308,7 +309,8 @@
       const Pb = U.bandDiagram(g, { x: 6, y: 6, w: lw - 8, h: h - 12 }, pw.x, { Ec: pw.Ec, Ev: pw.Ev, EFn: pw.EFn, EFp: pw.EFp }, { title: tr('重掺杂结反偏：p 区价带与 n 区导带“面对面”', 'Heavily doped junction in reverse: p-side VB faces n-side CB'), xl: 'x (µm)' });
       // tunnelling electrons: horizontal arrows from VB (left) to CB (right) at energies inside the overlap
       const lo = pw.Ec[pw.Ec.length - 1], hi = pw.Ev[0];
-      if (hi > lo) {
+      const tun = M.T > 1e-20;
+      if (hi > lo && tun) {
         for (let i = 0; i < 4; i++) {
           const E = lo + (hi - lo) * (0.15 + 0.7 * i / 3), u = ((S.t * 0.5 + i * 0.25) % 1);
           const iv = pw.Ev.findIndex((v) => v < E), ic = pw.Ec.findIndex((v) => v < E);
@@ -319,15 +321,15 @@
           }
         }
         Pb.label(pw.x[Math.round(pw.x.length / 2)], hi + 0.08, tr(`隧穿距离 ≈ E_g/(qℰ) = ${(M.wt * 1e7).toFixed(1)} nm`, `tunnel distance ≈ E_g/(qℰ) = ${(M.wt * 1e7).toFixed(1)} nm`), COL.ef, { align: 'center', base: 'bottom' });
-      } else Pb.label(pw.x[Math.round(pw.x.length / 2)], pw.Ec[0], tr('能带尚未交叠：无隧穿', 'bands not yet overlapping: no tunnelling'), COL.dim, { align: 'center' });
+      } else Pb.label(pw.x[Math.round(pw.x.length / 2)], pw.Ec[0], hi > lo ? tr(`能带交叠但势垒太宽（W = ${(pw.W * 1e7).toFixed(0)} nm）：隧穿可忽略`, `bands overlap but the barrier is too wide (W = ${(pw.W * 1e7).toFixed(0)} nm): tunnelling negligible`) : tr('能带尚未交叠：无隧穿', 'bands not yet overlapping: no tunnelling'), COL.dim, { align: 'center' });
       const rp = g.panel(lw + 2, 6, w - lw - 8, h - 12, tr('齐纳 vs 雪崩', 'Zener vs avalanche'));
-      const rows = [['ℰ_max', sci(M.pw.Emax, 2) + ' V/cm'], [tr('W（耗尽宽度）', 'W (depletion)'), (M.pw.W * 1e7).toFixed(1) + ' nm'], [tr('WKB 隧穿因子', 'WKB tunnelling factor'), sci(M.T, 2)], [tr('计算的雪崩 BV', 'avalanche BV'), M.bd.BV.toFixed(2) + ' V'], [tr('判定', 'regime'), M.bd.zener ? tr('齐纳（隧穿）主导', 'Zener (tunnelling)') : tr('雪崩主导', 'avalanche')]];
+      const rows = [['ℰ_max', sci(M.pw.Emax, 2) + ' V/cm'], [tr('W（耗尽宽度）', 'W (depletion)'), (M.pw.W * 1e7).toFixed(1) + ' nm'], [tr('WKB 隧穿因子', 'WKB tunnelling factor'), sci(M.T, 2)], [tr('计算的雪崩 BV', 'avalanche BV'), M.bd.BV.toFixed(2) + ' V'], [tr('击穿时的机制（预测）', 'mechanism at breakdown (predicted)'), M.bd.zener ? tr('齐纳（隧穿）', 'Zener (tunnelling)') : tr('雪崩', 'avalanche')], [tr('当前状态', 'present state'), P.Vr >= M.bd.BV ? tr('已击穿', 'in breakdown') : tr(`未击穿（V_R < BV）`, 'below breakdown (V_R < BV)')]];
       rows.forEach(([a, b], i) => { g.text(a, rp.x + 12, rp.y + 40 + i * 26, { color: COL.dim, size: 12 }); g.text(b, rp.x + rp.w - 12, rp.y + 40 + i * 26, { align: 'right', size: 12 }); });
       const notes = [tr('经验：BV < 4E_g/q（≈4.5 V）→ 齐纳', 'Rule of thumb: BV < 4E_g/q (≈4.5 V) → Zener'), tr('BV > 6E_g/q（≈6.7 V）→ 雪崩', 'BV > 6E_g/q (≈6.7 V) → avalanche'), tr('齐纳：温度系数为负（E_g 随 T 减小）', 'Zener: negative TC (E_g shrinks with T)'), tr('雪崩：温度系数为正（声子散射增强）', 'Avalanche: positive TC (more phonon scattering)'), tr('≈5.6 V 的稳压管两者抵消，温漂最小', '≈5.6 V references cancel the two: minimal drift')];
-      notes.forEach((s, i) => g.text(s, rp.x + 12, rp.y + 190 + i * 22, { size: 11.5, color: i < 2 ? COL.text : COL.dim }));
+      notes.forEach((s, i) => g.text(s, rp.x + 12, rp.y + 206 + i * 22, { size: 11.5, color: i < 2 ? COL.text : COL.dim }));
     },
     caption(P, M) {
-      return ['两侧都重掺杂时耗尽区只有几到十几纳米，场强 > 10⁶ V/cm，价带电子可以“横穿”禁带直接隧穿到导带——齐纳击穿。它与雪崩是两种不同机制，稳压二极管（统称 Zener）实际上按电压分别由两者主导。', 'With both sides heavily doped the depletion region is only a few to ~20 nm and the field exceeds 10⁶ V/cm, so valence electrons tunnel straight through the gap into the conduction band — Zener breakdown. It is a different mechanism from avalanche; "Zener" reference diodes are dominated by one or the other depending on voltage.'];
+      return [`两侧都重掺杂时耗尽区只有几到十几纳米，场强 > 10⁶ V/cm，价带电子可以“横穿”禁带直接隧穿到导带——齐纳击穿。当前 W = ${(M.pw.W * 1e7).toFixed(0)} nm、ℰ_max = ${sci(M.pw.Emax, 2)} V/cm，隧穿因子 ${sci(M.T, 1)}${M.T > 1e-20 ? '，隧穿显著' : '，隧穿可忽略'}。齐纳与雪崩是两种不同机制，稳压二极管（统称 Zener）按电压分别由两者主导。`, `With both sides heavily doped the depletion region is only a few to ~20 nm and the field exceeds 10⁶ V/cm, so valence electrons tunnel straight through the gap into the conduction band — Zener breakdown. Now W = ${(M.pw.W * 1e7).toFixed(0)} nm, ℰ_max = ${sci(M.pw.Emax, 2)} V/cm, tunnelling factor ${sci(M.T, 1)}${M.T > 1e-20 ? ' — significant' : ' — negligible'}. Zener and avalanche are different mechanisms; "Zener" reference diodes are dominated by one or the other depending on voltage.`];
     },
   });
 
@@ -368,16 +370,16 @@
       const ph = { fwd: tr('正向导通：稳态指数分布', 'forward: steady exponential'), stor: tr('存储期：电流反向，但结电压仍为正（p(0) > 0）', 'storage: current reversed but junction still forward (p(0) > 0)'), rec: tr('恢复期：p(0) = 0，结开始承受反压，电流衰减', 'recovery: p(0) = 0, junction blocks, current decays') }[S.phase];
       g.text(ph, Pp.X0 + 8, Pp.Y1 + 12, { color: COL.ef, size: 12 });
       if (S.phase !== 'fwd') g.text(tr('斜率 ∝ 电流：被反向“抽走”', 'slope ∝ current: carriers pulled back'), Pp.X0 + 8, Pp.Y1 + 30, { color: COL.dim, size: 11 });
-      const Pi = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: h - 12 }, { x: [0, 5], y: [-P.IR * 1.15 - 0.1, 1.3], title: tr('电流波形 i(t)/I_F', 'Current waveform i(t)/I_F'), xl: 't / τ', zeroY: true });
+      const Pi = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: h - 12 }, { x: [0, 5], y: [-P.IR * 1.15 - 0.1, 1.3], title: tr('电流波形 i(t)/I_F', 'Current waveform i(t)/I_F'), xl: 't / τ', zeroY: true, margin: { t: 44 } });
       Pi.curve(S.hist.map((v) => v[0]), S.hist.map((v) => v[1]), COL.a4, 2.5);
-      Pi.vline(1, COL.dim, [3, 3], tr('切换', 'switch'));
+      Pi.vline(1, COL.dim, [3, 3]); g.text(tr('切换', 'switch'), Pi.sx(1) - 3, Pi.Y1 + 8, { size: 10, color: COL.dim, align: 'right' });
       const tsA = Math.log(1 + 1 / P.IR) * 0 + (Math.pow(Math.asin ? 1 : 1, 1)) * 0;
       void tsA;
       // textbook (erf) result: erf(√(ts/τ)) = I_F/(I_F+I_R)
       const target = 1 / (1 + P.IR); let lo = 0, hi = 10; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; (erf(Math.sqrt(m)) < target) ? lo = m : hi = m; }
-      Pi.vline(1 + lo, COL.ef, [5, 3], 't_s');
-      if (S.ts != null) Pi.label(1 + S.ts, -P.IR - 0.05, tr(`仿真 t_s = ${S.ts.toFixed(2)}τ`, `sim t_s = ${S.ts.toFixed(2)}τ`), COL.ef, { size: 10, base: 'top' });
-      g.text(tr(`解析：erf√(t_s/τ) = I_F/(I_F+I_R) → t_s = ${lo.toFixed(2)}τ = ${eng(lo * P.tau, 's')}`, `analytic: erf√(t_s/τ) = I_F/(I_F+I_R) → t_s = ${lo.toFixed(2)}τ = ${eng(lo * P.tau, 's')}`), Pi.X0 + 8, Pi.Y1 + 12, { size: 11, color: COL.ef });
+      Pi.vline(1 + lo, COL.ef, [5, 3]); g.text('t_s', Pi.sx(1 + lo) + 3, Pi.Y1 + 24, { size: 10, color: COL.ef });
+      if (S.ts != null) Pi.label(1 + S.ts, -P.IR - 0.05, tr(`仿真 t_s = ${S.ts.toFixed(2)}τ`, `sim t_s = ${S.ts.toFixed(2)}τ`), COL.ef, { size: 10, base: 'top', align: 'center' });
+      g.text(tr(`解析：erf√(t_s/τ) = I_F/(I_F+I_R) → t_s = ${lo.toFixed(2)}τ = ${eng(lo * P.tau, 's')}`, `analytic: erf√(t_s/τ) = I_F/(I_F+I_R) → t_s = ${lo.toFixed(2)}τ = ${eng(lo * P.tau, 's')}`), Pi.X0 + 4, Pi.Y1 - 12, { size: 11, color: COL.ef });
     },
     caption(P) {
       return ['二极管不能瞬间关断：正向导通时 n 区存储了少子电荷 Q = I_F·τ。反向切换后必须先把这些电荷抽走（存储时间 t_s）或让其复合，结才能恢复阻断。缩短 τ（金扩散、电子辐照、快恢复二极管）或用无少子存储的肖特基二极管可以加快开关。',
@@ -502,7 +504,7 @@
       const yE = (E) => r.y + r.h * 0.62 - E * 120;
       // metal
       g.rect(r.x + 14, yE(EF), sx0 - r.x - 14, yE(-0.9) - yE(EF), 'rgba(154,164,177,0.45)');
-      g.line(r.x + 14, yE(EF + P.V * 0), sx0, yE(EF), COL.ef, 2); g.text('E_Fm', r.x + 18, yE(EF) - 9, { color: COL.ef, size: 11 });
+      g.line(r.x + 14, yE(EF + P.V * 0), sx0, yE(EF), COL.ef, 2); g.text('E_Fm', r.x + 18, yE(EF) + 10, { color: COL.ef, size: 11 });
       // semiconductor bands: Ec(x) = Ecb − V_S + ... with parabolic bending across W
       const EFs = EF + P.V;  // forward bias lifts semiconductor Fermi level relative to metal
       g.ctx.strokeStyle = COL.ec; g.ctx.lineWidth = 2; g.ctx.beginPath();
@@ -513,7 +515,7 @@
       g.line(sx(0), yE(EFs), sx(xs), yE(EFs), COL.ef, 1.5, [6, 4]); g.text('E_Fs', sx(xs) - 2, yE(EFs) + 10, { color: COL.ef, size: 11, align: 'right' });
       g.line(sx0, yE(EF), sx0, yE(Ec(0)), 'rgba(255,255,255,0.3)', 1);
       g.arrow(sx0 - 10, yE(EF), sx0 - 10, yE(EF + phiB), COL.a1, 1.5, 5); g.text(`qφ_B = ${phiB.toFixed(2)} eV`, sx0 - 14, yE(EF + phiB / 2), { color: COL.a1, size: 11, align: 'right' });
-      g.text(`= φ_m − χ = ${(+P.wm).toFixed(2)} − 4.05`, sx0 - 14, yE(EF + phiB / 2) + 15, { color: COL.dim, size: 10, align: 'right' });
+      g.text(`qφ_B = φ_m − χ = ${(+P.wm).toFixed(2)} − 4.05`, r.x + 18, yE(-0.9) + 14, { color: COL.dim, size: 10 });
       g.arrow(sx(xs) - 30, yE(EFs + Ecb), sx(xs) - 30, yE(EFs + Ecb + drop), COL.a2, 1.5, 5); g.text(`q(V_bi − V) = ${drop.toFixed(2)} eV`, sx(xs) - 36, yE(EFs + Ecb + drop / 2), { color: COL.a2, size: 11, align: 'right' });
       // thermionic electrons hopping over the barrier
       S.e.forEach((e) => {
