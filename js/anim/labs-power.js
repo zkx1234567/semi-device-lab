@@ -53,7 +53,7 @@
       const Js = [], Vm = [], Vr = []; for (let i = 0; i <= 80; i++) { const J = Math.pow(10, 2.7 * i / 80); Js.push(J); Vm.push(M.Vf(J)); Vr.push(M.Vres(J)); }
       Pv.curve(Vm, Js, COL.a1, 2.5); Pv.curve(Vr, Js, COL.a3, 2, [5, 3]); Pv.dot(M.Vf(P.J), P.J, COL.ef);
       g.legend(Pv.X0 + 8, Pv.Y1 + 10, [[COL.a1, tr('PiN（有电导调制）', 'PiN (modulated)')], [COL.a3, tr('无调制：同厚 n⁻ 电阻', 'no modulation: same n⁻ resistor'), 'dash']]);
-      g.text(tr(`反向耐压（穿通型）≈ ${M.BV.toFixed(0)} V`, `reverse rating (punch-through) ≈ ${M.BV.toFixed(0)} V`), Pv.X0 + 8, Pv.Y1 + 60, { size: 11, color: COL.dim });
+      g.text(tr(`反向耐压上限（穿通型，取均匀场 2×10⁵ V/cm）≈ ${M.BV.toFixed(0)} V；计及 I 区掺杂会更低`, `reverse-voltage upper bound (punch-through, uniform 2×10⁵ V/cm) ≈ ${M.BV.toFixed(0)} V; lower once I-region doping is included`), Pv.X0 + 8, Pv.Y1 + 60, { size: 11, color: COL.dim });
     },
     caption(P, M) {
       return [`高压要求低掺杂、厚的漂移区，但这本应带来巨大电阻。PiN 二极管正向导通时，两端注入的电子和空穴浓度（~${sci(M.nav(P.J), 1)} cm⁻³）${M.strong ? '远超本底掺杂' : '若远超本底掺杂（当前尚未，属弱注入）'}，i 区电阻下降几个数量级——“电导调制”。此时 V_F ≈ ${M.Vf(P.J).toFixed(2)} V，其中中间区仅 ${M.Vmid(P.J).toFixed(2)} V。代价：关断时储存电荷必须被抽走，产生反向恢复损耗。`,

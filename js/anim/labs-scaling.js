@@ -508,8 +508,8 @@
       Pd.fn((Lm) => sce('tg', Lm, 6, 1.0).dibl, COL.a4, 2); Pd.fn((Lm) => sce('gaa', Lm, 5, 1.0).dibl, COL.a1, 2.5); Pd.dot(P.L, M.gaa.dibl, COL.ef);
     },
     caption(P, M) {
-      return [`FinFET 的鳍底部仍连着衬底、栅只包三面；继续缩短栅长时控制力不足。GAA 把沟道做成悬空的薄片，栅四面环绕，λ 最小：L = ${P.L} nm 时 SS ≈ ${M.gaa.ss.toFixed(0)} mV/dec。多层堆叠提供驱动电流。量产节点：三星 3 nm（2022）、台积电 N2（2025）、Intel 18A（Intel 20A 用于开发验证，未大规模量产）。`,
-        `A FinFET's fin still connects to the substrate and the gate covers three sides — not enough at shorter lengths. GAA makes the channel into suspended sheets surrounded on all four sides, the smallest λ: at L = ${P.L} nm SS ≈ ${M.gaa.ss.toFixed(0)} mV/dec. Stacking sheets supplies drive current. In production at Samsung 3 nm (2022), TSMC N2 (2025) and Intel 18A (Intel 20A served as a development node rather than a volume product).`];
+      return [`FinFET 的鳍底部仍连着衬底、栅只包三面；继续缩短栅长时控制力不足。GAA 把沟道做成悬空的薄片，栅四面环绕，λ 最小（本实验 λ 用与片宽无关的近似，宽片时略偏小）：L = ${P.L} nm 时 SS ≈ ${M.gaa.ss.toFixed(0)} mV/dec。多层堆叠提供驱动电流。量产节点：三星 3 nm（2022）、台积电 N2（2025）、Intel 18A（Intel 20A 用于开发验证，未大规模量产）。`,
+        `A FinFET's fin still connects to the substrate and the gate covers three sides — not enough at shorter lengths. GAA makes the channel into suspended sheets surrounded on all four sides, the smallest λ (this lab uses a width-independent λ proxy, slightly low for wide sheets): at L = ${P.L} nm SS ≈ ${M.gaa.ss.toFixed(0)} mV/dec. Stacking sheets supplies drive current. In production at Samsung 3 nm (2022), TSMC N2 (2025) and Intel 18A (Intel 20A served as a development node rather than a volume product).`];
     },
   });
 
@@ -531,7 +531,7 @@
       const [nx, ny] = I.P(-6, P.arch === 'stack' ? 33 : 13, 20); g.text('pFET', nx - 30, ny, { size: 11, color: '#e8a0a0', align: 'right' });
       const [px2, py2] = I.P(-6, P.arch === 'stack' ? 33 : 69, P.arch === 'stack' ? 62 : 20); g.text('nFET', px2 - 30, py2, { size: 11, color: '#a0c0e8', align: 'right' });
       const rp = g.panel(lw + 2, 6, w - lw - 8, h - 12, tr('反相器单元面积（相对）', 'Inverter cell area (relative)'));
-      const bars = [[tr('平面 / FinFET 7.5T', 'planar / FinFET 7.5T'), 1.5], ['FinFET 6T', 1.2], ['GAA 5T', 1.0], [tr('CFET 4T（预计）', 'CFET 4T (projected)'), 0.55]];
+      const bars = [[tr('平面 / FinFET 7.5T', 'planar / FinFET 7.5T'), 1.5], ['FinFET 6T', 1.2], ['GAA 5T', 1.0], [tr('CFET 4T（预计，含其他布局收缩）', 'CFET 4T (projected, incl. other layout shrinks)'), 0.55]];
       bars.push([tr(`你的选择：${P.arch === 'stack' ? 'CFET' : '并排'} ${P.tr}T`, `your cell: ${P.arch === 'stack' ? 'CFET' : 'side-by-side'} ${P.tr}T`), +M.area.toFixed(2)]);
       bars.forEach(([n, v], i) => { const y = rp.y + 46 + i * 46, bw = (rp.w - 40) * v / 1.6, sel = i === 4; g.rect(rp.x + 20, y, bw, 22, sel ? (M.fits ? COL.ef : COL.h) : i === 3 ? COL.a1 : COL.a4); g.text(n, rp.x + 20, y - 9, { size: 11, bold: sel }); g.text('×' + v, rp.x + 26 + bw, y + 11, { size: 11, bold: sel }); });
       if (!M.fits) g.text(tr('并排 n/p 在约 5T 以下放不下 n–p 间距 → 需要 CFET 堆叠', 'side-by-side n/p cannot fit the n–p space below ~5T → needs CFET stacking'), rp.x + 14, rp.y + 46 + 5 * 46, { size: 11, color: COL.h, maxW: rp.w - 28 });

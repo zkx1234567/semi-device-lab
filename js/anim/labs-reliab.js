@@ -277,8 +277,8 @@
       Pm.fn((d) => Math.pow(300 / (300 + d), 1.5), COL.a2, 2.5); Pm.dot(Math.min(150, M.dTss), Math.pow(300 / (300 + Math.min(150, M.dTss)), 1.5), COL.ef);
     },
     caption(P, M) {
-      return [`晶体管导通时的功耗 P = I·V 在沟道中变成热。三维结构（鳍、纳米片）被低热导的氧化物包围，热阻是体硅平面管的数倍，局部温升可达数十到上百 K，使电流下降、可靠性恶化（BTI、电迁移、HCI 都是热激活的）。好在数字电路翻转是纳秒级脉冲，短于热时间常数，平均温升远低于直流测得的值——因此直流 I–V 测量会“低估”器件性能，需要脉冲测试分离自热。`,
-        `On-state power P = I·V turns into heat in the channel. 3-D structures (fins, nanosheets) are wrapped in low-conductivity oxide, so thermal resistance is several times that of bulk planar devices and local rise can reach tens to hundreds of kelvin, cutting current and worsening reliability (BTI, electromigration and HCI are all thermally activated). Fortunately digital switching pulses are nanoseconds, shorter than the thermal time constant, so the average rise is far below the DC value — DC I–V underestimates performance, and pulsed measurements separate self-heating.`];
+      return [`晶体管导通时的功耗 P = I·V 在沟道中变成热。三维结构（鳍、纳米片）被低热导的氧化物包围，热阻是体硅平面管的数倍，局部温升可达数十到上百 K，使电流下降、可靠性恶化（BTI 与电迁移随温度显著加速；HCI 的温度依赖取决于机制与偏置，经典单载流子 HCI 反而在低温更强）。好在数字电路翻转是纳秒级脉冲，短于热时间常数，平均温升远低于直流测得的值——因此直流 I–V 测量会“低估”器件性能，需要脉冲测试分离自热。`,
+        `On-state power P = I·V turns into heat in the channel. 3-D structures (fins, nanosheets) are wrapped in low-conductivity oxide, so thermal resistance is several times that of bulk planar devices and local rise can reach tens to hundreds of kelvin, cutting current and worsening reliability (BTI and electromigration accelerate strongly with temperature; HCI depends on mechanism and bias, and classical single-carrier HCI is actually stronger at low temperature). Fortunately digital switching pulses are nanoseconds, shorter than the thermal time constant, so the average rise is far below the DC value — DC I–V underestimates performance, and pulsed measurements separate self-heating.`];
     },
   });
 

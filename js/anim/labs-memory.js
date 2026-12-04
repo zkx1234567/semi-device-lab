@@ -189,7 +189,7 @@
       const n = 2 ** P.bits, win = 6;   // V_T window (V)
       const sig = 0.18 + 0.02 * (P.layers / 100);   // distribution width grows with layer count (variability)
       const margin = win / n - 6 * sig * 0.5;
-      const dens = P.layers * P.bits * 0.0105;   // Gb/mm² (scaled so 232L TLC ≈ 7.3? approx)
+      const dens = P.layers * P.bits * 0.0105;   // Gb/mm²: fixed model coefficient 0.0105 Gb/mm² per layer·bit (232L TLC → 7.3), shown in the drawing
       return { n, sig, margin, dens, win };
     },
     draw(g, S, P, M) {
@@ -206,7 +206,7 @@
       }
       g.text(tr(`真实层数 ${P.layers}（示意 ${nShow} 层）`, `${P.layers} real layers (${nShow} drawn)`), r.x + r.w / 2, y1 + 18, { size: 11, align: 'center', color: COL.dim });
       g.text(tr('紫色：ONO 电荷俘获层（SiN 取代浮栅）', 'purple: ONO charge-trap layer (SiN replaces the floating gate)'), r.x + r.w / 2, y1 + 38, { size: 11, align: 'center', color: COL.a2 });
-      g.text(tr(`面密度 ≈ ${M.dens.toFixed(1)} Gb/mm²（示意，∝ 层数 × 比特/单元）`, `areal density ≈ ${M.dens.toFixed(1)} Gb/mm² (illustrative, ∝ layers × bits/cell)`), r.x + r.w / 2, y1 + 60, { size: 11.5, align: 'center', color: COL.ef });
+      g.text(tr(`面密度 ≈ ${M.dens.toFixed(1)} Gb/mm²（示意：0.0105 Gb/mm² × 层数 × 比特/单元）`, `areal density ≈ ${M.dens.toFixed(1)} Gb/mm² (illustrative: 0.0105 Gb/mm² × layers × bits/cell)`), r.x + r.w / 2, y1 + 60, { size: 11.5, align: 'center', color: COL.ef });
       const Pd = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: hh - 12 }, { x: [-3, 6], y: [0, 1.1], title: tr(`${['SLC', 'MLC', 'TLC', 'QLC'][P.bits - 1]}：${M.n} 个 V_T 态挤在同一窗口中`, `${['SLC', 'MLC', 'TLC', 'QLC'][P.bits - 1]}: ${M.n} V_T states share one window`), xl: 'V_T (V)', yl: tr('单元数（归一化）', 'cells (norm.)') });
       const cols = [COL.a4, COL.a1, COL.a3, COL.a2];
       for (let s = 0; s < M.n; s++) { const mu = s === 0 ? -2 : -0.5 + (s - 0.5) * (M.win - 0.5) / (M.n - 0.5) * 0.92; const sg = s === 0 ? 0.45 : M.sig; Pd.fn((v) => Math.exp(-((v - mu) ** 2) / (2 * sg * sg)), cols[s % 4], 2); if (s < M.n - 1) { const mu2 = -0.5 + (s + 0.5) * (M.win - 0.5) / (M.n - 0.5) * 0.92; Pd.vline((mu + mu2) / 2, COL.dim, [2, 3]); } }
@@ -254,8 +254,8 @@
       g.legend(Pi.X0 + 8, Pi.Y1 + 10, [[COL.a1, tr('低 V_T “1”', 'low V_T "1"')], [COL.h, tr('高 V_T “0”', 'high V_T "0"')]]);
     },
     caption(P, M) {
-      return [`2011 年发现掺杂 HfO₂（如 Hf₀.₅Zr₀.₅O₂）在 ~10 nm 厚度下仍具铁电性，且与 CMOS 工艺兼容，使 FeFET 重新受到关注。铁电层的剩余极化 P_r 在断电后保持，方向决定沟道是否被吸引出电子，相当于平移 V_T。写入脉冲需超过矫顽电压（当前幅度 ${P.Vg} V ${P.Vg > M.Ec ? '> V_c：可翻转' : '< V_c：无法翻转'}）。挑战：耐久性（界面层击穿、唤醒/疲劳效应）与小尺寸下的畴涨落。`,
-        `In 2011 doped HfO₂ (e.g. Hf₀.₅Zr₀.₅O₂) was found to stay ferroelectric at ~10 nm and is CMOS-compatible, reviving FeFETs. The remanent polarisation P_r persists without power and its direction decides whether electrons are drawn into the channel — a V_T shift. A write pulse must exceed the coercive voltage (now ${P.Vg} V ${P.Vg > M.Ec ? '> V_c: switches' : '< V_c: cannot switch'}). Challenges: endurance (interfacial-layer breakdown, wake-up/fatigue) and domain variability at small size.`];
+      return [`2011 年 Böscke 等报道 SiO₂ 掺杂的 HfO₂ 薄膜（~10 nm）具有铁电性，随后 Hf₀.₅Zr₀.₅O₂（HZO）等体系相继出现。这些薄膜与 CMOS 工艺兼容，使 FeFET 重新受到关注。铁电层的剩余极化 P_r 在断电后保持，方向决定沟道是否被吸引出电子，相当于平移 V_T。写入脉冲需超过矫顽电压（当前幅度 ${P.Vg} V ${P.Vg > M.Ec ? '> V_c：可翻转' : '< V_c：无法翻转'}）。挑战：耐久性（界面层击穿、唤醒/疲劳效应）与小尺寸下的畴涨落。`,
+        `In 2011 Böscke et al. reported ferroelectricity in ~10 nm SiO₂-doped HfO₂ films, and Hf₀.₅Zr₀.₅O₂ (HZO) and other systems followed. These films are CMOS-compatible, which revived FeFETs. The remanent polarisation P_r persists without power and its direction decides whether electrons are drawn into the channel — a V_T shift. A write pulse must exceed the coercive voltage (now ${P.Vg} V ${P.Vg > M.Ec ? '> V_c: switches' : '< V_c: cannot switch'}). Challenges: endurance (interfacial-layer breakdown, wake-up/fatigue) and domain variability at small size.`];
     },
   });
 
