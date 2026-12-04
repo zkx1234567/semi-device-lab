@@ -64,7 +64,7 @@
        ],
        [
         "\\varepsilon_{\\text{Si}}",
-        "硅的介电常数（11.7\\varepsilon_0）",
+        "硅的介电常数（$11.7\\varepsilon_0$）",
         "F/cm"
        ]
       ]
@@ -235,7 +235,7 @@
        ],
        [
         "\\varepsilon_{\\text{Si}}",
-        "silicon permittivity (11.7\\varepsilon_0)",
+        "silicon permittivity ($11.7\\varepsilon_0$)",
         "F/cm"
        ]
       ]
@@ -376,7 +376,7 @@
        ],
        [
         "\\varepsilon_{\\text{ox}}",
-        "氧化层介电常数（SiO_2 为 3.9\\varepsilon_0）",
+        "氧化层介电常数（SiO₂ 为 $3.9\\varepsilon_0$）",
         "F/cm"
        ],
        [
@@ -547,7 +547,7 @@
        ],
        [
         "\\varepsilon_{\\text{ox}}",
-        "oxide permittivity (3.9\\varepsilon_0\\text{ for SiO}_2)",
+        "oxide permittivity ($3.9\\varepsilon_0$ for SiO₂)",
         "F/cm"
        ],
        [
@@ -1277,7 +1277,7 @@
        ],
        [
         "n",
-        "亚阈值斜率因子（体因子，n \\ge 1）",
+        "亚阈值斜率因子（体因子，$n \\ge 1$）",
         "1"
        ],
        [
@@ -1394,7 +1394,7 @@
        ],
        [
         "n",
-        "subthreshold slope factor (body factor, n \\ge 1)",
+        "subthreshold slope factor (body factor, $n \\ge 1$)",
         "1"
        ],
        [

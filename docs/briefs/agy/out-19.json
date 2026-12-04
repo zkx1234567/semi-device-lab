@@ -1,0 +1,1420 @@
+{
+ "topic": {
+  "sram": {
+   "zh": {
+    "summary": "6T SRAM 存储单元利用两个首尾交叉耦合的 CMOS 反相器构成双稳态锁存器，只要不断电即可无需刷新地高速保持 1 比特数据。",
+    "analogy": "可以把 6T SRAM 想象成两块用拉杆互锁的跷跷板：只要把左侧按下去（0），右侧就会被强力顶起来（1），并反过来把左侧锁死在低位；两个传输管就像伸手拨动跷跷板的闸门。这个类比的局限在于，真实的反相器是连续非线性的电压传输器件，读取时微小的电压扰动会通过有限的静态噪声容限（SNM）诱发亚稳态翻转，且即使静止不动也仍存在晶体管亚阈值漏电，不像机械跷跷板那样零能耗。",
+    "principle": [
+     "标准 6T（六晶体管）SRAM 单元由两对交叉耦合的 CMOS 反相器（上拉 PMOS 管 PU1/PU2 与下拉 NMOS 管 PD1/PD2）以及两个由字线（WL）控制的 NMOS 传输管（PG1/PG2）组成。反相器输出节点 $Q$ 与 $\\bar{Q}$ 互补，正反馈环路使电路只有 $(Q=1,\\bar{Q}=0)$ 与 $(Q=0,\\bar{Q}=1)$ 两个稳定平衡点，构成静态锁存器，因此不需要像 DRAM 那样周期性刷新。",
+     "读操作前，两条互补位线 BL 与 $\\overline{\\text{BL}}$ 均预充至 $V_{DD}$。当字线 WL 拉高至 $V_{DD}$ 时，假设 $Q=0$、$\\bar{Q}=1$，则 BL 通过导通的 PG1 与 PD1 向地放电，产生可供灵敏放大器检测的微弱压差 $\\Delta V_{\\text{BL}}$。但与此同时，PG1 与 PD1 构成电阻分压器，会把本应为 0 的节点 $Q$ 抬升到 $V_{\\text{read}}>0$。为防止发生读破坏（Read Disturb），必须使 PD 的驱动能力大于 PG，即增大单元比（Cell Ratio）$CR = (W/L)_{\\text{PD}}/(W/L)_{\\text{PG}}$，使 $V_{\\text{read}}$ 明显低于对面反相器的翻转阈值电压。",
+     "写操作时，写驱动器将目标位线之一强行拉至 0 V（另一条保持 $V_{DD}$），再开启 WL。若要把原为 $1$ 的节点 $Q$ 改写为 $0$，PG1 必须战胜试图维持 $Q=V_{DD}$ 的上拉管 PU1，将节点 $Q$ 拉低至对面反相器的翻转点以下，触发正反馈完成翻转。这要求上拉比（Pull-up Ratio）$PR = (W/L)_{\\text{PU}}/(W/L)_{\\text{PG}}$ 足够小。可见传输管 PG 的尺寸陷入了典型的读稳定性与写裕度折中（Read-Write Conflict）：PG 越弱越不易读破坏，却越难写入。",
+     "在交互动画中拖动电源电压 $V_{DD}$、单元比 $CR$ 与温度滑块时，你可以直观观察到交叉耦合反相器的“蝴蝶曲线”（Butterfly Curve）：曲线两翼所能内切的最大正方形边长即为静态噪声容限（SNM）。降低 $V_{DD}$ 或减小 $CR$ 时，读模式蝴蝶曲线的“眼睛”会明显收缩，节点 $Q$ 的读抬升电压增大，翻转风险上升；升高温度则会因亚阈值斜率变差和阈值电压降低而使待机漏电流呈指数级飙升。"
+    ],
+    "equations": [
+     {
+      "name": "单元比与上拉比",
+      "tex": "CR = \\frac{(W/L)_{\\text{PD}}}{(W/L)_{\\text{PG}}}, \\quad PR = \\frac{(W/L)_{\\text{PU}}}{(W/L)_{\\text{PG}}}",
+      "meaning": "分别表征读稳定性（需 $CR > 1$）与可写性（需 $PR \\le 1$）的核心尺寸比。在 FinFET 工艺中宽长比离散化为鳍片数比（如 PU:PG:PD = 1:1:2），且需计入沟道载流子迁移率差异。",
+      "vars": [
+       [
+        "CR",
+        "单元比（读比，Cell Ratio）",
+        "无量纲"
+       ],
+       [
+        "PR",
+        "上拉比（写比，Pull-up Ratio）",
+        "无量纲"
+       ],
+       [
+        "W/L",
+        "MOSFET 沟道宽长比",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "读操作节点电压抬升（长沟道平方律近似）",
+      "tex": "V_{\\text{read}} = (V_{DD} - V_{th})\\left(1 - \\sqrt{\\frac{CR}{1 + CR}}\\right)",
+      "meaning": "给出读初期储存 '0' 的内部节点电压抬升值。前提假设：长沟道平方律模型、PG 处于饱和区且 PD 处于线性区、二者 $V_{th}$ 近似相等并忽略体效应与沟道长度调制；必须满足 $V_{\\text{read}} < V_{th}$ 以避免读破坏。",
+      "vars": [
+       [
+        "V_{\\text{read}}",
+        "读操作时 '0' 节点被抬升的电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{DD}",
+        "电源电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{th}",
+        "NMOS 阈值电压",
+        "\\text{V}"
+       ],
+       [
+        "CR",
+        "单元比 $(W/L)_{\\text{PD}}/(W/L)_{\\text{PG}}$",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "待机亚阈值漏电流",
+      "tex": "I_{\\text{sub}} = I_0 \\frac{W}{L} \\exp\\!\\left(-\\frac{V_{th}}{n V_T}\\right)\\left[1 - \\exp\\!\\left(-\\frac{V_{DD}}{V_T}\\right)\\right]",
+      "meaning": "描述 SRAM 保持数据时的主要静态漏电来源（假设 $V_{GS}=0$、忽略栅极隧穿与 GIDL 漏电）。随着工艺微缩导致 $V_{th}$ 降低或温度 $T$ 升高（热电压 $V_T = k_B T/q$ 增大），待机功耗呈指数上升。",
+      "vars": [
+       [
+        "I_{\\text{sub}}",
+        "单个关断晶体管的亚阈值漏电流",
+        "\\text{A}"
+       ],
+       [
+        "I_0",
+        "与工艺及温度相关的特征电流系数",
+        "\\text{A}"
+       ],
+       [
+        "n",
+        "亚阈值摆幅因子（通常 $1.1\\text{--}1.5$）",
+        "无量纲"
+       ],
+       [
+        "V_T",
+        "热电压 $k_B T / q$（300 K 时约 25.85 mV）",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑读操作初始瞬间：BL 预充至 $V_{DD}$，$\\text{WL}=V_{DD}$，存储 '0' 的节点电压被抬升至 $V_{\\text{read}}$，且对面节点 $\\bar{Q} \\approx V_{DD}$。",
+     "由于 $V_{\\text{read}}$ 较小（远小于 $V_{DD}-V_{th}$），下拉管 PD 处于线性区；而传输管 PG 的栅源电压与漏源电压均为 $V_{GS,\\text{PG}} = V_{DS,\\text{PG}} = V_{DD} - V_{\\text{read}} > V_{GS,\\text{PG}} - V_{th}$，故 PG 处于饱和区。",
+     "采用长沟道平方律模型并忽略体效应与沟道长度调制，令 $V_{ov} = V_{DD} - V_{th}$，两管电流相等 $I_{\\text{PG}} = I_{\\text{PD}}$：$\\frac{1}{2}\\mu_n C_{ox}(W/L)_{\\text{PG}}(V_{ov} - V_{\\text{read}})^2 = \\mu_n C_{ox}(W/L)_{\\text{PD}}\\left(V_{ov}V_{\\text{read}} - \\frac{1}{2}V_{\\text{read}}^2\\right)$。",
+     "两边约去 $\\frac{1}{2}\\mu_n C_{ox}(W/L)_{\\text{PG}}$ 并代入 $CR = (W/L)_{\\text{PD}}/(W/L)_{\\text{PG}}$，得 $(V_{ov} - V_{\\text{read}})^2 = CR(2V_{ov}V_{\\text{read}} - V_{\\text{read}}^2)$。",
+     "展开整理为关于 $V_{\\text{read}}$ 的一元二次方程：$(1 + CR)V_{\\text{read}}^2 - 2(1 + CR)V_{ov}V_{\\text{read}} + V_{ov}^2 = 0$，即 $V_{\\text{read}}^2 - 2V_{ov}V_{\\text{read}} + \\frac{V_{ov}^2}{1 + CR} = 0$。",
+     "取物理上满足 $V_{\\text{read}} < V_{ov}$ 的较小根，即得 $V_{\\text{read}} = V_{ov}\\left(1 - \\sqrt{1 - \\frac{1}{1+CR}}\\right) = (V_{DD}-V_{th})\\left(1 - \\sqrt{\\frac{CR}{1+CR}}\\right)$。"
+    ],
+    "example": "设某 6T SRAM 单元在 $T = 300\\text{ K}$ 下工作于 $V_{DD} = 1.0\\text{ V}$，NMOS 阈值电压 $V_{th} = 0.30\\text{ V}$，单元比 $CR = 1.5$。先算过驱动电压 $V_{ov} = 1.0 - 0.30 = 0.70\\text{ V}$。代入公式得 $\\sqrt{CR/(1+CR)} = \\sqrt{1.5/2.5} = \\sqrt{0.6} \\approx 0.7746$，于是读抬升电压 $V_{\\text{read}} = 0.70 \\times (1 - 0.7746) \\approx 0.158\\text{ V}$。由于 $0.158\\text{ V}$ 远低于 $V_{th} = 0.30\\text{ V}$，对面反相器的下拉管保持关断，读操作安全。若设计失误将 $CR$ 减至 $0.5$，则 $\\sqrt{0.5/1.5} \\approx 0.5774$，$V_{\\text{read}} = 0.70 \\times 0.4226 \\approx 0.296\\text{ V} \\approx V_{th}$，读噪声容限几乎归零，极易发生读破坏。",
+    "numbers": "读写延迟 0.3–2 ns；先进 FinFET/GAA 节点单比特面积约 0.02–0.05 $\\mu\\text{m}^2$；读静态噪声容限（RSNM）约 120–250 mV（$V_{DD} \\approx 0.7\\text{--}1.0\\text{ V}$）；单单元待机漏电 10 pA–1 nA（300 K）。",
+    "history": "1964 年，仙童半导体（Fairchild Semiconductor）的 John Schmidt 设计出早期 64 比特 MOS 静态存储器；1969 年 Intel 推出商用双极型 3101 与 PMOS 1101 SRAM。随着 CMOS 工艺成熟，6T CMOS SRAM 以近乎零静态直流偏置功耗与纳秒级访问速度成为微处理器片上缓存不可替代的基石。",
+    "applications": "广泛用于 CPU/GPU 的 L1、L2、L3 片上高速缓存（Cache）、寄存器堆以及 FPGA 查找表和片上缓冲区。受限于每比特 6 个晶体管的较大面积，通常不用于大容量主存。",
+    "misconceptions": [
+     "误区：“SRAM 是静态的，所以待机时完全不耗电。”纠正：静态是指无需周期性刷新且无直流导通通路，但关断态 MOSFET 依然存在亚阈值漏电与栅极隧穿漏电，大规模 L3 缓存的静态漏电可占芯片总功耗的可观比例。",
+     "误区：“只要把六个晶体管都做到最小尺寸，SRAM 就能同时获得最小面积和最佳性能。”纠正：若盲目等尺寸设计，PG 与 PD 分压会破坏读稳定，或 PU 过强导致写不进去，必须严格匹配 $CR$ 与 $PR$，并在超低压场景采用读/写辅助电路或 8T 单元。",
+     "误区：“SRAM 断电后也能保持数据。”纠正：SRAM 属于易失性存储器（Volatile Memory），断电后反相器正反馈电源消失，存储节点电荷迅速泄放，数据立即丢失。"
+    ],
+    "quiz": [
+     {
+      "q": "在 6T SRAM 读操作中，为了防止存储 '0' 的内部节点电压被抬升过高而导致读破坏，应如何调整尺寸？",
+      "options": [
+       "增大下拉管 PD 与传输管 PG 的宽长比之比（增大 CR）",
+       "增大传输管 PG 尺寸并减小下拉管 PD 尺寸（减小 CR）",
+       "增大上拉管 PU 尺寸使其远大于下拉管 PD",
+       "取消位线预充电，将 BL 和 BLB 预充至 0 V"
+      ],
+      "answer": 0,
+      "explain": "读 '0' 时 PG 与 PD 构成从 $V_{DD}$ 到地的分压器，增大 $CR=(W/L)_{\\text{PD}}/(W/L)_{\\text{PG}}$ 可增强 PD 的下拉能力，压低 $V_{\\text{read}}$，从而增大读静态噪声容限。"
+     },
+     {
+      "q": "为什么 6T SRAM 存在固有的“读写冲突”？",
+      "options": [
+       "因为读和写必须使用不同的电源电压",
+       "因为提高读稳定性要求弱化传输管 PG，而提高写裕度要求强化传输管 PG",
+       "因为读操作会破坏数据，必须像 DRAM 一样每次读后回写",
+       "因为两条位线不能同时连接到灵敏放大器"
+      ],
+      "answer": 1,
+      "explain": "弱化 PG 能减小读操作对存储节点的扰动（提高 $CR$），但写操作时需要 PG 压倒上拉管 PU 把原 '1' 节点拉低（要求减小 $PR$），二者对 PG 强度的要求正好相反。"
+     },
+     {
+      "q": "当芯片温度从 300 K 升高到 360 K 时，6T SRAM 的哪一项指标通常会显著恶化？",
+      "options": [
+       "逻辑功能变成易失性（常温下本是非易失的）",
+       "需要像 DRAM 一样每 64 ms 刷新一次",
+       "亚阈值漏电流呈指数级增大，同时阈值电压下降使噪声容限收窄",
+       "单元面积因热膨胀翻倍"
+      ],
+      "answer": 2,
+      "explain": "温度升高会增大热电压 $V_T=k_BT/q$ 并降低 $V_{th}$，使关断态亚阈值漏电流 $I_{\\text{sub}}$ 呈指数增长，并压缩蝴蝶曲线的静态噪声容限。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A 6T SRAM cell stores one bit in a bistable latch formed by two cross-coupled CMOS inverters, retaining data at nanosecond speed without refresh as long as power is supplied.",
+    "analogy": "Think of a 6T SRAM cell as two seesaws linked by a rigid bar: pushing the left side down (0) forces the right side up (1), which in turn locks the left side down, while two access gates let you gently sense or forcefully flip the seesaws. The analogy breaks down because real inverters have continuous nonlinear voltage transfer curves—a small read disturbance can push the latch across a finite static noise margin (SNM) into metastability—and real MOSFETs leak subthreshold current even while idle.",
+    "principle": [
+     "A standard 6T (six-transistor) SRAM cell consists of two cross-coupled CMOS inverters (pull-up PMOS PU1/PU2 and pull-down NMOS PD1/PD2) and two NMOS pass-gate access transistors (PG1/PG2) controlled by a wordline (WL). Positive feedback between complementary nodes $Q$ and $\\bar{Q}$ creates two stable states, $(Q=1, \\bar{Q}=0)$ and $(Q=0, \\bar{Q}=1)$, holding data statically with no periodic refresh.",
+     "Before a read, complementary bitlines BL and $\\overline{\\text{BL}}$ are precharged to $V_{DD}$. When WL goes high, the side storing '0' (say $Q=0$) discharges BL through PG1 and PD1 in series, developing a small differential voltage $\\Delta V_{\\text{BL}}$ for the sense amplifier. However, PG1 and PD1 act as a voltage divider that pulls the '0' node up to $V_{\text{read}} > 0$. To avoid a read disturb, PD must overpower PG—meaning a large cell ratio $CR = (W/L)_{\\text{PD}}/(W/L)_{\\text{PG}}$—so $V_{\\text{read}}$ stays safely below the opposite inverter's trip point.",
+     "During a write, the write driver pulls one bitline to 0 V while holding the other at $V_{DD}$, then asserts WL. To flip a node storing '1' down to '0', PG must overpower PU and drag that node below the opposite inverter's switching threshold, triggering regenerative feedback. This requires a small pull-up ratio $PR = (W/L)_{\\text{PU}}/(W/L)_{\\text{PG}}$. Hence 6T SRAM faces a fundamental read-write conflict: making PG weaker improves read stability, whereas making PG stronger improves writability.",
+     "When you adjust the supply voltage $V_{DD}$, cell ratio $CR$, and temperature sliders in the interactive animation, watch the superimposed inverter transfer curves—the 'butterfly curve'—whose largest inscribed square defines the static noise margin (SNM). Lowering $V_{DD}$ or $CR$ shrinks the read butterfly 'eye' as $V_{\\text{read}}$ rises toward $V_{th}$, while raising temperature exponentially amplifies subthreshold standby leakage and narrows noise margins."
+    ],
+    "equations": [
+     {
+      "name": "Cell Ratio and Pull-Up Ratio",
+      "tex": "CR = \\frac{(W/L)_{\\text{PD}}}{(W/L)_{\\text{PG}}}, \\quad PR = \\frac{(W/L)_{\\text{PU}}}{(W/L)_{\\text{PG}}}",
+      "meaning": "Key transistor sizing ratios governing read stability (requires $CR > 1$) and writability (requires $PR \\le 1$). In FinFET technologies, widths are quantized in fin counts (e.g., PU:PG:PD = 1:1:2), and electron-hole mobility asymmetry also helps writability.",
+      "vars": [
+       [
+        "CR",
+        "Cell ratio (read ratio)",
+        "dimensionless"
+       ],
+       [
+        "PR",
+        "Pull-up ratio (write ratio)",
+        "dimensionless"
+       ],
+       [
+        "W/L",
+        "MOSFET channel width-to-length ratio",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Read Node Voltage Rise (Long-Channel Square-Law)",
+      "tex": "V_{\\text{read}} = (V_{DD} - V_{th})\\left(1 - \\sqrt{\\frac{CR}{1 + CR}}\\right)",
+      "meaning": "Peak voltage bump on the '0' storage node at the onset of a read. Assumes long-channel square-law MOSFET behavior, PG in saturation and PD in the linear region, matched $V_{th}$, and negligible body effect or channel-length modulation; keeping $V_{\\text{read}} < V_{th}$ prevents read disturb.",
+      "vars": [
+       [
+        "V_{\\text{read}}",
+        "Voltage rise on the '0' storage node during read",
+        "\\text{V}"
+       ],
+       [
+        "V_{DD}",
+        "Supply voltage",
+        "\\text{V}"
+       ],
+       [
+        "V_{th}",
+        "NMOS threshold voltage",
+        "\\text{V}"
+       ],
+       [
+        "CR",
+        "Cell ratio $(W/L)_{\\text{PD}}/(W/L)_{\\text{PG}}$",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Standby Subthreshold Leakage Current",
+      "tex": "I_{\\text{sub}} = I_0 \\frac{W}{L} \\exp\\!\\left(-\\frac{V_{th}}{n V_T}\\right)\\left[1 - \\exp\\!\\left(-\\frac{V_{DD}}{V_T}\\right)\\right]",
+      "meaning": "Dominant static leakage current of an off-state MOSFET ($V_{GS}=0$), neglecting gate tunneling and GIDL. Because $V_T = k_B T/q$, standby power grows exponentially with temperature and with scaled lower $V_{th}$.",
+      "vars": [
+       [
+        "I_{\\text{sub}}",
+        "Off-state subthreshold leakage current",
+        "\\text{A}"
+       ],
+       [
+        "I_0",
+        "Process- and temperature-dependent prefactor",
+        "\\text{A}"
+       ],
+       [
+        "n",
+        "Subthreshold ideality factor (typically $1.1\\text{--}1.5$)",
+        "dimensionless"
+       ],
+       [
+        "V_T",
+        "Thermal voltage $k_B T/q$ ($\\approx 25.85\\text{ mV}$ at 300 K)",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "At the start of a read, BL is precharged to $V_{DD}$, $\\text{WL}=V_{DD}$, the '0' node rises to $V_{\\text{read}}$, and the complementary node stays near $\\bar{Q} \\approx V_{DD}$.",
+     "For small $V_{\\text{read}} \\ll V_{DD}-V_{th}$, PD operates in the linear region, while PG has $V_{GS,\\text{PG}} = V_{DS,\\text{PG}} = V_{DD} - V_{\\text{read}} > V_{GS,\\text{PG}} - V_{th}$, placing PG in saturation.",
+     "Under the long-channel square-law model (neglecting body effect and channel-length modulation) with overdrive $V_{ov} = V_{DD}-V_{th}$, equating $I_{\\text{PG}} = I_{\\text{PD}}$ gives $\\frac{1}{2}\\mu_n C_{ox}(W/L)_{\\text{PG}}(V_{ov}-V_{\\text{read}})^2 = \\mu_n C_{ox}(W/L)_{\\text{PD}}\\left(V_{ov}V_{\\text{read}} - \\frac{1}{2}V_{\\text{read}}^2\\right)$.",
+     "Dividing by $\\frac{1}{2}\\mu_n C_{ox}(W/L)_{\\text{PG}}$ and substituting $CR = (W/L)_{\\text{PD}}/(W/L)_{\\text{PG}}$ yields $(V_{ov}-V_{\\text{read}})^2 = CR(2V_{ov}V_{\\text{read}} - V_{\\text{read}}^2)$.",
+     "Collecting terms produces the quadratic equation $(1+CR)V_{\\text{read}}^2 - 2(1+CR)V_{ov}V_{\\text{read}} + V_{ov}^2 = 0$, or $V_{\\text{read}}^2 - 2V_{ov}V_{\\text{read}} + \\frac{V_{ov}^2}{1+CR} = 0$.",
+     "Selecting the physical root with $V_{\\text{read}} < V_{ov}$ gives $V_{\\text{read}} = V_{ov}\\left(1 - \\sqrt{1 - \\frac{1}{1+CR}}\\right) = (V_{DD}-V_{th})\\left(1 - \\sqrt{\\frac{CR}{1+CR}}\\right)$."
+    ],
+    "example": "Consider a 6T SRAM cell at $T = 300\\text{ K}$ with $V_{DD} = 1.0\\text{ V}$, $V_{th} = 0.30\\text{ V}$, and $CR = 1.5$. The overdrive is $V_{ov} = 1.0 - 0.30 = 0.70\\text{ V}$. Computing $\\sqrt{CR/(1+CR)} = \\sqrt{1.5/2.5} = \\sqrt{0.6} \\approx 0.7746$ gives $V_{\\text{read}} = 0.70 \\times (1 - 0.7746) \\approx 0.158\\text{ V}$. Because $0.158\\text{ V}$ is well below $V_{th} = 0.30\\text{ V}$, the opposite pull-down stays off and the read is safe. If $CR$ were reduced to $0.5$, then $\\sqrt{0.5/1.5} \\approx 0.5774$ and $V_{\\text{read}} = 0.70 \\times 0.4226 \\approx 0.296\\text{ V} \\approx V_{th}$, nearly eliminating the read margin.",
+    "numbers": "Access latency 0.3–2 ns; cell area 0.02–0.05 $\\mu\\text{m}^2$ in advanced FinFET/GAA nodes; read SNM 120–250 mV at $V_{DD} \\approx 0.7\\text{--}1.0\\text{ V}$; standby leakage 10 pA–1 nA/cell at 300 K.",
+    "history": "John Schmidt at Fairchild Semiconductor designed an early 64-bit p-channel MOS static memory in 1964, followed by Intel's commercial 3101 (bipolar) and 1101 (MOS) SRAMs in 1969. Once CMOS technology matured, the 6T CMOS SRAM became the universal on-chip cache cell thanks to its speed and absence of static DC bias paths.",
+    "applications": "Used for CPU/GPU L1, L2, and L3 caches, register files, and FPGA lookup tables where nanosecond latency is critical. Its six-transistor footprint makes it too area-intensive for gigabyte-scale main memory.",
+    "misconceptions": [
+     "Misconception: 'Static RAM draws zero power when idle.' Correction: 'Static' means no periodic refresh and no rail-to-rail DC path, but off-state MOSFETs still suffer subthreshold and gate-tunneling leakage that can dominate total power in large caches.",
+     "Misconception: 'Making all six transistors minimum-sized gives the best SRAM cell.' Correction: Uniform sizing degrades read stability or writability; designers must carefully balance $CR$ and $PR$, or adopt read/write-assist circuits and 8T cells at low $V_{DD}$.",
+     "Misconception: 'SRAM retains data after power is turned off.' Correction: SRAM is volatile—once $V_{DD}$ is removed, the cross-coupled inverters lose gain and the stored state disappears immediately."
+    ],
+    "quiz": [
+     {
+      "q": "To prevent a read disturb on the '0' storage node of a 6T SRAM cell, how should transistor sizing be adjusted?",
+      "options": [
+       "Increase the pull-down to pass-gate ratio (larger CR)",
+       "Make the pass-gate PG much wider than the pull-down PD (smaller CR)",
+       "Make the pull-up PMOS much wider than the pull-down NMOS",
+       "Precharge both bitlines to 0 V instead of VDD"
+      ],
+      "answer": 0,
+      "explain": "During a read, PG and PD form a voltage divider from $V_{DD}$ to ground; increasing $CR = (W/L)_{\\text{PD}}/(W/L)_{\\text{PG}}$ lowers $V_{\\text{read}}$ and increases read static noise margin."
+     },
+     {
+      "q": "What causes the classic read-write conflict in a 6T SRAM cell?",
+      "options": [
+       "Read and write require opposite supply polarities",
+       "Read stability favors a weaker pass-gate PG, while writability favors a stronger pass-gate PG",
+       "Reading a 6T SRAM cell is destructive and requires immediate write-back",
+       "Only one bitline is connected to the cell during a read"
+      ],
+      "answer": 1,
+      "explain": "A weaker PG limits the read voltage bump (larger $CR$), whereas writing requires PG to overpower PU to pull a '1' node down (smaller $PR$)."
+     },
+     {
+      "q": "When operating temperature rises from 300 K to 360 K, what happens to a 6T SRAM array?",
+      "options": [
+       "It becomes non-volatile",
+       "It requires periodic 64 ms refresh cycles like DRAM",
+       "Subthreshold standby leakage increases exponentially and noise margins shrink",
+       "Cell capacitance doubles and halts switching"
+      ],
+      "answer": 2,
+      "explain": "Higher temperature increases thermal voltage $V_T$ and lowers $V_{th}$, driving an exponential surge in subthreshold leakage and tightening the butterfly-curve SNM."
+     }
+    ]
+   }
+  },
+  "dram": {
+   "zh": {
+    "summary": "DRAM 1T1C 存储单元仅用 1 个选通晶体管和 1 个微型电容存储电荷，以极高密度实现大容量主存，但需要周期性刷新与读后回写。",
+    "analogy": "可以把 DRAM 单元想象成一个底面有极细小裂缝的微型水桶：装满水代表 '1'，空桶代表 '0'；读数据时把小水桶倒进一条很长的大水渠（位线），看水位升高还是降低了一丁点——这一倒就把小水桶清空了，所以旁边的水泵（灵敏放大器）必须立刻把水重新打回桶里，而且每隔几十毫秒还得巡检补水。类比的局限在于，电子漏失并非恒定流速的重力渗水，而是对温度与电场高度敏感的半导体结漏电（SRH 产生电流与 GIDL）及亚阈值漏电。",
+    "principle": [
+     "1T1C（一管一容）DRAM 单元由单个 NMOS 选通晶体管和单个存储电容 $C_s$ 串联构成：栅极接字线（WL），一端接位线（BL），另一端连接存储电容。由于每个比特仅需一个晶体管和一个三维深孔/圆筒电容，单元面积可压缩至 $6F^2$（$F$ 为特征尺寸），面积效率远高于 6T SRAM。",
+     "写操作时，字线 WL 被升压至高于电源电压的 $V_{PP} > V_{DD} + V_{th}$，以消除 NMOS 传输高电平时的阈值电压损失，从而在 $C_s$ 上完整写入 $V_{DD}$（'1'）或 $0\\text{ V}$（'0'）。读操作前，位线预充至 $V_{DD}/2$。当 WL 开启后，存储电容 $C_s$ 与巨大的寄生位线电容 $C_{\\text{BL}}$ 发生电荷共享，在位线上仅激起约几十至一百毫伏的微弱电压偏移 $\\Delta V_{\\text{BL}}$。",
+     "电荷共享后，电容内原有电荷已被稀释，因此 DRAM 的读操作本质上是破坏性读出（Destructive Read）。紧接着，位线末端的交叉耦合 CMOS 灵敏放大器被使能，将微小的 $\\Delta V_{\\text{BL}}$ 迅速放大至全摆幅（$V_{DD}$ 或 $0\\text{ V}$），在输出数据的同时自动把完整电荷重新写回 $C_s$（回写恢复）。",
+     "即使选通管处于关断状态，存储节点仍会通过反偏 pn 结的肖克利-里德-霍尔（SRH）热产生漏电、栅致漏极漏电（GIDL）以及亚阈值沟道漏电缓慢泄放电荷。因此系统必须每隔刷新周期（如 $t_{\\text{REF}} = 64\\text{ ms}$）逐行读出并重写全阵列。由于硅中本征载流子浓度 $n_i(T) \\propto T^{3/2}\\exp(-E_g/2k_BT)$（300 K 时教材常用 $1\\times 10^{10}\\text{ cm}^{-3}$，现代精测值 $9.65\\times 10^9\\text{ cm}^{-3}$，$E_g = 1.12\\text{ eV}$），SRH 产生漏电随温度急剧上升——约每升温 8–10 °C 翻倍。",
+     "在交互动画中调节电容比 $C_s/C_{\\text{BL}}$、温度 $T$ 与时间进度滑块时，你会看到：减小 $C_s$ 或拉长位线（增大 $C_{\\text{BL}}$）会直接压低电荷共享信号 $\\Delta V_{\\text{BL}}$，迫使工艺采用深宽比超过 50:1 的高-$k$ 圆筒电容；升高温度则会让存储节点电压衰减曲线陡然下坠，必须在更短时间内触发刷新（这也是 DDR 内存超过 85 °C 时刷新间隔从 64 ms 减半至 32 ms 的物理根源）。"
+    ],
+    "equations": [
+     {
+      "name": "电荷共享位线电压摆幅",
+      "tex": "\\Delta V_{\\text{BL}} = \\frac{C_s}{C_s + C_{\\text{BL}}}\\left(V_s - \\frac{V_{DD}}{2}\\right) = \\pm\\frac{V_{DD}}{2}\\frac{C_s}{C_s + C_{\\text{BL}}}",
+      "meaning": "采用 $V_{DD}/2$ 预充方案时，打开字线后位线产生的读出信号幅度。后一等式假设字线已升压（$V_{PP} > V_{DD}+V_{th}$）使存储节点满摆幅充至 $V_{DD}$ 或 $0$，且忽略电荷共享瞬间的漏电与字线耦合噪声。",
+      "vars": [
+       [
+        "\\Delta V_{\\text{BL}}",
+        "位线电压变化量（读出信号）",
+        "\\text{V}"
+       ],
+       [
+        "C_s",
+        "单元存储电容",
+        "\\text{F}"
+       ],
+       [
+        "C_{\\text{BL}}",
+        "位线寄生总电容",
+        "\\text{F}"
+       ],
+       [
+        "V_s",
+        "读前存储电容上的电压（$V_{DD}$ 或 $0$）",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "数据保持时间估算",
+      "tex": "t_{\\text{ret}} \\approx \\frac{C_s \\Delta V_{\\text{max}}}{I_{\\text{leak}}}",
+      "meaning": "在允许的最大电压跌落 $\\Delta V_{\\text{max}}$ 下，存储单元维持可辨识逻辑态的最长时间。近似假设漏电流 $I_{\\text{leak}}$ 在衰减区间内近似为常数，实际中 $I_{\\text{leak}}$ 随节点电压下降而略微减小。",
+      "vars": [
+       [
+        "t_{\\text{ret}}",
+        "数据保持时间（须大于系统刷新间隔）",
+        "\\text{s}"
+       ],
+       [
+        "\\Delta V_{\\text{max}}",
+        "灵敏放大器允许的最大电压衰减量",
+        "\\text{V}"
+       ],
+       [
+        "I_{\\text{leak}}",
+        "存储节点总漏电流（结漏电 + 亚阈值 + GIDL）",
+        "\\text{A}"
+       ]
+      ]
+     },
+     {
+      "name": "反偏结 SRH 热产生漏电流",
+      "tex": "I_{\\text{gen}} = \\frac{q A W_d n_i}{2\\tau_g} \\propto T^{3/2}\\exp\\!\\left(-\\frac{E_g}{2k_B T}\\right)",
+      "meaning": "描述耗尽区热产生导致的反偏 pn 结漏电（耗尽近似与单能级禁带中央复合中心假设）。因指数项含 $E_g/(2k_BT)$，漏电随温度急剧上升，主导高温下的 DRAM 保持时间退化。",
+      "vars": [
+       [
+        "I_{\\text{gen}}",
+        "耗尽区热产生漏电流",
+        "\\text{A}"
+       ],
+       [
+        "A",
+        "存储节点 pn 结面积",
+        "\\text{cm}^2"
+       ],
+       [
+        "W_d",
+        "反偏结耗尽层宽度",
+        "\\text{cm}"
+       ],
+       [
+        "n_i",
+        "本征载流子浓度（Si 300 K 约 $1\\times 10^{10}\\text{ cm}^{-3}$）",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\tau_g",
+        "有效载流子产生寿命",
+        "\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "读前，位线预充至 $V_{\\text{BL},0} = V_{DD}/2$，存储电容电压为 $V_s$（逻辑 '1' 取 $V_{DD}$，逻辑 '0' 取 $0$），两电容总电荷为 $Q_{\\text{tot}} = C_s V_s + C_{\\text{BL}}(V_{DD}/2)$。",
+     "字线 WL 开启后，$C_s$ 与 $C_{\\text{BL}}$ 通过选通管并联达到同一末态电压 $V_f$。忽略极短共享时间内的漏电，由电荷守恒有 $(C_s + C_{\\text{BL}})V_f = C_s V_s + C_{\\text{BL}}(V_{DD}/2)$。",
+     "解出 $V_f$ 并减去初始位线电压 $V_{DD}/2$：$\\Delta V_{\\text{BL}} = V_f - \\frac{V_{DD}}{2} = \\frac{C_s V_s + C_{\\text{BL}}(V_{DD}/2) - (C_s + C_{\\text{BL}})(V_{DD}/2)}{C_s + C_{\\text{BL}}}$。",
+     "分子合并同类项即得 $\\Delta V_{\\text{BL}} = \\frac{C_s}{C_s + C_{\\text{BL}}}\\left(V_s - \\frac{V_{DD}}{2}\\right)$。代入 $V_s = V_{DD}$ 或 $0$，得到对称摆幅 $\\pm\\frac{V_{DD}}{2}\\frac{C_s}{C_s+C_{\\text{BL}}}$。",
+     "对于保持时间，由电容充放电关系 $I_{\\text{leak}} = -C_s\\frac{dV_s}{dt}$，在恒定平均漏流近似下积分即得 $t_{\\text{ret}} \\approx \\frac{C_s \\Delta V_{\\text{max}}}{I_{\\text{leak}}}$。"
+    ],
+    "example": "某 DDR4 DRAM 单元参数为 $V_{DD} = 1.2\\text{ V}$，$C_s = 25\\text{ fF}$，$C_{\\text{BL}} = 125\\text{ fF}$。（1）电荷共享读出信号：$\\Delta V_{\\text{BL}} = \\pm\\frac{1.2}{2} \\times \\frac{25}{25 + 125} = \\pm 0.6 \\times \\frac{1}{6} = \\pm 0.10\\text{ V} = \\pm 100\\text{ mV}$，足以被低失调灵敏放大器可靠判别。（2）若在高温 85 °C 下要求保持时间 $t_{\\text{ret}} \\ge 64\\text{ ms}$，且最大允许压降 $\\Delta V_{\\text{max}} = 0.20\\text{ V}$，则单单元允许的最大平均漏电流为 $I_{\\text{leak,max}} = \\frac{25\\times 10^{-15}\\text{ F} \\times 0.20\\text{ V}}{64\\times 10^{-3}\\text{ s}} = 7.81\\times 10^{-14}\\text{ A} \\approx 78\\text{ fA}$——相当于每秒钟漏失的电子数不能超过约 49 万个！",
+    "numbers": "存储电容 $C_s \\approx 10\\text{--}30\\text{ fF}$；位线电容 $C_{\\text{BL}} \\approx 50\\text{--}200\\text{ fF}$；位线信号 $\\Delta V_{\\text{BL}} \\approx 50\\text{--}150\\text{ mV}$；标准刷新周期 64 ms（DDR5 扩展温度下 32 ms）；随机访问延迟约 10–15 ns；单元面积 $6F^2$。",
+    "history": "1966 年，IBM 研究员 Robert Dennard 发明了单晶体管单电容（1T1C）DRAM 单元结构，并于 1968 年获得美国专利（US 3,387,286）。1970 年 Intel 推出首款商用 1 kb DRAM（1103，采用 3T 结构），随后 1T1C 结构凭借无可匹敌的密度优势迅速统一主存市场，推动了计算机内存容量半个世纪的指数增长。",
+    "applications": "作为个人电脑、服务器与移动设备的系统主内存（DDR4/DDR5、LPDDR5）以及 AI 加速器所需的高带宽显存（HBM、GDDR），在成本、容量与带宽之间取得最佳平衡。",
+    "misconceptions": [
+     "误区：“DRAM 读完数据后，电容里的电荷原封不动。”纠正：电荷共享会把存储电容的电荷分摊到巨大的位线电容上，导致原数据被破坏（破坏性读出），必须依靠灵敏放大器在每次读操作后立即回写恢复。",
+     "误区：“随着工艺节点微缩，DRAM 电容可以和晶体管一样等比例越做越小。”纠正：为维持足够的读出信号 $\\Delta V_{\\text{BL}}$ 与抗软错误能力，$C_s$ 几十年来必须死守在 10–30 fF 量级，因此工艺被迫把电容向垂直方向拉成深宽比超 50:1 的高-$k$（如 $\\text{ZrO}_2/\\text{Al}_2\\text{O}_3/\\text{ZrO}_2$）圆筒结构。",
+     "误区：“DRAM 刷新间隔在任何温度下都固定不变。”纠正：高温会使结漏电与亚阈值漏电成倍增长，因此工作温度高于 85 °C 时内存控制器必须将刷新频率加倍（刷新间隔从 64 ms 缩短至 32 ms），否则数据将提前丢失。"
+    ],
+    "quiz": [
+     {
+      "q": "在 $V_{DD}/2$ 预充的 1T1C DRAM 中，若 $C_s = 20\\text{ fF}$、$C_{\\text{BL}} = 180\\text{ fF}$、$V_{DD} = 1.0\\text{ V}$（满摆幅写入），读 '1' 时位线电压升高多少？",
+      "options": [
+       "+50 mV",
+       "+100 mV",
+       "+500 mV",
+       "+5 mV"
+      ],
+      "answer": 0,
+      "explain": "由 $\\Delta V_{\\text{BL}} = +\\frac{V_{DD}}{2}\\frac{C_s}{C_s+C_{\\text{BL}}} = 0.5\\text{ V} \\times \\frac{20}{200} = 0.05\\text{ V} = +50\\text{ mV}$。"
+     },
+     {
+      "q": "为什么 DRAM 写操作时字线电压 $V_{PP}$ 通常要升压至高于 $V_{DD} + V_{th}$？",
+      "options": [
+       "为了故意击穿电容介质提高电容量",
+       "为了消除 NMOS 选通管传输高电平时的阈值电压损失，向电容写入完整的 $V_{DD}$",
+       "为了降低选通管关断时的漏电流",
+       "为了把破坏性读出变成非破坏性读出"
+      ],
+      "answer": 1,
+      "explain": "NMOS 作为源极跟随器传输高电平时最高只能传到 $V_G - V_{th}$；若字线只给 $V_{DD}$，存储 '1' 的电压会损失一个 $V_{th}$（含体效应），大幅削弱读出信号与保持时间。"
+     },
+     {
+      "q": "高温环境（如 >85 °C）要求 DRAM 缩短刷新间隔的主要物理原因是什么？",
+      "options": [
+       "位线金属电阻降低导致电荷共享失效",
+       "本征载流子浓度 $n_i$ 随温度指数上升，导致反偏结产生漏电和亚阈值漏电急剧增大",
+       "高-$k$ 介质电容值在高温下归零",
+       "灵敏放大器在高温下停止回写"
+      ],
+      "answer": 1,
+      "explain": "硅中 $n_i \\propto T^{3/2}\\exp(-E_g/2k_BT)$，升温使 SRH 热产生漏电与亚阈值漏电急剧升高，大幅缩短 $t_{\\text{ret}} \\approx C_s \\Delta V_{\\text{max}}/I_{\\text{leak}}$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A 1T1C DRAM cell stores one bit as charge on a tiny capacitor accessed by a single transistor, achieving ultra-high main-memory density at the cost of destructive reads and periodic refresh.",
+    "analogy": "Imagine a DRAM cell as a tiny bucket with a microscopic pinhole leak: full means '1' and empty means '0'. To read it, you pour the bucket into a long trough (the bitline) and check whether the trough level nudges up or down—emptying the bucket in the process, so a pump (the sense amplifier) must immediately refill it, and maintenance crews must top off every bucket every few tens of milliseconds. Unlike a constant gravity leak, however, semiconductor leakage comes from temperature- and field-sensitive junction generation (SRH), GIDL, and subthreshold currents.",
+    "principle": [
+     "A 1T1C (one-transistor, one-capacitor) DRAM cell pairs one NMOS access transistor with a storage capacitor $C_s$ between the bitline (BL) and a reference plate, gated by a wordline (WL). Because each bit needs only one transistor and one vertical capacitor, cell area shrinks to $6F^2$ ($F$ = minimum feature size)—far denser than 6T SRAM.",
+     "To write a full '1' ($V_{DD}$) without suffering an NMOS threshold-voltage drop, the wordline is boosted to $V_{PP} > V_{DD} + V_{th}$. Before reading, BL is precharged to $V_{DD}/2$. Asserting WL connects $C_s$ to the much larger parasitic bitline capacitance $C_{\\text{BL}}$, sharing charge and creating a small voltage swing $\\Delta V_{\\text{BL}}$ of roughly 50–150 mV.",
+     "Because charge sharing drains the stored voltage on $C_s$, DRAM readout is inherently destructive. Immediately afterward, a cross-coupled CMOS sense amplifier amplifies $\\Delta V_{\\text{BL}}$ to full rail-to-rail levels ($V_{DD}$ or 0 V), simultaneously reading out the bit and restoring the original charge back onto $C_s$.",
+     "Even with the access transistor off, charge slowly leaks from the storage node via reverse-biased pn-junction Shockley-Read-Hall (SRH) thermal generation, gate-induced drain leakage (GIDL), and subthreshold conduction. Consequently, every row must be read and rewritten within a refresh interval (e.g., $64\\text{ ms}$). Because silicon's intrinsic carrier concentration scales as $n_i(T) \\propto T^{3/2}\\exp(-E_g/2k_B T)$ (textbook $1\\times 10^{10}\\text{ cm}^{-3}$ or modern $9.65\\times 10^9\\text{ cm}^{-3}$ at 300 K with $E_g = 1.12\\text{ eV}$), SRH leakage roughly doubles every 8–10 °C.",
+     "In the interactive animation, try varying $C_s/C_{\\text{BL}}$, temperature $T$, and elapsed time: shrinking $C_s$ or increasing $C_{\\text{BL}}$ visibly crushes the read swing $\\Delta V_{\\text{BL}}$ (explaining why DRAM uses >50:1 high-aspect-ratio high-$k$ cylindrical capacitors), while raising $T$ steepens the node-voltage decay curve and forces faster refresh—just as DDR memories cut refresh intervals from 64 ms to 32 ms above 85 °C."
+    ],
+    "equations": [
+     {
+      "name": "Charge-Sharing Bitline Swing",
+      "tex": "\\Delta V_{\\text{BL}} = \\frac{C_s}{C_s + C_{\\text{BL}}}\\left(V_s - \\frac{V_{DD}}{2}\\right) = \\pm\\frac{V_{DD}}{2}\\frac{C_s}{C_s + C_{\\text{BL}}}",
+      "meaning": "Bitline voltage signal produced during read under half-$V_{DD}$ precharge. The second form assumes full-rail storage ($V_s = V_{DD}$ or $0$ via boosted wordline $V_{PP} > V_{DD}+V_{th}$) and neglects leakage or wordline coupling during sharing.",
+      "vars": [
+       [
+        "\\Delta V_{\\text{BL}}",
+        "Bitline voltage shift (sense signal)",
+        "\\text{V}"
+       ],
+       [
+        "C_s",
+        "Cell storage capacitance",
+        "\\text{F}"
+       ],
+       [
+        "C_{\\text{BL}}",
+        "Total parasitic bitline capacitance",
+        "\\text{F}"
+       ],
+       [
+        "V_s",
+        "Stored capacitor voltage prior to read ($V_{DD}$ or $0$)",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Retention Time Estimate",
+      "tex": "t_{\\text{ret}} \\approx \\frac{C_s \\Delta V_{\\text{max}}}{I_{\\text{leak}}}",
+      "meaning": "Time before a stored '1' droops by the maximum tolerable margin $\\Delta V_{\\text{max}}$. Approximates $I_{\\text{leak}}$ as constant over the droop interval; in reality leakage decreases slightly as the node voltage falls.",
+      "vars": [
+       [
+        "t_{\\text{ret}}",
+        "Data retention time (must exceed refresh interval)",
+        "\\text{s}"
+       ],
+       [
+        "\\Delta V_{\\text{max}}",
+        "Maximum allowable voltage droop before sensing fails",
+        "\\text{V}"
+       ],
+       [
+        "I_{\\text{leak}}",
+        "Total storage-node leakage current",
+        "\\text{A}"
+       ]
+      ]
+     },
+     {
+      "name": "Reverse-Junction SRH Generation Current",
+      "tex": "I_{\\text{gen}} = \\frac{q A W_d n_i}{2\\tau_g} \\propto T^{3/2}\\exp\\!\\left(-\\frac{E_g}{2k_B T}\\right)",
+      "meaning": "Thermal generation leakage in the storage-node depletion region (depletion approximation, mid-gap trap level). Its exponential dependence on $-E_g/(2k_B T)$ drives rapid retention loss at elevated temperature.",
+      "vars": [
+       [
+        "I_{\\text{gen}}",
+        "Depletion-region generation leakage current",
+        "\\text{A}"
+       ],
+       [
+        "A",
+        "Storage-node pn-junction area",
+        "\\text{cm}^2"
+       ],
+       [
+        "W_d",
+        "Reverse-biased depletion width",
+        "\\text{cm}"
+       ],
+       [
+        "n_i",
+        "Intrinsic carrier concentration ($\\approx 1\\times 10^{10}\\text{ cm}^{-3}$ in Si at 300 K)",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\tau_g",
+        "Effective carrier generation lifetime",
+        "\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Prior to reading, BL is precharged to $V_{\\text{BL},0} = V_{DD}/2$ and $C_s$ holds $V_s$ ($V_{DD}$ for '1', $0$ for '0'), giving total charge $Q_{\\text{tot}} = C_s V_s + C_{\\text{BL}}(V_{DD}/2)$.",
+     "Turning WL on shorts $C_s$ and $C_{\\text{BL}}$ to a shared final voltage $V_f$. Neglecting leakage during the nanosecond sharing transient, charge conservation requires $(C_s + C_{\\text{BL}})V_f = C_s V_s + C_{\\text{BL}}(V_{DD}/2)$.",
+     "Solving for $V_f$ and subtracting $V_{DD}/2$ gives $\\Delta V_{\\text{BL}} = V_f - \\frac{V_{DD}}{2} = \\frac{C_s V_s + C_{\\text{BL}}(V_{DD}/2) - (C_s + C_{\\text{BL}})(V_{DD}/2)}{C_s + C_{\\text{BL}}}$.",
+     "Simplifying the numerator yields $\\Delta V_{\\text{BL}} = \\frac{C_s}{C_s + C_{\\text{BL}}}\\left(V_s - \\frac{V_{DD}}{2}\\right)$, which equals $\\pm\\frac{V_{DD}}{2}\\frac{C_s}{C_s + C_{\\text{BL}}}$ for full-swing $V_s \\in \\{0, V_{DD}\\}$.",
+     "For retention, integrating $I_{\\text{leak}} = -C_s\\,dV_s/dt$ under a constant average leakage current yields $t_{\\text{ret}} \\approx C_s \\Delta V_{\\text{max}}/I_{\\text{leak}}$."
+    ],
+    "example": "Consider a DDR4 DRAM cell with $V_{DD} = 1.2\\text{ V}$, $C_s = 25\\text{ fF}$, and $C_{\\text{BL}} = 125\\text{ fF}$. (1) The charge-sharing read signal is $\\Delta V_{\\text{BL}} = \\pm\\frac{1.2}{2}\\times\\frac{25}{25+125} = \\pm 0.6 \\times \\frac{1}{6} = \\pm 0.10\\text{ V} = \\pm 100\\text{ mV}$, comfortably above sense-amplifier offset. (2) To maintain $t_{\\text{ret}} \\ge 64\\text{ ms}$ at 85 °C with $\\Delta V_{\\text{max}} = 0.20\\text{ V}$, the maximum allowable leakage is $I_{\\text{leak,max}} = \\frac{25\\times 10^{-15}\\text{ F}\\times 0.20\\text{ V}}{64\\times 10^{-3}\\text{ s}} = 7.81\\times 10^{-14}\\text{ A} \\approx 78\\text{ fA}$—less than half a million electrons leaking per second.",
+    "numbers": "Storage capacitance $C_s \\approx 10\\text{--}30\\text{ fF}$; bitline capacitance $C_{\\text{BL}} \\approx 50\\text{--}200\\text{ fF}$; read swing $\\Delta V_{\\text{BL}} \\approx 50\\text{--}150\\text{ mV}$; refresh period 64 ms (32 ms at >85 °C); random access 10–15 ns; cell footprint $6F^2$.",
+    "history": "Robert Dennard at IBM invented the 1T1C DRAM cell in 1966 and received US Patent 3,387,286 in 1968. Although Intel's first commercial 1 kb DRAM (1103, 1970) used a 3T cell, Dennard's 1T1C topology quickly took over and fueled half a century of exponential main-memory scaling.",
+    "applications": "Serves as main system memory (DDR4/DDR5, LPDDR5) in servers, PCs, and smartphones, as well as stacked High Bandwidth Memory (HBM) and GDDR for GPUs and AI accelerators.",
+    "misconceptions": [
+     "Misconception: 'Reading a DRAM cell leaves its stored charge untouched.' Correction: Charge sharing dumps the capacitor's charge onto the bitline (destructive read), so the sense amplifier must restore full voltage back into $C_s$ on every read.",
+     "Misconception: 'DRAM capacitors shrink in capacitance as process nodes scale.' Correction: $C_s$ must remain around 10–30 fF to preserve $\\Delta V_{\\text{BL}}$ and soft-error immunity, forcing manufacturers to build >50:1 aspect-ratio cylindrical capacitors with high-$k$ dielectrics (e.g., $\\text{ZrO}_2/\\text{Al}_2\\text{O}_3/\\text{ZrO}_2$).",
+     "Misconception: 'DRAM refresh interval is fixed regardless of temperature.' Correction: Because junction generation and subthreshold leakage surge exponentially with temperature, refresh rates must double above 85 °C (e.g., 64 ms to 32 ms)."
+    ],
+    "quiz": [
+     {
+      "q": "In a half-$V_{DD}$ precharged 1T1C DRAM with $C_s = 20\\text{ fF}$, $C_{\\text{BL}} = 180\\text{ fF}$, and full-rail $V_{DD} = 1.0\\text{ V}$, what is $\\Delta V_{\\text{BL}}$ when reading a '1'?",
+      "options": [
+       "+50 mV",
+       "+100 mV",
+       "+500 mV",
+       "+5 mV"
+      ],
+      "answer": 0,
+      "explain": "Using $\\Delta V_{\\text{BL}} = +(V_{DD}/2)\\frac{C_s}{C_s+C_{\\text{BL}}} = 0.5\\text{ V}\\times(20/200) = +50\\text{ mV}$."
+     },
+     {
+      "q": "Why is the DRAM wordline boosted to $V_{PP} > V_{DD} + V_{th}$ during write operations?",
+      "options": [
+       "To deliberately break down the capacitor dielectric",
+       "To eliminate the NMOS threshold-voltage drop so a full $V_{DD}$ can be written into $C_s$",
+       "To reduce off-state subthreshold leakage",
+       "To make DRAM readout non-destructive"
+      ],
+      "answer": 1,
+      "explain": "An NMOS pass transistor can only pass up to $V_G - V_{th}$; boosting WL above $V_{DD} + V_{th}$ lets $C_s$ charge all the way to $V_{DD}$, maximizing read margin and retention."
+     },
+     {
+      "q": "Why must DRAM refresh more frequently above 85 °C?",
+      "options": [
+       "Bitline metal resistance drops and prevents charge sharing",
+       "Intrinsic carrier concentration $n_i$ rises exponentially with $T$, accelerating SRH junction and subthreshold leakage",
+       "High-$k$ dielectric permittivity drops to zero above 85 °C",
+       "Sense amplifiers stop restoring charge at high temperature"
+      ],
+      "answer": 1,
+      "explain": "Since $n_i \\propto T^{3/2}\\exp(-E_g/2k_BT)$, elevated temperature causes a steep jump in leakage current $I_{\\text{leak}}$, directly reducing retention time $t_{\\text{ret}} \\approx C_s \\Delta V_{\\text{max}}/I_{\\text{leak}}$."
+     }
+    ]
+   }
+  },
+  "flash": {
+   "zh": {
+    "summary": "闪存通过在 MOSFET 栅介质中嵌入浮栅或电荷俘获层来非易失地囚禁电子，借助阈值电压漂移编码数据，并用量子隧穿实现电学擦写。",
+    "analogy": "可以把浮栅闪存想象成一个被高墙（二氧化硅势垒）完全包围的“电荷孤岛”：平时电子翻不过 3.1 eV 的高墙，断电也能安稳待上十年；写数据时在控制栅上施加高压，相当于把高墙“拉斜拉薄”，让电子通过量子隧穿直接钻进孤岛。这个类比的局限在于，经典高墙无法体现量子隧穿概率对电场强度的极端非线性敏感（电场增大数倍，隧穿电流激增数十个数量级），而且反复高压擦写会在“墙体”内制造缺陷，最终产生漏电通道。",
+    "principle": [
+     "浮栅（Floating Gate, FG）闪存单元本质上是一个双层栅 MOSFET：在控制栅（CG）与硅沟道之间插入一层被绝缘介质完全包裹的多晶硅浮栅。浮栅下方是约 7–10 nm 的隧穿氧化层（Tunnel Oxide, $\\text{SiO}_2$），上方是层间介质（IPD，常为 ONO 叠层）。当负电荷 $Q_{\\text{FG}} < 0$ 被注入浮栅后，它会屏蔽控制栅电场，使沟道反型需要更高的控制栅电压，从而将单元阈值电压正向移动 $\\Delta V_{th} = -Q_{\\text{FG}}/C_{\\text{IPD}}$。读取时在控制栅施加介于擦除态（低 $V_{th}$，记为 '1'）与编程态（高 $V_{th}$，记为 '0'）之间的读电压 $V_{\\text{read}}$，通过沟道是否导通即可非破坏性地读出数据。",
+     "闪存最核心的物理奇迹在于：如何既能在微秒到毫秒内写入，又能断电保持数据 10 年？答案是福勒-诺德海姆（Fowler-Nordheim, FN）量子隧穿的极端非线性。当强电场（约 10–15 MV/cm）施加在隧穿氧化层上时，原本宽厚的矩形势垒被倾斜为窄三角形势垒，电子直接隧穿进入氧化层导带，电流密度按 $J_{\\text{FN}} \\propto E_{\\text{ox}}^2 \\exp(-B_{\\text{FN}}/E_{\\text{ox}})$ 急剧飙升；撤去高压后，氧化层内仅剩微弱自建电场（<2 MV/cm），隧穿速率骤降逾 30 个数量级，实现长期非易失保持。NAND 闪存的编程与块擦除均采用 FN 隧穿（低电流、高并行度），而 NOR 闪存编程常采用沟道热电子注入（CHE），利用漏端高横向电场加热电子越过势垒，支持快速随机写但编程电流大。",
+     "随着工艺进入 20 nm 以下并迈向三维结构，电荷俘获（Charge Trap, CT，如 SONOS/TANOS）逐步取代浮栅成为主流。电荷俘获层使用绝缘体氮化硅（$\\text{Si}_3\\text{N}_4$）中的离散深能级陷阱来固定电子。相比导电多晶硅浮栅，即使隧穿氧化层中出现单点缺陷，也只会漏走缺陷附近极少数陷阱中的电子，不会像浮栅那样“一洞漏全池”，因此抗应力诱导漏电流（SILC）能力更强、隧穿层可更薄，且天然契合 3D NAND 的环形栅结构。",
+     "在交互动画中拖动控制栅偏压 $V_{CG}$、隧穿氧化层厚度 $t_{\\text{tun}}$ 与耦合比 $\\alpha_G$ 滑块时，观察能带图与 $I_D\\text{--}V_{CG}$ 转移曲线的变化：加大正向 $V_{CG}$ 或提高 $\\alpha_G$ 时，氧化层势垒剧烈倾斜变窄，电子隧穿进入浮栅，$I_D\\text{--}V_{CG}$ 曲线整体向右平移（$V_{th}$ 升高）；施加反向高压（或衬底正高压）时势垒反向倾斜，电子隧穿回衬底，曲线左移复原；若将 $t_{\\text{tun}}$ 调得过薄（<5 nm），即使无外加电压也会出现直接隧穿漏电，数据保持迅速恶化。"
+    ],
+    "equations": [
+     {
+      "name": "浮栅阈值电压漂移",
+      "tex": "\\Delta V_{th} = -\\frac{Q_{\\text{FG}}}{C_{\\text{IPD}}}",
+      "meaning": "浮栅上存储电荷 $Q_{\\text{FG}}$ 引起的控制栅阈值电压变化。注入电子时 $Q_{\\text{FG}} < 0$，故 $\\Delta V_{th} > 0$（阈值右移）。成立条件：一维/集总电容模型，忽略界面陷阱充放电与浮栅内压降。",
+      "vars": [
+       [
+        "\\Delta V_{th}",
+        "从控制栅观测的阈值电压漂移量",
+        "\\text{V}"
+       ],
+       [
+        "Q_{\\text{FG}}",
+        "浮栅内净存储电荷（注入电子为负）",
+        "\\text{C}"
+       ],
+       [
+        "C_{\\text{IPD}}",
+        "控制栅与浮栅之间的层间介质电容",
+        "\\text{F}"
+       ]
+      ]
+     },
+     {
+      "name": "栅极耦合比与浮栅电势",
+      "tex": "\\alpha_G = \\frac{C_{\\text{IPD}}}{C_T}, \\quad V_{\\text{FG}} = \\alpha_G V_{CG} + \\frac{Q_{\\text{FG}}}{C_T}",
+      "meaning": "描述控制栅电压 $V_{CG}$ 耦合到浮栅的比例（假设源、漏、衬底接地，$C_T = C_{\\text{IPD}} + C_{\\text{tun}} + C_S + C_D$）。高 $\\alpha_G$（典型 0.5–0.7）可降低所需编程高压。",
+      "vars": [
+       [
+        "\\alpha_G",
+        "控制栅耦合比（GCR）",
+        "无量纲"
+       ],
+       [
+        "C_T",
+        "浮栅对周围所有电极的总电容",
+        "\\text{F}"
+       ],
+       [
+        "V_{\\text{FG}}",
+        "浮栅电势",
+        "\\text{V}"
+       ],
+       [
+        "V_{CG}",
+        "控制栅施加电压",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Fowler-Nordheim 隧穿电流密度",
+      "tex": "J_{\\text{FN}} = A_{\\text{FN}} E_{\\text{ox}}^2 \\exp\\!\\left(-\\frac{B_{\\text{FN}}}{E_{\\text{ox}}}\\right), \\quad B_{\\text{FN}} = \\frac{4\\sqrt{2m_{\\text{ox}}^*}\\,\\Phi_B^{3/2}}{3 q \\hbar}",
+      "meaning": "WKB 近似下的三角形势垒量子隧穿电流公式，适用于高电场下电子隧穿入氧化层导带（$q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$）。对 $\\text{Si}/\\text{SiO}_2$ 界面（$\\Phi_B \\approx 3.1\\text{ eV}$，$m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$），$B_{\\text{FN}} \\approx 240\\text{ MV/cm}$。",
+      "vars": [
+       [
+        "J_{\\text{FN}}",
+        "FN 隧穿电流密度",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "E_{\\text{ox}}",
+        "隧穿氧化层中的电场强度",
+        "\\text{V/cm}"
+       ],
+       [
+        "\\Phi_B",
+        "Si/SiO2 导带势垒高度（约 3.1 eV）",
+        "\\text{eV}"
+       ],
+       [
+        "m_{\\text{ox}}^*",
+        "电子在氧化层中的有效隧穿质量",
+        "\\text{kg}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "以浮栅为孤立导体节点列写电荷守恒（设源、漏、衬底接地，$V_S=V_D=V_B=0$）：$Q_{\\text{FG}} = C_{\\text{IPD}}(V_{\\text{FG}} - V_{CG}) + (C_{\\text{tun}} + C_S + C_D)V_{\\text{FG}}$。",
+     "令总电容 $C_T = C_{\\text{IPD}} + C_{\\text{tun}} + C_S + C_D$，整理得 $Q_{\\text{FG}} = C_T V_{\\text{FG}} - C_{\\text{IPD}} V_{CG}$。",
+     "解出浮栅电势 $V_{\\text{FG}} = \\frac{C_{\\text{IPD}}}{C_T} V_{CG} + \\frac{Q_{\\text{FG}}}{C_T} = \\alpha_G V_{CG} + \\frac{Q_{\\text{FG}}}{C_T}$。",
+     "当底部沟道恰好开启时，浮栅电势必须达到本征 MOSFET 阈值 $V_{\\text{FG}} = V_{th0}$，此时对应的控制栅电压即为器件阈值电压 $V_{th}$：$V_{th0} = \\alpha_G V_{th} + \\frac{Q_{\\text{FG}}}{C_T}$。",
+     "解出 $V_{th} = \\frac{V_{th0}}{\\alpha_G} - \\frac{Q_{\\text{FG}}}{\\alpha_G C_T} = \\frac{V_{th0}}{\\alpha_G} - \\frac{Q_{\\text{FG}}}{C_{\\text{IPD}}}$。",
+     "与浮栅电中性态（$Q_{\\text{FG}} = 0$）相减，立即得到阈值电压漂移 $\\Delta V_{th} = -\\frac{Q_{\\text{FG}}}{C_{\\text{IPD}}}$。"
+    ],
+    "example": "某浮栅闪存单元的层间电容 $C_{\\text{IPD}} = 0.20\\text{ fF}$，隧穿电容 $C_{\\text{tun}} = 0.12\\text{ fF}$（忽略 $C_S, C_D$），隧穿氧化层厚度 $t_{\\text{tun}} = 8.0\\text{ nm}$。（1）耦合比 $\\alpha_G = \\frac{0.20}{0.20 + 0.12} = 0.625$。编程初始（$Q_{\\text{FG}}=0$）施加 $V_{CG} = 18\\text{ V}$ 时，浮栅电势 $V_{\\text{FG}} = 0.625 \\times 18 = 11.25\\text{ V}$，氧化层电场 $E_{\\text{ox}} = \\frac{11.25\\text{ V}}{8.0\\times 10^{-7}\\text{ cm}} \\approx 14.1\\text{ MV/cm}$，迅速激发 FN 隧穿注入。（2）若最终注入 $N = 2000$ 个电子，则 $Q_{\\text{FG}} = -2000 \\times 1.602\\times 10^{-19}\\text{ C} = -3.204\\times 10^{-16}\\text{ C}$，引起的阈值漂移 $\\Delta V_{th} = -\\frac{-3.204\\times 10^{-16}}{2.0\\times 10^{-16}} = +1.60\\text{ V}$。",
+    "numbers": "编程/擦除高压 15–20 V；隧穿氧化层厚度 7–10 nm；读延迟约 25–100 $\\mu\\text{s}$（NAND）或 50–100 ns（NOR）；擦写寿命（P/E cycles）$10^3\\text{--}10^5$ 次；数据保持期 1–10 年。",
+    "history": "1967 年，贝尔实验室的姜大元（Dawon Kahng）与施敏（Simon Sze）发明了浮栅非易失存储晶体管，奠定了 EPROM、EEPROM 与闪存的物理基础。1984 年东芝的舛冈富士雄（Fujio Masuoka）发明了可按块高速电擦除的 NOR 闪存，1987 年又提出超高密度的 NAND 闪存，彻底取代了传统软盘与机械硬盘的主流地位。",
+    "applications": "NAND 闪存构成固态硬盘（SSD）、智能手机存储与数据中心海量冷热数据底座；NOR 闪存因支持芯片内随机执行代码（XIP），广泛用于汽车电子、MCU 与 BIOS 固件存储。",
+    "misconceptions": [
+     "误区：“闪存断电后数据可以永久保存且无限次擦写。”纠正：每次高压擦写都会在隧穿氧化层中引入界面态与体缺陷，产生应力诱导漏电流（SILC），因此闪存擦写寿命通常在 $10^3\\text{--}10^5$ 次，且长期断电（尤其高温下）存储电荷会缓慢流失。",
+     "误区：“电荷俘获（CT）闪存的陷阱层和浮栅一样是导电体。”纠正：浮栅是导电多晶硅，单点漏电缺陷会导致整个浮栅电荷泄空；而电荷俘获层（$\\text{Si}_3\\text{N}_4$）是绝缘体，电子局域在离散陷阱中，单点氧化层缺陷仅影响局部电荷，可靠性显著提升。",
+     "误区：“NAND 闪存比 NOR 闪存更快。”纠正：NOR 单元并联在位线上，支持约 50–100 ns 的字节级随机读取；NAND 单元串联成串，虽然面积小得多、顺序写入吞吐极高，但随机读延迟在几十微秒量级。"
+    ],
+    "quiz": [
+     {
+      "q": "当电子通过 FN 隧穿注入 n 沟道浮栅闪存的浮栅后，器件的阈值电压 $V_{th}$ 如何变化？",
+      "options": [
+       "向正方向移动（$V_{th}$ 升高）",
+       "向负方向移动（$V_{th}$ 降低）",
+       "保持不变，仅载流子迁移率升高",
+       "变为 0 V"
+      ],
+      "answer": 0,
+      "explain": "注入电子使 $Q_{\\text{FG}} < 0$，由 $\\Delta V_{th} = -Q_{\\text{FG}}/C_{\\text{IPD}} > 0$ 可知，浮栅负电荷排斥沟道电子，需施加更高的正向 $V_{CG}$ 才能使沟道反型。"
+     },
+     {
+      "q": "为什么闪存的隧穿氧化层通常不能缩薄到 5 nm 以下？",
+      "options": [
+       "氧化层太薄会导致无法发生 FN 隧穿",
+       "氧化层过薄会在零偏压下诱发显著直接隧穿（Direct Tunneling），破坏 10 年数据保持",
+       "氧化层太薄会减小层间电容 $C_{\\text{IPD}}$",
+       "硅片上无法生长 5 nm 以下的 $\\text{SiO}_2$"
+      ],
+      "answer": 1,
+      "explain": "当 $\\text{SiO}_2$ 薄于约 5–6 nm 时，电子即使在极低电场下也能直接穿透整个矩形势垒，导致存储电荷迅速泄漏，丧失非易失保持能力。"
+     },
+     {
+      "q": "与传统多晶硅浮栅相比，氮化硅电荷俘获（Charge Trap）结构的核心可靠性优势是什么？",
+      "options": [
+       "不需要任何电压即可完成编程",
+       "陷阱局域分布于绝缘体中，单个隧穿氧化层缺陷不会放空整颗单元的所有存储电荷",
+       "完全不存在阈值电压漂移",
+       "擦写寿命可达无限次"
+      ],
+      "answer": 1,
+      "explain": "电荷俘获层中的电子被束缚在孤立的局域陷阱内无法横向自由流动，因此单个针孔或 SILC 漏电路径不会像导电浮栅那样将全部电荷泄光。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Flash memory stores non-volatile data by trapping electrons in a floating gate or charge-trap layer inside a MOSFET gate stack, encoding bits as threshold-voltage shifts programmed via quantum tunneling.",
+    "analogy": "Picture a floating-gate Flash cell as an isolated island surrounded by tall $\\text{SiO}_2$ walls (3.1 eV high): at rest, electrons cannot climb out and stay trapped for years even with power off; applying a high voltage tilts and thins the wall so electrons tunnel straight onto the island. The analogy breaks down because classical walls cannot capture the extreme exponential sensitivity of quantum tunneling—increasing the oxide field by a few times boosts current by over 30 orders of magnitude—nor the oxide defect accumulation caused by repeated high-field cycling.",
+    "principle": [
+     "A floating-gate (FG) Flash cell is a dual-gate MOSFET with a polysilicon floating gate completely insulated between the control gate (CG) and silicon channel, separated by an inter-poly dielectric (IPD) above and a 7–10 nm $\\text{SiO}_2$ tunnel oxide below. Storing negative charge $Q_{\\text{FG}} < 0$ on the FG screens the control-gate field and shifts the threshold voltage positively by $\\Delta V_{th} = -Q_{\\text{FG}}/C_{\\text{IPD}}$. Applying a read voltage $V_{\\text{read}}$ between the erased (low-$V_{th}$, '1') and programmed (high-$V_{th}$, '0') states senses channel conduction non-destructively.",
+     "How can Flash program in microseconds yet retain charge for 10 years? The answer is the extreme nonlinearity of Fowler-Nordheim (FN) tunneling. Under a high oxide field (10–15 MV/cm), the rectangular barrier tilts into a narrow triangle and tunneling current surges as $J_{\\text{FN}} \\propto E_{\\text{ox}}^2 \\exp(-B_{\\text{FN}}/E_{\\text{ox}})$. Once the high voltage is removed, the internal field drops below ~2 MV/cm and leakage plummets by more than 30 orders of magnitude. NAND Flash uses low-current FN tunneling for both programming and block erase, whereas NOR Flash typically uses channel hot-electron (CHE) injection for fast random byte writes at higher current.",
+     "Below the 20 nm node and in 3D architectures, Charge-Trap (CT) cells (SONOS/TANOS) largely replaced polysilicon floating gates. Electrons are captured in spatially localized deep traps within an insulating $\\text{Si}_3\\text{N}_4$ film. Unlike a conductive floating gate—where a single oxide pinhole drains every stored electron—localized trapping limits leakage to the immediate defect site, improving resistance to stress-induced leakage current (SILC) and fitting naturally into cylindrical 3D NAND strings.",
+     "As you move the control-gate bias $V_{CG}$, tunnel-oxide thickness $t_{\\text{tun}}$, and coupling ratio $\\alpha_G$ sliders in the interactive animation, watch the energy band diagram and $I_D\\text{--}V_{CG}$ curve: raising positive $V_{CG}$ or $\\alpha_G$ steeply bends the tunnel barrier, injects electrons, and shifts the $I_D\\text{--}V_{CG}$ curve to the right (higher $V_{th}$); reversing the high bias pulls electrons back out to erase. Shrinking $t_{\\text{tun}}$ below ~5 nm triggers direct tunneling even at zero bias, rapidly destroying retention."
+    ],
+    "equations": [
+     {
+      "name": "Floating-Gate Threshold Voltage Shift",
+      "tex": "\\Delta V_{th} = -\\frac{Q_{\\text{FG}}}{C_{\\text{IPD}}}",
+      "meaning": "Control-gate threshold shift caused by stored floating-gate charge $Q_{\\text{FG}}$ (negative for electrons, giving $\\Delta V_{th} > 0$). Uses a lumped capacitive model assuming negligible interface-trap charging and equipotential FG.",
+      "vars": [
+       [
+        "\\Delta V_{th}",
+        "Threshold voltage shift seen from the control gate",
+        "\\text{V}"
+       ],
+       [
+        "Q_{\\text{FG}}",
+        "Net charge stored on the floating gate",
+        "\\text{C}"
+       ],
+       [
+        "C_{\\text{IPD}}",
+        "Control-gate to floating-gate inter-poly capacitance",
+        "\\text{F}"
+       ]
+      ]
+     },
+     {
+      "name": "Gate Coupling Ratio and Floating-Gate Potential",
+      "tex": "\\alpha_G = \\frac{C_{\\text{IPD}}}{C_T}, \\quad V_{\\text{FG}} = \\alpha_G V_{CG} + \\frac{Q_{\\text{FG}}}{C_T}",
+      "meaning": "Fraction of $V_{CG}$ coupled to the floating gate when source, drain, and substrate are grounded ($C_T = C_{\\text{IPD}} + C_{\\text{tun}} + C_S + C_D$). A high $\\alpha_G$ (0.5–0.7) reduces required programming voltage.",
+      "vars": [
+       [
+        "\\alpha_G",
+        "Gate coupling ratio (GCR)",
+        "dimensionless"
+       ],
+       [
+        "C_T",
+        "Total capacitance connected to the floating gate",
+        "\\text{F}"
+       ],
+       [
+        "V_{\\text{FG}}",
+        "Floating-gate potential",
+        "\\text{V}"
+       ],
+       [
+        "V_{CG}",
+        "Applied control-gate voltage",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Fowler-Nordheim Tunneling Current Density",
+      "tex": "J_{\\text{FN}} = A_{\\text{FN}} E_{\\text{ox}}^2 \\exp\\!\\left(-\\frac{B_{\\text{FN}}}{E_{\\text{ox}}}\\right), \\quad B_{\\text{FN}} = \\frac{4\\sqrt{2m_{\\text{ox}}^*}\\,\\Phi_B^{3/2}}{3 q \\hbar}",
+      "meaning": "WKB triangular-barrier tunneling current density valid in the high-field regime ($q E_{\\text{ox}} t_{\\text{tun}} > \\Phi_B$). For $\\text{Si}/\\text{SiO}_2$ ($\\Phi_B \\approx 3.1\\text{ eV}$, $m_{\\text{ox}}^* \\approx 0.42\\text{--}0.50 m_0$), $B_{\\text{FN}} \\approx 240\\text{ MV/cm}$.",
+      "vars": [
+       [
+        "J_{\\text{FN}}",
+        "FN tunneling current density",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "E_{\\text{ox}}",
+        "Electric field in the tunnel oxide",
+        "\\text{V/cm}"
+       ],
+       [
+        "\\Phi_B",
+        "Si/SiO2 conduction-band barrier height ($\\approx 3.1\\text{ eV}$)",
+        "\\text{eV}"
+       ],
+       [
+        "m_{\\text{ox}}^*",
+        "Electron effective tunneling mass in oxide",
+        "\\text{kg}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Write charge conservation on the isolated floating gate with source, drain, and body grounded ($V_S=V_D=V_B=0$): $Q_{\\text{FG}} = C_{\\text{IPD}}(V_{\\text{FG}} - V_{CG}) + (C_{\\text{tun}} + C_S + C_D)V_{\\text{FG}}$.",
+     "Define total capacitance $C_T = C_{\\text{IPD}} + C_{\\text{tun}} + C_S + C_D$, yielding $Q_{\\text{FG}} = C_T V_{\\text{FG}} - C_{\\text{IPD}} V_{CG}$.",
+     "Solve for floating-gate potential: $V_{\\text{FG}} = \\frac{C_{\\text{IPD}}}{C_T} V_{CG} + \\frac{Q_{\\text{FG}}}{C_T} = \\alpha_G V_{CG} + \\frac{Q_{\\text{FG}}}{C_T}$.",
+     "Channel inversion begins when $V_{\\text{FG}}$ reaches the intrinsic MOSFET threshold $V_{th0}$, defining $V_{CG} = V_{th}$: $V_{th0} = \\alpha_G V_{th} + \\frac{Q_{\\text{FG}}}{C_T}$.",
+     "Solving for $V_{th}$ gives $V_{th} = \\frac{V_{th0}}{\\alpha_G} - \\frac{Q_{\\text{FG}}}{\\alpha_G C_T} = \\frac{V_{th0}}{\\alpha_G} - \\frac{Q_{\\text{FG}}}{C_{\\text{IPD}}}$.",
+     "Subtracting the neutral-gate threshold ($Q_{\\text{FG}} = 0$) yields $\\Delta V_{th} = -\\frac{Q_{\\text{FG}}}{C_{\\text{IPD}}}$."
+    ],
+    "example": "Take an FG Flash cell with $C_{\\text{IPD}} = 0.20\\text{ fF}$, $C_{\\text{tun}} = 0.12\\text{ fF}$ (neglecting $C_S, C_D$), and $t_{\\text{tun}} = 8.0\\text{ nm}$. (1) The coupling ratio is $\\alpha_G = 0.20/(0.20 + 0.12) = 0.625$. Applying $V_{CG} = 18\\text{ V}$ to a neutral cell gives $V_{\\text{FG}} = 0.625 \\times 18 = 11.25\\text{ V}$ and an oxide field $E_{\\text{ox}} = 11.25\\text{ V} / (8.0\\times 10^{-7}\\text{ cm}) \\approx 14.1\\text{ MV/cm}$, driving rapid FN injection. (2) Injecting $N = 2000$ electrons deposits $Q_{\\text{FG}} = -2000 \\times 1.602\\times 10^{-19}\\text{ C} = -3.204\\times 10^{-16}\\text{ C}$, shifting threshold voltage by $\\Delta V_{th} = -(-3.204\\times 10^{-16})/(2.0\\times 10^{-16}) = +1.60\\text{ V}$.",
+    "numbers": "Program/erase voltage 15–20 V; tunnel oxide 7–10 nm; read latency 25–100 $\\mu\\text{s}$ (NAND) or 50–100 ns (NOR); endurance $10^3\\text{--}10^5$ P/E cycles; retention 1–10 years.",
+    "history": "Dawon Kahng and Simon Sze invented the floating-gate non-volatile memory transistor at Bell Labs in 1967, paving the way for EPROM and EEPROM. In 1984 Fujio Masuoka at Toshiba invented block-erasable NOR Flash, followed by high-density NAND Flash in 1987, transforming consumer and enterprise data storage.",
+    "applications": "NAND Flash powers SSDs, smartphones, and cloud storage arrays; NOR Flash supports execute-in-place (XIP) random reads for BIOS, automotive controllers, and embedded MCU firmware.",
+    "misconceptions": [
+     "Misconception: 'Flash memory retains data forever with unlimited write endurance.' Correction: High-field P/E cycling generates oxide traps that drive stress-induced leakage current (SILC), limiting endurance to $10^3\\text{--}10^5$ cycles and gradually degrading retention—especially at high temperatures.",
+     "Misconception: 'A charge-trap layer behaves like a conductive floating gate.' Correction: Silicon nitride is an insulator with localized traps, so a single tunnel-oxide defect drains only nearby charge rather than discharging the entire cell.",
+     "Misconception: 'NAND Flash has lower random read latency than NOR Flash.' Correction: NOR cells sit in parallel on bitlines for 50–100 ns random reads, whereas series-connected NAND strings trade slower (~25–100 $\\mu\\text{s}$) random reads for vastly higher density and sequential throughput."
+    ],
+    "quiz": [
+     {
+      "q": "When electrons are injected into the floating gate of an n-channel Flash cell, how does its threshold voltage $V_{th}$ change?",
+      "options": [
+       "It shifts positively (higher $V_{th}$)",
+       "It shifts negatively (lower $V_{th}$)",
+       "It stays unchanged while mobility increases",
+       "It drops to 0 V"
+      ],
+      "answer": 0,
+      "explain": "Trapped electrons make $Q_{\\text{FG}} < 0$, so $\\Delta V_{th} = -Q_{\\text{FG}}/C_{\\text{IPD}} > 0$: a higher positive control-gate voltage is needed to invert the channel."
+     },
+     {
+      "q": "Why can the $\\text{SiO}_2$ tunnel oxide in Flash memory not be scaled below roughly 5 nm?",
+      "options": [
+       "FN tunneling stops working below 5 nm",
+       "Direct tunneling leaks stored charge even at zero bias, ruining multi-year retention",
+       "It reduces the inter-poly capacitance $C_{\\text{IPD}}$",
+       "Oxides thinner than 5 nm cannot be grown on silicon"
+      ],
+      "answer": 1,
+      "explain": "Below ~5–6 nm, electrons can directly tunnel through the full rectangular barrier without high fields, causing rapid retention loss."
+     },
+     {
+      "q": "What is the primary reliability advantage of a $\\text{Si}_3\\text{N}_4$ charge-trap cell over a polysilicon floating-gate cell?",
+      "options": [
+       "It programs with zero voltage",
+       "Charge is stored in discrete traps inside an insulator, so a single oxide defect cannot drain the entire cell",
+       "It eliminates threshold-voltage shifts",
+       "It achieves infinite P/E cycle endurance"
+      ],
+      "answer": 1,
+      "explain": "Because trapped electrons cannot move laterally through insulating silicon nitride, a localized SILC leakage path only affects a small fraction of stored charge."
+     }
+    ]
+   }
+  },
+  "nand_3d": {
+   "zh": {
+    "summary": "3D NAND 将串联闪存单元沿垂直方向堆叠数百层，并借助环绕栅电荷俘获结构与多阶阈值编码，突破了平面微缩的少电子与串扰极限。",
+    "analogy": "如果平面 2D NAND 是在寸土寸金的市中心把平房越盖越窄，窄到连一张床都塞不下（15 nm 节点每个浮栅只剩几十个电子），那么 3D NAND 就是直接改建 200 层摩天大楼：每一层的“房间”反而比微缩后的平房更宽敞，每平米土地的居住容量却暴增数十倍。类比的局限在于，3D NAND 并不是把一层层芯片简单粘起来，而是先沉积数百层交替薄膜，再一次性用深宽比超过 60:1 的深孔刻蚀垂直打穿整栋“大楼”形成共享竖直沟道。",
+    "principle": [
+     "当平面 2D NAND 微缩至 15 nm 附近时撞上了三重物理墙：其一，浮栅极小化导致单个单元仅存数十个电子，几颗电子的涨落与随机电报噪声（RTN）就会毁掉多阶阈值窗口；其二，相邻浮栅间距缩至十余纳米，寄生电容耦合引发严重的单元间干扰（FG-FG interference）；其三，隧穿氧化层因直接隧穿限制无法缩薄至 7 nm 以下。3D NAND 将原本平铺的 NAND 串“竖起来”，在芯片表面交替沉积数百层氧化硅与金属钨字线（先沉氮化硅牺牲层再置换为钨），随后刻蚀超高深宽比垂直沟道孔，在孔壁依次淀积阻挡层/氮化硅电荷俘获层/隧穿层（ONO）与中空多晶硅“通心粉”（Macaroni）沟道，构成全环绕栅（GAA）立体存储阵列。",
+     "从平面转向垂直圆柱形 GAA 电荷俘获单元带来了两大意想不到的器件物理红利。首先，横向节距放宽至约 150–200 nm，单元有效面积扩大，存储电子数重回千颗量级，且电荷俘获结构消除了浮栅间的导电电容串扰。其次，圆柱几何产生了径向电场增强效应（Curvature Effect）：高斯定律要求同轴介质中 $\\varepsilon(r)\\,r\\,E(r)$ 为常数，内侧隧穿氧化层半径 $r_{\\text{tun}}$ 小于外侧阻挡层半径 $r_{\\text{block}}$，叠加外侧高-$k$ 阻挡层（如 $\\text{Al}_2\\text{O}_3$），使隧穿层电场可达阻挡层的 2–3 倍，从而在不引发栅极反向注入的前提下显著加速擦写。中空极薄（5–10 nm）多晶硅沟道则通过全耗尽有效抑制晶界陷阱波动。",
+     "为了进一步拉高比特密度，现代 3D NAND 普遍采用多阶存储（MLC 2 bit、TLC 3 bit、QLC 4 bit 甚至 PLC 5 bit），通过步进脉冲编程（ISPP）把单个单元的阈值电压精细划分出 $2^b$ 个窄分布态。随着 $b$ 从 1（SLC）增至 4（QLC），相同总阈值窗口（约 5–6 V）被切成 15 个间隔，相邻态间距压缩至不足 0.4 V，任何保持电荷漂移、读干扰（Read Disturb）或温度漂移都可能导致跨态误判，因此必须搭配强大的 LDPC 纠错编码与外围电路下置（CuA）/晶圆混合键合（如 Xtacking）技术提升阵列面积效率 $\\eta$。",
+     "在交互动画中调节堆叠层数 $N_L$、每单元比特数 $b$（SLC/MLC/TLC/QLC）以及阈值分布展宽 $\\sigma_V$ 滑块时，可以同时看到宏观与微观权衡：增加 $N_L$ 让比特密度呈线性攀升而无需微缩光刻节距；把 $b$ 从 SLC 切到 QLC 时，横轴上的 $V_{th}$ 分布峰从 2 个猛增至 16 个，峰间读裕度肉眼可见地收窄，一旦增大 $\\sigma_V$（模拟多次擦写或高温保持退化），相邻分布尾部立即重叠，误码率（RBER）急剧上升。"
+    ],
+    "equations": [
+     {
+      "name": "3D NAND 面积比特密度",
+      "tex": "D_{\\text{bit}} = \\frac{b \\cdot N_L \\cdot \\eta}{A_{\\text{cell}}}",
+      "meaning": "表示单位芯片面积上的存储容量（$\\text{Gb/mm}^2$）。只要垂直堆叠层数 $N_L$（通过双栈/三栈工艺）与每单元比特数 $b$ 持续提升，即便水平单元投影面积 $A_{\text{cell}}$ 保持宽松，总密度仍可倍增。",
+      "vars": [
+       [
+        "D_{\\text{bit}}",
+        "单位面积比特密度",
+        "\\text{bits/mm}^2"
+       ],
+       [
+        "b",
+        "每单元存储比特数（SLC=1, TLC=3, QLC=4）",
+        "\\text{bits/cell}"
+       ],
+       [
+        "N_L",
+        "有效堆叠字线层数",
+        "无量纲"
+       ],
+       [
+        "\\eta",
+        "存储阵列面积效率（CuA/键合架构约 0.70–0.85）",
+        "无量纲"
+       ],
+       [
+        "A_{\\text{cell}}",
+        "单个垂直沟道孔占据的水平晶胞面积",
+        "\\text{mm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "多阶存储平均阈值间距",
+      "tex": "\\Delta V_{\\text{step}} = \\frac{W_V}{2^b - 1}",
+      "meaning": "将总可用阈值电压窗口 $W_V$ 均匀分配给 $2^b$ 个状态时的相邻态中心间距（未计分布自身宽度）。读裕度 $V_{\\text{margin}} = \\Delta V_{\\text{step}} - W_{\\text{dist}}$ 随 $b$ 呈指数收窄。",
+      "vars": [
+       [
+        "\\Delta V_{\\text{step}}",
+        "相邻阈值分布中心的平均间距",
+        "\\text{V}"
+       ],
+       [
+        "W_V",
+        "总可用阈值电压窗口（典型 5–6 V）",
+        "\\text{V}"
+       ],
+       [
+        "b",
+        "每单元比特数",
+        "\\text{bits/cell}"
+       ]
+      ]
+     },
+     {
+      "name": "圆柱 GAA 栅叠层电场比",
+      "tex": "\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}}\\,r_{\\text{block}}}{\\varepsilon_{\\text{tun}}\\,r_{\\text{tun}}}",
+      "meaning": "由圆柱对称高斯定律给出（忽略俘获层内净体电荷分布的修正）。因 $r_{\\text{block}} > r_{\\text{tun}}$ 且常采用高-$k$ 阻挡层 $\\varepsilon_{\\text{block}} > \\varepsilon_{\\text{tun}}$，内侧隧穿层电场显著强于外侧阻挡层，有利于抑制擦除时的栅极电子回注。",
+      "vars": [
+       [
+        "E_{\\text{tun}}, E_{\\text{block}}",
+        "隧穿氧化层与阻挡层处的径向电场",
+        "\\text{V/cm}"
+       ],
+       [
+        "r_{\\text{tun}}, r_{\\text{block}}",
+        "隧穿层与阻挡层距沟道孔中心的半径",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_{\\text{tun}}, \\varepsilon_{\\text{block}}",
+        "隧穿层与阻挡层的相对介电常数",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑单个垂直沟道孔占据的水平投影面积 $A_{\\text{cell}}$：沿竖直方向堆叠 $N_L$ 层有效字线，即形成 $N_L$ 个串联单元，每单元存 $b$ 比特，单孔总容量为 $b \\cdot N_L$ 比特。",
+     "扣除台阶引线区、源线狭缝与外围逻辑占用的面积，芯片有效阵列面积占比为 $\\eta$，故芯片整体面积比特密度为 $D_{\\text{bit}} = \\frac{b \\cdot N_L \\cdot \\eta}{A_{\\text{cell}}}$。",
+     "对于多阶编码，单单元需区分 $M = 2^b$ 个阈值电压态，这 $M$ 个态之间共有 $M - 1 = 2^b - 1$ 个间隔，因此总窗口 $W_V$ 下的平均态间距为 $\\Delta V_{\\text{step}} = \\frac{W_V}{2^b - 1}$。",
+     "再分析圆柱 GAA 单元的径向静电学：取长度为 $L_g$、半径为 $r$ 的同轴高斯柱面，在无自由电荷区域，径向电位移通量守恒：$\\Phi_D = 2\\pi r L_g \\cdot \\varepsilon_0 \\varepsilon(r) E(r) = \\text{常数}$。",
+     "在隧穿层半径 $r_{\\text{tun}}$ 与阻挡层半径 $r_{\\text{block}}$ 处分别应用该守恒式：$\\varepsilon_{\\text{tun}} r_{\\text{tun}} E_{\\text{tun}} = \\varepsilon_{\\text{block}} r_{\\text{block}} E_{\\text{block}}$。",
+     "移项即得径向电场增强比 $\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}} r_{\\text{block}}}{\\varepsilon_{\\text{tun}} r_{\\text{tun}}}$。"
+    ],
+    "example": "某 232 层 TLC（$b = 3$）3D NAND 芯片的单孔有效水平晶胞面积 $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$，采用外围下置/混合键合使阵列效率达 $\\eta = 0.75$。（1）面积比特密度：$D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$，一片约 $59\\text{ mm}^2$ 的裸片即可实现 $1\\text{ Tb}$（128 GB）容量。（2）若总阈值窗口 $W_V = 6.0\\text{ V}$，TLC 有 $2^3 = 8$ 态（7 个间隔），平均间距 $\\Delta V_{\\text{step}} = 6.0 / 7 \\approx 0.857\\text{ V}$；若改为 QLC（$b=4$，15 个间隔），间距骤降至 $6.0 / 15 = 0.40\\text{ V}$。（3）在 $r_{\\text{tun}} = 45\\text{ nm}$、$r_{\\text{block}} = 58\\text{ nm}$ 且 $\\varepsilon_{\\text{tun}} = 3.9$（$\\text{SiO}_2$）、$\\varepsilon_{\\text{block}} = 9.0$（$\\text{Al}_2\\text{O}_3$）时，电场比 $E_{\\text{tun}}/E_{\\text{block}} = (9.0 \\times 58)/(3.9 \\times 45) \\approx 2.97$，隧穿侧电场接近阻挡侧的 3 倍。",
+    "numbers": "商用量产层数 128–300+ 层；面积比特密度 10–25+ $\\text{Gb/mm}^2$；沟道孔深宽比 60:1–100:1；单颗 1 Tb（128 GB）裸片面积约 50–70 $\\text{mm}^2$；TLC 寿命约 1000–3000 P/E，QLC 约 300–1000 P/E。",
+    "history": "2007 年东芝的田中英明（Hideaki Tanaka）团队首次提出垂直堆叠 BiCS 3D NAND 概念，突破了二维光刻微缩瓶颈；2013 年三星率先量产全球首款 24 层 3D V-NAND。此后各大存储厂商通过多栈串联（String Stacking）与晶圆混合键合，在十余年间将堆叠层数推升逾十倍。",
+    "applications": "几乎垄断了消费级与企业级 NVMe SSD、智能手机 UFS 闪存及超大规模云数据中心全闪存阵列，是支撑 AI 训练数据集与现代数字存储的核心物理载体。",
+    "misconceptions": [
+     "误区：“3D NAND 是把几百张做好的平面 2D 闪存芯片叠在一起粘起来的。”纠正：现代 3D NAND 是在单块硅片上整体沉积数百层交替薄膜，再用超高深宽比刻蚀一次性打穿垂直沟道孔制造的（超过 ~128 层后常分为 2–3 个垂直堆叠段对准衔接，但远非逐层封装粘接）。",
+     "误区：“3D NAND 必须采用最先进的 EUV 极紫外光刻才能达到超高密度。”纠正：3D NAND 的水平沟道孔节距较为宽松（~150–200 nm），主要依赖 ArF 浸没式光刻、精密薄膜沉积与超高深宽比干法刻蚀，而非 EUV 光刻微缩。",
+     "误区：“QLC 容量比 TLC 大 33%，所以性能和寿命也一样好。”纠正：QLC 需在同一 $V_{th}$ 窗口内塞入 16 个而非 8 个状态，阈值间隔缩小一半以上，编程校验步数更多、速度更慢，且对噪声与电荷流失的容忍度明显更低，擦写寿命通常远低于 TLC。"
+    ],
+    "quiz": [
+     {
+      "q": "平面 2D NAND 在 15 nm 节点附近转向 3D NAND 的最根本物理动因是什么？",
+      "options": [
+       "平面硅片在 15 nm 以下不再导电",
+       "浮栅电子数过少导致涨落严重、相邻浮栅电容串扰加剧且隧穿氧化层无法继续减薄",
+       "EUV 光刻机无法在硅片上曝光存储器图案",
+       "2D NAND 不支持非易失存储"
+      ],
+      "answer": 1,
+      "explain": "二维微缩同时撞上了少电子统计涨落、相邻浮栅寄生电容干扰以及隧穿氧化层 ~7 nm 直接隧穿极限，唯有向垂直维度扩展才能放宽单胞尺寸同时倍增密度。"
+     },
+     {
+      "q": "在总阈值窗口 $W_V = 6.0\\text{ V}$ 不变时，将 3D NAND 从 TLC（3 bit/cell）改为 QLC（4 bit/cell），相邻阈值态的平均中心间距会如何变化？",
+      "options": [
+       "从约 0.86 V 缩小到 0.40 V",
+       "从 1.50 V 增大到 2.00 V",
+       "保持 0.75 V 不变",
+       "缩小为原来的 3/4"
+      ],
+      "answer": 0,
+      "explain": "TLC 有 $2^3=8$ 个态（7 个间隔），间距 $6.0/7 \\approx 0.857\\text{ V}$；QLC 有 $2^4=16$ 个态（15 个间隔），间距 $6.0/15 = 0.40\\text{ V}$，读裕度被急剧压缩。"
+     },
+     {
+      "q": "3D NAND 圆柱形全环绕栅（GAA）单元的“曲率效应”带来什么有利影响？",
+      "options": [
+       "让阻挡层电场高于隧穿层，加速电荷向控制栅泄漏",
+       "使内侧隧穿层电场高于外侧阻挡层，增强擦写效率同时抑制栅极电子回注",
+       "消除了多晶硅沟道中的所有电阻",
+       "使单单元只需 1 V 即可完成擦除"
+      ],
+      "answer": 1,
+      "explain": "由圆柱高斯定律 $E_{\\text{tun}}/E_{\\text{block}} = (\\varepsilon_{\\text{block}} r_{\\text{block}})/(\\varepsilon_{\\text{tun}} r_{\\text{tun}}) > 1$，内侧隧穿氧化层获得更强电场，外侧阻挡层电场更弱，显著抑制擦除时的电子回注。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "3D NAND stacks hundreds of series Flash cells vertically around high-aspect-ratio cylindrical channels using gate-all-around charge trapping and multi-level threshold coding to bypass planar scaling limits.",
+    "analogy": "If planar 2D NAND scaling is like squeezing single-story houses narrower and narrower until a bed barely fits (leaving only dozens of electrons per cell at 15 nm), 3D NAND builds a 200-story skyscraper: each apartment actually gets roomier than the cramped bungalow while total housing density per square meter jumps tenfold. The analogy breaks down because 3D NAND does not stack finished chips layer by layer; instead, hundreds of alternating films are deposited first and pierced in one ultra-high-aspect-ratio (>60:1) vertical etch to form a shared cylindrical channel.",
+    "principle": [
+     "Planar 2D NAND hit a triple physical wall around 15 nm: tiny floating gates held only tens of electrons (making few-electron fluctuations and random telegraph noise severe), closely spaced floating gates suffered strong parasitic cell-to-cell capacitive interference, and the tunnel oxide could not shrink below ~7 nm due to direct tunneling. 3D NAND rotates the NAND string vertically—depositing hundreds of alternating oxide and sacrificial nitride layers (later replaced with tungsten wordlines), etching vertical channel holes, and lining each hole with a Gate-All-Around (GAA) blocking-oxide / $\\text{Si}_3\\text{N}_4$ charge-trap / tunnel-oxide (ONO) stack plus a thin hollow polysilicon ('macaroni') channel.",
+     "Switching to vertical cylindrical GAA charge-trap cells delivers two huge physical advantages. First, relaxing lateral pitch to ~150–200 nm restores larger cell area with thousands of electrons per cell, while localized charge trapping eliminates floating-gate capacitive crosstalk. Second, cylindrical electrostatics create a favorable curvature effect: Gauss's law requires $\\varepsilon(r)\\,r\\,E(r) = \\text{const}$, so the smaller inner tunnel radius $r_{\\text{tun}}$ paired with a higher-$k$ outer blocking dielectric (such as $\\text{Al}_2\\text{O}_3$) boosts $E_{\\text{tun}}/E_{\\text{block}}$ to ~2–3×, enhancing FN tunneling while suppressing unwanted electron back-injection from the metal gate. Meanwhile, the ultra-thin (~5–10 nm) hollow poly-Si channel operates fully depleted, suppressing grain-boundary trap variability.",
+     "To push density even further, modern 3D NAND stores multiple bits per cell—MLC (2), TLC (3), QLC (4), or even PLC (5)—by placing $2^b$ narrow threshold distributions inside a ~5–6 V window using incremental step-pulse programming (ISPP). Going from SLC ($b=1$) to QLC ($b=4$) packs 15 intervals into the same window (<0.4 V pitch), leaving razor-thin margins against retention drift and read disturb; strong LDPC error correction and high array efficiency $\\eta$ (via CMOS-under-Array or wafer-to-wafer hybrid bonding) are essential.",
+     "In the interactive animation, try varying layer count $N_L$, bits per cell $b$ (SLC/MLC/TLC/QLC), and $V_{th}$ spread $\\sigma_V$: increasing $N_L$ boosts areal density linearly without tighter lithography, whereas stepping $b$ up to QLC packs 16 peaks across the $V_{th}$ axis and dramatically shrinks the gap between states; widening $\\sigma_V$ (simulating cycling or high-temperature retention loss) immediately causes adjacent tails to overlap and raw bit-error rate to spike."
+    ],
+    "equations": [
+     {
+      "name": "3D NAND Areal Bit Density",
+      "tex": "D_{\\text{bit}} = \\frac{b \\cdot N_L \\cdot \\eta}{A_{\\text{cell}}}",
+      "meaning": "Chip-level storage density in $\\text{bits/mm}^2$. Vertical stacking ($N_L$) and multi-level storage ($b$) multiply density even while the horizontal channel-hole footprint $A_{\\text{cell}}$ stays relaxed.",
+      "vars": [
+       [
+        "D_{\\text{bit}}",
+        "Areal bit density",
+        "\\text{bits/mm}^2"
+       ],
+       [
+        "b",
+        "Bits stored per cell (SLC=1, TLC=3, QLC=4)",
+        "\\text{bits/cell}"
+       ],
+       [
+        "N_L",
+        "Number of active stacked wordline layers",
+        "dimensionless"
+       ],
+       [
+        "\\eta",
+        "Array area efficiency (typically 0.70–0.85 with CuA/bonding)",
+        "dimensionless"
+       ],
+       [
+        "A_{\\text{cell}}",
+        "Horizontal footprint per vertical channel hole",
+        "\\text{mm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Multi-Level Average Threshold Spacing",
+      "tex": "\\Delta V_{\\text{step}} = \\frac{W_V}{2^b - 1}",
+      "meaning": "Center-to-center spacing between $2^b$ uniformly spaced $V_{th}$ states across a total window $W_V$. Available read margin $V_{\\text{margin}} = \\Delta V_{\\text{step}} - W_{\\text{dist}}$ shrinks roughly by half for each extra bit per cell.",
+      "vars": [
+       [
+        "\\Delta V_{\\text{step}}",
+        "Average spacing between adjacent $V_{th}$ state centers",
+        "\\text{V}"
+       ],
+       [
+        "W_V",
+        "Total usable threshold-voltage window (typically 5–6 V)",
+        "\\text{V}"
+       ],
+       [
+        "b",
+        "Bits per cell",
+        "\\text{bits/cell}"
+       ]
+      ]
+     },
+     {
+      "name": "Cylindrical GAA Oxide Field Ratio",
+      "tex": "\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}}\\,r_{\\text{block}}}{\\varepsilon_{\\text{tun}}\\,r_{\\text{tun}}}",
+      "meaning": "Radial electric-field ratio from cylindrical Gauss's law (neglecting space charge inside the trap layer). Because $r_{\\text{block}} > r_{\\text{tun}}$ and $\\varepsilon_{\\text{block}} > \\varepsilon_{\\text{tun}}$, the field concentrates at the tunnel oxide while protecting the blocking oxide against gate back-tunneling.",
+      "vars": [
+       [
+        "E_{\\text{tun}}, E_{\\text{block}}",
+        "Radial electric fields at tunnel and blocking oxides",
+        "\\text{V/cm}"
+       ],
+       [
+        "r_{\\text{tun}}, r_{\\text{block}}",
+        "Radii of tunnel and blocking oxides from hole center",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_{\\text{tun}}, \\varepsilon_{\\text{block}}",
+        "Relative permittivities of tunnel and blocking oxides",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "One vertical channel hole occupies horizontal footprint $A_{\\text{cell}}$ and intersects $N_L$ active wordlines, yielding $b \\cdot N_L$ bits per hole.",
+     "Accounting for staircase contacts, source slits, and peripheral circuitry via array efficiency $\\eta$, chip-level areal density is $D_{\\text{bit}} = \\frac{b \\cdot N_L \\cdot \\eta}{A_{\\text{cell}}}$.",
+     "For $b$ bits per cell, $M = 2^b$ distinct $V_{th}$ states define $2^b - 1$ gaps across total window $W_V$, giving an average state spacing $\\Delta V_{\\text{step}} = \\frac{W_V}{2^b - 1}$.",
+     "For the cylindrical GAA stack, apply Gauss's law to a coaxial cylinder of length $L_g$ and radius $r$ in the charge-free dielectric region: $\\Phi_D = 2\\pi r L_g \\varepsilon_0 \\varepsilon(r) E(r) = \\text{const}$.",
+     "Evaluating this conserved product at the inner tunnel oxide ($r_{\\text{tun}}$) and outer blocking oxide ($r_{\\text{block}}$) gives $\\varepsilon_{\\text{tun}} r_{\\text{tun}} E_{\\text{tun}} = \\varepsilon_{\\text{block}} r_{\\text{block}} E_{\\text{block}}$.",
+     "Rearranging yields the cylindrical field-enhancement ratio $\\frac{E_{\\text{tun}}}{E_{\\text{block}}} = \\frac{\\varepsilon_{\\text{block}} r_{\\text{block}}}{\\varepsilon_{\\text{tun}} r_{\\text{tun}}}$."
+    ],
+    "example": "Consider a 232-layer TLC ($b=3$) 3D NAND die with channel-hole cell footprint $A_{\\text{cell}} = 0.030\\text{ }\\mu\\text{m}^2 = 3.0\\times 10^{-8}\\text{ mm}^2$ and array efficiency $\\eta = 0.75$. (1) Areal density is $D_{\\text{bit}} = \\frac{3 \\times 232 \\times 0.75}{3.0\\times 10^{-8}\\text{ mm}^2} = 1.74\\times 10^{10}\\text{ bits/mm}^2 = 17.4\\text{ Gb/mm}^2$, fitting 1 Tb (128 GB) onto a ~$59\\text{ mm}^2$ die. (2) Across a $W_V = 6.0\\text{ V}$ window, TLC ($2^3=8$ states, 7 gaps) has $\\Delta V_{\\text{step}} = 6.0/7 \\approx 0.857\\text{ V}$, whereas QLC ($2^4=16$ states, 15 gaps) shrinks to $6.0/15 = 0.40\\text{ V}$. (3) With $r_{\\text{tun}} = 45\\text{ nm}$, $r_{\\text{block}} = 58\\text{ nm}$, $\\varepsilon_{\\text{tun}} = 3.9$ ($\\text{SiO}_2$), and $\\varepsilon_{\\text{block}} = 9.0$ ($\\text{Al}_2\\text{O}_3$), $E_{\\text{tun}}/E_{\\text{block}} = (9.0\\times 58)/(3.9\\times 45) \\approx 2.97$—nearly 3× stronger field at the tunnel oxide.",
+    "numbers": "Commercial layer counts 128–300+ layers; areal density 10–25+ $\\text{Gb/mm}^2$; channel-hole aspect ratio 60:1–100:1; 1 Tb die size ~50–70 $\\text{mm}^2$; endurance ~1000–3000 P/E (TLC) and ~300–1000 P/E (QLC).",
+    "history": "Hideaki Tanaka and colleagues at Toshiba introduced the vertically stacked BiCS 3D NAND concept in 2007, breaking the planar scaling barrier. Samsung entered mass production with the first 24-layer 3D V-NAND in 2013, and multi-deck string stacking has since pushed commercial devices past 200–300 layers.",
+    "applications": "Dominates consumer and enterprise NVMe SSDs, smartphone UFS storage, and hyperscale cloud all-flash data centers powering AI training datasets and bulk digital archives.",
+    "misconceptions": [
+     "Misconception: '3D NAND is made by gluing hundreds of separate 2D Flash wafers on top of each other.' Correction: 3D NAND deposits hundreds of alternating films monolithically on one wafer and etches ultra-deep vertical holes through the entire stack (multi-deck processes join 2–3 stacks, not individual layers).",
+     "Misconception: '3D NAND relies on cutting-edge EUV lithography for its density.' Correction: Lateral pitches remain relatively relaxed (~150–200 nm), so 3D NAND relies primarily on ArF immersion lithography, conformal film deposition, and extreme high-aspect-ratio etching rather than EUV.",
+     "Misconception: 'QLC offers 33% more capacity than TLC with identical speed and endurance.' Correction: Packing 16 states instead of 8 into the same $V_{th}$ window more than halves state spacing, demanding finer multi-step programming, lower write speed, heavier ECC, and substantially lower P/E endurance."
+    ],
+    "quiz": [
+     {
+      "q": "What primary physical barriers forced the transition from planar 2D NAND (~15 nm) to 3D NAND?",
+      "options": [
+       "Silicon stops conducting below 15 nm",
+       "Few-electron fluctuations, cell-to-cell floating-gate capacitive interference, and the ~7 nm tunnel-oxide scaling limit",
+       "EUV scanners cannot pattern memory arrays",
+       "Planar 2D NAND cannot operate non-volatilely"
+      ],
+      "answer": 1,
+      "explain": "2D scaling ran into statistical few-electron noise, strong parasitic FG-FG coupling, and direct-tunneling limits in the tunnel oxide; vertical stacking relaxed lateral cell dimensions while multiplying areal density."
+     },
+     {
+      "q": "For a fixed $W_V = 6.0\\text{ V}$ window, how does average spacing between adjacent $V_{th}$ states change when moving from TLC (3 bits/cell) to QLC (4 bits/cell)?",
+      "options": [
+       "It drops from about 0.86 V to 0.40 V",
+       "It increases from 1.50 V to 2.00 V",
+       "It stays constant at 0.75 V",
+       "It drops by exactly 25%"
+      ],
+      "answer": 0,
+      "explain": "TLC has $2^3=8$ states (7 intervals: $6.0/7 \\approx 0.857\\text{ V}$), while QLC has $2^4=16$ states (15 intervals: $6.0/15 = 0.40\\text{ V}$), drastically tightening read margins."
+     },
+     {
+      "q": "How does the cylindrical curvature effect benefit a 3D NAND GAA charge-trap cell?",
+      "options": [
+       "It raises the blocking-oxide field above the tunnel-oxide field",
+       "It concentrates electric field at the inner tunnel oxide while lowering field at the outer blocking oxide, suppressing gate back-tunneling",
+       "It eliminates polysilicon channel resistance",
+       "It enables 1 V erasing"
+      ],
+      "answer": 1,
+      "explain": "By cylindrical Gauss's law, $E_{\\text{tun}}/E_{\\text{block}} = (\\varepsilon_{\\text{block}} r_{\\text{block}})/(\\varepsilon_{\\text{tun}} r_{\\text{tun}}) > 1$, boosting tunneling at the channel side while suppressing unwanted injection from the outer gate."
+     }
+    ]
+   }
+  },
+  "fefet": {
+   "zh": {
+    "summary": "铁电存储器利用铁电晶体中自发极化偶极子的双稳态电滞回线实现非易失存储，涵盖 1T1C 电容型 FeRAM 与 1T 晶体管型 FeFET 两种架构。",
+    "analogy": "可以把铁电材料中的晶胞想象成一排排带卡扣的微型指南针：外加正向或反向电场越过“卡扣阻力”（矫顽场 $E_c$），内部正负电荷中心就会整体翻转并锁死在“向上”或“向下”两个稳态，撤去电场依然纹丝不动。这个类比的局限在于，铁电极化不是磁矩而是晶格内离子的电偶极位移，且当它放在硅晶体管栅极上时，若界面绝缘层不能充分屏蔽极化束缚电荷，就会在铁电体内反向产生退极化场（Depolarization Field），试图把极化“掰回去”。",
+    "principle": [
+     "铁电体（Ferroelectric）是一类在居里温度 $T_C$ 以下缺乏反演对称中心的介电晶体，其朗道-金兹堡自由能呈现双势阱形态，存在两个能量简并的剩余极化态 $+P_r$ 与 $-P_r$。外加电场 $E$ 扫过正负矫顽场 $\\pm E_c$ 时，晶格内离子位移翻转，呈现典型的极化-电场（$P\\text{--}E$）电滞回线。与闪存依赖高压驱动电子穿越势垒不同，铁电极化翻转是纯电场驱动的局域离子位移，原则上无需注入穿透电流，因此具有纳秒级写入速度（1–20 ns）与极低的单比特写入能耗（fJ 量级）。",
+     "基于铁电效应衍生出两类主要存储器件。第一类是 FeRAM（1T1C 铁电随机存储器），它把 DRAM 电容中的线性介质替换为铁电薄膜：读操作施加一个定向电压脉冲，若原有极化发生翻转则释放巨大的开关电荷（$\\Delta Q \\approx 2P_r A$），未翻转则仅输出微弱线性电容电荷。FeRAM 擦写寿命极高（$10^{12}\\text{--}10^{15}$ 次），但与 DRAM 一样属于破坏性读出且微缩受限于电容面积。第二类是 FeFET（1T 铁电场效应晶体管），直接将铁电薄膜（典型为 5–10 nm 掺杂 $\\text{HfO}_2$，如 HZO $\\text{Hf}_{0.5}\\text{Zr}_{0.5}\\text{O}_2$）集成在 MOSFET 栅叠层中：极化指向沟道时吸引电子、降低 $V_{th}$（LVT 态），反向极化时排斥电子、抬高 $V_{th}$（HVT 态）。读操作只需在中间栅压下检测漏极电流，实现紧凑 1T 面积与非破坏性读出。",
+     "在金属/铁电/界面层/硅（MFIS）结构的 FeFET 中，铁电膜与硅沟道之间不可避免地存在约 0.8–1.2 nm 的薄 $\\text{SiO}_2$ 界面层（IL）。理想无界面电荷俘获时，阈值存储窗口受矫顽场限制近似为 $MW \\approx 2 E_c t_{\\text{FE}}$。但实际上，由于 $\\text{SiO}_2$ 介电常数（$\\varepsilon_{\\text{IL}} \\approx 3.9$）远低于 HZO（$\\varepsilon_{\\text{FE}} \\approx 30$），界面层既会在保持态引入反向退极化场 $E_{\\text{dep}}$ 威胁数据保持，又会在写入态分担极高的局部电场（常超 6–8 MV/cm），诱发电子/空穴注入并被界面陷阱俘获。这些被俘获的电荷部分抵消极化效应，使 FeFET 擦写寿命目前多在 $10^5\\text{--}10^8$ 次，仍是产业界攻关的重点。",
+     "在交互动画中拖动栅压扫描、矫顽场 $E_c$、铁电厚度 $t_{\\text{FE}}$ 与界面层厚度 $t_{\\text{IL}}$ 滑块时，可以同步观察 $P\\text{--}E$ 电滞回线与 FeFET 的 $I_D\\text{--}V_G$ 双向滞回曲线：增大 $E_c$ 或 $t_{\\text{FE}}$ 会显著拉宽 LVT 与 HVT 之间的存储窗口 $MW$，但同时提高写入电压；增厚低-$k$ 界面层 $t_{\\text{IL}}$ 则会明显推高退极化场 $E_{\\text{dep}}$ 与界面层电场，使滞回曲线向内收缩并加剧保持退化。"
+    ],
+    "equations": [
+     {
+      "name": "理想 FeFET 阈值存储窗口",
+      "tex": "MW = V_{th,\\text{HVT}} - V_{th,\\text{LVT}} \\approx 2 E_c t_{\\text{FE}}",
+      "meaning": "高剩余极化铁电体（满足 $P_r \\gg \\varepsilon_0 \\varepsilon_{\\text{FE}} E_c$，如 HZO）在忽略界面电荷俘获时的理想存储窗口上限。超过 $\\pm E_c$ 后铁电体将发生反翻转，从而把阈值偏移限制在 $\\pm E_c t_{\\text{FE}}$ 附近。",
+      "vars": [
+       [
+        "MW",
+        "高/低阈值态之间的存储窗口",
+        "\\text{V}"
+       ],
+       [
+        "E_c",
+        "铁电薄膜矫顽场（HZO 约 1.0–1.5 MV/cm）",
+        "\\text{V/cm}"
+       ],
+       [
+        "t_{\\text{FE}}",
+        "铁电层厚度",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "MFIS 叠层退极化场",
+      "tex": "E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
+      "meaning": "零栅压保持状态（$V_G = 0$，忽略功函数差与衬底表面势压降）下，由有限串联界面层电容 $C_{\\text{IL}}$ 引起的铁电层内部反向电场。若 $E_{\\text{dep}}$ 接近或超过 $E_c$，极化将迅速退化；提高 $C_{\\text{IL}}$（减薄或高-$k$ 化界面层）可压低 $E_{\\text{dep}}$。",
+      "vars": [
+       [
+        "E_{\\text{dep}}",
+        "铁电层内的反向退极化电场",
+        "\\text{V/cm}"
+       ],
+       [
+        "P",
+        "铁电层中的极化强度",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "\\varepsilon_{\\text{FE}}, \\varepsilon_{\\text{IL}}",
+        "铁电层与界面层的相对介电常数",
+        "无量纲"
+       ],
+       [
+        "C_{\\text{FE}}, C_{\\text{IL}}",
+        "铁电层与界面层的单位面积电容",
+        "\\text{F/cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "FeRAM 开关电荷差",
+      "tex": "\\Delta Q_{\\text{FeRAM}} = 2 P_r A",
+      "meaning": "1T1C FeRAM 读出时极化翻转态与未翻转态之间的理想电荷信号差（忽略线性介电分量差异与压印效应）。与存储电容面积 $A$ 成正比。",
+      "vars": [
+       [
+        "\\Delta Q_{\\text{FeRAM}}",
+        "翻转与非翻转读出电荷差",
+        "\\text{C}"
+       ],
+       [
+        "P_r",
+        "铁电体剩余极化强度（典型 10–25 $\\mu\\text{C/cm}^2$）",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "A",
+        "铁电电容极板面积",
+        "\\text{cm}^2"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑 MFIS 栅叠层（铁电层厚度 $t_{\\text{FE}}$、界面层厚度 $t_{\\text{IL}}$），忽略界面陷阱电荷时，由边界条件电位移 $D$ 连续：$D = \\varepsilon_0 \\varepsilon_{\\text{IL}} E_{\\text{IL}} = \\varepsilon_0 \\varepsilon_{\\text{FE}} E_{\\text{FE}} + P$。",
+     "在阈值条件附近（固定表面势 $\\psi_s = 2\\phi_F$ 与硅耗尽电荷 $Q_{s,\\text{th}}$），$E_{\\text{IL}}$ 固定不变，两态阈值差完全来自铁电层压降变化：$V_{th} = V_{th0} + E_{\\text{FE}} t_{\\text{FE}}$。",
+     "由于铁电体中电场不能超过正负矫顽场 $\\pm E_c$（否则立刻翻转），当 $P_r \\gg \\varepsilon_0 \\varepsilon_{\\text{FE}} E_c$ 时，高/低阈值态对应的稳态极限分别为 $E_{\\text{FE}} = +E_c$ 与 $-E_c$，由此得理想存储窗口 $MW \\approx 2 E_c t_{\\text{FE}}$。",
+     "再求零栅压（$V_G = 0$）保持态下的退极化场（忽略 $\\phi_{ms}$ 与 $\\psi_s$）：两层电压之和为零，即 $E_{\\text{FE}} t_{\\text{FE}} + E_{\\text{IL}} t_{\\text{IL}} = 0 \\implies E_{\\text{IL}} = -\\frac{t_{\\text{FE}}}{t_{\\text{IL}}} E_{\\text{FE}}$。",
+     "代入电位移连续方程：$-\\varepsilon_0 \\varepsilon_{\\text{IL}}\\frac{t_{\\text{FE}}}{t_{\\text{IL}}} E_{\\text{FE}} = \\varepsilon_0 \\varepsilon_{\\text{FE}} E_{\\text{FE}} + P$。",
+     "定义反向退极化场 $E_{\\text{dep}} = -E_{\\text{FE}}$ 并结合 $C_{\\text{IL}}/C_{\\text{FE}} = (\\varepsilon_{\\text{IL}} t_{\\text{FE}})/(\\varepsilon_{\\text{FE}} t_{\\text{IL}})$，解得 $E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}(1 + C_{\\text{IL}}/C_{\\text{FE}})}$。"
+    ],
+    "example": "设某 HZO FeFET 参数为 $t_{\\text{FE}} = 10\\text{ nm}$，$E_c = 1.0\\text{ MV/cm}$，$\\varepsilon_{\\text{FE}} = 30$，$P_r = 15\\text{ }\\mu\\text{C/cm}^2$，界面层为 $t_{\\text{IL}} = 1.0\\text{ nm}$ 的 $\\text{SiO}_2$（$\\varepsilon_{\\text{IL}} = 3.9$）。（1）理想存储窗口：$MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$（因 $2P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$，确属矫顽场受限区；计入界面电荷俘获后实测窗口通常约 1.0–1.5 V）。（2）电容比：$C_{\\text{FE}} = \\frac{8.854\\times 10^{-14}\\times 30}{10^{-6}} = 2.66\\text{ }\\mu\\text{F/cm}^2$，$C_{\\text{IL}} = \\frac{8.854\\times 10^{-14}\\times 3.9}{10^{-7}} = 3.45\\text{ }\\mu\\text{F/cm}^2$，故 $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$。若极化 $P = 10\\text{ }\\mu\\text{C/cm}^2$ 未被界面电荷屏蔽，退极化场高达 $E_{\\text{dep}} = \\frac{10\\times 10^{-6}}{8.854\\times 10^{-14}\\times 30\\times (1+1.30)} \\approx 1.64\\text{ MV/cm} > E_c$，这定量解释了为何必须严格控制界面层厚度与介电常数以保障保持性能。（3）同样 HZO 用于面积 $A = 0.05\\text{ }\\mu\\text{m}^2 = 5\\times 10^{-10}\\text{ cm}^2$ 的 FeRAM 电容，开关电荷 $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$，已媲美 25 fF DRAM 电容的信号量。",
+    "numbers": "HZO 膜厚 5–10 nm；矫顽场 $E_c \\approx 1.0\\text{--}1.5\\text{ MV/cm}$；剩余极化 $P_r \\approx 10\\text{--}25\\text{ }\\mu\\text{C/cm}^2$；写入电压 2.5–4 V、脉宽 10–100 ns；FeFET 存储窗口 0.8–1.5 V、寿命 $10^5\\text{--}10^8$ 次；FeRAM 寿命 $10^{12}\\text{--}10^{15}$ 次。",
+    "history": "贝尔实验室的 Ian Ross 早在 1957 年就申请了铁电场效应晶体管专利，90 年代基于钙钛矿（PZT）的 FeRAM 实现商用，但因铅污染、薄膜过厚与 CMOS 工艺不兼容而难以微缩。2011 年，德国 NaMLab 的 Tim Böscke 团队意外发现标准 CMOS 高-$k$ 栅介质 $\\text{HfO}_2$ 在掺杂并形成正交相（$Pca2_1$）后在 10 nm 尺度具有强铁电性，彻底点燃了现代先进节点嵌入式 FeFET 与 3D FeNAND 的研发浪潮。",
+    "applications": "适合作为微控制器与边缘 AI 芯片的超低功耗嵌入式非易失存储器（eNVM）、存内计算（CIM）模拟权重单元，以及高可靠工业/汽车级数据记录仪（FeRAM）。",
+    "misconceptions": [
+     "误区：“铁电存储器（Ferroelectric）里一定含有铁（Fe），而且是靠磁性存储数据的。”纠正：名称中的“铁（Ferro-）”仅源于其电滞回线 $P\\text{--}E$ 在数学形式上类比铁磁体的磁滞回线 $B\\text{--}H$；主流铁电材料（PZT、HZO）不含铁元素，完全依赖电偶极子极化而非磁性。",
+     "误区：“FeRAM 和 FeFET 都是非破坏性读出。”纠正：1T1C 电容型 FeRAM 读取时必须施加脉冲检测是否发生极化翻转，属于破坏性读出（需要回写）；而 1T 晶体管型 FeFET 只需在低栅压下检测沟道电流，属于非破坏性读出。",
+     "误区：“既然铁电翻转不需要像闪存那样让电子隧穿，FeFET 就不存在擦写寿命瓶颈。”纠正：铁电体本身（如 FeRAM 电容）确实能承受 $10^{12}$ 次以上翻转，但在 FeFET 中，低-$k$ 硅界面层承受极高分压电场，反复写入引发的电荷注入与陷阱退化目前将 FeFET 寿命限制在 $10^5\\text{--}10^8$ 次。"
+    ],
+    "quiz": [
+     {
+      "q": "2011 年发现掺杂二氧化铪（如 HZO）具有铁电性之所以具有里程碑意义，最核心的原因是什么？",
+      "options": [
+       "它含有大量铁元素，磁屏蔽效果更好",
+       "$\\text{HfO}_2$ 本身就是先进 CMOS 产线标准高-$k$ 栅介质，且在 5–10 nm 超薄尺度仍保持强铁电性",
+       "它不需要任何界面层就能直接长成金属",
+       "它的居里温度低于室温"
+      ],
+      "answer": 1,
+      "explain": "传统钙钛矿铁电体（如 PZT）薄膜厚、易受氢气退火破坏且污染 CMOS 产线；掺杂 $\\text{HfO}_2$ 完美兼容现有高-$k$ 金属栅工艺并可微缩至数纳米。"
+     },
+     {
+      "q": "对于理想高 $P_r$ 的 HZO FeFET，若将铁电层厚度 $t_{\\text{FE}}$ 从 8 nm 增至 12 nm（$E_c$ 不变），其理想阈值存储窗口 $MW$ 如何变化？",
+      "options": [
+       "增大为原来的 1.5 倍（$MW \\approx 2E_c t_{\\text{FE}}$）",
+       "缩小为原来的 2/3",
+       "保持不变，仅与 $P_r$ 有关",
+       "变为 0 V"
+      ],
+      "answer": 0,
+      "explain": "在矫顽场受限区（$P_r \\gg \\varepsilon_0\\varepsilon_{\\text{FE}} E_c$），理想存储窗口 $MW \\approx 2 E_c t_{\\text{FE}}$ 与铁电膜厚成正比，增厚膜层会同时按比例增大存储窗口与写入电压。"
+     },
+     {
+      "q": "在 MFIS 结构 FeFET 中，加厚低-$k$ $\\text{SiO}_2$ 界面层（减小 $C_{\\text{IL}}$）会产生什么后果？",
+      "options": [
+       "降低退极化场，显著延长数据保持时间",
+       "增大保持态退极化场 $E_{\\text{dep}}$ 并抬高写入电压，恶化保持与疲劳寿命",
+       "把 FeFET 变成破坏性读出器件",
+       "使沟道迁移率提升十倍"
+      ],
+      "answer": 1,
+      "explain": "由 $E_{\\text{dep}} = P/[\\varepsilon_0\\varepsilon_{\\text{FE}}(1+C_{\\text{IL}}/C_{\\text{FE}})]$，减小 $C_{\\text{IL}}$ 会直接增大反向退极化场，并使界面层分担更多写入电压、加速界面电荷俘获退化。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Ferroelectric memory encodes non-volatile bits in the bistable spontaneous polarization hysteresis of a ferroelectric crystal, realized either as a 1T1C capacitor cell (FeRAM) or a 1T transistor cell (FeFET).",
+    "analogy": "Picture the crystal unit cells in a ferroelectric as rows of spring-latched compass needles: push hard enough with an electric field past the latch threshold (coercive field $E_c$), and the internal charges snap into an 'up' or 'down' state that stays locked when the field is removed. The analogy breaks down because ferroelectricity is electrical dipole displacement rather than magnetism, and inside a transistor gate stack any poorly screening interfacial oxide creates an opposing depolarization field that tries to flip the dipoles back.",
+    "principle": [
+     "A ferroelectric is a non-centrosymmetric dielectric crystal below its Curie temperature $T_C$ whose Landau-Ginzburg free energy forms a double well with two stable remanent polarization states, $+P_r$ and $-P_r$. Sweeping an electric field past $\\pm E_c$ switches internal ion displacements along a characteristic $P\\text{--}E$ hysteresis loop. Because switching is driven purely by electric field rather than high-voltage electron tunneling across an oxide barrier, ferroelectric writing achieves nanosecond speeds (1–20 ns) with femtojoule-scale energy per bit.",
+     "Two main memory architectures harness this physics. In 1T1C FeRAM (Ferroelectric RAM), the linear DRAM capacitor dielectric is replaced by a ferroelectric film: reading applies a sense pulse and distinguishes the large switching charge ($\\Delta Q \\approx 2 P_r A$) from a small non-switching capacitive response. FeRAM offers ultra-high endurance ($10^{12}\\text{--}10^{15}$ cycles), but shares DRAM's destructive readout and area-dependent charge scaling. In a 1T FeFET, a thin ferroelectric (typically 5–10 nm doped $\\text{HfO}_2$ such as HZO, $\\text{Hf}_{0.5}\\text{Zr}_{0.5}\\text{O}_2$) sits directly inside the MOSFET gate stack: downward polarization attracts channel electrons to create a low-$V_{th}$ (LVT) state, while upward polarization yields a high-$V_{th}$ (HVT) state. Reading simply measures drain current at an intermediate gate voltage—compact 1T footprint and non-destructive readout.",
+     "In a practical Metal/Ferroelectric/Interfacial-Layer/Silicon (MFIS) FeFET, a thin ~0.8–1.2 nm $\\text{SiO}_2$ interfacial layer (IL) inevitably forms on silicon. Neglecting charge trapping, the ideal memory window is bounded by the coercive voltage, $MW \\approx 2 E_c t_{\\text{FE}}$. Because $\\varepsilon_{\\text{IL}} \\approx 3.9$ is far lower than HZO's $\\varepsilon_{\\text{FE}} \\approx 30$, the IL introduces a substantial opposing depolarization field $E_{\\text{dep}}$ during retention and experiences extreme electric fields (often >6–8 MV/cm) during writes, driving charge injection and trapping at the IL/FE interface that screen part of the window and currently limit FeFET endurance to ~$10^5\\text{--}10^8$ cycles.",
+     "In the interactive animation, sweep the gate bias and adjust coercive field $E_c$, ferroelectric thickness $t_{\\text{FE}}$, and interfacial-layer thickness $t_{\\text{IL}}$ to watch both the $P\\text{--}E$ loop and $I_D\\text{--}V_G$ hysteresis respond: increasing $E_c$ or $t_{\\text{FE}}$ widens the LVT/HVT memory window at the expense of higher write voltage, while thickening the low-$k$ IL raises $E_{\\text{dep}}$ and IL field stress, pinching the retention margin."
+    ],
+    "equations": [
+     {
+      "name": "Ideal FeFET Memory Window",
+      "tex": "MW = V_{th,\\text{HVT}} - V_{th,\\text{LVT}} \\approx 2 E_c t_{\\text{FE}}",
+      "meaning": "Coercive-field-limited threshold window for high-$P_r$ ferroelectrics ($P_r \\gg \\varepsilon_0 \\varepsilon_{\\text{FE}} E_c$, such as HZO), assuming negligible interface charge trapping. Fields beyond $\\pm E_c$ trigger back-switching, bounding the ferroelectric voltage drop to $\\pm E_c t_{\\text{FE}}$.",
+      "vars": [
+       [
+        "MW",
+        "Threshold-voltage memory window between HVT and LVT states",
+        "\\text{V}"
+       ],
+       [
+        "E_c",
+        "Ferroelectric coercive field (~1.0–1.5 MV/cm in HZO)",
+        "\\text{V/cm}"
+       ],
+       [
+        "t_{\\text{FE}}",
+        "Ferroelectric film thickness",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "MFIS Depolarization Field",
+      "tex": "E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}\\left(1 + \\dfrac{C_{\\text{IL}}}{C_{\\text{FE}}}\\right)}, \\quad C_{\\text{IL}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{IL}}}{t_{\\text{IL}}}, \\quad C_{\\text{FE}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{FE}}}{t_{\\text{FE}}}",
+      "meaning": "Internal field opposing polarization at $V_G = 0$ (neglecting work-function difference and silicon surface potential) due to incomplete screening across the finite series interfacial capacitance $C_{\\text{IL}}$. Keeping $E_{\\text{dep}} \\ll E_c$ requires a very thin or high-$k$ IL.",
+      "vars": [
+       [
+        "E_{\\text{dep}}",
+        "Depolarization electric field inside the ferroelectric",
+        "\\text{V/cm}"
+       ],
+       [
+        "P",
+        "Ferroelectric polarization",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "\\varepsilon_{\\text{FE}}, \\varepsilon_{\\text{IL}}",
+        "Relative permittivities of ferroelectric and interfacial layers",
+        "dimensionless"
+       ],
+       [
+        "C_{\\text{FE}}, C_{\\text{IL}}",
+        "Areal capacitances of ferroelectric and interfacial layers",
+        "\\text{F/cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "FeRAM Switching Charge Difference",
+      "tex": "\\Delta Q_{\\text{FeRAM}} = 2 P_r A",
+      "meaning": "Ideal sense-charge difference between switching and non-switching read pulses in a 1T1C FeRAM capacitor (neglecting linear dielectric offset and imprint). Scales directly with capacitor area $A$.",
+      "vars": [
+       [
+        "\\Delta Q_{\\text{FeRAM}}",
+        "Charge signal separating '1' and '0' during FeRAM read",
+        "\\text{C}"
+       ],
+       [
+        "P_r",
+        "Remanent polarization (typically 10–25 $\\mu\\text{C/cm}^2$)",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "A",
+        "Ferroelectric capacitor area",
+        "\\text{cm}^2"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In an MFIS gate stack with zero interface trapped charge, continuity of electric displacement across the IL/FE boundary gives $D = \\varepsilon_0 \\varepsilon_{\\text{IL}} E_{\\text{IL}} = \\varepsilon_0 \\varepsilon_{\\text{FE}} E_{\\text{FE}} + P$.",
+     "At threshold, the channel surface potential ($\\psi_s = 2\\phi_F$) and silicon depletion charge $Q_{s,\\text{th}}$ are fixed, fixing $E_{\\text{IL}}$ as well; thus $V_{th}$ shifts strictly with the ferroelectric voltage drop: $V_{th} = V_{th0} + E_{\\text{FE}} t_{\\text{FE}}$.",
+     "Because the ferroelectric switches whenever $|E_{\\text{FE}}|$ exceeds $E_c$, for high-$P_r$ films ($P_r \\gg \\varepsilon_0 \\varepsilon_{\\text{FE}} E_c$) the two extreme stable threshold states sit near $E_{\\text{FE}} = \\pm E_c$, yielding $MW \\approx 2 E_c t_{\\text{FE}}$.",
+     "For retention at $V_G = 0$ (neglecting $\\phi_{ms}$ and $\\psi_s$), total stack voltage is zero: $E_{\\text{FE}} t_{\\text{FE}} + E_{\\text{IL}} t_{\\text{IL}} = 0 \\implies E_{\\text{IL}} = -(t_{\\text{FE}}/t_{\\text{IL}}) E_{\\text{FE}}$.",
+     "Substituting into displacement continuity yields $-\\varepsilon_0 \\varepsilon_{\\text{IL}}(t_{\\text{FE}}/t_{\\text{IL}}) E_{\\text{FE}} = \\varepsilon_0 \\varepsilon_{\\text{FE}} E_{\\text{FE}} + P$.",
+     "Defining $E_{\\text{dep}} = -E_{\\text{FE}}$ and using $C_{\\text{IL}}/C_{\\text{FE}} = (\\varepsilon_{\\text{IL}} t_{\\text{FE}})/(\\varepsilon_{\\text{FE}} t_{\\text{IL}})$ gives $E_{\\text{dep}} = \\frac{P}{\\varepsilon_0 \\varepsilon_{\\text{FE}}(1 + C_{\\text{IL}}/C_{\\text{FE}})}$. "
+    ],
+    "example": "Take an HZO FeFET with $t_{\\text{FE}} = 10\\text{ nm}$, $E_c = 1.0\\text{ MV/cm}$, $\\varepsilon_{\\text{FE}} = 30$, $P_r = 15\\text{ }\\mu\\text{C/cm}^2$, and a $t_{\\text{IL}} = 1.0\\text{ nm}$ $\\text{SiO}_2$ interfacial layer ($\\varepsilon_{\\text{IL}} = 3.9$). (1) Ideal memory window: $MW \\approx 2 \\times (1.0\\times 10^6\\text{ V/cm}) \\times (10\\times 10^{-7}\\text{ cm}) = 2.0\\text{ V}$ (since $2 P_r t_{\\text{FE}}/(\\varepsilon_0\\varepsilon_{\\text{FE}}) \\approx 11.3\\text{ V} \\gg 2.0\\text{ V}$, the coercive-field limit applies; interface charge trapping typically trims practical MW to 1.0–1.5 V). (2) Areal capacitances are $C_{\\text{FE}} = (8.854\\times 10^{-14}\\times 30)/10^{-6} = 2.66\\text{ }\\mu\\text{F/cm}^2$ and $C_{\\text{IL}} = (8.854\\times 10^{-14}\\times 3.9)/10^{-7} = 3.45\\text{ }\\mu\\text{F/cm}^2$, giving $C_{\\text{IL}}/C_{\\text{FE}} = 1.30$. An unscreened polarization $P = 10\\text{ }\\mu\\text{C/cm}^2$ produces $E_{\\text{dep}} = (10\\times 10^{-6})/[8.854\\times 10^{-14}\\times 30\\times (1+1.30)] \\approx 1.64\\text{ MV/cm} > E_c$, quantitatively showing why ultra-thin/high-$k$ IL engineering is vital for retention. (3) In a $0.05\\text{ }\\mu\\text{m}^2$ ($5\\times 10^{-10}\\text{ cm}^2$) HZO FeRAM capacitor, $\\Delta Q = 2\\times 15\\times 10^{-6}\\times 5\\times 10^{-10} = 15\\text{ fC}$—matching a 25 fF DRAM cell's charge signal.",
+    "numbers": "HZO thickness 5–10 nm; $E_c \\approx 1.0\\text{--}1.5\\text{ MV/cm}$; $P_r \\approx 10\\text{--}25\\text{ }\\mu\\text{C/cm}^2$; write pulse 2.5–4 V for 10–100 ns; FeFET MW 0.8–1.5 V, endurance $10^5\\text{--}10^8$ cycles; FeRAM endurance $10^{12}\\text{--}10^{15}$ cycles.",
+    "history": "Ian Ross at Bell Labs patented the ferroelectric FET concept in 1957, and perovskite (PZT) FeRAM reached commercial niches in the 1990s but failed to scale due to thick films and CMOS contamination. The modern breakthrough arrived in 2011 when Tim Böscke and colleagues (NaMLab, Dresden) discovered orthorhombic-phase ($Pca2_1$) ferroelectricity in ~10 nm doped $\\text{HfO}_2$—a standard CMOS high-$k$ gate dielectric—igniting scaled FeFET and 3D FeNAND development.",
+    "applications": "Targeted for ultra-low-power embedded non-volatile memory (eNVM) in microcontrollers and edge-AI SoCs, analog compute-in-memory (CIM) synaptic weights, and high-endurance automotive/industrial logging (FeRAM).",
+    "misconceptions": [
+     "Misconception: 'Ferroelectric memory contains iron (Fe) and stores data magnetically.' Correction: 'Ferro-' refers purely to the formal analogy between electrical $P\\text{--}E$ hysteresis and ferromagnetic $B\\text{--}H$ loops; mainstream ferroelectrics like HZO and PZT contain no iron and rely entirely on electric dipoles.",
+     "Misconception: 'Both FeRAM and FeFET feature non-destructive readout.' Correction: 1T1C FeRAM reads by applying a switching pulse that destroys the stored state and requires write-back, whereas 1T FeFET senses drain current non-destructively.",
+     "Misconception: 'Because ferroelectric switching needs no tunneling current, FeFETs have unlimited endurance.' Correction: While standalone FeRAM capacitors survive $>10^{12}$ cycles, the high electric field across the low-$k$ silicon interfacial layer in a FeFET induces charge injection and trap generation that currently cap endurance around $10^5\\text{--}10^8$ cycles."
+    ],
+    "quiz": [
+     {
+      "q": "Why was the 2011 discovery of ferroelectricity in doped $\\text{HfO}_2$ (such as HZO) a turning point for ferroelectric memory?",
+      "options": [
+       "It contains iron that provides built-in magnetic shielding",
+       "$\\text{HfO}_2$ is already a standard CMOS high-$k$ gate dielectric and stays strongly ferroelectric down to 5–10 nm",
+       "It eliminates the need for any gate electrode",
+       "Its Curie temperature is below room temperature"
+      ],
+      "answer": 1,
+      "explain": "Unlike bulky, lead-containing perovskites (PZT) that degrade under CMOS hydrogen anneals, doped $\\text{HfO}_2$ integrates seamlessly into scaled CMOS fabs at sub-10 nm thicknesses."
+     },
+     {
+      "q": "For an ideal high-$P_r$ HZO FeFET, if the ferroelectric thickness $t_{\\text{FE}}$ increases from 8 nm to 12 nm at constant $E_c$, how does its ideal memory window $MW$ change?",
+      "options": [
+       "It increases by a factor of 1.5 ($MW \\approx 2 E_c t_{\\text{FE}}$)",
+       "It decreases to 2/3 of its original value",
+       "It stays constant because it depends only on $P_r$",
+       "It drops to zero"
+      ],
+      "answer": 0,
+      "explain": "In the coercive-field-limited regime ($P_r \\gg \\varepsilon_0\\varepsilon_{\\text{FE}} E_c$), $MW \\approx 2 E_c t_{\\text{FE}}$ scales linearly with $t_{\\text{FE}}$ (along with the required write voltage)."
+     },
+     {
+      "q": "In an MFIS FeFET, what happens when the low-$k$ $\\text{SiO}_2$ interfacial layer is made thicker (smaller $C_{\\text{IL}}$)?",
+      "options": [
+       "The depolarization field drops and retention improves dramatically",
+       "The depolarization field $E_{\\text{dep}}$ rises and the IL absorbs more write voltage, degrading retention and endurance",
+       "The FeFET switches to destructive readout",
+       "Channel mobility increases tenfold"
+      ],
+      "answer": 1,
+      "explain": "From $E_{\\text{dep}} = P/[\\varepsilon_0\\varepsilon_{\\text{FE}}(1+C_{\\text{IL}}/C_{\\text{FE}})]$, reducing $C_{\\text{IL}}$ increases the opposing depolarization field and forces higher voltage across the IL during writes, accelerating trap-induced wear."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "memory": {
+   "zh": "存储器件是信息系统的“记忆中枢”，其核心物理挑战在于如何在纳秒级访问速度、超高集成密度、低功耗以及断电数据保持之间取得平衡。从利用双稳态锁存器的高速片上 SRAM、以单电容电荷存储为主的高密度主存 DRAM，到借助量子隧穿与三维垂直堆叠的闪存及前沿铁电存储器，每一代存储技术都对应着一种截然不同的固体物理机制与工程折中。",
+   "en": "Memory devices form the backbone of computing systems, balancing competing physical trade-offs among nanosecond access speed, areal density, energy efficiency, and non-volatile retention. From bistable-latch SRAM caches and charge-storing 1T1C DRAM main memory to quantum-tunneling 2D/3D Flash and emerging ferroelectric memories, each technology exploits a distinct semiconductor physics mechanism tailored to its tier in the memory hierarchy."
+  }
+ }
+}

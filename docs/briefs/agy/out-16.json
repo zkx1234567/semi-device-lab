@@ -1,0 +1,930 @@
+{
+ "topic": {
+  "wide_bandgap": {
+   "zh": {
+    "summary": "碳化硅（SiC）与氮化镓（GaN）因禁带宽度约为硅（Si）的三倍，使临界击穿电场提高近一个数量级，从而在相同耐压下将单极型功率器件的理想比导通电阻降低数百倍并显著提升高温工作极限。",
+    "analogy": "可以把半导体禁带想象成阻止电子被热能或强电场“撞飞”的高墙：硅的围墙约 1.1 米高，温度一高或电压一猛，电子就容易翻墙引发漏电甚至雪崩；而 SiC 和 GaN 的围墙高达 3.3 米，不仅高温下几乎无人翻墙，承受强电场的能力也高出近十倍，因此可以用薄得多的隔离层扛住同样的高压。不过这个类比并不完美——实际雪崩击穿并非单靠静电场“推过墙”，而是热载流子在晶格散射与电场加速竞争中积累足够动能引发碰撞电离，且电子迁移动力学还取决于能带结构而非单一禁带高度。",
+    "principle": [
+     "禁带宽度 $E_g$ 是决定半导体功率与高温极限的根源物理量。在 $300\\text{ K}$ 下，硅（Si）的 $E_g = 1.12\\text{ eV}$，本征载流子浓度教科书典型值 $n_i \\approx 1\\times 10^{10}\\text{ cm}^{-3}$（现代精确值为 $9.65\\times 10^9\\text{ cm}^{-3}$）；而宽禁带（WBG）半导体 4H-SiC（$E_g \\approx 3.26\\text{ eV}$）与纤锌矿 GaN（$E_g \\approx 3.4\\text{ eV}$）的禁带约为 Si 的 3 倍。由非简并玻尔兹曼统计下的本征浓度公式可知，$E_g$ 位于负指数上，使室温下 4H-SiC 的 $n_i$ 骤降至约 $10^{-8}\\text{ cm}^{-3}$、GaN 降至约 $10^{-10}\\text{ cm}^{-3}$。在交互动画中拖动温度滑块 $T$ 时，你会看到 Si 的 $n_i(T)$ 迅速逼近轻掺杂漂移区浓度 $N_D$，结温超过 $150\\text{--}200\\,^{\\circ}\\text{C}$ 后 p-n 结逐渐丧失阻断能力；而 SiC 与 GaN 即使升至 $400\\text{--}500\\,^{\\circ}\\text{C}$，热本征激发依然微乎其微（实际最高结温通常受限于封装与栅氧可靠性而非材料本征）。",
+     "更关键的器件级优势来自临界雪崩击穿电场 $E_c$。碰撞电离要求高能载流子至少获得约 $1.5 E_g$ 的阈值动能，而晶格光学声子散射不断消耗能量，因此更宽的禁带需要强得多的电场才能触发雪崩（经验上 $E_c \\propto E_g^{2\\text{--}2.5}$）。在功率器件典型掺杂范围内，Si 的 $E_c \\approx 0.25\\text{--}0.30\\text{ MV/cm}$，而 4H-SiC 可达 $2.5\\text{--}3.0\\text{ MV/cm}$，GaN 约 $3.3\\text{ MV/cm}$，提高了约 $8\\text{--}11$ 倍。",
+     "在单侧突变结、耗尽近似与非穿通（NPT）一维漂移区假设下，要承受相同的击穿电压 $V_B$，漂移区厚度满足 $W_D = 2 V_B / E_c$，允许掺杂浓度满足 $N_D = \\varepsilon_s E_c^2 / (2 q V_B)$。这意味着 $E_c$ 提高近 $10$ 倍后，漂移区不仅可减薄约 $10$ 倍，掺杂浓度还能提高近 $100$ 倍！两者叠加，使漂移区理想比导通电阻 $R_{\\text{on,sp}}$ 按 $E_c^{-3}$ 的立方规律暴降——这就是著名的巴利加优值（BFOM）。拖动动画中的目标耐压 $V_B$ 滑块，你会看到对数坐标下 Si、4H-SiC 与 GaN 的 $R_{\\text{on,sp}}$ 均沿斜率为 2 的直线上升，但 SiC 与 GaN 的理论极限线整体下移了约 $2.5\\text{--}3$ 个数量级，同时电场三角形变得更窄更陡。",
+     "这种数量级的差距直接改写了功率器件拓扑：在 $650\\text{ V}$ 以上，Si 单极型 MOSFET 的漂移区电阻高得难以接受，不得不采用双极型电导调制的 IGBT（代价是关断拖尾电流大、开关损耗高）；而 SiC 与 GaN 仅靠单极型多数载流子导电就能获得极低的 $R_{\\text{on,sp}}$，兼得高压阻断与高频低损耗。此外，SiC 与 GaN 的饱和电子漂移速度 $v_{\\text{sat}}$ 约为 Si 的 $2\\text{--}2.5$ 倍（提升高频与约翰逊优值 JFOM），且 4H-SiC 的室温热导率高达 $3.7\\text{--}4.9\\text{ W/(cm}\\cdot\\text{K)}$（约为 Si 的 $3$ 倍），极大缓解了高功率密度下的散热瓶颈。"
+    ],
+    "equations": [
+     {
+      "name": "本征载流子浓度",
+      "tex": "n_i(T) = \\sqrt{N_c N_v}\\exp\\!\\left(-\\frac{E_g}{2 k_B T}\\right)",
+      "meaning": "给出非简并近似（玻尔兹曼统计）下的热平衡本征载流子浓度；宽禁带材料因 $E_g$ 增大，在指数项上将热生载流子压低近二十个数量级。",
+      "vars": [
+       [
+        "n_i",
+        "本征载流子浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_c, N_v",
+        "导带与价带有效状态密度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "E_g",
+        "禁带宽度",
+        "\\text{eV}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数（$8.617\\times 10^{-5}$）",
+        "\\text{eV/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "非穿通漂移区耐压与掺杂",
+      "tex": "W_D = \\frac{2 V_B}{E_c}, \\quad N_D = \\frac{\\varepsilon_s E_c^2}{2 q V_B}",
+      "meaning": "一维单侧突变结在耗尽近似、非穿通（NPT）且 $E_c$ 视为常数的条件下，对应目标击穿电压 $V_B$ 所需的最小漂移区厚度与最大掺杂浓度。",
+      "vars": [
+       [
+        "W_D",
+        "漂移区（耗尽层）厚度",
+        "\\text{cm}"
+       ],
+       [
+        "V_B",
+        "雪崩击穿电压",
+        "\\text{V}"
+       ],
+       [
+        "E_c",
+        "临界击穿电场",
+        "\\text{V/cm}"
+       ],
+       [
+        "N_D",
+        "漂移区施主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\varepsilon_s",
+        "半导体介电常数（$\\varepsilon_r\\varepsilon_0$）",
+        "\\text{F/cm}"
+       ],
+       [
+        "q",
+        "元电荷（$1.602\\times 10^{-19}$）",
+        "\\text{C}"
+       ]
+      ]
+     },
+     {
+      "name": "理想单极漂移区比导通电阻",
+      "tex": "R_{\\text{on,sp}} = \\frac{4 V_B^2}{\\varepsilon_s \\mu_n E_c^3} = \\frac{4 V_B^2}{\\text{BFOM}}",
+      "meaning": "单极型功率器件漂移区的理论最低比导通电阻极限（Baliga limit），假设 $E_c$ 与电子迁移率 $\\mu_n$ 恒定、无穿通且忽略沟道与衬底电阻；$E_c^3$ 是宽禁带材料的核心杠杆。",
+      "vars": [
+       [
+        "R_{\\text{on,sp}}",
+        "单位面积漂移区导通电阻",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "\\mu_n",
+        "体电子迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\text{BFOM}",
+        "巴利加低频优值（$\\varepsilon_s \\mu_n E_c^3$）",
+        "\\text{V}^2/(\\Omega\\cdot\\text{cm}^2)"
+       ]
+      ]
+     },
+     {
+      "name": "约翰逊射频优值（JFOM）",
+      "tex": "\\text{JFOM} = \\frac{E_c v_{\\text{sat}}}{2\\pi}",
+      "meaning": "衡量材料在高频大功率晶体管中的电压-频率乘积上限，反映高击穿电场与高饱和电子漂移速度的联合优势。",
+      "vars": [
+       [
+        "\\text{JFOM}",
+        "约翰逊优值",
+        "\\text{V}\\cdot\\text{Hz}"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "电子饱和漂移速度",
+        "\\text{cm/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "假设一维单侧突变 $p^+/n^-$ 结处于反向临界雪崩状态，采用完全耗尽近似且忽略 $p^+$ 侧耗尽宽度，泊松方程在 $n^-$ 漂移区内给出线性分布的电场：$\\frac{dE}{dx} = \\frac{q N_D}{\\varepsilon_s}$。",
+     "在非穿通（NPT）临界条件下，结面处最大电场达到 $E_c$，漂移区末端 $x = W_D$ 处电场恰好降为零，因此电场分布呈直角三角形，斜率满足 $E_c = \\frac{q N_D W_D}{\\varepsilon_s}$。",
+     "对三角形电场积分得到雪崩击穿电压：$V_B = \\int_0^{W_D} E(x)\\,dx = \\frac{1}{2} E_c W_D$，由此直接解出所需漂移区厚度 $W_D = \\frac{2 V_B}{E_c}$。",
+     "将 $W_D = \\frac{2 V_B}{E_c}$ 代入 $E_c = \\frac{q N_D W_D}{\\varepsilon_s}$，解得该耐压下允许的最高漂移区掺杂浓度：$N_D = \\frac{\\varepsilon_s E_c^2}{2 q V_B}$。",
+     "在导通态下假设漂移区电流一维均匀分布、无电导调制且 $\\mu_n$ 为常数，漂移区单位面积电阻（比导通电阻）为 $R_{\\text{on,sp}} = \\rho W_D = \\frac{W_D}{q \\mu_n N_D}$。",
+     "将第 3、4 步的 $W_D$ 与 $N_D$ 代入上式，整理即得单极极限公式：$R_{\\text{on,sp}} = \\frac{2 V_B / E_c}{q \\mu_n (\\varepsilon_s E_c^2 / (2 q V_B))} = \\frac{4 V_B^2}{\\varepsilon_s \\mu_n E_c^3}$，其中分母 $\\text{BFOM} = \\varepsilon_s \\mu_n E_c^3$ 揭示了 $E_c$ 的三次方增益。"
+    ],
+    "example": "比较 $300\\text{ K}$ 下设计 $V_B = 1200\\text{ V}$ 非穿通一维漂移区时 Si 与 4H-SiC 的理论极限（取 $q = 1.602\\times 10^{-19}\\text{ C}$，$\\varepsilon_0 = 8.854\\times 10^{-14}\\text{ F/cm}$）：\n1) 硅（Si）：取 $\\varepsilon_r = 11.7$（$\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$），$E_c = 0.30\\text{ MV/cm} = 3.0\\times 10^5\\text{ V/cm}$，$\\mu_n = 1350\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。\n   - $W_{D,\\text{Si}} = \\frac{2\\times 1200}{3.0\\times 10^5} = 8.0\\times 10^{-3}\\text{ cm} = 80\\ \\mu\\text{m}$；\n   - $N_{D,\\text{Si}} = \\frac{1.036\\times 10^{-12}\\times (3.0\\times 10^5)^2}{2\\times 1.602\\times 10^{-19}\\times 1200} \\approx 2.42\\times 10^{14}\\text{ cm}^{-3}$；\n   - $R_{\\text{on,sp,Si}} = \\frac{4\\times 1200^2}{1.036\\times 10^{-12}\\times 1350\\times (3.0\\times 10^5)^3} \\approx 0.153\\ \\Omega\\cdot\\text{cm}^2 = 153\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n2) 4H-SiC：取 $\\varepsilon_r = 9.7$（$\\varepsilon_s = 8.588\\times 10^{-13}\\text{ F/cm}$），$E_c = 2.5\\text{ MV/cm} = 2.5\\times 10^6\\text{ V/cm}$，$\\mu_n = 900\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。\n   - $W_{D,\\text{SiC}} = \\frac{2\\times 1200}{2.5\\times 10^6} = 9.6\\times 10^{-4}\\text{ cm} = 9.6\\ \\mu\\text{m}$（减薄 $8.3\\times$）；\n   - $N_{D,\\text{SiC}} = \\frac{8.588\\times 10^{-13}\\times (2.5\\times 10^6)^2}{2\\times 1.602\\times 10^{-19}\\times 1200} \\approx 1.40\\times 10^{16}\\text{ cm}^{-3}$（提高 $58\\times$）；\n   - $R_{\\text{on,sp,SiC}} = \\frac{4\\times 1200^2}{8.588\\times 10^{-13}\\times 900\\times (2.5\\times 10^6)^3} \\approx 4.77\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.48\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n结果显示，4H-SiC 的理想单极比导通电阻比 Si 低约 $320$ 倍（且实际 $1200\\text{ V}$ 轻掺杂 Si 的 $E_c$ 更低至约 $0.2\\text{ MV/cm}$，差距还会扩大到近千倍）。",
+    "numbers": "300 K 典型参数对比：Si：$E_g=1.12\\text{ eV}$，$E_c\\approx 0.3\\text{ MV/cm}$，$\\varepsilon_r=11.7$，$\\mu_n\\approx 1350\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$v_{\\text{sat}}\\approx 1.0\\times 10^7\\text{ cm/s}$，$\\kappa\\approx 1.5\\text{ W/(cm}\\cdot\\text{K)}$；4H-SiC：$E_g=3.26\\text{ eV}$，$E_c\\approx 2.5\\text{--}3.0\\text{ MV/cm}$，$\\varepsilon_r\\approx 9.7$，$\\mu_n\\approx 800\\text{--}1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$v_{\\text{sat}}\\approx 2.0\\times 10^7\\text{ cm/s}$，$\\kappa\\approx 3.7\\text{--}4.9\\text{ W/(cm}\\cdot\\text{K)}$；GaN：$E_g=3.4\\text{ eV}$，$E_c\\approx 3.3\\text{ MV/cm}$，$\\varepsilon_r\\approx 9.0$，2DEG $\\mu_n\\approx 1500\\text{--}2000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$v_{\\text{sat}}\\approx 2.5\\times 10^7\\text{ cm/s}$，$\\kappa\\approx 1.3\\text{--}2.3\\text{ W/(cm}\\cdot\\text{K)}$。",
+    "history": "1982 年，B. Jayant Baliga 首次提出用于功率单极器件的材料优值（BFOM），在理论上量化了宽禁带半导体的革命性潜力。1987 年 Cree 公司成立并突破物理气相传输（PVT）法生长低缺陷 SiC 单晶，随后 1990 年代初 Nakamura 与 Akasaki 等人攻克 GaN 缓冲层与 p 型掺杂，共同开启了宽禁带功率电子与射频电子的时代。",
+    "applications": "SiC 主导 $650\\text{ V--}3.3\\text{ kV}$ 以上高电压大功率场景（新能源汽车主驱逆变器、光伏储能变流器、轨道交通牵引）；GaN 则凭借极低开关损耗与超高频率主导 $100\\text{--}650\\text{ V}$ 快充适配器、AI 数据中心电源以及 5G/雷达射频功放。",
+    "misconceptions": [
+     "误区：“SiC 和 GaN 导通电阻低是因为它们的体电子迁移率比硅高得多。”纠正：4H-SiC 和体相 GaN 的体电子迁移率其实略低于或接近高纯硅（$800\\text{--}1200$ vs $1350\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$）；真正起决定作用的是 $E_c^3$ 项，它允许漂移区大幅减薄并提高近百倍掺杂浓度（GaN HEMT 的高迁移率则额外得益于异质结二维电子气）。",
+     "误区：“禁带越宽，器件的所有损耗就一定越小。”纠正：宽禁带对高压单极漂移区优势巨大，但对双极 p-n 结而言，宽禁带也带来更高的正向导通压降（$V_F \\approx 2.5\\text{--}3.2\\text{ V}$ vs Si 的 $0.7\\text{ V}$）；因此在低压或小电流双极导通场景下反而可能增加导通压降。",
+     "误区：“实际 SiC/GaN 器件都能直接工作在 $500\\,^{\\circ}\\text{C}$。”纠正：虽然材料本身的本征激发极限超过 $500\\,^{\\circ}\\text{C}$，但商用器件的最高结温仍通常限定在 $150\\text{--}175\\,^{\\circ}\\text{C}$（特殊封装可达 $200\\,^{\\circ}\\text{C}$），瓶颈主要在于焊料、塑封料、铝键合线及栅极介质的长期热可靠性。"
+    ],
+    "quiz": [
+     {
+      "q": "在相同耐压 $V_B$、介电常数和迁移率假设下，若材料的临界击穿电场 $E_c$ 提高到原来的 10 倍，一维非穿通单极漂移区的理想比导通电阻 $R_{\\text{on,sp}}$ 约变为原来的多少？",
+      "options": [
+       "约 $1/10$",
+       "约 $1/100$",
+       "约 $1/1000$，因为漂移区厚度可减薄 $10\\times$ 且掺杂浓度可提高 $100\\times$",
+       "基本不变，只取决于电子迁移率"
+      ],
+      "answer": 2,
+      "explain": "由 $W_D = 2V_B/E_c$ 和 $N_D = \\varepsilon_s E_c^2/(2qV_B)$ 可得 $R_{\\text{on,sp}} = 4V_B^2/(\\varepsilon_s \\mu_n E_c^3)$，与 $E_c^3$ 成反比，因此 $E_c$ 增至 $10$ 倍时 $R_{\\text{on,sp}}$ 降至约 $1/1000$。"
+     },
+     {
+      "q": "宽禁带半导体（4H-SiC、GaN）相比硅具有极高高温阻断能力，其最根本的物理原因是什么？",
+      "options": [
+       "它们的载流子迁移率随温度升高而急剧增大",
+       "更大的 $E_g$ 通过指数因子 $\\exp(-E_g/(2k_B T))$ 将本征载流子浓度 $n_i$ 压低了十几个数量级",
+       "它们在高温下完全不发生晶格声子散射",
+       "它们的施主杂质在 $300\\,^{\\circ}\\text{C}$ 以下无法电离"
+      ],
+      "answer": 1,
+      "explain": "高温下半导体失效的本征机理是 $n_i(T)$ 升至接近掺杂浓度 $N_D$，使 p-n 结失去单向阻断作用；$E_g$ 增大约 3 倍在指数上极强地抑制了热本征载流子生成。"
+     },
+     {
+      "q": "在 $1200\\text{ V}$ 功率应用中，为什么 4H-SiC 单极型 MOSFET 可以取代需要双极注入的硅 IGBT？",
+      "options": [
+       "4H-SiC 禁带更窄，导通门槛更低",
+       "4H-SiC 极高的 $E_c$ 使单极漂移区电阻本身已足够低，无需少数载流子电导调制，从而彻底消除了关断拖尾电流",
+       "4H-SiC 的体电子迁移率是硅的 10 倍",
+       "4H-SiC 无法形成 p-n 结，只能做单极器件"
+      ],
+      "answer": 1,
+      "explain": "硅 IGBT 依赖少数载流子注入降低 $1200\\text{ V}$ 漂移区电阻，却带来关断拖尾损耗；4H-SiC 凭借极低单极 $R_{\\text{on,sp}}$ 在多数载流子导通下即可兼顾低导通损耗与高速开关。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Because silicon carbide (SiC) and gallium nitride (GaN) have bandgaps roughly three times wider than silicon (Si), their critical breakdown electric fields are nearly an order of magnitude higher, slashing ideal unipolar specific on-resistance by hundreds of times at the same voltage rating while drastically raising the intrinsic temperature ceiling.",
+    "analogy": "Picture the semiconductor bandgap as a retaining wall that stops electrons from being knocked free by heat or high electric fields: silicon's wall is about 1.1 meters tall, so elevated temperature or strong fields easily spill electrons over into leakage or avalanche; SiC and GaN stand about 3.3 meters tall, holding back thermal excitation and surviving nearly ten times stronger fields, which lets a much thinner blocking layer hold off the same voltage. The analogy breaks down because avalanche breakdown is not a static push over a wall—it is a kinetic competition between field acceleration and optical-phonon scattering until hot carriers trigger impact ionization—and carrier transport also depends on band structure rather than bandgap height alone.",
+    "principle": [
+     "Bandgap energy $E_g$ is the root material property behind both high-temperature stability and high-voltage power performance. At $300\\text{ K}$, silicon has $E_g = 1.12\\text{ eV}$ and a textbook intrinsic carrier concentration of $n_i \\approx 1\\times 10^{10}\\text{ cm}^{-3}$ (modern precision value $9.65\\times 10^9\\text{ cm}^{-3}$), whereas wide-bandgap (WBG) 4H-SiC ($E_g \\approx 3.26\\text{ eV}$) and wurtzite GaN ($E_g \\approx 3.4\\text{ eV}$) have roughly triple the bandgap. Because $E_g$ sits in the negative exponent of the non-degenerate Boltzmann expression for $n_i$, room-temperature $n_i$ plummets to $\\sim 10^{-8}\\text{ cm}^{-3}$ in 4H-SiC and $\\sim 10^{-10}\\text{ cm}^{-3}$ in GaN. As you drag the temperature slider $T$ upward in the interactive plot, Si's $n_i(T)$ rapidly approaches the drift doping $N_D$—destroying p-n junction blocking above $150\\text{--}200\\,^{\\circ}\\text{C}$—while SiC and GaN stay virtually unaffected past $400\\text{--}500\\,^{\\circ}\\text{C}$ (in practice, packaging and gate-dielectric reliability cap operating junction temperature long before intrinsic conduction does).",
+     "The even larger device-level payoff comes from the critical avalanche electric field $E_c$. Impact ionization requires a hot carrier to accumulate kinetic energy of at least $\\sim 1.5 E_g$ against continuous optical-phonon energy loss, so wider bandgaps demand far higher fields to initiate breakdown (empirically $E_c \\propto E_g^{2\\text{--}2.5}$). At typical power-device doping levels, Si breaks down at $E_c \\approx 0.25\\text{--}0.30\\text{ MV/cm}$, compared with $2.5\\text{--}3.0\\text{ MV/cm}$ for 4H-SiC and $\\sim 3.3\\text{ MV/cm}$ for GaN—roughly an $8\\text{--}11\\times$ leap.",
+     "Under the 1D one-sided abrupt-junction, depletion, and non-punch-through (NPT) approximations, blocking a target breakdown voltage $V_B$ requires a drift thickness $W_D = 2 V_B / E_c$ and permits a drift doping $N_D = \\varepsilon_s E_c^2 / (2 q V_B)$. Raising $E_c$ by nearly $10\\times$ simultaneously shrinks $W_D$ by $\\sim 10\\times$ and lets $N_D$ rise by $\\sim 100\\times$. Combined, these two effects slash the ideal drift specific on-resistance $R_{\\text{on,sp}}$ as $E_c^{-3}$, captured by Baliga's Figure of Merit (BFOM). Moving the target $V_B$ slider shows all three materials following slope-2 lines on a log-log $R_{\\text{on,sp}}$ vs. $V_B$ chart, with 4H-SiC and GaN shifted down by roughly $2.5\\text{--}3$ orders of magnitude while their triangular field profiles become dramatically narrower and taller.",
+     "This multi-order-of-magnitude shift reshapes power electronics: above $\\sim 650\\text{ V}$, unipolar Si MOSFETs become prohibitively resistive, forcing designers to use bipolar conductivity-modulated Si IGBTs that suffer from slow minority-carrier turn-off tails. SiC and GaN keep unipolar conduction low-loss well into the kilovolt range, combining high blocking voltage with fast switching. Both materials also offer $2\\text{--}2.5\\times$ higher electron saturation velocity $v_{\\text{sat}}$ (boosting high-frequency Johnson FOM), and 4H-SiC provides $\\sim 3\\times$ higher thermal conductivity ($3.7\\text{--}4.9\\text{ W/(cm}\\cdot\\text{K)}$ vs. $1.5\\text{ W/(cm}\\cdot\\text{K)}$ for Si) for compact high-power-density heat extraction."
+    ],
+    "equations": [
+     {
+      "name": "Intrinsic Carrier Concentration",
+      "tex": "n_i(T) = \\sqrt{N_c N_v}\\exp\\!\\left(-\\frac{E_g}{2 k_B T}\\right)",
+      "meaning": "Thermal-equilibrium intrinsic carrier density under non-degenerate Boltzmann statistics; wider $E_g$ exponentially suppresses $n_i$ by ~18–20 orders of magnitude at 300 K.",
+      "vars": [
+       [
+        "n_i",
+        "Intrinsic carrier concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "N_c, N_v",
+        "Conduction & valence band effective densities of states",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "E_g",
+        "Bandgap energy",
+        "\\text{eV}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant ($8.617\\times 10^{-5}$)",
+        "\\text{eV/K}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\text{K}"
+       ]
+      ]
+     },
+     {
+      "name": "NPT Drift Thickness & Doping",
+      "tex": "W_D = \\frac{2 V_B}{E_c}, \\quad N_D = \\frac{\\varepsilon_s E_c^2}{2 q V_B}",
+      "meaning": "Minimum drift width and maximum drift doping for a 1D one-sided abrupt junction supporting $V_B$ under depletion, non-punch-through (NPT), and constant-$E_c$ approximations.",
+      "vars": [
+       [
+        "W_D",
+        "Drift (depletion) layer thickness",
+        "\\text{cm}"
+       ],
+       [
+        "V_B",
+        "Avalanche breakdown voltage",
+        "\\text{V}"
+       ],
+       [
+        "E_c",
+        "Critical breakdown electric field",
+        "\\text{V/cm}"
+       ],
+       [
+        "N_D",
+        "Drift-region donor concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Semiconductor permittivity ($\\varepsilon_r\\varepsilon_0$)",
+        "\\text{F/cm}"
+       ],
+       [
+        "q",
+        "Elementary charge ($1.602\\times 10^{-19}$)",
+        "\\text{C}"
+       ]
+      ]
+     },
+     {
+      "name": "Ideal Unipolar Specific On-Resistance",
+      "tex": "R_{\\text{on,sp}} = \\frac{4 V_B^2}{\\varepsilon_s \\mu_n E_c^3} = \\frac{4 V_B^2}{\\text{BFOM}}",
+      "meaning": "Theoretical unipolar drift-region limit (Baliga limit) assuming constant $E_c$ and bulk electron mobility $\\mu_n$, no punch-through, and negligible channel/substrate resistance; the $E_c^3$ term drives the WBG advantage.",
+      "vars": [
+       [
+        "R_{\\text{on,sp}}",
+        "Drift-region specific on-resistance",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "\\mu_n",
+        "Bulk electron mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\text{BFOM}",
+        "Baliga's low-frequency figure of merit ($\\varepsilon_s \\mu_n E_c^3$)",
+        "\\text{V}^2/(\\Omega\\cdot\\text{cm}^2)"
+       ]
+      ]
+     },
+     {
+      "name": "Johnson's Figure of Merit (JFOM)",
+      "tex": "\\text{JFOM} = \\frac{E_c v_{\\text{sat}}}{2\\pi}",
+      "meaning": "Quantifies the voltage-frequency product limit of high-power RF transistors, combining breakdown strength and carrier transit speed.",
+      "vars": [
+       [
+        "\\text{JFOM}",
+        "Johnson's figure of merit",
+        "\\text{V}\\cdot\\text{Hz}"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "Electron saturation drift velocity",
+        "\\text{cm/s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Consider a 1D one-sided abrupt $p^+/n^-$ junction at avalanche breakdown under the full-depletion approximation (neglecting depletion in the $p^+$ region). Poisson's equation gives a linear field gradient in the $n^-$ drift layer: $\\frac{dE}{dx} = \\frac{q N_D}{\\varepsilon_s}$.",
+     "For a non-punch-through (NPT) design, the field peaks at $E_c$ at the junction and falls linearly to zero at $x = W_D$, giving a triangular profile with $E_c = \\frac{q N_D W_D}{\\varepsilon_s}$.",
+     "Integrating the triangular field gives the breakdown voltage $V_B = \\int_0^{W_D} E(x)\\,dx = \\frac{1}{2} E_c W_D$, which rearranges to $W_D = \\frac{2 V_B}{E_c}$.",
+     "Substituting $W_D = \\frac{2 V_B}{E_c}$ into $E_c = \\frac{q N_D W_D}{\\varepsilon_s}$ yields the maximum allowable drift doping $N_D = \\frac{\\varepsilon_s E_c^2}{2 q V_B}$.",
+     "Assuming uniform 1D majority-carrier conduction with constant mobility $\\mu_n$ and no conductivity modulation, the drift specific on-resistance is $R_{\\text{on,sp}} = \\rho W_D = \\frac{W_D}{q \\mu_n N_D}$.",
+     "Substituting $W_D$ and $N_D$ from steps 3 and 4 gives $R_{\\text{on,sp}} = \\frac{2 V_B / E_c}{q \\mu_n (\\varepsilon_s E_c^2 / (2 q V_B))} = \\frac{4 V_B^2}{\\varepsilon_s \\mu_n E_c^3}$, defining $\\text{BFOM} = \\varepsilon_s \\mu_n E_c^3$ and revealing the cubic leverage of $E_c$."
+    ],
+    "example": "Compare the ideal 1D NPT drift region for $V_B = 1200\\text{ V}$ at $300\\text{ K}$ in Si vs. 4H-SiC ($q = 1.602\\times 10^{-19}\\text{ C}$, $\\varepsilon_0 = 8.854\\times 10^{-14}\\text{ F/cm}$):\n1) Silicon (Si): $\\varepsilon_r = 11.7$ ($\\varepsilon_s = 1.036\\times 10^{-12}\\text{ F/cm}$), $E_c = 0.30\\text{ MV/cm} = 3.0\\times 10^5\\text{ V/cm}$, $\\mu_n = 1350\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$.\n   - $W_{D,\\text{Si}} = \\frac{2\\times 1200}{3.0\\times 10^5} = 8.0\\times 10^{-3}\\text{ cm} = 80\\ \\mu\\text{m}$;\n   - $N_{D,\\text{Si}} = \\frac{1.036\\times 10^{-12}\\times (3.0\\times 10^5)^2}{2\\times 1.602\\times 10^{-19}\\times 1200} \\approx 2.42\\times 10^{14}\\text{ cm}^{-3}$;\n   - $R_{\\text{on,sp,Si}} = \\frac{4\\times 1200^2}{1.036\\times 10^{-12}\\times 1350\\times (3.0\\times 10^5)^3} \\approx 0.153\\ \\Omega\\cdot\\text{cm}^2 = 153\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n2) 4H-SiC: $\\varepsilon_r = 9.7$ ($\\varepsilon_s = 8.588\\times 10^{-13}\\text{ F/cm}$), $E_c = 2.5\\text{ MV/cm} = 2.5\\times 10^6\\text{ V/cm}$, $\\mu_n = 900\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$.\n   - $W_{D,\\text{SiC}} = \\frac{2\\times 1200}{2.5\\times 10^6} = 9.6\\times 10^{-4}\\text{ cm} = 9.6\\ \\mu\\text{m}$ ($8.3\\times$ thinner);\n   - $N_{D,\\text{SiC}} = \\frac{8.588\\times 10^{-13}\\times (2.5\\times 10^6)^2}{2\\times 1.602\\times 10^{-19}\\times 1200} \\approx 1.40\\times 10^{16}\\text{ cm}^{-3}$ ($58\\times$ higher doping);\n   - $R_{\\text{on,sp,SiC}} = \\frac{4\\times 1200^2}{8.588\\times 10^{-13}\\times 900\\times (2.5\\times 10^6)^3} \\approx 4.77\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.48\\text{ m}\\Omega\\cdot\\text{cm}^2$.\nThus 4H-SiC lowers ideal unipolar $R_{\\text{on,sp}}$ by $\\sim 320\\times$ (and in real $1200\\text{ V}$ lightly doped Si, $E_c$ drops closer to $0.2\\text{ MV/cm}$, widening the gap toward $\\sim 1000\\times$).",
+    "numbers": "300 K benchmarks — Si: $E_g=1.12\\text{ eV}$, $E_c\\approx 0.3\\text{ MV/cm}$, $\\varepsilon_r=11.7$, $\\mu_n\\approx 1350\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $v_{\\text{sat}}\\approx 1.0\\times 10^7\\text{ cm/s}$, $\\kappa\\approx 1.5\\text{ W/(cm}\\cdot\\text{K)}$; 4H-SiC: $E_g=3.26\\text{ eV}$, $E_c\\approx 2.5\\text{--}3.0\\text{ MV/cm}$, $\\varepsilon_r\\approx 9.7$, $\\mu_n\\approx 800\\text{--}1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $v_{\\text{sat}}\\approx 2.0\\times 10^7\\text{ cm/s}$, $\\kappa\\approx 3.7\\text{--}4.9\\text{ W/(cm}\\cdot\\text{K)}$; GaN: $E_g=3.4\\text{ eV}$, $E_c\\approx 3.3\\text{ MV/cm}$, $\\varepsilon_r\\approx 9.0$, 2DEG $\\mu_n\\approx 1500\\text{--}2000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $v_{\\text{sat}}\\approx 2.5\\times 10^7\\text{ cm/s}$, $\\kappa\\approx 1.3\\text{--}2.3\\text{ W/(cm}\\cdot\\text{K)}$.",
+    "history": "In 1982, B. Jayant Baliga formulated the unipolar power figure of merit (BFOM), quantifying why wide-bandgap semiconductors could leapfrog silicon in high-voltage efficiency. Commercialization took off after Cree pioneered low-defect seeded sublimation (PVT) SiC crystal growth in the late 1980s and Isamu Akasaki, Hiroshi Amano, and Shuji Nakamura cracked GaN epitaxy and p-type doping around 1989–1993.",
+    "applications": "SiC dominates $650\\text{ V--}3.3\\text{ kV}$ high-power conversion (EV traction inverters, solar/storage inverters, rail traction), while GaN excels in ultra-fast $100\\text{--}650\\text{ V}$ power stages (compact fast chargers, AI data-center power supplies) and 5G/radar RF amplifiers.",
+    "misconceptions": [
+     "Misconception: 'SiC and GaN have lower on-resistance because their bulk electron mobility is much higher than silicon.' Correction: Bulk electron mobility in 4H-SiC and bulk GaN ($800\\text{--}1200\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$) is actually lower than or comparable to pure Si ($1350\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$); the huge gain comes from $E_c^3$, allowing a thinner, far more heavily doped drift region (GaN HEMTs get extra mobility from a 2DEG, not bulk doping).",
+     "Misconception: 'A wider bandgap always reduces every kind of conduction loss.' Correction: While wide $E_g$ slashes unipolar drift resistance, bipolar p-n junctions suffer a much larger built-in forward voltage drop ($V_F \\approx 2.5\\text{--}3.2\\text{ V}$ vs. $0.7\\text{ V}$ in Si), which can actually raise conduction loss at low voltages or low currents.",
+     "Misconception: 'Commercial SiC and GaN parts can routinely run at $500\\,^{\\circ}\\text{C}$.' Correction: Although intrinsic carrier generation stays negligible past $500\\,^{\\circ}\\text{C}$, practical junction temperatures are still typically capped at $150\\text{--}175\\,^{\\circ}\\text{C}$ (up to $200\\,^{\\circ}\\text{C}$ in specialty packages) due to solder, wirebond, mold-compound, and gate-oxide reliability limits."
+    ],
+    "quiz": [
+     {
+      "q": "Holding $V_B$, $\\varepsilon_s$, and $\\mu_n$ fixed, if a semiconductor's critical electric field $E_c$ increases by $10\\times$, how does the ideal 1D NPT unipolar drift specific on-resistance $R_{\\text{on,sp}}$ scale?",
+      "options": [
+       "Drops by $10\\times$",
+       "Drops by $100\\times$",
+       "Drops by $1000\\times$, because the drift layer shrinks $10\\times$ in thickness and supports $100\\times$ higher doping",
+       "Stays unchanged because it depends only on mobility"
+      ],
+      "answer": 2,
+      "explain": "Since $W_D = 2V_B/E_c$ and $N_D = \\varepsilon_s E_c^2/(2qV_B)$, the specific on-resistance scales as $R_{\\text{on,sp}} = 4V_B^2/(\\varepsilon_s \\mu_n E_c^3) \\propto E_c^{-3}$, yielding a $1000\\times$ reduction."
+     },
+     {
+      "q": "What is the fundamental reason 4H-SiC and GaN maintain p-n junction blocking at much higher temperatures than silicon?",
+      "options": [
+       "Their carrier mobilities rise rapidly with temperature",
+       "Their larger $E_g$ exponentially suppresses intrinsic carrier concentration $n_i \\propto \\exp(-E_g/(2k_B T))$",
+       "They experience no lattice phonon scattering at high temperature",
+       "Their donors cannot ionize below $300\\,^{\\circ}\\text{C}$"
+      ],
+      "answer": 1,
+      "explain": "Thermal loss of blocking occurs when $n_i(T)$ approaches the drift doping $N_D$; tripling $E_g$ sits in the negative exponent and suppresses $n_i$ by ~18–20 orders of magnitude at 300 K."
+     },
+     {
+      "q": "Why can a $1200\\text{ V}$ 4H-SiC unipolar MOSFET replace a bipolar silicon IGBT?",
+      "options": [
+       "4H-SiC has a narrower bandgap and lower turn-on knee voltage",
+       "4H-SiC's high $E_c$ keeps unipolar drift resistance low without minority-carrier injection, eliminating IGBT turn-off current tails",
+       "4H-SiC has $10\\times$ higher bulk electron mobility than silicon",
+       "4H-SiC cannot form p-n junctions"
+      ],
+      "answer": 1,
+      "explain": "Si IGBTs rely on minority-carrier conductivity modulation to tolerate a thick $1200\\text{ V}$ drift layer, incurring turn-off tail losses; 4H-SiC achieves low on-resistance purely with majority electrons, enabling fast, low-loss switching."
+     }
+    ]
+   }
+  },
+  "sic_mosfet": {
+   "zh": {
+    "summary": "4H-SiC 功率 MOSFET 将宽禁带极低漂移区电阻与天然热氧化 $\\text{SiO}_2$ 栅介质结合，在 $650\\text{ V--}3.3\\text{ kV}$ 实现无拖尾电流的高速单极开关，但其设计核心必须同时攻克低沟道迁移率与高栅氧电场两大物理瓶颈。",
+    "analogy": "如果把 $1200\\text{ V}$ 硅功率 MOSFET 比作一条 80 公里长的崎岖慢速国道，那么 SiC 功率 MOSFET 就像把这段国道压缩成了一条仅 10 公里、车道宽阔百倍的高速公路（漂移区电阻暴降）；但出入口收费站（$\text{SiC}/\text{SiO}_2$ 沟道界面）却布满了不少坑洼（碳相关界面陷阱），导致车辆进出速度受限，而且紧邻高压路段的玻璃顶棚（栅氧化层）承受的压强会被自动放大约 2.5 倍，必须靠路旁的混凝土挡墙（p 阱屏蔽）来遮护。这个类比无法完全体现量子隧穿击穿、界面态随温度去陷阱化以及不同晶面迁移率各向异性等微观物理效应。",
+    "principle": [
+     "4H-SiC 是唯一能够通过热氧化直接生长出高质量二氧化硅（$\\text{SiO}_2$）栅介质的宽禁带半导体，这使得垂直型 SiC 功率 MOSFET（包括平面双注入 DMOSFET 与沟槽型 UMOSFET）得以量产。在结构上，器件在重掺杂 $n^+$ 衬底上外延生长一层薄而较高掺杂的 $n^-$ 漂移区（如 $1200\\text{ V}$ 器件仅约 $10\\ \\mu\\text{m}$、$N_D \\sim 10^{16}\\text{ cm}^{-3}$），再通过高温离子注入形成 $p$ 阱与 $n^+$ 源区（因杂质在 SiC 中的热扩散系数极低，无法像 Si 那样靠高温推结扩散）。导通时仅靠多数载流子（电子）从源极经反型沟道、JFET 区流向漂移区和漏极，没有 IGBT 的少数载流子存储电荷与关断拖尾电流，开关损耗可比同级 Si IGBT 降低 $50\\%\\text{--}80\\%$。",
+     "然而，由于 4H-SiC 的漂移区比导通电阻 $R_{\\text{drift,sp}}$ 已被压低到 $\\sim 0.5\\text{--}1\\text{ m}\\Omega\\cdot\\text{cm}^2$，原本在高压硅 MOSFET 中微不足道的沟道电阻 $R_{\\text{ch,sp}}$ 跃升为总电阻的关键瓶颈（常占总 $R_{\\text{on,sp}}$ 的 $25\\%\\text{--}45\\%$）。根本原因在于 $\\text{SiC}/\\text{SiO}_2$ 界面在热氧化过程中容易残留碳簇与近界面氧化物陷阱（NITs），在导带底附近形成高达 $D_{it} \\sim 10^{11}\\text{--}10^{12}\\text{ cm}^{-2}\\text{eV}^{-1}$ 的界面态密度（即使经过 NO/$\\text{N}_2\\text{O}$ 氮化退火，仍比 $\\text{Si}/\\text{SiO}_2$ 高一至两个数量级）。这些陷阱既俘获反型层电子，又引入强烈库仑散射，把平面硅面 $(0001)$ 的有效沟道迁移率压低到仅 $\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。在交互动画中调节栅源电压滑块 $V_{GS}$ 时，你会看到必须将 $V_{GS}$ 推高到 $+15\\text{--}18\\text{ V}$ 才能充分压低 $R_{\\text{ch,sp}}$；而沟槽 MOSFET 通过消除 JFET 区并利用迁移率更高的非极性晶面（如 $a$ 面 $(11\\bar{2}0)$ 或 $m$ 面 $(1\\bar{1}00)$）进一步压缩元胞间距和导通电阻。",
+     "第二个致命约束是阻断态下的栅氧电场保护。由静电学法向电位移连续条件（忽略界面电荷），$\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$，由于 $\\varepsilon_{r,\\text{SiC}} \\approx 9.7$ 而 $\\varepsilon_{r,\\text{ox}} \\approx 3.9$，栅氧化层内的电场会被放大约 $2.5$ 倍！若 SiC 表面电场达到 $2.5\\text{ MV/cm}$，紧邻的 $\\text{SiO}_2$ 将承受高达 $6.2\\text{ MV/cm}$ 的恐怖电场，迅速诱发 Fowler-Nordheim 隧穿与经时介质击穿（TDDB，长期可靠上限通常需控制在 $E_{\\text{ox}} \\lesssim 3\\text{--}4\\text{ MV/cm}$）。拖动动画中的漏源高压滑块 $V_{DS}$ 观察电场云图，你会清晰看到跨过 $\\text{SiC}/\\text{SiO}_2$ 界面时电场突然跳升 $2.5$ 倍；因此平面 DMOSFET 靠窄 JFET 间隙夹断屏蔽栅氧，沟槽 MOSFET 则必须在沟槽底部或侧壁引入接地深 $p$ 屏蔽区，把高电场锁在 SiC 体内。",
+     "温度特性上，拖动温度滑块 $T$ 时可观察到两种相反趋势的竞争：升温使界面陷阱热释放（去陷阱化），导致阈值电压 $V_{th}$ 下降且 $\\mu_{\\text{ch}}$ 略微上升，从而使 $R_{\\text{ch}}$ 随温度升高反而减小；但漂移区体迁移率受声学声子散射按 $\\mu_{\\text{drift}} \\propto T^{-2.2\\text{--}-2.5}$ 显著下降，使 $R_{\\text{drift}}$ 升高。两者叠加使 SiC MOSFET 在高温大电流下仍保持正温度系数（利于多管并联均流），但随温度上升的倍率明显比硅 MOSFET 平缓。此外，其内置 $p\\text{-}n$ 体二极管反向恢复电荷 $Q_{rr}$ 极小，但正向压降高达 $2.7\\text{--}3.5\\text{ V}$（宽禁带效应），故实际电路常通过死区后的第三象限同步整流导通来降低续流损耗。"
+    ],
+    "equations": [
+     {
+      "name": "总比导通电阻分解",
+      "tex": "R_{\\text{on,sp}} = R_{\\text{ch,sp}} + R_{\\text{JFET,sp}} + R_{\\text{drift,sp}} + R_{\\text{sub,sp}} + R_{\\text{c,sp}}",
+      "meaning": "垂直功率 MOSFET 单位有源面积的串联电阻组成；在 $1200\\text{ V}$ SiC MOSFET 中 $R_{\\text{drift,sp}}$ 极小，$R_{\\text{ch,sp}}$ 与 $R_{\\text{JFET,sp}}$ 成为主要优化对象（沟槽结构可消除 $R_{\\text{JFET,sp}}$）。",
+      "vars": [
+       [
+        "R_{\\text{on,sp}}",
+        "总比导通电阻",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "R_{\\text{ch,sp}}",
+        "反型沟道比电阻",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "R_{\\text{JFET,sp}}",
+        "相邻 p 阱间 JFET 区比电阻",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "R_{\\text{drift,sp}}",
+        "外延漂移区比电阻",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "R_{\\text{sub,sp}}, R_{\\text{c,sp}}",
+        "衬底与欧姆接触比电阻",
+        "\\Omega\\cdot\\text{cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "条形元胞沟道比电阻",
+      "tex": "R_{\\text{ch,sp}} = \\frac{L_{\\text{ch}} P_{\\text{cell}}}{2 \\mu_{\\text{ch}} C_{\\text{ox}} (V_{GS} - V_{th})}",
+      "meaning": "在长沟道、缓变沟道近似及深线性区（$V_{DS} \\ll V_{GS} - V_{th}$）下，对称平面条形元胞（每个元胞节距含两侧两条沟道）的单位面积沟道电阻；说明为何需要缩小 $L_{\\text{ch}}$、$P_{\\text{cell}}$ 并采用高驱动电压 $V_{GS}$。",
+      "vars": [
+       [
+        "L_{\\text{ch}}",
+        "有效沟道长度",
+        "\\text{cm}"
+       ],
+       [
+        "P_{\\text{cell}}",
+        "元胞节距（cell pitch）",
+        "\\text{cm}"
+       ],
+       [
+        "\\mu_{\\text{ch}}",
+        "有效沟道反型层迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "单位面积栅氧电容（$\\varepsilon_{\\text{ox}}/t_{\\text{ox}}$）",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "V_{GS}, V_{th}",
+        "栅源驱动电压与阈值电压",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "栅氧界面高斯定律约束",
+      "tex": "E_{\\text{ox}} = \\frac{\\varepsilon_{\\text{SiC}}}{\\varepsilon_{\\text{ox}}} E_{\\text{SiC}} \\approx 2.49\\, E_{\\text{SiC}}",
+      "meaning": "无界面净电荷近似下，垂直于 $\\text{SiC}/\\text{SiO}_2$ 界面的电位移连续条件；揭示阻断态下栅氧化层电场被放大约 2.5 倍，必须通过 $p$ 阱/沟槽屏蔽将表面 $E_{\\text{SiC}}$ 压低至 $\\lesssim 1.5\\text{ MV/cm}$。",
+      "vars": [
+       [
+        "E_{\\text{ox}}",
+        "栅氧化层内法向电场",
+        "\\text{MV/cm}"
+       ],
+       [
+        "E_{\\text{SiC}}",
+        "界面处 SiC 侧法向电场",
+        "\\text{MV/cm}"
+       ],
+       [
+        "\\varepsilon_{\\text{SiC}}, \\varepsilon_{\\text{ox}}",
+        "4H-SiC（$9.7\\varepsilon_0$）与 $\\text{SiO}_2$（$3.9\\varepsilon_0$）介电常数",
+        "\\text{F/cm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在强反型深线性区（$V_{DS} \\ll V_{GS} - V_{th}$）与缓变沟道近似下，长度为 $L_{\\text{ch}}$、总宽度为 $W$ 的反型沟道电阻为 $R_{\\text{ch}} = \\frac{L_{\\text{ch}}}{W \\mu_{\\text{ch}} C_{\\text{ox}} (V_{GS} - V_{th})}$，其中 $C_{\\text{ox}} = \\varepsilon_{\\text{ox}} / t_{\\text{ox}}$。",
+     "对于节距为 $P_{\\text{cell}}$、条长为 $Z$ 的对称平面 DMOSFET 条形元胞，单个元胞占地面积 $A = P_{\\text{cell}} Z$，而多晶硅栅两侧各有一条并联沟道，总沟道宽度 $W = 2 Z$。",
+     "将沟道电阻乘以元胞面积得到比沟道电阻：$R_{\\text{ch,sp}} = R_{\\text{ch}} \\cdot A = \\frac{L_{\\text{ch}} (P_{\\text{cell}} Z)}{2 Z \\mu_{\\text{ch}} C_{\\text{ox}} (V_{GS} - V_{th})} = \\frac{L_{\\text{ch}} P_{\\text{cell}}}{2 \\mu_{\\text{ch}} C_{\\text{ox}} (V_{GS} - V_{th})}$。",
+     "再考虑阻断态下的 $\\text{SiC}/\\text{SiO}_2$ 界面：由麦克斯韦方程的法向边界条件 $D_{\\perp,\\text{ox}} - D_{\\perp,\\text{SiC}} = \\sigma_{\\text{int}}$，在忽略界面净电荷（$\\sigma_{\\text{int}} \\approx 0$）时得到 $\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$。",
+     "代入 4H-SiC（$\\varepsilon_{r,\\text{SiC}} = 9.7$）与热氧化 $\\text{SiO}_2$（$\\varepsilon_{r,\\text{ox}} = 3.9$），即得 $E_{\\text{ox}} = (9.7 / 3.9) E_{\\text{SiC}} \\approx 2.49\\, E_{\\text{SiC}}$；结合长期可靠限值 $E_{\\text{ox}} \\lesssim 4\\text{ MV/cm}$，反推出界面处 $E_{\\text{SiC}}$ 必须被屏蔽控制在 $\\lesssim 1.6\\text{ MV/cm}$ 以内。"
+    ],
+    "example": "某 $1200\\text{ V}$ 平面条形 4H-SiC DMOSFET 在 $300\\text{ K}$ 下的参数为：$P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$，$L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$，$t_{\\text{ox}} = 50\\text{ nm}$，$\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$V_{th} = 3.0\\text{ V}$，$n^-$ 漂移区厚 $10\\ \\mu\\text{m}$、$N_D = 8\\times 10^{15}\\text{ cm}^{-3}$、体迁移率 $\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。\n1) 栅氧电容：$C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$。\n2) 在 $V_{GS} = 18\\text{ V}$（过驱动 $V_{GS} - V_{th} = 15\\text{ V}$）下的沟道比电阻：\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n   （若改用普通硅 MOSFET 的 $V_{GS} = 12\\text{ V}$ 驱动，过驱动降至 $9\\text{ V}$，$R_{\\text{ch,sp}}$ 会骤增 $67\\%$ 至 $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$！）\n3) 漂移区比电阻：$R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$。可见沟道电阻已接近漂移区电阻的 $70\\%$；加上约 $0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ 的 JFET、衬底与接触电阻，总 $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$。\n4) 栅氧电场校核：若阻断态下经屏蔽后界面处 $E_{\\text{SiC}} = 1.6\\text{ MV/cm}$，则 $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$，正好触及长期可靠性设计红线。",
+    "numbers": "典型 $1200\\text{ V}$ 商用 SiC MOSFET：$R_{\\text{on,sp}} \\approx 2.0\\text{--}4.0\\text{ m}\\Omega\\cdot\\text{cm}^2$，$\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$t_{\\text{ox}} \\approx 40\\text{--}60\\text{ nm}$，$V_{th} \\approx 2.0\\text{--}4.0\\text{ V}$；推荐栅驱 $V_{GS} = +15\\text{--}18\\text{ V} / -3\\text{--}-5\\text{ V}$；体二极管正向压降 $V_F \\approx 2.7\\text{--}3.5\\text{ V}$，额定结温 $T_{j,\\max} = 175\\,^{\\circ}\\text{C}$。",
+    "history": "虽然 1990 年代初就演示了实验室级 4H-SiC MOSFET，但极高的 $\\text{SiC}/\\text{SiO}_2$ 界面态长期制约了量产，直到 NO/$\\text{N}_2\\text{O}$ 氮化界面钝化与低微管缺陷外延工艺成熟。2011 年，Cree（现 Wolfspeed）推出全球首款商用 $1200\\text{ V}$ SiC 功率 MOSFET（CMF20120D）；2018 年特斯拉在 Model 3 主驱逆变器中率先大规模采用 SiC MOSFET，彻底引爆了汽车与新能源功率半导体革新。",
+    "applications": "广泛应用于 $800\\text{ V}$/$400\\text{ V}$ 电动汽车主驱逆变器、车载充电机（OBC）、大功率直流超充桩、光伏与储能逆变器以及工业高频电机驱动。",
+    "misconceptions": [
+     "误区：“SiC MOSFET 可以直接套用硅 MOSFET 的 $0\\text{ V}/+10\\text{ V}$ 驱动电路。”纠正：由于 $\\mu_{\\text{ch}}$ 较低且跨导相对偏软，$+10\\text{ V}$ 下 SiC MOSFET 往往未能充分饱和导通，导致 $R_{\\text{on}}$ 偏高与发热剧增；同时高速开关的极高 $dv/dt$ 容易通过米勒电容引发误导通，因此通常需要 $+15\\text{--}18\\text{ V}$ 开通与 $-3\\text{--}-5\\text{ V}$ 关断负压。",
+     "误区：“SiC MOSFET 的导通电阻几乎全来自漂移区，和高压硅 MOSFET 一样。”纠正：在 $650\\text{--}1200\\text{ V}$ 级别，SiC 的漂移区电阻已经极小，沟道电阻与 JFET 电阻往往合计占据总导通电阻的一半左右，这也是各大厂商从平面 DMOS 演进到沟槽 UMOS 的核心动因。",
+     "误区：“SiC MOSFET 存在基面位错（BPD）双极退化，所以绝对不能使用其体二极管。”纠正：现代低 BPD 外延工艺已将双极堆垛层错风险大幅抑制；即便如此，出于体二极管 $V_F \\approx 3\\text{ V}$ 损耗偏高的效率考量，工程中通常仍让 MOSFET 沟道在死区后同步导通以承担续流电流。"
+    ],
+    "quiz": [
+     {
+      "q": "为什么在 $1200\\text{ V}$ 4H-SiC 功率 MOSFET 中，沟道电阻 $R_{\\text{ch,sp}}$ 在总导通电阻中的占比远高于同耐压硅 MOSFET？",
+      "options": [
+       "SiC 的外延漂移区比硅更厚",
+       "SiC 漂移区电阻大幅下降，而 $\\text{SiC}/\\text{SiO}_2$ 界面陷阱（$D_{it}$）将有效沟道迁移率限制在约 $20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$",
+       "SiC 无法热氧化形成 $\\text{SiO}_2$ 栅介质",
+       "SiC 衬底是绝缘体"
+      ],
+      "answer": 1,
+      "explain": "4H-SiC 极高的 $E_c$ 把 $1200\\text{ V}$ 漂移区电阻压缩到了亚毫欧·平方厘米级，使得受界面态散射制约的低迁移率反型沟道成为主要电阻分量。"
+     },
+     {
+      "q": "在阻断态下，若平面 4H-SiC（$\\varepsilon_r \\approx 9.7$）靠近栅氧化层（$\\varepsilon_r \\approx 3.9$）一侧的法向电场达到 $2.0\\text{ MV/cm}$（忽略界面电荷），则栅氧化层内部电场约为多少？",
+      "options": [
+       "约 $0.8\\text{ MV/cm}$",
+       "约 $2.0\\text{ MV/cm}$",
+       "约 $5.0\\text{ MV/cm}$，已超过长期可靠设计上限（$\\lesssim 3\\text{--}4\\text{ MV/cm}$）",
+       "$0\\text{ MV/cm}$，因为氧化层不导电"
+      ],
+      "answer": 2,
+      "explain": "由电位移连续性 $E_{\\text{ox}} = (\\varepsilon_{\\text{SiC}}/\\varepsilon_{\\text{ox}}) E_{\\text{SiC}} \\approx (9.7/3.9)\\times 2.0 \\approx 5.0\\text{ MV/cm}$，远高于安全 TDDB 裕量，故必须通过 $p$ 阱屏蔽降低界面电场。"
+     },
+     {
+      "q": "SiC 功率 MOSFET 驱动电路通常采用 $+15\\text{--}18\\text{ V}$ 开通、$-3\\text{--}-5\\text{ V}$ 关断的主要原因是什么？",
+      "options": [
+       "为了让漂移区进入雪崩击穿状态",
+       "高正压用于克服低 $\\mu_{\\text{ch}}$、充分压低沟道电阻，负压关断则用于在适中 $V_{th}$ 与高 $dv/dt$ 下防止米勒误导通",
+       "因为 SiC 没有栅极电容",
+       "为了让内置体二极管在导通期正向导通"
+      ],
+      "answer": 1,
+      "explain": "高栅压 $V_{GS}$ 增大过驱动电压 $(V_{GS}-V_{th})$ 以降低高占比的 $R_{\\text{ch}}$；关断负压为高速开关下的米勒感应电压提供安全噪声裕量。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "4H-SiC power MOSFETs pair a wide-bandgap low-resistance drift region with native thermally grown $\\text{SiO}_2$ gate dielectrics to deliver tail-free unipolar switching from $650\\text{ V}$ to $3.3\\text{ kV}$, provided designers overcome low channel mobility and amplified gate-oxide electric fields.",
+    "analogy": "If a $1200\\text{ V}$ silicon MOSFET is an 80 km congested backroad, a SiC MOSFET shrinks it into a 10 km multi-lane expressway (dramatically lower drift resistance)—yet the entrance tollbooth (the $\\text{SiC}/\\text{SiO}_2$ channel interface) is bumpy with carbon-related traps that slow traffic down, and the glass canopy (gate oxide) above the highway experiences $2.5\\times$ amplified pressure whenever high voltage is blocked, requiring concrete side shields (p-well shielding) to keep it from shattering. The analogy omits microscopic effects such as Fowler-Nordheim tunneling, temperature-assisted detrapping, and crystal-face mobility anisotropy.",
+    "principle": [
+     "4H-SiC is unique among wide-bandgap semiconductors in that it grows native silicon dioxide ($\\text{SiO}_2$) via thermal oxidation, enabling commercial vertical power MOSFETs in both planar double-implanted (DMOSFET) and trench (UMOSFET) architectures. Built on a heavily doped $n^+$ substrate with a thin, relatively high-doped $n^-$ drift epilayer (only $\\sim 10\\ \\mu\\text{m}$ and $N_D \\sim 10^{16}\\text{ cm}^{-3}$ for $1200\\text{ V}$), the $p$-wells and $n^+$ source regions are formed by high-temperature ion implantation rather than thermal diffusion (dopant diffusivity in SiC is negligible even at $1700\\,^{\\circ}\\text{C}$). Because conduction is purely unipolar (electrons flowing from source through the inversion channel, JFET neck, drift layer, and drain), there is no stored minority-carrier charge and no IGBT turn-off current tail, cutting switching losses by $50\\%\\text{--}80\\%$.",
+     "However, because the drift resistance $R_{\\text{drift,sp}}$ drops to $\\sim 0.5\\text{--}1\\text{ m}\\Omega\\cdot\\text{cm}^2$ at $1200\\text{ V}$, the channel resistance $R_{\\text{ch,sp}}$—negligible in high-voltage Si MOSFETs—becomes a major bottleneck, often contributing $25\\%\\text{--}45\\%$ of total $R_{\\text{on,sp}}$. Thermal oxidation of SiC leaves residual carbon defects and near-interface oxide traps (NITs) near the conduction-band edge, producing an interface trap density $D_{it} \\sim 10^{11}\\text{--}10^{12}\\text{ cm}^{-2}\\text{eV}^{-1}$ even after NO/$\\text{N}_2\\text{O}$ post-oxidation nitridation (still 1–2 orders of magnitude worse than $\\text{Si}/\\text{SiO}_2$). Trapped electrons remove mobile carriers and cause Coulomb scattering, limiting effective channel mobility on the planar Si-face $(0001)$ to $\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$. Dragging the $V_{GS}$ slider in the interactive model shows why gate drive must reach $+15\\text{--}18\\text{ V}$ to pull $R_{\\text{ch,sp}}$ down; trench MOSFETs further reduce $R_{\\text{on,sp}}$ by removing the JFET region, tightening cell pitch, and aligning channels along higher-mobility crystal planes such as the $a$-face $(11\\bar{2}0)$ or $m$-face $(1\\bar{1}00)$.",
+     "The second critical constraint is off-state gate-oxide protection. By continuity of normal electric displacement across an ideal interface, $\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$. Since $\\varepsilon_{r,\\text{SiC}} \\approx 9.7$ and $\\varepsilon_{r,\\text{ox}} \\approx 3.9$, the electric field jumps by $\\approx 2.5\\times$ entering the oxide. An unshielded SiC surface field of $2.5\\text{ MV/cm}$ would subject the oxide to $6.2\\text{ MV/cm}$—far beyond safe long-term Fowler-Nordheim tunneling and time-dependent dielectric breakdown (TDDB) limits (typically $E_{\\text{ox}} \\lesssim 3\\text{--}4\\text{ MV/cm}$). Increasing $V_{DS}$ in the off-state animation clearly reveals this $2.5\\times$ field jump across the oxide boundary, explaining why planar DMOSFETs rely on narrow $p$-well JFET necks to pinch off and shield the oxide, and why trench MOSFETs place grounded deep $p$-shields around the trench bottom.",
+     "Sweeping the temperature slider $T$ exposes two competing mechanisms: rising $T$ thermally detraps electrons from $D_{it}$ (lowering $V_{th}$ and slightly raising $\\mu_{\\text{ch}}$), so $R_{\\text{ch}}$ actually *falls* at moderate temperatures; simultaneously, acoustic-phonon scattering lowers bulk drift mobility as $\\mu_{\\text{drift}} \\propto T^{-2.2\\text{--}-2.5}$, pushing $R_{\\text{drift}}$ upward. The net $R_{\\text{on}}(T)$ maintains a positive temperature coefficient at high current and temperature (favorable for paralleling), though much flatter than in silicon MOSFETs. Meanwhile, the intrinsic $p\\text{-}n$ body diode exhibits tiny reverse recovery charge $Q_{rr}$ but a large forward knee voltage ($V_F \\approx 2.7\\text{--}3.5\\text{ V}$ due to wide $E_g$), so converters commonly use third-quadrant synchronous channel conduction to minimize dead-time losses."
+    ],
+    "equations": [
+     {
+      "name": "Specific On-Resistance Breakdown",
+      "tex": "R_{\\text{on,sp}} = R_{\\text{ch,sp}} + R_{\\text{JFET,sp}} + R_{\\text{drift,sp}} + R_{\\text{sub,sp}} + R_{\\text{c,sp}}",
+      "meaning": "Series components of active-area specific on-resistance in a vertical power MOSFET; at $1200\\text{ V}$ in 4H-SiC, shrinking $R_{\\text{drift,sp}}$ makes $R_{\\text{ch,sp}}$ and $R_{\\text{JFET,sp}}$ prime optimization targets (trench designs eliminate $R_{\\text{JFET,sp}}$).",
+      "vars": [
+       [
+        "R_{\\text{on,sp}}",
+        "Total specific on-resistance",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "R_{\\text{ch,sp}}",
+        "Inversion channel specific resistance",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "R_{\\text{JFET,sp}}",
+        "Inter-well JFET neck specific resistance",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "R_{\\text{drift,sp}}",
+        "Epitaxial drift-layer specific resistance",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "R_{\\text{sub,sp}}, R_{\\text{c,sp}}",
+        "Substrate & ohmic-contact specific resistances",
+        "\\Omega\\cdot\\text{cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Stripe-Cell Specific Channel Resistance",
+      "tex": "R_{\\text{ch,sp}} = \\frac{L_{\\text{ch}} P_{\\text{cell}}}{2 \\mu_{\\text{ch}} C_{\\text{ox}} (V_{GS} - V_{th})}",
+      "meaning": "Specific channel resistance for a symmetric planar stripe cell (two channels per cell pitch) in the deep linear region ($V_{DS} \\ll V_{GS} - V_{th}$) under long-channel, gradual-channel approximations; highlights why short $L_{\\text{ch}}$, tight $P_{\\text{cell}}$, and high $V_{GS}$ are essential.",
+      "vars": [
+       [
+        "L_{\\text{ch}}",
+        "Effective channel length",
+        "\\text{cm}"
+       ],
+       [
+        "P_{\\text{cell}}",
+        "Full cell pitch",
+        "\\text{cm}"
+       ],
+       [
+        "\\mu_{\\text{ch}}",
+        "Effective inversion-channel mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "Gate oxide capacitance per unit area ($\\varepsilon_{\\text{ox}}/t_{\\text{ox}}$)",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "V_{GS}, V_{th}",
+        "Gate-source bias and threshold voltage",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Gate-Oxide Gauss's Law Constraint",
+      "tex": "E_{\\text{ox}} = \\frac{\\varepsilon_{\\text{SiC}}}{\\varepsilon_{\\text{ox}}} E_{\\text{SiC}} \\approx 2.49\\, E_{\\text{SiC}}",
+      "meaning": "Continuity of normal electric displacement across the $\\text{SiC}/\\text{SiO}_2$ interface assuming negligible net interface charge; shows the $2.5\\times$ field amplification inside $\\text{SiO}_2$, requiring shielding to keep interfacial $E_{\\text{SiC}} \\lesssim 1.5\\text{ MV/cm}$.",
+      "vars": [
+       [
+        "E_{\\text{ox}}",
+        "Normal electric field inside gate oxide",
+        "\\text{MV/cm}"
+       ],
+       [
+        "E_{\\text{SiC}}",
+        "Normal electric field in SiC at the interface",
+        "\\text{MV/cm}"
+       ],
+       [
+        "\\varepsilon_{\\text{SiC}}, \\varepsilon_{\\text{ox}}",
+        "Permittivities of 4H-SiC ($9.7\\varepsilon_0$) and $\\text{SiO}_2$ ($3.9\\varepsilon_0$)",
+        "\\text{F/cm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the deep linear regime ($V_{DS} \\ll V_{GS} - V_{th}$) under the long-channel gradual-channel approximation, a MOSFET channel of length $L_{\\text{ch}}$ and total width $W$ has resistance $R_{\\text{ch}} = \\frac{L_{\\text{ch}}}{W \\mu_{\\text{ch}} C_{\\text{ox}} (V_{GS} - V_{th})}$, with $C_{\\text{ox}} = \\varepsilon_{\\text{ox}}/t_{\\text{ox}}$.",
+     "For a symmetric planar DMOSFET stripe cell of pitch $P_{\\text{cell}}$ and stripe length $Z$, the cell area is $A = P_{\\text{cell}} Z$, while both edges of the polysilicon gate form parallel channels giving total width $W = 2 Z$.",
+     "Multiplying $R_{\\text{ch}}$ by cell area $A$ gives the specific channel resistance: $R_{\\text{ch,sp}} = R_{\\text{ch}} A = \\frac{L_{\\text{ch}} (P_{\\text{cell}} Z)}{2 Z \\mu_{\\text{ch}} C_{\\text{ox}} (V_{GS} - V_{th})} = \\frac{L_{\\text{ch}} P_{\\text{cell}}}{2 \\mu_{\\text{ch}} C_{\\text{ox}} (V_{GS} - V_{th})}$.",
+     "For off-state dielectric stress at the $\\text{SiC}/\\text{SiO}_2$ boundary, Gauss's law gives $D_{\\perp,\\text{ox}} - D_{\\perp,\\text{SiC}} = \\sigma_{\\text{int}}$; assuming negligible net interface sheet charge ($\\sigma_{\\text{int}} \\approx 0$), $\\varepsilon_{\\text{ox}} E_{\\text{ox}} = \\varepsilon_{\\text{SiC}} E_{\\text{SiC}}$.",
+     "Inserting $\\varepsilon_{r,\\text{SiC}} = 9.7$ and $\\varepsilon_{r,\\text{ox}} = 3.9$ yields $E_{\\text{ox}} = (9.7 / 3.9) E_{\\text{SiC}} \\approx 2.49\\, E_{\\text{SiC}}$; keeping $E_{\\text{ox}} \\lesssim 4\\text{ MV/cm}$ for long-term TDDB reliability therefore caps the shielded interfacial field in SiC at $\\lesssim 1.6\\text{ MV/cm}$."
+    ],
+    "example": "Consider a $1200\\text{ V}$ planar stripe 4H-SiC DMOSFET at $300\\text{ K}$ with $P_{\\text{cell}} = 8.0\\ \\mu\\text{m}$, $L_{\\text{ch}} = 0.5\\ \\mu\\text{m}$, $t_{\\text{ox}} = 50\\text{ nm}$, $\\mu_{\\text{ch}} = 30\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $V_{th} = 3.0\\text{ V}$, and a $10\\ \\mu\\text{m}$ $n^-$ drift layer doped at $N_D = 8\\times 10^{15}\\text{ cm}^{-3}$ ($\\mu_n = 850\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n1) Gate oxide capacitance: $C_{\\text{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{5.0\\times 10^{-6}} = 6.91\\times 10^{-8}\\text{ F/cm}^2$.\n2) Specific channel resistance at $V_{GS} = 18\\text{ V}$ (overdrive $15\\text{ V}$):\n   $R_{\\text{ch,sp}} = \\frac{(5.0\\times 10^{-5})\\times (8.0\\times 10^{-4})}{2\\times 30\\times 6.91\\times 10^{-8}\\times 15} = \\frac{4.0\\times 10^{-8}}{6.22\\times 10^{-5}} \\approx 6.43\\times 10^{-4}\\ \\Omega\\cdot\\text{cm}^2 = 0.64\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n   (Lowering $V_{GS}$ to a typical silicon-style $12\\text{ V}$ drops overdrive to $9\\text{ V}$ and inflates $R_{\\text{ch,sp}}$ by $67\\%$ to $1.07\\text{ m}\\Omega\\cdot\\text{cm}^2$.)\n3) Specific drift resistance: $R_{\\text{drift,sp}} = \\frac{10^{-3}}{1.602\\times 10^{-19}\\times 850\\times 8\\times 10^{15}} \\approx 0.92\\text{ m}\\Omega\\cdot\\text{cm}^2$. Notice $R_{\\text{ch,sp}}$ is nearly $70\\%$ as large as $R_{\\text{drift,sp}}$; adding $\\sim 0.9\\text{ m}\\Omega\\cdot\\text{cm}^2$ for JFET, substrate, and contacts gives $R_{\\text{on,sp}} \\approx 2.5\\text{ m}\\Omega\\cdot\\text{cm}^2$.\n4) Oxide field check: if $p$-well shielding limits interfacial $E_{\\text{SiC}}$ to $1.6\\text{ MV/cm}$, then $E_{\\text{ox}} = \\frac{9.7}{3.9}\\times 1.6 \\approx 4.0\\text{ MV/cm}$—right at the long-term reliability ceiling.",
+    "numbers": "Typical $1200\\text{ V}$ commercial SiC MOSFETs: $R_{\\text{on,sp}} \\approx 2.0\\text{--}4.0\\text{ m}\\Omega\\cdot\\text{cm}^2$, $\\mu_{\\text{ch}} \\approx 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $t_{\\text{ox}} \\approx 40\\text{--}60\\text{ nm}$, $V_{th} \\approx 2.0\\text{--}4.0\\text{ V}$; gate drive $V_{GS} = +15\\text{--}18\\text{ V} / -3\\text{--}-5\\text{ V}$; body diode $V_F \\approx 2.7\\text{--}3.5\\text{ V}$, $T_{j,\\max} = 175\\,^{\\circ}\\text{C}$.",
+    "history": "Although laboratory 4H-SiC MOSFETs were demonstrated in the early 1990s, severe $\\text{SiC}/\\text{SiO}_2$ interface traps stalled commercialization until NO/$\\text{N}_2\\text{O}$ nitridation annealing and low-micropipe epitaxy matured. In 2011, Cree (now Wolfspeed) released the first commercial $1200\\text{ V}$ SiC power MOSFET (CMF20120D), and Tesla's 2018 adoption of SiC MOSFETs in the Model 3 traction inverter accelerated industry-wide electrification.",
+    "applications": "Widely deployed in $400\\text{ V}/800\\text{ V}$ electric-vehicle traction inverters, onboard chargers (OBCs), DC fast-charging stations, solar/energy-storage inverters, and high-frequency industrial motor drives.",
+    "misconceptions": [
+     "Misconception: 'You can drop a SiC MOSFET into a standard $0\\text{ V}/+10\\text{ V}$ silicon MOSFET gate-drive circuit.' Correction: Because of lower $\\mu_{\\text{ch}}$ and softer transconductance, $+10\\text{ V}$ leaves the channel under-enhanced with high $R_{\\text{on}}$, while rapid $dv/dt$ switching risks parasitic Miller turn-on; SiC MOSFETs typically need $+15\\text{--}18\\text{ V}$ on-state drive and $-3\\text{--}-5\\text{ V}$ off-state bias.",
+     "Misconception: 'Like a high-voltage silicon MOSFET, almost all on-resistance in a $1200\\text{ V}$ SiC MOSFET comes from the drift layer.' Correction: At $650\\text{--}1200\\text{ V}$, SiC drift resistance is so low that channel and JFET resistances frequently make up roughly half of total $R_{\\text{on,sp}}$, driving the industry shift from planar DMOS to trench UMOS designs.",
+     "Misconception: 'Basal-plane dislocation (BPD) bipolar degradation makes the SiC body diode completely unusable.' Correction: Modern BPD-converted epilayers have largely mitigated stacking-fault drift; engineers still prefer synchronous third-quadrant channel conduction primarily to avoid the body diode's high $\\sim 3\\text{ V}$ forward voltage loss."
+    ],
+    "quiz": [
+     {
+      "q": "Why does channel resistance $R_{\\text{ch,sp}}$ represent a much larger share of total $R_{\\text{on,sp}}$ in a $1200\\text{ V}$ 4H-SiC MOSFET than in a $1200\\text{ V}$ silicon MOSFET?",
+      "options": [
+       "The SiC drift epilayer is thicker than in silicon",
+       "SiC drift resistance is dramatically lower while $\\text{SiC}/\\text{SiO}_2$ interface traps ($D_{it}$) limit channel mobility to $\\sim 20\\text{--}50\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$",
+       "SiC cannot form thermally grown $\\text{SiO}_2$",
+       "SiC substrates are electrically insulating"
+      ],
+      "answer": 1,
+      "explain": "4H-SiC's high $E_c$ compresses $1200\\text{ V}$ drift resistance below $\\sim 1\\text{ m}\\Omega\\cdot\\text{cm}^2$, leaving the trap-limited low-mobility channel as a dominant resistance component."
+     },
+     {
+      "q": "In blocking mode, if the normal electric field in 4H-SiC ($\\varepsilon_r \\approx 9.7$) reaches $2.0\\text{ MV/cm}$ at a planar $\\text{SiO}_2$ ($\\varepsilon_r \\approx 3.9$) interface (neglecting interface charge), what is the electric field inside the gate oxide?",
+      "options": [
+       "$\\approx 0.8\\text{ MV/cm}$",
+       "$\\approx 2.0\\text{ MV/cm}$",
+       "$\\approx 5.0\\text{ MV/cm}$, exceeding safe long-term TDDB margins ($\\lesssim 3\\text{--}4\\text{ MV/cm}$)",
+       "$0\\text{ MV/cm}$, since $\\text{SiO}_2$ is an insulator"
+      ],
+      "answer": 2,
+      "explain": "By continuity of electric displacement, $E_{\\text{ox}} = (\\varepsilon_{\\text{SiC}}/\\varepsilon_{\\text{ox}}) E_{\\text{SiC}} \\approx (9.7/3.9)\\times 2.0 \\approx 5.0\\text{ MV/cm}$, which demands $p$-well or trench shielding to protect oxide lifetime."
+     },
+     {
+      "q": "Why do SiC power MOSFET gate drivers typically apply $+15\\text{--}18\\text{ V}$ to turn on and $-3\\text{--}-5\\text{ V}$ to turn off?",
+      "options": [
+       "To push the drift region into avalanche breakdown",
+       "High positive bias overcomes low $\\mu_{\\text{ch}}$ to minimize $R_{\\text{ch}}$, while negative off-bias prevents false Miller $dv/dt$ turn-on given moderate $V_{th}$",
+       "Because SiC MOSFETs lack gate capacitance",
+       "To forward-bias the intrinsic body diode during on-state conduction"
+      ],
+      "answer": 1,
+      "explain": "Higher $V_{GS}$ increases $(V_{GS}-V_{th})$ to suppress channel resistance, and negative turn-off bias provides noise margin against high-$dv/dt$ Miller-induced false turn-on."
+     }
+    ]
+   }
+  },
+  "hemt": {
+   "zh": {
+    "summary": "氮化镓高电子迁移率晶体管（GaN HEMT）利用 AlGaN/GaN 异质结的强自发与压电极化效应，在无需掺杂的情况下于界面量子阱中自发聚集高密度、高迁移率的二维电子气（2DEG），实现了无反向恢复电荷的超高速横向功率与射频开关。",
+    "analogy": "普通掺杂沟道就像把大批汽车塞进布满路障（电离施主杂质）的街道，车越多越容易碰撞减速；而 HEMT 的二维电子气就像把“收费桩”（极化电荷）固定在楼上（AlGaN 势垒界面），把车流吸引到楼下完全干净、无障碍的专用高架桥（未掺杂 GaN 沟道）上疾驰，因此能同时拥有超高车流密度与极高车速。这个类比的局限在于，2DEG 在垂直界面方向上厚度仅几纳米，电子能量已经发生量子化形成子带，且 GaN 体系依靠晶体极化而非传统调制掺杂来诱导电子。",
+    "principle": [
+     "高电子迁移率晶体管（HEMT，又称 MODFET 或 HFET）的最初思想是利用异质结导带台阶 $\\Delta E_C$ 将自由电子与电离杂质在空间上分离，从而消除电离杂质散射。在纤锌矿结构的 AlGaN/GaN 异质结中，这一优势被晶体极化物理推向了极致：沿 $[0001]$（Ga 面）生长的 GaN 与 $\\text{Al}_x\\text{Ga}_{1-x}\\text{N}$ 缺乏中心反演对称性，具有很强的内建自发极化 $P_{\\text{SP}}$；同时由于 $\\text{Al}_x\\text{Ga}_{1-x}\\text{N}$ 的面内晶格常数小于 GaN，薄层 AlGaN 外延在弛豫 GaN 上受到双轴张应变，产生与自发极化同向的压电极化 $P_{\\text{PE}}$。",
+     "在 AlGaN/GaN 界面处，两侧总极化强度的突变产生了极高的正束缚面电荷密度 $\\sigma_{\\text{pol}} = |P_{\\text{SP}}(\\text{AlGaN}) + P_{\\text{PE}}(\\text{AlGaN}) - P_{\\text{SP}}(\\text{GaN})|$（当 Al 组分 $x \\approx 0.25$ 时，$\\sigma_{\\text{pol}}/q \\sim 1.3\\times 10^{13}\\text{ cm}^{-2}$）。即便 AlGaN 势垒与 GaN 沟道完全不进行施主掺杂，这层正极化面电荷也会强烈吸引电子（主要源自 AlGaN 顶表面的施主表面态）落入 GaN 一侧导带底形成的三角形量子阱中，形成面密度高达 $n_s \\sim 1\\times 10^{13}\\text{ cm}^{-2}$、室温迁移率高达 $\\mu \\approx 1500\\text{--}2000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ 的二维电子气（2DEG）——比硅 MOSFET 反型沟道高出一个数量级以上。",
+     "利用一维静电学与电荷控制模型（假设势垒未掺杂、2DEG 集中于界面附近有效质心深度 $\\Delta d$），栅极电压 $V_{GS}$ 通过调制势垒压降线性控制 2DEG 浓度：$n_s(V_{GS}) = \\frac{\\varepsilon_b}{q(d + \\Delta d)}(V_{GS} - V_{th})$。在交互动画中，当你增大 Al 组分 $x$ 或势垒厚度 $d$ 时，极化面电荷或势垒压降增大，三角形量子阱被拉得更深、$n_s$ 升高且阈值电压 $V_{th}$ 更负；当你向负方向拖动栅压滑块 $V_{GS}$ 时，势垒能带被向上抬起，量子阱底部升至费米能级 $E_F$ 以上，2DEG 在 $V_{GS} = V_{th}$ 时彻底夹断。由于 $\\sigma_{\\text{pol}} d / \\varepsilon_b$ 远大于 $(\\phi_B - \\Delta E_C/q)$，标准肖特基栅 AlGaN/GaN HEMT 的 $V_{th} < 0$（通常 $-2\\text{--}-4\\text{ V}$），属于天然耗尽型（常开，d-mode）器件。",
+     "为了满足功率电路“掉电即关断”的失效安全要求，商用功率 GaN HEMT 普遍采用增强型（常关，e-mode，$V_{th} \\approx +1.2\\text{--}+1.7\\text{ V}$）设计——最主流的方法是在栅极下方插入 $p$-GaN 帽层（抬高栅下导带使零偏时 2DEG 耗尽），也可用凹槽栅减薄 $d$ 或与低压硅 MOSFET 级联（cascode）。此外，商用功率 GaN HEMT 多为生长在硅衬底上的横向器件（GaN-on-Si），源、栅、漏位于同一表面，由栅-漏横向漂移区 $L_{GD}$ 承担高压；全器件纯多数载流子导电且无 $p\\text{-}n$ 体二极管，因此反向恢复电荷 $Q_{rr} \\approx 0$，但仍可通过对称 2DEG 沟道在第三象限反向导通（关断态下需 $V_{SD} > V_{th} + |V_{GS,\\text{off}}|$）。工程上还需借助场板（field plate）与 $\\text{SiN}_x$ 钝化抑制高 $V_{DS}$ 下的表面/缓冲层电子俘获（即动态 $R_{\\text{on}}$ 升高或“电流崩塌”效应）。"
+    ],
+    "equations": [
+     {
+      "name": "异质结界面极化面电荷",
+      "tex": "\\sigma_{\\text{pol}} = \\left| P_{\\text{SP}}(\\text{AlGaN}) + P_{\\text{PE}}(\\text{AlGaN}) - P_{\\text{SP}}(\\text{GaN}) \\right|",
+      "meaning": "Ga 面纤锌矿 AlGaN/GaN 界面处因自发极化差与张应变压电极化共同产生的固定正束缚面电荷密度（假设 GaN 完全弛豫、AlGaN 赝晶应变生长）。",
+      "vars": [
+       [
+        "\\sigma_{\\text{pol}}",
+        "界面正极化束缚面电荷密度",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "P_{\\text{SP}}",
+        "自发极化强度",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "P_{\\text{PE}}",
+        "应变诱导压电极化强度",
+        "\\text{C/cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "2DEG 浓度与阈值电压（电荷控制模型）",
+      "tex": "n_s(V_{GS}) = \\frac{\\sigma_{\\text{pol}}}{q} - \\frac{\\varepsilon_b}{q d}\\!\\left(\\phi_B + \\frac{E_F(n_s)}{q} - \\frac{\\Delta E_C}{q} - V_{GS}\\right), \\quad V_{th} \\approx \\phi_B - \\frac{\\Delta E_C}{q} - \\frac{\\sigma_{\\text{pol}} d}{\\varepsilon_b}",
+      "meaning": "一维静电近似下未掺杂势垒肖特基栅 HEMT 的 2DEG 面密度与夹断阈值电压；当 $V_{th}$ 处近似 $E_F \\approx 0$ 时可见强 $\\sigma_{\\text{pol}}$ 天然导致 $V_{th} < 0$（常开）。",
+      "vars": [
+       [
+        "n_s",
+        "二维电子气面密度",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "\\varepsilon_b",
+        "AlGaN 势垒层介电常数",
+        "\\text{F/cm}"
+       ],
+       [
+        "d",
+        "AlGaN 势垒层厚度",
+        "\\text{cm}"
+       ],
+       [
+        "\\phi_B",
+        "栅极肖特基势垒高度",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta E_C",
+        "AlGaN/GaN 导带偏移量",
+        "\\text{eV}"
+       ],
+       [
+        "E_F",
+        "界面处费米能级相对 GaN 导带底的高度",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "2DEG 方块电阻",
+      "tex": "R_{\\text{sh}} = \\frac{1}{q \\mu_{2\\text{DEG}} n_s}",
+      "meaning": "表征 2DEG 沟道在低电场下的平面导电能力；极高的 $n_s$ 与无杂质散射的高 $\\mu_{2\\text{DEG}}$ 共同带来极低的方块电阻（约 $300\\text{--}450\\ \\Omega/\\square$）。",
+      "vars": [
+       [
+        "R_{\\text{sh}}",
+        "2DEG 方块电阻",
+        "\\Omega/\\square"
+       ],
+       [
+        "\\mu_{2\\text{DEG}}",
+        "2DEG 室温电子迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "沿垂直于 Ga 面 AlGaN/GaN 界面的 $z$ 轴建立一维能带闭环：从栅金属费米能级出发，经肖特基势垒 $q\\phi_B$、AlGaN 势垒电势降 $q E_b d$、异质结导带台阶 $-\\Delta E_C$ 回到 GaN 导带底，再经 $E_F(n_s)$ 回到平衡（或偏置 $qV_{GS}$）下的参考费米能级，得 $q\\phi_B - q E_b d - \\Delta E_C + E_F(n_s) = q V_{GS}$。",
+     "在未掺杂 AlGaN 势垒中体空间电荷近似为零，故势垒内电场 $E_b$ 为常数；对界面应用高斯定律（忽略 GaN 缓冲层极弱背景电场）得到界面净正电荷与势垒电场的关系：$\\varepsilon_b E_b = \\sigma_{\\text{pol}} - q n_s$。",
+     "将 $E_b = (\\sigma_{\\text{pol}} - q n_s)/\\varepsilon_b$ 代入第 1 步的能带电势平衡方程：$q\\phi_B - \\frac{q d}{\\varepsilon_b}(\\sigma_{\\text{pol}} - q n_s) - \\Delta E_C + E_F(n_s) = q V_{GS}$。",
+     "整理求解 $n_s$，即得电荷控制方程：$n_s = \\frac{\\sigma_{\\text{pol}}}{q} - \\frac{\\varepsilon_b}{q d}\\!\\left(\\phi_B + \\frac{E_F(n_s)}{q} - \\frac{\\Delta E_C}{q} - V_{GS}\\right)$。",
+     "令夹断条件 $n_s \\to 0$（同时近似 $E_F(0) \\approx 0$），解得阈值电压 $V_{th} = \\phi_B - \\frac{\\Delta E_C}{q} - \\frac{\\sigma_{\\text{pol}} d}{\\varepsilon_b}$；考虑三角形量子阱内 2DEG 有限质心深度 $\\Delta d$（对应 $E_F(n_s)$ 对 $n_s$ 的线性近似），线性化后可简洁写作 $n_s(V_{GS}) \\approx \\frac{\\varepsilon_b}{q(d + \\Delta d)}(V_{GS} - V_{th})$。"
+    ],
+    "example": "考虑 $300\\text{ K}$ 下未掺杂 Ga 面 $\\text{Al}_{0.25}\\text{Ga}_{0.75}\\text{N}/\\text{GaN}$ 肖特基栅 HEMT：势垒厚 $d = 20\\text{ nm} = 2.0\\times 10^{-6}\\text{ cm}$，$\\varepsilon_r = 9.0$（$\\varepsilon_b = 7.97\\times 10^{-13}\\text{ F/cm}$），极化面密度 $\\sigma_{\\text{pol}}/q = 1.30\\times 10^{13}\\text{ cm}^{-2}$（$\\sigma_{\\text{pol}} = 2.08\\times 10^{-6}\\text{ C/cm}^2$），$\\phi_B = 1.30\\text{ V}$，$\\Delta E_C / q = 0.35\\text{ V}$，$\\mu_{2\\text{DEG}} = 1800\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。\n1) 极化诱导压降：$\\frac{\\sigma_{\\text{pol}} d}{\\varepsilon_b} = \\frac{2.08\\times 10^{-6}\\times 2.0\\times 10^{-6}}{7.97\\times 10^{-13}} \\approx 5.23\\text{ V}$。\n2) 阈值电压：$V_{th} \\approx 1.30 - 0.35 - 5.23 = -4.28\\text{ V}$（典型常开耗尽型特性）。\n3) 零栅压（$V_{GS} = 0\\text{ V}$）时的 2DEG 面密度（取典型界面费米能级 $E_F/q \\approx 0.15\\text{ V}$）：\n   $\\frac{\\varepsilon_b}{q d} = \\frac{7.97\\times 10^{-13}}{1.602\\times 10^{-19}\\times 2.0\\times 10^{-6}} \\approx 2.49\\times 10^{12}\\text{ cm}^{-2}\\text{V}^{-1}$，\n   $n_s(0) = 1.30\\times 10^{13} - 2.49\\times 10^{12}\\times (1.30 + 0.15 - 0.35) \\approx 1.03\\times 10^{13}\\text{ cm}^{-2}$。\n4) 2DEG 方块电阻：$R_{\\text{sh}} = \\frac{1}{1.602\\times 10^{-19}\\times 1800\\times 1.03\\times 10^{13}} \\approx 337\\ \\Omega/\\square$，展现了极佳的横向导电能力。",
+    "numbers": "典型 AlGaN/GaN HEMT（$x \\approx 0.20\\text{--}0.25$，$d \\approx 15\\text{--}25\\text{ nm}$）：$n_s \\approx 0.8\\text{--}1.3\\times 10^{13}\\text{ cm}^{-2}$，$\\mu_{2\\text{DEG}} \\approx 1500\\text{--}2000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$R_{\\text{sh}} \\approx 300\\text{--}450\\ \\Omega/\\square$；常关 $p$-GaN 栅功率器件：$V_{th} \\approx +1.2\\text{--}+1.7\\text{ V}$，$V_{GS,\\text{on}} = 5\\text{--}6\\text{ V}$，$Q_{rr} \\approx 0$，开关频率可达数百 kHz 至数 MHz。",
+    "history": "1980 年，富士通公司的三村高志（Takashi Mimura）发明了首个 AlGaAs/GaAs HEMT，开创了基于二维电子气的超高速晶体管时代。1993 年，Asif Khan 等人首次演示了 AlGaN/GaN HEMT；随后 1990 年代末 Ambacher 等人系统阐明了自发与压电极化形成无掺杂 2DEG 的物理机制，推动 GaN HEMT 在 2010 年后大规模进入射频功放与 GaN-on-Si 消费/数据中心电源市场。",
+    "applications": "在 $100\\text{--}650\\text{ V}$ 功率领域主导紧凑型氮化镓快充、AI 服务器与数据中心 48 V/PFC 电源、微型光伏逆变器及激光雷达脉冲驱动；在射频领域（GaN-on-SiC）是 5G 基站宏功放、卫星通信与相控阵雷达的核心器件。",
+    "misconceptions": [
+     "误区：“GaN HEMT 的 2DEG 是通过在 GaN 沟道里重掺杂硅原子产生的。”纠正：恰恰相反，GaN 沟道和 AlGaN 势垒通常故意不掺杂以消除电离杂质散射；高达 $\\sim 10^{13}\\text{ cm}^{-2}$ 的电子是由界面极化束缚正电荷从表面态吸引汇聚而成的。",
+     "误区：“GaN HEMT 没有体二极管，所以无法流过反向（第三象限）电流。”纠正：GaN HEMT 是横向对称多数载流子器件，只要漏极电位低于源极并使栅-漏电压超过阈值（$V_{GD} > V_{th}$），2DEG 沟道就能自然反向导通且 $Q_{rr} \\approx 0$；只是在栅极关断（$V_{GS} \\le 0$）时反向导通压降约等于 $V_{th} + |V_{GS}|$，因此同样推荐同步整流。",
+     "误区：“所有 GaN 功率开关都像 SiC MOSFET 一样用 $+15\\text{ V}$ 栅压驱动。”纠正：主流 $p$-GaN 栅增强型 GaN HEMT 的栅极耐压裕量非常窄（典型驱动 $+5\\text{--}6\\text{ V}$，绝对上限常仅 $7\\text{ V}$），施加 $+15\\text{ V}$ 会瞬间击穿栅极，必须使用专用低压高速栅驱或集成驱动芯片。"
+    ],
+    "quiz": [
+     {
+      "q": "在未掺杂的 Ga 面 AlGaN/GaN HEMT 中，高达 $\\sim 10^{13}\\text{ cm}^{-2}$ 的二维电子气（2DEG）最主要的物理来源是什么？",
+      "options": [
+       "在 GaN 沟道内部直接进行重 $n^+$ 硅掺杂",
+       "AlGaN/GaN 异质结界面处的自发极化与压电极化突变形成固定正束缚面电荷，将电子吸引聚集到 GaN 三角量子阱中",
+       "室温下 GaN 禁带中的热本征载流子激发",
+       "漏电极向沟道注入大量空穴"
+      ],
+      "answer": 1,
+      "explain": "纤锌矿 AlGaN 与 GaN 之间强烈的自发极化差和张应变压电极化在界面形成高密度正束缚面电荷，无需体掺杂即可在导带量子阱中诱导出高密度 2DEG。"
+     },
+     {
+      "q": "为什么基本肖特基栅 AlGaN/GaN HEMT 天然是常开型（$V_{th} < 0$），商用功率器件通常如何将其改造为常关型（$V_{th} > 0$）？",
+      "options": [
+       "零栅压下极化 2DEG 已自然存在；通过在栅下加入 $p$-GaN 帽层（或采用凹槽栅、级联结构）抬高栅下导带，使 $V_{GS}=0$ 时耗尽 2DEG",
+       "GaN 无法被电场耗尽，只能串联机械继电器关断",
+       "AlGaN 势垒带负极化电荷，需靠重 $n^+$ 掺杂变成常关",
+       "肖特基接触的势垒高度天然为负值"
+      ],
+      "answer": 0,
+      "explain": "强正极化电荷使 $\\sigma_{\\text{pol}} d/\\varepsilon_b$ 很大，导致基本 HEMT 在 $V_{GS}=0$ 时已形成导电 2DEG；商用常关器件最常用 $p$-GaN 栅来抬升栅下能带、实现零偏夹断。"
+     },
+     {
+      "q": "与传统硅功率 MOSFET 相比，GaN HEMT 的反向恢复电荷 $Q_{rr}$ 呈现什么特征？",
+      "options": [
+       "因存在 2DEG，其 $Q_{rr}$ 远大于硅 MOSFET",
+       "几乎为零（$Q_{rr} \\approx 0$），因为器件没有 $p\\text{-}n$ 体二极管，完全依靠多数载流子电子导电",
+       "GaN HEMT 完全无法导通反向电流，不存在反向恢复概念",
+       "与硅 MOSFET 相同，因为两者都做在硅晶圆上"
+      ],
+      "answer": 1,
+      "explain": "GaN HEMT 是无 $p\\text{-}n$ 体二极管的纯单极型器件，反向导通时同样没有少数载流子存储与复合，因此 $Q_{rr} \\approx 0$，极适合硬开关图腾柱 PFC 等拓扑。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Gallium nitride High Electron Mobility Transistors (GaN HEMTs) harness strong spontaneous and piezoelectric polarization at an AlGaN/GaN heterojunction to induce an undoped, ultra-high-mobility two-dimensional electron gas (2DEG), enabling lateral power and RF switching with virtually zero reverse recovery charge.",
+    "analogy": "A conventionally doped channel is like packing cars onto a street littered with bollards (ionized donor atoms)—more cars mean more collisions and lower speed. A HEMT's 2DEG moves the attractive charges onto an upper deck (the AlGaN interface) so electrons flow along an obstacle-free expressway (the undoped GaN quantum well) below, achieving both extreme carrier density and high mobility simultaneously. The analogy breaks down because the 2DEG is only a few nanometers thick perpendicular to the interface, quantizing electron motion into discrete subbands, and because AlGaN/GaN relies on crystal polarization rather than conventional modulation doping.",
+    "principle": [
+     "The original High Electron Mobility Transistor (HEMT, also called MODFET or HFET) separated mobile electrons from ionized donors across a heterojunction conduction-band offset $\\Delta E_C$ to eliminate ionized-impurity scattering. In wurtzite AlGaN/GaN heterostructures, crystal polarization takes this idea even further: grown along the $[0001]$ (Ga-face) axis, both GaN and $\\text{Al}_x\\text{Ga}_{1-x}\\text{N}$ lack inversion symmetry and possess strong built-in spontaneous polarization ($P_{\\text{SP}}$). Because $\\text{Al}_x\\text{Ga}_{1-x}\\text{N}$ has a smaller in-plane lattice constant than GaN, a thin pseudomorphic AlGaN barrier grown on relaxed GaN experiences biaxial tensile strain, adding piezoelectric polarization ($P_{\\text{PE}}$) in the same direction.",
+     "The abrupt polarization discontinuity at the AlGaN/GaN interface creates a massive fixed positive bound sheet charge $\\sigma_{\\text{pol}} = |P_{\\text{SP}}(\\text{AlGaN}) + P_{\\text{PE}}(\\text{AlGaN}) - P_{\\text{SP}}(\\text{GaN})|$ (reaching $\\sigma_{\\text{pol}}/q \\sim 1.3\\times 10^{13}\\text{ cm}^{-2}$ for $x \\approx 0.25$). Even with zero intentional doping in both the AlGaN barrier and the GaN channel, this positive sheet charge pulls electrons—primarily from donor-like states at the AlGaN top surface—into the narrow triangular quantum well on the GaN side of $\\Delta E_C$, forming a two-dimensional electron gas (2DEG) with sheet density $n_s \\sim 1\\times 10^{13}\\text{ cm}^{-2}$ and room-temperature mobility $\\mu \\approx 1500\\text{--}2000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, more than an order of magnitude above a silicon MOSFET inversion layer.",
+     "Under 1D electrostatics and the charge-control approximation (undoped barrier, 2DEG centroid at depth $\\Delta d$), the gate bias $V_{GS}$ modulates the 2DEG linearly via $n_s(V_{GS}) = \\frac{\\varepsilon_b}{q(d + \\Delta d)}(V_{GS} - V_{th})$. In the interactive animation, increasing the Al mole fraction $x$ or barrier thickness $d$ deepens the triangular well below $E_F$, boosting $n_s$ and shifting $V_{th}$ more negative; sweeping $V_{GS}$ negative tilts the barrier band upward until the well rises above $E_F$ and pinches off the 2DEG at $V_{GS} = V_{th}$. Because $\\sigma_{\\text{pol}} d / \\varepsilon_b$ easily exceeds $(\\phi_B - \\Delta E_C/q)$, a basic Schottky-gate AlGaN/GaN HEMT has $V_{th} < 0$ (typically $-2\\text{ to }-4\\text{ V}$) and is inherently depletion-mode (normally-on).",
+     "For fail-safe power electronics, commercial GaN switches are engineered as enhancement-mode (e-mode, normally-off, $V_{th} \\approx +1.2\\text{ to }+1.7\\text{ V}$) devices—most commonly by adding a $p$-GaN cap beneath the gate to lift the conduction band and deplete the 2DEG at $V_{GS} = 0$, or via gate recessing or a cascode with a low-voltage Si MOSFET. Unlike vertical SiC MOSFETs, power GaN HEMTs are typically lateral devices grown on silicon wafers (GaN-on-Si), blocking voltage across the lateral gate-drain drift region $L_{GD}$. Purely majority-carrier conduction with no $p\\text{-}n$ body diode yields $Q_{rr} \\approx 0$, while the symmetric 2DEG still supports third-quadrant reverse conduction once $V_{GD} > V_{th}$ (with an off-state reverse drop of $V_{SD} \\approx V_{th} + |V_{GS,\\text{off}}|$). Field plates and $\\text{SiN}_x$ passivation are essential to suppress high-$V_{DS}$ electron trapping (dynamic $R_{\\text{on}}$ rise or current collapse)."
+    ],
+    "equations": [
+     {
+      "name": "Interface Polarization Sheet Charge",
+      "tex": "\\sigma_{\\text{pol}} = \\left| P_{\\text{SP}}(\\text{AlGaN}) + P_{\\text{PE}}(\\text{AlGaN}) - P_{\\text{SP}}(\\text{GaN}) \\right|",
+      "meaning": "Fixed positive bound sheet charge at a Ga-face wurtzite AlGaN/GaN interface from spontaneous polarization mismatch plus tensile-strain piezoelectric polarization (assuming relaxed GaN and pseudomorphic AlGaN).",
+      "vars": [
+       [
+        "\\sigma_{\\text{pol}}",
+        "Interface polarization bound sheet charge density",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "P_{\\text{SP}}",
+        "Spontaneous polarization",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "P_{\\text{PE}}",
+        "Strain-induced piezoelectric polarization",
+        "\\text{C/cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "2DEG Sheet Density & Threshold Voltage",
+      "tex": "n_s(V_{GS}) = \\frac{\\sigma_{\\text{pol}}}{q} - \\frac{\\varepsilon_b}{q d}\\!\\left(\\phi_B + \\frac{E_F(n_s)}{q} - \\frac{\\Delta E_C}{q} - V_{GS}\\right), \\quad V_{th} \\approx \\phi_B - \\frac{\\Delta E_C}{q} - \\frac{\\sigma_{\\text{pol}} d}{\\varepsilon_b}",
+      "meaning": "1D electrostatic charge-control law for an undoped-barrier Schottky-gate HEMT; setting $E_F \\approx 0$ at pinch-off shows why strong $\\sigma_{\\text{pol}}$ produces a normally-on $V_{th} < 0$.",
+      "vars": [
+       [
+        "n_s",
+        "2DEG electron sheet density",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "\\varepsilon_b",
+        "AlGaN barrier permittivity",
+        "\\text{F/cm}"
+       ],
+       [
+        "d",
+        "AlGaN barrier thickness",
+        "\\text{cm}"
+       ],
+       [
+        "\\phi_B",
+        "Gate Schottky barrier height",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta E_C",
+        "AlGaN/GaN conduction-band offset",
+        "\\text{eV}"
+       ],
+       [
+        "E_F",
+        "Fermi level above GaN conduction band edge at interface",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "2DEG Sheet Resistance",
+      "tex": "R_{\\text{sh}} = \\frac{1}{q \\mu_{2\\text{DEG}} n_s}",
+      "meaning": "Low-field lateral sheet resistance of the 2DEG channel; simultaneous high $n_s$ and impurity-free high $\\mu_{2\\text{DEG}}$ yield low $R_{\\text{sh}} \\approx 300\\text{--}450\\ \\Omega/\\square$.",
+      "vars": [
+       [
+        "R_{\\text{sh}}",
+        "2DEG sheet resistance",
+        "\\Omega/\\square"
+       ],
+       [
+        "\\mu_{2\\text{DEG}}",
+        "Room-temperature 2DEG electron mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Trace a 1D energy-band loop normal to the Ga-face AlGaN/GaN interface from the gate metal Fermi level, over the Schottky barrier $q\\phi_B$, across the AlGaN barrier potential drop $q E_b d$, down the conduction-band offset $-\\Delta E_C$, and up by $E_F(n_s)$ to the channel Fermi level shifted by $qV_{GS}$: $q\\phi_B - q E_b d - \\Delta E_C + E_F(n_s) = q V_{GS}$.",
+     "In an undoped AlGaN barrier, bulk space charge is negligible so the barrier field $E_b$ is uniform. Applying Gauss's law across the interface (neglecting weak buffer fields in GaN) relates $E_b$ to the net interface charge: $\\varepsilon_b E_b = \\sigma_{\\text{pol}} - q n_s$.",
+     "Substitute $E_b = (\\sigma_{\\text{pol}} - q n_s)/\\varepsilon_b$ into the band-alignment equation from step 1: $q\\phi_B - \\frac{q d}{\\varepsilon_b}(\\sigma_{\\text{pol}} - q n_s) - \\Delta E_C + E_F(n_s) = q V_{GS}$.",
+     "Solve for $n_s$ to obtain the charge-control relation: $n_s = \\frac{\\sigma_{\\text{pol}}}{q} - \\frac{\\varepsilon_b}{q d}\\!\\left(\\phi_B + \\frac{E_F(n_s)}{q} - \\frac{\\Delta E_C}{q} - V_{GS}\\right)$.",
+     "Imposing pinch-off ($n_s \\to 0$ with $E_F(0) \\approx 0$) yields $V_{th} = \\phi_B - \\frac{\\Delta E_C}{q} - \\frac{\\sigma_{\\text{pol}} d}{\\varepsilon_b}$. Accounting for the finite 2DEG centroid depth $\\Delta d$ in the triangular well (equivalently linearizing $E_F(n_s)$) simplifies the above-threshold density to $n_s(V_{GS}) \\approx \\frac{\\varepsilon_b}{q(d + \\Delta d)}(V_{GS} - V_{th})$."
+    ],
+    "example": "Consider an undoped Ga-face $\\text{Al}_{0.25}\\text{Ga}_{0.75}\\text{N}/\\text{GaN}$ Schottky-gate HEMT at $300\\text{ K}$ with barrier thickness $d = 20\\text{ nm} = 2.0\\times 10^{-6}\\text{ cm}$, $\\varepsilon_r = 9.0$ ($\\varepsilon_b = 7.97\\times 10^{-13}\\text{ F/cm}$), $\\sigma_{\\text{pol}}/q = 1.30\\times 10^{13}\\text{ cm}^{-2}$ ($\\sigma_{\\text{pol}} = 2.08\\times 10^{-6}\\text{ C/cm}^2$), $\\phi_B = 1.30\\text{ V}$, $\\Delta E_C/q = 0.35\\text{ V}$, and $\\mu_{2\\text{DEG}} = 1800\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$.\n1) Polarization voltage drop: $\\frac{\\sigma_{\\text{pol}} d}{\\varepsilon_b} = \\frac{2.08\\times 10^{-6}\\times 2.0\\times 10^{-6}}{7.97\\times 10^{-13}} \\approx 5.23\\text{ V}$.\n2) Threshold voltage: $V_{th} \\approx 1.30 - 0.35 - 5.23 = -4.28\\text{ V}$ (inherently normally-on).\n3) Zero-bias ($V_{GS} = 0\\text{ V}$) 2DEG sheet density (using typical $E_F/q \\approx 0.15\\text{ V}$):\n   $\\frac{\\varepsilon_b}{q d} = \\frac{7.97\\times 10^{-13}}{1.602\\times 10^{-19}\\times 2.0\\times 10^{-6}} \\approx 2.49\\times 10^{12}\\text{ cm}^{-2}\\text{V}^{-1}$,\n   $n_s(0) = 1.30\\times 10^{13} - 2.49\\times 10^{12}\\times (1.30 + 0.15 - 0.35) \\approx 1.03\\times 10^{13}\\text{ cm}^{-2}$.\n4) 2DEG sheet resistance: $R_{\\text{sh}} = \\frac{1}{1.602\\times 10^{-19}\\times 1800\\times 1.03\\times 10^{13}} \\approx 337\\ \\Omega/\\square$, confirming high lateral conductivity without channel doping.",
+    "numbers": "Typical AlGaN/GaN HEMTs ($x \\approx 0.20\\text{--}0.25$, $d \\approx 15\\text{--}25\\text{ nm}$): $n_s \\approx 0.8\\text{--}1.3\\times 10^{13}\\text{ cm}^{-2}$, $\\mu_{2\\text{DEG}} \\approx 1500\\text{--}2000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $R_{\\text{sh}} \\approx 300\\text{--}450\\ \\Omega/\\square$; e-mode $p$-GaN gate power HEMTs: $V_{th} \\approx +1.2\\text{--}+1.7\\text{ V}$, $V_{GS,\\text{on}} = 5\\text{--}6\\text{ V}$, $Q_{rr} \\approx 0$, switching from hundreds of kHz into the MHz range.",
+    "history": "Takashi Mimura at Fujitsu invented the first AlGaAs/GaAs HEMT in 1980, launching 2DEG-based high-speed transistors. Asif Khan and colleagues demonstrated the first AlGaN/GaN HEMT in 1993, and Oliver Ambacher's late-1990s polarization framework explained how undoped wurtzite nitrides generate $10^{13}\\text{ cm}^{-2}$ 2DEGs—paving the way for modern GaN-on-SiC RF amplifiers and GaN-on-Si power converters.",
+    "applications": "Dominates $100\\text{--}650\\text{ V}$ high-frequency power conversion (compact USB-C fast chargers, AI data-center 48 V and PFC stages, solar microinverters, LiDAR pulse drivers) as well as high-power RF amplifiers (5G base stations, satellite links, and phased-array radar on GaN-on-SiC).",
+    "misconceptions": [
+     "Misconception: 'The 2DEG in a GaN HEMT comes from heavily doping the GaN channel with silicon donors.' Correction: Both the GaN channel and AlGaN barrier are typically left intentionally undoped to avoid ionized-impurity scattering; the $\\sim 10^{13}\\text{ cm}^{-2}$ electrons are drawn into the quantum well by fixed positive polarization charge at the heterointerface.",
+     "Misconception: 'Because a GaN HEMT has no body diode, it cannot conduct reverse (third-quadrant) current.' Correction: A GaN HEMT is a laterally symmetric majority-carrier device that conducts reverse current freely through the 2DEG whenever $V_{GD} > V_{th}$, with $Q_{rr} \\approx 0$; when held off ($V_{GS} \\le 0$), the reverse drop is roughly $V_{th} + |V_{GS}|$, so synchronous rectification is still used to minimize dead-time loss.",
+     "Misconception: 'Power GaN HEMTs use the same $+15\\text{ V}$ gate drive as SiC MOSFETs.' Correction: Mainstream $p$-GaN e-mode GaN HEMTs have very tight gate-voltage headroom (typically driven at $+5\\text{--}6\\text{ V}$ with an absolute maximum near $7\\text{ V}$); applying $+15\\text{ V}$ will immediately destroy the gate, requiring dedicated low-voltage high-speed drivers."
+    ],
+    "quiz": [
+     {
+      "q": "In an undoped Ga-face AlGaN/GaN HEMT, what is the primary physical origin of the high-density 2DEG ($n_s \\sim 10^{13}\\text{ cm}^{-2}$)?",
+      "options": [
+       "Heavy $n^+$ silicon doping placed directly inside the GaN channel",
+       "Spontaneous and piezoelectric polarization discontinuity at the AlGaN/GaN interface creating a fixed positive bound sheet charge that attracts electrons into the GaN quantum well",
+       "Intrinsic thermal carrier generation in GaN at $300\\text{ K}$",
+       "Hole injection from the drain electrode"
+      ],
+      "answer": 1,
+      "explain": "The mismatch in spontaneous polarization plus tensile-strain piezoelectric polarization produces a dense positive bound sheet charge at the interface, inducing a 2DEG without channel doping."
+     },
+     {
+      "q": "Why is a basic Schottky-gate AlGaN/GaN HEMT normally-on ($V_{th} < 0$), and how do commercial power switches make it normally-off ($V_{th} > 0$)?",
+      "options": [
+       "The polarization-induced 2DEG already exists at $V_{GS}=0$; adding a $p$-GaN gate cap (or gate recess / cascode) lifts the conduction band under the gate to deplete the 2DEG at $V_{GS}=0$",
+       "GaN cannot be depleted electrostatically and requires a mechanical disconnect",
+       "AlGaN carries negative polarization charge and needs $n^+$ doping to become normally-off",
+       "Schottky barriers always have negative barrier height"
+      ],
+      "answer": 0,
+      "explain": "Because $\\sigma_{\\text{pol}} d/\\varepsilon_b$ is large, the 2DEG is present at zero bias; commercial e-mode devices typically place a $p$-GaN layer under the gate to raise the band and pinch off the channel at $V_{GS}=0$."
+     },
+     {
+      "q": "How does the reverse recovery charge $Q_{rr}$ of a GaN HEMT compare with that of a silicon power MOSFET?",
+      "options": [
+       "It is much larger due to the dense 2DEG",
+       "It is virtually zero ($Q_{rr} \\approx 0$) because a GaN HEMT lacks a $p\\text{-}n$ body diode and conducts purely via majority electrons",
+       "GaN HEMTs cannot conduct reverse current at all",
+       "It is identical because both are built on silicon substrates"
+      ],
+      "answer": 1,
+      "explain": "Without a $p\\text{-}n$ body diode, reverse conduction in a GaN HEMT involves no stored minority carriers, giving $Q_{rr} \\approx 0$ and enabling efficient hard-switched totem-pole PFC topologies."
+     }
+    ]
+   }
+  }
+ }
+}

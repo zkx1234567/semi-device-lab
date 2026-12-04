@@ -1,0 +1,1676 @@
+{
+ "topic": {
+  "optical_absorption": {
+   "zh": {
+    "summary": "当入射光子能量超过半导体禁带宽度 $E_g$ 时，价带电子吸收光子跃迁至导带产生电子-空穴对，光强随深度按指数规律衰减。",
+    "analogy": "可以把半导体想象成一台只收大面额硬币的自动售货机：禁带宽度 $E_g$ 就是最低售价，面额不够（长波长）的光子直接穿过去被当成透明，面额够大的光子则被收下并吐出一对自由载流子，多出来的零钱瞬间变成热量散发掉。这个类比在直接与间接带隙的区别上会失效——对硅这类间接带隙材料，光有够大的“钱”还不行，还必须刚好碰上一颗晶格声子帮忙凑齐动量，因此吸收效率比直接带隙材料低几个数量级。",
+    "principle": [
+     "半导体与光相互作用的核心是带间光吸收（band-to-band absorption）：能量为 $E_{\\text{ph}} = h\\nu = hc/\\lambda$ 的光子若满足 $h\\nu \\ge E_g$，即可将价带电子激发到导带，同时在价带留下一个空穴，形成一对光生电子-空穴对。若 $h\\nu < E_g$，理想本征半导体无法发生带间跃迁，对光近乎透明；对应的临界截止波长为 $\\lambda_c = hc/E_g$（300 K 下硅的 $E_g = 1.12\\text{ eV}$，故 $\\lambda_c \\approx 1.11\\ \\mu\\text{m}$）。当 $h\\nu > E_g$ 时，多余能量 $h\\nu - E_g$ 会在皮秒量级内通过发射光学声子迅速弛豫为晶格热，称为热化损失（thermalization）。",
+     "吸收强度由吸收系数 $\\alpha(\\lambda)$ 刻画，它强烈依赖于能带结构。在 GaAs、InP 等直接带隙半导体中，导带底与价带顶位于相同的波矢 $\\mathbf{k}$ 处，电子无需改变动量即可直接跃迁；在抛物线能带近似下，$\\alpha \\propto (h\\nu - E_g)^{1/2}$，带边以上迅速跃升至 $10^4\\text{--}10^5\\text{ cm}^{-1}$。在硅、锗等间接带隙半导体中，跃迁必须借助吸收或发射声子（能量 $E_p$）来满足准动量守恒，属于二阶微扰过程，$\\alpha \\propto (h\\nu - E_g \\pm E_p)^2$，因此在近红外和红光波段吸收很弱（$10^1\\text{--}10^3\\text{ cm}^{-1}$），直到紫外波段接近硅的直接带隙（约 $3.4\\text{ eV}$）时 $\\alpha$ 才陡增至 $10^5\\text{ cm}^{-1}$ 以上。",
+     "在忽略薄膜多次反射干涉（单程传播近似）且材料均匀的条件下，进入半导体表面的光子通量随深度 $x$ 按朗伯-比尔定律指数衰减，特征穿透深度为 $L_\\alpha = 1/\\alpha$。单位体积每秒产生的光生载流子对数即光生率 $G(x)$，它同样在表面最大并随深度指数下降。在低注入条件（$\\Delta n \\ll n_0$ 或 $p_0$）及稳态均匀光生下，过剩载流子浓度由复合寿命 $\\tau$ 决定：$\\Delta n = \\Delta p = G\\tau$。",
+     "拖动交互动画中的波长滑块从蓝光（$450\\text{ nm}$）移向近红外（$950\\text{ nm}$）时，你会看到硅中穿透深度 $1/\\alpha$ 从不足 $0.5\\ \\mu\\text{m}$ 剧增至约 $60\\ \\mu\\text{m}$，吸收曲线明显变缓；一旦越过 $1.11\\ \\mu\\text{m}$，光束几乎无衰减穿透整片硅片。若切换为 GaAs 或增大厚度滑块，则会观察到直接带隙材料仅需几微米就能吸收几乎全部带边以上光子。"
+    ],
+    "equations": [
+     {
+      "name": "光子能量与截止波长",
+      "tex": "E_{\\text{ph}} = \\frac{hc}{\\lambda} \\approx \\frac{1.240}{\\lambda\\,(\\mu\\text{m})}\\text{ eV}, \\quad \\lambda_c = \\frac{hc}{E_g}",
+      "meaning": "将光波长换算为光子能量，并给出带间吸收的理论长波截止点；忽略激子吸收、带尾态与自由载流子吸收。",
+      "vars": [
+       [
+        "E_{\\text{ph}}",
+        "入射光子能量",
+        "eV"
+       ],
+       [
+        "\\lambda",
+        "真空波长",
+        "μm"
+       ],
+       [
+        "\\lambda_c",
+        "吸收截止波长",
+        "μm"
+       ],
+       [
+        "E_g",
+        "半导体禁带宽度",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "朗伯-比尔定律（光子通量衰减）",
+      "tex": "\\Phi(x) = \\Phi_0 (1 - R)\\, e^{-\\alpha x}",
+      "meaning": "描述进入半导体内部后的光子通量随深度呈指数衰减；假设均匀介质、单色光且忽略背面反射干涉。",
+      "vars": [
+       [
+        "\\Phi(x)",
+        "深度 x 处的光子通量",
+        "cm⁻²·s⁻¹"
+       ],
+       [
+        "\\Phi_0",
+        "入射到表面的光子通量",
+        "cm⁻²·s⁻¹"
+       ],
+       [
+        "R",
+        "表面光学反射率",
+        "1 (无量纲)"
+       ],
+       [
+        "\\alpha",
+        "光吸收系数",
+        "cm⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "光生载流子产生率",
+      "tex": "G(x) = -\\frac{d\\Phi}{dx} = \\alpha \\Phi_0 (1 - R)\\, e^{-\\alpha x}",
+      "meaning": "给出单位时间单位体积产生的电子-空穴对数；假设每个被吸收的光子恰好产生一对载流子（内量子产额为 1，不含高能光子的多激子倍增）。",
+      "vars": [
+       [
+        "G(x)",
+        "深度 x 处的光生率",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "\\alpha",
+        "光吸收系数",
+        "cm⁻¹"
+       ],
+       [
+        "\\Phi_0",
+        "入射光子通量",
+        "cm⁻²·s⁻¹"
+       ],
+       [
+        "x",
+        "距受光表面的深度",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "直接与间接带隙吸收边",
+      "tex": "\\alpha_{\\text{dir}} \\propto (h\\nu - E_g)^{1/2}, \\quad \\alpha_{\\text{ind}} \\propto (h\\nu - E_g \\pm E_p)^2",
+      "meaning": "对比直接跃迁与声子辅助间接跃迁在带边附近的吸收系数随光子能量的变化规律；基于抛物线能带与允许跃迁近似。",
+      "vars": [
+       [
+        "\\alpha_{\\text{dir}}",
+        "直接带隙吸收系数",
+        "cm⁻¹"
+       ],
+       [
+        "\\alpha_{\\text{ind}}",
+        "间接带隙吸收系数",
+        "cm⁻¹"
+       ],
+       [
+        "h\\nu",
+        "光子能量",
+        "eV"
+       ],
+       [
+        "E_p",
+        "参与动量守恒的声子能量",
+        "eV"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑一束单色平面光垂直入射到半导体表面，入射功率密度为 $P_0$，则入射光子通量为 $\\Phi_0 = P_0 / (h\\nu)$；扣除表面反射比例 $R$ 后，透入表层 $x = 0^+$ 的通量为 $\\Phi(0^+) = \\Phi_0(1 - R)$。",
+     "在深度 $x$ 到 $x + dx$ 的薄层内，被吸收的光子通量与局部通量 $\\Phi(x)$ 及厚度 $dx$ 成正比，比例系数定义为吸收系数 $\\alpha$：$d\\Phi = -\\alpha \\Phi(x)\\,dx$。",
+     "分离变量并从 $x = 0^+$ 积分到深度 $x$：$\\int_{\\Phi(0^+)}^{\\Phi(x)} \\frac{d\\Phi'}{\\Phi'} = -\\int_0^x \\alpha\\,dx'$，在均匀材料（$\\alpha$ 为常数）下得到 $\\Phi(x) = \\Phi_0(1 - R)e^{-\\alpha x}$。",
+     "假设每个被吸收的光子以 100% 概率激发出一对电子-空穴对，薄层内单位体积的光生率为吸收通量随深度的衰减率：$G(x) = -d\\Phi/dx = \\alpha\\Phi_0(1 - R)e^{-\\alpha x}$。",
+     "对厚度为 $d$ 的半导体层积分总光生通量：$\\int_0^d G(x)\\,dx = \\Phi_0(1 - R)(1 - e^{-\\alpha d})$，由此可见要吸收大部分透入光，器件吸收区厚度需与穿透深度 $1/\\alpha$ 相当或更大。"
+    ],
+    "example": "波长 $\\lambda = 850\\text{ nm}$、功率密度 $P_0 = 10\\text{ mW/cm}^2$ 的激光垂直照射 $300\\text{ K}$ 下的 $d = 20\\ \\mu\\text{m}$ 硅片，表面反射率 $R = 0.30$，该波长下硅的吸收系数 $\\alpha = 500\\text{ cm}^{-1}$。求光子能量、表面光生率及总吸收比例。\n1. 光子能量：$E_{\\text{ph}} = 1.240 / 0.850 = 1.46\\text{ eV} = 2.34 \\times 10^{-19}\\text{ J}$，高于硅的 $E_g = 1.12\\text{ eV}$，可发生带间吸收。\n2. 入射与透入光子通量：$\\Phi_0 = 0.010 / (2.34 \\times 10^{-19}) = 4.28 \\times 10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$；透入通量 $\\Phi_{\\text{in}} = (1 - 0.30)\\Phi_0 = 3.00 \\times 10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$。\n3. 表面光生率：$G(0) = \\alpha\\Phi_{\\text{in}} = 500 \\times 3.00 \\times 10^{16} = 1.50 \\times 10^{19}\\text{ cm}^{-3}\\text{s}^{-1}$。\n4. 穿透深度 $L_\\alpha = 1/500 = 20\\ \\mu\\text{m}$，故 $\\alpha d = 1.0$。透入光中被吸收的比例为 $1 - e^{-1} = 63.2\\%$，占总入射光功率的比例为 $(1 - 0.30) \\times 63.2\\% = 44.2\\%$。",
+    "numbers": "300 K 下硅的 $E_g = 1.12\\text{ eV}$（$\\lambda_c \\approx 1.11\\ \\mu\\text{m}$），穿透深度 $1/\\alpha$ 在 $400\\text{ nm}$ 仅约 $0.1\\ \\mu\\text{m}$，在 $850\\text{ nm}$ 约 $20\\ \\mu\\text{m}$，在 $1000\\text{ nm}$ 超过 $150\\ \\mu\\text{m}$；直接带隙 GaAs（$E_g = 1.42\\text{ eV}$）在 $800\\text{ nm}$ 的 $1/\\alpha$ 仅约 $0.7\\ \\mu\\text{m}$。",
+    "history": "1873 年 Willoughby Smith 在硒中发现光电导现象，1905 年爱因斯坦提出光量子假说解释了阈值频率的本质。20 世纪 50 年代，Dash、Newman 以及 Macfarlane 等人精确测量了高纯单晶硅与锗的吸收边，配合 Bardeen、Blatt 和 Hall（1956）的理论，首次确立了声子辅助间接光吸收机制，为光电探测器与太阳电池的厚度设计奠定了定量基础。",
+    "applications": "光吸收谱与穿透深度直接决定了 CMOS 图像传感器像素深度、硅与薄膜太阳电池的吸收层厚度，以及红外光学窗口与光纤通信探测器的材料选型。",
+    "misconceptions": [
+     "误区：“只要光子能量大于 $E_g$，硅就能在微米尺度内把光全部吸收。” 纠正：硅是间接带隙材料，在近红外（$850\\text{--}1050\\text{ nm}$）吸收系数很低，往往需要几十至数百微米厚度才能充分吸收，这也是晶硅太阳电池远厚于 GaAs 薄膜电池的原因。",
+     "误区：“波长越短、光子能量越高，每个光子就能产生越多电子-空穴对。” 纠正：在常规可见光与近红外波段，无论 $h\\nu$ 比 $E_g$ 高出多少，每个被吸收的光子通常只产生一对电子-空穴对，多余能量几乎全部转化为晶格热量；只有当 $h\\nu$ 达到数倍 $E_g$（深紫外或 X 射线）时才会触发显著的碰撞电离多载流子产生。",
+     "误区：“$h\\nu < E_g$ 时硅的吸收系数严格为零。” 纠正：带间吸收确实截止，但重掺杂半导体仍存在自由载流子吸收、杂质能级吸收及晶格多声子吸收，因此重掺杂硅片在红外波段并不完全透明。"
+    ],
+    "quiz": [
+     {
+      "q": "室温（300 K）下，硅的禁带宽度为 $1.12\\text{ eV}$。以下哪种波长的光在理想本征硅中几乎无法引发带间光吸收？",
+      "options": [
+       "450 nm（蓝光）",
+       "850 nm（近红外）",
+       "1000 nm（近红外）",
+       "1550 nm（光纤通信波段）"
+      ],
+      "answer": 3,
+      "explain": "硅的带间吸收截止波长约为 $\\lambda_c = 1.240 / 1.12 \\approx 1.11\\ \\mu\\text{m}$（$1110\\text{ nm}$）。$1550\\text{ nm}$ 光子能量仅 $0.80\\text{ eV} < 1.12\\text{ eV}$，硅对该波段近乎透明，因此 1550 nm 探测器常选用 InGaAs 或 Ge。"
+     },
+     {
+      "q": "一束光透入均匀半导体后，若吸收系数 $\\alpha = 10^4\\text{ cm}^{-1}$，需要多大厚度才能吸收掉透入光强度的 $63.2\\%$（即 $1 - e^{-1}$）？",
+      "options": [
+       "0.1 μm",
+       "1 μm",
+       "10 μm",
+       "100 μm"
+      ],
+      "answer": 1,
+      "explain": "吸收 $1 - e^{-1}$ 对应的厚度恰好等于穿透深度 $L_\\alpha = 1/\\alpha = 1/(10^4\\text{ cm}^{-1}) = 10^{-4}\\text{ cm} = 1\\ \\mu\\text{m}$。"
+     },
+     {
+      "q": "在带边略上方，为什么直接带隙 GaAs 的吸收系数远大于间接带隙硅？",
+      "options": [
+       "GaAs 的折射率远小于硅，表面反射更少",
+       "GaAs 的载流子迁移率更低，光子更容易被散射",
+       "GaAs 的导带底与价带顶波矢相同，电子跃迁无需声子参与动量守恒",
+       "GaAs 的本征载流子浓度 $n_i$ 远高于硅"
+      ],
+      "answer": 2,
+      "explain": "直接带隙材料导带底与价带顶位于相同的 $\\mathbf{k}$ 点，光吸收是一阶直接过程；间接带隙硅需要同时吸收或发射声子来满足准动量守恒，二阶过程跃迁概率小得多。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "When incident photons have energy exceeding the semiconductor bandgap $E_g$, valence electrons are excited across the gap to create electron-hole pairs while light intensity decays exponentially with depth.",
+    "analogy": "Think of a semiconductor as a vending machine with a strict minimum price equal to $E_g$: any coin below the price (long-wavelength photon) falls straight through untouched, while a coin at or above the price buys exactly one electron-hole pair and instantly dumps the extra change as heat. The analogy breaks down when comparing direct and indirect bandgaps—in an indirect semiconductor like silicon, having enough money is not enough; you also need a passing lattice vibration (phonon) to balance crystal momentum, making the transaction far less probable near the threshold.",
+    "principle": [
+     "Band-to-band optical absorption occurs when a photon of energy $E_{\\text{ph}} = h\\nu = hc/\\lambda$ satisfies $h\\nu \\ge E_g$, promoting an electron from the valence band to the conduction band and leaving behind a hole. Photons with $h\\nu < E_g$ cannot drive interband transitions in an ideal intrinsic crystal, setting a cutoff wavelength $\\lambda_c = hc/E_g$ ($\\approx 1.11\\ \\mu\\text{m}$ for Si at $300\\text{ K}$ with $E_g = 1.12\\text{ eV}$). Any excess energy $h\\nu - E_g$ above the band edge is rapidly shed as lattice phonons within picoseconds—a loss mechanism known as thermalization.",
+     "The strength of absorption is governed by the absorption coefficient $\\alpha(\\lambda)$, which depends sharply on band structure. In direct-bandgap materials such as GaAs and InP, the conduction-band minimum and valence-band maximum sit at the same wavevector $\\mathbf{k}$, allowing momentum-conserving direct transitions with $\\alpha \\propto (h\\nu - E_g)^{1/2}$ under the parabolic-band approximation; $\\alpha$ jumps quickly to $10^4\\text{--}10^5\\text{ cm}^{-1}$. In indirect-bandgap Si and Ge, a phonon of energy $E_p$ must be absorbed or emitted to conserve crystal momentum, making it a weaker second-order process with $\\alpha \\propto (h\\nu - E_g \\pm E_p)^2$ ($10^1\\text{--}10^3\\text{ cm}^{-1}$ across red and near-IR wavelengths) until $h\\nu$ reaches silicon's direct gap near $3.4\\text{ eV}$.",
+     "Under the single-pass approximation (uniform slab, monochromatic light, neglecting Fabry-Pérot interference), photon flux decays exponentially with depth $x$ according to the Beer-Lambert law with characteristic penetration depth $L_\\alpha = 1/\\alpha$. The local optical generation rate $G(x)$ peaks right at the illuminated surface and mirrors this exponential decay. Under steady-state uniform generation and low injection, the excess carrier concentration balances generation against recombination lifetime $\\tau$: $\\Delta n = \\Delta p = G\\tau$.",
+     "When you drag the wavelength slider in the interactive animation from blue ($450\\text{ nm}$) to near-infrared ($950\\text{ nm}$) in silicon, watch the penetration depth $1/\\alpha$ stretch from under $0.5\\ \\mu\\text{m}$ to roughly $60\\ \\mu\\text{m}$, flattening the $G(x)$ profile; cross $1.11\\ \\mu\\text{m}$ and the beam passes cleanly through. Switching the material to GaAs or varying slab thickness immediately reveals why direct-bandgap devices need only a few micrometers to harvest nearly all above-gap photons."
+    ],
+    "equations": [
+     {
+      "name": "Photon Energy & Cutoff Wavelength",
+      "tex": "E_{\\text{ph}} = \\frac{hc}{\\lambda} \\approx \\frac{1.240}{\\lambda\\,(\\mu\\text{m})}\\text{ eV}, \\quad \\lambda_c = \\frac{hc}{E_g}",
+      "meaning": "Relates vacuum wavelength to photon energy and defines the fundamental interband absorption cutoff; neglects excitonic peaks, band-tail states, and free-carrier absorption.",
+      "vars": [
+       [
+        "E_{\\text{ph}}",
+        "Incident photon energy",
+        "eV"
+       ],
+       [
+        "\\lambda",
+        "Vacuum wavelength",
+        "μm"
+       ],
+       [
+        "\\lambda_c",
+        "Absorption cutoff wavelength",
+        "μm"
+       ],
+       [
+        "E_g",
+        "Semiconductor bandgap",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "Beer-Lambert Law (Photon Flux)",
+      "tex": "\\Phi(x) = \\Phi_0 (1 - R)\\, e^{-\\alpha x}",
+      "meaning": "Gives the exponential attenuation of transmitted photon flux with depth; valid for uniform media and single-pass propagation without thin-film interference.",
+      "vars": [
+       [
+        "\\Phi(x)",
+        "Photon flux at depth x",
+        "cm⁻²·s⁻¹"
+       ],
+       [
+        "\\Phi_0",
+        "Incident photon flux at surface",
+        "cm⁻²·s⁻¹"
+       ],
+       [
+        "R",
+        "Surface optical reflectance",
+        "1 (dimensionless)"
+       ],
+       [
+        "\\alpha",
+        "Optical absorption coefficient",
+        "cm⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "Optical Generation Rate",
+      "tex": "G(x) = -\\frac{d\\Phi}{dx} = \\alpha \\Phi_0 (1 - R)\\, e^{-\\alpha x}",
+      "meaning": "Electron-hole pairs generated per unit volume per second; assumes unity internal quantum yield (one pair per absorbed photon, valid below multi-carrier impact-ionization energies).",
+      "vars": [
+       [
+        "G(x)",
+        "Photogeneration rate at depth x",
+        "cm⁻³·s⁻¹"
+       ],
+       [
+        "\\alpha",
+        "Optical absorption coefficient",
+        "cm⁻¹"
+       ],
+       [
+        "\\Phi_0",
+        "Incident photon flux",
+        "cm⁻²·s⁻¹"
+       ],
+       [
+        "x",
+        "Depth below illuminated surface",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "Direct vs. Indirect Absorption Edge",
+      "tex": "\\alpha_{\\text{dir}} \\propto (h\\nu - E_g)^{1/2}, \\quad \\alpha_{\\text{ind}} \\propto (h\\nu - E_g \\pm E_p)^2",
+      "meaning": "Contrasts the near-edge spectral dependence of direct transitions against phonon-assisted indirect transitions under parabolic-band and dipole-allowed approximations.",
+      "vars": [
+       [
+        "\\alpha_{\\text{dir}}",
+        "Direct-bandgap absorption coefficient",
+        "cm⁻¹"
+       ],
+       [
+        "\\alpha_{\\text{ind}}",
+        "Indirect-bandgap absorption coefficient",
+        "cm⁻¹"
+       ],
+       [
+        "h\\nu",
+        "Photon energy",
+        "eV"
+       ],
+       [
+        "E_p",
+        "Phonon energy assisting momentum conservation",
+        "eV"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "For monochromatic light of irradiance $P_0$ at normal incidence, the incident photon flux is $\\Phi_0 = P_0 / (h\\nu)$. After surface reflection loss $R$, the flux entering just inside the semiconductor at $x = 0^+$ is $\\Phi(0^+) = \\Phi_0(1 - R)$.",
+     "Across an infinitesimal slice of thickness $dx$ at depth $x$, the fraction of photons absorbed is proportional to $\\Phi(x)$ and $dx$ with proportionality constant $\\alpha$: $d\\Phi = -\\alpha \\Phi(x)\\,dx$.",
+     "Separating variables and integrating from $x = 0^+$ to $x$ in a uniform material yields $\\ln[\\Phi(x)/\\Phi(0^+)] = -\\alpha x$, hence $\\Phi(x) = \\Phi_0(1 - R)e^{-\\alpha x}$.",
+     "Assuming each absorbed photon creates one electron-hole pair, the local generation rate equals the spatial decay rate of photon flux: $G(x) = -d\\Phi/dx = \\alpha\\Phi_0(1 - R)e^{-\\alpha x}$.",
+     "Integrating $G(x)$ over an absorber of thickness $d$ gives total generated flux $\\int_0^d G(x)\\,dx = \\Phi_0(1 - R)(1 - e^{-\\alpha d})$, showing that efficient capture requires $d$ to be comparable to or larger than $1/\\alpha$."
+    ],
+    "example": "A laser at $\\lambda = 850\\text{ nm}$ with irradiance $P_0 = 10\\text{ mW/cm}^2$ strikes a $d = 20\\ \\mu\\text{m}$ Si slab at $300\\text{ K}$, with surface reflectance $R = 0.30$ and $\\alpha = 500\\text{ cm}^{-1}$. Find the photon energy, surface generation rate, and absorbed fraction.\n1. Photon energy: $E_{\\text{ph}} = 1.240 / 0.850 = 1.46\\text{ eV} = 2.34 \\times 10^{-19}\\text{ J} > 1.12\\text{ eV}$, so interband absorption occurs.\n2. Photon flux: $\\Phi_0 = 0.010 / (2.34 \\times 10^{-19}) = 4.28 \\times 10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$; transmitted into Si, $\\Phi_{\\text{in}} = 0.70 \\times 4.28 \\times 10^{16} = 3.00 \\times 10^{16}\\text{ cm}^{-2}\\text{s}^{-1}$.\n3. Surface generation rate: $G(0) = \\alpha\\Phi_{\\text{in}} = 500 \\times 3.00 \\times 10^{16} = 1.50 \\times 10^{19}\\text{ cm}^{-3}\\text{s}^{-1}$.\n4. Penetration depth $L_\\alpha = 1/500 = 20\\ \\mu\\text{m}$, so $\\alpha d = 1.0$. The slab absorbs $1 - e^{-1} = 63.2\\%$ of the entering light, or $(1 - 0.30) \\times 63.2\\% = 44.2\\%$ of total incident power.",
+    "numbers": "Si at 300 K ($E_g = 1.12\\text{ eV}$, $\\lambda_c \\approx 1.11\\ \\mu\\text{m}$): penetration depth $1/\\alpha \\approx 0.1\\ \\mu\\text{m}$ at $400\\text{ nm}$, $\\approx 20\\ \\mu\\text{m}$ at $850\\text{ nm}$, and $>150\\ \\mu\\text{m}$ at $1000\\text{ nm}$; direct-gap GaAs ($E_g = 1.42\\text{ eV}$) has $1/\\alpha \\approx 0.7\\ \\mu\\text{m}$ at $800\\text{ nm}$.",
+    "history": "Willoughby Smith discovered photoconductivity in selenium in 1873, and Albert Einstein's 1905 light-quantum hypothesis explained why optical excitation has a sharp energy threshold. In the 1950s, Dash and Newman (1955) and Macfarlane et al. (1957–1958) mapped the absorption edges of high-purity Si and Ge, confirming the phonon-assisted indirect-transition theory of Bardeen, Blatt, and Hall (1956).",
+    "applications": "Optical absorption spectra and penetration depths dictate CMOS image sensor pixel depth, absorber thickness in silicon versus thin-film solar cells, and material selection for telecom and infrared photodetectors.",
+    "misconceptions": [
+     "Misconception: \"Any photon with energy above $E_g$ is completely absorbed within a micrometer of silicon.\" Correction: Because Si has an indirect bandgap, its near-IR absorption coefficient is small, requiring tens to hundreds of micrometers for full capture—explaining why crystalline Si solar cells are far thicker than GaAs cells.",
+     "Misconception: \"Higher-energy photons create proportionally more electron-hole pairs.\" Correction: Across visible and near-IR wavelengths, one absorbed photon yields just one electron-hole pair while $h\\nu - E_g$ is lost as heat; multiple pair generation becomes significant only at much higher energies (deep UV or X-rays).",
+     "Misconception: \"Silicon has strictly zero absorption for $h\\nu < E_g$.\" Correction: Interband absorption cuts off, but heavily doped silicon still absorbs below-gap infrared light via free-carrier absorption, defect states, and lattice vibrations."
+    ],
+    "quiz": [
+     {
+      "q": "At 300 K ($E_g = 1.12\\text{ eV}$), which wavelength passes through ideal intrinsic silicon with virtually no band-to-band absorption?",
+      "options": [
+       "450 nm (blue)",
+       "850 nm (near-IR)",
+       "1000 nm (near-IR)",
+       "1550 nm (telecom C-band)"
+      ],
+      "answer": 3,
+      "explain": "Silicon's band-to-band cutoff is $\\lambda_c = 1.240 / 1.12 \\approx 1.11\\ \\mu\\text{m}$ ($1110\\text{ nm}$). At $1550\\text{ nm}$ ($0.80\\text{ eV} < 1.12\\text{ eV}$), Si is essentially transparent, which is why telecom receivers use InGaAs or Ge."
+     },
+     {
+      "q": "If a semiconductor has $\\alpha = 10^4\\text{ cm}^{-1}$ at a given wavelength, what thickness absorbs $63.2\\%$ ($1 - e^{-1}$) of the light entering the surface?",
+      "options": [
+       "0.1 μm",
+       "1 μm",
+       "10 μm",
+       "100 μm"
+      ],
+      "answer": 1,
+      "explain": "Absorbing $1 - e^{-1}$ occurs at one penetration depth $L_\\alpha = 1/\\alpha = 1/(10^4\\text{ cm}^{-1}) = 10^{-4}\\text{ cm} = 1\\ \\mu\\text{m}$."
+     },
+     {
+      "q": "Just above the bandgap, why is $\\alpha$ orders of magnitude higher in direct-gap GaAs than in indirect-gap Si?",
+      "options": [
+       "GaAs has a much lower refractive index, reducing reflection",
+       "Lower mobility in GaAs scatters more photons",
+       "The conduction-band minimum and valence-band maximum align in k-space, requiring no phonon",
+       "GaAs has a much larger intrinsic carrier concentration ni"
+      ],
+      "answer": 2,
+      "explain": "Direct transitions conserve crystal momentum directly as a first-order optical process, whereas indirect transitions in Si require simultaneous phonon absorption or emission, greatly reducing transition probability."
+     }
+    ]
+   }
+  },
+  "photodiode": {
+   "zh": {
+    "summary": "PIN 光电二极管在重掺杂 $p^+$ 与 $n^+$ 区之间插入较厚的本征 $i$ 层，在反向偏置下形成宽而均匀的强电场漂移区，将入射光信号高速、线性地转换为光电流。",
+    "analogy": "可以把 PIN 二极管的耗尽区想象成一条装有高速传送带（强电场）的雨水收集槽：雨滴（光子）落进宽阔的槽里，立刻被传送带以恒定高速送往两端电极形成电流。但槽不能无限加宽——就像传送带越长，雨滴从起点送到终点耗时越久，这就是 PIN 器件在量子效率（多接雨）与渡越时间速度（快送达）之间的固有折衷；而且真实器件中电极间还有电容效应，且强电场下传送带速度会饱和。",
+    "principle": [
+     "普通 $p$-$n$ 光电二极管的耗尽区较窄，大部分长波长光子在中性区被吸收，光生载流子只能靠缓慢的扩散运动漂向结区，不仅部分在途中复合损失掉，还拖慢脉冲响应尾巴，同时窄耗尽区带来较大的结电容。PIN 结构在 $p^+$ 与 $n^+$ 之间夹入一层厚度为 $W_i$ 的本征（实际为极轻掺杂 $\\pi$ 或 $\\nu$）层，施加反向偏置 $V_R$ 后整个 $i$ 层被完全耗尽，内部近似存在均匀强电场 $E \\approx (V_{bi} + V_R)/W_i$。",
+     "在耗尽近似下，绝大多数落入 $i$ 层的光子产生的电子-空穴对立即在强电场下反向高速漂移（通常达到饱和漂移速度 $v_{\\text{sat}}$，硅中约 $10^7\\text{ cm/s}$），极少复合，从而同时提升了外量子效率 $\\eta_{\\text{ext}}$ 与响应速度。反向偏置下的总电流满足含光生项的二极管方程 $I = I_0(e^{qV/(nk_BT)} - 1) - I_{\\text{ph}}$；在第三象限（$V = -V_R \\ll -k_BT/q$）时，反向电流幅值等于光电流与暗电流之和，光电流 $I_{\\text{ph}} = \\mathcal{R} P_{\\text{opt}}$ 与入射光功率保持高度线性关系。",
+     "PIN 探测器的核心设计矛盾是“效率-带宽折衷”（efficiency-bandwidth trade-off）：加厚 $W_i$ 一方面增大光吸收比例 $1 - e^{-\\alpha W_i}$ 并减小平板结电容 $C_j = \\varepsilon_s A / W_i$（提高 $RC$ 带宽 $f_{RC}$），另一方面却拉长了载流子横穿 $i$ 层的渡越时间 $t_{\\text{tr}} = W_i / v_{\\text{sat}}$（降低渡越带宽 $f_{\\text{tr}}$）。总 $3\\text{ dB}$ 带宽近似由两者平方倒数之和决定，因此给定吸收系数与面积时存在最优 $W_i$。",
+     "在交互动画中调节各项参数时：增大入射光功率 $P_{\\text{opt}}$，$I$-$V$ 曲线会整体等距向下平移；增大反向偏置 $V_R$，势垒区电场变陡、载流子漂移加快并压低结电容（直至 $i$ 层完全耗尽后 $C_j$ 趋于常数）；拖动 $i$ 层厚度 $W_i$ 滑块，可以看到量子效率单调上升，而总带宽先升后降，直观呈现 $RC$ 限制区与渡越时间限制区的交汇。"
+    ],
+    "equations": [
+     {
+      "name": "外量子效率（EQE）",
+      "tex": "\\eta_{\\text{ext}} = (1 - R)\\, e^{-\\alpha x_p}\\left(1 - e^{-\\alpha W_i}\\right)",
+      "meaning": "入射光子转化为外电路电子的比例；忽略中性区扩散收集与 $i$ 层内复合，其中 $x_p$ 为顶层 $p^+$ 窗口厚度。",
+      "vars": [
+       [
+        "\\eta_{\\text{ext}}",
+        "外量子效率",
+        "1 (无量纲)"
+       ],
+       [
+        "R",
+        "表面反射率",
+        "1 (无量纲)"
+       ],
+       [
+        "x_p",
+        "顶层 p⁺ 窗口区厚度",
+        "cm"
+       ],
+       [
+        "W_i",
+        "本征 i 层耗尽宽度",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "响应度（Responsivity）",
+      "tex": "\\mathcal{R} = \\frac{I_{\\text{ph}}}{P_{\\text{opt}}} = \\eta_{\\text{ext}}\\frac{q\\lambda}{hc} \\approx \\eta_{\\text{ext}}\\frac{\\lambda\\,(\\mu\\text{m})}{1.240}",
+      "meaning": "单位入射光功率产生的光电流，衡量光电转换灵敏度；在线性非饱和工作区成立。",
+      "vars": [
+       [
+        "\\mathcal{R}",
+        "光电响应度",
+        "A/W"
+       ],
+       [
+        "I_{\\text{ph}}",
+        "光生电流",
+        "A"
+       ],
+       [
+        "P_{\\text{opt}}",
+        "入射光功率",
+        "W"
+       ],
+       [
+        "\\lambda",
+        "入射光波长",
+        "μm"
+       ]
+      ]
+     },
+     {
+      "name": "光照下 $I$-$V$ 特性",
+      "tex": "I = I_0\\left(e^{\\frac{qV}{n k_B T}} - 1\\right) - I_{\\text{ph}}",
+      "meaning": "基于叠加近似（光电流独立于偏压、串联电阻可忽略），描述光照将二极管暗电流曲线整体向下平移。",
+      "vars": [
+       [
+        "I",
+        "总端电流（正向为正）",
+        "A"
+       ],
+       [
+        "I_0",
+        "反向饱和暗电流",
+        "A"
+       ],
+       [
+        "V",
+        "器件端电压",
+        "V"
+       ],
+       [
+        "n",
+        "理想因子（通常 1–2）",
+        "1 (无量纲)"
+       ]
+      ]
+     },
+     {
+      "name": "渡越时间与 $RC$ 联合 $3\\text{ dB}$ 带宽",
+      "tex": "f_{\\text{tr}} \\approx \\frac{0.44\\, v_{\\text{sat}}}{W_i}, \\quad f_{RC} = \\frac{1}{2\\pi R_L C_j}, \\quad f_{3\\text{dB}} \\approx \\left(f_{\\text{tr}}^{-2} + f_{RC}^{-2}\\right)^{-1/2}",
+      "meaning": "评估高速 PIN 探测器的调制带宽极限；假设均匀强电场使载流子以饱和速度 $v_{\\text{sat}}$ 漂移、忽略扩散电流且 $C_j = \\varepsilon_s A/W_i$。",
+      "vars": [
+       [
+        "f_{\\text{tr}}",
+        "渡越时间限制带宽",
+        "Hz"
+       ],
+       [
+        "f_{RC}",
+        "RC 电路限制带宽",
+        "Hz"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "载流子饱和漂移速度",
+        "cm/s"
+       ],
+       [
+        "C_j",
+        "耗尽层结电容",
+        "F"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "设入射光功率为 $P_{\\text{opt}}$，则每秒到达器件表面的光子数为 $\\dot{N}_{\\text{ph}} = P_{\\text{opt}} / (h\\nu) = P_{\\text{opt}}\\lambda / (hc)$。",
+     "扣除表面反射 $(1-R)$ 以及穿过顶层 $p^+$ 区厚度 $x_p$ 的衰减 $e^{-\\alpha x_p}$，在厚度为 $W_i$ 的耗尽 $i$ 层内被吸收的光子比例为 $\\eta_{\\text{ext}} = (1-R)e^{-\\alpha x_p}(1 - e^{-\\alpha W_i})$。",
+     "由于强电场迅速分离电子与空穴，忽略复合时每对光生载流子在外电路贡献电荷 $q$，因此光电流 $I_{\\text{ph}} = q \\eta_{\\text{ext}} \\dot{N}_{\\text{ph}} = \\eta_{\\text{ext}} \\frac{q\\lambda}{hc} P_{\\text{opt}}$，即得响应度 $\\mathcal{R} = \\eta_{\\text{ext}} q\\lambda/(hc)$。",
+     "在全耗尽近似下，PIN 结等效为间距为 $W_i$ 的平行板电容器，$C_j = \\varepsilon_s A / W_i$，接负载电阻 $R_L$ 时的 $RC$ 截止频率为 $f_{RC} = 1/(2\\pi R_L C_j)$。",
+     "载流子以饱和速度 $v_{\\text{sat}}$ 横穿 $W_i$ 所需渡越时间 $t_{\\text{tr}} = W_i/v_{\\text{sat}}$，均匀光生脉冲的频响呈 $\\text{sinc}$ 型，半功率点给出 $f_{\\text{tr}} \\approx 0.44/t_{\\text{tr}} = 0.44 v_{\\text{sat}}/W_i$，与 $f_{RC}$ 合成即得总带宽 $f_{3\\text{dB}}$。"
+    ],
+    "example": "设计一个 $300\\text{ K}$ 下的硅 PIN 光电二极管：$W_i = 10\\ \\mu\\text{m}$，光敏面积 $A = 1.0 \\times 10^{-4}\\text{ cm}^2$（$100\\ \\mu\\text{m} \\times 100\\ \\mu\\text{m}$），负载电阻 $R_L = 50\\ \\Omega$。输入 $\\lambda = 850\\text{ nm}$、$P_{\\text{opt}} = 1.0\\text{ mW}$ 的光，已知增透膜后 $R = 0.05$，超薄 $p^+$ 层满足 $e^{-\\alpha x_p} \\approx 1$，$\\alpha = 500\\text{ cm}^{-1}$，$\\varepsilon_r = 11.7$，$v_{\\text{sat}} = 1.0 \\times 10^7\\text{ cm/s}$。\n1. 外量子效率：$\\alpha W_i = 500 \\times 10^{-3} = 0.50$，故 $\\eta_{\\text{ext}} = (1 - 0.05)(1 - e^{-0.50}) = 0.95 \\times 0.3935 = 37.4\\%$。\n2. 响应度与光电流：$\\mathcal{R} = 0.374 \\times (0.850 / 1.240) = 0.256\\text{ A/W}$，$I_{\\text{ph}} = 0.256 \\times 1.0 \\times 10^{-3} = 0.256\\text{ mA}$。\n3. 结电容与 $RC$ 带宽：$\\varepsilon_s = 11.7 \\times 8.854 \\times 10^{-14} = 1.036 \\times 10^{-12}\\text{ F/cm}$，$C_j = \\varepsilon_s A / W_i = 0.104\\text{ pF}$，$f_{RC} = 1/(2\\pi \\times 50 \\times 1.036 \\times 10^{-13}) = 30.7\\text{ GHz}$。\n4. 渡越带宽与总带宽：$t_{\\text{tr}} = 10^{-3}/10^7 = 100\\text{ ps}$，$f_{\\text{tr}} = 0.44 / (100\\text{ ps}) = 4.4\\text{ GHz}$；总带宽 $f_{3\\text{dB}} = (4.4^{-2} + 30.7^{-2})^{-1/2} \\approx 4.36\\text{ GHz}$，受限于渡越时间。",
+    "numbers": "硅 PIN 探测器在 $850\\text{ nm}$ 典型响应度 $0.4\\text{--}0.6\\text{ A/W}$，暗电流 $\\text{pA--nA}$；光纤通信 InGaAs/InP PIN 在 $1550\\text{ nm}$ 响应度可达 $0.9\\text{--}1.1\\text{ A/W}$，高速器件带宽可达 $40\\text{--}100\\text{ GHz}$。",
+    "history": "1950 年代初，日本学者西泽润一（Jun-ichi Nishizawa）率先提出并研制出 PIN 结构二极管；随后在 1950 年代末至 1962 年，Riesz 与 Lucovsky 等人将 PIN 结构应用于高速光探测。随着低损耗光纤的诞生，Si 与 InGaAs PIN 光电二极管成为现代高速光通信接收机的标准核心器件。",
+    "applications": "广泛用于数据中心与骨干网光纤接收机、激光测距、光耦隔离器、医疗血氧监测以及精密光功率计量。",
+    "misconceptions": [
+     "误区：“光电二极管零偏置时没有响应，必须加反向偏压才会产生光电流。” 纠正：零偏置（光伏模式）下内建电场同样能分离光生载流子并产生光电流，而且暗电流极低、噪声小；施加反向偏压的主要目的是展宽耗尽区、降低结电容并提高漂移速度。",
+     "误区：“$i$ 层越厚，结电容越小，所以 PIN 光电二极管一定越快。” 纠正：结电容确实随 $1/W_i$ 减小，但载流子渡越时间随 $W_i$ 线性增加。超过最优厚度后器件进入渡越时间限制区，带宽反而随 $W_i$ 增大而下降。",
+     "误区：“响应度 $\\mathcal{R}$ 越大，说明量子效率一定越高。” 纠正：由 $\\mathcal{R} = \\eta_{\\text{ext}} q\\lambda/(hc)$ 可知，即使 $\\eta_{\\text{ext}}$ 相同，长波长每个光子能量更小、单位功率包含更多光子，因此 $1550\\text{ nm}$ InGaAs 探测器的响应度（约 $1\\text{ A/W}$）天然高于 $850\\text{ nm}$ 硅探测器（约 $0.6\\text{ A/W}$）。"
+    ],
+    "quiz": [
+     {
+      "q": "在 $p^+$ 与 $n^+$ 之间插入本征 $i$ 层的主要作用不包括以下哪一项？",
+      "options": [
+       "展宽强电场耗尽区以提高光吸收效率",
+       "减小结电容以提升 RC 带宽",
+       "产生内部雪崩电流倍增增益",
+       "减少中性区缓慢扩散载流子造成的响应拖尾"
+      ],
+      "answer": 2,
+      "explain": "PIN 光电二极管工作在远低于击穿电压的常规反偏区，内部增益为 1，没有雪崩倍增；需要内部增益时才采用 APD 结构。"
+     },
+     {
+      "q": "某理想探测器在 $\\lambda = 1240\\text{ nm}$ 处外量子效率 $\\eta_{\\text{ext}} = 80\\%$，其响应度 $\\mathcal{R}$ 约为多少？",
+      "options": [
+       "0.50 A/W",
+       "0.80 A/W",
+       "1.00 A/W",
+       "1.24 A/W"
+      ],
+      "answer": 1,
+      "explain": "代入 $\\mathcal{R} \\approx \\eta_{\\text{ext}} \\cdot \\lambda(\\mu\\text{m})/1.240 = 0.80 \\times (1.240/1.240) = 0.80\\text{ A/W}$。"
+     },
+     {
+      "q": "当一个高速 PIN 光电二极管已经处于渡越时间限制区（$f_{\\text{tr}} \\ll f_{RC}$）时，将其 $i$ 层厚度 $W_i$ 减半，总带宽大约会如何变化？",
+      "options": [
+       "约增大为原来的 2 倍",
+       "约减小为原来的 1/2",
+       "几乎不变",
+       "约增大为原来的 4 倍"
+      ],
+      "answer": 0,
+      "explain": "在渡越时间限制区，$f_{3\\text{dB}} \\approx f_{\\text{tr}} \\approx 0.44 v_{\\text{sat}}/W_i$，与 $W_i$ 成反比，因此 $W_i$ 减半可使带宽约翻倍（代价是吸收效率下降、结电容翻倍）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A PIN photodiode inserts a thick intrinsic ($i$) layer between heavily doped $p^+$ and $n^+$ contacts, creating a wide high-field depletion zone under reverse bias for fast, linear light-to-current conversion.",
+    "analogy": "Imagine the depleted $i$-layer as a wide rainwater trough equipped with a high-speed conveyor belt (the electric field): raindrops (photons) landing inside are immediately swept to the electrodes to form current. Yet widening the trough comes with a catch—a longer belt takes longer to deliver each drop, creating a fundamental trade-off between catching more light (quantum efficiency) and fast delivery (transit-time speed); moreover, real diodes also face capacitive charging delays and velocity saturation.",
+    "principle": [
+     "In a standard $p$-$n$ photodiode, the narrow depletion region leaves many long-wavelength photons to be absorbed in quasi-neutral regions, where carriers must slowly diffuse to the junction—causing recombination loss, slow response tails, and large junction capacitance. Inserting a lightly doped intrinsic layer of thickness $W_i$ between $p^+$ and $n^+$ regions allows a modest reverse bias $V_R$ to fully deplete the entire $i$-layer, establishing a nearly uniform high electric field $E \\approx (V_{bi} + V_R)/W_i$.",
+     "Under the depletion approximation, electron-hole pairs generated inside $W_i$ immediately separate and drift across the junction near their saturation velocity ($v_{\\text{sat}} \\approx 10^7\\text{ cm/s}$ in Si), maximizing collection efficiency. The total current follows the shifted diode equation $I = I_0(e^{qV/(nk_BT)} - 1) - I_{\\text{ph}}$; in third-quadrant photoconductive operation ($V = -V_R \\ll -k_BT/q$), reverse current equals $I_{\\text{ph}} + I_{\\text{dark}}$, with $I_{\\text{ph}} = \\mathcal{R} P_{\\text{opt}}$ scaling linearly over many decades of optical power.",
+     "PIN design centers on the efficiency-bandwidth trade-off. Increasing $W_i$ improves optical absorption $1 - e^{-\\alpha W_i}$ and lowers the parallel-plate capacitance $C_j = \\varepsilon_s A / W_i$ (boosting $RC$ bandwidth $f_{RC}$), but lengthens carrier transit time $t_{\\text{tr}} = W_i / v_{\\text{sat}}$ (lowering transit-time bandwidth $f_{\\text{tr}}$). Because the net $3\\text{ dB}$ bandwidth combines both limits in inverse quadrature, an optimal $W_i$ exists for any target wavelength and active area.",
+     "In the interactive animation, raising optical power $P_{\\text{opt}}$ shifts the $I$-$V$ curve uniformly downward; raising reverse bias $V_R$ steepens the field and drops $C_j$ until full depletion pins $C_j$ constant. Sweeping $W_i$ lets you watch $\\eta_{\\text{ext}}$ rise monotonically while total bandwidth peaks and rolls off as the device crosses from $RC$-limited to transit-time-limited operation."
+    ],
+    "equations": [
+     {
+      "name": "External Quantum Efficiency (EQE)",
+      "tex": "\\eta_{\\text{ext}} = (1 - R)\\, e^{-\\alpha x_p}\\left(1 - e^{-\\alpha W_i}\\right)",
+      "meaning": "Fraction of incident photons converted to collected electrons in the external circuit; neglects diffusion collection from neutral layers and recombination within the depleted $i$-layer.",
+      "vars": [
+       [
+        "\\eta_{\\text{ext}}",
+        "External quantum efficiency",
+        "1 (dimensionless)"
+       ],
+       [
+        "R",
+        "Surface optical reflectance",
+        "1 (dimensionless)"
+       ],
+       [
+        "x_p",
+        "Top p⁺ window thickness",
+        "cm"
+       ],
+       [
+        "W_i",
+        "Depleted intrinsic-layer width",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "Responsivity",
+      "tex": "\\mathcal{R} = \\frac{I_{\\text{ph}}}{P_{\\text{opt}}} = \\eta_{\\text{ext}}\\frac{q\\lambda}{hc} \\approx \\eta_{\\text{ext}}\\frac{\\lambda\\,(\\mu\\text{m})}{1.240}",
+      "meaning": "Photocurrent produced per watt of incident optical power; valid in the linear unsaturated operating regime.",
+      "vars": [
+       [
+        "\\mathcal{R}",
+        "Photodiode responsivity",
+        "A/W"
+       ],
+       [
+        "I_{\\text{ph}}",
+        "Photocurrent",
+        "A"
+       ],
+       [
+        "P_{\\text{opt}}",
+        "Incident optical power",
+        "W"
+       ],
+       [
+        "\\lambda",
+        "Vacuum wavelength",
+        "μm"
+       ]
+      ]
+     },
+     {
+      "name": "Illuminated I-V Characteristic",
+      "tex": "I = I_0\\left(e^{\\frac{qV}{n k_B T}} - 1\\right) - I_{\\text{ph}}",
+      "meaning": "Under the superposition approximation (bias-independent photocurrent, negligible series resistance), illumination shifts the dark diode curve downward by $I_{\\text{ph}}$.",
+      "vars": [
+       [
+        "I",
+        "Total terminal current",
+        "A"
+       ],
+       [
+        "I_0",
+        "Reverse saturation dark current",
+        "A"
+       ],
+       [
+        "V",
+        "Applied terminal voltage",
+        "V"
+       ],
+       [
+        "n",
+        "Ideality factor (typically 1–2)",
+        "1 (dimensionless)"
+       ]
+      ]
+     },
+     {
+      "name": "Transit-Time & RC 3 dB Bandwidth",
+      "tex": "f_{\\text{tr}} \\approx \\frac{0.44\\, v_{\\text{sat}}}{W_i}, \\quad f_{RC} = \\frac{1}{2\\pi R_L C_j}, \\quad f_{3\\text{dB}} \\approx \\left(f_{\\text{tr}}^{-2} + f_{RC}^{-2}\\right)^{-1/2}",
+      "meaning": "Estimates modulation bandwidth under uniform high-field velocity saturation ($v_{\\text{sat}}$), negligible diffusion tail, and full-depletion capacitance $C_j = \\varepsilon_s A/W_i$.",
+      "vars": [
+       [
+        "f_{\\text{tr}}",
+        "Transit-time limited bandwidth",
+        "Hz"
+       ],
+       [
+        "f_{RC}",
+        "RC-limited bandwidth",
+        "Hz"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "Carrier saturation velocity",
+        "cm/s"
+       ],
+       [
+        "C_j",
+        "Depletion junction capacitance",
+        "F"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "At incident power $P_{\\text{opt}}$, the photon arrival rate is $\\dot{N}_{\\text{ph}} = P_{\\text{opt}}/(h\\nu) = P_{\\text{opt}}\\lambda/(hc)$.",
+     "Accounting for surface reflection $(1-R)$, attenuation $e^{-\\alpha x_p}$ through the thin $p^+$ window, and single-pass absorption $(1 - e^{-\\alpha W_i})$ in the $i$-layer yields $\\eta_{\\text{ext}} = (1-R)e^{-\\alpha x_p}(1 - e^{-\\alpha W_i})$.",
+     "Assuming every absorbed pair is swept out before recombining, the photocurrent is $I_{\\text{ph}} = q\\eta_{\\text{ext}}\\dot{N}_{\\text{ph}} = \\eta_{\\text{ext}}\\frac{q\\lambda}{hc}P_{\\text{opt}}$, giving $\\mathcal{R} = \\eta_{\\text{ext}}q\\lambda/(hc)$.",
+     "With the $i$-layer fully depleted, the junction acts as a parallel-plate capacitor $C_j = \\varepsilon_s A/W_i$, setting an electrical low-pass cutoff $f_{RC} = 1/(2\\pi R_L C_j)$ into load $R_L$.",
+     "Carriers drifting at $v_{\\text{sat}}$ cross $W_i$ in $t_{\\text{tr}} = W_i/v_{\\text{sat}}$; the resulting $\\text{sinc}$-like frequency response drops by $3\\text{ dB}$ at $f_{\\text{tr}} \\approx 0.44/t_{\\text{tr}} = 0.44 v_{\\text{sat}}/W_i$, combining with $f_{RC}$ to give $f_{3\\text{dB}}$."
+    ],
+    "example": "Consider a Si PIN photodiode at $300\\text{ K}$ with $W_i = 10\\ \\mu\\text{m}$, area $A = 1.0 \\times 10^{-4}\\text{ cm}^2$ ($100\\ \\mu\\text{m} \\times 100\\ \\mu\\text{m}$), and load $R_L = 50\\ \\Omega$, illuminated at $\\lambda = 850\\text{ nm}$ with $P_{\\text{opt}} = 1.0\\text{ mW}$ ($R = 0.05$, negligible $x_p$, $\\alpha = 500\\text{ cm}^{-1}$, $\\varepsilon_r = 11.7$, $v_{\\text{sat}} = 1.0 \\times 10^7\\text{ cm/s}$).\n1. EQE: $\\alpha W_i = 500 \\times 10^{-3} = 0.50$, so $\\eta_{\\text{ext}} = 0.95(1 - e^{-0.50}) = 37.4\\%$.\n2. Responsivity and photocurrent: $\\mathcal{R} = 0.374 \\times (0.850 / 1.240) = 0.256\\text{ A/W}$, giving $I_{\\text{ph}} = 0.256\\text{ mA}$.\n3. Capacitance and $RC$ limit: $\\varepsilon_s = 11.7 \\times 8.854 \\times 10^{-14} = 1.036 \\times 10^{-12}\\text{ F/cm}$, so $C_j = \\varepsilon_s A / W_i = 0.104\\text{ pF}$ and $f_{RC} = 1/(2\\pi \\times 50 \\times 1.036 \\times 10^{-13}) = 30.7\\text{ GHz}$.\n4. Transit limit and net bandwidth: $t_{\\text{tr}} = 10^{-3}/10^7 = 100\\text{ ps}$, $f_{\\text{tr}} = 0.44/(100\\text{ ps}) = 4.4\\text{ GHz}$, and $f_{3\\text{dB}} = (4.4^{-2} + 30.7^{-2})^{-1/2} \\approx 4.36\\text{ GHz}$ (transit-time limited).",
+    "numbers": "Si PIN at $850\\text{ nm}$: $\\mathcal{R} \\approx 0.4\\text{--}0.6\\text{ A/W}$, dark current $\\text{pA--nA}$; telecom InGaAs/InP PIN at $1550\\text{ nm}$: $\\mathcal{R} \\approx 0.9\\text{--}1.1\\text{ A/W}$, bandwidths reaching $40\\text{--}100\\text{ GHz}$.",
+    "history": "Jun-ichi Nishizawa and coworkers invented the PIN diode structure in Japan in the early 1950s, and Riesz and Lucovsky adapted it into high-speed photodetectors around 1958–1962. Paired with low-loss optical fibers, Si and InGaAs PIN photodiodes became the workhorse receivers of modern optical communications.",
+    "applications": "Used in data-center and long-haul optical receivers, laser rangefinders, optocouplers, pulse oximeters, and precision optical power meters.",
+    "misconceptions": [
+     "Misconception: \"A photodiode produces no photocurrent without reverse bias.\" Correction: At zero bias (photovoltaic mode), the built-in field still separates photogenerated carriers with minimal dark current; reverse bias is applied to widen depletion, lower capacitance, and accelerate drift.",
+     "Misconception: \"Making the $i$-layer thicker always increases speed because capacitance drops.\" Correction: While $C_j \\propto 1/W_i$ falls, transit time grows linearly with $W_i$. Past the optimum thickness, transit time dominates and bandwidth declines.",
+     "Misconception: \"Higher responsivity always implies higher quantum efficiency.\" Correction: Because $\\mathcal{R} = \\eta_{\\text{ext}} q\\lambda/(hc)$, longer wavelengths pack more photons per watt, so an InGaAs photodiode at $1550\\text{ nm}$ naturally achieves $\\mathcal{R} \\approx 1\\text{ A/W}$ versus $\\approx 0.6\\text{ A/W}$ for Si at $850\\text{ nm}$ at the same EQE."
+    ],
+    "quiz": [
+     {
+      "q": "Which of the following is NOT a purpose of inserting the intrinsic $i$-layer in a PIN photodiode?",
+      "options": [
+       "Widening the high-field region to absorb more photons",
+       "Reducing junction capacitance to improve RC bandwidth",
+       "Providing internal avalanche current gain",
+       "Minimizing slow diffusion tails from neutral regions"
+      ],
+      "answer": 2,
+      "explain": "PIN photodiodes operate well below breakdown with unity internal gain ($M = 1$); internal avalanche multiplication requires an APD."
+     },
+     {
+      "q": "An ideal photodiode achieves $\\eta_{\\text{ext}} = 80\\%$ at $\\lambda = 1240\\text{ nm}$. What is its responsivity $\\mathcal{R}$?",
+      "options": [
+       "0.50 A/W",
+       "0.80 A/W",
+       "1.00 A/W",
+       "1.24 A/W"
+      ],
+      "answer": 1,
+      "explain": "Using $\\mathcal{R} \\approx \\eta_{\\text{ext}} \\cdot \\lambda(\\mu\\text{m})/1.240 = 0.80 \\times (1.240 / 1.240) = 0.80\\text{ A/W}$."
+     },
+     {
+      "q": "If a high-speed PIN photodiode is deep in the transit-time-limited regime ($f_{\\text{tr}} \\ll f_{RC}$), halving $W_i$ will change its $3\\text{ dB}$ bandwidth by roughly what factor?",
+      "options": [
+       "Increase by ~2×",
+       "Decrease by ~2×",
+       "Leave it almost unchanged",
+       "Increase by ~4×"
+      ],
+      "answer": 0,
+      "explain": "When transit-time limited, $f_{3\\text{dB}} \\approx f_{\\text{tr}} \\approx 0.44 v_{\\text{sat}}/W_i$, so halving $W_i$ roughly doubles bandwidth (at the expense of lower EQE and twice the capacitance)."
+     }
+    ]
+   }
+  },
+  "apd": {
+   "zh": {
+    "summary": "雪崩光电二极管（APD）在接近击穿电压时通过碰撞电离实现线性内部电流倍增，而单光子雪崩二极管（SPAD）工作在击穿电压以上的盖革模式，可凭借单颗光子触发宏观脉冲。",
+    "analogy": "线性模式 APD 就像一面陡峭的积雪山坡：滚下一颗小石子（光生载流子）会带起一团可控的小雪球（倍增增益 $M$），大声报告微弱信号的到来；而盖革模式 SPAD 则是把坡度调到临界崩塌以上，哪怕落下一片雪花（单个光子）也会立刻引发全坡雪崩，必须等清雪车（淬灭电路）把坡压平重置后才能迎接下一次触发。这个类比的局限在于，半导体中电子和空穴沿相反方向运动，若两者都能触发碰撞电离（$k$ 接近 $1$），就会像双向反馈的雪崩一样不仅产生剧烈随机噪声，还会拉长雪崩建立时间。",
+    "principle": [
+     "当微弱光信号淹没在后级放大器与负载电阻的热噪声中时，无增益的 PIN 光电二极管信噪比很差。APD 在 $p^+$ 与 $n^+$ 之间引入强电场倍增区（常采用吸收与倍增分离结构 SAM 或拉通型 $p^+\\text{-}\\pi\\text{-}p\\text{-}n^+$），将反向偏压 $V_R$ 设在略低于雪崩击穿电压 $V_{\\text{BR}}$ 处（电场约 $2\\text{--}5 \\times 10^5\\text{ V/cm}$）。光生载流子进入倍增区后被加速并不断发生碰撞电离，产生平均倍增因子 $M$（硅 APD 常用 $10\\text{--}200$，InGaAs/InP APD 常用 $10\\text{--}30$），使信号功率放大 $M^2$ 倍，率先越过热噪声底。",
+     "雪崩倍增是随机过程，散粒噪声功率不仅按 $M^2$ 放大，还乘以过剩噪声因子 $F(M)$。根据 McIntyre 局域电场理论（假设电离系数 $\\alpha_n, \\alpha_p$ 仅取决于局域电场、忽略死空间效应），当高电离率载流子（如硅中的电子，$k = \\alpha_p/\\alpha_n \\approx 0.02\\text{--}0.05$）注入倍增区时，$F(M) = kM + (1-k)(2 - 1/M)$。若 $k \\to 0$，$F(M)$ 上限仅为 $2$；而若 $k \\to 1$（电子与空穴电离能力相当），$F(M) \\approx M$，噪声随 $M^3$ 暴增且增益带宽积急剧恶化。因此，APD 存在使总信噪比最大的最优增益 $M_{\\text{opt}}$，通常出现在倍增散粒噪声与电路热噪声大致相当之处。",
+     "若将反向偏压推高至击穿电压以上 $V_R = V_{\\text{BR}} + V_{\\text{ex}}$（过偏压 $V_{\\text{ex}}$ 常为数伏），器件进入盖革模式（Geiger mode），即 SPAD。此时增益发散，单个光生载流子即可触发自持的毫安级雪崩脉冲，输出数字式“有/无光子”脉冲。为防止烧毁并恢复探测能力，必须串联大电阻（被动淬灭）或使用有源 CMOS 电路（主动淬灭）迅速拉低二极管电压至 $V_{\\text{BR}}$ 以下熄灭雪崩，再重新充电；淬灭与恢复耗时形成死时间 $\\tau_d$（几至数十纳秒）。SPAD 的核心指标包括光子探测概率 $\\text{PDP} = \\eta_{\\text{ext}} P_a(V_{\\text{ex}})$、暗计数率（DCR）以及缺陷释放陷阱载流子引起的后脉冲（afterpulsing）。",
+     "由于温度升高会增强晶格声子散射、缩短载流子平均自由程，雪崩击穿电压具有正温度系数（$dV_{\\text{BR}}/dT > 0$，硅中约 $+0.05\\text{--}0.15\\%/\\text{K}$）。在交互动画中调节旋钮时：把 $V_R$ 推近 $V_{\\text{BR}}$，你会看到增益 $M$ 陡升、信噪比先升后降；一旦越过 $V_{\\text{BR}}$，波形切换为离散单光子脉冲，增大 $V_{\\text{ex}}$ 会同时推高 PDP 与暗计数；调高温度 $T$ 时，固定偏压下的线性增益 $M$ 明显回落，而调大 $k$ 值会令过剩噪声显著攀升。"
+    ],
+    "equations": [
+     {
+      "name": "经验雪崩倍增因子（Miller 公式）",
+      "tex": "M = \\frac{1}{1 - (V_R / V_{\\text{BR}})^n}",
+      "meaning": "近似描述线性模式 APD 增益随反偏电压逼近 $V_{\\text{BR}}$ 的发散行为；$n$（通常 $2\\text{--}6$）为与材料、掺杂及波长相关的经验指数。",
+      "vars": [
+       [
+        "M",
+        "平均雪崩倍增因子",
+        "1 (无量纲)"
+       ],
+       [
+        "V_R",
+        "反向偏置电压",
+        "V"
+       ],
+       [
+        "V_{\\text{BR}}",
+        "雪崩击穿电压",
+        "V"
+       ],
+       [
+        "n",
+        "经验倍增指数",
+        "1 (无量纲)"
+       ]
+      ]
+     },
+     {
+      "name": "McIntyre 过剩噪声因子",
+      "tex": "F(M) = kM + (1 - k)\\left(2 - \\frac{1}{M}\\right), \\quad k = \\frac{\\alpha_p}{\\alpha_n}",
+      "meaning": "量化电子注入倍增区时随机碰撞电离引入的额外噪声；基于局域电场近似（倍增区厚度远大于电离死空间）。",
+      "vars": [
+       [
+        "F(M)",
+        "过剩噪声因子",
+        "1 (无量纲)"
+       ],
+       [
+        "k",
+        "空穴与电子电离率之比",
+        "1 (无量纲)"
+       ],
+       [
+        "\\alpha_n",
+        "电子碰撞电离系数",
+        "cm⁻¹"
+       ],
+       [
+        "\\alpha_p",
+        "空穴碰撞电离系数",
+        "cm⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "APD 接收机信噪比",
+      "tex": "\\text{SNR} = \\frac{(M I_{\\text{ph}})^2}{2q(I_{\\text{ph}} + I_{\\text{dark,m}})M^2 F(M) B + \\frac{4k_B T B}{R_L}}",
+      "meaning": "对比倍增后的信号功率与倍增散粒噪声、负载电阻热噪声之和（设放大器噪声系数为 1、忽略未倍增表面暗电流）。",
+      "vars": [
+       [
+        "I_{\\text{ph}}",
+        "一次（未倍增）光电流",
+        "A"
+       ],
+       [
+        "I_{\\text{dark,m}}",
+        "参与倍增的体暗电流",
+        "A"
+       ],
+       [
+        "B",
+        "接收机噪声等效带宽",
+        "Hz"
+       ],
+       [
+        "R_L",
+        "等效负载电阻",
+        "Ω"
+       ]
+      ]
+     },
+     {
+      "name": "SPAD 光子探测概率（PDP）",
+      "tex": "\\text{PDP} = \\eta_{\\text{ext}} \\cdot P_a(V_{\\text{ex}}), \\quad V_{\\text{ex}} = V_R - V_{\\text{BR}}",
+      "meaning": "单颗入射光子最终触发可检测宏观雪崩脉冲的概率；面阵 SPAD 的总探测效率还需乘以填充因子（PDE = FF · PDP）。",
+      "vars": [
+       [
+        "\\text{PDP}",
+        "光子探测概率",
+        "1 (无量纲)"
+       ],
+       [
+        "\\eta_{\\text{ext}}",
+        "光吸收外量子效率",
+        "1 (无量纲)"
+       ],
+       [
+        "P_a",
+        "单载流子触发雪崩概率",
+        "1 (无量纲)"
+       ],
+       [
+        "V_{\\text{ex}}",
+        "盖革模式过偏压",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在宽度为 $W$ 的高场倍增区中，仅电子从 $x=0$ 注入时，电子与空穴电流的稳态连续性方程满足 $dJ_n/dx = \\alpha_n J_n + \\alpha_p J_p$，其中总电流 $J = J_n(x) + J_p(x)$ 为常数。",
+     "将 $J_p = J - J_n$ 代入并解一阶线性微分方程，结合边界条件 $J_n(0) = J_{n0}$ 与 $J_p(W) = 0$，得到倍增因子的电离积分表达式：$1 - \\frac{1}{M_n} = \\int_0^W \\alpha_n \\exp\\!\\left[-\\int_0^x (\\alpha_n - \\alpha_p)\\,dx'\\right]dx$。",
+     "当积分值趋近 $1$ 时，$M_n \\to \\infty$，定义雪崩击穿条件 $V_R = V_{\\text{BR}}$；对于均匀电场或特定掺杂分布，该曲线常用 Miller 经验式 $M = [1 - (V_R/V_{\\text{BR}})^n]^{-1}$ 近似。",
+     "由于每次碰撞电离位置随机，统计涨落使输出散粒噪声谱密度增大为 $2q I_{\\text{in}} M^2 F(M)$；McIntyre 在恒定比值 $k = \\alpha_p/\\alpha_n$ 下推导出 $F(M) = kM + (1-k)(2 - 1/M)$。",
+     "将信号功率 $(M I_{\\text{ph}})^2$ 与总噪声功率之比对 $M$ 求极值：当 $M$ 较小时，分母由热噪声主导，$\\text{SNR} \\propto M^2$ 快速上升；当 $M$ 过大时，倍增散粒噪声主导且 $F(M)$ 增长，$\\text{SNR} \\propto 1/F(M)$ 反而下降，从而确立最优工作增益 $M_{\\text{opt}}$。"
+    ],
+    "example": "比较 $300\\text{ K}$ 下工作在增益 $M = 50$ 的硅 APD（$k = 0.03$）与 InGaAs/InP APD（$k = 0.45$）。已知一次光电流 $I_{\\text{ph}} = 100\\text{ nA}$（忽略暗电流），负载电阻 $R_L = 50\\ \\Omega$，带宽 $B = 1.0\\text{ GHz}$。\n1. 无增益 PIN 参考（$M = 1$）：信号平方 $I_s^2 = 1.0 \\times 10^{-14}\\text{ A}^2$，热噪声 $\\langle i_{\\text{th}}^2 \\rangle = 4k_BTB/R_L = 3.31 \\times 10^{-13}\\text{ A}^2$，故 $\\text{SNR}_{\\text{PIN}} \\approx 0.030$（$-15.2\\text{ dB}$，信号被热噪声淹没）。\n2. 增益 $M = 50$ 时，信号电流 $I_s = 5.0\\ \\mu\\text{A}$，$I_s^2 = 2.50 \\times 10^{-11}\\text{ A}^2$。\n3. 硅 APD：$F_{\\text{Si}}(50) = 0.03(50) + 0.97(2 - 1/50) = 3.42$；倍增散粒噪声 $\\langle i_{\\text{sh,Si}}^2 \\rangle = 2q I_{\\text{ph}} M^2 F_{\\text{Si}} B = 2.74 \\times 10^{-13}\\text{ A}^2$；总 $\\text{SNR}_{\\text{Si}} = 2.50 \\times 10^{-11} / (3.31 + 2.74) \\times 10^{-13} = 41.3$（$16.2\\text{ dB}$，比 PIN 提升逾 $31\\text{ dB}$）。\n4. InGaAs/InP APD：$F_{\\text{InP}}(50) = 0.45(50) + 0.55(1.98) = 23.6$；倍增散粒噪声高达 $1.89 \\times 10^{-12}\\text{ A}^2$，$\\text{SNR}_{\\text{InP}} = 11.3$（$10.5\\text{ dB}$），可见低 $k$ 值在高增益下优势显著。",
+    "numbers": "硅 APD：$k \\approx 0.02\\text{--}0.05$，$V_{\\text{BR}} \\approx 100\\text{--}400\\text{ V}$，常用 $M = 50\\text{--}200$；InGaAs/InP APD：$k \\approx 0.4\\text{--}0.5$，常用 $M = 10\\text{--}30$；CMOS SPAD：$V_{\\text{BR}} \\approx 15\\text{--}30\\text{ V}$，$V_{\\text{ex}} \\approx 2\\text{--}5\\text{ V}$，时间抖动 $<50\\text{ ps}$，死时间 $5\\text{--}30\\text{ ns}$。",
+    "history": "1952 年西泽润一发明了雪崩光电二极管；1964–1965 年 Roland Haitz 系统研究了微等离子体击穿与盖革模式单光子脉冲，1966 年 Robert McIntyre 建立了奠基性的过剩噪声理论。1980–1990 年代 Sergio Cova 等人开发出有源淬灭电路与现代 CMOS SPAD，使低成本固态单光子成像成为现实。",
+    "applications": "APD 广泛用于长距离光纤通信高灵敏度接收机与激光雷达（LiDAR）；SPAD 阵列与硅光电倍增管（SiPM）则是智能手机 ToF 深度相机、自动驾驶 dToF 激光雷达、荧光寿命成像及量子密钥分发（QKD）的核心传感器。",
+    "misconceptions": [
+     "误区：“线性 APD 的倍增增益 $M$ 调得越高，接收机信噪比就越好。” 纠正：过大的 $M$ 会使倍增散粒噪声 $M^2 F(M)$ 超过热噪声并随 $M^3$（当 $kM \\gg 1$）急剧增长，导致信噪比反而下降，且雪崩建立时间拉长使带宽变窄。",
+     "误区：“SPAD 只要工作在盖革模式，输出的脉冲幅度就正比于同时到达的光子数。” 纠正：单个 SPAD 像数字开关，1 个光子与 10 个光子同时到达触发的是同样幅度的饱和雪崩脉冲（不分辨光子数）；要统计光子数，需使用多像素并联的 SiPM 或时间分辨计数。",
+     "误区：“温度升高会让 APD 更容易击穿，因此固定电压下增益会变大。” 纠正：那是齐纳隧穿击穿的行为。雪崩击穿依赖载流子在电场中获得高动能，升温会加剧声子散射使 $V_{\\text{BR}}$ 升高，因此在固定 $V_R$ 下增益反而随升温下降，实用 APD 往往需要温度补偿偏压电路。"
+    ],
+    "quiz": [
+     {
+      "q": "在电子注入倍增区的理想单载流子倍增极限（$k = \\alpha_p/\\alpha_n \\to 0$）下，当增益 $M$ 很大时，McIntyre 过剩噪声因子 $F(M)$ 趋近于多少？",
+      "options": [
+       "1",
+       "2",
+       "M",
+       "M²"
+      ],
+      "answer": 1,
+      "explain": "由 $F(M) = kM + (1-k)(2 - 1/M)$，令 $k = 0$ 并取 $M \\gg 1$，得 $F(M) \\to 2$，这是局域模型下纯单载流子雪崩倍增的理论噪声下限。"
+     },
+     {
+      "q": "SPAD 工作在盖革模式时，必须配合淬灭电路（quenching circuit）的根本原因是什么？",
+      "options": [
+       "将输出微弱电流放大为电压信号",
+       "将偏置电压拉低至 $V_{\\text{BR}}$ 以下以终止自持雪崩，并重置器件准备探测下一颗光子",
+       "消除半导体对红外波段的透明性",
+       "把正向偏压转换为反向偏压"
+      ],
+      "answer": 1,
+      "explain": "在 $V_R > V_{\\text{BR}}$ 下，单次触发引发的雪崩会自我维持而不会自动熄灭，必须由淬灭电阻或有源电路将结电压降至 $V_{\\text{BR}}$ 以下熄灭雪崩后再充电复原。"
+     },
+     {
+      "q": "保持线性模式硅 APD 的外部反向偏压 $V_R$ 不变，若环境温度升高 $20\\text{ K}$，其平均倍增增益 $M$ 将如何变化？",
+      "options": [
+       "明显增大，因为暗电流增加了",
+       "保持严格不变",
+       "减小，因为声子散射增强使雪崩击穿电压 $V_{\\text{BR}}$ 升高",
+       "先变为负值再回到 1"
+      ],
+      "answer": 2,
+      "explain": "雪崩击穿电压具有正温度系数（$dV_{\\text{BR}}/dT > 0$）。升温使 $V_{\\text{BR}}$ 增大，在 $V_R$ 固定时比值 $V_R/V_{\\text{BR}}$ 减小，导致倍增增益 $M$ 下降。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "An avalanche photodiode (APD) exploits impact ionization just below breakdown for linear internal current gain, whereas a single-photon avalanche diode (SPAD) operates above breakdown in Geiger mode so a single photon triggers a macroscopic digital pulse.",
+    "analogy": "Think of a linear-mode APD as a steep snow-covered slope where dropping a single pebble (a photogenerated carrier) starts a controlled snowball (gain $M$) that loudly amplifies a faint signal; a Geiger-mode SPAD tilts the slope past the instability threshold so even one snowflake (one photon) unleashes a full-slope avalanche that requires a reset crew (quenching circuit) before the next detection. The analogy breaks down because electrons and holes travel in opposite directions—when both ionize at similar rates ($k \\approx 1$), bidirectional feedback creates fierce statistical noise and slows avalanche buildup.",
+    "principle": [
+     "When weak optical signals are buried beneath the thermal noise of the load resistor and preamplifier, a unity-gain PIN photodiode suffers poor signal-to-noise ratio (SNR). An APD embeds a high-field multiplication layer ($2\\text{--}5 \\times 10^5\\text{ V/cm}$ in Si, typically in a separate-absorption-and-multiplication SAM or reach-through $p^+\\text{-}\\pi\\text{-}p\\text{-}n^+$ profile) biased just below the avalanche breakdown voltage $V_{\\text{BR}}$. Photogenerated carriers accelerated across this region undergo impact ionization, producing mean current gain $M$ ($10\\text{--}200$ in Si, $10\\text{--}30$ in InGaAs/InP) that boosts signal power by $M^2$ above receiver thermal noise.",
+     "Because impact ionization is stochastic, multiplied shot noise grows by $M^2 F(M)$ rather than $M^2$ alone. In McIntyre's local-field model (assuming ionization coefficients $\\alpha_n, \\alpha_p$ depend solely on local field and neglecting dead-space effects), injecting the more strongly ionizing carrier—electrons in Si, where $k = \\alpha_p/\\alpha_n \\approx 0.02\\text{--}0.05$—gives $F(M) = kM + (1-k)(2 - 1/M)$. As $k \\to 0$, $F(M)$ plateaus at just $2$; when $k \\to 1$, $F(M) \\approx M$, making noise grow as $M^3$ and degrading the gain-bandwidth product. Consequently, SNR peaks at an optimal gain $M_{\\text{opt}}$ where multiplied shot noise roughly matches circuit thermal noise.",
+     "Biasing the junction above breakdown at $V_R = V_{\\text{BR}} + V_{\\text{ex}}$ (excess bias $V_{\\text{ex}}$ of a few volts) enters Geiger mode (SPAD). Here gain diverges: a single photogenerated carrier triggers a self-sustaining milliampere avalanche pulse. A passive series resistor or active CMOS quenching circuit must drop the diode voltage below $V_{\\text{BR}}$ to extinguish the avalanche and then recharge the junction, imposing a dead time $\\tau_d$ (a few to tens of nanoseconds). Key SPAD metrics are photon detection probability $\\text{PDP} = \\eta_{\\text{ext}} P_a(V_{\\text{ex}})$, dark count rate (DCR), and afterpulsing from trapped carriers released after $\\tau_d$.",
+     "Because hotter lattices increase phonon scattering and shorten carrier mean free paths, avalanche breakdown has a positive temperature coefficient ($dV_{\\text{BR}}/dT > 0$, roughly $+0.05\\text{--}0.15\\%/\\text{K}$ in Si). As you sweep the interactive controls, pushing $V_R$ toward $V_{\\text{BR}}$ drives $M$ sharply upward while SNR rises to a peak and rolls over; crossing $V_{\\text{BR}}$ switches the output into discrete digital photon pulses where higher $V_{\\text{ex}}$ raises both PDP and DCR; warming $T$ at fixed $V_R$ lowers linear gain $M$, while increasing $k$ visibly inflates excess noise."
+    ],
+    "equations": [
+     {
+      "name": "Miller Empirical Multiplication Factor",
+      "tex": "M = \\frac{1}{1 - (V_R / V_{\\text{BR}})^n}",
+      "meaning": "Approximates linear-mode APD gain as reverse bias approaches breakdown; $n$ (typically $2\\text{--}6$) is an empirical exponent depending on material, doping profile, and wavelength.",
+      "vars": [
+       [
+        "M",
+        "Mean avalanche multiplication gain",
+        "1 (dimensionless)"
+       ],
+       [
+        "V_R",
+        "Applied reverse bias",
+        "V"
+       ],
+       [
+        "V_{\\text{BR}}",
+        "Avalanche breakdown voltage",
+        "V"
+       ],
+       [
+        "n",
+        "Empirical Miller exponent",
+        "1 (dimensionless)"
+       ]
+      ]
+     },
+     {
+      "name": "McIntyre Excess Noise Factor",
+      "tex": "F(M) = kM + (1 - k)\\left(2 - \\frac{1}{M}\\right), \\quad k = \\frac{\\alpha_p}{\\alpha_n}",
+      "meaning": "Quantifies excess shot noise from random impact ionization for pure electron injection; valid under the local-field approximation (multiplication width much larger than dead space).",
+      "vars": [
+       [
+        "F(M)",
+        "Excess noise factor",
+        "1 (dimensionless)"
+       ],
+       [
+        "k",
+        "Hole-to-electron ionization ratio",
+        "1 (dimensionless)"
+       ],
+       [
+        "\\alpha_n",
+        "Electron impact-ionization coefficient",
+        "cm⁻¹"
+       ],
+       [
+        "\\alpha_p",
+        "Hole impact-ionization coefficient",
+        "cm⁻¹"
+       ]
+      ]
+     },
+     {
+      "name": "APD Receiver Signal-to-Noise Ratio",
+      "tex": "\\text{SNR} = \\frac{(M I_{\\text{ph}})^2}{2q(I_{\\text{ph}} + I_{\\text{dark,m}})M^2 F(M) B + \\frac{4k_B T B}{R_L}}",
+      "meaning": "Compares multiplied signal power against multiplied shot noise plus Johnson-Nyquist thermal noise (assuming amplifier noise figure of 1 and negligible unmultiplied surface leakage).",
+      "vars": [
+       [
+        "I_{\\text{ph}}",
+        "Primary (unmultiplied) photocurrent",
+        "A"
+       ],
+       [
+        "I_{\\text{dark,m}}",
+        "Multiplied bulk dark current",
+        "A"
+       ],
+       [
+        "B",
+        "Receiver noise-equivalent bandwidth",
+        "Hz"
+       ],
+       [
+        "R_L",
+        "Effective load resistance",
+        "Ω"
+       ]
+      ]
+     },
+     {
+      "name": "SPAD Photon Detection Probability",
+      "tex": "\\text{PDP} = \\eta_{\\text{ext}} \\cdot P_a(V_{\\text{ex}}), \\quad V_{\\text{ex}} = V_R - V_{\\text{BR}}",
+      "meaning": "Probability that an incident photon triggers a detectable Geiger avalanche; for SPAD arrays, overall photon detection efficiency multiplies by fill factor ($\\text{PDE} = \\text{FF} \\cdot \\text{PDP}$).",
+      "vars": [
+       [
+        "\\text{PDP}",
+        "Photon detection probability",
+        "1 (dimensionless)"
+       ],
+       [
+        "\\eta_{\\text{ext}}",
+        "External quantum efficiency",
+        "1 (dimensionless)"
+       ],
+       [
+        "P_a",
+        "Avalanche triggering probability",
+        "1 (dimensionless)"
+       ],
+       [
+        "V_{\\text{ex}}",
+        "Excess bias above breakdown",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Across a multiplication region of width $W$ with pure electron injection at $x = 0$, steady-state continuity gives $dJ_n/dx = \\alpha_n J_n + \\alpha_p J_p$, with total current $J = J_n(x) + J_p(x)$ constant.",
+     "Substituting $J_p = J - J_n$ and integrating this first-order linear ODE with $J_n(0) = J_{n0}$ and $J_p(W) = 0$ yields the ionization integral: $1 - \\frac{1}{M_n} = \\int_0^W \\alpha_n \\exp\\!\\left[-\\int_0^x (\\alpha_n - \\alpha_p)\\,dx'\\right]dx$.",
+     "Avalanche breakdown $V_R = V_{\\text{BR}}$ occurs when the integral reaches unity ($M_n \\to \\infty$); near breakdown, practical curves are often fitted by Miller's empirical formula $M = [1 - (V_R/V_{\\text{BR}})^n]^{-1}$.",
+     "Because each ionization event occurs at a random position, variance analysis under constant $k = \\alpha_p/\\alpha_n$ yields McIntyre's excess noise factor $F(M) = kM + (1-k)(2 - 1/M)$ multiplying $2q I_{\\text{in}} M^2 B$.",
+     "Examining SNR versus $M$: at low $M$, thermal noise dominates so $\\text{SNR} \\propto M^2$ improves rapidly; at high $M$, multiplied shot noise dominates so $\\text{SNR} \\propto 1/F(M)$ falls—establishing an optimum gain $M_{\\text{opt}}$."
+    ],
+    "example": "Compare a Si APD ($k = 0.03$) and an InGaAs/InP APD ($k = 0.45$) at $300\\text{ K}$, both at gain $M = 50$, with primary photocurrent $I_{\\text{ph}} = 100\\text{ nA}$ (neglecting dark current), $R_L = 50\\ \\Omega$, and $B = 1.0\\text{ GHz}$.\n1. Unity-gain PIN baseline ($M = 1$): $I_s^2 = 1.0 \\times 10^{-14}\\text{ A}^2$ versus thermal noise $\\langle i_{\\text{th}}^2 \\rangle = 4k_BTB/R_L = 3.31 \\times 10^{-13}\\text{ A}^2$, giving $\\text{SNR}_{\\text{PIN}} \\approx 0.030$ ($-15.2\\text{ dB}$, buried in noise).\n2. At $M = 50$: $I_s = 5.0\\ \\mu\\text{A}$, so $I_s^2 = 2.50 \\times 10^{-11}\\text{ A}^2$.\n3. Si APD: $F_{\\text{Si}}(50) = 0.03(50) + 0.97(2 - 1/50) = 3.42$, giving multiplied shot noise $\\langle i_{\\text{sh,Si}}^2 \\rangle = 2q I_{\\text{ph}} M^2 F_{\\text{Si}} B = 2.74 \\times 10^{-13}\\text{ A}^2$ and $\\text{SNR}_{\\text{Si}} = 2.50 \\times 10^{-11} / (6.05 \\times 10^{-13}) = 41.3$ ($16.2\\text{ dB}$, $>31\\text{ dB}$ over PIN).\n4. InGaAs/InP APD: $F_{\\text{InP}}(50) = 0.45(50) + 0.55(1.98) = 23.6$, producing $1.89 \\times 10^{-12}\\text{ A}^2$ of shot noise and $\\text{SNR}_{\\text{InP}} = 11.3$ ($10.5\\text{ dB}$)—highlighting the decisive advantage of low $k$.",
+    "numbers": "Si APD: $k \\approx 0.02\\text{--}0.05$, $V_{\\text{BR}} \\approx 100\\text{--}400\\text{ V}$, typical $M = 50\\text{--}200$; InGaAs/InP APD: $k \\approx 0.4\\text{--}0.5$, typical $M = 10\\text{--}30$; CMOS SPAD: $V_{\\text{BR}} \\approx 15\\text{--}30\\text{ V}$, $V_{\\text{ex}} \\approx 2\\text{--}5\\text{ V}$, timing jitter $<50\\text{ ps}$, dead time $5\\text{--}30\\text{ ns}$.",
+    "history": "Jun-ichi Nishizawa invented the avalanche photodiode in 1952; Roland Haitz characterized Geiger-mode microplasma pulses in 1964–1965, and Robert McIntyre published the landmark excess-noise theory in 1966. In the 1980s–1990s, Sergio Cova and collaborators pioneered active quenching and CMOS-compatible SPADs, unlocking compact solid-state single-photon imaging.",
+    "applications": "APDs serve in long-haul fiber-optic receivers and laser rangefinding; SPAD arrays and silicon photomultipliers (SiPMs) power smartphone ToF depth cameras, automotive dToF LiDAR, fluorescence-lifetime imaging, and quantum key distribution.",
+    "misconceptions": [
+     "Misconception: \"Cranking linear APD gain $M$ higher always improves SNR.\" Correction: Once multiplied shot noise overtakes thermal noise, $F(M)$ grows with $M$, causing SNR to fall and avalanche buildup time to restrict bandwidth.",
+     "Misconception: \"A single SPAD's pulse height tells you how many photons arrived simultaneously.\" Correction: A SPAD behaves as a binary Geiger trigger—1 photon or 10 simultaneous photons yield the same saturated pulse; resolving photon numbers requires multi-pixel arrays (SiPMs).",
+     "Misconception: \"Heating an APD makes it break down more easily, increasing gain at fixed bias.\" Correction: That applies to Zener tunneling. Avalanche breakdown requires high kinetic energy between collisions, so stronger phonon scattering at higher $T$ raises $V_{\\text{BR}}$ and lowers gain at fixed $V_R$."
+    ],
+    "quiz": [
+     {
+      "q": "In the ideal single-carrier multiplication limit ($k = \\alpha_p/\\alpha_n \\to 0$) at large gain $M$, what value does McIntyre's excess noise factor $F(M)$ approach?",
+      "options": [
+       "1",
+       "2",
+       "M",
+       "M²"
+      ],
+      "answer": 1,
+      "explain": "Setting $k = 0$ in $F(M) = kM + (1-k)(2 - 1/M)$ gives $F(M) = 2 - 1/M \\to 2$ for large $M$, the classic local-field lower bound."
+     },
+     {
+      "q": "Why does a Geiger-mode SPAD require a quenching circuit?",
+      "options": [
+       "To amplify nanoampere photocurrents into volts",
+       "To pull the junction voltage below $V_{\\text{BR}}$, stop the self-sustaining avalanche, and reset the diode",
+       "To extend silicon's absorption cutoff into the infrared",
+       "To convert forward bias into reverse bias"
+      ],
+      "answer": 1,
+      "explain": "Above breakdown, an avalanche sustains itself indefinitely until a passive resistor or active circuit lowers the bias below $V_{\\text{BR}}$ and recharges the diode for the next photon."
+     },
+     {
+      "q": "At fixed reverse bias $V_R$, if the ambient temperature of a linear-mode Si APD rises by $20\\text{ K}$, what happens to its multiplication gain $M$?",
+      "options": [
+       "It increases sharply because dark current increases",
+       "It stays strictly constant",
+       "It decreases because stronger phonon scattering raises $V_{\\text{BR}}$",
+       "It flips sign before returning to 1"
+      ],
+      "answer": 2,
+      "explain": "Avalanche breakdown has a positive temperature coefficient ($dV_{\\text{BR}}/dT > 0$); warming increases $V_{\\text{BR}}$, reducing $V_R/V_{\\text{BR}}$ and thus lowering $M$."
+     }
+    ]
+   }
+  },
+  "solar_cell": {
+   "zh": {
+    "summary": "太阳能电池是大面积无外加偏压的 $p$-$n$ 结，利用光生伏特效应在第四象限对外输出电功率，其单结转换效率受禁带宽度决定的透射损失与热化损失之间的平衡所限制。",
+    "analogy": "太阳能电池像一座自带水泵的水库大坝：阳光不断把低处的水（价带电子）抽到高处（导带并经内建电场分流到 $n$ 区），水库两侧产生水位差（开路电压 $V_{oc}$），接上水轮机（负载）就能对外做功。水轮机开得太小（接近开路），水位虽高但流量为零；开得太大（接近短路），流量最大但水位跌零，唯有选在中间最佳阻力点才能发出最大功率。这个类比无法体现半导体中存在的“正偏暗电流回流”——水位越高，大坝内部的二极管正向扩散泄漏呈指数暴涨，这正是开路电压永远低于 $E_g/q$ 的根本原因。",
+    "principle": [
+     "从结构上看，太阳能电池本质上是一个大面积 $p$-$n$ 结（或异质结），但不加外部电源，而是工作在 $I$-$V$ 曲线的第四象限（传统光伏工程习惯将输出电流取正绘于第一象限：$I = I_L - I_0(e^{qV/(nk_BT)} - 1)$）。光照产生的电子-空穴对被内建电场分离并分别聚集在 $n$ 区和 $p$ 区，在结两端建立正向电压 $V > 0$；该电压一方面驱动电流流过外部负载做功，另一方面又产生与光电流方向相反的正向二极管注入电流。",
+     "评价太阳能电池的四个核心参数为：短路电流 $I_{sc}$（$V = 0$ 时近似等于光生电流 $I_L$）、开路电压 $V_{oc}$（$I = 0$ 时光电流与正向暗电流平衡，$V_{oc} \\approx \\frac{nk_BT}{q}\\ln(I_L/I_0)$）、填充因子 $\\text{FF} = P_{\\max}/(V_{oc} I_{sc})$ 以及光电转换效率 $\\eta = P_{\\max}/P_{\\text{in}}$（标准测试条件 AM1.5G 为 $P_{\\text{in}} = 1000\\text{ W/m}^2 = 100\\text{ mW/cm}^2$、$25^\\circ\\text{C}$）。实际电池中，串联电阻 $R_s$（体电阻、发射区薄层电阻与栅线接触电阻）和并联漏电阻 $R_{sh}$（边缘漏电与结缺陷）会削弱最大功率矩形面积，显著拉低填充因子。",
+     "1961 年 Shockley 与 Queisser 基于细致平衡原理证明了单结太阳能电池的理论效率极限（SQ 极限）。宽谱太阳光面对单一禁带宽度 $E_g$ 存在两项不可避免的基本损失：能量低于 $E_g$ 的光子直接透射损失，能量高于 $E_g$ 的光子多余能量迅速热化为热。减小 $E_g$ 可吸收更多光子提升 $J_{sc}$，但会降低 $V_{oc}$；增大 $E_g$ 则相反。两者折衷使单结最佳禁带位于 $E_g \\approx 1.34\\text{ eV}$（AM1.5G 下 SQ 极限约 $33.7\\%$），硅（$1.12\\text{ eV}$）的 SQ 极限约 $32\\%$，计入俄歇复合后晶硅本征极限约 $29.4\\%$。突破单结极限的根本途径是采用不同 $E_g$ 堆叠的多结叠层电池（如钙钛矿/硅叠层）。",
+     "拖动交互动画中的滑块可以直观看见物理规律：提高辐照度时，$I_{sc}$ 严格线性放大，而 $V_{oc}$ 仅按对数缓慢右移；升高温度 $T$ 时，虽然 $E_g$ 微弱变窄使 $I_{sc}$ 略升，但 $I_0 \\propto n_i^2 \\propto e^{-E_g/(k_BT)}$ 呈指数激增，导致 $V_{oc}$ 以约 $-2\\text{ mV/K}$（硅）显著左移、效率下降；增大 $R_s$ 会把 $V_{oc}$ 附近的拐角压斜，减小 $R_{sh}$ 则把 $I_{sc}$ 附近的平台压低，两者都会明显缩小最大功率矩形。"
+    ],
+    "equations": [
+     {
+      "name": "含寄生电阻的单二极管光伏方程",
+      "tex": "I = I_L - I_0\\left[\\exp\\!\\left(\\frac{q(V + I R_s)}{n k_B T}\\right) - 1\\right] - \\frac{V + I R_s}{R_{sh}}",
+      "meaning": "采用光伏输出电流为正的符号惯例，基于叠加原理描述非理想太阳能电池的 $I$-$V$ 特性；假设单一复合机制（常数 $n$）且均匀照度。",
+      "vars": [
+       [
+        "I",
+        "对外输出电流",
+        "A"
+       ],
+       [
+        "I_L",
+        "光生电流",
+        "A"
+       ],
+       [
+        "R_s",
+        "等效串联电阻",
+        "Ω"
+       ],
+       [
+        "R_{sh}",
+        "等效并联（分流）电阻",
+        "Ω"
+       ]
+      ]
+     },
+     {
+      "name": "开路电压",
+      "tex": "V_{oc} = \\frac{n k_B T}{q}\\ln\\!\\left(\\frac{I_L}{I_0} + 1\\right) \\approx \\frac{n k_B T}{q}\\ln\\!\\left(\\frac{I_L}{I_0}\\right)",
+      "meaning": "理想电池（$R_{sh} \\to \\infty$）在开路 $I = 0$ 时的端电压；可见降低暗饱和电流 $I_0$（抑制复合、改善表面钝化）是提高 $V_{oc}$ 的关键。",
+      "vars": [
+       [
+        "V_{oc}",
+        "开路电压",
+        "V"
+       ],
+       [
+        "I_L",
+        "光生电流",
+        "A"
+       ],
+       [
+        "I_0",
+        "反向暗饱和电流",
+        "A"
+       ],
+       [
+        "n",
+        "二极管理想因子",
+        "1 (无量纲)"
+       ]
+      ]
+     },
+     {
+      "name": "填充因子与转换效率",
+      "tex": "\\text{FF} = \\frac{V_{mp} I_{mp}}{V_{oc} I_{sc}}, \\quad \\eta = \\frac{P_{\\max}}{P_{\\text{in}}} = \\frac{V_{oc} I_{sc}\\,\\text{FF}}{P_{\\text{in}}}",
+      "meaning": "分别衡量 $I$-$V$ 曲线的“方正度”及将入射太阳辐射转化为最大输出电功率的效率；标准评估采用 AM1.5G 谱（$100\\text{ mW/cm}^2$）。",
+      "vars": [
+       [
+        "\\text{FF}",
+        "填充因子",
+        "1 (无量纲)"
+       ],
+       [
+        "V_{mp}, I_{mp}",
+        "最大功率点电压与电流",
+        "V, A"
+       ],
+       [
+        "\\eta",
+        "光电转换效率",
+        "1 (无量纲)"
+       ],
+       [
+        "P_{\\text{in}}",
+        "入射光总功率",
+        "W"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在理想单二极管近似（$R_s = 0$、$R_{sh} \\to \\infty$、$n = 1$）下，输出电流密度为 $J(V) = J_L - J_0(e^{qV/(k_BT)} - 1)$。",
+     "令 $V = 0$，得短路电流密度 $J_{sc} = J_L$；令 $J = 0$，解得开路电压 $V_{oc} = \\frac{k_BT}{q}\\ln(J_L/J_0 + 1)$。",
+     "单位面积输出电功率为 $P(V) = V J(V) = V\\left[J_L - J_0(e^{qV/(k_BT)} - 1)\\right]$。",
+     "令 $dP/dV = 0$ 求最大功率点 $V_{mp}$：$\\left(1 + \\frac{qV_{mp}}{k_BT}\\right)e^{qV_{mp}/(k_BT)} = \\frac{J_L}{J_0} + 1 = e^{qV_{oc}/(k_BT)}$。",
+     "记无量纲电压 $u = qV_{mp}/(k_BT)$，可得 $J_{mp} = J_L \\frac{u}{1+u}$，$P_{\\max} = V_{mp} J_{mp}$；代入 $\\text{FF} = V_{mp}J_{mp}/(V_{oc}J_{sc})$ 与 $\\eta = P_{\\max}/P_{\\text{in}}$ 即完成电池性能的定量求解。"
+    ],
+    "example": "一片理想单晶硅太阳能电池（$n = 1$，忽略 $R_s$ 与 $1/R_{sh}$）在 $T = 300\\text{ K}$（$k_BT/q = 25.85\\text{ mV}$）、AM1.5G 照度（$P_{\\text{in}} = 100\\text{ mW/cm}^2$）下工作，已知 $J_L = 40.0\\text{ mA/cm}^2$，暗饱和电流密度 $J_0 = 1.0 \\times 10^{-13}\\text{ A/cm}^2$，面积 $A = 100\\text{ cm}^2$。\n1. 开路电压：$J_L/J_0 = 4.0 \\times 10^{11}$，$\\ln(4.0 \\times 10^{11}) = 26.715$，故 $V_{oc} = 0.02585 \\times 26.715 = 0.691\\text{ V}$。\n2. 最大功率点：解方程 $u + \\ln(1 + u) = 26.715$，得 $u = 23.515$，故 $V_{mp} = 23.515 \\times 0.02585 = 0.608\\text{ V}$，$J_{mp} = 40.0 \\times (23.515/24.515) = 38.37\\text{ mA/cm}^2$。\n3. 填充因子：$\\text{FF} = (0.608 \\times 38.37)/(0.691 \\times 40.0) = 84.4\\%$。\n4. 输出功率与效率：$P_{\\max}/A = 0.608 \\times 38.37 = 23.33\\text{ mW/cm}^2$（整片 $100\\text{ cm}^2$ 输出 $2.33\\text{ W}$），转换效率 $\\eta = 23.33 / 100 = 23.3\\%$。",
+    "numbers": "量产单晶硅电池（TOPCon/HJT/BC）：$V_{oc} \\approx 0.71\\text{--}0.75\\text{ V}$，$J_{sc} \\approx 40\\text{--}42\\text{ mA/cm}^2$，$\\text{FF} \\approx 82\\text{--}85\\%$，效率 $25\\text{--}27\\%$；单结 SQ 理论极限约 $33.7\\%$（$E_g \\approx 1.34\\text{ eV}$），硅本征极限约 $29.4\\%$。",
+    "history": "1839 年 Edmond Becquerel 首次观察到光生伏特效应；1940 年贝尔实验室的 Russell Ohl 发现了硅 $p$-$n$ 结的光伏现象。1954 年 Daryl Chapin、Calvin Fuller 与 Gerald Pearson 在贝尔实验室研制出首块实用单晶硅太阳能电池（效率约 $6\\%$），1958 年即登上 Vanguard I 卫星；1961 年 Shockley 与 Queisser 确立了单结效率理论极限。",
+    "applications": "作为全球主力可再生能源发电技术，广泛部署于地面光伏电站、建筑屋顶分布式发电，以及人造卫星、空间站和深空探测器的空间电源系统。",
+    "misconceptions": [
+     "误区：“只要工艺足够完美，单结太阳能电池的效率理论上可以接近 100%。” 纠正：受限于宽谱太阳光的亚带隙透射与超带隙热化两大基本物理损失，以及热力学细致平衡辐射复合，单结电池在 AM1.5G 下的理论上限（SQ 极限）仅约 $33.7\\%$。",
+     "误区：“夏天越热、阳光越毒，太阳能电池发电效率一定越高。” 纠正：强光确实增大电流，但高温会使本征载流子浓度 $n_i$ 和暗电流 $I_0$ 指数剧增，导致 $V_{oc}$ 大幅下滑（硅组件功率温度系数约 $-0.3\\text{--}-0.4\\%/\\text{K}$），因此晴朗而凉爽的环境往往发电效率更高。",
+     "误区：“开路电压 $V_{oc}$ 可以达到或超过 $E_g/q$（硅为 $1.12\\text{ V}$）。” 纠正：热力学熵增、辐射与非辐射复合决定了准费米能级分裂始终小于 $E_g$，室温标准光照下单晶硅电池的 $V_{oc}$ 最高仅约 $0.75\\text{ V}$。"
+    ],
+    "quiz": [
+     {
+      "q": "单结太阳能电池在太阳光谱下之所以存在 Shockley-Queisser 效率极限（约 $33.7\\%$），最主要的两项固有光学能量损失是什么？",
+      "options": [
+       "表面金属栅线遮挡与导线焦耳热",
+       "低于 $E_g$ 光子的透射损失与高于 $E_g$ 光子的热化损失",
+       "雪崩击穿漏电与隧道效应损耗",
+       "晶格衍射与自由载流子散射"
+      ],
+      "answer": 1,
+      "explain": "太阳光谱覆盖从紫外到红外的宽能量范围：能量小于 $E_g$ 的光子无法被吸收而透射，能量大于 $E_g$ 的光子多余能量 $h\\nu - E_g$ 迅速热化为晶格热，两者共同决定了最优带隙与 SQ 极限。"
+     },
+     {
+      "q": "在恒定照度下，将一片单晶硅太阳能电池从 $25^\\circ\\text{C}$ 加热到 $65^\\circ\\text{C}$，其 $V_{oc}$ 与效率 $\\eta$ 将如何变化？",
+      "options": [
+       "$V_{oc}$ 升高，$\\eta$ 升高",
+       "$V_{oc}$ 显著下降，$\\eta$ 下降",
+       "$V_{oc}$ 基本不变，$\\eta$ 升高",
+       "$V_{oc}$ 升高，$\\eta$ 下降"
+      ],
+      "answer": 1,
+      "explain": "升温使 $n_i^2$ 与反向饱和暗电流 $I_0$ 呈指数增大，硅的 $V_{oc}$ 约以 $-2\\text{ mV/K}$ 下降，降幅远超过 $I_{sc}$ 的微小增长，导致总效率下降。"
+     },
+     {
+      "q": "某太阳能电池实测 $I$-$V$ 曲线中，$V_{oc}$ 与 $I_{sc}$ 基本正常，但最大功率点附近的拐角明显变圆变斜，导致填充因子（FF）显著偏低。最常见的原因是：",
+      "options": [
+       "电池表面增透膜太厚",
+       "寄生串联电阻 $R_s$ 过大（如接触不良或栅线电阻过高）",
+       "硅片禁带宽度突然变宽",
+       "入射光波长过短"
+      ],
+      "answer": 1,
+      "explain": "串联电阻 $R_s$ 在输出电流较大时产生压降 $I R_s$，使 $I$-$V$ 曲线靠近 $V_{oc}$ 一侧斜率变缓、膝部变圆，直接压缩最大功率矩形面积并降低 FF。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A solar cell is a large-area unbiased $p$-$n$ junction operating in the fourth quadrant to convert broadband sunlight into electrical power, fundamentally bounded by the trade-off between sub-bandgap transmission and above-bandgap thermalization.",
+    "analogy": "Picture a solar cell as a solar-powered water pump filling a reservoir behind a dam: photons lift electrons up to higher potential energy, building a head of water (open-circuit voltage $V_{oc}$) that drives a turbine (the electrical load). Close the valve (open circuit) and voltage is high but flow is zero; open it wide (short circuit) and flow peaks with zero voltage, so peak power occurs at an intermediate load. Where the analogy breaks down is internal forward leakage—higher voltage exponentially opens the diode's forward diffusion current, preventing $V_{oc}$ from ever reaching $E_g/q$.",
+    "principle": [
+     "Structurally a large-area $p$-$n$ junction (or heterojunction), a solar cell operates without external power in the fourth quadrant of the diode $I$-$V$ plane—commonly flipped into the first quadrant by solar engineers as $I = I_L - I_0(e^{qV/(nk_BT)} - 1)$. Photogenerated electron-hole pairs are swept apart by the built-in field and accumulate on opposite sides of the junction, creating a forward voltage $V > 0$ that simultaneously drives current through an external load and opposes itself via internal forward diode injection.",
+     "Performance is summarized by four metrics: short-circuit current $I_{sc}$ ($\\approx I_L$ at $V = 0$), open-circuit voltage $V_{oc} \\approx \\frac{nk_BT}{q}\\ln(I_L/I_0)$ (where photocurrent balances forward dark current), fill factor $\\text{FF} = P_{\\max}/(V_{oc}I_{sc})$, and power conversion efficiency $\\eta = P_{\\max}/P_{\\text{in}}$ under the standard AM1.5G spectrum ($P_{\\text{in}} = 1000\\text{ W/m}^2 = 100\\text{ mW/cm}^2$, $25^\\circ\\text{C}$). In practical cells, series resistance $R_s$ (bulk, emitter sheet, and grid contact resistance) and finite shunt resistance $R_{sh}$ (leakage paths) erode the knee of the $I$-$V$ curve and lower FF.",
+     "In 1961, Shockley and Queisser derived the detailed-balance efficiency limit (SQ limit) for a single-junction cell under broadband sunlight. Two intrinsic spectral losses compete: photons with $h\\nu < E_g$ transmit unabsorbed, while photons with $h\\nu > E_g$ lose their excess energy $h\\nu - E_g$ to heat via thermalization. Lowering $E_g$ boosts $J_{sc}$ at the expense of $V_{oc}$; raising $E_g$ does the reverse. The optimum single bandgap sits near $1.34\\text{ eV}$ ($\\eta_{\\text{SQ}} \\approx 33.7\\%$ under AM1.5G), while Si ($1.12\\text{ eV}$) has an SQ limit of $\\sim 32\\%$ and a practical Auger-limited intrinsic ceiling of $\\sim 29.4\\%$. Multi-junction tandems (e.g., perovskite-on-Si) surpass this limit by splitting the spectrum across stacked bandgaps.",
+     "Moving the interactive sliders makes these behaviors unmistakable: increasing irradiance scales $I_{sc}$ linearly while nudging $V_{oc}$ up only logarithmically; raising temperature $T$ triggers an exponential surge in $I_0 \\propto n_i^2 \\propto e^{-E_g/(k_BT)}$, pulling $V_{oc}$ left by roughly $-2\\text{ mV/K}$ in Si and dropping $\\eta$; increasing $R_s$ slants the curve near $V_{oc}$ while decreasing $R_{sh}$ tilts the plateau near $I_{sc}$, both shrinking the maximum-power rectangle."
+    ],
+    "equations": [
+     {
+      "name": "Non-Ideal Single-Diode Solar Cell Equation",
+      "tex": "I = I_L - I_0\\left[\\exp\\!\\left(\\frac{q(V + I R_s)}{n k_B T}\\right) - 1\\right] - \\frac{V + I R_s}{R_{sh}}",
+      "meaning": "Models a practical photovoltaic cell (output current positive) under the superposition approximation with constant ideality factor $n$ and uniform illumination.",
+      "vars": [
+       [
+        "I",
+        "Output load current",
+        "A"
+       ],
+       [
+        "I_L",
+        "Light-generated current",
+        "A"
+       ],
+       [
+        "R_s",
+        "Equivalent series resistance",
+        "Ω"
+       ],
+       [
+        "R_{sh}",
+        "Equivalent shunt resistance",
+        "Ω"
+       ]
+      ]
+     },
+     {
+      "name": "Open-Circuit Voltage",
+      "tex": "V_{oc} = \\frac{n k_B T}{q}\\ln\\!\\left(\\frac{I_L}{I_0} + 1\\right) \\approx \\frac{n k_B T}{q}\\ln\\!\\left(\\frac{I_L}{I_0}\\right)",
+      "meaning": "Terminal voltage at $I = 0$ for $R_{sh} \\to \\infty$; demonstrates that suppressing dark saturation current $I_0$ via passivation and low recombination is essential to high $V_{oc}$.",
+      "vars": [
+       [
+        "V_{oc}",
+        "Open-circuit voltage",
+        "V"
+       ],
+       [
+        "I_L",
+        "Photogenerated current",
+        "A"
+       ],
+       [
+        "I_0",
+        "Dark saturation current",
+        "A"
+       ],
+       [
+        "n",
+        "Diode ideality factor",
+        "1 (dimensionless)"
+       ]
+      ]
+     },
+     {
+      "name": "Fill Factor & Power Conversion Efficiency",
+      "tex": "\\text{FF} = \\frac{V_{mp} I_{mp}}{V_{oc} I_{sc}}, \\quad \\eta = \\frac{P_{\\max}}{P_{\\text{in}}} = \\frac{V_{oc} I_{sc}\\,\\text{FF}}{P_{\\text{in}}}",
+      "meaning": "Measures the squareness of the $I$-$V$ characteristic and the fraction of incident solar power delivered at the maximum-power point under AM1.5G ($100\\text{ mW/cm}^2$).",
+      "vars": [
+       [
+        "\\text{FF}",
+        "Fill factor",
+        "1 (dimensionless)"
+       ],
+       [
+        "V_{mp}, I_{mp}",
+        "Maximum-power-point voltage and current",
+        "V, A"
+       ],
+       [
+        "\\eta",
+        "Power conversion efficiency",
+        "1 (dimensionless)"
+       ],
+       [
+        "P_{\\text{in}}",
+        "Incident optical power",
+        "W"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the ideal single-diode limit ($R_s = 0$, $R_{sh} \\to \\infty$, $n = 1$), the output current density is $J(V) = J_L - J_0(e^{qV/(k_BT)} - 1)$.",
+     "Setting $V = 0$ gives $J_{sc} = J_L$; setting $J = 0$ gives $V_{oc} = \\frac{k_BT}{q}\\ln(J_L/J_0 + 1)$.",
+     "Output power density is $P(V) = V J(V) = V\\left[J_L - J_0(e^{qV/(k_BT)} - 1)\\right]$.",
+     "Setting $dP/dV = 0$ locates the maximum-power voltage $V_{mp}$ via $\\left(1 + \\frac{qV_{mp}}{k_BT}\\right)e^{qV_{mp}/(k_BT)} = \\frac{J_L}{J_0} + 1 = e^{qV_{oc}/(k_BT)}$.",
+     "Writing $u = qV_{mp}/(k_BT)$ yields $J_{mp} = J_L \\frac{u}{1+u}$ and $P_{\\max} = V_{mp}J_{mp}$, from which $\\text{FF} = V_{mp}J_{mp}/(V_{oc}J_{sc})$ and $\\eta = P_{\\max}/P_{\\text{in}}$ follow directly."
+    ],
+    "example": "Consider an ideal monocrystalline Si solar cell ($n = 1$, negligible $R_s, 1/R_{sh}$) at $T = 300\\text{ K}$ ($k_BT/q = 25.85\\text{ mV}$) under AM1.5G illumination ($P_{\\text{in}} = 100\\text{ mW/cm}^2$) with $J_L = 40.0\\text{ mA/cm}^2$, $J_0 = 1.0 \\times 10^{-13}\\text{ A/cm}^2$, and area $A = 100\\text{ cm}^2$.\n1. Open-circuit voltage: $J_L/J_0 = 4.0 \\times 10^{11}$, $\\ln(4.0 \\times 10^{11}) = 26.715$, so $V_{oc} = 0.02585 \\times 26.715 = 0.691\\text{ V}$.\n2. Maximum power point: solving $u + \\ln(1+u) = 26.715$ gives $u = 23.515$, so $V_{mp} = 23.515 \\times 0.02585 = 0.608\\text{ V}$ and $J_{mp} = 40.0 \\times (23.515/24.515) = 38.37\\text{ mA/cm}^2$.\n3. Fill factor: $\\text{FF} = (0.608 \\times 38.37)/(0.691 \\times 40.0) = 84.4\\%$.\n4. Output power and efficiency: $P_{\\max}/A = 23.33\\text{ mW/cm}^2$ ($2.33\\text{ W}$ for the $100\\text{ cm}^2$ cell) and $\\eta = 23.33/100 = 23.3\\%$.",
+    "numbers": "Commercial Si cells (TOPCon/HJT/BC): $V_{oc} \\approx 0.71\\text{--}0.75\\text{ V}$, $J_{sc} \\approx 40\\text{--}42\\text{ mA/cm}^2$, $\\text{FF} \\approx 82\\text{--}85\\%$, $\\eta \\approx 25\\text{--}27\\%$; single-junction SQ limit $\\approx 33.7\\%$ (at $1.34\\text{ eV}$), Auger-limited Si ceiling $\\approx 29.4\\%$.",
+    "history": "Edmond Becquerel observed the photovoltaic effect in 1839, and Russell Ohl discovered the silicon $p$-$n$ junction photovoltaic effect in 1940. In 1954, Daryl Chapin, Calvin Fuller, and Gerald Pearson at Bell Labs unveiled the first practical Si solar cell (~6% efficient), which powered Vanguard I in 1958, before William Shockley and Hans Queisser established the detailed-balance limit in 1961.",
+    "applications": "Solar photovoltaics power utility-scale renewable grids, distributed rooftop installations, off-grid IoT sensors, and virtually all Earth-orbiting satellites and inner-solar-system spacecraft.",
+    "misconceptions": [
+     "Misconception: \"With defect-free silicon, a single-junction solar cell could approach 100% efficiency.\" Correction: Even in a thermodynamically ideal crystal, sub-bandgap transmission, above-bandgap thermalization, and radiative recombination cap single-junction AM1.5G efficiency at the ~33.7% SQ limit.",
+     "Misconception: \"Hotter summer days make solar panels more efficient.\" Correction: While strong sunlight boosts current, elevated temperature exponentially increases $n_i^2$ and $I_0$, dragging $V_{oc}$ down (roughly $-0.3\\text{ to }-0.4\\%/\\text{K}$ power loss in Si); cool, sunny conditions yield higher efficiency.",
+     "Misconception: \"A silicon solar cell's $V_{oc}$ can reach $E_g/q = 1.12\\text{ V}$.\" Correction: Entropy and recombination losses keep quasi-Fermi-level splitting well below $E_g$, capping practical 1-sun Si $V_{oc}$ around $0.75\\text{ V}$."
+    ],
+    "quiz": [
+     {
+      "q": "Which two fundamental optical losses primarily set the ~33.7% Shockley-Queisser limit of a single-junction solar cell?",
+      "options": [
+       "Metal grid shading and wiring Joule heating",
+       "Transmission of sub-bandgap photons ($h\\nu < E_g$) and thermalization of excess energy ($h\\nu > E_g$)",
+       "Avalanche breakdown and Zener tunneling",
+       "Crystal diffraction and free-carrier reflection"
+      ],
+      "answer": 1,
+      "explain": "A single bandgap cannot harvest photons below $E_g$, while photons above $E_g$ rapidly shed $h\\nu - E_g$ as lattice heat—forcing a trade-off between $J_{sc}$ and $V_{oc}$."
+     },
+     {
+      "q": "Under constant illumination, heating a crystalline Si solar cell from $25^\\circ\\text{C}$ to $65^\\circ\\text{C}$ causes what change to $V_{oc}$ and $\\eta$?",
+      "options": [
+       "Both $V_{oc}$ and $\\eta$ increase",
+       "Both $V_{oc}$ and $\\eta$ decrease noticeably",
+       "$V_{oc}$ stays constant while $\\eta$ rises",
+       "$V_{oc}$ increases while $\\eta$ drops"
+      ],
+      "answer": 1,
+      "explain": "Higher temperature exponentially raises $n_i^2$ and $I_0$, lowering $V_{oc}$ by roughly $2\\text{ mV/K}$—outweighing the tiny gain in $I_{sc}$ and reducing overall efficiency."
+     },
+     {
+      "q": "A measured solar cell shows normal $V_{oc}$ and $I_{sc}$ but a rounded knee near $V_{oc}$ and a low fill factor. What is the most likely culprit?",
+      "options": [
+       "An overly thick anti-reflection coating",
+       "Excessive series resistance $R_s$ (e.g., poor contacts or grid resistance)",
+       "An unexpected widening of silicon's bandgap",
+       "Short-wavelength incident light"
+      ],
+      "answer": 1,
+      "explain": "Series resistance introduces an $I R_s$ voltage drop that tilts the $I$-$V$ slope near $V_{oc}$ and rounds the maximum-power knee, directly degrading FF."
+     }
+    ]
+   }
+  },
+  "led": {
+   "zh": {
+    "summary": "发光二极管（LED）是在正向偏置下向直接带隙有源区注入电子与空穴，通过自发辐射复合直接将电能转化为特定波长光子的半导体光源。",
+    "analogy": "LED 就像一座瀑布发电站的逆运行：我们花电能把电子抬上高处的导带，它们跃回价带时把落差能量 $E_g$ 打包成一束彩色光子发出去。但发光并非百发百中——一部分电子会顺着漏水管道（缺陷 SRH 复合）悄悄流走，大电流时还会像拥挤人群互相撞击一样把能量传给旁观载流子变成热（俄歇复合）；此外，光线从高折射率晶片射向空气时就像潜泳者抬头看水面，只有头顶很窄的逃逸锥能透出水面，其余全被全内反射困在芯片内部。真实 LED 中载流子热分布还会让发光谱具有约 $1.8\\,k_BT$ 的自然谱宽，而不是绝对单色。",
+    "principle": [
+     "LED 的发光前提是采用直接带隙半导体（如 GaAs、AlGaInP 用于红黄光，InGaN/GaN 用于蓝绿紫外光），使导带底电子与价带顶空穴无需声子即可高效发生辐射复合（辐射系数 $B \\sim 10^{-10}\\text{ cm}^3/\\text{s}$，比间接带隙硅高四个数量级）。现代高亮 LED 并非简单同质 $p$-$n$ 结，而是采用双异质结或多量子阱（MQW）结构，把注入的电子与空穴同时限制在数纳米厚的窄带隙有源层内，极大提高载流子浓度 $n$，从而加速辐射复合速率 $Bn^2$。",
+     "在有源区高注入近似（$n \\approx p$ 且分布均匀）下，总复合速率常用 ABC 模型描述：$R = An + Bn^2 + Cn^3$。其中 $An$ 为缺陷引起的 Shockley-Read-Hall（SRH）非辐射复合，$Bn^2$ 为产生光子的双分子辐射复合，$Cn^3$ 为三载流子碰撞把能量转化为热的俄歇非辐射复合。由此得到内量子效率 $\\eta_{\\text{IQE}} = Bn/(A + Bn + Cn^2)$：小电流时 SRH 占优导致效率偏低；中等电流达到峰值 $n_{\\text{peak}} = \\sqrt{A/C}$；大电流时俄歇复合 $Cn^3$ 与载流子泄漏占主导，引起著名的“效率骤降”（efficiency droop，在蓝光 InGaN LED 中尤为突出）。",
+     "即使芯片内部产生了光子，要射出封装还受限于光提取效率（LEE）。半导体折射率很高（GaN 约 $2.4$，GaAs 约 $3.5$），射向空气界面时全内反射临界角 $\\theta_c = \\arcsin(1/n_s)$ 极小（GaN 仅约 $24.6^\\circ$），单个平面仅约 $1/(4n_s^2) \\approx 4\\%$ 的光能直接逃逸！工程上通过表面粗化、图形化蓝宝石衬底（PSS）、高折射率环氧树脂/硅胶透镜封装（$n_2 \\approx 1.5$）及倒装反射镜，将 LEE 提升至 $80\\%$ 以上。白光照明 LED 则普遍用 $450\\text{ nm}$ 蓝光 InGaN 芯片激发黄色 YAG:Ce 荧光粉，蓝黄光混合成高光效白光。",
+     "在交互动画中调节各旋钮时：增大正向电流 $I$，你会看到开启电压近似跟随 $E_g/q$，光功率增长逐渐变缓而 IQE 呈现先升后降的“钟形”效率骤降曲线；调节合金组分改变禁带宽度 $E_g$，发射峰从红光一路蓝移至蓝紫光，同时开启电压随之同步升高；升高温度 $T$ 会加剧非辐射复合、降低光效并使发光波长略微红移；增大封装折射率则可见全内反射逃逸锥明显张开。"
+    ],
+    "equations": [
+     {
+      "name": "发射波长与自然谱宽",
+      "tex": "\\lambda_{\\text{peak}} \\approx \\frac{hc}{E_g + \\frac{1}{2}k_B T}, \\quad \\Delta E_{\\text{FWHM}} \\approx 1.8\\, k_B T",
+      "meaning": "由联合态密度与玻尔兹曼热分布共同决定体材料自发辐射峰值及半高全宽（300 K 下约 $46\\text{ meV}$）；实际量子阱还受合金涨落展宽。",
+      "vars": [
+       [
+        "\\lambda_{\\text{peak}}",
+        "发光峰值波长",
+        "μm"
+       ],
+       [
+        "E_g",
+        "有源区有效禁带宽度",
+        "eV"
+       ],
+       [
+        "\\Delta E_{\\text{FWHM}}",
+        "光谱半高全宽",
+        "eV"
+       ],
+       [
+        "T",
+        "结温",
+        "K"
+       ]
+      ]
+     },
+     {
+      "name": "ABC 模型与内量子效率（IQE）",
+      "tex": "\\eta_{\\text{IQE}} = \\frac{B n^2}{A n + B n^2 + C n^3} = \\frac{B n}{A + B n + C n^2}",
+      "meaning": "描述辐射复合占总复合的比例随有源区载流子浓度 $n$ 的变化；假设高注入 $n \\approx p$、均匀有源区且忽略载流子溢出。",
+      "vars": [
+       [
+        "\\eta_{\\text{IQE}}",
+        "内量子效率",
+        "1 (无量纲)"
+       ],
+       [
+        "A",
+        "SRH 非辐射复合系数",
+        "s⁻¹"
+       ],
+       [
+        "B",
+        "双分子辐射复合系数",
+        "cm³/s"
+       ],
+       [
+        "C",
+        "俄歇非辐射复合系数",
+        "cm⁶/s"
+       ]
+      ]
+     },
+     {
+      "name": "平面逃逸锥与临界角",
+      "tex": "\\theta_c = \\arcsin\\!\\left(\\frac{n_2}{n_s}\\right), \\quad \\eta_{\\text{cone}} = \\frac{1 - \\cos\\theta_c}{2} \\approx \\frac{n_2^2}{4 n_s^2}",
+      "meaning": "给出各向同性点光源通过单一平坦界面射入介质 $n_2$ 的逃逸立体角比例（忽略菲涅耳反射，近似式适用于 $n_s \\gg n_2$）。",
+      "vars": [
+       [
+        "\\theta_c",
+        "全内反射临界角",
+        "rad"
+       ],
+       [
+        "n_s",
+        "半导体折射率",
+        "1 (无量纲)"
+       ],
+       [
+        "n_2",
+        "外部封装或空气折射率",
+        "1 (无量纲)"
+       ],
+       [
+        "\\eta_{\\text{cone}}",
+        "单面逃逸锥比例",
+        "1 (无量纲)"
+       ]
+      ]
+     },
+     {
+      "name": "外量子效率与电光转换效率（WPE）",
+      "tex": "\\eta_{\\text{EQE}} = \\eta_{\\text{inj}} \\eta_{\\text{IQE}} \\eta_{\\text{LEE}}, \\quad \\eta_{\\text{WPE}} = \\frac{P_{\\text{opt}}}{I V_F} = \\eta_{\\text{EQE}}\\frac{E_{\\text{ph}}}{q V_F}",
+      "meaning": "将注入效率、内量子效率与光提取效率串联为总光电功率效率；$qV_F > E_{\\text{ph}}$ 的压差体现串联电阻与接触压降损失。",
+      "vars": [
+       [
+        "\\eta_{\\text{EQE}}",
+        "外量子效率",
+        "1 (无量纲)"
+       ],
+       [
+        "\\eta_{\\text{LEE}}",
+        "光提取效率",
+        "1 (无量纲)"
+       ],
+       [
+        "\\eta_{\\text{WPE}}",
+        "壁插（电光）转换效率",
+        "1 (无量纲)"
+       ],
+       [
+        "V_F",
+        "正向工作电压",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在薄有源区中假设稳态高注入 $n \\approx p$，注入电流密度 $J$ 与总复合速率平衡：$J \\eta_{\\text{inj}} / (q d) = An + Bn^2 + Cn^3$（$d$ 为有源层厚度）。",
+     "辐射复合速率为 $Bn^2$，故内量子效率为 $\\eta_{\\text{IQE}} = \\frac{Bn^2}{An + Bn^2 + Cn^3} = \\frac{B}{A/n + B + Cn}$。",
+     "令分母对 $n$ 的导数为零：$-A/n^2 + C = 0$，解得峰值效率对应的载流子浓度 $n_{\\text{peak}} = \\sqrt{A/C}$，代入即得最高内量子效率 $\\eta_{\\text{IQE,max}} = \\frac{B}{B + 2\\sqrt{AC}}$。",
+     "对于芯片内各向同性发射的光子，仅有入射角小于临界角 $\\theta_c = \\arcsin(n_2/n_s)$ 的光线能从单面射出；积分逃逸立体角 $\\Omega = \\int_0^{\\theta_c} 2\\pi\\sin\\theta\\,d\\theta = 2\\pi(1 - \\cos\\theta_c)$，除以全空间 $4\\pi$ 得 $\\eta_{\\text{cone}} = (1 - \\cos\\theta_c)/2$。",
+     "结合每个逃逸光子携带能量 $E_{\\text{ph}}$，总输出光功率 $P_{\\text{opt}} = \\eta_{\\text{EQE}} (I/q) E_{\\text{ph}}$，除以输入电功率 $I V_F$ 即得电光效率 $\\eta_{\\text{WPE}} = \\eta_{\\text{EQE}} E_{\\text{ph}}/(q V_F)$。"
+    ],
+    "example": "一颗 $300\\text{ K}$ 下工作的蓝光 InGaN LED，有源区有效带隙 $E_g = 2.75\\text{ eV}$，工作电流 $I = 350\\text{ mA}$，正向电压 $V_F = 3.10\\text{ V}$。已知 ABC 参数 $A = 1.0 \\times 10^7\\text{ s}^{-1}$，$B = 2.0 \\times 10^{-11}\\text{ cm}^3/\\text{s}$，$C = 1.0 \\times 10^{-30}\\text{ cm}^6/\\text{s}$，注入效率 $\\eta_{\\text{inj}} = 95\\%$，粗化封装后的提取效率 $\\eta_{\\text{LEE}} = 80\\%$。\n1. 发射波长：$\\lambda \\approx 1.240 / 2.75 = 451\\text{ nm}$（宝蓝色）。\n2. 峰值 IQE：$n_{\\text{peak}} = \\sqrt{A/C} = \\sqrt{10^7 / 10^{-30}} = 3.16 \\times 10^{18}\\text{ cm}^{-3}$；$2\\sqrt{AC} = 6.32 \\times 10^{-12}\\text{ cm}^3/\\text{s}$，故 $\\eta_{\\text{IQE,max}} = 2.0 / (2.0 + 0.632) = 76.0\\%$。\n3. 效率骤降检验：当大电流使 $n = 1.0 \\times 10^{19}\\text{ cm}^{-3}$ 时，$An = 1.0 \\times 10^{26}$、$Bn^2 = 2.0 \\times 10^{27}$、$Cn^3 = 1.0 \\times 10^{27}\\text{ cm}^{-3}\\text{s}^{-1}$，$\\eta_{\\text{IQE}} = 2.0/(0.1+2.0+1.0) = 64.5\\%$，下降逾 $11$ 个百分点。\n4. 峰值处输出功率：$\\eta_{\\text{EQE}} = 0.95 \\times 0.760 \\times 0.80 = 57.8\\%$，$\\eta_{\\text{WPE}} = 0.578 \\times (2.75/3.10) = 51.2\\%$，输入电功率 $1.085\\text{ W}$，输出蓝光功率 $P_{\\text{opt}} = 0.512 \\times 1.085 = 0.556\\text{ W}$。",
+    "numbers": "现代蓝光 InGaN LED 的 WPE 可超 $70\\text{--}80\\%$，白光 LED 发光效能达 $150\\text{--}220\\text{ lm/W}$；开启电压红光约 $1.8\\text{--}2.0\\text{ V}$，蓝/白光约 $2.8\\text{--}3.3\\text{ V}$；未粗化 GaN 平片（$n_s \\approx 2.4$）单面逃逸锥仅约 $4.5\\%$。",
+    "history": "1927 年苏联科学家 Oleg Losev 首次系统报道了碳化硅中的电致发光；1962 年 Nick Holonyak Jr. 在通用电气发明了首颗实用可见红光 GaAsP LED。1990 年代初，赤崎勇、天野浩与中村修二攻克 $p$ 型 GaN 掺杂与低温缓冲层生长难题，研制出高亮度蓝光 LED（获 2014 年诺贝尔物理学奖），彻底引爆了固态白光照明革命。",
+    "applications": "全面取代白炽灯与荧光灯用于通用照明与车灯，同时是液晶背光、Mini/Micro-LED 自发光显示、光通信指示及紫外消毒的核心光源。",
+    "misconceptions": [
+     "误区：“给 LED 供电时只需接一个等于开启电压的恒压源，无需限流。” 纠正：LED 的正向电流随电压呈指数激增，且结温升高会降低开启电压，恒压直驱极易触发热失控烧毁芯片，因此必须使用恒流源或串联限流电阻驱动。",
+     "误区：“白光 LED 内部是直接发白光的单一半导体材料。” 纠正：单个直接带隙半导体只能发出较窄波段的单色光；市面绝大多数白光 LED 是由蓝光 InGaN 芯片激发黄色荧光粉混合而成的（少数高端显示采用红绿蓝三色 LED 混光）。",
+     "误区：“硅不能做高效 LED 是因为硅的纯度或电导率不够。” 纠正：根本物理障碍在于硅是间接带隙材料，电子-空穴辐射复合需要声子参与，速率比非辐射复合低几个数量级，电能几乎全变成热。"
+    ],
+    "quiz": [
+     {
+      "q": "在高功率蓝光 InGaN LED 中，随着注入电流密度不断增大，内量子效率先升后降（“效率骤降”现象）。在 ABC 模型中，大电流下效率下滑主要由哪一项主导？",
+      "options": [
+       "SRH 缺陷复合项 $An$",
+       "双分子辐射复合项 $Bn^2$",
+       "三载流子俄歇非辐射复合项 $Cn^3$",
+       "表面全内反射损耗"
+      ],
+      "answer": 2,
+      "explain": "随着载流子浓度 $n$ 升高，$Cn^3$ 随三次方增长，增速超过辐射项 $Bn^2$，使 $\\eta_{\\text{IQE}} = Bn/(A + Bn + Cn^2)$ 在高电流密度下明显回落。"
+     },
+     {
+      "q": "为什么未做表面粗化或封装的半导体 LED 裸芯片光提取效率极低（常低于 $5\\%$）？",
+      "options": [
+       "有源区太薄无法产生足够光子",
+       "半导体折射率远高于空气，绝大多数内部光子在界面处发生全内反射被困在芯片内",
+       "空气强烈吸收可见光",
+       "正向偏压阻挡了光子离开电极"
+      ],
+      "answer": 1,
+      "explain": "GaN（$n_s \\approx 2.4$）与 GaAs（$n_s \\approx 3.5$）的高折射率使全内反射临界角极小，绝大部分各向同性发射的光子被全内反射困在芯片内并最终被重吸收。"
+     },
+     {
+      "q": "分别使用红光 LED（$\\lambda \\approx 630\\text{ nm}$）和蓝光 LED（$\\lambda \\approx 450\\text{ nm}$），两者正向开启电压的关系通常是：",
+      "options": [
+       "红光 LED 更高，因为红光波长更长",
+       "两者完全相同，都在 0.7 V 左右",
+       "蓝光 LED 更高，因为短波长光子需要更宽的禁带 $E_g$",
+       "取决于芯片颜色染料，与禁带无关"
+      ],
+      "answer": 2,
+      "explain": "LED 开启电压近似与 $E_g/q \\approx hc/(q\\lambda)$ 成正比。$630\\text{ nm}$ 对应约 $1.97\\text{ eV}$（约 $1.8\\text{--}2.0\\text{ V}$），$450\\text{ nm}$ 对应约 $2.76\\text{ eV}$（约 $2.8\\text{--}3.2\\text{ V}$）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A light-emitting diode (LED) injects electrons and holes under forward bias into a direct-bandgap active region, converting electrical energy directly into narrow-band photons via spontaneous radiative recombination.",
+    "analogy": "An LED is like running a hydroelectric dam in reverse: electrical work lifts electrons to the conduction band, and when they drop back into the valence band they release the bandgap drop $E_g$ as colored photons. Yet not every electron makes light—some slip through defect leaks (SRH recombination), and at high crowding three carriers collide and turn energy into heat (Auger recombination); worse still, photons inside a high-index chip face the same narrow escape window a scuba diver sees looking up at calm water, trapping most light by total internal reflection. Thermal energy spread also gives real LED emission a natural linewidth of roughly $1.8\\,k_BT$ rather than a single pure wavelength.",
+    "principle": [
+     "Efficient LEDs require direct-bandgap semiconductors (AlGaInP for red/amber, InGaN/GaN for blue/green/UV) so electrons and holes recombine radiatively without needing a phonon—yielding radiative coefficients $B \\sim 10^{-10}\\text{ cm}^3/\\text{s}$, four orders of magnitude larger than indirect-gap silicon. Rather than simple homojunctions, modern LEDs employ double heterostructures or multi-quantum wells (MQWs) that confine both carrier species within nanometer-thick narrow-gap layers, elevating carrier density $n$ and driving the radiative rate $Bn^2$ far above competing losses.",
+     "Under high injection ($n \\approx p$) and uniform active-layer density, total recombination follows the ABC model: $R = An + Bn^2 + Cn^3$. Here $An$ represents Shockley-Read-Hall (SRH) defect recombination, $Bn^2$ is desirable bimolecular radiative emission, and $Cn^3$ is non-radiative three-carrier Auger recombination. The internal quantum efficiency $\\eta_{\\text{IQE}} = Bn/(A + Bn + Cn^2)$ rises out of the SRH-limited low-current regime to a peak at $n_{\\text{peak}} = \\sqrt{A/C}$, then falls at high current density as Auger recombination and carrier overflow take over—the well-known efficiency droop in InGaN blue LEDs.",
+     "Generating photons inside the crystal is only half the battle: semiconductors have high refractive indices ($n_s \\approx 2.4$ for GaN, $3.5$ for GaAs), giving a tiny critical angle for total internal reflection into air ($\\theta_c = \\arcsin(1/n_s) \\approx 24.6^\\circ$ for GaN). From a single flat face, only $\\approx 1/(4n_s^2) \\approx 4\\%$ of isotropic light escapes. Surface texturing, patterned sapphire substrates, reflective flip-chip mirrors, and high-index silicone/epoxy domes ($n_2 \\approx 1.5$) raise light extraction efficiency (LEE) above $80\\%$. White solid-state lighting typically pairs a $450\\text{ nm}$ blue InGaN LED with a yellow YAG:Ce phosphor that down-converts part of the blue beam.",
+     "Using the interactive knobs brings each mechanism to life: sweeping forward current $I$ shows turn-on near $V_F \\approx E_g/q$ and traces the bell-shaped IQE droop curve; adjusting bandgap $E_g$ shifts the emitted spectrum across the visible rainbow while raising turn-on voltage in lockstep; heating $T$ boosts non-radiative losses and red-shifts the peak slightly as $E_g(T)$ narrows; increasing encapsulant index visibly widens the optical escape cone."
+    ],
+    "equations": [
+     {
+      "name": "Peak Wavelength & Thermal Linewidth",
+      "tex": "\\lambda_{\\text{peak}} \\approx \\frac{hc}{E_g + \\frac{1}{2}k_B T}, \\quad \\Delta E_{\\text{FWHM}} \\approx 1.8\\, k_B T",
+      "meaning": "Set by the product of the 3D joint density of states and Boltzmann occupancy ($\\Delta E_{\\text{FWHM}} \\approx 46\\text{ meV}$ at $300\\text{ K}$); alloy fluctuations in MQWs further broaden real spectra.",
+      "vars": [
+       [
+        "\\lambda_{\\text{peak}}",
+        "Peak emission wavelength",
+        "μm"
+       ],
+       [
+        "E_g",
+        "Effective active-layer bandgap",
+        "eV"
+       ],
+       [
+        "\\Delta E_{\\text{FWHM}}",
+        "Spectral full width at half maximum",
+        "eV"
+       ],
+       [
+        "T",
+        "Junction temperature",
+        "K"
+       ]
+      ]
+     },
+     {
+      "name": "ABC Model & Internal Quantum Efficiency",
+      "tex": "\\eta_{\\text{IQE}} = \\frac{B n^2}{A n + B n^2 + C n^3} = \\frac{B n}{A + B n + C n^2}",
+      "meaning": "Fraction of recombining pairs that emit a photon; assumes high injection ($n \\approx p$), uniform carrier density, and negligible carrier leakage.",
+      "vars": [
+       [
+        "\\eta_{\\text{IQE}}",
+        "Internal quantum efficiency",
+        "1 (dimensionless)"
+       ],
+       [
+        "A",
+        "SRH non-radiative coefficient",
+        "s⁻¹"
+       ],
+       [
+        "B",
+        "Radiative bimolecular coefficient",
+        "cm³/s"
+       ],
+       [
+        "C",
+        "Auger non-radiative coefficient",
+        "cm⁶/s"
+       ]
+      ]
+     },
+     {
+      "name": "Planar Escape Cone & Critical Angle",
+      "tex": "\\theta_c = \\arcsin\\!\\left(\\frac{n_2}{n_s}\\right), \\quad \\eta_{\\text{cone}} = \\frac{1 - \\cos\\theta_c}{2} \\approx \\frac{n_2^2}{4 n_s^2}",
+      "meaning": "Solid-angle fraction of isotropic internal light escaping one planar face into medium $n_2$ (neglecting Fresnel reflection; approximation valid for $n_s \\gg n_2$).",
+      "vars": [
+       [
+        "\\theta_c",
+        "Total-internal-reflection critical angle",
+        "rad"
+       ],
+       [
+        "n_s",
+        "Semiconductor refractive index",
+        "1 (dimensionless)"
+       ],
+       [
+        "n_2",
+        "Encapsulant or air refractive index",
+        "1 (dimensionless)"
+       ],
+       [
+        "\\eta_{\\text{cone}}",
+        "Single-face escape-cone fraction",
+        "1 (dimensionless)"
+       ]
+      ]
+     },
+     {
+      "name": "EQE & Wall-Plug Efficiency (WPE)",
+      "tex": "\\eta_{\\text{EQE}} = \\eta_{\\text{inj}} \\eta_{\\text{IQE}} \\eta_{\\text{LEE}}, \\quad \\eta_{\\text{WPE}} = \\frac{P_{\\text{opt}}}{I V_F} = \\eta_{\\text{EQE}}\\frac{E_{\\text{ph}}}{q V_F}",
+      "meaning": "Combines injection, internal, and extraction efficiencies into overall electrical-to-optical power efficiency; excess voltage $V_F - E_{\\text{ph}}/q$ reflects series and contact losses.",
+      "vars": [
+       [
+        "\\eta_{\\text{EQE}}",
+        "External quantum efficiency",
+        "1 (dimensionless)"
+       ],
+       [
+        "\\eta_{\\text{LEE}}",
+        "Light extraction efficiency",
+        "1 (dimensionless)"
+       ],
+       [
+        "\\eta_{\\text{WPE}}",
+        "Wall-plug power efficiency",
+        "1 (dimensionless)"
+       ],
+       [
+        "V_F",
+        "Forward operating voltage",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under steady-state high injection ($n \\approx p$) in an active layer of thickness $d$, injected current density balances total recombination: $J\\eta_{\\text{inj}}/(qd) = An + Bn^2 + Cn^3$.",
+     "The radiative fraction gives $\\eta_{\\text{IQE}} = \\frac{Bn^2}{An + Bn^2 + Cn^3} = \\frac{B}{A/n + B + Cn}$.",
+     "Minimizing the denominator with respect to $n$ ($-A/n^2 + C = 0$) locates peak efficiency at $n_{\\text{peak}} = \\sqrt{A/C}$, yielding $\\eta_{\\text{IQE,max}} = \\frac{B}{B + 2\\sqrt{AC}}$.",
+     "For isotropic emission inside index $n_s$, rays within $\\theta < \\theta_c = \\arcsin(n_2/n_s)$ escape a flat surface; integrating solid angle $\\Omega = \\int_0^{\\theta_c} 2\\pi\\sin\\theta\\,d\\theta = 2\\pi(1 - \\cos\\theta_c)$ over $4\\pi$ yields $\\eta_{\\text{cone}} = (1 - \\cos\\theta_c)/2$.",
+     "Each extracted photon carries energy $E_{\\text{ph}}$, so optical power is $P_{\\text{opt}} = \\eta_{\\text{EQE}}(I/q)E_{\\text{ph}}$; dividing by input power $I V_F$ yields $\\eta_{\\text{WPE}} = \\eta_{\\text{EQE}} E_{\\text{ph}}/(qV_F)$."
+    ],
+    "example": "Consider a blue InGaN LED at $300\\text{ K}$ with effective active-region bandgap $E_g = 2.75\\text{ eV}$, driven at $I = 350\\text{ mA}$ and $V_F = 3.10\\text{ V}$, with $A = 1.0 \\times 10^7\\text{ s}^{-1}$, $B = 2.0 \\times 10^{-11}\\text{ cm}^3/\\text{s}$, $C = 1.0 \\times 10^{-30}\\text{ cm}^6/\\text{s}$, $\\eta_{\\text{inj}} = 95\\%$, and textured/encapsulated $\\eta_{\\text{LEE}} = 80\\%$.\n1. Emission wavelength: $\\lambda \\approx 1.240 / 2.75 = 451\\text{ nm}$ (royal blue).\n2. Peak IQE: $n_{\\text{peak}} = \\sqrt{A/C} = \\sqrt{10^7 / 10^{-30}} = 3.16 \\times 10^{18}\\text{ cm}^{-3}$; $2\\sqrt{AC} = 6.32 \\times 10^{-12}\\text{ cm}^3/\\text{s}$, so $\\eta_{\\text{IQE,max}} = 2.0/(2.0 + 0.632) = 76.0\\%$.\n3. Efficiency droop check: at high drive $n = 1.0 \\times 10^{19}\\text{ cm}^{-3}$, $An = 1.0 \\times 10^{26}$, $Bn^2 = 2.0 \\times 10^{27}$, and $Cn^3 = 1.0 \\times 10^{27}\\text{ cm}^{-3}\\text{s}^{-1}$, dropping $\\eta_{\\text{IQE}}$ to $2.0/3.1 = 64.5\\%$.\n4. Output at peak IQE: $\\eta_{\\text{EQE}} = 0.95 \\times 0.760 \\times 0.80 = 57.8\\%$, $\\eta_{\\text{WPE}} = 0.578 \\times (2.75/3.10) = 51.2\\%$; with $1.085\\text{ W}$ electrical input, $P_{\\text{opt}} = 0.512 \\times 1.085 = 0.556\\text{ W}$.",
+    "numbers": "State-of-the-art blue InGaN LEDs exceed $70\\text{--}80\\%$ WPE and white LEDs reach $150\\text{--}220\\text{ lm/W}$; turn-on voltages are $\\approx 1.8\\text{--}2.0\\text{ V}$ (red) and $2.8\\text{--}3.3\\text{ V}$ (blue/white); bare flat GaN ($n_s \\approx 2.4$) has only $\\approx 4.5\\%$ single-face escape cone.",
+    "history": "Oleg Losev documented electroluminescence in SiC in 1927, and Nick Holonyak Jr. invented the first practical visible-spectrum (red GaAsP) LED at GE in 1962. In the early 1990s, Isamu Akasaki, Hiroshi Amano, and Shuji Nakamura solved $p$-type GaN doping and buffer growth to create high-brightness blue LEDs—earning the 2014 Nobel Prize in Physics and launching global solid-state white lighting.",
+    "applications": "LEDs dominate general and automotive lighting, LCD backlighting, Mini/Micro-LED displays, optical indicators, horticultural grow lights, and deep-UV sterilization.",
+    "misconceptions": [
+     "Misconception: \"An LED can be driven directly from a constant-voltage supply set to its turn-on voltage.\" Correction: Forward current rises exponentially with voltage while $V_F$ drops as the junction heats up, causing thermal runaway unless a constant-current driver or ballast resistor limits current.",
+     "Misconception: \"A white LED uses a single semiconductor that naturally emits white light.\" Correction: A single bandgap emits a narrow color band; nearly all white LEDs combine a blue InGaN chip with a yellow phosphor (or blend separate red, green, and blue LEDs).",
+     "Misconception: \"Silicon cannot make bright LEDs because it lacks sufficient crystal purity.\" Correction: The barrier is fundamental—silicon's indirect bandgap requires phonons for radiative recombination, making radiative rates orders of magnitude slower than non-radiative heat loss."
+    ],
+    "quiz": [
+     {
+      "q": "In the ABC model of a high-power InGaN blue LED, which mechanism primarily drives efficiency droop at high current densities?",
+      "options": [
+       "Defect-assisted SRH recombination ($An$)",
+       "Bimolecular radiative recombination ($Bn^2$)",
+       "Three-carrier Auger non-radiative recombination ($Cn^3$)",
+       "Surface total internal reflection"
+      ],
+      "answer": 2,
+      "explain": "At high carrier densities $n$, the cubic Auger term $Cn^3$ outpaces the quadratic radiative term $Bn^2$, causing $\\eta_{\\text{IQE}} = Bn/(A + Bn + Cn^2)$ to roll off."
+     },
+     {
+      "q": "Why does an unencapsulated, untextured flat LED die have a very low light extraction efficiency (often under 5%)?",
+      "options": [
+       "Thin active regions cannot generate enough photons",
+       "The semiconductor's high refractive index makes the critical angle tiny, trapping most light by total internal reflection",
+       "Air strongly absorbs visible photons",
+       "Forward bias blocks photons from leaving the crystal"
+      ],
+      "answer": 1,
+      "explain": "High indices ($n_s \\approx 2.4$ for GaN, $3.5$ for GaAs) shrink $\\theta_c = \\arcsin(1/n_s)$, so nearly all isotropic internal rays undergo total internal reflection and are reabsorbed."
+     },
+     {
+      "q": "How do the forward turn-on voltages of a red LED ($\\lambda \\approx 630\\text{ nm}$) and a blue LED ($\\lambda \\approx 450\\text{ nm}$) compare?",
+      "options": [
+       "The red LED is higher because its wavelength is longer",
+       "Both turn on at the same ~0.7 V",
+       "The blue LED is higher because shorter-wavelength emission requires a wider bandgap $E_g$",
+       "Turn-on voltage depends only on package dye, not bandgap"
+      ],
+      "answer": 2,
+      "explain": "Forward turn-on scales closely with $E_g/q \\approx hc/(q\\lambda)$, giving roughly $1.8\\text{--}2.0\\text{ V}$ for red ($\\sim 1.97\\text{ eV}$) versus $2.8\\text{--}3.2\\text{ V}$ for blue ($\\sim 2.76\\text{ eV}$)."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "opto": {
+   "zh": "光电器件架起了半导体中光子与电子相互转换的桥梁，其物理根基在于带间光吸收与辐射复合。通过调控材料的禁带宽度 $E_g$（直接或间接带隙）与 $p$-$n$/PIN/异质结电场分布，我们可以分别构建高速灵敏的 PIN 与 APD/SPAD 光探测器、收获宽谱阳光的太阳能电池，以及高效输出定制波长的发光二极管（LED）。",
+   "en": "Optoelectronic devices bridge photons and electrons in semiconductors through band-to-band optical absorption and radiative recombination. By tailoring the bandgap $E_g$ (direct versus indirect transitions) alongside $p$-$n$, PIN, and heterojunction field profiles, the same underlying physics yields high-speed PIN and APD/SPAD photodetectors, broadband energy-harvesting solar cells, and high-efficiency light-emitting diodes (LEDs)."
+  }
+ }
+}

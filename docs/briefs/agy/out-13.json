@@ -1,0 +1,1492 @@
+{
+ "topic": {
+  "finfet": {
+   "zh": {
+    "summary": "FinFET 将平面硅沟道竖立成薄如鱼鳍的立体结构，并用栅极从顶部与左右两侧三面包覆，在 20 nm 以下工艺中以优异的静电控制压制了短沟道效应。",
+    "analogy": "把平面 MOSFET 想象成用一只手掌从上方按压一根宽橡皮水管来关水——水管越短、水压（漏极电压）越高，底部水流就越容易从指缝下钻漏出去。FinFET 则是把水管捏成竖直的薄片，再用拇指、食指和中指从上、左、右三面紧紧捏住，水压再大也难以绕开控制。但这个类比在尺度层面会失效：真实硅鳍宽度仅 5–7 nm，载流子并非连续流体，而是受二维量子限域与侧壁晶面散射影响的量子波包，且三面栅极拐角处的电场集中效应在水管里并不存在。",
+    "principle": [
+     "当平面体硅 MOSFET 的栅长 $L_g$ 缩至 20–25 nm 以下时，漏极电场会经由沟道下方的体硅向源端渗透，导致漏致势垒降低（DIBL）、阈值电压 $V_{\\text{th}}$ 滚降以及亚阈值摆幅 $SS$ 恶化。传统做法是提高沟道掺杂浓度以压缩耗尽层宽度，但这会剧烈加剧杂质散射（降低迁移率）和随机掺杂涨落（RDF）。FinFET 通过几何创新破局：将硅沟道刻蚀成高而薄的立体“鳍”（fin），栅极包裹其顶部与两个侧壁，使硅体中任意一点距栅介质的距离都不超过 $W_{\\text{fin}}/2$，大幅缩短静电特征长度 $\\lambda$。",
+     "在薄鳍全耗尽（fully depleted）近似下，沟道可采用极轻掺杂甚至近本征硅（通常以金属栅功函数调节 $V_{\\text{th}}$），此时半导体耗尽电容 $C_{\\text{dep}} \\to 0$。结合玻尔兹曼统计与长沟道亚阈值近似，体因子 $m = 1 + (C_{\\text{dep}} + C_{\\text{it}})/C_{\\text{ox}}$ 逼近理想值 $1$，使 300 K 下的亚阈值摆幅 $SS$ 逼近 $60\\text{ mV/dec}$ 热极限，同时几乎消除了 RDF。拖动交互界面中的鳍宽 $W_{\\text{fin}}$ 或栅长 $L_g$ 滑块可以看到：只有维持 $L_g \\gtrsim 5\\lambda$（大致对应 $W_{\\text{fin}} \\lesssim 0.5 L_g$），提高漏压 $V_{DS}$ 时的 $I_D\\text{–}V_{GS}$ 曲线漂移（DIBL）才会保持微弱；一旦拉宽 $W_{\\text{fin}}$，漏极势垒压低与关态漏电 $I_{\\text{off}}$ 会呈指数级飙升。",
+     "FinFET 在同一硅片占地面积内把沟道向垂直方向延展，单根鳍的有效沟道宽度为 $W_{\\text{eff}} = 2H_{\\text{fin}} + W_{\\text{fin}}$，因此能在紧凑的鳍间距内提供更高的驱动电流。但这也引入了新的物理与设计约束：驱动宽度只能按整数根鳍步进（宽度量子化，width quantization）；标准 $(100)$ 晶圆上沿 $\\langle 110\\rangle$ 沟道方向的鳍侧壁属于 $(110)$ 晶面，其空穴迁移率高于 $(100)$ 顶面而电子迁移率较低，改变了 nMOS 与 pMOS 的电流配比；此外，高深宽比鳍片在窄底部与氧化层包裹下更容易发生自热效应，并带来更高的栅-源/漏寄生电容。"
+    ],
+    "equations": [
+     {
+      "name": "单鳍有效沟道宽度",
+      "tex": "W_{\\text{eff}} = 2H_{\\text{fin}} + W_{\\text{fin}}",
+      "meaning": "三栅（Tri-Gate）FinFET 单根硅鳍的导通周长，总宽度为 $N_{\\text{fin}} W_{\\text{eff}}$；忽略鳍顶拐角圆化与量子限域导致的有效质心偏移。",
+      "vars": [
+       [
+        "W_{\\text{eff}}",
+        "单根硅鳍的有效沟道宽度",
+        "nm"
+       ],
+       [
+        "H_{\\text{fin}}",
+        "硅鳍高度",
+        "nm"
+       ],
+       [
+        "W_{\\text{fin}}",
+        "硅鳍宽度",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "双栅极限静电特征长度",
+      "tex": "\\lambda_{\\text{DG}} = \\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{2\\varepsilon_{\\text{ox}}} W_{\\text{fin}} t_{\\text{ox}}}",
+      "meaning": "在 $H_{\\text{fin}} \\gg W_{\\text{fin}}$、全耗尽硅体与横向抛物线电势近似下，漏极电场侵入沟道的特征衰减长度；$t_{\\text{ox}}$ 取高-$\\kappa$ 栅堆叠的等效氧化层厚度（EOT）。良好短沟道控制通常要求 $L_g \\gtrsim 5\\lambda_{\\text{DG}}$。",
+      "vars": [
+       [
+        "\\lambda_{\\text{DG}}",
+        "双栅近似下的静电特征长度",
+        "nm"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}}",
+        "硅相对介电常数（300 K 取 $11.7\\varepsilon_0$）",
+        "F/m"
+       ],
+       [
+        "\\varepsilon_{\\text{ox}}",
+        "$\\text{SiO}_2$ 介电常数（$3.9\\varepsilon_0$）",
+        "F/m"
+       ],
+       [
+        "W_{\\text{fin}}",
+        "硅鳍宽度",
+        "nm"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "栅介质等效氧化层厚度（EOT）",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "亚阈值摆幅",
+      "tex": "SS = \\frac{k_B T}{q}\\ln(10)\\left(1 + \\frac{C_{\\text{dep}} + C_{\\text{it}}}{C_{\\text{ox}}}\\right)",
+      "meaning": "在玻尔兹曼统计与长沟道/弱二维耦合近似下，漏极电流每变化一个数量级所需的栅压变化量；全耗尽薄鳍使 $C_{\\text{dep}} \\to 0$，从而逼近 300 K 下约 $59.5\\text{ mV/dec}$ 的热力学下限。",
+      "vars": [
+       [
+        "SS",
+        "亚阈值摆幅",
+        "mV/dec"
+       ],
+       [
+        "k_B T / q",
+        "热电压（300 K 下约 $25.85\\text{ mV}$）",
+        "V"
+       ],
+       [
+        "C_{\\text{dep}}",
+        "沟道耗尽层单位面积电容",
+        "F/cm^2"
+       ],
+       [
+        "C_{\\text{it}}",
+        "界面态单位面积电容",
+        "F/cm^2"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "栅氧化层单位面积电容",
+        "F/cm^2"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在高深宽比硅鳍（$H_{\\text{fin}} \\gg W_{\\text{fin}}$）的亚阈值区，忽略可动载流子电荷，沟道横截面（沿沟道方向 $x$、沿鳍宽方向 $y \\in [-W_{\\text{fin}}/2, W_{\\text{fin}}/2]$）满足二维泊松方程：$\\frac{\\partial^2 \\psi}{\\partial x^2} + \\frac{\\partial^2 \\psi}{\\partial y^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$。",
+     "采用 Yan–Lee 抛物线电势近似，设沿对称鳍宽方向的电势分布为 $\\psi(x,y) = \\psi_c(x) + c_2(x) y^2$，其中 $\\psi_c(x)$ 为鳍中心电势，对称性自动消去一次项。",
+     "在左右两侧硅/氧化层界面 $y = \\pm W_{\\text{fin}}/2$ 处，由电位移矢量连续条件得 $\\pm \\varepsilon_{\\text{Si}} \\left.\\frac{\\partial \\psi}{\\partial y}\\right|_{y=\\pm W_{\\text{fin}}/2} = \\varepsilon_{\\text{ox}} \\frac{\\psi_g' - \\psi_s(x)}{t_{\\text{ox}}}$，其中 $\\psi_g' = V_{GS} - V_{FB}$。",
+     "将抛物线形式代入界面边界条件，在薄鳍薄氧近似下取 $\\psi_s(x) \\approx \\psi_c(x)$（高阶修正因子 $1 + \\frac{\\varepsilon_{\\text{ox}} W_{\\text{fin}}}{4\\varepsilon_{\\text{Si}} t_{\\text{ox}}}$ 通常接近 $1$），解得 $c_2(x) \\approx \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} W_{\\text{fin}} t_{\\text{ox}}}(\\psi_g' - \\psi_c(x))$。",
+     "将 $\\frac{\\partial^2 \\psi}{\\partial y^2} = 2 c_2(x)$ 代回泊松方程，得到关于鳍中心电势的一维齐次/非齐次微分方程：$\\frac{d^2 \\psi_c}{d x^2} - \\frac{\\psi_c - \\psi_g'}{\\lambda_{\\text{DG}}^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$，从而定义双栅特征长度 $\\lambda_{\\text{DG}} = \\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{2\\varepsilon_{\\text{ox}}} W_{\\text{fin}} t_{\\text{ox}}}$。",
+     "该方程的齐次解按 $\\exp(-x/\\lambda_{\\text{DG}})$ 衰减：漏极电场向源端渗透的距离由 $\\lambda_{\\text{DG}}$ 决定，比同等硅厚度的单栅结构缩小了 $\\sqrt{2}$ 倍；顶部第三面栅极会进一步略微减小有效 $\\lambda$。"
+    ],
+    "example": "考虑一根 7 nm 级工艺的硅 FinFET：$W_{\\text{fin}} = 6\\text{ nm}$，$H_{\\text{fin}} = 42\\text{ nm}$，$L_g = 16\\text{ nm}$，栅介质等效氧化层厚度 $t_{\\text{ox}} = \\text{EOT} = 0.8\\text{ nm}$，300 K 下 $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 11.7/3.9 = 3.0$。\n1. 单鳍有效沟道宽度：$W_{\\text{eff}} = 2 \\times 42 + 6 = 90\\text{ nm}$，在仅 $6\\text{ nm}$ 的鳍宽上折叠出了 $90\\text{ nm}$ 的导电周长。\n2. 双栅近似特征长度：$\\lambda_{\\text{DG}} = \\sqrt{\\frac{3.0}{2} \\times 6\\text{ nm} \\times 0.8\\text{ nm}} = \\sqrt{7.2}\\text{ nm} \\approx 2.68\\text{ nm}$。\n3. 短沟道控制判据：$L_g / \\lambda_{\\text{DG}} = 16 / 2.68 \\approx 6.0 > 5$，满足良好短沟道抑制条件。作为对比，同等 $6\\text{ nm}$ 硅膜厚度的单栅全耗尽 SOI 晶体管 $\\lambda_{\\text{SG}} = \\sqrt{3.0 \\times 6 \\times 0.8} = \\sqrt{14.4} \\approx 3.79\\text{ nm}$，$L_g / \\lambda_{\\text{SG}} \\approx 4.2 < 5$，静电控制明显更弱。",
+    "numbers": "典型 14 nm–3 nm FinFET：$W_{\\text{fin}} \\approx 5\\text{--}8\\text{ nm}$，$H_{\\text{fin}} \\approx 35\\text{--}55\\text{ nm}$，$L_g \\approx 14\\text{--}24\\text{ nm}$，$\\text{EOT} \\approx 0.7\\text{--}1.0\\text{ nm}$，$SS \\approx 65\\text{--}75\\text{ mV/dec}$，DIBL $\\approx 25\\text{--}60\\text{ mV/V}$，$V_{DD} \\approx 0.65\\text{--}0.85\\text{ V}$。",
+    "history": "FinFET 的立体多栅思想源于 1989 年日立久本大（Digh Hisamoto）提出的 DELTA 结构，1999 年由加州大学伯克利分校胡正明（Chenming Hu）、刘金美（Tsu-Jae King Liu）与久本大等人在 DARPA 项目中正式提出并命名 FinFET。2011 年 Intel 在 22 nm 节点率先实现三栅（Tri-Gate）FinFET 量产，随后台积电与三星在 16/14 nm 节点全面跟进，成功将摩尔定律的微缩寿命延续了十余年。",
+    "applications": "广泛应用于 22 nm 至 3 nm/4 nm 工艺节点的智能手机 SoC、桌面/服务器 CPU、GPU、AI 加速器及高密度 SRAM 芯片中。",
+    "misconceptions": [
+     "误区：“FinFET 突破了室温下 60 mV/dec 的亚阈值摆幅极限。” 纠正：FinFET 仍依赖热电子越过势垒导电，其室温热极限仍是 $59.5\\text{ mV/dec}$；FinFET 只是通过薄体全耗尽使体因子 $m$ 更接近 $1$，从而逼近而非突破 60 mV/dec。",
+     "误区：“FinFET 的沟道宽度可以像平面 MOSFET 一样连续自由调节。” 纠正：由于所有鳍片高度 $H_{\\text{fin}}$ 和宽度 $W_{\\text{fin}}$ 在同一工艺节点基本固定，设计者只能选择 $1, 2, 3\\dots$ 根整数鳍来调节驱动电流（宽度量子化），给模拟电路和 SRAM 读写稳定性配比带来约束。",
+     "误区：“FinFET 彻底消除了体硅漏电，所以完全不需要考虑底部隔离。” 纠正：主流晶圆厂采用的是体硅 FinFET（Bulk FinFET）而非成本更高的 SOI 衬底，硅鳍底部仍与体硅相连，必须通过精细的亚鳍区穿通停止掺杂（punch-through stopper, PTS）抑制鳍底寄生漏电。"
+    ],
+    "quiz": [
+     {
+      "q": "在 $H_{\\text{fin}} \\gg W_{\\text{fin}}$ 的双栅近似下，若保持硅鳍宽度 $W_{\\text{fin}}$ 与等效氧化层厚度 $\\text{EOT}$ 不变，FinFET 的静电特征长度 $\\lambda_{\\text{DG}}$ 与同厚度单栅全耗尽 SOI 的 $\\lambda_{\\text{SG}}$ 相比有何变化？",
+      "options": [
+       "缩小为原来的 $1/2$",
+       "缩小为原来的 $1/\\sqrt{2}$",
+       "保持不变",
+       "增大为原来的 $\\sqrt{2}$ 倍"
+      ],
+      "answer": 1,
+      "explain": "$\\lambda_{\\text{SG}} = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{Si}} t_{\\text{ox}}}$，而双栅 FinFET 因两侧对称控电在分母多出因子 $2$，故 $\\lambda_{\\text{DG}} = \\lambda_{\\text{SG}} / \\sqrt{2}$。"
+     },
+     {
+      "q": "一根硅鳍 $H_{\\text{fin}} = 45\\text{ nm}$、$W_{\\text{fin}} = 6\\text{ nm}$。若某标准单元由 2 根相同的三栅 FinFET 鳍并联构成，其理想总有效沟道宽度约为多少？",
+      "options": [
+       "$96\\text{ nm}$",
+       "$102\\text{ nm}$",
+       "$192\\text{ nm}$",
+       "$180\\text{ nm}$"
+      ],
+      "answer": 2,
+      "explain": "单鳍有效宽度 $W_{\\text{eff}} = 2 H_{\\text{fin}} + W_{\\text{fin}} = 2\\times 45 + 6 = 96\\text{ nm}$，两根并联即为 $2 \\times 96 = 192\\text{ nm}$。"
+     },
+     {
+      "q": "为什么先进 FinFET 通常采用近本征（极轻掺杂）硅鳍并主要靠金属栅功函数调节 $V_{\\text{th}}$？",
+      "options": [
+       "因为硅鳍中无法注入任何掺杂杂质",
+       "为了增大耗尽电容 $C_{\\text{dep}}$ 以提高跨导",
+       "为了抑制随机掺杂涨落（RDF）与杂质散射，同时使 $C_{\\text{dep}} \\to 0$ 改善 $SS$",
+       "为了提高硅的禁带宽度以阻止带间隧穿"
+      ],
+      "answer": 2,
+      "explain": "在宽度仅 5–7 nm 的微小鳍片中，重掺杂会造成严重的随机掺杂涨落（RDF）与库仑散射；采用近本征全耗尽硅体并用金属栅功函数调 $V_{\\text{th}}$ 可同时改善 $SS$、迁移率与器件一致性。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The FinFET stands a thin silicon channel upright like a vertical fin and wraps the gate around its top and two sidewalls, suppressing short-channel effects with superior electrostatic control below the 20 nm node.",
+    "analogy": "Think of a planar MOSFET as pressing one palm on top of a wide rubber hose to shut off water: as the hose gets shorter and water pressure (drain bias) rises, water easily leaks underneath along the bottom. A FinFET flattens the hose into a tall, thin vertical ribbon and pinches it tightly from the top and both sides with three fingers, blocking bypass leakage far more effectively. The analogy breaks down at real 5–7 nm fin widths, where electrons behave as quantum wavepackets subject to 2D confinement and crystal-orientation-dependent sidewall scattering, and electric-field crowding at the fin corners has no macroscopic hose equivalent.",
+    "principle": [
+     "When the gate length $L_g$ of a planar bulk MOSFET scales below ~20–25 nm, electric field lines from the drain penetrate underneath the channel through the bulk substrate, causing drain-induced barrier lowering (DIBL), $V_{\\text{th}}$ roll-off, and degraded subthreshold swing ($SS$). Heavy channel doping used to shrink depletion width degrades carrier mobility via ionized-impurity scattering and introduces severe random dopant fluctuation (RDF). The FinFET solves this geometrically by etching the silicon channel into a thin vertical fin wrapped on three sides by the gate so every point inside the body sits within $W_{\\text{fin}}/2$ of a gate interface, sharply reducing the electrostatic natural length $\\lambda$.",
+     "Under the thin-body fully depleted approximation, the fin can remain lightly doped or nearly intrinsic—setting $V_{\\text{th}}$ primarily via metal-gate work-function engineering—so the depletion capacitance $C_{\\text{dep}} \\to 0$. Within Boltzmann statistics and long-channel subthreshold theory, the body factor $m = 1 + (C_{\\text{dep}} + C_{\\text{it}})/C_{\\text{ox}}$ approaches $1$, pushing $SS$ close to the 300 K thermal limit of $60\\text{ mV/dec}$ while suppressing RDF. Moving the fin-width ($W_{\\text{fin}}$) or gate-length ($L_g$) sliders in the interactive animation shows that as long as $L_g \\gtrsim 5\\lambda$ (roughly $W_{\\text{fin}} \\lesssim 0.5 L_g$), raising $V_{DS}$ barely shifts the $I_D\\text{–}V_{GS}$ curve; widening $W_{\\text{fin}}$ beyond this threshold causes rapid DIBL and exponential growth in off-state leakage $I_{\\text{off}}$.",
+     "Extending the channel vertically folds an effective width $W_{\\text{eff}} = 2H_{\\text{fin}} + W_{\\text{fin}}$ per fin into a narrow lateral footprint, boosting drive current per unit chip area. However, FinFETs introduce distinct trade-offs: total drive width is quantized in integer numbers of fins ($N_{\\text{fin}} W_{\\text{eff}}$); on standard $(100)$ wafers with $\\langle 110\\rangle$ channels, conduction occurs predominantly on $(110)$ sidewalls where hole mobility is enhanced but electron mobility is lower than on $(100)$; and tall, oxide-surrounded fins suffer increased self-heating and parasitic gate-to-source/drain fringe capacitance."
+    ],
+    "equations": [
+     {
+      "name": "Effective Width per Fin",
+      "tex": "W_{\\text{eff}} = 2H_{\\text{fin}} + W_{\\text{fin}}",
+      "meaning": "Conducting perimeter of a single tri-gate fin (total width $N_{\\text{fin}} W_{\\text{eff}}$), neglecting corner rounding and quantum charge-centroid shift.",
+      "vars": [
+       [
+        "W_{\\text{eff}}",
+        "Effective channel width per fin",
+        "nm"
+       ],
+       [
+        "H_{\\text{fin}}",
+        "Fin height",
+        "nm"
+       ],
+       [
+        "W_{\\text{fin}}",
+        "Fin width",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "Double-Gate Natural Length",
+      "tex": "\\lambda_{\\text{DG}} = \\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{2\\varepsilon_{\\text{ox}}} W_{\\text{fin}} t_{\\text{ox}}}",
+      "meaning": "Characteristic decay length of drain field penetration in the tall-fin ($H_{\\text{fin}} \\gg W_{\\text{fin}}$), fully depleted, parabolic-potential approximation, with $t_{\\text{ox}}$ as the equivalent oxide thickness (EOT). Good short-channel immunity typically requires $L_g \\gtrsim 5\\lambda_{\\text{DG}}$.",
+      "vars": [
+       [
+        "\\lambda_{\\text{DG}}",
+        "Double-gate electrostatic natural length",
+        "nm"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}}",
+        "Silicon permittivity ($11.7\\varepsilon_0$ at 300 K)",
+        "F/m"
+       ],
+       [
+        "\\varepsilon_{\\text{ox}}",
+        "$\\text{SiO}_2$ permittivity ($3.9\\varepsilon_0$)",
+        "F/m"
+       ],
+       [
+        "W_{\\text{fin}}",
+        "Fin width",
+        "nm"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "Equivalent oxide thickness (EOT)",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "Subthreshold Swing",
+      "tex": "SS = \\frac{k_B T}{q}\\ln(10)\\left(1 + \\frac{C_{\\text{dep}} + C_{\\text{it}}}{C_{\\text{ox}}}\\right)",
+      "meaning": "Gate-voltage change required per decade of drain current under Boltzmann statistics and weak 2D drain coupling; full depletion drives $C_{\\text{dep}} \\to 0$ so $SS$ approaches $\\approx 59.5\\text{ mV/dec}$ at 300 K.",
+      "vars": [
+       [
+        "SS",
+        "Subthreshold swing",
+        "mV/dec"
+       ],
+       [
+        "k_B T / q",
+        "Thermal voltage ($\\approx 25.85\\text{ mV}$ at 300 K)",
+        "V"
+       ],
+       [
+        "C_{\\text{dep}}",
+        "Channel depletion capacitance per unit area",
+        "F/cm^2"
+       ],
+       [
+        "C_{\\text{it}}",
+        "Interface-trap capacitance per unit area",
+        "F/cm^2"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "Gate-oxide capacitance per unit area",
+        "F/cm^2"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the subthreshold regime of a tall fin ($H_{\\text{fin}} \\gg W_{\\text{fin}}$), neglecting mobile carriers, the 2D cross-section along channel length $x$ and fin width $y \\in [-W_{\\text{fin}}/2, W_{\\text{fin}}/2]$ obeys Poisson's equation: $\\frac{\\partial^2 \\psi}{\\partial x^2} + \\frac{\\partial^2 \\psi}{\\partial y^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$.",
+     "Applying the Yan–Lee parabolic potential approximation across the symmetric fin width gives $\\psi(x,y) = \\psi_c(x) + c_2(x) y^2$, where $\\psi_c(x)$ is the center potential and symmetry eliminates the linear term.",
+     "Continuity of electric displacement at the two sidewall interfaces $y = \\pm W_{\\text{fin}}/2$ requires $\\pm \\varepsilon_{\\text{Si}} \\left.\\frac{\\partial \\psi}{\\partial y}\\right|_{y=\\pm W_{\\text{fin}}/2} = \\varepsilon_{\\text{ox}} \\frac{\\psi_g' - \\psi_s(x)}{t_{\\text{ox}}}$, where $\\psi_g' = V_{GS} - V_{FB}$.",
+     "Substituting the parabolic profile and taking the thin-body approximation $\\psi_s(x) \\approx \\psi_c(x)$ (omitting the small correction factor $1 + \\frac{\\varepsilon_{\\text{ox}} W_{\\text{fin}}}{4\\varepsilon_{\\text{Si}} t_{\\text{ox}}}$) yields $c_2(x) \\approx \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} W_{\\text{fin}} t_{\\text{ox}}}(\\psi_g' - \\psi_c(x))$.",
+     "Inserting $\\frac{\\partial^2 \\psi}{\\partial y^2} = 2 c_2(x)$ back into Poisson's equation gives a 1D differential equation for the center potential: $\\frac{d^2 \\psi_c}{d x^2} - \\frac{\\psi_c - \\psi_g'}{\\lambda_{\\text{DG}}^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$, defining $\\lambda_{\\text{DG}} = \\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{2\\varepsilon_{\\text{ox}}} W_{\\text{fin}} t_{\\text{ox}}}$.",
+     "Homogeneous solutions decay as $\\exp(-x/\\lambda_{\\text{DG}})$: double-gate symmetry reduces the drain-field penetration length by $\\sqrt{2}$ compared to a single-gate FDSOI film of the same thickness, and the third top gate tightens $\\lambda$ slightly further."
+    ],
+    "example": "Consider a 7 nm-class silicon FinFET with $W_{\\text{fin}} = 6\\text{ nm}$, $H_{\\text{fin}} = 42\\text{ nm}$, $L_g = 16\\text{ nm}$, $t_{\\text{ox}} = \\text{EOT} = 0.8\\text{ nm}$, and $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 11.7/3.9 = 3.0$ at 300 K.\n1. Effective width per fin: $W_{\\text{eff}} = 2(42) + 6 = 90\\text{ nm}$, packing $90\\text{ nm}$ of conducting perimeter into a $6\\text{ nm}$ fin width.\n2. Double-gate natural length: $\\lambda_{\\text{DG}} = \\sqrt{\\frac{3.0}{2} \\times 6\\text{ nm} \\times 0.8\\text{ nm}} = \\sqrt{7.2}\\text{ nm} \\approx 2.68\\text{ nm}$.\n3. Short-channel ratio: $L_g / \\lambda_{\\text{DG}} = 16 / 2.68 \\approx 6.0 > 5$, indicating strong electrostatic control. By contrast, a single-gate FDSOI transistor with the same $6\\text{ nm}$ silicon thickness has $\\lambda_{\\text{SG}} = \\sqrt{3.0 \\times 6 \\times 0.8} = \\sqrt{14.4} \\approx 3.79\\text{ nm}$, giving $L_g / \\lambda_{\\text{SG}} \\approx 4.2 < 5$ and noticeably weaker SCE immunity.",
+    "numbers": "Typical 14 nm–3 nm FinFETs: $W_{\\text{fin}} \\approx 5\\text{--}8\\text{ nm}$, $H_{\\text{fin}} \\approx 35\\text{--}55\\text{ nm}$, $L_g \\approx 14\\text{--}24\\text{ nm}$, $\\text{EOT} \\approx 0.7\\text{--}1.0\\text{ nm}$, $SS \\approx 65\\text{--}75\\text{ mV/dec}$, DIBL $\\approx 25\\text{--}60\\text{ mV/V}$, $V_{DD} \\approx 0.65\\text{--}0.85\\text{ V}$.",
+    "history": "Building on Digh Hisamoto's 1989 DELTA structure at Hitachi, Chenming Hu, Tsu-Jae King Liu, Jeffrey Bokor, and Hisamoto at UC Berkeley demonstrated and coined the FinFET in 1999 under a DARPA program. Intel introduced volume production at the 22 nm node in 2011 (branded Tri-Gate), followed by TSMC and Samsung at 16/14 nm, extending CMOS scaling for more than a decade.",
+    "applications": "Dominant logic transistor from 22 nm down to 4/3 nm nodes in smartphone SoCs, desktop and server CPUs, GPUs, AI accelerators, and high-density SRAM.",
+    "misconceptions": [
+     "Misconception: \"FinFETs break the 60 mV/dec room-temperature subthreshold swing limit.\" Correction: FinFETs still rely on thermionic emission over a barrier, so their 300 K thermal floor remains $59.5\\text{ mV/dec}$; they approach it closely by driving $C_{\\text{dep}} \\to 0$ rather than beating it.",
+     "Misconception: \"Channel width can be tuned continuously just like in a planar MOSFET.\" Correction: Because fin height and width are fixed by the process, designers must scale drive strength in discrete integer multiples of fins (width quantization), complicating analog sizing and SRAM read/write ratio tuning.",
+     "Misconception: \"FinFETs automatically eliminate all substrate leakage.\" Correction: Commercial foundries build bulk FinFETs (not costlier SOI) where the fin bottom remains connected to the silicon wafer, requiring a punch-through stopper (PTS) implant beneath the fin to block sub-fin leakage."
+    ],
+    "quiz": [
+     {
+      "q": "Under the tall-fin double-gate approximation ($H_{\\text{fin}} \\gg W_{\\text{fin}}$), how does a FinFET's natural length $\\lambda_{\\text{DG}}$ compare to that of a single-gate FDSOI transistor with the same silicon thickness and EOT?",
+      "options": [
+       "Smaller by a factor of $2$",
+       "Smaller by a factor of $\\sqrt{2}$",
+       "Identical",
+       "Larger by a factor of $\\sqrt{2}$"
+      ],
+      "answer": 1,
+      "explain": "Because $\\lambda_{\\text{SG}} = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{Si}} t_{\\text{ox}}}$ and symmetric double-gate confinement adds a factor of $2$ in the denominator, $\\lambda_{\\text{DG}} = \\lambda_{\\text{SG}} / \\sqrt{2}$."
+     },
+     {
+      "q": "A tri-gate fin has $H_{\\text{fin}} = 45\\text{ nm}$ and $W_{\\text{fin}} = 6\\text{ nm}$. What is the ideal total effective channel width of a two-fin transistor?",
+      "options": [
+       "$96\\text{ nm}$",
+       "$102\\text{ nm}$",
+       "$192\\text{ nm}$",
+       "$180\\text{ nm}$"
+      ],
+      "answer": 2,
+      "explain": "Each fin provides $W_{\\text{eff}} = 2H_{\\text{fin}} + W_{\\text{fin}} = 2(45) + 6 = 96\\text{ nm}$, so two fins in parallel give $2 \\times 96 = 192\\text{ nm}$."
+     },
+     {
+      "q": "Why do advanced FinFETs use nearly intrinsic (lightly doped) fins with metal-gate work-function tuning instead of heavy channel doping?",
+      "options": [
+       "Because dopants cannot be implanted into vertical silicon fins",
+       "To increase depletion capacitance $C_{\\text{dep}}$ for higher transconductance",
+       "To suppress random dopant fluctuation (RDF) and impurity scattering while driving $C_{\\text{dep}} \\to 0$ for better $SS$",
+       "To widen the silicon bandgap and block band-to-band tunneling"
+      ],
+      "answer": 2,
+      "explain": "Heavy doping inside a 5–7 nm fin causes severe RDF and mobility degradation; a nearly intrinsic fully depleted body with work-function-tuned metal gates improves $SS$, mobility, and device uniformity simultaneously."
+     }
+    ]
+   }
+  },
+  "gaa": {
+   "zh": {
+    "summary": "GAA 纳米片环栅晶体管将多层超薄水平硅纳米片垂直堆叠并用栅极四面完全包覆，在 3 nm/2 nm 节点实现了比 FinFET 更强的静电控制与连续可调的沟道宽度。",
+    "analogy": "如果说 FinFET 是用三根手指捏住一片竖立的水管，那么 GAA 纳米片就像把几根扁平软管上下叠成一摞，再用一整圈环形卡箍将每一根软管的四面都死死箍住——再也没有“底部贴地漏压”的死角，而且只要改变软管的横向宽窄，就能自由微调通水量。但这一类比忽略了微纳尺度的物理约束：真实硅纳米片厚度只有约 5 nm（不到十个硅晶胞），片间仅隔约 10 nm 填入高-$\\kappa$ 介质与金属栅，同时还必须制作极薄的内侧墙（inner spacer）隔开栅极与源漏外延，否则栅-漏寄生电容会吞噬环栅带来的性能增益。",
+    "principle": [
+     "当工艺迈向 3 nm 及 2 nm（栅长 $L_g \\approx 12\\text{ nm}$），FinFET 撞上了两堵墙：一方面，为维持 $L_g \\gtrsim 5\\lambda$，硅鳍必须减薄至 $5\\text{ nm}$ 以下，但刻蚀出超高深宽比的超薄鳍极易弯曲倒塌且线宽涨落加剧；另一方面，鳍片高度触及工艺极限且受宽度量子化束缚，SRAM 等低压单元被迫从 2 鳍缩减至 1 鳍，驱动电流腰斩。GAA 纳米片（又称 MBCFET 或 RibbonFET）通过外延交替生长 $\\text{Si/SiGe}$ 超晶格并选择性掏空 $\\text{SiGe}$ 牺牲层，形成 $N_{\\text{sh}}$ 层垂直堆叠的水平硅片，由栅介质与金属栅从上下左右四面完全环绕。",
+     "环栅构型彻底封堵了 FinFET 的鳍底漏电通道，其静电特征长度 $\\lambda_{\\text{GAA}}$ 同时受纳米片厚度 $T_{\\text{sh}}$ 与宽度 $W_{\\text{sh}}$ 约束：在二维横向抛物线电势近似下，$\\lambda_{\\text{GAA}}^{-2} \\approx \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}(T_{\\text{sh}}^{-1} + W_{\\text{sh}}^{-1})$。由于最关键的薄度维度 $T_{\\text{sh}}$ 由原子级精准的分子束/气相外延而非光刻刻蚀决定，器件一致性远胜超薄 FinFET。在交互动画中调节纳米片宽度 $W_{\\text{sh}}$ 与层数 $N_{\\text{sh}}$ 时可以看到：增宽 $W_{\\text{sh}}$ 会线性提升有效宽度 $W_{\\text{eff}} = 2 N_{\\text{sh}}(W_{\\text{sh}} + T_{\\text{sh}})$ 和开态电流 $I_{\\text{on}}$，同时因为薄度 $T_{\\text{sh}}$ 不变，$\\lambda_{\\text{GAA}}$ 仅微弱上升，短沟道控制几乎不退化。",
+     "工程界最终选择了宽纳米片（nanosheet，$W_{\\text{sh}} \\gg T_{\\text{sh}}$）而非细纳米线（nanowire，$W_{\\text{sh}} \\approx T_{\\text{sh}}$），正是因为二者在静电控制与驱动电流间的权衡：纳米线虽拥有最小的 $\\lambda$，但导电周长太小、驱动电流严重不足；宽纳米片既保持了由 $T_{\\text{sh}}$ 主导的优异静电控制，又在同等占地面积下提供远高于 FinFET 的有效沟道宽度，同时将主要导电面重新拉回 $(100)$ 晶面（改善 nMOS 电子迁移率）。其主要物理挑战在于：纳米片被低热导率介质全包覆导致的严重自热效应、受限的片间功函数金属填充空间，以及源漏与栅极间的内侧墙寄生电容控制。"
+    ],
+    "equations": [
+     {
+      "name": "堆叠纳米片有效沟道宽度",
+      "tex": "W_{\\text{eff}} = 2 N_{\\text{sh}} (W_{\\text{sh}} + T_{\\text{sh}})",
+      "meaning": "$N_{\\text{sh}}$ 层四面环栅水平纳米片的总导电周长；与 FinFET 不同，$W_{\\text{sh}}$ 可通过光刻连续调节，从而在同一芯片上为高性能逻辑与低功耗 SRAM 定制不同驱动强度。",
+      "vars": [
+       [
+        "W_{\\text{eff}}",
+        "器件总有效沟道宽度",
+        "nm"
+       ],
+       [
+        "N_{\\text{sh}}",
+        "垂直堆叠的纳米片层数",
+        "无量纲"
+       ],
+       [
+        "W_{\\text{sh}}",
+        "单层纳米片宽度",
+        "nm"
+       ],
+       [
+        "T_{\\text{sh}}",
+        "单层纳米片厚度",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "矩形环栅静电特征长度",
+      "tex": "\\lambda_{\\text{GAA}} = \\left[\\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)\\right]^{-1/2}",
+      "meaning": "在全耗尽硅片与双方向抛物线电势近似下的环栅自然长度。当 $W_{\\text{sh}} \\gg T_{\\text{sh}}$ 时退化为以 $T_{\\text{sh}}$ 决定的双栅极限；当 $W_{\\text{sh}} = T_{\\text{sh}} = d$（方纳米线）时退化为 $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$。",
+      "vars": [
+       [
+        "\\lambda_{\\text{GAA}}",
+        "环栅纳米片静电特征长度",
+        "nm"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}}",
+        "硅介电常数（$11.7\\varepsilon_0$）",
+        "F/m"
+       ],
+       [
+        "\\varepsilon_{\\text{ox}}",
+        "$\\text{SiO}_2$ 介电常数（$3.9\\varepsilon_0$）",
+        "F/m"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "栅介质等效氧化层厚度（EOT）",
+        "nm"
+       ],
+       [
+        "T_{\\text{sh}}",
+        "纳米片厚度",
+        "nm"
+       ],
+       [
+        "W_{\\text{sh}}",
+        "纳米片宽度",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "量子限域基态能级抬升",
+      "tex": "\\Delta E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* T_{\\text{sh}}^2}",
+      "meaning": "无限深势阱近似下，沿超薄厚度方向 $T_{\\text{sh}}$ 的一维量子限域使导带底抬升，直接推高有效带隙与阈值电压 $V_{\\text{th}}$；当 $T_{\\text{sh}} < 5\\text{ nm}$ 时，哪怕 $1\\text{ nm}$ 的厚度涨落也会引起显著的 $V_{\\text{th}}$ 漂移。",
+      "vars": [
+       [
+        "\\Delta E_1",
+        "最低子带量子限域能级偏移",
+        "eV"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "J\\cdot s"
+       ],
+       [
+        "m_z^*",
+        "垂直于纳米片表面的载流子限域有效质量",
+        "kg"
+       ],
+       [
+        "T_{\\text{sh}}",
+        "纳米片厚度",
+        "m"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在亚阈值全耗尽矩形纳米片（沿沟道 $x$，厚度 $y \\in [-T_{\\text{sh}}/2, T_{\\text{sh}}/2]$，宽度 $z \\in [-W_{\\text{sh}}/2, W_{\\text{sh}}/2]$）中，三维泊松方程为 $\\frac{\\partial^2 \\psi}{\\partial x^2} + \\frac{\\partial^2 \\psi}{\\partial y^2} + \\frac{\\partial^2 \\psi}{\\partial z^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$。",
+     "在对称四面环栅边界条件下，对横向两个方向同时采用抛物线电势近似：$\\psi(x,y,z) = \\psi_c(x) + c_y(x) y^2 + c_z(x) z^2$，其中 $\\psi_c(x)$ 为片中心电势。",
+     "在上下表面 $y = \\pm T_{\\text{sh}}/2$ 处应用电位移连续条件（薄体近似 $\\psi_s \\approx \\psi_c$），得 $2 c_y(x) \\approx \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} T_{\\text{sh}} t_{\\text{ox}}}(\\psi_g' - \\psi_c(x))$。",
+     "同理，在左右侧面 $z = \\pm W_{\\text{sh}}/2$ 处应用边界条件，得 $2 c_z(x) \\approx \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} W_{\\text{sh}} t_{\\text{ox}}}(\\psi_g' - \\psi_c(x))$。",
+     "将 $\\frac{\\partial^2 \\psi}{\\partial y^2} + \\frac{\\partial^2 \\psi}{\\partial z^2} = 2c_y + 2c_z$ 代回泊松方程，得到一维方程 $\\frac{d^2 \\psi_c}{dx^2} - \\frac{\\psi_c - \\psi_g'}{\\lambda_{\\text{GAA}}^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$，其中 $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)$。",
+     "由此可见，上下栅与左右栅的静电约束能力以“平方倒数相加”方式叠加；$T_{\\text{sh}}$ 决定静电控制下限，而 $W_{\\text{sh}}$ 可独立拉宽以换取大驱动电流。"
+    ],
+    "example": "考虑一款 2 nm 级工艺的 3 层堆叠硅 GAA 纳米片晶体管：$N_{\\text{sh}} = 3$，$W_{\\text{sh}} = 25\\text{ nm}$，$T_{\\text{sh}} = 5\\text{ nm}$，$L_g = 12\\text{ nm}$，$t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$，$\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$。\n1. 总有效沟道宽度：$W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$，在仅 $25\\text{ nm}$ 宽的横向硅区域内实现了 $7.2$ 倍的宽度折叠密度。\n2. 静电特征长度：$\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$，故 $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$。\n3. 检验 $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$，即使栅长缩至 $12\\text{ nm}$ 仍具备良好短沟道抑制。对比同等 3 层、$W_{\\text{sh}} = T_{\\text{sh}} = 5\\text{ nm}$ 的方形纳米线：虽然 $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$（静电更优），但总有效宽度仅 $3 \\times 4 \\times 5 = 60\\text{ nm}$，驱动电流只有纳米片的 $1/3$。",
+    "numbers": "典型 3 nm/2 nm GAA 纳米片：$N_{\\text{sh}} = 3\\text{--}4$，$T_{\\text{sh}} \\approx 5\\text{--}6\\text{ nm}$，$W_{\\text{sh}} \\approx 15\\text{--}50\\text{ nm}$，$L_g \\approx 12\\text{--}15\\text{ nm}$，$\\text{EOT} \\approx 0.7\\text{--}0.85\\text{ nm}$，$SS \\approx 63\\text{--}70\\text{ mV/dec}$，$V_{DD} \\approx 0.6\\text{--}0.75\\text{ V}$。",
+    "history": "环绕栅晶体管概念最早可追溯至 1988 年舛冈富士雄（Fujio Masuoka）的 SGT 与 1990 年 Jean-Pierre Colinge 的 GAA SOI 器件；三星于 2003 年提出多桥沟道 MBCFET，IBM 与产业界于 2017 年展示可量产的堆叠硅纳米片工艺。2022 年三星在 3 nm 节点率先将 GAA 纳米片投入量产，台积电 N2 与 Intel 18A（RibbonFET）随后全面切换至该架构。",
+    "applications": "已成为 3 nm/2 nm 及以下尖端逻辑工艺的主力晶体管架构，用于旗舰移动处理器、数据中心 CPU/GPU 及高能效 AI 计算芯片。",
+    "misconceptions": [
+     "误区：“GAA 纳米片因为四面全包栅，所以能够打破 60 mV/dec 的室温亚阈值摆幅极限。” 纠正：GAA 依然是热电子发射型 MOSFET，300 K 理论下限仍是 $59.5\\text{ mV/dec}$；四面环栅只是让短沟道下的 $SS$ 更贴近该极限。",
+     "误区：“纳米片叠得越多（比如 8 层、10 层），芯片性能就一定越好。” 纠正：增加层数会同步增大有效栅电容、源漏垂直串联电阻及自热效应，并显著拉高深宽比刻蚀与内侧墙工艺难度，因此主流工艺通常收敛在 3–4 层。",
+     "误区：“纳米线（Nanowire）比纳米片（Nanosheet）更先进，所以量产芯片用的是纳米线。” 纠正：虽然单根纳米线静电特征长度更小，但每单位占地面积的导电周长过小导致驱动电流不足；当前 3 nm/2 nm 量产工艺均采用更宽的水平纳米片。"
+    ],
+    "quiz": [
+     {
+      "q": "与 FinFET 相比，GAA 纳米片在电路设计上的一个关键优势是克服了宽度量子化，其物理原因是什么？",
+      "options": [
+       "纳米片厚度 $T_{\\text{sh}}$ 可以在同一芯片上逐个晶体管随意改变",
+       "纳米片宽度 $W_{\\text{sh}}$ 由光刻图形定义，可在同一芯片上连续调节",
+       "纳米片不需要金属栅即可独立设定阈值电压",
+       "纳米片彻底消除了量子限域效应"
+      ],
+      "answer": 1,
+      "explain": "在同一晶圆上，$T_{\\text{sh}}$ 和堆叠层数 $N_{\\text{sh}}$ 由外延生长统一固定，但横向宽度 $W_{\\text{sh}}$ 由光刻刻蚀图形决定，因此设计者能为不同逻辑单元灵活定制 $W_{\\text{eff}}$。"
+     },
+     {
+      "q": "在 $L_g = 12\\text{ nm}$、$T_{\\text{sh}} = 5\\text{ nm}$ 不变的条件下，把 GAA 纳米片宽度 $W_{\\text{sh}}$ 从 $15\\text{ nm}$ 增宽到 $40\\text{ nm}$，最直接的影响是？",
+      "options": [
+       "有效宽度与驱动电流大幅增加，同时 $\\lambda_{\\text{GAA}}$ 仅略微增大",
+       "驱动电流不变，但 $\\lambda_{\\text{GAA}}$ 减小一半",
+       "彻底消除短沟道效应并使 $SS$ 跌破 $40\\text{ mV/dec}$",
+       "沟道全部转为 $(110)$ 晶面导电"
+      ],
+      "answer": 0,
+      "explain": "由 $W_{\\text{eff}} = 2N_{\\text{sh}}(W_{\\text{sh}} + T_{\\text{sh}})$ 可知增宽 $W_{\\text{sh}}$ 会显著提升驱动电流；由 $\\lambda_{\\text{GAA}}^{-2} \\propto T_{\\text{sh}}^{-1} + W_{\\text{sh}}^{-1}$ 可知 $T_{\\text{sh}}$ 主导静电控制，故 $\\lambda_{\\text{GAA}}$ 仅小幅增大。"
+     },
+     {
+      "q": "为什么 GAA 纳米片工艺必须在片间源漏侧壁制备精确的绝缘“内侧墙”（inner spacer）？",
+      "options": [
+       "为了把硅纳米片固定在衬底上防止漂浮",
+       "为了防止外延 $\\text{SiGe}$ 无法被刻蚀干净",
+       "为了隔离金属栅与外延源漏区，抑制剧增的栅-源/漏寄生电容与直接短路",
+       "为了给沟道提供额外的掺杂离子源"
+      ],
+      "answer": 2,
+      "explain": "金属栅填充在相邻纳米片之间，紧邻外延生长的源/漏区；若没有低-$\\kappa$ 绝缘内侧墙隔离，会产生极大的重叠寄生电容甚至栅-源/漏短路。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Gate-All-Around (GAA) nanosheet FET stacks ultra-thin horizontal silicon sheets vertically and wraps the gate around all four sides, delivering tighter electrostatic control and continuously tunable channel width at 3 nm and 2 nm nodes.",
+    "analogy": "If a FinFET pinches a vertical hose with three fingers, a GAA nanosheet FET stacks several flat ribbons vertically and clamps a full 360-degree collar around every single one—leaving no unguarded bottom edge for leakage, while letting you choose wider or narrower ribbons to tune water flow smoothly. The picture breaks down at the ~5 nm thickness scale (fewer than ten silicon unit cells), where strong 1D quantum confinement shifts threshold voltage, ~10 nm vertical gaps tightly constrain work-function metal fill, and precision dielectric inner spacers are required to stop gate-to-source/drain parasitic capacitance from overwhelming the electrostatic gain.",
+    "principle": [
+     "As gate lengths scale to $L_g \\approx 12\\text{ nm}$ (3 nm and 2 nm nodes), FinFETs hit two hard limits: keeping $L_g \\gtrsim 5\\lambda$ forces fin widths below $5\\text{ nm}$, risking mechanical fin collapse and severe variability, while discrete fin-count quantization starves compact low-power cells (such as SRAM) when shrinking from two fins to one. GAA nanosheet transistors (also called MBCFET or RibbonFET) overcome both walls by epitaxially growing an alternating $\\text{Si/SiGe}$ superlattice, selectively etching away the sacrificial $\\text{SiGe}$, and wrapping a high-$\\kappa$/metal gate completely around $N_{\\text{sh}}$ stacked horizontal silicon sheets.",
+     "Surrounding all four sides eliminates sub-fin leakage and bounds the electrostatic natural length by both sheet thickness $T_{\\text{sh}}$ and width $W_{\\text{sh}}$: in the 2D transverse parabolic-potential approximation, $\\lambda_{\\text{GAA}}^{-2} \\approx \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}(T_{\\text{sh}}^{-1} + W_{\\text{sh}}^{-1})$. Crucially, the critical electrostatic thickness $T_{\\text{sh}}$ is set by atomic-precision epitaxy rather than lithography and etching, improving uniformity over ultra-thin fins. Adjusting the sheet-width ($W_{\\text{sh}}$) and sheet-count ($N_{\\text{sh}}$) sliders in the interactive visualization reveals that widening $W_{\\text{sh}}$ linearly boosts $W_{\\text{eff}} = 2N_{\\text{sh}}(W_{\\text{sh}} + T_{\\text{sh}})$ and $I_{\\text{on}}$ while barely increasing $\\lambda_{\\text{GAA}}$, because top-and-bottom gate confinement across $T_{\\text{sh}}$ dominates electrostatic control.",
+     "Foundries adopted wide nanosheets ($W_{\\text{sh}} \\gg T_{\\text{sh}}$) rather than narrow nanowires ($W_{\\text{sh}} \\approx T_{\\text{sh}}$) for drive-current density: nanowires offer slightly smaller $\\lambda$, but their tiny perimeter starves drive current. Wide nanosheets preserve strong short-channel immunity, restore dominant conduction to high-electron-mobility $(100)$ top/bottom crystal surfaces, and allow continuous lithographic width tuning across the same chip. Key engineering challenges include severe self-heating (silicon sheets enclosed in low-thermal-conductivity dielectrics), tight vertical spacing for dual work-function metals, and inner-spacer parasitic capacitance."
+    ],
+    "equations": [
+     {
+      "name": "Stacked Nanosheet Effective Width",
+      "tex": "W_{\\text{eff}} = 2 N_{\\text{sh}} (W_{\\text{sh}} + T_{\\text{sh}})",
+      "meaning": "Total conducting perimeter of $N_{\\text{sh}}$ stacked four-sided nanosheets; because $W_{\\text{sh}}$ is defined lithographically, drive strength can be tuned continuously across high-performance logic and low-power SRAM.",
+      "vars": [
+       [
+        "W_{\\text{eff}}",
+        "Total effective channel width",
+        "nm"
+       ],
+       [
+        "N_{\\text{sh}}",
+        "Number of vertically stacked sheets",
+        "dimensionless"
+       ],
+       [
+        "W_{\\text{sh}}",
+        "Individual nanosheet width",
+        "nm"
+       ],
+       [
+        "T_{\\text{sh}}",
+        "Individual nanosheet thickness",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "Rectangular GAA Natural Length",
+      "tex": "\\lambda_{\\text{GAA}} = \\left[\\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)\\right]^{-1/2}",
+      "meaning": "Electrostatic natural length under full depletion and 2D transverse parabolic-potential approximation. Reduces to the double-gate limit set by $T_{\\text{sh}}$ when $W_{\\text{sh}} \\gg T_{\\text{sh}}$, and to $\\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{4\\varepsilon_{\\text{ox}}} d\\,t_{\\text{ox}}}$ for a square nanowire ($W_{\\text{sh}} = T_{\\text{sh}} = d$).",
+      "vars": [
+       [
+        "\\lambda_{\\text{GAA}}",
+        "GAA electrostatic natural length",
+        "nm"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}}",
+        "Silicon permittivity ($11.7\\varepsilon_0$)",
+        "F/m"
+       ],
+       [
+        "\\varepsilon_{\\text{ox}}",
+        "$\\text{SiO}_2$ permittivity ($3.9\\varepsilon_0$)",
+        "F/m"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "Equivalent oxide thickness (EOT)",
+        "nm"
+       ],
+       [
+        "T_{\\text{sh}}",
+        "Nanosheet thickness",
+        "nm"
+       ],
+       [
+        "W_{\\text{sh}}",
+        "Nanosheet width",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "Quantum-Confinement Ground-State Shift",
+      "tex": "\\Delta E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* T_{\\text{sh}}^2}",
+      "meaning": "In the infinite-well approximation, vertical confinement across ultra-thin $T_{\\text{sh}}$ raises the lowest subband energy and widens the effective bandgap, shifting $V_{\\text{th}}$ upward and magnifying sensitivity to thickness fluctuations below $5\\text{ nm}$.",
+      "vars": [
+       [
+        "\\Delta E_1",
+        "Ground-state subband energy shift",
+        "eV"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "J\\cdot s"
+       ],
+       [
+        "m_z^*",
+        "Confinement effective mass normal to the sheet",
+        "kg"
+       ],
+       [
+        "T_{\\text{sh}}",
+        "Nanosheet thickness",
+        "m"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the subthreshold regime of a fully depleted rectangular nanosheet (channel length $x$, thickness $y \\in [-T_{\\text{sh}}/2, T_{\\text{sh}}/2]$, width $z \\in [-W_{\\text{sh}}/2, W_{\\text{sh}}/2]$), 3D Poisson's equation reads $\\frac{\\partial^2 \\psi}{\\partial x^2} + \\frac{\\partial^2 \\psi}{\\partial y^2} + \\frac{\\partial^2 \\psi}{\\partial z^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$.",
+     "By symmetry of the four-sided gate, approximate the transverse potential parabolically in both $y$ and $z$: $\\psi(x,y,z) = \\psi_c(x) + c_y(x) y^2 + c_z(x) z^2$, where $\\psi_c(x)$ is the center potential.",
+     "Applying displacement continuity at the top and bottom interfaces $y = \\pm T_{\\text{sh}}/2$ (with the thin-body approximation $\\psi_s \\approx \\psi_c$) yields $2c_y(x) \\approx \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} T_{\\text{sh}} t_{\\text{ox}}}(\\psi_g' - \\psi_c(x))$.",
+     "Applying the same boundary condition at the left and right sidewalls $z = \\pm W_{\\text{sh}}/2$ gives $2c_z(x) \\approx \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} W_{\\text{sh}} t_{\\text{ox}}}(\\psi_g' - \\psi_c(x))$.",
+     "Substituting $\\frac{\\partial^2 \\psi}{\\partial y^2} + \\frac{\\partial^2 \\psi}{\\partial z^2} = 2c_y + 2c_z$ into Poisson's equation produces $\\frac{d^2 \\psi_c}{dx^2} - \\frac{\\psi_c - \\psi_g'}{\\lambda_{\\text{GAA}}^2} = \\frac{q N_a}{\\varepsilon_{\\text{Si}}}$ with $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}} t_{\\text{ox}}}\\left(\\frac{1}{T_{\\text{sh}}} + \\frac{1}{W_{\\text{sh}}}\\right)$.",
+     "Thus vertical and lateral gate confinement add in inverse-square form: epitaxially controlled $T_{\\text{sh}}$ anchors electrostatic integrity while $W_{\\text{sh}}$ can be widened independently for high drive current."
+    ],
+    "example": "Consider a 2 nm-class 3-sheet silicon GAA nanosheet FET with $N_{\\text{sh}} = 3$, $W_{\\text{sh}} = 25\\text{ nm}$, $T_{\\text{sh}} = 5\\text{ nm}$, $L_g = 12\\text{ nm}$, $t_{\\text{ox}} = \\text{EOT} = 0.75\\text{ nm}$, and $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3.0$.\n1. Effective channel width: $W_{\\text{eff}} = 3 \\times 2 \\times (25 + 5) = 180\\text{ nm}$, achieving a $7.2\\times$ width density over a $25\\text{ nm}$ lateral silicon footprint.\n2. Natural length: $\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{2}{3.0 \\times 0.75\\text{ nm}}\\left(\\frac{1}{5\\text{ nm}} + \\frac{1}{25\\text{ nm}}\\right) = \\frac{2}{2.25} \\times 0.24 = \\frac{0.48}{2.25}\\text{ nm}^{-2}$, so $\\lambda_{\\text{GAA}} = \\sqrt{4.6875} \\approx 2.17\\text{ nm}$.\n3. Short-channel check: $L_g / \\lambda_{\\text{GAA}} = 12 / 2.17 \\approx 5.5 > 5$, preserving strong SCE immunity at $12\\text{ nm}$ gate length. For comparison, 3 stacked $5\\text{ nm} \\times 5\\text{ nm}$ square nanowires achieve an even tighter $\\lambda_{\\text{NW}} = \\sqrt{\\frac{3.0 \\times 5 \\times 0.75}{4}} \\approx 1.68\\text{ nm}$, but offer only $W_{\\text{eff}} = 3 \\times 4 \\times 5 = 60\\text{ nm}$—just one-third the drive current.",
+    "numbers": "Typical 3 nm/2 nm GAA nanosheets: $N_{\\text{sh}} = 3\\text{--}4$, $T_{\\text{sh}} \\approx 5\\text{--}6\\text{ nm}$, $W_{\\text{sh}} \\approx 15\\text{--}50\\text{ nm}$, $L_g \\approx 12\\text{--}15\\text{ nm}$, $\\text{EOT} \\approx 0.7\\text{--}0.85\\text{ nm}$, $SS \\approx 63\\text{--}70\\text{ mV/dec}$, $V_{DD} \\approx 0.6\\text{--}0.75\\text{ V}$.",
+    "history": "Surrounding-gate concepts emerged with Fujio Masuoka's SGT (1988) and Jean-Pierre Colinge's GAA SOI FET (1990), followed by Samsung's MBCFET (2003) and IBM's manufacturable stacked nanosheet demonstration (2017). Samsung launched volume GAA production at 3 nm in 2022, with TSMC N2 and Intel 18A (RibbonFET) adopting nanosheets as the industry standard for 2 nm-class logic.",
+    "applications": "Primary logic transistor architecture at 3 nm, 2 nm, and beyond for flagship mobile SoCs, data-center CPUs/GPUs, and high-efficiency AI accelerators.",
+    "misconceptions": [
+     "Misconception: \"Wrapping the gate on all four sides lets GAA FETs beat the 60 mV/dec room-temperature subthreshold swing limit.\" Correction: GAA nanosheet FETs remain thermionic MOSFETs bound by $59.5\\text{ mV/dec}$ at 300 K; all-around gating simply keeps $SS$ closer to that limit at shorter $L_g$.",
+     "Misconception: \"Stacking 8 or 10 nanosheets always improves circuit speed.\" Correction: Extra sheets also increase gate capacitance, vertical source/drain series resistance, self-heating, and etch/inner-spacer complexity, so production processes typically optimize around 3–4 sheets.",
+     "Misconception: \"Mass-produced GAA chips use cylindrical nanowires because nanowires have the smallest natural length.\" Correction: Narrow nanowires lack sufficient conducting perimeter and drive current; foundries manufacture wide horizontal nanosheets to balance electrostatics with high $I_{\\text{on}}$."
+    ],
+    "quiz": [
+     {
+      "q": "How do GAA nanosheet FETs eliminate the width-quantization constraint of FinFETs?",
+      "options": [
+       "By varying sheet thickness $T_{\\text{sh}}$ individually for every transistor on the wafer",
+       "By defining nanosheet width $W_{\\text{sh}}$ lithographically so it can be tuned continuously across the chip",
+       "By removing the metal gate so threshold voltage sets drive current",
+       "By eliminating quantum confinement inside the channel"
+      ],
+      "answer": 1,
+      "explain": "While $T_{\\text{sh}}$ and $N_{\\text{sh}}$ are fixed globally by epitaxy, $W_{\\text{sh}}$ is patterned lithographically, enabling continuous drive-current customization for logic and SRAM cells."
+     },
+     {
+      "q": "Keeping $L_g = 12\\text{ nm}$ and $T_{\\text{sh}} = 5\\text{ nm}$ fixed, what happens when a GAA nanosheet is widened from $W_{\\text{sh}} = 15\\text{ nm}$ to $40\\text{ nm}$?",
+      "options": [
+       "Effective width and drive current rise substantially while $\\lambda_{\\text{GAA}}$ increases only slightly",
+       "Drive current stays constant while $\\lambda_{\\text{GAA}}$ drops by half",
+       "Short-channel effects vanish and $SS$ falls below $40\\text{ mV/dec}$",
+       "Conduction shifts completely onto $(110)$ crystal planes"
+      ],
+      "answer": 0,
+      "explain": "Widening $W_{\\text{sh}}$ directly increases $W_{\\text{eff}} = 2N_{\\text{sh}}(W_{\\text{sh}} + T_{\\text{sh}})$, whereas $\\lambda_{\\text{GAA}}^{-2} \\propto T_{\\text{sh}}^{-1} + W_{\\text{sh}}^{-1}$ stays dominated by the thin $T_{\\text{sh}}$."
+     },
+     {
+      "q": "Why are precision dielectric inner spacers essential between stacked nanosheets in a GAA FET?",
+      "options": [
+       "To hold the silicon nanosheets mechanically above the substrate",
+       "To prevent sacrificial $\\text{SiGe}$ from being etched",
+       "To isolate the recessed metal gate from the epitaxial source/drain and prevent excessive parasitic capacitance or shorts",
+       "To supply extra dopant atoms into the intrinsic channel"
+      ],
+      "answer": 2,
+      "explain": "Without low-$\\kappa$ inner spacers separating the metal gate between sheets from the adjacent epitaxial source/drain, large overlap capacitance or direct gate-to-source/drain shorts would ruin switching speed and yield."
+     }
+    ]
+   }
+  },
+  "cfet": {
+   "zh": {
+    "summary": "互补场效应晶体管（CFET，研究中）将 nFET 与 pFET 垂直堆叠在同一占地面积内，通过三维折叠 CMOS 反相器把标准单元面积再压缩约 30%–50%，被视为 1 nm 以下（A10/A7）逻辑节点的核心候选架构。",
+    "analogy": "传统平面或 GAA 工艺里的 CMOS 反相器就像两栋并排而建的单层平房（左边住 nMOS，右边住 pMOS），中间还得留出宽阔的防火隔离带（n-p 间距），平白占去大片地皮。CFET 则把它们改建成一栋“二层复式楼”——底层做 pFET、顶层做 nFET（或反之），直接省掉隔离带并让上下楼共用垂直栅极管道。然而这个类比在物理层面很快会撞墙：二层楼的面积虽然减半，但单位面积发热量翻倍，楼上发出的热必须穿过绝热介质层才能传到硅衬底散热；同时上下两层金属连线近在咫尺，垂直寄生电容与超高深宽比制造工艺远非盖二层楼可比。",
+    "principle": [
+     "在 GAA 纳米片之后，单个晶体管的栅长微缩已逼近量子直接源漏隧穿与接触电阻的物理底线，继续提升集成度的瓶颈从“器件内部”转向了“标准单元版图”。在并排排布的 CMOS 单元中，nFET 与 pFET 之间必须保留相当宽度的隔离间距 $S_{np}$（用于分隔不同极性的外延源漏、双功函数金属边界与隔离阱），常常吃掉整个单元高度的三分之一以上。CFET 并不改变单个沟道的载流子输运物理（上下两层仍以 GAA 纳米片为主），而是把互补的 nFET 和 pFET 在垂直方向上叠放，直接消除水平 $S_{np}$ 间距，将单元高度从 5–6 轨道压低至约 3–4 轨道。",
+     "CFET 有两条主流集成路线，各自对应不同的材料与工艺物理权衡：其一是**单片集成（Monolithic CFET）**，在单晶圆上一次性外延出底层沟道、中间隔离层与顶层沟道的完整超晶格堆叠并一次刻蚀成型，对准精度最高、垂直间距最紧凑，但超高深宽比刻蚀、上下双极性源漏选择性外延及双功函数金属填充难度极大；其二是**顺序集成（Sequential CFET）**，先做好底层器件，经晶圆键合转移顶层半导体再加工顶层器件，其魅力在于上下层可采用异质沟道（例如硅 nFET 配高空穴迁移率应变 SiGe/Ge pFET，甚至二维半导体），但顶层工艺热预算必须压低至约 400–500 °C 以下，以免烧毁底层接触与互连。",
+     "在交互仿真中调节中间隔离层厚度 $t_{\\text{iso}}$ 与功耗密度滑块，能直观看到 CFET 最核心的“电-热-容”三角博弈：缩小 $t_{\\text{iso}}$ 可降低刻蚀深宽比与垂直通孔电阻，并使顶层热量更易导出，但会按 $C_{\\text{vert}} = \\varepsilon_{\\text{iso}} A_{\text{ov}} / t_{\\text{iso}}$ 推高上下层间的垂直寄生电容与串扰；反之加厚低-$\\kappa$ 隔离层虽减小了寄生电容，却同时增加了层间热阻 $R_{\text{th,iso}}$，使顶层晶体管叠加在底层热流之上，温升 $\\Delta T_{\text{top}}$ 远高于孤立器件。此外，为了化解双层器件在同一微小面积内的布线拥堵，CFET 往往必须与**背面供电网络（BSPDN）**协同设计，实现底层从背面取电、顶层从正面互联。"
+    ],
+    "equations": [
+     {
+      "name": "标准单元高度缩放比",
+      "tex": "\\frac{H_{\\text{CFET}}}{H_{\\text{planar}}} = \\frac{\\max(W_n, W_p) + H_{\\text{margin}}}{W_n + W_p + S_{np} + H_{\\text{margin}}}",
+      "meaning": "理想零额外布线开销极限下，垂直堆叠互补器件带来的标准单元高度压缩比（常配合背面供电实现）；实际芯片受垂直接触与布线裕度影响，面积缩减通常在 35%–45%。",
+      "vars": [
+       [
+        "H_{\\text{CFET}}",
+        "CFET 标准单元高度",
+        "nm"
+       ],
+       [
+        "H_{\\text{planar}}",
+        "并排 GAA 标准单元高度",
+        "nm"
+       ],
+       [
+        "W_n,\\,W_p",
+        "nFET 与 pFET 有源区宽度",
+        "nm"
+       ],
+       [
+        "S_{np}",
+        "并排布局中的 n-p 隔离间距",
+        "nm"
+       ],
+       [
+        "H_{\\text{margin}}",
+        "单元边界与公共布线裕度高度",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "双层耦合稳态热阻模型",
+      "tex": "\\Delta T_{\\text{top}} = P_{\\text{top}} R_{\\text{th,iso}} + (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}",
+      "meaning": "一维集总热阻网络近似下顶层晶体管的稳态温升。顶层既承受自身穿过层间介质的温降，又叠加了上下两层总功率流经底层与衬底热阻的温升（热耦合效应）。",
+      "vars": [
+       [
+        "\\Delta T_{\\text{top}}",
+        "顶层晶体管稳态温升",
+        "K"
+       ],
+       [
+        "P_{\\text{top}},\\,P_{\\text{bot}}",
+        "顶层与底层器件耗散功率",
+        "W"
+       ],
+       [
+        "R_{\\text{th,iso}}",
+        "层间有效热阻（含隔离介质与栅/通孔并联导热）",
+        "K/W"
+       ],
+       [
+        "R_{\\text{th,sub}}",
+        "底层至衬底散热路径有效热阻",
+        "K/W"
+       ]
+      ]
+     },
+     {
+      "name": "层间垂直寄生电容",
+      "tex": "C_{\\text{vert}} = \\frac{\\varepsilon_{\\text{iso}} A_{\\text{ov}}}{t_{\\text{iso}}}",
+      "meaning": "平行板近似下，上下两层源/漏外延区或局部互连重叠产生的垂直寄生电容（未计入边缘场）；减小 $t_{\\text{iso}}$ 会恶化高频开关能耗与串扰。",
+      "vars": [
+       [
+        "C_{\\text{vert}}",
+        "层间垂直寄生重叠电容",
+        "F"
+       ],
+       [
+        "\\varepsilon_{\\text{iso}}",
+        "层间隔离介质介电常数",
+        "F/m"
+       ],
+       [
+        "A_{\\text{ov}}",
+        "上下层电极重叠面积",
+        "m^2"
+       ],
+       [
+        "t_{\\text{iso}}",
+        "上下层间介质隔离厚度",
+        "m"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "对于传统并排 CMOS 标准单元，nFET 与 pFET 占据独立横向区域并由隔离带 $S_{np}$ 隔开，故单元高度 $H_{\\text{planar}} = W_n + W_p + S_{np} + H_{\\text{margin}}$。",
+     "将 nFET 垂直叠放至 pFET 上方后，二者共享同一横向投影，水平隔离间距 $S_{np}$ 被垂直隔离层 $t_{\\text{iso}}$ 取代，横向宽度需求降为 $\\max(W_n, W_p)$，即得理想单元高度 $H_{\\text{CFET}} = \\max(W_n, W_p) + H_{\\text{margin}}$。",
+     "在热学上，假设稳态下热量主要向下经硅衬底散出（忽略顶部后道金属极小散热分流），则流过层间有效热阻 $R_{\\text{th,iso}}$ 的热流为 $P_{\\text{top}}$，产生层间温差 $T_{\\text{top}} - T_{\\text{bot}} = P_{\\text{top}} R_{\\text{th,iso}}$。",
+     "底层结温由自身产热与来自顶层的热流共同注入衬底热阻 $R_{\\text{th,sub}}$ 决定：$\\Delta T_{\\text{bot}} = T_{\\text{bot}} - T_{\\text{amb}} = (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$。",
+     "将两式相加即得顶层温升 $\\Delta T_{\\text{top}} = P_{\\text{top}} R_{\\text{th,iso}} + (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$；它定量揭示了为何即使单管功耗不变，CFET 顶层器件的热可靠性与迁移率退化也会远严峻于平面并排器件。"
+    ],
+    "example": "1. 面积缩放估算：设并排 GAA 单元中 $W_n = W_p = 25\\text{ nm}$，$S_{np} = 35\\text{ nm}$，$H_{\\text{margin}} = 35\\text{ nm}$，则 $H_{\\text{planar}} = 25 + 25 + 35 + 35 = 120\\text{ nm}$。理想 CFET 单元高度为 $H_{\\text{CFET}} = \\max(25, 25) + 35 = 60\\text{ nm}$，高度压缩 $50\\%$（计入实际垂直接触裕度后通常约 $35\\%\\text{--}45\\%$）。\n2. 热耦合与寄生电容估算：设上下两层在导通峰值各耗散 $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$，有效热阻 $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$，$R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$。则底层温升 $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$，顶层温升 $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$——是同等单管孤立散热温升（$4.0\\text{ K}$）的 $2.75$ 倍！同时，若层间采用 $\\text{SiO}_2$（$\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$）、$t_{\\text{iso}} = 20\\text{ nm}$、重叠面积 $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$，垂直寄生电容为 $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$（约占百阿法级栅电容的 $5\\%$，多节点叠加后不可忽视）。",
+    "numbers": "研究阶段目标（预计 ~2030 年 A10/A7 节点）：逻辑单元面积缩减约 35%–50%，SRAM 面积缩减约 20%–40%，总堆叠高度约 150–250 nm，层间垂直隔离 $t_{\\text{iso}} \\approx 20\\text{--}40\\text{ nm}$。",
+    "history": "垂直堆叠互补晶体管的构想最早由 Gibbons 与 Lee 在 1980 年（JMOS）提出，但受制于早期工艺精度长期停留在探索阶段。2018 年比利时微电子研究中心（imec）系统提出基于堆叠纳米片的现代 CFET 路线图；2020–2024 年间 Intel、台积电、三星与 imec 相继在 IEDM 展示了单片与顺序集成 CFET 反相器原型，确立其为后 GAA 时代的核心候选。",
+    "applications": "目前处于研发与试产探索阶段，目标面向 2030 年前后的 sub-1 nm（A10/A7）超大规模逻辑芯片、超高密度片上 SRAM 及 AI 算力芯片。",
+    "misconceptions": [
+     "误区：“CFET 是一种全新的量子输运晶体管，能突破 60 mV/dec 亚阈值摆幅。” 纠正：CFET 是器件级的 3D 架构集成创新（将 n/p 两个 GAA 晶体管竖直叠放），单个沟道仍是常规热载流子 MOSFET，受 60 mV/dec 热极限约束。",
+     "误区：“CFET 只是把两颗做好的芯片用 TSV 键合在一起的先进封装。” 纠正：芯片级 3D 封装（如 CoWoS、混合键合）的互连间距在微米量级，而 CFET 是在几十纳米尺度、单个反相器晶体管内部实现 nFET 与 pFET 垂直堆叠的前道（FEOL）器件技术。",
+     "误区：“因为 CFET 面积减半，所以芯片散热问题会更轻松。” 纠正：恰恰相反，相同逻辑功耗压缩进约一半面积后，功率密度近乎翻倍，且顶层器件远离硅衬底并受底层热耦合影响，自热效应反而是 CFET 落地的重大瓶颈。"
+    ],
+    "quiz": [
+     {
+      "q": "CFET 相比并排 GAA 纳米片实现 35%–50% 标准单元面积缩减的最直接物理/版图机制是什么？",
+      "options": [
+       "将栅长 $L_g$ 进一步缩短至 2 nm 以下",
+       "把 nFET 与 pFET 垂直堆叠，消除了并排布局中的水平 n-p 隔离间距并重叠了有源区占地",
+       "采用负电容材料使驱动电流翻倍",
+       "把所有金属互连层全部取消"
+      ],
+      "answer": 1,
+      "explain": "CFET 通过在垂直方向叠放 nFET 与 pFET，消除了水平 $S_{np}$ 隔离带并使两者共享同一芯片投影面积，大幅压缩标准单元高度。"
+     },
+     {
+      "q": "在 CFET 工艺设计中，把上下两层间的介质隔离厚度 $t_{\\text{iso}}$ 做得更厚（材质不变），通常会带来哪组权衡结果？",
+      "options": [
+       "垂直寄生电容减小，但层间热阻与刻蚀深宽比增大",
+       "垂直寄生电容增大，且层间热阻增大",
+       "垂直寄生电容与层间热阻同时减小",
+       "对电容和散热均无影响"
+      ],
+      "answer": 0,
+      "explain": "由 $C_{\\text{vert}} \\propto 1/t_{\\text{iso}}$ 与 $R_{\\text{th,iso}} \\propto t_{\\text{iso}}$ 可知，加厚隔离介质有利于降低垂直电容串扰，但会劣化顶层散热并加剧超高深宽比刻蚀与通孔工艺难度。"
+     },
+     {
+      "q": "与单片集成（Monolithic）CFET 相比，顺序集成（Sequential）CFET 最突出的优势与约束分别是？",
+      "options": [
+       "无热预算限制，但不能混用不同半导体材料",
+       "可为上下层独立选用最优异质沟道材料，但顶层工艺热预算受底层器件严格限制",
+       "无需任何晶圆键合，但对准误差比单片更小",
+       "只能用于 SRAM，不能用于逻辑门"
+      ],
+      "answer": 1,
+      "explain": "顺序集成通过晶圆键合分开制造上下层，允许例如硅 nFET 搭配 Ge/SiGe pFET，但顶层退火等高温步骤必须限制在约 400–500 °C 以下，避免损伤已制成的底层器件。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Complementary FET (CFET, in research) stacks the nFET directly atop the pFET within the same lateral footprint, folding a CMOS inverter vertically to shrink standard-cell area by ~30%–50% for sub-1 nm (A10/A7) nodes.",
+    "analogy": "A conventional side-by-side CMOS inverter is like building two single-story houses next to each other—one for the nMOS and one for the pMOS—with a wide mandatory firebreak (n-to-p spacing) between them wasting expensive land. A CFET turns them into a two-story duplex with the nFET upstairs and the pFET downstairs sharing a vertical gate shaft, reclaiming the firebreak and half the lot. The analogy breaks down in electro-thermal physics: cramming the same switching power into half the area nearly doubles power density, traps the upstairs transistor's heat above an insulating floor, and puts upper and lower wiring nanometers apart where vertical parasitic capacitance and extreme aspect-ratio etching become formidable hurdles.",
+    "principle": [
+     "Beyond GAA nanosheets, shrinking individual gate lengths runs into direct source-to-drain quantum tunneling and contact-resistance walls, shifting the scaling bottleneck from the transistor itself to standard-cell layout. In side-by-side CMOS cells, the mandatory n-to-p separation $S_{np}$—needed to isolate opposite-polarity source/drain epitaxy and dual work-function metals—consumes a third or more of total cell height. CFET does not change carrier transport physics (each tier is typically a GAA nanosheet FET); instead, it folds complementary nFET and pFET vertically to eliminate horizontal $S_{np}$ and cut standard-cell height from 5–6 metal tracks down to ~3–4 tracks.",
+     "Two integration schemes present distinct material and process trade-offs. Monolithic CFET grows the entire bottom, isolation, and top superlattice stack on one wafer and patterns it with a single high-aspect-ratio etch, yielding tightest alignment and vertical pitch at the cost of extreme complexity in dual-polarity epitaxy and deep-trench work-function metal fill. Sequential CFET fabricates the bottom tier first, bonds a second semiconductor layer on top, and builds the upper tier—enabling heterogeneous channel optimization (such as Si nFETs paired with strained SiGe/Ge pFETs or 2D channels), but imposing a strict top-tier thermal budget (below ~400–500 °C) to protect bottom-tier contacts.",
+     "Adjusting the interlayer isolation thickness $t_{\\text{iso}}$ and power sliders in the interactive view highlights CFET's core electro-thermal trade-off: thinning $t_{\\text{iso}}$ eases etch aspect ratio, via resistance, and heat removal, yet raises vertical parasitic capacitance $C_{\\text{vert}} = \\varepsilon_{\\text{iso}} A_{\\text{ov}} / t_{\\text{iso}}$ and crosstalk; thickening low-$\\kappa$ isolation cuts capacitance but increases interlayer thermal resistance $R_{\\text{th,iso}}$, causing the top transistor's temperature rise $\\Delta T_{\\text{top}}$ to stack on top of bottom-tier heating. Because routing two stacked transistors in half the area causes severe wire congestion, practical CFETs are closely co-designed with Backside Power Delivery Networks (BSPDN)."
+    ],
+    "equations": [
+     {
+      "name": "Standard-Cell Height Scaling Ratio",
+      "tex": "\\frac{H_{\\text{CFET}}}{H_{\\text{planar}}} = \\frac{\\max(W_n, W_p) + H_{\\text{margin}}}{W_n + W_p + S_{np} + H_{\\text{margin}}}",
+      "meaning": "Ideal zero-routing-overhead limit for vertical CMOS folding (assisted by backside power delivery); accounting for practical vertical via and routing margins, typical cell-area savings are 35%–45%.",
+      "vars": [
+       [
+        "H_{\\text{CFET}}",
+        "CFET standard-cell height",
+        "nm"
+       ],
+       [
+        "H_{\\text{planar}}",
+        "Side-by-side GAA standard-cell height",
+        "nm"
+       ],
+       [
+        "W_n,\\,W_p",
+        "Active widths of nFET and pFET",
+        "nm"
+       ],
+       [
+        "S_{np}",
+        "Side-by-side n-to-p isolation spacing",
+        "nm"
+       ],
+       [
+        "H_{\\text{margin}}",
+        "Cell-boundary and routing margin height",
+        "nm"
+       ]
+      ]
+     },
+     {
+      "name": "Coupled 1D Steady-State Thermal Model",
+      "tex": "\\Delta T_{\\text{top}} = P_{\\text{top}} R_{\\text{th,iso}} + (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}",
+      "meaning": "Lumped 1D thermal-network approximation for top-tier self-heating. The upper device experiences both its own drop across the interlayer isolation and the combined heating of both tiers flowing into the substrate.",
+      "vars": [
+       [
+        "\\Delta T_{\\text{top}}",
+        "Top-tier steady-state temperature rise",
+        "K"
+       ],
+       [
+        "P_{\\text{top}},\\,P_{\\text{bot}}",
+        "Power dissipated in top and bottom tiers",
+        "W"
+       ],
+       [
+        "R_{\\text{th,iso}}",
+        "Effective interlayer thermal resistance",
+        "K/W"
+       ],
+       [
+        "R_{\\text{th,sub}}",
+        "Effective bottom-tier-to-substrate thermal resistance",
+        "K/W"
+       ]
+      ]
+     },
+     {
+      "name": "Vertical Inter-Tier Parasitic Capacitance",
+      "tex": "C_{\\text{vert}} = \\frac{\\varepsilon_{\\text{iso}} A_{\\text{ov}}}{t_{\\text{iso}}}",
+      "meaning": "Parallel-plate approximation (neglecting fringing fields) for capacitive coupling between overlapping upper and lower source/drain or local-interconnect electrodes.",
+      "vars": [
+       [
+        "C_{\\text{vert}}",
+        "Vertical inter-tier overlap capacitance",
+        "F"
+       ],
+       [
+        "\\varepsilon_{\\text{iso}}",
+        "Permittivity of the isolation dielectric",
+        "F/m"
+       ],
+       [
+        "A_{\\text{ov}}",
+        "Overlapping electrode area",
+        "m^2"
+       ],
+       [
+        "t_{\\text{iso}}",
+        "Vertical dielectric isolation thickness",
+        "m"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In a side-by-side CMOS standard cell, nFET and pFET occupy distinct lateral bands separated by $S_{np}$, giving total height $H_{\\text{planar}} = W_n + W_p + S_{np} + H_{\\text{margin}}$.",
+     "Stacking the nFET directly over the pFET collapses their lateral footprint to $\\max(W_n, W_p)$ and replaces horizontal $S_{np}$ with vertical isolation $t_{\\text{iso}}$, yielding the ideal height $H_{\\text{CFET}} = \\max(W_n, W_p) + H_{\\text{margin}}$.",
+     "Under a steady-state 1D heat-flow approximation assuming heat exits primarily downward into the silicon substrate, heat flux $P_{\\text{top}}$ crosses the effective interlayer thermal resistance $R_{\\text{th,iso}}$, creating a tier-to-tier temperature step $T_{\\text{top}} - T_{\\text{bot}} = P_{\\text{top}} R_{\\text{th,iso}}$.",
+     "Both heat fluxes combine through the bottom-to-substrate thermal resistance $R_{\\text{th,sub}}$, raising the bottom tier by $\\Delta T_{\\text{bot}} = (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$.",
+     "Summing the two drops gives $\\Delta T_{\\text{top}} = P_{\\text{top}} R_{\\text{th,iso}} + (P_{\\text{top}} + P_{\\text{bot}}) R_{\\text{th,sub}}$, showing quantitatively why thermal coupling penalizes the upper tier even when per-transistor power stays unchanged."
+    ],
+    "example": "1. Area scaling: Take a side-by-side GAA cell with $W_n = W_p = 25\\text{ nm}$, $S_{np} = 35\\text{ nm}$, and $H_{\\text{margin}} = 35\\text{ nm}$, giving $H_{\\text{planar}} = 25 + 25 + 35 + 35 = 120\\text{ nm}$. In the ideal CFET limit, $H_{\\text{CFET}} = \\max(25, 25) + 35 = 60\\text{ nm}$—a $50\\%$ height reduction (typically $35\\%\\text{--}45\\%$ after vertical contact margins).\n2. Thermal coupling and parasitics: Let each tier dissipate $P_{\\text{top}} = P_{\\text{bot}} = 50\\ \\mu\\text{W}$ with effective thermal resistances $R_{\\text{th,sub}} = 8.0\\times 10^4\\text{ K/W}$ and $R_{\\text{th,iso}} = 6.0\\times 10^4\\text{ K/W}$. Then $\\Delta T_{\\text{bot}} = 100\\ \\mu\\text{W} \\times 8.0\\times 10^4\\text{ K/W} = 8.0\\text{ K}$ and $\\Delta T_{\\text{top}} = 50\\ \\mu\\text{W} \\times 6.0\\times 10^4\\text{ K/W} + 8.0\\text{ K} = 11.0\\text{ K}$—$2.75\\times$ higher than an isolated single transistor ($4.0\\text{ K}$). Meanwhile, for $\\text{SiO}_2$ isolation ($\\varepsilon_{\\text{iso}} = 3.9\\varepsilon_0 \\approx 3.45\\times 10^{-11}\\text{ F/m}$), $t_{\\text{iso}} = 20\\text{ nm}$, and overlap area $A_{\\text{ov}} = 60\\text{ nm} \\times 50\\text{ nm} = 3.0\\times 10^{-15}\\text{ m}^2$, $C_{\\text{vert}} = 3.45\\times 10^{-11} \\times 3.0\\times 10^{-15} / (2.0\\times 10^{-8}) \\approx 5.2\\text{ aF}$ (roughly $5\\%$ of a ~100 aF gate capacitance per overlap, accumulating across dense local vias).",
+    "numbers": "Research targets (~2030 A10/A7 nodes): ~35%–50% logic cell area reduction, ~20%–40% SRAM area reduction, total vertical stack height ~150–250 nm, interlayer isolation $t_{\\text{iso}} \\approx 20\\text{--}40\\text{ nm}$.",
+    "history": "Vertically stacked complementary transistors were first conceived by Gibbons and Lee in 1980 (JMOS), but waited decades for nanometer-scale epitaxy and etching. In 2018, imec formalized the modern nanosheet-based CFET roadmap, and between 2020 and 2024 Intel, TSMC, Samsung, and imec demonstrated functional monolithic and sequential CFET inverters at IEDM.",
+    "applications": "Currently in advanced R&D, targeted at sub-1 nm (A10/A7) high-density logic processors, ultra-compact on-chip SRAM, and AI compute engines around ~2030.",
+    "misconceptions": [
+     "Misconception: \"CFET introduces a new quantum transport mechanism that breaks the 60 mV/dec subthreshold swing limit.\" Correction: CFET is a 3D transistor-level integration architecture stacking conventional GAA nFETs and pFETs; each tier remains a thermionic MOSFET bound by 60 mV/dec at 300 K.",
+     "Misconception: \"CFET is just 3D chiplet packaging using through-silicon vias (TSVs).\" Correction: Packaging connects separate dies at micron-scale pitch, whereas CFET is a front-end-of-line (FEOL) device technology stacking complementary transistors inside a single inverter at tens-of-nanometers pitch.",
+     "Misconception: \"Cutting standard-cell area in half automatically makes chip cooling easier.\" Correction: Packing the same switching power into half the area roughly doubles power density, and the top tier sits above an insulating dielectric on top of the bottom tier's heat flux, making self-heating worse."
+    ],
+    "quiz": [
+     {
+      "q": "What is the primary physical and layout mechanism by which CFET shrinks standard-cell area by 35%–50% compared to side-by-side GAA?",
+      "options": [
+       "Shrinking individual gate lengths below 2 nm",
+       "Stacking nFET and pFET vertically to eliminate horizontal n-to-p isolation spacing and overlap active areas",
+       "Using negative-capacitance oxides to double drive current",
+       "Eliminating all back-end metal interconnect layers"
+      ],
+      "answer": 1,
+      "explain": "Folding nFET and pFET vertically removes the horizontal $S_{np}$ separation and overlaps their active footprints, substantially reducing cell height."
+     },
+     {
+      "q": "Increasing the vertical dielectric isolation thickness $t_{\\text{iso}}$ in a CFET (with the same material) produces which trade-off?",
+      "options": [
+       "Lower vertical parasitic capacitance, but higher interlayer thermal resistance and etch aspect ratio",
+       "Higher vertical parasitic capacitance and higher thermal resistance",
+       "Both lower capacitance and lower thermal resistance",
+       "No effect on either capacitance or self-heating"
+      ],
+      "answer": 0,
+      "explain": "Because $C_{\\text{vert}} \\propto 1/t_{\\text{iso}}$ while $R_{\\text{th,iso}} \\propto t_{\\text{iso}}$, thicker isolation reduces capacitive crosstalk at the expense of worse top-tier heat dissipation and harder vertical patterning."
+     },
+     {
+      "q": "Compared to monolithic CFET, what are the signature advantage and constraint of sequential CFET integration?",
+      "options": [
+       "No thermal-budget constraint, but identical channel materials are mandatory",
+       "Allows independent heterogeneous channels for nFET and pFET, but imposes a low thermal budget on top-tier processing",
+       "Requires no wafer bonding and yields tighter alignment than monolithic",
+       "Works only for SRAM bit-cells, not standard logic gates"
+      ],
+      "answer": 1,
+      "explain": "Sequential CFET uses wafer bonding to build the tiers separately—enabling e.g. Si nFETs with SiGe/Ge pFETs—but top-tier temperatures must stay below ~400–500 °C to avoid degrading the finished bottom tier."
+     }
+    ]
+   }
+  },
+  "tfet": {
+   "zh": {
+    "summary": "隧穿场效应晶体管（TFET，研究中）以栅控带间量子隧穿取代传统 MOSFET 的热电子越垒注入，通过源区禁带滤除玻尔兹曼高能尾，有望在室温下实现低于 60 mV/dec 的超陡亚阈值开关。",
+    "analogy": "传统 MOSFET 像一座靠“调低堤坝高度”来放水的水库：就算把坝顶筑得很高，水面上总有一小部分剧烈翻腾的高温水花（玻尔兹曼热分布尾巴）能蹦过坝顶，导致关断不够干脆（室温下每降 10 倍漏电至少需 60 mV 栅压）。TFET 则彻底堵死了坝顶，改在坝体侧面开一扇可上下错位对齐的“量子暗门”：关态时门孔完全错开，水花再热也过不去；一旦栅压把门孔对齐，水便直接穿透变薄的坝墙涌出。但这个类比在导通能力上显露了 TFET 的短板：量子隧穿本质上是概率透射，势垒稍厚或禁带稍宽就会让透射率呈指数暴跌，绝不像打开普通闸门那样畅通无阻。",
+    "principle": [
+     "常规 MOSFET 的亚阈值摆幅受限于热电子越垒注入机制：源区载流子能量分布的高能尾按玻尔兹曼因子 $\\exp(-E/k_B T)$ 衰减，即使静电控制完美（体因子 $m = 1$），300 K 下的亚阈值摆幅也无法低于 $SS_{\\text{min}} = \\frac{k_B T}{q}\\ln(10) \\approx 59.5\\text{ mV/dec}$（俗称“玻尔兹曼暴政”）。这迫使工作电压 $V_{DD}$ 难以进一步降至 $0.5\\text{ V}$ 以下，否则为了保持开关比只能降低 $V_{\\text{th}}$，引发指数级关态漏电。",
+     "TFET 采用与 MOSFET 截然不同的非对称**栅控 $p^+\\text{-}i\\text{-}n^+$ 结构**（以 n-TFET 为例：$p^+$ 源区、近本征栅控沟道、$n^+$ 漏区）。关态（$V_{GS} = 0$）时，沟道导带底 $E_{c,\\text{ch}}$ 高于 $p^+$ 源区价带顶 $E_{v,\\text{src}}$，能带间没有重叠的能量窗口，带间隧穿（BTBT）被禁止，关态漏电 $I_{\\text{off}}$ 极低。施加正向栅压 $V_{GS}$ 将沟道能带向下拉，一旦 $E_{c,\\text{ch}}$ 低于 $E_{v,\\text{src}}$，便打开能量隧穿窗口 $\\Delta\\Phi = E_{v,\\text{src}} - E_{c,\\text{ch}} > 0$，源区价带电子穿过极窄的禁带势垒直接量子隧穿至沟道导带并流向漏极。由于源区禁带截断了高于 $E_{v,\\text{src}}$ 的高能热尾（能量滤波效应），开关陡度不再由 $k_B T/q$ 主导，而是由栅压调制隧穿结电场 $\\mathcal{E}$ 与隧穿概率 $T_{\\text{WKB}}$ 的效率决定。",
+     "拖动交互界面中的禁带宽度 $E_g$、隧穿屏蔽长度 $\\lambda_{\\text{tun}}$ 与栅压 $V_{GS}$ 滑块可以观察到 TFET 最鲜明的三大物理特性：第一，缩小 $E_g$ 与折合有效质量 $m_r^*$ 会让 $T_{\\text{WKB}}$ 呈指数跃升——这正是硅同质结 TFET 开态电流 $I_{\\text{on}}$ 惨淡，而窄禁带直接带隙 III-V 族材料及交错/破隙异质结（如 $\\text{InGaAs/GaAsSb}$）备受青睐的原因；第二，与 MOSFET 恒定的亚阈值斜率不同，TFET 的点摆幅 $SS(V_{GS})$ 随 $V_{GS}$ 和电场 $\\mathcal{E}$ 升高而迅速变差（只在刚开启的低电流区最陡）；第三，当 $V_{GS}$ 变负时，沟道价带可能与 $n^+$ 漏区导带对齐引发**双极性导通**（ambipolar conduction），且真实器件中的界面态陷阱辅助隧穿（TAT）与带尾态往往会严重劣化实验 $SS$，使其至今仍停留在研究阶段。"
+    ],
+    "equations": [
+     {
+      "name": "WKB 三角势垒带间隧穿概率",
+      "tex": "T_{\\text{WKB}} \\approx \\exp\\left(-\\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar \\mathcal{E}}\\right)",
+      "meaning": "在直接带隙、抛物线双能带与均匀结电场近似下的带间隧穿透射概率。减小 $E_g$、$m_r^*$ 或提高结电场 $\\mathcal{E}$ 会使隧穿电流呈指数激增。",
+      "vars": [
+       [
+        "T_{\\text{WKB}}",
+        "带间量子隧穿概率",
+        "无量纲"
+       ],
+       [
+        "m_r^*",
+        "电子-空穴折合有效质量 $(m_e^{*-1} + m_h^{*-1})^{-1}$",
+        "kg"
+       ],
+       [
+        "E_g",
+        "半导体禁带宽度",
+        "J\\text{ (或 eV)}"
+       ],
+       [
+        "\\mathcal{E}",
+        "源-沟道隧穿结有效电场",
+        "V/cm"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "J\\cdot s"
+       ]
+      ]
+     },
+     {
+      "name": "Kane 局域带间隧穿产生率",
+      "tex": "G_{\\text{BTBT}} = A_{\\text{K}} \\mathcal{E}^{D} \\exp\\left(-\\frac{B_{\\text{K}}}{\\mathcal{E}}\\right), \\quad B_{\\text{K}} = \\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar}",
+      "meaning": "均匀电场 WKB 近似下的单位体积载流子隧穿产生率；直接带隙材料取 $D = 2$，硅等间接带隙声子辅助隧穿取 $D = 2.5$。",
+      "vars": [
+       [
+        "G_{\\text{BTBT}}",
+        "带间隧穿产生率",
+        "cm^{-3}\\cdot s^{-1}"
+       ],
+       [
+        "A_{\\text{K}},\\,B_{\\text{K}}",
+        "与材料能带和有效质量相关的 Kane 系数",
+        "依赖 D / V\\cdot cm^{-1}"
+       ],
+       [
+        "D",
+        "带隙类型指数（直接带隙 $2$，间接带隙 $2.5$）",
+        "无量纲"
+       ],
+       [
+        "\\mathcal{E}",
+        "隧穿结局域电场",
+        "V/cm"
+       ]
+      ]
+     },
+     {
+      "name": "直接带隙 TFET 点亚阈值摆幅",
+      "tex": "SS_{\\text{TFET}} = \\frac{\\ln(10)}{\\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}}",
+      "meaning": "由 $I_D \\propto \\mathcal{E}^2 \\exp(-B_{\\text{K}}/\\mathcal{E})$ 推导的理想点摆幅（忽略陷阱辅助隧穿与带尾展宽）。公式不含温度 $T$，且随 $V_{GS}$ 和 $\\mathcal{E}$ 增大而劣化；需要极短的静电屏蔽长度 $\\lambda_{\\text{tun}}$（大的 $d\\mathcal{E}/dV_{GS} \\approx 1/\\lambda_{\\text{tun}}$）才能获得深 sub-60 mV/dec。",
+      "vars": [
+       [
+        "SS_{\\text{TFET}}",
+        "TFET 点亚阈值摆幅",
+        "V/dec"
+       ],
+       [
+        "\\mathcal{E}",
+        "源-沟道隧穿结电场",
+        "V/cm"
+       ],
+       [
+        "B_{\\text{K}}",
+        "Kane 指数特征电场",
+        "V/cm"
+       ],
+       [
+        "d\\mathcal{E}/dV_{GS}",
+        "栅压对结电场的调制效率（$\\approx 1/\\lambda_{\\text{tun}}$）",
+        "cm^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "电子穿过源-沟道禁带势垒时，在均匀电场 $\\mathcal{E}$ 下的三角势垒高度从 $E_g$ 线性降至 $0$，势垒厚度为 $x_t = E_g / (q \\mathcal{E})$。",
+     "在双带抛物线近似中，禁带内虚波矢大小近似为 $\\kappa(x) = \\frac{\\sqrt{2 m_r^* (E_g - q\\mathcal{E} x)}}{\\hbar}$。",
+     "由一维 WKB 近似得隧穿概率 $T_{\\text{WKB}} \\approx \\exp\\left(-2 \\int_0^{x_t} \\kappa(x)\\,dx\\right) = \\exp\\left(-\\frac{2\\sqrt{2m_r^*}}{\\hbar}\\cdot\\frac{2 E_g^{3/2}}{3 q\\mathcal{E}}\\right) = \\exp\\left(-\\frac{B_{\\text{K}}}{\\mathcal{E}}\\right)$，其中 $B_{\\text{K}} = \\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar}$。",
+     "对直接带隙 TFET，导通电流近似满足 $I_D = C \\mathcal{E}^2 \\exp(-B_{\\text{K}}/\\mathcal{E})$（系数 $C$ 弱依赖于偏压）。两边取自然对数：$\\ln I_D = \\ln C + 2\\ln \\mathcal{E} - B_{\\text{K}} / \\mathcal{E}$。",
+     "对栅压 $V_{GS}$ 求导得 $\\frac{d \\ln I_D}{d V_{GS}} = \\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}$。",
+     "结合亚阈值摆幅定义 $SS = \\ln(10)\\left(\\frac{d \\ln I_D}{d V_{GS}}\\right)^{-1}$，最终得到 $SS_{\\text{TFET}} = \\frac{\\ln(10)}{\\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}}$，清楚表明 $SS$ 与温度解耦且随 $\\mathcal{E}$ 升高而变大。"
+    ],
+    "example": "对比 300 K 下硅同质结与直接带隙 $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As}$ 材料的带间隧穿特征（常数 $\\frac{4\\sqrt{2 m_0 q}}{3\\hbar} \\approx 6.83\\times 10^7\\text{ V/cm}$）：\n1. 硅（$E_g = 1.12\\text{ eV}$，取折合有效质量 $m_r^* \\approx 0.20 m_0$）：$B_{\\text{K,Si}} = 6.83\\times 10^7 \\times \\sqrt{0.20} \\times 1.12^{3/2} \\approx 36.2\\text{ MV/cm}$。即使在 $\\mathcal{E} = 2.5\\text{ MV/cm}$ 的强电场下，$T_{\\text{WKB,Si}} = \\exp(-36.2/2.5) \\approx 5.1\\times 10^{-7}$，透射率极低，导致硅 TFET 开态电流严重偏小。\n2. $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As}$（$E_g = 0.74\\text{ eV}$，$m_e^* = 0.041 m_0$，$m_{lh}^* = 0.052 m_0 \\Rightarrow m_r^* \\approx 0.023 m_0$）：$B_{\\text{K}} = 6.83\\times 10^7 \\times \\sqrt{0.023} \\times 0.74^{3/2} \\approx 6.6\\text{ MV/cm}$。同在 $\\mathcal{E} = 2.5\\text{ MV/cm}$ 时，$T_{\\text{WKB}} = \\exp(-6.6/2.5) \\approx 0.071$，比硅高出逾 $10^5$ 倍！\n3. 点摆幅计算：设该 $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As}$ TFET 静电屏蔽长度 $\\lambda_{\\text{tun}} = 3\\text{ nm}$（$d\\mathcal{E}/dV_{GS} \\approx 1/\\lambda_{\\text{tun}} = 3.33\\times 10^6\\text{ cm}^{-1}$）。刚开启时 $\\mathcal{E} = 0.6\\text{ MV/cm}$，$2/\\mathcal{E} + B_{\\text{K}}/\\mathcal{E}^2 = (3.33 + 18.33)\\times 10^{-6} = 21.67\\times 10^{-6}\\text{ cm/V}$，得 $SS = \\frac{2.303}{21.67\\times 10^{-6} \\times 3.33\\times 10^6} \\approx 32\\text{ mV/dec} < 60\\text{ mV/dec}$；但当 $V_{GS}$ 升高使 $\\mathcal{E} = 1.5\\text{ MV/cm}$ 时，$SS$ 迅速恶化至 $\\approx 162\\text{ mV/dec}$。",
+    "numbers": "研究文献典型指标：目标 $V_{DD} \\approx 0.2\\text{--}0.4\\text{ V}$，实验最小点摆幅可达 $20\\text{--}45\\text{ mV/dec}$（常仅维持 1–3 个数量级电流）；硅 TFET $I_{\\text{on}} \\sim 0.1\\text{--}10\\ \\mu\\text{A}/\\mu\\text{m}$，III-V 异质结 TFET 可达 $50\\text{--}300\\ \\mu\\text{A}/\\mu\\text{m}$（仍低于先进硅 MOSFET 的 $>1000\\ \\mu\\text{A}/\\mu\\text{m}$）。",
+    "history": "栅控带间隧穿晶体管早在 1978 年（Quinn 等）和 1992 年（Baba）即有探索；2004 年 IBM 的 Joerg Appenzeller 等人在碳纳米管 TFET 中首次实验观测到室温 $40\\text{ mV/dec}$ 的 sub-60 开关，点燃了全球陡峭摆幅器件研究热潮。随后 Adrian Ionescu、Heike Riel 与 Alan Seabaugh 等系统奠定了硅及 III-V 异质结 TFET 物理框架，但受限于低开态电流与界面陷阱问题，目前尚未进入主流逻辑量产。",
+    "applications": "仍处于研究阶段，最具潜力的落地方向并非高主频 CPU，而是工作在 $V_{DD} < 0.4\\text{ V}$ 的超低功耗物联网传感器节点、边缘唤醒电路与能量采集微系统。",
+    "misconceptions": [
+     "误区：“TFET 整个亚阈值区都保持一个恒定且低于 60 mV/dec 的陡峭斜率。” 纠正：TFET 的点摆幅随栅压和电场上升而单调变差，往往只在极低电流开启段低于 60 mV/dec；工程上真正重要的是跨越 4–5 个数量级电流的平均摆幅 $SS_{\\text{avg}}$。",
+     "误区：“TFET 只需把硅 MOSFET 的工艺稍微改一下就能同时获得超低摆幅和高开态电流。” 纠正：硅是宽禁带（$1.12\\text{ eV}$）间接带隙材料，声子辅助隧穿概率极低，纯硅 TFET 的 $I_{\\text{on}}$ 远逊于 MOSFET；获得实用 $I_{\\text{on}}$ 通常必须引入窄禁带 III-V 交错/破隙异质结与陡峭掺杂剖面。",
+     "误区：“TFET 靠隧穿导电，所以温度对它完全没有影响。” 纠正：理想带间隧穿电流确实对温度弱敏感（主要来自 $E_g(T)$ 随温度微变），但真实器件中的陷阱辅助隧穿（TAT）与 SRH 漏电具有强热激活特性，高温下仍会显著抬升 $I_{\\text{off}}$ 并恶化 $SS$。"
+    ],
+    "quiz": [
+     {
+      "q": "n 型 TFET 的源极、沟道与漏极掺杂类型通常为以下哪种组合？",
+      "options": [
+       "$n^+\\text{-}p\\text{-}n^+$",
+       "$p^+\\text{-}n\\text{-}p^+$",
+       "$p^+\\text{-}i\\text{-}n^+$",
+       "$n^+\\text{-}i\\text{-}n^+$"
+      ],
+      "answer": 2,
+      "explain": "TFET 本质上是栅控反偏 $p^+\\text{-}i\\text{-}n^+$ 二极管，源漏掺杂极性相反；n-TFET 由 $p^+$ 源区价带电子向沟道导带隧穿并流向 $n^+$ 漏区。"
+     },
+     {
+      "q": "TFET 在理论上能够打破室温 $60\\text{ mV/dec}$ 亚阈值摆幅下限的根本物理原因是什么？",
+      "options": [
+       "利用铁电层产生内部电压放大",
+       "利用源区禁带滤除了玻尔兹曼高能热尾，并通过栅压陡峭调制带间隧穿窗口与势垒厚度",
+       "提高了源区电子的迁移率",
+       "降低了工作温度至液氮温区"
+      ],
+      "answer": 1,
+      "explain": "传统 MOSFET 受限于热电子越垒的玻尔兹曼高能尾；TFET 的 $p^+$ 源区禁带充当能量滤波器，截断高于 $E_{v,\\text{src}}$ 的热尾电子，从而解除 $k_B T/q$ 的直接限制。"
+     },
+     {
+      "q": "在相同结电场下，为什么直接带隙窄禁带 III-V 异质结 TFET 的开态电流远高于纯硅同质结 TFET？",
+      "options": [
+       "因为硅没有价带电子可以隧穿",
+       "因为 III-V 材料的禁带宽度 $E_g$ 与折合有效质量 $m_r^*$ 更小且无需声子辅助，使 $T_{\\text{WKB}}$ 呈指数级增大",
+       "因为 III-V 材料的介电常数比硅小得多",
+       "因为纯硅中不会出现双极性导通"
+      ],
+      "answer": 1,
+      "explain": "由 $T_{\\text{WKB}} \\propto \\exp(-4\\sqrt{2m_r^*} E_g^{3/2} / (3q\\hbar\\mathcal{E}))$ 可知，更小的 $E_g$ 与 $m_r^*$（加之直接带隙免去声子辅助）可使隧穿概率提升数个数量级。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Tunnel FET (TFET, in research) replaces thermionic emission with gate-controlled band-to-band quantum tunneling, using the source bandgap to filter out the Boltzmann thermal tail and potentially achieve sub-60 mV/dec switching at room temperature.",
+    "analogy": "A conventional MOSFET acts like a dam that controls water flow by lowering its crest: even when the dam is tall, energetic splashes on the warm water surface (the high-energy Boltzmann tail) still hop over the top, preventing arbitrarily sharp shutoff (at least 60 mV per decade at 300 K). A TFET seals the top completely and instead aligns a quantum sliding window through the side of the dam: when misaligned, hot splashes cannot pass; once gate voltage aligns the openings, water tunnels straight through the narrowed wall. The analogy breaks down in drive strength—quantum tunneling is a probabilistic transmission process whose rate plunges exponentially if the barrier is slightly too wide or the bandgap too large, unlike an unobstructed mechanical sluice.",
+    "principle": [
+     "In a conventional MOSFET, carriers are injected over a source-to-channel energy barrier from the exponential high-energy tail $\\exp(-E/k_B T)$ of the Fermi-Dirac distribution. Even with ideal electrostatics ($m = 1$), this thermal tail fixes a fundamental room-temperature floor of $SS_{\\text{min}} = \\frac{k_B T}{q}\\ln(10) \\approx 59.5\\text{ mV/dec}$ (the \"Boltzmann tyranny\"), stalling $V_{DD}$ scaling below ~0.5 V because lower $V_{\\text{th}}$ drives exponential growth in $I_{\\text{off}}$.",
+     "A TFET uses an asymmetric gated $p^+\\text{-}i\\text{-}n^+$ diode architecture (for an n-TFET: $p^+$ source, lightly doped gated channel, $n^+$ drain—opposite doping at source and drain). In the OFF state ($V_{GS} = 0$), the channel conduction band $E_{c,\\text{ch}}$ sits above the source valence band $E_{v,\\text{src}}$, leaving no overlapping states for band-to-band tunneling (BTBT) and yielding ultra-low $I_{\\text{off}}$. Applying positive $V_{GS}$ pulls $E_{c,\\text{ch}}$ below $E_{v,\\text{src}}$, opening a tunneling energy window $\\Delta\\Phi = E_{v,\\text{src}} - E_{c,\\text{ch}} > 0$ so source valence electrons tunnel through the narrow forbidden gap into the channel conduction band. Because the source bandgap cuts off hot electrons above $E_{v,\\text{src}}$ (cold-source energy filtering), switching steepness is set by gate modulation of the tunnel-junction field $\\mathcal{E}$ and WKB probability $T_{\\text{WKB}}$ rather than $k_B T/q$.",
+     "Moving the bandgap ($E_g$), screening length ($\\lambda_{\\text{tun}}$), and $V_{GS}$ sliders in the interactive visualization exposes three signature TFET behaviors. First, shrinking $E_g$ and reduced effective mass $m_r^*$ boosts $T_{\\text{WKB}}$ exponentially—explaining why silicon homojunction TFETs suffer dismal $I_{\\text{on}}$ while narrow-gap direct III-V and staggered/broken-gap heterojunctions (such as $\\text{InGaAs/GaAsSb}$) are preferred. Second, unlike a MOSFET's constant subthreshold slope, a TFET's point swing $SS(V_{GS})$ degrades rapidly as $V_{GS}$ and $\\mathcal{E}$ increase, staying steepest only right at turn-on. Third, negative $V_{GS}$ can align the channel valence band with the $n^+$ drain conduction band (ambipolar leakage), and real interface traps cause trap-assisted tunneling (TAT) and band-tail states that degrade experimental $SS$, keeping TFETs in research."
+    ],
+    "equations": [
+     {
+      "name": "WKB Triangular-Barrier BTBT Probability",
+      "tex": "T_{\\text{WKB}} \\approx \\exp\\left(-\\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar \\mathcal{E}}\\right)",
+      "meaning": "Band-to-band tunneling transmission probability under direct-gap, parabolic two-band, and uniform-field approximations. Smaller $E_g$, smaller $m_r^*$, or larger junction field $\\mathcal{E}$ exponentially increases drive current.",
+      "vars": [
+       [
+        "T_{\\text{WKB}}",
+        "Band-to-band tunneling transmission probability",
+        "dimensionless"
+       ],
+       [
+        "m_r^*",
+        "Reduced effective mass $(m_e^{*-1} + m_h^{*-1})^{-1}$",
+        "kg"
+       ],
+       [
+        "E_g",
+        "Semiconductor bandgap",
+        "J\\text{ (or eV)}"
+       ],
+       [
+        "\\mathcal{E}",
+        "Effective source-channel tunnel junction field",
+        "V/cm"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "J\\cdot s"
+       ]
+      ]
+     },
+     {
+      "name": "Kane Local BTBT Generation Rate",
+      "tex": "G_{\\text{BTBT}} = A_{\\text{K}} \\mathcal{E}^{D} \\exp\\left(-\\frac{B_{\\text{K}}}{\\mathcal{E}}\\right), \\quad B_{\\text{K}} = \\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar}",
+      "meaning": "Local volumetric tunneling generation rate under uniform-field WKB approximation; $D = 2$ for direct-gap materials and $D = 2.5$ for phonon-assisted indirect-gap tunneling such as Si.",
+      "vars": [
+       [
+        "G_{\\text{BTBT}}",
+        "Volumetric BTBT generation rate",
+        "cm^{-3}\\cdot s^{-1}"
+       ],
+       [
+        "A_{\\text{K}},\\,B_{\\text{K}}",
+        "Material-dependent Kane tunneling parameters",
+        "depends on D / V\\cdot cm^{-1}"
+       ],
+       [
+        "D",
+        "Bandgap exponent ($2$ direct, $2.5$ indirect)",
+        "dimensionless"
+       ],
+       [
+        "\\mathcal{E}",
+        "Local electric field at the tunnel junction",
+        "V/cm"
+       ]
+      ]
+     },
+     {
+      "name": "Direct-Gap TFET Point Subthreshold Swing",
+      "tex": "SS_{\\text{TFET}} = \\frac{\\ln(10)}{\\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}}",
+      "meaning": "Ideal point swing derived from $I_D \\propto \\mathcal{E}^2 \\exp(-B_{\\text{K}}/\\mathcal{E})$ (neglecting TAT and band tails). Temperature $T$ does not appear explicitly, $SS$ worsens as $\\mathcal{E}$ grows, and ultra-short electrostatic screening length $\\lambda_{\\text{tun}}$ (large $d\\mathcal{E}/dV_{GS} \\approx 1/\\lambda_{\\text{tun}}$) is essential for sub-60 mV/dec operation.",
+      "vars": [
+       [
+        "SS_{\\text{TFET}}",
+        "TFET point subthreshold swing",
+        "V/dec"
+       ],
+       [
+        "\\mathcal{E}",
+        "Source-channel junction electric field",
+        "V/cm"
+       ],
+       [
+        "B_{\\text{K}}",
+        "Kane characteristic tunneling field",
+        "V/cm"
+       ],
+       [
+        "d\\mathcal{E}/dV_{GS}",
+        "Gate modulation efficiency of junction field ($\\approx 1/\\lambda_{\\text{tun}}$)",
+        "cm^{-1}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under a uniform junction field $\\mathcal{E}$, an electron tunneling across the forbidden gap sees a triangular barrier dropping linearly from $E_g$ to $0$ over tunneling distance $x_t = E_g / (q\\mathcal{E})$.",
+     "In the parabolic two-band approximation, the imaginary wavevector inside the gap is $\\kappa(x) = \\frac{\\sqrt{2 m_r^* (E_g - q\\mathcal{E} x)}}{\\hbar}$.",
+     "Evaluating the 1D WKB integral yields $T_{\\text{WKB}} \\approx \\exp\\left(-2 \\int_0^{x_t} \\kappa(x)\\,dx\\right) = \\exp\\left(-\\frac{4\\sqrt{2 m_r^*} E_g^{3/2}}{3 q \\hbar \\mathcal{E}}\\right) = \\exp\\left(-\\frac{B_{\\text{K}}}{\\mathcal{E}}\\right)$.",
+     "For a direct-gap TFET ($D=2$), modeling drain current as $I_D = C \\mathcal{E}^2 \\exp(-B_{\\text{K}}/\\mathcal{E})$ with weakly bias-dependent prefactor $C$ gives $\\ln I_D = \\ln C + 2\\ln\\mathcal{E} - B_{\\text{K}}/\\mathcal{E}$.",
+     "Differentiating with respect to $V_{GS}$ produces $\\frac{d\\ln I_D}{d V_{GS}} = \\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}$.",
+     "Using $SS = \\ln(10)(d\\ln I_D / dV_{GS})^{-1}$ gives $SS_{\\text{TFET}} = \\frac{\\ln(10)}{\\left(\\frac{2}{\\mathcal{E}} + \\frac{B_{\\text{K}}}{\\mathcal{E}^2}\\right)\\frac{d\\mathcal{E}}{d V_{GS}}}$, explicitly showing temperature decoupling and swing degradation at higher $\\mathcal{E}$."
+    ],
+    "example": "Compare band-to-band tunneling at 300 K in Si vs. direct-gap $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As}$ (using $\\frac{4\\sqrt{2 m_0 q}}{3\\hbar} \\approx 6.83\\times 10^7\\text{ V/cm}$):\n1. Silicon ($E_g = 1.12\\text{ eV}$, $m_r^* \\approx 0.20 m_0$): $B_{\\text{K,Si}} = 6.83\\times 10^7 \\times \\sqrt{0.20} \\times 1.12^{3/2} \\approx 36.2\\text{ MV/cm}$. Even at a high field $\\mathcal{E} = 2.5\\text{ MV/cm}$, $T_{\\text{WKB,Si}} = \\exp(-36.2/2.5) \\approx 5.1\\times 10^{-7}$, explaining the very weak $I_{\\text{on}}$ of all-Si TFETs.\n2. $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As}$ ($E_g = 0.74\\text{ eV}$, $m_e^* = 0.041 m_0$, $m_{lh}^* = 0.052 m_0 \\Rightarrow m_r^* \\approx 0.023 m_0$): $B_{\\text{K}} = 6.83\\times 10^7 \\times \\sqrt{0.023} \\times 0.74^{3/2} \\approx 6.6\\text{ MV/cm}$. At $\\mathcal{E} = 2.5\\text{ MV/cm}$, $T_{\\text{WKB}} = \\exp(-6.6/2.5) \\approx 0.071$—over $10^5\\times$ higher than Si!\n3. Point swing: Assume $\\lambda_{\\text{tun}} = 3\\text{ nm}$ ($d\\mathcal{E}/dV_{GS} \\approx 3.33\\times 10^6\\text{ cm}^{-1}$). Near turn-on at $\\mathcal{E} = 0.6\\text{ MV/cm}$, $2/\\mathcal{E} + B_{\\text{K}}/\\mathcal{E}^2 = (3.33 + 18.33)\\times 10^{-6} = 21.67\\times 10^{-6}\\text{ cm/V}$, giving $SS = \\frac{2.303}{21.67\\times 10^{-6} \\times 3.33\\times 10^6} \\approx 32\\text{ mV/dec} < 60\\text{ mV/dec}$. Raising $V_{GS}$ to $\\mathcal{E} = 1.5\\text{ MV/cm}$ degrades $SS$ sharply to $\\approx 162\\text{ mV/dec}$.",
+    "numbers": "Research benchmarks: target $V_{DD} \\approx 0.2\\text{--}0.4\\text{ V}$, minimum experimental point $SS \\approx 20\\text{--}45\\text{ mV/dec}$ (typically over 1–3 decades); Si TFET $I_{\\text{on}} \\sim 0.1\\text{--}10\\ \\mu\\text{A}/\\mu\\text{m}$, III-V heterojunction TFETs $\\sim 50\\text{--}300\\ \\mu\\text{A}/\\mu\\text{m}$ (still below $>1000\\ \\mu\\text{A}/\\mu\\text{m}$ in advanced Si MOSFETs).",
+    "history": "Early gated tunnel-transistor ideas appeared in Quinn et al. (1978) and Baba (1992), and surged after Joerg Appenzeller et al. (IBM, 2004) demonstrated 40 mV/dec room-temperature switching in a carbon-nanotube TFET. Subsequent work by Ionescu, Riel, Seabaugh, and others established Si and III-V heterojunction TFET design rules, though low $I_{\\text{on}}$ and interface traps still prevent mainstream logic adoption.",
+    "applications": "Under active research primarily for ultra-low-power ($V_{DD} < 0.4\\text{ V}$) IoT sensor nodes, always-on wake-up circuits, and energy-harvesting microsystems rather than high-clock-rate CPUs.",
+    "misconceptions": [
+     "Misconception: \"A TFET maintains a constant sub-60 mV/dec slope across its entire subthreshold range.\" Correction: Point $SS$ degrades monotonically with rising $V_{GS}$ and $\\mathcal{E}$, often beating 60 mV/dec only at very low currents; practical circuits require low average swing $SS_{\\text{avg}}$ across 4–5 decades.",
+     "Misconception: \"Minor tweaks to a silicon MOSFET process can yield a high-current, sub-60 mV/dec TFET.\" Correction: Silicon's wide indirect bandgap ($1.12\\text{ eV}$) makes phonon-assisted BTBT far too weak for competitive $I_{\\text{on}}$; practical drive currents generally require narrow-gap direct III-V staggered or broken-gap heterojunctions.",
+     "Misconception: \"Because tunneling is quantum mechanical, TFETs are completely insensitive to temperature.\" Correction: While ideal BTBT varies weakly with temperature (via $E_g(T)$), real devices suffer thermally activated trap-assisted tunneling (TAT) and SRH leakage that degrade $I_{\\text{off}}$ and $SS$ as temperature rises."
+    ],
+    "quiz": [
+     {
+      "q": "What is the standard source–channel–drain doping configuration of an n-type TFET?",
+      "options": [
+       "$n^+\\text{-}p\\text{-}n^+$",
+       "$p^+\\text{-}n\\text{-}p^+$",
+       "$p^+\\text{-}i\\text{-}n^+$",
+       "$n^+\\text{-}i\\text{-}n^+$"
+      ],
+      "answer": 2,
+      "explain": "A TFET is a gated reverse-biased $p^+\\text{-}i\\text{-}n^+$ diode with opposite source and drain doping; in an n-TFET, electrons tunnel from the $p^+$ source valence band into the channel conduction band and exit at the $n^+$ drain."
+     },
+     {
+      "q": "What fundamental physical mechanism enables a TFET to beat the 60 mV/dec room-temperature subthreshold limit?",
+      "options": [
+       "Internal voltage amplification via a ferroelectric gate oxide",
+       "Energy filtering of the high-energy Boltzmann tail by the source bandgap combined with sharp gate modulation of tunneling overlap and barrier width",
+       "Higher carrier mobility in the source region",
+       "Cryogenic cooling of the channel below 77 K"
+      ],
+      "answer": 1,
+      "explain": "The $p^+$ source bandgap cuts off hot electrons above $E_{v,\\text{src}}$, decoupling switching from the $k_B T/q$ thermal tail."
+     },
+     {
+      "q": "Why do narrow-bandgap direct III-V heterojunction TFETs deliver much higher $I_{\\text{on}}$ than silicon homojunction TFETs at the same junction field?",
+      "options": [
+       "Because silicon has no valence electrons available for tunneling",
+       "Because smaller $E_g$ and $m_r^*$ (plus direct-gap tunneling without phonons) increase $T_{\\text{WKB}}$ exponentially",
+       "Because III-V semiconductors have much smaller dielectric permittivity than silicon",
+       "Because silicon never exhibits ambipolar conduction"
+      ],
+      "answer": 1,
+      "explain": "In $T_{\\text{WKB}} \\propto \\exp(-4\\sqrt{2m_r^*} E_g^{3/2} / (3q\\hbar\\mathcal{E}))$, reducing $E_g$ and $m_r^*$ and eliminating phonon assistance boosts tunneling probability by many orders of magnitude."
+     }
+    ]
+   }
+  },
+  "ncfet": {
+   "zh": {
+    "summary": "负电容场效应晶体管（NCFET，研究中）在传统 MOSFET 栅堆叠中串联一层铁电薄膜，试图利用被稳定化的铁电“负电容”产生内部电压放大（体因子 $m < 1$），从而在不改变热载流子输运的前提下突破室温 60 mV/dec 极限。",
+    "analogy": "想象把一颗钢球放在两座山谷之间高耸的山顶（铁电体的双势阱能垒顶）——只要轻轻一推，钢球就会滚进山谷（普通铁电体发生迟滞翻转）。现在给钢球绑上一根足够硬的弹簧（串联 MOSFET 的正电容）把球拉在山顶正中央：当弹簧劲度系数恰到好处地略大于山顶的“向外推力”时，整个系统竟在山顶变成了一个稳定的新洼地！此时你从外部稍微拉动一点点，山顶本身的向外推力就会帮你把位移放大，这就是“负电容电压放大”。但这个类比在真实器件里极易失效：MOSFET 的“弹簧硬度”（电容 $C_{\\text{mos}}$）在关态和开态之间剧烈变化，很难在全偏压范围内保持完美匹配；且真实铁电薄膜由众多晶粒与电畴组成，在 GHz 高频下的极化翻转阻尼往往让“无迟滞准静态负电容”难以兑现。",
+    "principle": [
+     "与 TFET 从热电压项 $\\frac{k_B T}{q}\\ln(10)$ 入手不同，NCFET 保留了传统 MOSFET 高开态电流的热电子输运沟道，转而向亚阈值摆幅公式 $SS = m \\cdot \\frac{k_B T}{q}\\ln(10)$ 中的**体因子** $m = \\frac{\\partial V_{GS}}{\\partial \\psi_s}$ 开刀。在常规 MOSFET 中，栅氧化层电容 $C_{\\text{ox}}$ 与半导体电容 $C_s$ 均为正值，分压结果必然满足 $m = 1 + C_s/C_{\\text{ox}} > 1$。2008 年 Salahuddin 与 Datta 提出：若在栅极中串联一层工作于负微分电容区（$C_{\\text{fe}} = dQ/dV_{\text{fe}} < 0$）的铁电材料，便可使沟道表面电势变化量 $d\\psi_s$ **大于**外加栅压变化量 $dV_{GS}$（内部电压放大），从而实现 $m < 1$ 与 $SS < 60\\text{ mV/dec}$。",
+     "在单畴朗道-金兹堡-德文希尔（LGD）准静态近似下，居里温度以下的铁电体自由能 $U_{\\text{fe}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4 + \\gamma Q^6) - Q V_{\\text{fe}}$ 具有双势阱形状（$\\alpha < 0, \\beta > 0$）。在 $Q = 0$ 附近曲率为负，对应的微分电容 $C_{\\text{fe}} \\approx \\frac{1}{2\\alpha t_{\\text{fe}}} < 0$ 本身是不稳定的；但将它与下方正电容 $C_{\\text{mos}}$ 串联后，总自由能二次项变为 $(\\alpha t_{\\text{fe}} + \\frac{1}{2C_{\\text{mos}}}) Q^2$。只要满足**稳定性条件** $|C_{\\text{fe}}| > C_{\\text{mos}}$，总能量在 $Q = 0$ 处就变为极小值，体系在理论上可无迟滞地稳定运行于负电容区，使总栅电容反而大于原有的 $C_{\\text{mos}}$。",
+     "在交互界面中调节铁电层厚度 $t_{\\text{fe}}$ 滑块，可以直接体验 NCFET 最苛刻的**电容匹配窗口**：无迟滞运行要求 $|C_{\\text{fe}}| > C_{\\text{mos}}$，而要获得低于 $60\\text{ mV/dec}$ 的摆幅（$m_{\\text{NC}} < 1$）又要求 $|C_{\\text{fe}}| < C_{\\text{ox}}$，即必须夹在 $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$ 之间。增大 $t_{\\text{fe}}$ 会减小 $|C_{\\text{fe}}|$、增强电压放大并压低 $SS$，但一旦 $t_{\\text{fe}}$ 过厚使 $|C_{\\text{fe}}| < C_{\\text{mos}}$，器件立即失稳出现铁电磁滞回线（变成类似铁电存储器 FeFET 的锁存开关）！更棘手的是，$C_{\\text{mos}}$ 在亚阈值区很小而在强反型区剧增，极难在全偏压范围内同时兼顾深亚阈值放大与无迟滞；加之真实多晶掺杂 $\\text{HfO}_2$（HZO）薄膜中的多畴翻转与朗道-哈拉特尼科夫黏滞阻尼 $\\rho$，准静态无迟滞高频 NCFET 至今仍是学术界争论激烈的前沿课题。"
+    ],
+    "equations": [
+     {
+      "name": "单畴朗道自由能与 S 形电压特性",
+      "tex": "V_{\\text{fe}} = t_{\\text{fe}}\\left(2\\alpha Q + 4\\beta Q^3 + 6\\gamma Q^5\\right)",
+      "meaning": "单畴均匀极化、准静态平衡（$\\partial U_{\\text{fe}}/\\partial Q = 0$，$P \\approx Q$）下的铁电体电压-电荷关系；$\\alpha < 0$ 使 $Q = 0$ 附近斜率 $dV_{\\text{fe}}/dQ < 0$，产生负微分电容 $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$。",
+      "vars": [
+       [
+        "V_{\\text{fe}}",
+        "铁电层两端电压降",
+        "V"
+       ],
+       [
+        "t_{\\text{fe}}",
+        "铁电薄膜厚度",
+        "m"
+       ],
+       [
+        "Q",
+        "单位面积极化电荷（近似等于栅电荷）",
+        "C/m^2"
+       ],
+       [
+        "\\alpha,\\,\\beta,\\,\\gamma",
+        "铁电体朗道展开系数（$T < T_C$ 时 $\\alpha < 0$）",
+        "m/F\\text{ 等}"
+       ]
+      ]
+     },
+     {
+      "name": "无迟滞稳定与电容匹配窗口",
+      "tex": "C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}, \\quad C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}",
+      "meaning": "总自由能二次曲率为正（$|C_{\\text{fe}}| > C_{\\text{mos}}$）保证无迟滞稳定，而 $|C_{\\text{fe}}| < C_{\\text{ox}}$ 保证 $m_{\\text{NC}} < 1$（即 $SS < 60\\text{ mV/dec}$）；二者共同限定了允许的铁电厚度 $t_{\\text{fe}}$ 窗口。",
+      "vars": [
+       [
+        "C_{\\text{mos}}",
+        "底层基线 MOSFET 单位面积总电容",
+        "F/cm^2"
+       ],
+       [
+        "|C_{\\text{fe}}|",
+        "铁电层负电容绝对值（$\\approx (2|\\alpha| t_{\\text{fe}})^{-1}$）",
+        "F/cm^2"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "界面氧化层单位面积电容",
+        "F/cm^2"
+       ],
+       [
+        "C_s",
+        "半导体耗尽/反型层单位面积电容",
+        "F/cm^2"
+       ]
+      ]
+     },
+     {
+      "name": "NCFET 体因子与亚阈值摆幅",
+      "tex": "m_{\\text{NC}} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right), \\quad SS_{\\text{NC}} = m_{\\text{NC}}\\frac{k_B T}{q}\\ln(10)",
+      "meaning": "忽略界面态且满足 $|C_{\\text{fe}}| > C_{\\text{mos}}$ 时的准静态体因子与亚阈值摆幅；当 $|C_{\\text{fe}}| < C_{\\text{ox}}$ 时括号内为负，得到 $m_{\\text{NC}} < 1$ 与低于 $60\\text{ mV/dec}$ 的摆幅。",
+      "vars": [
+       [
+        "m_{\\text{NC}}",
+        "NCFET 等效体因子",
+        "无量纲"
+       ],
+       [
+        "SS_{\\text{NC}}",
+        "NCFET 亚阈值摆幅",
+        "mV/dec"
+       ],
+       [
+        "k_B T / q",
+        "热电压（300 K 下约 $25.85\\text{ mV}$）",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑铁电层（电容 $C_{\\text{fe}} < 0$）与底层基线 MOSFET（由界面氧化层 $C_{\\text{ox}}$ 与半导体电容 $C_s$ 串联构成，总电容 $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$）串联的系统，总自由能 $U_{\\text{tot}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4) + \\frac{Q^2}{2 C_{\\text{mos}}} - Q V_{GS}$。",
+     "对 $Q$ 求二阶导数判断 $Q = 0$ 处稳定性：$\\left.\\frac{d^2 U_{\\text{tot}}}{d Q^2}\\right|_{Q=0} = 2\\alpha t_{\\text{fe}} + \\frac{1}{C_{\\text{mos}}} = -\\frac{1}{|C_{\\text{fe}}|} + \\frac{1}{C_{\\text{mos}}} > 0$，即得无迟滞稳定条件 $|C_{\\text{fe}}| > C_{\\text{mos}}$。",
+     "记界面氧化层与半导体两端总压降为内部栅压 $V_{\\text{int}} = V_{\\text{ox}} + \\psi_s$，由串联电荷守恒 $dQ = C_{\\text{fe}} dV_{\\text{fe}} = C_{\\text{mos}} dV_{\\text{int}}$ 及 $dV_{GS} = dV_{\\text{fe}} + dV_{\\text{int}}$，得内部电压增益 $A_{V,\\text{int}} = \\frac{d V_{\\text{int}}}{d V_{GS}} = \\frac{C_{\\text{fe}}}{C_{\\text{fe}} + C_{\\text{mos}}} = \\frac{|C_{\\text{fe}}|}{|C_{\\text{fe}}| - C_{\\text{mos}}} > 1$。",
+     "底层 MOSFET 自身的体因子为 $m_0 = \\frac{d V_{\\text{int}}}{d\\psi_s} = 1 + \\frac{C_s}{C_{\\text{ox}}}$，故 NCFET 总有效体因子为 $m_{\\text{NC}} = \\frac{d V_{GS}}{d\\psi_s} = \\frac{m_0}{A_{V,\\text{int}}} = \\left(1 + \\frac{C_s}{C_{\\text{ox}}}\\right)\\left(1 - \\frac{C_{\\text{mos}}}{|C_{\\text{fe}}|}\\right)$。",
+     "将 $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$ 代入化简，交叉项恰好约去，得到极其简洁的表达式：$m_{\\text{NC}} = 1 + \\frac{C_s}{C_{\\text{ox}}} - \\frac{C_s}{|C_{\\text{fe}}|} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right)$。",
+     "令 $m_{\\text{NC}} < 1$ 立得 $|C_{\\text{fe}}| < C_{\\text{ox}}$；与稳定条件联立，即得无迟滞 sub-60 mV/dec 的核心匹配窗口 $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$。"
+    ],
+    "example": "设 300 K 下一颗基线硅 MOSFET 具有界面氧化层电容 $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$（$\\text{EOT} \\approx 0.86\\text{ nm}$），亚阈值耗尽电容 $C_s = 1.2\\ \\mu\\text{F/cm}^2$。\n1. 基线性能：$m_0 = 1 + 1.2/4.0 = 1.30$，$SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$，$C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{4.0 + 1.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$。\n2. 串联一层铁电 HZO 薄膜，取朗道系数 $\\alpha = -1.0\\times 10^9\\text{ m/F}$、厚度 $t_{\\text{fe}} = 25\\text{ nm}$，则 $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$。\n3. 检验匹配窗口：$C_{\\text{mos}} (0.923) < |C_{\\text{fe}}| (2.0) < C_{\\text{ox}} (4.0)\\ \\mu\\text{F/cm}^2$，在亚阈值区满足无迟滞且实现电压放大（$A_{V,\\text{int}} = \\frac{2.0}{2.0 - 0.923} \\approx 1.86$）。\n4. NCFET 摆幅：$m_{\\text{NC}} = 1 + 1.2\\left(\\frac{1}{4.0} - \\frac{1}{2.0}\\right) = 0.70$，故 $SS_{\\text{NC}} = 0.70 \\times 59.5 \\approx 41.7\\text{ mV/dec} < 60\\text{ mV/dec}$。\n5. 失稳预警：一旦器件进入强反型区使 $C_{\\text{mos}}$ 升至 $3.5\\ \\mu\\text{F/cm}^2 > |C_{\\text{fe}}| = 2.0\\ \\mu\\text{F/cm}^2$，稳定条件被打破，转移曲线将出现迟滞回线——直观体现了全偏压电容匹配的工程难题。",
+    "numbers": "典型研究参数：铁电层多采用 CMOS 兼容的 $\\text{Hf}_{0.5}\\text{Zr}_{0.5}\\text{O}_2$（HZO），$t_{\\text{fe}} \\approx 3\\text{--}20\\text{ nm}$，剩余极化 $P_r \\approx 10\\text{--}25\\ \\mu\\text{C/cm}^2$，矫顽场 $E_c \\approx 1\\text{--}2\\text{ MV/cm}$；文献报道的亚阈值摆幅可低至 $20\\text{--}55\\text{ mV/dec}$，但其中不少存在迟滞或受限于慢速测试频率。",
+    "history": "2008 年普渡大学的 Sayeef Salahuddin 与 Supriyo Datta 在《Nano Letters》首次提出利用稳定化铁电负电容实现 sub-60 mV/dec 晶体管；2011 年 Böscke 等人发现 CMOS 兼容的掺杂 $\\text{HfO}_2$ 铁电性，2015 年 Khan 等人在铁电/介质双层中直接观测到瞬态负电容效应，推动了 HZO 基 NCFET 集成研究，但准静态无迟滞与 GHz 速度仍是未解关键难题。",
+    "applications": "仍处于学术与产业预研阶段，若能解决多畴迟滞与高频黏滞损耗，有望作为“即插即用”的栅堆叠升级方案，直接赋能 FinFET/GAA 降低低功耗逻辑芯片的工作电压（与此同时，同类 HZO 铁电栅堆叠已在非易失铁电存储器 FeFET 方向率先走向实用）。",
+    "misconceptions": [
+     "误区：“负电容意味着器件能够凭空制造能量，违背能量守恒定律。” 纠正：负电容仅是铁电体在能量势垒顶附近的局部负斜率微分特性，体系仍需与正电容串联使总电容为正、总自由能处于极小值，严格遵守热力学与能量守恒。",
+     "误区：“只要实验测出低于 60 mV/dec 的曲线，就证明实现了可用于高速逻辑电路的准静态 NCFET。” 纠正：铁电畴在超过矫顽场时发生的瞬态雪崩翻转（伴随明显迟滞回线）也能在慢速扫描下测出极陡的假象 $SS$，但这类动态迟滞开关能耗高且速度慢，不适合普通组合逻辑。",
+     "误区：“铁电层越厚，负电容放大越强，所以应该把铁电层做得很厚。” 纠正：$|C_{\\text{fe}}| \\propto 1/t_{\\text{fe}}$，铁电层过厚会导致 $|C_{\\text{fe}}| < C_{\\text{mos}}$，直接破坏稳定条件并引发严重迟滞，同时恶化短沟道静电控制。"
+    ],
+    "quiz": [
+     {
+      "q": "在 NCFET 中，为了同时满足“无迟滞稳定”和“室温下 $SS < 60\\text{ mV/dec}$”，铁电负电容绝对值 $|C_{\\text{fe}}|$ 必须满足什么条件？",
+      "options": [
+       "$|C_{\\text{fe}}| < C_{\\text{mos}}$",
+       "$C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$",
+       "$|C_{\\text{fe}}| > C_{\\text{ox}}$",
+       "$|C_{\\text{fe}}| = 0$"
+      ],
+      "answer": 1,
+      "explain": "稳定无迟滞要求总能量二阶导为正即 $|C_{\\text{fe}}| > C_{\\text{mos}}$，而实现 $m_{\\text{NC}} = 1 + C_s(C_{\\text{ox}}^{-1} - |C_{\\text{fe}}|^{-1}) < 1$ 要求 $|C_{\\text{fe}}| < C_{\\text{ox}}$。"
+     },
+     {
+      "q": "NCFET 与 TFET 同样致力于突破 300 K 下 $60\\text{ mV/dec}$ 的亚阈值摆幅限制，二者在物理机制上的根本区别是？",
+      "options": [
+       "NCFET 通过负电容压低体因子 $m < 1$，而 TFET 通过带间隧穿能量滤波绕开热电压 $k_B T/q$ 的直接限制",
+       "NCFET 改变源漏掺杂为 $p^+\\text{-}i\\text{-}n^+$，而 TFET 在栅极串联铁电层",
+       "NCFET 只能在低温工作，而 TFET 只能在高温工作",
+       "两者物理机制完全相同，只是所用半导体材料不同"
+      ],
+      "answer": 0,
+      "explain": "亚阈值摆幅 $SS = m \\cdot \\frac{\\partial \\psi_s}{\\partial \\log_{10} I_D}$：NCFET 保持热载流子输运但把体因子 $m$ 降至小于 $1$；TFET 则替换输运机制以绕开 $k_B T/q$ 热极限。"
+     },
+     {
+      "q": "若某 NCFET 恰在亚阈值区满足 $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$，当栅压继续升高使沟道进入强反型区导致 $C_{\\text{mos}}$ 大幅上升并超过 $|C_{\\text{fe}}|$ 时，最可能发生什么现象？",
+      "options": [
+       "亚阈值摆幅进一步降至 0 mV/dec",
+       "器件失去准静态稳定并出现转移特性迟滞（hysteresis）",
+       "铁电层立即永久击穿变为金属",
+       "内部电压增益消失且 $m_{\\text{NC}}$ 趋近于 1"
+      ],
+      "answer": 1,
+      "explain": "当 $C_{\\text{mos}} > |C_{\\text{fe}}|$ 时，总自由能二阶导变负，系统无法稳定在负电容区，极化发生跃变从而产生迟滞回线。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Negative-Capacitance FET (NCFET, in research) inserts a thin ferroelectric layer into a conventional MOSFET gate stack to create stabilized negative capacitance and internal voltage amplification ($m < 1$), aiming to beat the 60 mV/dec limit without abandoning thermionic transport.",
+    "analogy": "Imagine balancing a steel ball right on the crest of a hill between two valleys (a ferroelectric's double-well energy barrier)—normally the slightest nudge sends it tumbling into a valley (hysteretic switching). Now attach a stiff spring (the positive capacitance of the underlying MOSFET) pulling the ball toward the center: if the spring is just stiff enough to overpower the hill's outward push, the crest becomes a stable valley for the combined system, and a small external tug gets amplified by the hill's outward slope! The analogy breaks down in real transistors because a MOSFET's \"spring stiffness\" ($C_{\\text{mos}}$) changes dramatically between off-state and strong inversion, and real polycrystalline ferroelectric films contain multiple domains with switching viscosity that make hysteresis-free GHz quasi-static operation notoriously difficult.",
+    "principle": [
+     "Unlike a TFET—which attacks the thermal factor $\\frac{k_B T}{q}\\ln(10)$—an NCFET keeps a conventional high-current thermionic MOSFET channel and attacks the body factor $m = \\frac{\\partial V_{GS}}{\\partial \\psi_s}$ in $SS = m \\cdot \\frac{k_B T}{q}\\ln(10)$. In ordinary MOSFETs, positive gate-oxide ($C_{\\text{ox}}$) and semiconductor ($C_s$) capacitances form a capacitive voltage divider forcing $m = 1 + C_s/C_{\\text{ox}} > 1$. Salahuddin and Datta (2008) proposed inserting a ferroelectric operating in its negative differential capacitance regime ($C_{\\text{fe}} = dQ/dV_{\\text{fe}} < 0$) so that surface potential changes faster than applied gate bias ($d\\psi_s > dV_{GS}$), pushing $m < 1$ and $SS < 60\\text{ mV/dec}$.",
+     "Under the quasi-static single-domain Landau–Ginzburg–Devonshire (LGD) approximation below the Curie temperature ($\\alpha < 0$, $\\beta > 0$), a ferroelectric's free energy $U_{\\text{fe}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4 + \\gamma Q^6) - Q V_{\\text{fe}}$ forms a double well whose barrier peak at $Q = 0$ exhibits negative curvature and $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$. Although unstable in isolation, placing it in series with a positive capacitance $C_{\\text{mos}}$ shifts the quadratic energy term to $(\\alpha t_{\\text{fe}} + \\frac{1}{2C_{\\text{mos}}})Q^2$. Whenever the stability criterion $|C_{\\text{fe}}| > C_{\\text{mos}}$ holds, $Q = 0$ becomes a stable global minimum, making the total series capacitance larger than $C_{\\text{mos}}$ without hysteresis.",
+     "Adjusting the ferroelectric thickness ($t_{\\text{fe}}$) slider in the interactive animation reveals the narrow capacitance-matching window: hysteresis-free stability requires $|C_{\\text{fe}}| > C_{\\text{mos}}$, while achieving $SS < 60\\text{ mV/dec}$ ($m_{\\text{NC}} < 1$) requires $|C_{\\text{fe}}| < C_{\\text{ox}}$, sandwiching $|C_{\\text{fe}}|$ inside $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$. Thickening $t_{\\text{fe}}$ lowers $|C_{\\text{fe}}|$, boosting voltage amplification and steepening $SS$—until $|C_{\\text{fe}}|$ drops below $C_{\\text{mos}}$ and hysteresis snaps open (like a ferroelectric memory FeFET). Because $C_{\\text{mos}}$ rises sharply from subthreshold to strong inversion—and real doped $\\text{HfO}_2$ (HZO) films exhibit multi-domain switching and Landau–Khalatnikov viscosity $\\rho$—whether true hysteresis-free GHz quasi-static NCFETs can be realized remains a lively research debate."
+    ],
+    "equations": [
+     {
+      "name": "Single-Domain Landau S-Curve",
+      "tex": "V_{\\text{fe}} = t_{\\text{fe}}\\left(2\\alpha Q + 4\\beta Q^3 + 6\\gamma Q^5\\right)",
+      "meaning": "Equilibrium voltage-charge relation ($\\partial U_{\\text{fe}}/\\partial Q = 0$, $P \\approx Q$) in the single-domain quasi-static approximation; $\\alpha < 0$ produces negative slope $dV_{\\text{fe}}/dQ < 0$ near $Q = 0$, giving $C_{\\text{fe}} \\approx (2\\alpha t_{\\text{fe}})^{-1} < 0$.",
+      "vars": [
+       [
+        "V_{\\text{fe}}",
+        "Voltage drop across the ferroelectric layer",
+        "V"
+       ],
+       [
+        "t_{\\text{fe}}",
+        "Ferroelectric film thickness",
+        "m"
+       ],
+       [
+        "Q",
+        "Polarization charge density (approx. gate charge)",
+        "C/m^2"
+       ],
+       [
+        "\\alpha,\\,\\beta,\\,\\gamma",
+        "Landau free-energy coefficients ($\\alpha < 0$ for $T < T_C$)",
+        "m/F\\text{ etc.}"
+       ]
+      ]
+     },
+     {
+      "name": "Hysteresis-Free Capacitance-Matching Window",
+      "tex": "C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}, \\quad C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}",
+      "meaning": "Stability without hysteresis requires $|C_{\\text{fe}}| > C_{\\text{mos}}$, while sub-60 mV/dec amplification ($m_{\\text{NC}} < 1$) requires $|C_{\\text{fe}}| < C_{\\text{ox}}$; together they tightly bound allowable $t_{\\text{fe}}$.",
+      "vars": [
+       [
+        "C_{\\text{mos}}",
+        "Baseline MOSFET capacitance per unit area",
+        "F/cm^2"
+       ],
+       [
+        "|C_{\\text{fe}}|",
+        "Magnitude of ferroelectric negative capacitance ($\\approx (2|\\alpha| t_{\\text{fe}})^{-1}$)",
+        "F/cm^2"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "Interfacial gate-oxide capacitance per unit area",
+        "F/cm^2"
+       ],
+       [
+        "C_s",
+        "Semiconductor depletion/inversion capacitance per unit area",
+        "F/cm^2"
+       ]
+      ]
+     },
+     {
+      "name": "NCFET Body Factor and Subthreshold Swing",
+      "tex": "m_{\\text{NC}} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right), \\quad SS_{\\text{NC}} = m_{\\text{NC}}\\frac{k_B T}{q}\\ln(10)",
+      "meaning": "Quasi-static body factor and subthreshold swing (neglecting interface traps, for $|C_{\\text{fe}}| > C_{\\text{mos}}$); when $|C_{\\text{fe}}| < C_{\\text{ox}}$, the parenthetical term turns negative, yielding $m_{\\text{NC}} < 1$ and $SS < 60\\text{ mV/dec}$.",
+      "vars": [
+       [
+        "m_{\\text{NC}}",
+        "Effective NCFET body factor",
+        "dimensionless"
+       ],
+       [
+        "SS_{\\text{NC}}",
+        "NCFET subthreshold swing",
+        "mV/dec"
+       ],
+       [
+        "k_B T / q",
+        "Thermal voltage ($\\approx 25.85\\text{ mV}$ at 300 K)",
+        "V"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Place a ferroelectric ($C_{\\text{fe}} < 0$) in series with a baseline MOSFET of capacitance $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$. The total free energy per unit area is $U_{\\text{tot}}(Q) = t_{\\text{fe}}(\\alpha Q^2 + \\beta Q^4) + \\frac{Q^2}{2C_{\\text{mos}}} - Q V_{GS}$.",
+     "Requiring positive curvature at $Q = 0$ for hysteresis-free stability gives $\\left.\\frac{d^2 U_{\\text{tot}}}{d Q^2}\\right|_{Q=0} = 2\\alpha t_{\\text{fe}} + \\frac{1}{C_{\\text{mos}}} = -\\frac{1}{|C_{\\text{fe}}|} + \\frac{1}{C_{\\text{mos}}} > 0$, i.e., $|C_{\\text{fe}}| > C_{\\text{mos}}$.",
+     "Define the internal gate voltage across the baseline MOSFET as $V_{\\text{int}} = V_{\\text{ox}} + \\psi_s$. From series charge continuity $dQ = C_{\\text{fe}} dV_{\\text{fe}} = C_{\\text{mos}} dV_{\\text{int}}$ and $dV_{GS} = dV_{\\text{fe}} + dV_{\\text{int}}$, the internal voltage gain is $A_{V,\\text{int}} = \\frac{dV_{\\text{int}}}{dV_{GS}} = \\frac{C_{\\text{fe}}}{C_{\\text{fe}} + C_{\\text{mos}}} = \\frac{|C_{\\text{fe}}|}{|C_{\\text{fe}}| - C_{\\text{mos}}} > 1$.",
+     "Since the baseline MOSFET has body factor $m_0 = \\frac{dV_{\\text{int}}}{d\\psi_s} = 1 + \\frac{C_s}{C_{\\text{ox}}}$, the NCFET body factor becomes $m_{\\text{NC}} = \\frac{dV_{GS}}{d\\psi_s} = \\frac{m_0}{A_{V,\\text{int}}} = \\left(1 + \\frac{C_s}{C_{\\text{ox}}}\\right)\\left(1 - \\frac{C_{\\text{mos}}}{|C_{\\text{fe}}|}\\right)$.",
+     "Substituting $C_{\\text{mos}} = \\frac{C_{\\text{ox}} C_s}{C_{\\text{ox}} + C_s}$ cancels the factor $(C_{\\text{ox}} + C_s)$ cleanly to yield $m_{\\text{NC}} = 1 + \\frac{C_s}{C_{\\text{ox}}} - \\frac{C_s}{|C_{\\text{fe}}|} = 1 + C_s\\left(\\frac{1}{C_{\\text{ox}}} - \\frac{1}{|C_{\\text{fe}}|}\\right)$.",
+     "Setting $m_{\\text{NC}} < 1$ requires $|C_{\\text{fe}}| < C_{\\text{ox}}$; combining with stability defines the key operating window $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$."
+    ],
+    "example": "Take a baseline 300 K silicon MOSFET with interfacial oxide capacitance $C_{\\text{ox}} = 4.0\\ \\mu\\text{F/cm}^2$ ($\\text{EOT} \\approx 0.86\\text{ nm}$) and subthreshold depletion capacitance $C_s = 1.2\\ \\mu\\text{F/cm}^2$.\n1. Baseline MOSFET: $m_0 = 1 + 1.2/4.0 = 1.30$, $SS_0 = 1.30 \\times 59.5 \\approx 77.4\\text{ mV/dec}$, and $C_{\\text{mos}} = \\frac{4.0 \\times 1.2}{5.2} \\approx 0.923\\ \\mu\\text{F/cm}^2$.\n2. Add a ferroelectric HZO layer with $\\alpha = -1.0\\times 10^9\\text{ m/F}$ and $t_{\\text{fe}} = 25\\text{ nm}$: $|C_{\\text{fe}}| = \\frac{1}{2|\\alpha| t_{\\text{fe}}} = \\frac{1}{2 \\times 1.0\\times 10^9 \\times 25\\times 10^{-9}} = 0.020\\text{ F/m}^2 = 2.0\\ \\mu\\text{F/cm}^2$.\n3. Matching check: $C_{\\text{mos}} (0.923) < |C_{\\text{fe}}| (2.0) < C_{\\text{ox}} (4.0)\\ \\mu\\text{F/cm}^2$—stable without hysteresis in subthreshold, with internal voltage gain $A_{V,\\text{int}} = \\frac{2.0}{2.0 - 0.923} \\approx 1.86$.\n4. NCFET swing: $m_{\\text{NC}} = 1 + 1.2\\left(\\frac{1}{4.0} - \\frac{1}{2.0}\\right) = 0.70$, giving $SS_{\\text{NC}} = 0.70 \\times 59.5 \\approx 41.7\\text{ mV/dec} < 60\\text{ mV/dec}$.\n5. Instability warning: Once the channel enters strong inversion and $C_{\\text{mos}}$ jumps to $3.5\\ \\mu\\text{F/cm}^2 > |C_{\\text{fe}}| = 2.0\\ \\mu\\text{F/cm}^2$, stability fails and hysteresis appears—highlighting the core full-bias matching dilemma.",
+    "numbers": "Typical research values: CMOS-compatible $\\text{Hf}_{0.5}\\text{Zr}_{0.5}\\text{O}_2$ (HZO) films with $t_{\\text{fe}} \\approx 3\\text{--}20\\text{ nm}$, $P_r \\approx 10\\text{--}25\\ \\mu\\text{C/cm}^2$, $E_c \\approx 1\\text{--}2\\text{ MV/cm}$; reported experimental $SS$ reaches $20\\text{--}55\\text{ mV/dec}$, though many demonstrations exhibit hysteresis or slow-sweep transient effects.",
+    "history": "Sayeef Salahuddin and Supriyo Datta (Purdue University) proposed the NCFET in *Nano Letters* in 2008. The discovery of CMOS-compatible ferroelectricity in doped $\\text{HfO}_2$ (Böscke et al., 2011) and direct observation of transient negative capacitance in ferroelectric–dielectric bilayers (Khan et al., 2015) fueled intense research on HZO NCFETs, though hysteresis-free GHz operation remains an open challenge.",
+    "applications": "Currently in academic and industrial pre-production research as a potential drop-in gate-stack booster to lower $V_{DD}$ in FinFET/GAA logic—while closely related HZO gate stacks have already moved toward commercialization as nonvolatile ferroelectric memory (FeFETs).",
+    "misconceptions": [
+     "Misconception: \"Negative capacitance creates free energy and violates energy conservation.\" Correction: Negative capacitance is only the local negative curvature near a ferroelectric energy barrier peak; when stabilized by a series positive capacitor, total capacitance remains positive and total free energy stays at a thermodynamic minimum.",
+     "Misconception: \"Measuring a sub-60 mV/dec slope in the lab proves quasi-static NCFET operation suitable for GHz logic.\" Correction: Transient hysteretic domain switching during slow DC sweeps can easily produce steep apparent slopes, yet incurs switching energy losses and latency unsuitable for standard combinational logic.",
+     "Misconception: \"Making the ferroelectric layer thicker always improves NCFET performance.\" Correction: Because $|C_{\\text{fe}}| \\propto 1/t_{\\text{fe}}$, an overly thick film pushes $|C_{\\text{fe}}|$ below $C_{\\text{mos}}$, breaking stability into severe hysteresis while also degrading short-channel electrostatics."
+    ],
+    "quiz": [
+     {
+      "q": "For an NCFET to achieve both hysteresis-free stability and $SS < 60\\text{ mV/dec}$ at 300 K, what condition must $|C_{\\text{fe}}|$ satisfy?",
+      "options": [
+       "$|C_{\\text{fe}}| < C_{\\text{mos}}$",
+       "$C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$",
+       "$|C_{\\text{fe}}| > C_{\\text{ox}}$",
+       "$|C_{\\text{fe}}| = 0$"
+      ],
+      "answer": 1,
+      "explain": "Positive total free-energy curvature requires $|C_{\\text{fe}}| > C_{\\text{mos}}$, while achieving $m_{\\text{NC}} = 1 + C_s(C_{\\text{ox}}^{-1} - |C_{\\text{fe}}|^{-1}) < 1$ requires $|C_{\\text{fe}}| < C_{\\text{ox}}$."
+     },
+     {
+      "q": "How do NCFET and TFET fundamentally differ in how they try to beat the 60 mV/dec room-temperature subthreshold limit?",
+      "options": [
+       "NCFET reduces the body factor $m$ below $1$ via negative capacitance, whereas TFET filters out the Boltzmann tail via band-to-band tunneling",
+       "NCFET uses a $p^+\\text{-}i\\text{-}n^+$ diode while TFET adds a ferroelectric gate layer",
+       "NCFET only works at cryogenic temperatures while TFET only works at high temperatures",
+       "Both use the exact same physical mechanism with different semiconductors"
+      ],
+      "answer": 0,
+      "explain": "In $SS = m \\cdot (\\partial \\psi_s / \\partial \\log_{10} I_D)$, NCFET keeps thermionic transport and lowers $m < 1$, whereas TFET replaces thermionic injection to bypass the $k_B T/q$ thermal factor."
+     },
+     {
+      "q": "If an NCFET satisfies $C_{\\text{mos}} < |C_{\\text{fe}}| < C_{\\text{ox}}$ in subthreshold, what happens if strong inversion raises $C_{\\text{mos}}$ above $|C_{\\text{fe}}|$ at higher gate voltage?",
+      "options": [
+       "Subthreshold swing drops to $0\\text{ mV/dec}$",
+       "Quasi-static stability breaks down and the transfer curve develops hysteresis",
+       "The ferroelectric permanently breaks down into a metal",
+       "Internal voltage gain disappears and $m_{\\text{NC}}$ approaches $1$"
+      ],
+      "answer": 1,
+      "explain": "Once $C_{\\text{mos}} > |C_{\\text{fe}}|$, the curvature of the total free energy turns negative, causing abrupt polarization switching and hysteretic $I_D\\text{–}V_{GS}$ loops."
+     }
+    ]
+   }
+  }
+ }
+}

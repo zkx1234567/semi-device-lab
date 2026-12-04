@@ -1,0 +1,754 @@
+{
+ "topic": {
+  "laser_diode": {
+   "zh": {
+    "summary": "半导体激光器（Laser Diode, LD）是在直接带隙双异质结或量子阱中通过强正向注入实现粒子数反转，并借助光学谐振腔形成受激辐射正反馈而输出高相干单色激光的电光器件。",
+    "analogy": "可以把半导体激光器想象成装在两面平行半透镜之间的“光放大回声廊”：注入电流像给走廊里的“扩音器”充能，当一束特定波长的光子在两面镜子间来回反射时，每经过一次就被受激辐射复制放大，直到放大刚好抵消损耗便形成强大而整齐的相干光束透射出来。但这个类比在物理细节上会失效：激光器里的发光体不是彼此独立的宏观喇叭，而是遵循费米-狄拉克统计的导带电子与价带空穴；而且一旦超过阈值，有源区载流子浓度和增益会被受激辐射“钳位”，不像普通喇叭那样越充能增益越大。",
+    "principle": [
+     "半导体激光器工作的首要前提是直接带隙半导体（如 GaAs、InGaAsP、InGaN）中的粒子数反转。在重掺杂 p-n 结施加接近禁带宽度的正向偏压时，大量电子与空穴被同时注入有源区，导带和价带各自在皮秒量级内弛豫到准热平衡态，可用各自的准费米能级 $E_{Fn}$ 和 $E_{Fp}$ 描述（准平衡近似）。根据 Bernard-Duraffourg 条件，只有当准费米能级之差大于光子能量且大于禁带宽度，即 $E_{Fn} - E_{Fp} > h\\nu > E_g$ 时，受激辐射跃迁速率才会超过带间光吸收速率，介质表现出正的净光学增益 $g > 0$。",
+     "仅有净增益还不足以产生激光，还需要光学反馈腔来选择波长并放大相干模式。边发射激光器通常利用晶体自然解理面构成法布里-珀罗（Fabry-Pérot, FP）谐振腔；例如 GaAs（折射率 $n \\approx 3.5$）与空气界面无需镀膜即可提供约 $31\\%$ 的菲涅耳反射率。为在 $300\\ \\text{K}$ 下实现连续波（CW）激射，现代器件普遍采用双异质结（DH）或多量子阱（MQW）结构：两侧宽禁带、低折射率限制层同时起到两重作用——利用能带势垒将载流子限制在薄有源层（$d \\sim 50\\text{–}200\\ \\text{nm}$，量子阱更薄至 $5\\text{–}10\\ \\text{nm}$）内以大幅降低阈值电流密度，并构成介质平板波导将光场集中在有源区附近（由光限制因子 $\\Gamma$ 表征）。",
+     "当正向电流低于阈值电流 $I_{\\text{th}}$ 时，腔内受激辐射尚不足以抵消内部吸收散射损耗 $\\alpha_i$ 与镜面透射损耗 $\\alpha_m$，器件表现类似发光二极管（LED），输出功率微弱且光谱宽阔。在交互动画中向右拖动注入电流 $I$ 滑块越过 $I_{\\text{th}}$ 时，可以看到光功率-电流（$L\\text{-}I$）曲线出现尖锐拐点并转为陡峭线性上升，同时发射光谱骤然收窄为满足驻波条件 $2 n_{\\text{eff}} L = m\\lambda$ 的离散纵模，而有源区载流子浓度 $n$ 几乎不再随电流增加——这就是受激辐射主导下的“增益钳位”效应。",
+     "温度与腔体几何参数会显著改变激射特性。在动画中升高温度 $T$ 时，热分布展宽、俄歇复合及价带间吸收增强会使阈值电流按经验关系 $I_{\\text{th}}(T) = I_0 \\exp(T/T_0)$ 指数右移（$T_0$ 为特征温度），同时禁带收缩和折射率升高令激射波长红移。若增大腔长 $L$，镜面损耗 $\\alpha_m$ 减小、阈值增益降低且纵模间距 $\\Delta\\lambda$ 变密；若提高端面反射率 $R$，阈值电流下降，但光子从腔内逸出的比例减少，外微分量子效率 $\\eta_d$ 也会相应降低。"
+    ],
+    "equations": [
+     {
+      "name": "Bernard-Duraffourg 粒子数反转条件",
+      "tex": "E_{Fn} - E_{Fp} > h\\nu > E_g",
+      "meaning": "给出直接带隙半导体获得净光学增益（受激辐射速率大于带间吸收速率）的能带判据；成立条件为准热平衡分布、抛物线型能带，且忽略重掺杂引起的禁带变窄与带尾态。",
+      "vars": [
+       [
+        "E_{Fn}",
+        "导带电子准费米能级",
+        "\\text{eV}"
+       ],
+       [
+        "E_{Fp}",
+        "价带空穴准费米能级",
+        "\\text{eV}"
+       ],
+       [
+        "h\\nu",
+        "辐射光子能量",
+        "\\text{eV}"
+       ],
+       [
+        "E_g",
+        "有源区半导体禁带宽度",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "法布里-珀罗腔阈值增益条件",
+      "tex": "\\Gamma g_{\\text{th}} = \\alpha_i + \\alpha_m = \\alpha_i + \\frac{1}{2L}\\ln\\!\\left(\\frac{1}{R_1 R_2}\\right)",
+      "meaning": "激光器起振时，有源区模式增益必须恰好平衡腔内固有损耗与两端面输出引起的镜面损耗；适用于稳态均匀 FP 谐振腔、平面波纵向传播，且忽略自发辐射耦合因子（$\\beta \\ll 1$）。",
+      "vars": [
+       [
+        "\\Gamma",
+        "光限制因子（光场能量落入有源区的比例）",
+        "1"
+       ],
+       [
+        "g_{\\text{th}}",
+        "阈值材料光学增益系数",
+        "\\text{cm}^{-1}"
+       ],
+       [
+        "\\alpha_i",
+        "腔内固有损耗系数（自由载流子吸收与散射）",
+        "\\text{cm}^{-1}"
+       ],
+       [
+        "\\alpha_m",
+        "端面镜面损耗系数",
+        "\\text{cm}^{-1}"
+       ],
+       [
+        "L",
+        "谐振腔长度",
+        "\\text{cm}"
+       ],
+       [
+        "R_1, R_2",
+        "前后两端面的光强反射率",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "阈值以上输出光功率与外微分量子效率",
+      "tex": "P = \\eta_d \\frac{h\\nu}{q}(I - I_{\\text{th}}), \\quad \\eta_d = \\eta_i \\frac{\\alpha_m}{\\alpha_i + \\alpha_m}",
+      "meaning": "描述 $I > I_{\\text{th}}$ 时总输出光功率与注入电流的线性关系（$L\\text{-}I$ 曲线斜率）；基于载流子与增益钳位近似，忽略高电流下的自热功率翻转及空间烧孔效应。",
+      "vars": [
+       [
+        "P",
+        "两端面总输出光功率",
+        "\\text{W}"
+       ],
+       [
+        "\\eta_d",
+        "外微分量子效率",
+        "1"
+       ],
+       [
+        "\\eta_i",
+        "阈值以上内注入/量子效率",
+        "1"
+       ],
+       [
+        "q",
+        "基本电荷量（$1.602\\times 10^{-19}\\ \\text{C}$）",
+        "\\text{C}"
+       ],
+       [
+        "I",
+        "正向注入电流",
+        "\\text{A}"
+       ],
+       [
+        "I_{\\text{th}}",
+        "阈值电流",
+        "\\text{A}"
+       ]
+      ]
+     },
+     {
+      "name": "纵模波长间距",
+      "tex": "\\Delta\\lambda = \\frac{\\lambda^2}{2 n_g L}",
+      "meaning": "相邻法布里-珀罗纵模之间的波长间隔，考虑了介质色散；在 $\\Delta\\lambda \\ll \\lambda$ 的单横模波导条件下成立，其中群折射率 $n_g = n_{\\text{eff}} - \\lambda\\,\\mathrm{d}n_{\\text{eff}}/\\mathrm{d}\\lambda$。",
+      "vars": [
+       [
+        "\\Delta\\lambda",
+        "相邻纵模波长间距",
+        "\\text{nm}"
+       ],
+       [
+        "\\lambda",
+        "真空中心激射波长",
+        "\\text{nm}"
+       ],
+       [
+        "n_g",
+        "波导群折射率",
+        "1"
+       ],
+       [
+        "L",
+        "谐振腔长度",
+        "\\text{nm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "考虑光强为 $I_{\\text{opt}}(z)$ 的导模在长度为 $L$ 的法布里-珀罗谐振腔内沿纵向传播。有源区提供的模式增益为 $\\Gamma g$，腔内固有吸收与散射损耗为 $\\alpha_i$，则光波在腔内往返一次（路程 $2L$）并经两端面反射（反射率 $R_1, R_2$）后，光强增益因子为 $R_1 R_2 \\exp[2(\\Gamma g - \\alpha_i)L]$。",
+     "达到稳态激射阈值时，往返一周后的光强必须恰好复原，即总往返增益等于 $1$：$R_1 R_2 \\exp[2(\\Gamma g_{\\text{th}} - \\alpha_i)L] = 1$。",
+     "两边取自然对数得 $2(\\Gamma g_{\\text{th}} - \\alpha_i)L = \\ln\\!\\left(\\frac{1}{R_1 R_2}\\right)$，整理即得到阈值增益条件 $\\Gamma g_{\\text{th}} = \\alpha_i + \\alpha_m$，其中定义镜面损耗系数 $\\alpha_m = \\frac{1}{2L}\\ln\\!\\left(\\frac{1}{R_1 R_2}\\right)$。",
+     "当注入电流超过阈值（$I > I_{\\text{th}}$）后，强受激辐射迅速消耗多余载流子，将载流子浓度与模式增益钳位在阈值水平 $\\Gamma g = \\alpha_i + \\alpha_m$。超出阈值的电流 $I - I_{\\text{th}}$ 以内效率 $\\eta_i$ 几乎全部转化为腔内受激辐射光子，产生速率为 $\\eta_i (I - I_{\\text{th}})/q$。",
+     "腔内光子只有两个去向：被内部损耗吸收（速率正比于 $\\alpha_i$）或透过端面输出成为有用激光（速率正比于 $\\alpha_m$）。因此成功逸出腔外的光子占比为 $\\frac{\\alpha_m}{\\alpha_i + \\alpha_m}$，由此得出外微分量子效率 $\\eta_d = \\eta_i \\frac{\\alpha_m}{\\alpha_i + \\alpha_m}$。",
+     "将每秒输出的光子数 $\\eta_d (I - I_{\\text{th}})/q$ 乘以单个光子能量 $h\\nu$，便得到阈值以上的线性输出功率公式 $P = \\eta_d \\frac{h\\nu}{q}(I - I_{\\text{th}})$，其斜率效率为 $\\mathrm{d}P/\\mathrm{d}I = \\eta_d (h\\nu/q)$。"
+    ],
+    "example": "某 $300\\ \\text{K}$ 下的 GaAs/AlGaAs 双异质结边发射激光器中心波长 $\\lambda = 850\\ \\text{nm}$，腔长 $L = 300\\ \\mu\\text{m} = 0.03\\ \\text{cm}$，两端面为未镀膜自然解理面（$n \\approx 3.5$，反射率 $R_1 = R_2 = 0.31$），腔内损耗 $\\alpha_i = 10\\ \\text{cm}^{-1}$，光限制因子 $\\Gamma = 0.30$，内效率 $\\eta_i = 0.85$，群折射率 $n_g = 4.2$，阈值电流 $I_{\\text{th}} = 25\\ \\text{mA}$。求阈值材料增益 $g_{\\text{th}}$、在驱动电流 $I = 75\\ \\text{mA}$ 时的总输出光功率 $P$ 及纵模间距 $\\Delta\\lambda$。步骤如下：（1）镜面损耗 $\\alpha_m = \\frac{1}{2 \\times 0.03}\\ln\\!\\left(\\frac{1}{0.31^2}\\right) = \\frac{2.342}{0.06} \\approx 39.0\\ \\text{cm}^{-1}$；（2）阈值模式增益 $\\Gamma g_{\\text{th}} = 10 + 39.0 = 49.0\\ \\text{cm}^{-1}$，故所需材料增益 $g_{\\text{th}} = 49.0 / 0.30 \\approx 163\\ \\text{cm}^{-1}$；（3）外微分量子效率 $\\eta_d = 0.85 \\times \\frac{39.0}{10 + 39.0} \\approx 0.677$（$67.7\\%$）；（4）光子等效电压 $h\\nu/q = 1.240 / 0.850 \\approx 1.459\\ \\text{V}$，斜率效率 $\\mathrm{d}P/\\mathrm{d}I = 0.677 \\times 1.459 \\approx 0.987\\ \\text{W/A}$，在 $I = 75\\ \\text{mA}$ 时总输出功率 $P = 0.987 \\times (0.075 - 0.025) \\approx 49.4\\ \\text{mW}$（单端面约 $24.7\\ \\text{mW}$）；（5）纵模间距 $\\Delta\\lambda = \\frac{(850\\ \\text{nm})^2}{2 \\times 4.2 \\times 3.0\\times 10^5\\ \\text{nm}} \\approx 0.29\\ \\text{nm}$。",
+    "numbers": "典型通信与近红外量子阱激光器：阈值电流 $I_{\\text{th}} \\sim 1\\text{–}30\\ \\text{mA}$（VCSEL 可低至 $< 0.5\\ \\text{mA}$），阈值电流密度 $J_{\\text{th}} \\sim 100\\text{–}1000\\ \\text{A/cm}^2$，边发射腔长 $L \\sim 200\\text{–}1000\\ \\mu\\text{m}$，斜率效率 $0.3\\text{–}1.2\\ \\text{W/A}$，电光转换效率（WPE）可达 $30\\%\\text{–}70\\%$，特征温度 $T_0 \\sim 120\\text{–}180\\ \\text{K}$（GaAs 基）或 $50\\text{–}80\\ \\text{K}$（InP 基 $1.3/1.55\\ \\mu\\text{m}$）。",
+    "history": "1962 年底，通用电气的 Robert Hall、IBM 的 Marshall Nathan、MIT 林肯实验室的 Robert Rediker 以及实现可见光 GaAsP 激光器的 Nick Holonyak Jr. 四个美国研究组几乎同时在 $77\\ \\text{K}$ 脉冲条件下实现了首批同质结半导体激光器。直到 1970 年，基于 Herbert Kroemer 与 Zhores Alferov 独立提出的双异质结思想（二人因此获 2000 年诺贝尔物理学奖），Alferov 团队与贝尔实验室的 Izuo Hayashi、Morton Panish 相继实现了室温连续波（CW）激射，彻底开启了现代光纤通信与光电子产业。",
+    "applications": "半导体激光器是光纤通信（$1310/1550\\ \\text{nm}$ DFB 激光器）、数据中心光互连（$850\\ \\text{nm}$ VCSEL）、激光雷达（LiDAR）、3D 人脸识别、蓝光光盘（$405\\ \\text{nm}$ GaN）以及工业高功率光纤激光泵浦源的核心光源。",
+    "misconceptions": [
+     "误区：“半导体激光器只是亮度更高的 LED。”——纠正：LED 依靠自发辐射工作，光谱宽（$20\\text{–}50\\ \\text{nm}$）、无相干性且向各方向发光；激光器则必须同时满足粒子数反转与光学谐振腔反馈，通过受激辐射产生高度相干、方向性强且线宽极窄（$< 1\\ \\text{nm}$ 乃至 kHz 量级）的激光，并存在明显的阈值电流。",
+     "误区：“超过阈值后继续增大电流，有源区的载流子浓度和材料增益会不断升高。”——纠正：超过 $I_{\\text{th}}$ 后，受激辐射速率急剧加快，把多余注入载流子几乎瞬间转化为腔内光子，从而将有源区载流子浓度与增益钳位在阈值附近；电流增量主要转化为线性增长的输出光功率而非更高的增益。",
+     "误区：“只要把硅 p-n 结的两端抛光成反射镜，就能做成和 GaAs 一样的硅激光器。”——纠正：硅在 $300\\ \\text{K}$ 下是间接带隙半导体（$E_g = 1.12\\ \\text{eV}$），带间辐射复合需要声子参与，速率比俄歇复合和自由载流子吸收慢数个数量级，无法在体硅 p-n 结中实现净光增益；硅光子学通常采用异质键合 III-V 族有源区来提供激光光源。"
+    ],
+    "quiz": [
+     {
+      "q": "当半导体激光器的正向注入电流从阈值 $I_{\\text{th}}$ 提高到 $3I_{\\text{th}}$（忽略自热效应）时，有源区内的载流子浓度与模式增益将如何变化？",
+      "options": [
+       "载流子浓度和模式增益基本钳位在阈值水平，新增电流主要转化为受激辐射输出光功率",
+       "载流子浓度和模式增益随电流近似线性增大至阈值的 3 倍",
+       "模式增益保持不变，但载流子浓度因俄歇复合急剧下降至零",
+       "输出光功率饱和不变，新增电流全部转化为自发辐射荧光"
+      ],
+      "answer": 0,
+      "explain": "激光器起振后，腔内光子密度迅速升高，受激辐射把超过阈值的注入载流子即时消耗并转化为相干光子，从而将有源区载流子浓度和模式增益钳位在 $\\Gamma g = \\alpha_i + \\alpha_m$，输出光功率随 $(I - I_{\\text{th}})$ 线性增长。"
+     },
+     {
+      "q": "相比早期的同质结激光器，双异质结（DH）结构能大幅降低阈值电流密度并实现室温连续波激射，其最核心的物理原因是什么？",
+      "options": [
+       "将硅改为间接带隙材料以抑制热噪声",
+       "同时实现了对注入载流子的能带势垒限制和对光场的折射率波导限制",
+       "完全消除了端面镜面损耗 $\\alpha_m$，使 $R_1 = R_2 = 1$",
+       "让受激辐射无需满足 Bernard-Duraffourg 粒子数反转条件"
+      ],
+      "answer": 1,
+      "explain": "双异质结用宽禁带、低折射率材料包夹窄禁带、高折射率有源层，既把电子和空穴限制在极薄有源区以较低电流达成高载流子浓度，又把光场紧束在有源区（提高 $\\Gamma$ 并减少高吸收区损耗），使室温 $J_{\\text{th}}$ 下降近两个数量级。"
+     },
+     {
+      "q": "若将一只法布里-珀罗激光器的谐振腔长 $L$ 增大为原来的 $2$ 倍，同时保持端面反射率 $R_1, R_2$、腔内损耗 $\\alpha_i$ 与群折射率 $n_g$ 不变，则镜面损耗 $\\alpha_m$ 和纵模波长间距 $\\Delta\\lambda$ 分别如何变化？",
+      "options": [
+       "$\\alpha_m$ 变为原来的 $2$ 倍，$\\Delta\\lambda$ 变为原来的 $2$ 倍",
+       "$\\alpha_m$ 减半，$\\Delta\\lambda$ 变为原来的 $2$ 倍",
+       "$\\alpha_m$ 减半，$\\Delta\\lambda$ 也减半",
+       "$\\alpha_m$ 不变，$\\Delta\\lambda$ 减半"
+      ],
+      "answer": 2,
+      "explain": "由 $\\alpha_m = \\frac{1}{2L}\\ln(1/(R_1 R_2))$ 和 $\\Delta\\lambda = \\frac{\\lambda^2}{2 n_g L}$ 可知，两者均与腔长 $L$ 成反比，因此腔长加倍时 $\\alpha_m$ 和 $\\Delta\\lambda$ 均减半。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A semiconductor laser diode (LD) generates coherent, monochromatic light by achieving population inversion in a forward-biased direct-bandgap double heterojunction or quantum well inside an optical resonant cavity.",
+    "analogy": "Picture a laser diode as a hall of mirrors lined with energized optical amplifiers: electric current pumps energy into the amplifiers, and photons bouncing between the two parallel mirrors trigger exact copies of themselves until amplification balances mirror transmission and a tight, coherent beam emerges. The analogy breaks down at the quantum-statistical level: the gain medium is a degenerate sea of conduction-band electrons and valence-band holes governed by Fermi-Dirac statistics, and once lasing starts, stimulated emission clamps the carrier density and gain rather than letting gain climb endlessly with drive current.",
+    "principle": [
+     "Lasing in a semiconductor begins with population inversion in a direct-bandgap material such as GaAs, InGaAsP, or InGaN. Under strong forward bias approaching the bandgap voltage, high densities of electrons and holes are injected into the active layer, where intraband scattering thermalizes each carrier species on a picosecond timescale into quasi-equilibrium described by separate quasi-Fermi levels $E_{Fn}$ and $E_{Fp}$ (the quasi-equilibrium approximation). According to the Bernard-Duraffourg condition, net optical gain ($g > 0$, stimulated emission exceeding interband absorption) occurs only for photon energies satisfying $E_{Fn} - E_{Fp} > h\\nu > E_g$.",
+     "Optical gain alone produces amplified spontaneous emission, not a laser; positive optical feedback from a cavity is also required. Edge-emitting diodes commonly form a Fabry-Pérot (FP) resonator simply by cleaving opposite crystal facets—for GaAs ($n \\approx 3.5$), the semiconductor-air Fresnel reflectivity is already $R \\approx 31\\%$. Achieving continuous-wave (CW) operation at $300\\ \\text{K}$ requires a double heterojunction (DH) or multi-quantum-well (MQW) structure: wider-bandgap, lower-refractive-index cladding layers simultaneously confine injected carriers inside a thin active layer ($d \\sim 50\\text{–}200\\ \\text{nm}$, or $5\\text{–}10\\ \\text{nm}$ for quantum wells) and act as a dielectric waveguide concentrating the optical mode onto the gain region (quantified by the optical confinement factor $\\Gamma$).",
+     "Below the threshold current $I_{\\text{th}}$, modal gain cannot overcome internal loss $\\alpha_i$ (free-carrier absorption and waveguide scattering) plus mirror loss $\\alpha_m$, so the device behaves like a dim, broadband LED dominated by spontaneous emission. When you sweep the injection-current slider $I$ past $I_{\\text{th}}$ in the interactive animation, watch the light-current ($L\\text{-}I$) curve snap sharply upward into a steep linear slope, the broad spectrum collapse into narrow longitudinal modes satisfying $2 n_{\\text{eff}} L = m\\lambda$, and the active-region carrier density flatten out—a signature of gain clamping by stimulated emission.",
+     "Thermal and cavity knobs visibly reshape the operating point. Raising temperature $T$ broadens the Fermi distributions and accelerates non-radiative Auger recombination and intervalence-band absorption, shifting $I_{\\text{th}}$ upward exponentially as $I_{\\text{th}}(T) = I_0 \\exp(T/T_0)$ (with characteristic temperature $T_0$) while red-shifting the lasing wavelength as $E_g(T)$ narrows and $n(T)$ rises. Increasing cavity length $L$ lowers mirror loss $\\alpha_m$ and packs longitudinal modes closer together (smaller $\\Delta\\lambda$), whereas coating facets for higher reflectivity $R$ lowers $I_{\\text{th}}$ at the expense of reduced external differential quantum efficiency $\\eta_d$."
+    ],
+    "equations": [
+     {
+      "name": "Bernard-Duraffourg Inversion Condition",
+      "tex": "E_{Fn} - E_{Fp} > h\\nu > E_g",
+      "meaning": "Specifies the photon energy window over which stimulated emission exceeds interband absorption in a direct-bandgap semiconductor; assumes quasi-thermal equilibrium and parabolic bands, neglecting bandgap narrowing and band-tail states.",
+      "vars": [
+       [
+        "E_{Fn}",
+        "Conduction-band electron quasi-Fermi level",
+        "\\text{eV}"
+       ],
+       [
+        "E_{Fp}",
+        "Valence-band hole quasi-Fermi level",
+        "\\text{eV}"
+       ],
+       [
+        "h\\nu",
+        "Emitted photon energy",
+        "\\text{eV}"
+       ],
+       [
+        "E_g",
+        "Active-region bandgap energy",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Fabry-Pérot Threshold Gain Condition",
+      "tex": "\\Gamma g_{\\text{th}} = \\alpha_i + \\alpha_m = \\alpha_i + \\frac{1}{2L}\\ln\\!\\left(\\frac{1}{R_1 R_2}\\right)",
+      "meaning": "Balances round-trip modal gain against internal optical losses and facet transmission losses at threshold; valid for a uniform steady-state FP cavity under plane-wave propagation with negligible spontaneous-emission coupling ($\\beta \\ll 1$).",
+      "vars": [
+       [
+        "\\Gamma",
+        "Optical confinement factor",
+        "1"
+       ],
+       [
+        "g_{\\text{th}}",
+        "Threshold material gain coefficient",
+        "\\text{cm}^{-1}"
+       ],
+       [
+        "\\alpha_i",
+        "Internal waveguide loss coefficient",
+        "\\text{cm}^{-1}"
+       ],
+       [
+        "\\alpha_m",
+        "Mirror (facet) loss coefficient",
+        "\\text{cm}^{-1}"
+       ],
+       [
+        "L",
+        "Cavity length",
+        "\\text{cm}"
+       ],
+       [
+        "R_1, R_2",
+        "Power reflectivities of the two cavity facets",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Above-Threshold Optical Power and Slope Efficiency",
+      "tex": "P = \\eta_d \\frac{h\\nu}{q}(I - I_{\\text{th}}), \\quad \\eta_d = \\eta_i \\frac{\\alpha_m}{\\alpha_i + \\alpha_m}",
+      "meaning": "Gives total emitted optical power above threshold ($I > I_{\\text{th}}$) and external differential quantum efficiency; assumes clamped carrier density and gain, neglecting thermal rollover and spatial hole burning.",
+      "vars": [
+       [
+        "P",
+        "Total optical output power (both facets)",
+        "\\text{W}"
+       ],
+       [
+        "\\eta_d",
+        "External differential quantum efficiency",
+        "1"
+       ],
+       [
+        "\\eta_i",
+        "Internal injection/quantum efficiency above threshold",
+        "1"
+       ],
+       [
+        "q",
+        "Elementary charge ($1.602\\times 10^{-19}\\ \\text{C}$)",
+        "\\text{C}"
+       ],
+       [
+        "I",
+        "Forward drive current",
+        "\\text{A}"
+       ],
+       [
+        "I_{\\text{th}}",
+        "Threshold current",
+        "\\text{A}"
+       ]
+      ]
+     },
+     {
+      "name": "Longitudinal Mode Spacing",
+      "tex": "\\Delta\\lambda = \\frac{\\lambda^2}{2 n_g L}",
+      "meaning": "Wavelength separation between adjacent Fabry-Pérot longitudinal modes including chromatic dispersion via the group index $n_g = n_{\\text{eff}} - \\lambda\\,\\mathrm{d}n_{\\text{eff}}/\\mathrm{d}\\lambda$; valid for $\\Delta\\lambda \\ll \\lambda$ in a single-transverse-mode waveguide.",
+      "vars": [
+       [
+        "\\Delta\\lambda",
+        "Longitudinal mode wavelength spacing",
+        "\\text{nm}"
+       ],
+       [
+        "\\lambda",
+        "Free-space lasing wavelength",
+        "\\text{nm}"
+       ],
+       [
+        "n_g",
+        "Waveguide group refractive index",
+        "1"
+       ],
+       [
+        "L",
+        "Cavity length",
+        "\\text{nm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Track a guided optical wave of intensity $I_{\\text{opt}}(z)$ making one complete round trip (distance $2L$) inside a Fabry-Pérot cavity with modal gain $\\Gamma g$, internal loss $\\alpha_i$, and facet reflectivities $R_1, R_2$. The intensity is multiplied by $R_1 R_2 \\exp[2(\\Gamma g - \\alpha_i)L]$.",
+     "At lasing threshold, the wave reproduces its exact intensity after one round trip, requiring a unity round-trip gain factor: $R_1 R_2 \\exp[2(\\Gamma g_{\\text{th}} - \\alpha_i)L] = 1$.",
+     "Taking the natural logarithm gives $2(\\Gamma g_{\\text{th}} - \\alpha_i)L = \\ln\\!\\left(\\frac{1}{R_1 R_2}\\right)$, which rearranges to $\\Gamma g_{\\text{th}} = \\alpha_i + \\alpha_m$ with the mirror loss defined as $\\alpha_m = \\frac{1}{2L}\\ln\\!\\left(\\frac{1}{R_1 R_2}\\right)$.",
+     "Above threshold ($I > I_{\\text{th}}$), intense stimulated emission clamps the carrier density and modal gain at $\\Gamma g = \\alpha_i + \\alpha_m$. Excess injected electrons (fraction $\\eta_i$) convert into stimulated photons inside the cavity at a rate $\\eta_i (I - I_{\\text{th}})/q$.",
+     "Photons leave the cavity either by internal absorption/scattering (rate $\\propto \\alpha_i$) or by escaping through the facets as useful laser light (rate $\\propto \\alpha_m$). The extraction fraction is $\\frac{\\alpha_m}{\\alpha_i + \\alpha_m}$, yielding the external differential quantum efficiency $\\eta_d = \\eta_i \\frac{\\alpha_m}{\\alpha_i + \\alpha_m}$.",
+     "Multiplying the emitted photon rate $\\eta_d (I - I_{\\text{th}})/q$ by the photon energy $h\\nu$ produces the linear output power law $P = \\eta_d \\frac{h\\nu}{q}(I - I_{\\text{th}})$, with slope efficiency $\\mathrm{d}P/\\mathrm{d}I = \\eta_d (h\\nu/q)$."
+    ],
+    "example": "Consider a $300\\ \\text{K}$ GaAs/AlGaAs double-heterojunction edge-emitting laser with $\\lambda = 850\\ \\text{nm}$, cavity length $L = 300\\ \\mu\\text{m} = 0.03\\ \\text{cm}$, uncoated cleaved facets ($n \\approx 3.5 \\implies R_1 = R_2 = 0.31$), internal loss $\\alpha_i = 10\\ \\text{cm}^{-1}$, confinement factor $\\Gamma = 0.30$, internal efficiency $\\eta_i = 0.85$, group index $n_g = 4.2$, and threshold current $I_{\\text{th}} = 25\\ \\text{mA}$. Find $g_{\\text{th}}$, total output power $P$ at $I = 75\\ \\text{mA}$, and mode spacing $\\Delta\\lambda$. (1) Mirror loss: $\\alpha_m = \\frac{1}{2(0.03)}\\ln(1/0.31^2) = 2.342 / 0.06 \\approx 39.0\\ \\text{cm}^{-1}$. (2) Threshold modal gain: $\\Gamma g_{\\text{th}} = 10 + 39.0 = 49.0\\ \\text{cm}^{-1}$, so required material gain is $g_{\\text{th}} = 49.0 / 0.30 \\approx 163\\ \\text{cm}^{-1}$. (3) External differential quantum efficiency: $\\eta_d = 0.85 \\times \\frac{39.0}{10 + 39.0} \\approx 0.677$ ($67.7\\%$). (4) Photon voltage equivalent: $h\\nu/q = 1.240 / 0.850 \\approx 1.459\\ \\text{V}$, giving a total slope efficiency $\\mathrm{d}P/\\mathrm{d}I = 0.677 \\times 1.459 \\approx 0.987\\ \\text{W/A}$ and total output power $P = 0.987 \\times (0.075 - 0.025) \\approx 49.4\\ \\text{mW}$ ($\\approx 24.7\\ \\text{mW}$ per facet). (5) Longitudinal mode spacing: $\\Delta\\lambda = (850\\ \\text{nm})^2 / (2 \\times 4.2 \\times 3.0\\times 10^5\\ \\text{nm}) \\approx 0.29\\ \\text{nm}$.",
+    "numbers": "Typical QW diode lasers: $I_{\\text{th}} \\sim 1\\text{–}30\\ \\text{mA}$ (VCSELs down to $< 0.5\\ \\text{mA}$), $J_{\\text{th}} \\sim 100\\text{–}1000\\ \\text{A/cm}^2$, cavity length $L \\sim 200\\text{–}1000\\ \\mu\\text{m}$, slope efficiency $0.3\\text{–}1.2\\ \\text{W/A}$, wall-plug efficiency $30\\%\\text{–}70\\%$, characteristic temperature $T_0 \\sim 120\\text{–}180\\ \\text{K}$ (GaAs-based) or $50\\text{–}80\\ \\text{K}$ (InP-based $1.3/1.55\\ \\mu\\text{m}$).",
+    "history": "In late 1962, four U.S. teams—Robert Hall (GE), Marshall Nathan (IBM), Robert Rediker (MIT Lincoln Lab), and Nick Holonyak Jr. (GE, visible GaAsP)—nearly simultaneously demonstrated the first pulsed homojunction semiconductor lasers at $77\\ \\text{K}$. Room-temperature continuous-wave (CW) operation arrived in 1970 via the double heterojunction independently proposed by Herbert Kroemer and Zhores Alferov (2000 Nobel Prize in Physics) and realized by Alferov's group and Izuo Hayashi & Morton Panish at Bell Labs, launching modern fiber optics and optoelectronics.",
+    "applications": "Semiconductor lasers drive long-haul fiber-optic telecom ($1310/1550\\ \\text{nm}$ DFB lasers), data-center optical links ($850\\ \\text{nm}$ VCSELs), LiDAR and 3D sensing, Blu-ray storage ($405\\ \\text{nm}$ GaN), and industrial pump sources for high-power fiber lasers.",
+    "misconceptions": [
+     "Misconception: \"A laser diode is just a super-bright LED.\" Correction: LEDs rely on incoherent, broadband ($20\\text{–}50\\ \\text{nm}$) spontaneous emission radiated in all directions, whereas laser diodes require population inversion plus cavity feedback to trigger stimulated emission, yielding coherent, directional, narrow-linewidth light above a sharp threshold $I_{\\text{th}}$.",
+     "Misconception: \"Driving more current above threshold keeps pushing the active-region carrier density and optical gain higher.\" Correction: Above $I_{\\text{th}}$, stimulated emission consumes excess injected carriers so rapidly that carrier density and modal gain remain clamped at their threshold values; extra current converts linearly into coherent photons rather than higher gain.",
+     "Misconception: \"Polishing the facets of a silicon p-n junction turns silicon into a diode laser like GaAs.\" Correction: Because silicon has an indirect bandgap ($E_g = 1.12\\ \\text{eV}$ at $300\\ \\text{K}$), phonon-assisted radiative recombination is orders of magnitude slower than Auger recombination and free-carrier absorption, preventing population inversion; silicon photonics instead integrates III-V gain chips onto Si waveguides."
+    ],
+    "quiz": [
+     {
+      "q": "As forward current increases from $I_{\\text{th}}$ to $3 I_{\\text{th}}$ in a laser diode (ignoring self-heating), what happens to the active-region carrier density and modal gain?",
+      "options": [
+       "Both stay clamped near their threshold values while excess current converts linearly into stimulated output power",
+       "Both increase roughly linearly to $3\\times$ their threshold values",
+       "Modal gain stays constant while carrier density drops to zero due to Auger recombination",
+       "Optical output power saturates and extra current goes into spontaneous emission"
+      ],
+      "answer": 0,
+      "explain": "Above threshold, rapid stimulated emission depletes any excess injected carriers immediately, clamping both carrier density and modal gain at $\\Gamma g = \\alpha_i + \\alpha_m$ while output power grows linearly with $(I - I_{\\text{th}})$."
+     },
+     {
+      "q": "Why did replacing a homojunction with a double heterojunction (DH) enable room-temperature CW lasing?",
+      "options": [
+       "It switched the gain medium from direct to indirect bandgap to suppress thermal noise",
+       "It simultaneously confined injected carriers with bandgap barriers and guided the optical wave via refractive-index contrast",
+       "It eliminated mirror loss completely by making $R_1 = R_2 = 1$",
+       "It removed the need for population inversion under the Bernard-Duraffourg condition"
+      ],
+      "answer": 1,
+      "explain": "Wider-bandgap, lower-index cladding layers trap electrons and holes inside a thin active region while confining the optical mode (higher $\\Gamma$, lower loss), slashing room-temperature $J_{\\text{th}}$ by roughly two orders of magnitude."
+     },
+     {
+      "q": "If you double the cavity length $L$ of a Fabry-Pérot laser diode while keeping $R_1, R_2, \\alpha_i,$ and $n_g$ fixed, what happens to the mirror loss $\\alpha_m$ and longitudinal mode spacing $\\Delta\\lambda$?",
+      "options": [
+       "Both $\\alpha_m$ and $\\Delta\\lambda$ double",
+       "$\\alpha_m$ is halved while $\\Delta\\lambda$ doubles",
+       "Both $\\alpha_m$ and $\\Delta\\lambda$ are halved",
+       "$\\alpha_m$ stays unchanged while $\\Delta\\lambda$ is halved"
+      ],
+      "answer": 2,
+      "explain": "Both $\\alpha_m = \\frac{1}{2L}\\ln(1/(R_1 R_2))$ and $\\Delta\\lambda = \\frac{\\lambda^2}{2 n_g L}$ scale inversely with $L$, so doubling $L$ halves both quantities."
+     }
+    ]
+   }
+  },
+  "image_sensor": {
+   "zh": {
+    "summary": "图像传感器（CCD 与 CMOS）利用硅像素阵列在曝光时间内收集光生电子，并通过电荷耦合移位（CCD）或像素内有源放大（CMOS APS）将二维光强分布转化为低噪声数字电信号。",
+    "analogy": "可以把像素阵列想象成屋顶上整齐排列的一排雨量筒，光子像雨滴一样落入筒中积水：CCD 像“接力传递水桶”，把每个筒里的水按行列一格格倒进传送带，最后统一送到一个量杯里测量；而 CMOS 有源像素传感器则给每个雨量筒自带了一把尺子和微型读数员，就地量好水位后并行上报。但这个类比忽略了量子与半导体物理的本质：雨滴本身服从泊松散粒噪声（光越亮绝对起伏越大），硅在高温下还会自己“渗水”（热生暗电流），且传递水桶时的微量残留（电荷转移效率）与电容复位时的热起伏（$kTC$ 噪声）都需要专门的器件物理结构来消除。",
+    "principle": [
+     "无论是电荷耦合器件（CCD）还是 CMOS 图像传感器（CIS），光电转换的物理基础都是硅（$300\\ \\text{K}$ 下 $E_g = 1.12\\ \\text{eV}$，长波截止约 $1.11\\ \\mu\\text{m}$，覆盖全部可见光及近红外）中的内光电效应。曝光积分时间 $t_{\\text{int}}$ 内，能量 $h\\nu > E_g$ 的入射光子在耗尽区及扩散长度内产生电子-空穴对，光生电子被收集进像素势阱；单个像素最多能容纳的电子数称为满阱容量（Full-Well Capacity, $N_{\\text{FWC}}$）。",
+     "CCD 的每个像素本质上是处于**深耗尽**（非平衡）状态的 MOS 电容器阵列。曝光时栅极施正压形成势阱收集光生电子；读出时通过三相或四相交叠时钟脉冲，使相邻势阱交替加深和变浅，像“水桶接力”一样将电荷包逐行逐列移位至芯片角落共享的浮置扩散（Floating Diffusion, FD）放大器完成电荷-电压转换。CCD 的关键指标是电荷转移效率（CTE，记单次转移损失率为 $\\varepsilon = 1 - \\text{CTE}$）：由于像素阵列需经历 $N \\sim 10^3\\text{–}10^4$ 次转移，哪怕 $\\varepsilon = 10^{-4}$ 也会造成显著拖尾失真，因此现代 CCD 采用**埋沟道（Buried-Channel）**结构，将电荷包推离 $\\text{Si/SiO}_2$ 界面陷阱，使 $\\text{CTE} > 0.99999$。",
+     "现代主流 CMOS 图像传感器采用 **4 晶体管有源像素（4T-APS）**架构：每像素集成一个**钉扎光电二极管（Pinned Photodiode, PPD）**、传输管（TX）、浮置扩散电容 $C_{\\text{FD}}$、复位管（RST）、像素内源极跟随放大器（SF）及行选通管（SEL）。光生电子不再长距离接力移位，而是通过 TX 就地全部转移到微小的 $C_{\\text{FD}}$（典型 $1\\text{–}3\\ \\text{fF}$）上，以转换增益 $\\text{CG} = q/C_{\\text{FD}}$ 直接变成电压信号，再由列并行模数转换器（ADC）高速读出。更重要的是，借助 PPD 与 TX 的隔离，4T-APS 可执行**相关双采样（CDS）**——先采样复位后的 $V_{\\text{rst}}$，再导通 TX 转移电荷并采样 $V_{\\text{sig}}$，两者相减即可精确抵消复位管留下的冻结 $kTC$ 噪声与像素间阈值失配（固定模式噪声 FPN）。",
+     "在交互动画中调节各旋钮可以直观看到像素性能的物理权衡：增大光强或曝光时间 $t_{\\text{int}}$ 时，势阱内电子数线性上升，直至触及 $N_{\\text{FWC}}$ 发生饱和削波（CCD 中溢出电荷若无抗溢流漏极还会向邻像素扩散形成“光晕/blooming”）；升高温度 $T$ 时，硅耗尽区的 SRH 热产生率随本征载流子浓度 $n_i(T)$ 急剧攀升（暗电流约每升温 $6\\text{–}8\\ ^\\circ\\text{C}$ 翻倍），暗电子迅速淹没弱光信号；在 CCD 与 CMOS 模式间切换、调节转移损失率 $\\varepsilon$ 或开关 CDS，则可清晰对比两类架构在读出速度、满阱容量、读出噪声与动态范围（DR）上的差异。"
+    ],
+    "equations": [
+     {
+      "name": "像素积分光生电子数",
+      "tex": "N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}",
+      "meaning": "给出曝光时间内单个像素收集到的平均光生电子数；适用于未达满阱饱和（$N_s + N_{\\text{dark}} < N_{\\text{FWC}}$）的恒定单色光照线性区。",
+      "vars": [
+       [
+        "N_s",
+        "单像素积累的平均信号电子数",
+        "\\text{e}^-"
+       ],
+       [
+        "\\text{QE}(\\lambda)",
+        "波长相关的外量子效率",
+        "1"
+       ],
+       [
+        "\\Phi_{\\text{ph}}",
+        "入射光子通量密度",
+        "\\text{cm}^{-2}\\cdot\\text{s}^{-1}"
+       ],
+       [
+        "A_{\\text{pix}}",
+        "单像素几何面积",
+        "\\text{cm}^2"
+       ],
+       [
+        "\\text{FF}",
+        "像素有效填充因子（含微透镜/背照式增益）",
+        "1"
+       ],
+       [
+        "t_{\\text{int}}",
+        "积分（曝光）时间",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "浮置扩散节点转换增益与信号电压",
+      "tex": "\\Delta V_{\\text{FD}} = \\frac{q N_s}{C_{\\text{FD}}} = \\text{CG}\\cdot N_s, \\quad \\text{CG} = \\frac{q}{C_{\\text{FD}}}",
+      "meaning": "电荷包完全转移到浮置扩散电容 $C_{\\text{FD}}$ 时产生的电压摆幅；假设完全电荷转移（如 PPD 结构）且忽略结电容随电压变化的非线性。",
+      "vars": [
+       [
+        "\\Delta V_{\\text{FD}}",
+        "浮置扩散节点的信号电压变化",
+        "\\text{V}"
+       ],
+       [
+        "q",
+        "基本电荷量（$1.602\\times 10^{-19}\\ \\text{C}$）",
+        "\\text{C}"
+       ],
+       [
+        "C_{\\text{FD}}",
+        "浮置扩散节点总电容",
+        "\\text{F}"
+       ],
+       [
+        "\\text{CG}",
+        "电荷-电压转换增益",
+        "\\text{V/e}^-"
+       ]
+      ]
+     },
+     {
+      "name": "输入折合总噪声与信噪比（SNR）",
+      "tex": "\\text{SNR} = \\frac{N_s}{\\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}}",
+      "meaning": "以电子数为单位表征像素信噪比，将光子散粒噪声、暗电流散粒噪声与读出噪声按方差叠加；假设各噪声源统计独立，且已校正固定模式噪声（FPN/PRNU）。",
+      "vars": [
+       [
+        "\\text{SNR}",
+        "像素信噪比（幅值比）",
+        "1"
+       ],
+       [
+        "N_{\\text{dark}}",
+        "曝光期间热生暗电子数（$I_{\\text{dark}} t_{\\text{int}} / q$）",
+        "\\text{e}^-"
+       ],
+       [
+        "\\sigma_{\\text{read}}",
+        "输入折合均方根读出噪声",
+        "\\text{e}^-\\ \\text{rms}"
+       ]
+      ]
+     },
+     {
+      "name": "动态范围与 CCD 电荷转移残留比例",
+      "tex": "\\text{DR} = 20\\log_{10}\\!\\left(\\frac{N_{\\text{FWC}}}{\\sigma_{\\text{read}}}\\right), \\quad f_{\\text{rem}} = (1 - \\varepsilon)^N \\approx 1 - N\\varepsilon",
+      "meaning": "动态范围采用 $20\\log_{10}$ 因为输出电压与电子数成正比（信号功率 $\\propto N^2$），此处假设短曝光下暗噪声远小于 $\\sigma_{\\text{read}}$；CCD 转移公式的线性近似适用于 $N\\varepsilon \\ll 1$。",
+      "vars": [
+       [
+        "\\text{DR}",
+        "传感器单帧动态范围",
+        "\\text{dB}"
+       ],
+       [
+        "N_{\\text{FWC}}",
+        "像素满阱容量",
+        "\\text{e}^-"
+       ],
+       [
+        "f_{\\text{rem}}",
+        "经 $N$ 次转移后留在原电荷包中的比例",
+        "1"
+       ],
+       [
+        "\\varepsilon",
+        "单次电荷转移损失率（$1 - \\text{CTE}$）",
+        "1"
+       ],
+       [
+        "N",
+        "电荷转移总次数",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在单色光子通量 $\\Phi_{\\text{ph}}$ 照射下，有效感光面积为 $A_{\\text{pix}}\\cdot\\text{FF}$ 的像素在曝光时间 $t_{\\text{int}}$ 内接收的平均光子数为 $\\Phi_{\\text{ph}} A_{\\text{pix}} \\text{FF}\\, t_{\\text{int}}$，乘以量子效率 $\\text{QE}(\\lambda)$ 即得平均信号电子数 $N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}$。",
+     "与此同时，硅耗尽区内的热产生（以 SRH 产生为主，速率正比于 $n_i$）会贡献平均暗电子数 $N_{\\text{dark}} = I_{\\text{dark}} t_{\\text{int}} / q$。由于光子到达与热电子激发均服从独立泊松分布，它们的方差分别等于各自均值：$\\sigma_{\\text{shot}}^2 = N_s$，\\ $\\sigma_{\\text{dark}}^2 = N_{\\text{dark}}$。",
+     "电荷转移至浮置扩散电容 $C_{\\text{FD}}$ 后形成信号电压 $\\Delta V_{\\text{FD}} = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$。减小 $C_{\\text{FD}}$ 可提高转换增益 $\\text{CG}$，从而在后级放大器与 ADC 等效电压噪声 $v_n$ 给定的情况下，压低输入折合读出噪声 $\\sigma_{\\text{read}} = v_n / \\text{CG}$。",
+     "对 $C_{\\text{FD}}$ 复位时，复位管沟道热噪声会在节点上冻结下均方根值 $\\sigma_{V,\\text{rst}} = \\sqrt{k_B T / C_{\\text{FD}}}$ 的随机电压（折合电子数 $\\sigma_{e,\\text{rst}} = \\sqrt{k_B T C_{\\text{FD}}}/q$）。在 4T-APS 中，相关双采样（CDS）在转移前先采一次 $V_{\\text{rst}}$，转移后再采 $V_{\\text{sig}}$ 并作差，同一份冻结的 $kTC$ 偏置被精确消去，仅剩源随器热/闪烁噪声与 ADC 噪声构成的 $\\sigma_{\\text{read}}$。",
+     "将互不相关的各噪声源方差相加得总噪声 $\\sigma_{\\text{tot}} = \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$，即 $\\text{SNR} = N_s / \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$。强光下（$N_s \\gg N_{\\text{dark}} + \\sigma_{\\text{read}}^2$）趋近散粒噪声极限 $\\text{SNR} \\to \\sqrt{N_s}$；而最大不饱和信号 $N_{\\text{FWC}}$ 与噪底 $\\sigma_{\\text{read}}$ 之比即定义了动态范围 $\\text{DR} = 20\\log_{10}(N_{\\text{FWC}} / \\sigma_{\\text{read}})$。"
+    ],
+    "example": "某 $300\\ \\text{K}$ 下的背照式（BSI）4T-APS CMOS 像素尺寸为 $2\\ \\mu\\text{m}\\times 2\\ \\mu\\text{m}$（$A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$，微透镜+BSI 有效 $\\text{FF} \\approx 1.0$），在 $\\lambda = 550\\ \\text{nm}$ 处 $\\text{QE} = 0.80$，浮置扩散电容 $C_{\\text{FD}} = 2.0\\ \\text{fF}$，满阱容量 $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$，暗电流 $I_{\\text{dark}} = 1.6\\ \\text{aA}$（对应 $10\\ \\text{e}^-/\\text{s}$），经 CDS 后读出噪声 $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$。设入射光子通量 $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$，曝光时间 $t_{\\text{int}} = 10\\ \\text{ms}$。计算信号电子数、转换增益、FD 电压摆幅、信噪比以及 CDS 带来的动态范围提升：（1）信号电子数 $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$，暗电子数 $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$（可忽略）；（2）转换增益 $\\text{CG} = \\frac{1.602\\times 10^{-19}}{2.0\\times 10^{-15}} \\approx 80.1\\ \\mu\\text{V/e}^-$，信号电压 $\\Delta V_{\\text{FD}} = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$；（3）总噪声 $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$（处于光子散粒噪声极限），信噪比 $\\text{SNR} = 3200 / 56.6 \\approx 56.5$（$35.0\\ \\text{dB}$）；（4）启用 CDS 时的动态范围 $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$；若没有 CDS，仅复位 $kTC$ 噪声就达 $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21}\\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$，动态范围将跌至 $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$，可见 CDS 提升了约 $19\\ \\text{dB}$。",
+    "numbers": "现代手机与相机 BSI CMOS 像素：间距 $0.56\\text{–}6\\ \\mu\\text{m}$，峰值 $\\text{QE} \\sim 70\\%\\text{–}90\\%$，转换增益 $50\\text{–}200\\ \\mu\\text{V/e}^-$，满阱容量 $3{,}000\\text{–}80{,}000\\ \\text{e}^-$，读出噪声 $0.5\\text{–}3\\ \\text{e}^-\\ \\text{rms}$，单帧动态范围 $65\\text{–}85\\ \\text{dB}$；科学级埋沟道 CCD：$\\text{CTE} > 0.999995$，液氮/帕尔贴制冷后暗电流可低至 $< 0.001\\ \\text{e}^-\\cdot\\text{pixel}^{-1}\\cdot\\text{s}^{-1}$。",
+    "history": "1969 年，贝尔实验室的 Willard Boyle 和 George Smith 发明了电荷耦合器件（CCD），最初构想是移位寄存器存储器，但很快展现出卓越的光学成像能力，彻底革新了天文观测与数字摄影（二人获 2009 年诺贝尔物理学奖）。1993 年，NASA 喷气推进实验室的 Eric Fossum 团队结合日本 NEC 寺西信一等人（1982 年）发明的钉扎光电二极管，提出了内置电荷转移与相关双采样的 CMOS 有源像素传感器（APS）；依托先进 CMOS 逻辑工艺、片上 ADC 与背照式（BSI）堆栈技术，CMOS 传感器在速度、功耗和成本上全面超越 CCD，成为当今绝对主流。",
+    "applications": "CMOS 图像传感器广泛应用于智能手机摄像头、无反/电影摄影机、车载自动驾驶视觉、工业机器视觉及医疗内窥镜；高端科学级 CCD 与 sCMOS 仍广泛服务于天文望远镜、荧光显微与 X 射线探测。",
+    "misconceptions": [
+     "误区：“像素越小、总像素数越高，画质就一定越好。”——纠正：缩小像素面积 $A_{\\text{pix}}$ 会减少单像素在相同曝光下收集的光子数并压低满阱容量 $N_{\\text{FWC}}$，导致弱光信噪比与动态范围下降；高像素手机传感器需依赖背照式（BSI）、深槽隔离（DTI）以及弱光多像素合并（binning）来弥补小像素的物理局限。",
+     "误区：“CCD 的噪声永远低于 CMOS，画质天然碾压 CMOS。”——纠正：这仅适用于上世纪 90 年代无 CDS 的早期 3T CMOS 像素；现代采用钉扎光电二极管、双转换增益与背照堆栈工艺的 4T-APS CMOS 读出噪声已低至亚电子级（$< 1\\ \\text{e}^-$），峰值 QE 超 $85\\%$，在绝大多数场景下已追平甚至超越 CCD，且帧率更高、功耗远低。",
+     "误区：“每个硅像素能直接分辨入射光子是红、绿还是蓝光。”——纠正：硅光电二极管只能按吸收概率把能量大于 $1.12\\ \\text{eV}$ 的光子转化为电子，本身无法区分波长；彩色成像通常依赖像素上方覆盖拜耳（Bayer）RGB 滤色片阵列并经去马赛克算法重建色彩。"
+    ],
+    "quiz": [
+     {
+      "q": "采用钉扎光电二极管（PPD）的 4T-APS CMOS 像素为何能通过相关双采样（CDS）有效消除 $kTC$ 复位噪声？",
+      "options": [
+       "因为传输管（TX）把光生电荷与浮置扩散（FD）节点隔开，可在转移前后分别采样含同一冻结复位偏置的 $V_{\\text{rst}}$ 和 $V_{\\text{sig}}$ 并相减抵消",
+       "因为钉扎光电二极管的电容无穷大，使 $\\sqrt{k_B T / C}$ 趋近于零",
+       "因为 4T 像素将所有电荷串联移位到芯片外统一清除噪声",
+       "因为 CDS 在曝光前把传感器冷却至绝对零度"
+      ],
+      "answer": 0,
+      "explain": "复位管断开瞬间在 $C_{\\text{FD}}$ 上冻结了一个随机 $kTC$ 噪声电压；由于光生电荷仍暂存在隔离的 PPD 中，先读出 $V_{\\text{rst}}$、再导通 TX 转移电荷后读出 $V_{\\text{sig}}$，两者相减即可精确消除该冻结复位偏置。"
+     },
+     {
+      "q": "在较亮光照下，某像素积累了 $N_s = 10{,}000\\ \\text{e}^-$ 信号电子，暗电子 $N_{\\text{dark}} = 1\\ \\text{e}^-$，读出噪声 $\\sigma_{\\text{read}} = 2\\ \\text{e}^-\\ \\text{rms}$。此时主导像素噪声的因素及近似信噪比是多少？",
+      "options": [
+       "读出噪声主导，$\\text{SNR} \\approx 5000$（$74\\ \\text{dB}$）",
+       "光子散粒噪声主导，$\\text{SNR} \\approx 100$（$40\\ \\text{dB}$）",
+       "暗电流噪声主导，$\\text{SNR} \\approx 10{,}000$（$80\\ \\text{dB}$）",
+       "光子散粒噪声与读出噪声相等，$\\text{SNR} \\approx 50$（$34\\ \\text{dB}$）"
+      ],
+      "answer": 1,
+      "explain": "总噪声 $\\sigma_{\\text{tot}} = \\sqrt{10{,}000 + 1 + 4} \\approx 100.0\\ \\text{e}^-$，完全由光子散粒噪声 $\\sqrt{N_s}$ 主导，因此 $\\text{SNR} \\approx 10{,}000 / 100 = 100$，换算分贝为 $20\\log_{10}(100) = 40\\ \\text{dB}$。"
+     },
+     {
+      "q": "若某 CCD 的单次电荷转移损失率为 $\\varepsilon = 10^{-4}$（即 $\\text{CTE} = 0.9999$），一个电荷包经过 $N = 2000$ 次移位到达输出端时，大约损失了原电荷包中多大比例的电荷？",
+      "options": [
+       "约 $0.01\\%$",
+       "约 $2\\%$",
+       "约 $18\\%$",
+       "约 $99.99\\%$"
+      ],
+      "answer": 2,
+      "explain": "剩余比例为 $(1 - 10^{-4})^{2000} \\approx e^{-0.2} \\approx 0.819$，故损失约 $1 - 0.819 \\approx 18\\%$；这说明大阵列 CCD 必须借助埋沟道将 $\\text{CTE}$ 提高到 $0.99999$ 以上。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Image sensors (CCD and CMOS) convert a two-dimensional optical image into digital signals by collecting photogenerated electrons in silicon pixels during exposure and reading them out either via sequential charge shifting (CCD) or in-pixel active amplification (CMOS APS).",
+    "analogy": "Imagine an array of rain gauges on a roof catching photons like raindrops: a CCD works like a bucket brigade that pours each gauge's water down a conveyor belt to a single measuring cup at the corner, whereas a CMOS active pixel sensor equips every gauge with its own ruler and clerk to report the level in parallel. The analogy breaks down where semiconductor and quantum physics enter: photon arrivals carry fundamental Poisson shot noise, warm silicon leaks its own thermal dark current, and microscopic bucket spills (charge transfer inefficiency) or capacitor reset jitter ($kTC$ noise) demand dedicated device engineering.",
+    "principle": [
+     "Both Charge-Coupled Devices (CCDs) and CMOS Image Sensors (CIS) rely on the internal photoelectric effect in silicon ($E_g = 1.12\\ \\text{eV}$ at $300\\ \\text{K}$, giving a long-wavelength cutoff near $1.11\\ \\mu\\text{m}$ that spans the visible and near-infrared). During an integration (exposure) time $t_{\\text{int}}$, photons with $h\\nu > E_g$ create electron-hole pairs in the depletion region and within a diffusion length; electrons are collected in a potential well whose maximum charge storage before saturation is the Full-Well Capacity ($N_{\\text{FWC}}$).",
+     "In a CCD, each pixel is an array of closely spaced MOS capacitors pulsed into **deep depletion** (a non-equilibrium state prior to thermal inversion). After exposure, overlapping multi-phase gate clocks shift the electron packets sequentially down columns and across a horizontal register to a single shared floating-diffusion output amplifier. Because a charge packet in a megapixel array endures $N \\sim 10^3\\text{–}10^4$ transfers, Charge Transfer Efficiency ($\\text{CTE} = 1 - \\varepsilon$) is critical: even $\\varepsilon = 10^{-4}$ causes severe smearing, so practical CCDs use **buried channels** that keep charge packets away from $\\text{Si/SiO}_2$ interface traps to reach $\\text{CTE} > 0.99999$.",
+     "Modern CMOS sensors overwhelmingly use the **4-transistor Active Pixel Sensor (4T-APS)** architecture: each pixel combines a **pinned photodiode (PPD)**, a transfer gate (TX), a floating-diffusion (FD) sense node of capacitance $C_{\\text{FD}}$ (typically $1\\text{–}3\\ \\text{fF}$), a reset transistor (RST), an in-pixel source-follower (SF) amplifier, and a row-select (SEL) switch. Instead of bucket-brigade shifting, TX transfers the photoelectrons locally onto $C_{\\text{FD}}$ to produce a voltage swing scaled by the conversion gain $\\text{CG} = q/C_{\\text{FD}}$, which column-parallel ADCs digitize rapidly. Crucially, isolating the PPD from FD enables **Correlated Double Sampling (CDS)**: measuring the reset voltage $V_{\\text{rst}}$ before transfer and subtracting it from $V_{\\text{sig}}$ after transfer cancels both the frozen $kTC$ reset noise and pixel-to-pixel threshold-voltage fixed-pattern noise (FPN).",
+     "Moving the sliders in the interactive animation exposes these device trade-offs directly. Increasing photon flux or exposure time $t_{\\text{int}}$ fills the potential well linearly until clipping at $N_{\\text{FWC}}$ (in a CCD without anti-blooming drains, overflow spills into neighboring pixels as blooming). Raising temperature $T$ accelerates SRH thermal generation in silicon ($\\propto n_i$, roughly doubling dark current every $6\\text{–}8\\ ^\\circ\\text{C}$) and buries faint signals in dark noise. Toggling between CCD and CMOS modes, varying transfer inefficiency $\\varepsilon$, or enabling CDS highlights how readout noise $\\sigma_{\\text{read}}$, speed, and dynamic range (DR) emerge from pixel physics."
+    ],
+    "equations": [
+     {
+      "name": "Integrated Photoelectron Signal",
+      "tex": "N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}",
+      "meaning": "Mean number of signal electrons accumulated per pixel during exposure; valid in the linear regime below saturation ($N_s + N_{\\text{dark}} < N_{\\text{FWC}}$) under constant monochromatic illumination.",
+      "vars": [
+       [
+        "N_s",
+        "Mean photogenerated signal electrons per pixel",
+        "\\text{e}^-"
+       ],
+       [
+        "\\text{QE}(\\lambda)",
+        "External quantum efficiency at wavelength $\\lambda$",
+        "1"
+       ],
+       [
+        "\\Phi_{\\text{ph}}",
+        "Incident photon flux density",
+        "\\text{cm}^{-2}\\cdot\\text{s}^{-1}"
+       ],
+       [
+        "A_{\\text{pix}}",
+        "Geometric pixel area",
+        "\\text{cm}^2"
+       ],
+       [
+        "\\text{FF}",
+        "Effective pixel fill factor (including microlens/BSI)",
+        "1"
+       ],
+       [
+        "t_{\\text{int}}",
+        "Integration (exposure) time",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Floating-Diffusion Conversion Gain",
+      "tex": "\\Delta V_{\\text{FD}} = \\frac{q N_s}{C_{\\text{FD}}} = \\text{CG}\\cdot N_s, \\quad \\text{CG} = \\frac{q}{C_{\\text{FD}}}",
+      "meaning": "Voltage swing generated at the sense node when a charge packet $q N_s$ is transferred onto $C_{\\text{FD}}$; assumes complete charge transfer (as in a PPD) and linear sense-node capacitance.",
+      "vars": [
+       [
+        "\\Delta V_{\\text{FD}}",
+        "Signal voltage swing at the floating diffusion",
+        "\\text{V}"
+       ],
+       [
+        "q",
+        "Elementary charge ($1.602\\times 10^{-19}\\ \\text{C}$)",
+        "\\text{C}"
+       ],
+       [
+        "C_{\\text{FD}}",
+        "Total floating-diffusion capacitance",
+        "\\text{F}"
+       ],
+       [
+        "\\text{CG}",
+        "Charge-to-voltage conversion gain",
+        "\\text{V/e}^-"
+       ]
+      ]
+     },
+     {
+      "name": "Input-Referred Noise and Pixel SNR",
+      "tex": "\\text{SNR} = \\frac{N_s}{\\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}}",
+      "meaning": "Combines photon shot noise, dark-current shot noise, and readout noise in quadrature; valid for statistically independent Poisson/Gaussian noise sources after FPN and PRNU calibration.",
+      "vars": [
+       [
+        "\\text{SNR}",
+        "Pixel signal-to-noise ratio (amplitude ratio)",
+        "1"
+       ],
+       [
+        "N_{\\text{dark}}",
+        "Mean thermal dark electrons ($I_{\\text{dark}} t_{\\text{int}} / q$)",
+        "\\text{e}^-"
+       ],
+       [
+        "\\sigma_{\\text{read}}",
+        "Input-referred RMS readout noise",
+        "\\text{e}^-\\ \\text{rms}"
+       ]
+      ]
+     },
+     {
+      "name": "Dynamic Range and CCD Charge Survival",
+      "tex": "\\text{DR} = 20\\log_{10}\\!\\left(\\frac{N_{\\text{FWC}}}{\\sigma_{\\text{read}}}\\right), \\quad f_{\\text{rem}} = (1 - \\varepsilon)^N \\approx 1 - N\\varepsilon",
+      "meaning": "Dynamic range uses $20\\log_{10}$ because output voltage is linear in electron count (power $\\propto N^2$), assuming short-exposure dark noise is negligible compared to $\\sigma_{\\text{read}}$; the CCD linear approximation holds for $N\\varepsilon \\ll 1$.",
+      "vars": [
+       [
+        "\\text{DR}",
+        "Single-exposure dynamic range",
+        "\\text{dB}"
+       ],
+       [
+        "N_{\\text{FWC}}",
+        "Pixel full-well capacity",
+        "\\text{e}^-"
+       ],
+       [
+        "f_{\\text{rem}}",
+        "Fraction of original charge remaining after $N$ shifts",
+        "1"
+       ],
+       [
+        "\\varepsilon",
+        "Charge transfer inefficiency per shift ($1 - \\text{CTE}$)",
+        "1"
+       ],
+       [
+        "N",
+        "Total number of charge transfers",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under monochromatic photon flux $\\Phi_{\\text{ph}}$, a pixel of area $A_{\\text{pix}}$ and effective fill factor $\\text{FF}$ intercepts $\\Phi_{\\text{ph}} A_{\\text{pix}} \\text{FF}\\, t_{\\text{int}}$ photons during exposure $t_{\\text{int}}$; multiplying by quantum efficiency $\\text{QE}(\\lambda)$ gives the mean signal $N_s = \\text{QE}(\\lambda)\\,\\Phi_{\\text{ph}}\\,A_{\\text{pix}}\\,\\text{FF}\\,t_{\\text{int}}$.",
+     "Concurrently, thermal SRH generation in the depleted silicon adds $N_{\\text{dark}} = I_{\\text{dark}} t_{\\text{int}} / q$ dark electrons. Because photon arrivals and thermal generation follow independent Poisson statistics, their variances equal their means: $\\sigma_{\\text{shot}}^2 = N_s$ and $\\sigma_{\\text{dark}}^2 = N_{\\text{dark}}$.",
+     "Transferring $Q_s = q N_s$ onto the floating-diffusion capacitance $C_{\\text{FD}}$ creates a voltage $\\Delta V_{\\text{FD}} = q N_s / C_{\\text{FD}} = \\text{CG}\\cdot N_s$. A smaller $C_{\\text{FD}}$ boosts conversion gain $\\text{CG}$, reducing the input-referred readout noise $\\sigma_{\\text{read}} = v_n / \\text{CG}$ contributed by downstream amplifier and ADC voltage noise $v_n$.",
+     "Resetting $C_{\\text{FD}}$ through the reset MOSFET freezes a thermal $kTC$ voltage fluctuation $\\sigma_{V,\\text{rst}} = \\sqrt{k_B T / C_{\\text{FD}}}$ (equivalent to $\\sigma_{e,\\text{rst}} = \\sqrt{k_B T C_{\\text{FD}}}/q$ electrons). In a 4T-APS with an isolated pinned photodiode, Correlated Double Sampling (CDS) samples $V_{\\text{rst}}$ immediately after reset and subtracts it from $V_{\\text{sig}}$ after transfer; the identical frozen $kTC$ offset cancels out.",
+     "Adding the remaining uncorrelated noise variances in quadrature yields $\\sigma_{\\text{tot}} = \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$ and $\\text{SNR} = N_s / \\sqrt{N_s + N_{\\text{dark}} + \\sigma_{\\text{read}}^2}$. At high signal ($N_s \\gg N_{\\text{dark}} + \\sigma_{\\text{read}}^2$), $\\text{SNR} \\to \\sqrt{N_s}$ (the shot-noise limit), while the ratio of saturation capacity $N_{\\text{FWC}}$ to the noise floor $\\sigma_{\\text{read}}$ defines $\\text{DR} = 20\\log_{10}(N_{\\text{FWC}} / \\sigma_{\\text{read}})$."
+    ],
+    "example": "Consider a $300\\ \\text{K}$ back-side illuminated (BSI) 4T-APS CMOS pixel with $2\\ \\mu\\text{m} \\times 2\\ \\mu\\text{m}$ pitch ($A_{\\text{pix}} = 4.0\\times 10^{-8}\\ \\text{cm}^2$, effective $\\text{FF} \\approx 1.0$), $\\text{QE} = 0.80$ at $\\lambda = 550\\ \\text{nm}$, $C_{\\text{FD}} = 2.0\\ \\text{fF}$, $N_{\\text{FWC}} = 10{,}000\\ \\text{e}^-$, dark current $I_{\\text{dark}} = 1.6\\ \\text{aA}$ ($10\\ \\text{e}^-/\\text{s}$), and post-CDS read noise $\\sigma_{\\text{read}} = 2.0\\ \\text{e}^-\\ \\text{rms}$. Under $\\Phi_{\\text{ph}} = 1.0\\times 10^{13}\\ \\text{cm}^{-2}\\cdot\\text{s}^{-1}$ for $t_{\\text{int}} = 10\\ \\text{ms}$: (1) Signal electrons $N_s = 0.80 \\times 10^{13} \\times 4.0\\times 10^{-8} \\times 1.0 \\times 0.01 = 3200\\ \\text{e}^-$, while $N_{\\text{dark}} = 10 \\times 0.01 = 0.1\\ \\text{e}^-$ (negligible). (2) Conversion gain $\\text{CG} = (1.602\\times 10^{-19}) / (2.0\\times 10^{-15}) \\approx 80.1\\ \\mu\\text{V/e}^-$, producing $\\Delta V_{\\text{FD}} = 80.1\\ \\mu\\text{V/e}^- \\times 3200 \\approx 256\\ \\text{mV}$. (3) Total noise $\\sigma_{\\text{tot}} = \\sqrt{3200 + 0.1 + 2.0^2} \\approx 56.6\\ \\text{e}^-$ (photon shot-noise limited), giving $\\text{SNR} = 3200 / 56.6 \\approx 56.5$ ($35.0\\ \\text{dB}$). (4) With CDS, $\\text{DR} = 20\\log_{10}(10{,}000 / 2.0) = 74.0\\ \\text{dB}$; without CDS, $kTC$ reset noise alone is $\\sqrt{k_B T C_{\\text{FD}}}/q = \\sqrt{4.14\\times 10^{-21} \\times 2.0\\times 10^{-15}} / (1.602\\times 10^{-19}) \\approx 18.0\\ \\text{e}^-$, slashing DR to $\\le 20\\log_{10}(10{,}000/18.0) \\approx 54.9\\ \\text{dB}$—a $\\sim 19\\ \\text{dB}$ gain from CDS.",
+    "numbers": "Modern BSI CMOS pixels: pitch $0.56\\text{–}6\\ \\mu\\text{m}$, peak $\\text{QE} \\sim 70\\%\\text{–}90\\%$, conversion gain $50\\text{–}200\\ \\mu\\text{V/e}^-$, full-well capacity $3{,}000\\text{–}80{,}000\\ \\text{e}^-$, read noise $0.5\\text{–}3\\ \\text{e}^-\\ \\text{rms}$, single-frame DR $65\\text{–}85\\ \\text{dB}$; scientific buried-channel CCDs: $\\text{CTE} > 0.999995$ and cooled dark current $< 0.001\\ \\text{e}^-\\cdot\\text{pixel}^{-1}\\cdot\\text{s}^{-1}$.",
+    "history": "In 1969, Willard Boyle and George Smith at Bell Labs invented the Charge-Coupled Device (CCD)—conceived as a shift-register memory before transforming astronomy and digital imaging (2009 Nobel Prize in Physics). In 1993, Eric Fossum's team at NASA JPL combined intra-pixel charge transfer and Correlated Double Sampling with the pinned photodiode (invented by Nobukazu Teranishi et al. at NEC in 1982) to create the modern CMOS Active Pixel Sensor (APS), which leveraged standard CMOS scaling, on-chip ADCs, and back-side illumination (BSI) to surpass CCDs in speed, power, and cost.",
+    "applications": "CMOS image sensors dominate smartphones, mirrorless and cinema cameras, automotive ADAS vision, industrial machine vision, and medical endoscopes, while cooled scientific CCDs and sCMOS sensors serve astronomy, fluorescence microscopy, and X-ray imaging.",
+    "misconceptions": [
+     "Misconception: \"Smaller pixels always improve image quality because the megapixel count is higher.\" Correction: Shrinking pixel area $A_{\\text{pix}}$ reduces photons collected per pixel and generally lowers full-well capacity $N_{\\text{FWC}}$, degrading low-light SNR and dynamic range unless mitigated by BSI, deep-trench isolation, or pixel binning.",
+     "Misconception: \"CCDs always beat CMOS sensors in noise and image quality.\" Correction: While true in the 1990s for 3T CMOS pixels lacking CDS, modern 4T-APS BSI CMOS sensors with pinned photodiodes and dual conversion gain reach sub-$1\\ \\text{e}^-$ read noise and $>85\\%$ peak QE, matching or beating CCDs at much higher frame rates and lower power.",
+     "Misconception: \"Each silicon pixel natively measures the color of incoming light.\" Correction: A silicon photodiode simply counts absorbed photons with energy above $1.12\\ \\text{eV}$ regardless of wavelength; color is reconstructed using an overlying Bayer RGB color filter array and demosaicing (or depth-dependent absorption stacks)."
+    ],
+    "quiz": [
+     {
+      "q": "Why can a 4T-APS CMOS pixel with a pinned photodiode cancel $kTC$ reset noise using Correlated Double Sampling (CDS)?",
+      "options": [
+       "The transfer gate isolates the photodiode from the floating diffusion, allowing $V_{\\text{rst}}$ (with the frozen reset offset) to be sampled before charge transfer and subtracted from $V_{\\text{sig}}$ afterward",
+       "A pinned photodiode has infinite capacitance so $\\sqrt{k_B T / C}$ vanishes",
+       "4T pixels shift all charge packets off-chip to scrub out noise serially",
+       "CDS cools the reset transistor to cryogenic temperatures before every frame"
+      ],
+      "answer": 0,
+      "explain": "When the reset transistor turns off, a specific random $kTC$ offset is frozen onto $C_{\\text{FD}}$ while photoelectrons remain safely isolated in the PPD. Sampling $V_{\\text{rst}}$ before transfer and subtracting it from $V_{\\text{sig}}$ after transfer cancels that identical frozen offset."
+     },
+     {
+      "q": "Under bright light, a pixel collects $N_s = 10{,}000\\ \\text{e}^-$, with $N_{\\text{dark}} = 1\\ \\text{e}^-$ and $\\sigma_{\\text{read}} = 2\\ \\text{e}^-\\ \\text{rms}$. What dominates the noise and what is the approximate SNR?",
+      "options": [
+       "Readout noise dominates; $\\text{SNR} \\approx 5000$ ($74\\ \\text{dB}$)",
+       "Photon shot noise dominates; $\\text{SNR} \\approx 100$ ($40\\ \\text{dB}$)",
+       "Dark-current noise dominates; $\\text{SNR} \\approx 10{,}000$ ($80\\ \\text{dB}$)",
+       "Shot noise and readout noise are equal; $\\text{SNR} \\approx 50$ ($34\\ \\text{dB}$)"
+      ],
+      "answer": 1,
+      "explain": "Total noise is $\\sqrt{10{,}000 + 1 + 4} \\approx 100.0\\ \\text{e}^-$, completely dominated by photon shot noise ($\\sqrt{N_s}$), giving $\\text{SNR} \\approx 10{,}000 / 100 = 100$ (or $20\\log_{10}(100) = 40\\ \\text{dB}$)."
+     },
+     {
+      "q": "In a CCD with charge transfer inefficiency $\\varepsilon = 10^{-4}$ per shift ($\\text{CTE} = 0.9999$), roughly what fraction of a charge packet is lost after $N = 2000$ transfers?",
+      "options": [
+       "About $0.01\\%$",
+       "About $2\\%$",
+       "About $18\\%$",
+       "About $99.99\\%$"
+      ],
+      "answer": 2,
+      "explain": "The surviving fraction is $(1 - 10^{-4})^{2000} \\approx e^{-0.2} \\approx 0.819$, meaning roughly $18\\%$ of the packet is lost—illustrating why large CCDs require buried channels with $\\text{CTE} > 0.99999$."
+     }
+    ]
+   }
+  }
+ }
+}

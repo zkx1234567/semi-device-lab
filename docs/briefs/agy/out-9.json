@@ -1,0 +1,1624 @@
+{
+ "topic": {
+  "body_effect": {
+   "zh": {
+    "summary": "当 MOSFET 的源极电位高于衬底（对 NMOS 而言 $V_{SB}>0$）时，沟道下方耗尽层加宽、固定耗尽电荷增加，从而使阈值电压 $V_T$ 升高，这一现象称为体效应或衬偏效应。",
+    "analogy": "可以把栅极和衬底想象成夹在沟道两侧的两只“推拉手”：栅极负责把电子吸引到硅表面形成导电沟道，而给衬底加反向偏压就像在沟道下方把“地板”向下拉深，暴露出更多带负电的受主离子。栅极必须先多出额外的正电荷去中和这些新增的负电荷，才能把电子拉到表面。这个类比的局限在于，衬底并不直接机械移动沟道，而是通过改变源-衬底 p-n 结的准费米能级差与耗尽层电势降来起作用，而且这种调制是非线性的平方根关系，一旦源-衬底结正向偏置超过约 $0.5\\text{ V}$ 还会引发寄生二极管导通与闩锁。",
+    "principle": [
+     "在四端 MOSFET 结构中，衬底（Body/Bulk）本身构成一个“背栅（back gate）”。在标准阈值电压推导中通常默认源极与衬底短接（$V_{SB}=0$），此时强反型判据为表面势 $\\psi_s = 2\\phi_F$。当 NMOS 的源极电位比 p 型衬底高出 $V_{SB}>0$ 时，源-衬底 p-n 结处于反偏状态，反型层电子的准费米能级随源极一起被拉低 $qV_{SB}$。为了在硅/二氧化硅界面处重新获得与平衡态强反型相当的电子浓度（即电子浓度等于衬底受主浓度 $N_A$），表面能带必须向下弯曲得更深，使表面势达到 $\\psi_s = 2\\phi_F + V_{SB}$。",
+     "在耗尽近似（depletion approximation）、均匀衬底掺杂、长沟道和玻尔兹曼统计（Boltzmann statistics）假设下，沟道下方的最大耗尽层宽度从 $W_{dm0} = \\sqrt{2\\varepsilon_s (2\\phi_F)/(qN_A)}$ 扩张到 $W_{dm} = \\sqrt{2\\varepsilon_s (2\\phi_F + V_{SB})/(qN_A)}$。由于 p 型耗尽区内是带负电的电离受主电荷 $Q_d = -\\sqrt{2q\\varepsilon_s N_A(2\\phi_F + V_{SB})}$，耗尽层加宽意味着栅电极上必须提供额外的正电荷来平衡增加的 $|\\Delta Q_d|$，从而导致氧化层压降增大，阈值电压上升 $\\Delta V_T = |\\Delta Q_d|/C_{ox}$。对 PMOS（n 型衬底）而言，当 $V_{BS}>0$（即源极低于衬底电位）时，阈值电压的绝对值 $|V_{Tp}|$ 同样增大（$V_{Tp}$ 变得更负）。",
+     "当你拖动交互界面中的衬偏电压 $V_{SB}$ 滑块向上增大时，可以看到耗尽区边界明显向衬底深处扩展，能带图中表面的弯曲幅度增大，转移特性曲线 $I_D$–$V_{GS}$ 整体向右平移且开启更晚，但曲线的水平偏移增速随 $V_{SB}$ 增大而逐渐变缓（体现平方根规律）。若调高衬底掺杂浓度 $N_A$ 或加厚栅氧 $t_{ox}$，体效应系数 $\\gamma$ 增大，相同的 $V_{SB}$ 会造成更大的 $\\Delta V_T$；反之，在先进超薄等效栅氧（$C_{ox}$ 很大）或轻掺杂/全耗尽 SOI 器件中，体效应显著减弱。升高温度 $T$ 时，本征载流子浓度 $n_i$ 指数上升导致 $\\phi_F$ 略微减小，这会使零偏阈值 $V_{T0}$ 下降，并略微改变 $\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F}$ 的斜率。",
+     "在小信号电路视角下，衬底电位变化通过改变 $V_T$ 来调制漏极电流，表现为背栅跨导 $g_{mb} = \\partial I_D/\\partial V_{BS}$。在共源共栅（cascode）、传输门和串联堆叠的 NMOS 管中，上管源极电位高于地电位（$V_{SB}>0$），体效应不仅压缩了过驱动电压与信号摆幅，还会在交流小信号模型中引入额外的 $g_{mb} v_{bs}$ 受控电流源。"
+    ],
+    "equations": [
+     {
+      "name": "体效应阈值电压偏移",
+      "tex": "\\Delta V_T = V_T(V_{SB}) - V_{T0} = \\gamma \\left( \\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F} \\right)",
+      "meaning": "给出 NMOS 阈值电压随源-衬底反偏电压 $V_{SB} \\ge 0$ 的增量；适用于长沟道、均匀掺杂衬底、耗尽近似与经典玻尔兹曼统计。对 PMOS 可将 $V_{SB}$ 换为 $V_{BS}$ 并在右侧加负号。",
+      "vars": [
+       [
+        "\\Delta V_T",
+        "阈值电压偏移量",
+        "\\text{V}"
+       ],
+       [
+        "V_{T0}",
+        "零衬偏（$V_{SB}=0$）时的阈值电压",
+        "\\text{V}"
+       ],
+       [
+        "\\gamma",
+        "体效应系数（衬偏系数）",
+        "\\text{V}^{1/2}"
+       ],
+       [
+        "\\phi_F",
+        "衬底体费米势",
+        "\\text{V}"
+       ],
+       [
+        "V_{SB}",
+        "源极相对衬底的电压",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "体效应系数",
+      "tex": "\\gamma = \\frac{\\sqrt{2 q \\varepsilon_s N_A}}{C_{ox}}, \\quad C_{ox} = \\frac{\\varepsilon_{ox}}{t_{ox}}",
+      "meaning": "衡量器件对衬底偏压的敏感程度；掺杂越重或栅氧越厚，$\\gamma$ 越大。仅在耗尽层深度内掺杂浓度均匀时严格成立。",
+      "vars": [
+       [
+        "q",
+        "元电荷（$1.602\\times 10^{-19}$）",
+        "\\text{C}"
+       ],
+       [
+        "\\varepsilon_s",
+        "硅介电常数（$11.7\\varepsilon_0 \\approx 1.036\\times 10^{-12}$）",
+        "\\text{F/cm}"
+       ],
+       [
+        "N_A",
+        "p 型衬底受主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "C_{ox}",
+        "单位面积栅氧电容",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "t_{ox}",
+        "栅氧化层厚度",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "体费米势",
+      "tex": "\\phi_F = \\frac{k_B T}{q} \\ln\\left(\\frac{N_A}{n_i}\\right)",
+      "meaning": "非简并 p 型半导体中本征费米能级与费米能级之差（以电势表示）；依赖玻尔兹曼统计与完全电离假设。300 K 时硅教科书常用 $n_i \\approx 1\\times 10^{10}\\text{ cm}^{-3}$（现代精确值 $9.65\\times 10^9\\text{ cm}^{-3}$）。",
+      "vars": [
+       [
+        "k_B T/q",
+        "热电压（300 K 时约 $25.85\\text{ mV}$）",
+        "\\text{V}"
+       ],
+       [
+        "n_i",
+        "本征载流子浓度",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "背栅跨导",
+      "tex": "g_{mb} = \\frac{\\partial I_D}{\\partial V_{BS}} = g_m \\frac{\\gamma}{2\\sqrt{2\\phi_F + V_{SB}}} = \\eta g_m",
+      "meaning": "描述衬底作为第二栅极对漏极电流的小信号控制能力；在饱和区成立，其中比例因子 $\\eta = g_{mb}/g_m$ 通常为 $0.1\\text{--}0.3$。",
+      "vars": [
+       [
+        "g_{mb}",
+        "背栅（衬底）跨导",
+        "\\text{S}"
+       ],
+       [
+        "g_m",
+        "主栅跨导",
+        "\\text{S}"
+       ],
+       [
+        "\\eta",
+        "体跨导与主栅跨导之比",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从零衬偏时的阈值电压表达式出发：$V_{T0} = V_{FB} + 2\\phi_F + \\frac{|Q_{d0}|}{C_{ox}}$，其中平带电压 $V_{FB}$ 与衬偏无关，而零偏耗尽电荷面密度为 $|Q_{d0}| = \\sqrt{2 q \\varepsilon_s N_A (2\\phi_F)}$。",
+     "当施加源-衬底反偏电压 $V_{SB} > 0$ 时，源端电子准费米能级相对衬底下降 $qV_{SB}$，因此表面达到强反型所需的表面势变为 $\\psi_s = 2\\phi_F + V_{SB}$。",
+     "在耗尽近似下，沟道下方耗尽层厚度变为 $W_{dm} = \\sqrt{\\frac{2\\varepsilon_s (2\\phi_F + V_{SB})}{q N_A}}$，对应的耗尽区受主电荷面密度增大为 $|Q_d(V_{SB})| = q N_A W_{dm} = \\sqrt{2 q \\varepsilon_s N_A (2\\phi_F + V_{SB})}$。",
+     "注意平带电压和维持反型层相对于源极所需的硅表面势偏移（$V_{GS}$ 中扣除 $V_{SB}$ 后的项）在以源极为参考电位时抵消了显式的 $V_{SB}$，因此 $V_{GS}$ 阈值电压仅因耗尽电荷增量而变化：$V_T(V_{SB}) = V_{FB} + 2\\phi_F + \\frac{|Q_d(V_{SB})|}{C_{ox}}$。",
+     "将 $V_T(V_{SB})$ 与 $V_{T0}$ 相减，消去 $V_{FB} + 2\\phi_F$，得 $\\Delta V_T = \\frac{|Q_d(V_{SB})| - |Q_{d0}|}{C_{ox}} = \\frac{\\sqrt{2 q \\varepsilon_s N_A}}{C_{ox}} \\left(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F}\\right)$。",
+     "定义体效应系数 $\\gamma = \\sqrt{2 q \\varepsilon_s N_A}/C_{ox}$，即得标准体效应方程 $\\Delta V_T = \\gamma(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F})$；对其求导 $-\\partial V_T/\\partial V_{BS} = \\gamma / (2\\sqrt{2\\phi_F + V_{SB}})$，再由链式法则 $g_{mb} = (\\partial I_D/\\partial V_T)(\\partial V_T/\\partial V_{BS})$ 即可得到 $g_{mb} = g_m \\cdot \\gamma / (2\\sqrt{2\\phi_F + V_{SB}})$。"
+    ],
+    "example": "已知 300 K 下某硅 NMOS 器件参数：$N_A = 1\\times 10^{17}\\text{ cm}^{-3}$，$t_{ox} = 10\\text{ nm} = 1\\times 10^{-6}\\text{ cm}$，$V_{T0} = 0.60\\text{ V}$，求施加 $V_{SB} = 1.5\\text{ V}$ 时的阈值电压 $V_T$ 与比值 $g_{mb}/g_m$。\n1. 单位面积栅氧电容：$C_{ox} = \\varepsilon_{ox}/t_{ox} = 3.453\\times 10^{-13} / 10^{-6} = 3.453\\times 10^{-7}\\text{ F/cm}^2$。\n2. 体费米势（取教科书值 $n_i = 1\\times 10^{10}\\text{ cm}^{-3}$）：$\\phi_F = 0.02585 \\ln(10^{17}/10^{10}) = 0.02585 \\times 16.118 = 0.417\\text{ V}$（若用现代值 $9.65\\times 10^9\\text{ cm}^{-3}$ 得 $0.418\\text{ V}$，差异不足 $1\\text{ mV}$），故 $2\\phi_F = 0.833\\text{ V}$。\n3. 体效应系数：$\\sqrt{2q\\varepsilon_s N_A} = \\sqrt{2\\times 1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{17}} = 1.822\\times 10^{-7}\\text{ F}\\cdot\\text{V}^{1/2}/\\text{cm}^2$，于是 $\\gamma = 1.822\\times 10^{-7} / 3.453\\times 10^{-7} = 0.528\\text{ V}^{1/2}$。\n4. 阈值偏移与新阈值：$\\Delta V_T = 0.528 \\times (\\sqrt{0.833 + 1.5} - \\sqrt{0.833}) = 0.528 \\times (1.528 - 0.913) = 0.324\\text{ V}$，因此 $V_T(1.5\\text{ V}) = 0.60 + 0.324 = 0.92\\text{ V}$。\n5. 背栅与主栅跨导比：$g_{mb}/g_m = 0.528 / (2\\times 1.528) = 0.173$（约 $17\\%$）。",
+    "numbers": "典型硅体工艺中 $\\gamma \\approx 0.2\\text{--}0.8\\text{ V}^{1/2}$，$2\\phi_F \\approx 0.7\\text{--}0.95\\text{ V}$，常见 $g_{mb}/g_m \\approx 0.1\\text{--}0.3$；在薄氧化层先进节点或全耗尽 SOI（FD-SOI）中，等效体效应可由埋氧层厚度灵活设计（约 $70\\text{--}100\\text{ mV/V}$ 背栅调制灵敏度）。",
+    "history": "1963—1964 年间，S. R. Hofstein、F. P. Heiman 与 C. T. Sah 在建立四端 MOS 晶体管理论时指出了衬底作为独立控制端的作用；随着 1960 年代中期集成 MOS 逻辑电路兴起，A. S. Grove 与 R. H. Crawford 将衬偏阈值偏移整理为经典的平方根公式。这一认识至关重要，因为集成电路中共享衬底的串联晶体管必然存在 $V_{SB}\\ne 0$，直接决定了早期 MOS 逻辑电平衰减和后来动态体偏置（ABB/FD-SOI）低功耗技术的设计。",
+    "applications": "在数字电路中，体效应会降低 NMOS 传输门传输高电平的能力（输出上限被拉低至 $V_{DD}-V_T(V_{\\text{out}})$）并增大堆叠逻辑门的延时；在低功耗处理器与 FD-SOI 芯片中，工程师反向利用体效应实施正向/反向体偏置（FBB/RBB），按需切换高性能与超低漏电模式。",
+    "misconceptions": [
+     "误区：“只要给衬底加反向偏压，阈值电压就会随 $V_{SB}$ 线性增加。”纠正：由于耗尽层宽度与总电势降成平方根关系，$\\Delta V_T$ 随 $V_{SB}$ 呈次线性（平方根）增长，$V_{SB}$ 越大，单位电压带来的额外阈值增量越小。",
+     "误区：“体效应是因为衬底有直流漏电流流进沟道导致的。”纠正：反偏源-衬底结的直流漏电流微乎其微，体效应本质上是纯静电效应——反偏加宽了耗尽区，增加了栅极必须平衡的固定电离杂质电荷。",
+     "误区：“只有 NMOS 才有体效应，PMOS 因为做在 n 阱里所以没有体效应。”纠正：PMOS 同样存在体效应；只有当每个 PMOS 独占一个独立 n 阱且将其 n 阱直接连到自身源极（$V_{BS}=0$）时，才能在电路版图上消除体效应，但这会付出显著的面积代价。"
+    ],
+    "quiz": [
+     {
+      "q": "对于长沟道硅 NMOS 晶体管，下列哪项工艺改动会最明显地减小体效应系数 $\\gamma$？",
+      "options": [
+       "提高衬底受主掺杂浓度 $N_A$",
+       "减薄栅氧化层厚度 $t_{ox}$",
+       "增大源-衬底反偏电压 $V_{SB}$",
+       "将沟道宽度 $W$ 加倍"
+      ],
+      "answer": 1,
+      "explain": "由 $\\gamma = \\sqrt{2q\\varepsilon_s N_A}/C_{ox}$ 且 $C_{ox}=\\varepsilon_{ox}/t_{ox}$ 可知，减薄 $t_{ox}$ 会增大 $C_{ox}$ 从而减小 $\\gamma$；增大 $N_A$ 反而会增大 $\\gamma$，$V_{SB}$ 与 $W$ 不影响 $\\gamma$。"
+     },
+     {
+      "q": "在 300 K 硅 NMOS 中，若将源极电位抬高使 $V_{SB} > 0$，关于沟道下方耗尽层与阈值电压的正确描述是？",
+      "options": [
+       "耗尽层变窄，$V_T$ 降低",
+       "耗尽层加宽，$V_T$ 升高",
+       "耗尽层宽度不变，仅平带电压 $V_{FB}$ 升高",
+       "耗尽层加宽，$V_T$ 降低"
+      ],
+      "answer": 1,
+      "explain": "$V_{SB}>0$ 使源-衬底结反偏、强反型所需表面势变为 $2\\phi_F+V_{SB}$，耗尽层加宽、负电离受主电荷增加，因此需要更高的栅压才能反型，$V_T$ 升高。"
+     },
+     {
+      "q": "为何 NMOS 传输门在传输逻辑高电平 $V_{DD}$ 时，输出端无法充到完整的 $V_{DD}$ 且实际损失往往大于 $V_{T0}$？",
+      "options": [
+       "因为漏极电阻随电压升高而急剧增大",
+       "因为随着输出端（源极）电位上升，$V_{SB}$ 增大导致 $V_T$ 进一步抬高，在 $V_{\\text{out}} = V_{DD} - V_T(V_{\\text{out}})$ 时即关断",
+       "因为栅氧击穿钳位了输出电压",
+       "因为衬底与漏极之间发生了正向导通"
+      ],
+      "answer": 1,
+      "explain": "充电过程中输出端作为 NMOS 的源极电位不断上升，使 $V_{SB}=V_{\\text{out}}$ 增大，体效应把阈值电压从 $V_{T0}$ 抬高到 $V_T(V_{\\text{out}})$，因此更早发生截止。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "When a MOSFET's source is reverse-biased relative to its substrate ($V_{SB} > 0$ for NMOS), the depletion region beneath the channel widens and exposes more fixed dopant charge, raising the threshold voltage $V_T$—a phenomenon known as the body effect or back-gate bias effect.",
+    "analogy": "Picture the gate and the substrate as two opposing hands controlling the channel: the gate pulls electrons to the silicon surface, while reverse-biasing the substrate pulls the floor downward beneath the channel, uncovering extra negatively charged acceptor ions. The gate must now supply additional positive charge to balance those exposed ions before it can attract the same inversion layer. Where the analogy breaks down is that nothing mechanically moves—the shift is purely electrostatic via the source–body quasi-Fermi-level split, follows a nonlinear square-root law rather than a linear pull, and breaks entirely if the source–body junction is forward-biased past roughly $0.5\\text{ V}$, turning on a parasitic diode and risking latch-up.",
+    "principle": [
+     "A MOSFET is fundamentally a four-terminal device in which the substrate (body) acts as a second, back gate. Standard threshold derivations assume the source and body are tied together ($V_{SB} = 0$), placing the onset of strong inversion at a surface potential $\\psi_s = 2\\phi_F$. When an NMOS source sits at a higher potential than its p-type body ($V_{SB} > 0$), the source–body p-n junction is reverse-biased, lowering the electron quasi-Fermi level in the channel by $qV_{SB}$ relative to the bulk. To restore an inversion electron density equal to the bulk acceptor doping $N_A$, the surface bands must bend further down to $\\psi_s = 2\\phi_F + V_{SB}$.",
+     "Under the depletion approximation, uniform substrate doping, long-channel electrostatics, and Boltzmann statistics, the maximum depletion width expands from $W_{dm0} = \\sqrt{2\\varepsilon_s(2\\phi_F)/(qN_A)}$ to $W_{dm} = \\sqrt{2\\varepsilon_s(2\\phi_F + V_{SB})/(qN_A)}$. The uncovered ionized acceptors add negative bulk charge $|\\Delta Q_d| = \\sqrt{2q\\varepsilon_s N_A}(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F})$. Because the gate must mirror this additional charge across the gate oxide capacitance $C_{ox}$, the required gate-to-source voltage increases by $\\Delta V_T = |\\Delta Q_d|/C_{ox}$. Symmetrically, for a PMOS transistor in an n-well, raising the body above the source ($V_{BS} > 0$) makes $V_{Tp}$ more negative, increasing $|V_{Tp}|$.",
+     "In the interactive visualization, increasing the source–body bias slider $V_{SB}$ pushes the depletion boundary deeper into the substrate, bends the surface energy bands further downward, and shifts the $I_D$–$V_{GS}$ transfer curve to the right—rapidly at first and then more slowly due to the square-root dependence. Increasing the doping slider $N_A$ or oxide thickness $t_{ox}$ raises the body-effect coefficient $\\gamma$, amplifying the threshold shift for the same $V_{SB}$; conversely, ultra-thin oxides (high $C_{ox}$) or lightly doped channels weaken the body effect. Raising temperature $T$ increases $n_i$ exponentially, lowering $\\phi_F$, shifting $V_{T0}$ downward, and slightly altering the curvature of $\\Delta V_T(V_{SB})$.",
+     "For small-signal analog operation, modulating the substrate voltage varies $V_T$ and therefore $I_D$, quantified by the back-gate transconductance $g_{mb} = \\partial I_D / \\partial V_{BS}$. In stacked NMOS logic, source followers, and cascode amplifiers where the upper device's source rises above ground, the body effect both reduces voltage headroom and introduces an extra dependent current source $g_{mb} v_{bs}$ that alters output impedance and voltage gain."
+    ],
+    "equations": [
+     {
+      "name": "Body-Effect Threshold Shift",
+      "tex": "\\Delta V_T = V_T(V_{SB}) - V_{T0} = \\gamma \\left( \\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F} \\right)",
+      "meaning": "Gives the increase in NMOS threshold voltage under reverse source–body bias $V_{SB} \\ge 0$; valid for long-channel, uniformly doped substrates under the depletion approximation and Boltzmann statistics. For PMOS, replace $V_{SB}$ with $V_{BS}$ and negate the right-hand side.",
+      "vars": [
+       [
+        "\\Delta V_T",
+        "Threshold voltage shift",
+        "\\text{V}"
+       ],
+       [
+        "V_{T0}",
+        "Zero-bias ($V_{SB}=0$) threshold voltage",
+        "\\text{V}"
+       ],
+       [
+        "\\gamma",
+        "Body-effect coefficient",
+        "\\text{V}^{1/2}"
+       ],
+       [
+        "\\phi_F",
+        "Bulk Fermi potential",
+        "\\text{V}"
+       ],
+       [
+        "V_{SB}",
+        "Source-to-body voltage",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Body-Effect Coefficient",
+      "tex": "\\gamma = \\frac{\\sqrt{2 q \\varepsilon_s N_A}}{C_{ox}}, \\quad C_{ox} = \\frac{\\varepsilon_{ox}}{t_{ox}}",
+      "meaning": "Measures how strongly $V_T$ responds to body bias; heavier doping or thicker oxide increases $\\gamma$. Strictly valid when $N_A$ is uniform across the depletion depth.",
+      "vars": [
+       [
+        "q",
+        "Elementary charge ($1.602\\times 10^{-19}$)",
+        "\\text{C}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Silicon permittivity ($11.7\\varepsilon_0 \\approx 1.036\\times 10^{-12}$)",
+        "\\text{F/cm}"
+       ],
+       [
+        "N_A",
+        "p-type substrate acceptor concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "C_{ox}",
+        "Gate oxide capacitance per unit area",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "t_{ox}",
+        "Gate oxide thickness",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Bulk Fermi Potential",
+      "tex": "\\phi_F = \\frac{k_B T}{q} \\ln\\left(\\frac{N_A}{n_i}\\right)",
+      "meaning": "Potential separation between intrinsic and Fermi levels in non-degenerate p-type silicon under Boltzmann statistics and complete ionization. Uses textbook $n_i \\approx 1\\times 10^{10}\\text{ cm}^{-3}$ at 300 K (modern value $9.65\\times 10^9\\text{ cm}^{-3}$).",
+      "vars": [
+       [
+        "k_B T/q",
+        "Thermal voltage ($25.85\\text{ mV}$ at 300 K)",
+        "\\text{V}"
+       ],
+       [
+        "n_i",
+        "Intrinsic carrier concentration",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "Back-Gate Transconductance",
+      "tex": "g_{mb} = \\frac{\\partial I_D}{\\partial V_{BS}} = g_m \\frac{\\gamma}{2\\sqrt{2\\phi_F + V_{SB}}} = \\eta g_m",
+      "meaning": "Small-signal drain-current sensitivity to body potential in saturation; the ratio $\\eta = g_{mb}/g_m$ typically lies in $0.1\\text{--}0.3$.",
+      "vars": [
+       [
+        "g_{mb}",
+        "Back-gate (body) transconductance",
+        "\\text{S}"
+       ],
+       [
+        "g_m",
+        "Front-gate transconductance",
+        "\\text{S}"
+       ],
+       [
+        "\\eta",
+        "Body-to-gate transconductance ratio",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the zero-body-bias threshold voltage: $V_{T0} = V_{FB} + 2\\phi_F + |Q_{d0}|/C_{ox}$, where $V_{FB}$ is the flat-band voltage and $|Q_{d0}| = \\sqrt{2q\\varepsilon_s N_A (2\\phi_F)}$ is the depletion charge per unit area at $V_{SB}=0$.",
+     "Apply a reverse bias $V_{SB} > 0$ between source and body. The electron quasi-Fermi level at the source drops by $qV_{SB}$ relative to the substrate, so reaching strong inversion requires a larger total band bending across the silicon: $\\psi_s = 2\\phi_F + V_{SB}$.",
+     "Under the depletion approximation, the depletion depth widens to $W_{dm} = \\sqrt{2\\varepsilon_s(2\\phi_F + V_{SB})/(qN_A)}$, raising the fixed acceptor charge density to $|Q_d(V_{SB})| = qN_A W_{dm} = \\sqrt{2q\\varepsilon_s N_A(2\\phi_F + V_{SB})}$.",
+     "Referenced to the source terminal, the explicit $V_{SB}$ in $\\psi_s$ cancels when writing $V_{GS} = V_{GB} - V_{SB}$, leaving only the extra oxide voltage drop needed to balance $|Q_d(V_{SB})|$: $V_T(V_{SB}) = V_{FB} + 2\\phi_F + |Q_d(V_{SB})|/C_{ox}$.",
+     "Subtract $V_{T0}$ from $V_T(V_{SB})$ to eliminate $V_{FB} + 2\\phi_F$: $\\Delta V_T = (|Q_d(V_{SB})| - |Q_{d0}|)/C_{ox} = \\frac{\\sqrt{2q\\varepsilon_s N_A}}{C_{ox}}(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F})$.",
+     "Substitute $\\gamma = \\sqrt{2q\\varepsilon_s N_A}/C_{ox}$ to obtain the body-effect equation. Differentiating $I_D$ via the chain rule, $g_{mb} = (\\partial I_D/\\partial V_T)(\\partial V_T/\\partial V_{BS}) = -g_m(-\\partial V_T/\\partial V_{SB})$, directly yields $g_{mb} = g_m \\gamma / (2\\sqrt{2\\phi_F + V_{SB}})$."
+    ],
+    "example": "Consider a silicon NMOS at $300\\text{ K}$ with $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$, $t_{ox} = 10\\text{ nm} = 1\\times 10^{-6}\\text{ cm}$, and $V_{T0} = 0.60\\text{ V}$. Find $V_T$ and $g_{mb}/g_m$ at $V_{SB} = 1.5\\text{ V}$.\n1. Gate oxide capacitance: $C_{ox} = \\varepsilon_{ox}/t_{ox} = 3.453\\times 10^{-13} / 10^{-6} = 3.453\\times 10^{-7}\\text{ F/cm}^2$.\n2. Bulk Fermi potential (using textbook $n_i = 1\\times 10^{10}\\text{ cm}^{-3}$): $\\phi_F = 0.02585\\ln(10^{17}/10^{10}) = 0.02585\\times 16.118 = 0.417\\text{ V}$ (modern $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$ gives $0.418\\text{ V}$, a $<1\\text{ mV}$ difference), so $2\\phi_F = 0.833\\text{ V}$.\n3. Body-effect coefficient: $\\sqrt{2q\\varepsilon_s N_A} = \\sqrt{2\\times 1.602\\times 10^{-19}\\times 1.036\\times 10^{-12}\\times 10^{17}} = 1.822\\times 10^{-7}\\text{ F}\\cdot\\text{V}^{1/2}/\\text{cm}^2$, giving $\\gamma = 1.822\\times 10^{-7} / 3.453\\times 10^{-7} = 0.528\\text{ V}^{1/2}$.\n4. Threshold shift: $\\Delta V_T = 0.528(\\sqrt{0.833 + 1.5} - \\sqrt{0.833}) = 0.528(1.528 - 0.913) = 0.324\\text{ V}$, so $V_T(1.5\\text{ V}) = 0.60 + 0.324 = 0.92\\text{ V}$.\n5. Transconductance ratio: $g_{mb}/g_m = 0.528 / (2\\times 1.528) = 0.173$ (about $17\\%$).",
+    "numbers": "Typical bulk silicon CMOS has $\\gamma \\approx 0.2\\text{--}0.8\\text{ V}^{1/2}$, $2\\phi_F \\approx 0.7\\text{--}0.95\\text{ V}$, and $g_{mb}/g_m \\approx 0.1\\text{--}0.3$; in ultra-thin FD-SOI, engineered back-gate coupling provides roughly $70\\text{--}100\\text{ mV/V}$ of dynamic $V_T$ tuning.",
+    "history": "In 1963–1964, S. R. Hofstein, F. P. Heiman, and C. T. Sah analyzed four-terminal MOS physics and identified substrate bias as a second gate control; by 1967, A. S. Grove and R. H. Crawford formalized the square-root body-effect equation for MOS integrated circuits. Understanding this effect was essential because stacked transistors sharing a common substrate suffer $V_T$ shifts, and decades later it enabled adaptive body biasing and FD-SOI low-power design.",
+    "applications": "In digital logic, the body effect degrades high-level voltage transmission through NMOS pass transistors (limiting output to $V_{DD} - V_T(V_{\\text{out}})$) and slows stacked gates; in low-power SoCs and FD-SOI chips, forward and reverse body biasing actively trade off speed against standby leakage.",
+    "misconceptions": [
+     "Misconception: \"Threshold voltage increases linearly with reverse body bias $V_{SB}$.\" Correction: Because depletion depth grows as the square root of total potential drop, $\\Delta V_T$ increases sublinearly with $V_{SB}$, flattening at higher biases.",
+     "Misconception: \"The body effect is caused by DC leakage current flowing from the substrate into the channel.\" Correction: Reverse junction leakage is negligible; the shift is purely electrostatic, arising from additional fixed ionized dopant charge inside the widened depletion layer.",
+     "Misconception: \"PMOS transistors have no body effect because they sit in an n-well.\" Correction: PMOS devices exhibit the exact same physics; body effect disappears only if each PMOS is given its own isolated n-well tied to its source ($V_{BS}=0$), which costs substantial chip area."
+    ],
+    "quiz": [
+     {
+      "q": "For a long-channel silicon NMOS, which process change most directly reduces the body-effect coefficient $\\gamma$?",
+      "options": [
+       "Increasing substrate acceptor doping $N_A$",
+       "Reducing gate oxide thickness $t_{ox}$",
+       "Increasing reverse bias $V_{SB}$",
+       "Doubling the channel width $W$"
+      ],
+      "answer": 1,
+      "explain": "Since $\\gamma = \\sqrt{2q\\varepsilon_s N_A}/C_{ox}$ with $C_{ox}=\\varepsilon_{ox}/t_{ox}$, thinning $t_{ox}$ increases $C_{ox}$ and lowers $\\gamma$. Higher $N_A$ increases $\\gamma$, while $V_{SB}$ and $W$ do not change $\\gamma$."
+     },
+     {
+      "q": "When a silicon NMOS has its source raised above its p-type body ($V_{SB} > 0$), what happens to the channel depletion region and threshold voltage?",
+      "options": [
+       "The depletion region narrows and $V_T$ decreases",
+       "The depletion region widens and $V_T$ increases",
+       "The depletion width is unchanged, but $V_{FB}$ increases",
+       "The depletion region widens and $V_T$ decreases"
+      ],
+      "answer": 1,
+      "explain": "Reverse-biasing the source–body junction increases the band bending needed for strong inversion to $2\\phi_F + V_{SB}$, widening the depletion layer and adding negative acceptor charge that raises $V_T$."
+     },
+     {
+      "q": "Why does an NMOS pass transistor passing a logic high ($V_{DD}$) stop charging at a voltage lower than $V_{DD} - V_{T0}$?",
+      "options": [
+       "Drain resistance rises sharply at high voltages",
+       "As the output (source) voltage rises, $V_{SB}$ grows and raises $V_T$ via the body effect, shutting the transistor off at $V_{\\text{out}} = V_{DD} - V_T(V_{\\text{out}})$",
+       "Gate-oxide breakdown clamps the output node",
+       "The drain–body junction becomes forward-biased"
+      ],
+      "answer": 1,
+      "explain": "During charging, the rising output node acts as the source, increasing $V_{SB}$ and pushing $V_T$ above $V_{T0}$, so the device cuts off earlier than $V_{DD} - V_{T0}$."
+     }
+    ]
+   }
+  },
+  "clm": {
+   "zh": {
+    "summary": "当 MOSFET 进入饱和区后继续增大漏源电压 $V_{DS}$ 时，漏端耗尽区向源极方向扩展并推动夹断点前移，使有效导电沟道长度 $L_{\\text{eff}} = L - \\Delta L$ 缩短，从而导致饱和漏极电流 $I_D$ 随 $V_{DS}$ 缓慢上升、输出电阻有限。",
+    "analogy": "可以把饱和区的沟道想象成一条向瀑布倾泻的河道：只要水到达瀑布边缘（夹断点），就会被强电场迅速冲入漏极。如果加大漏极电压，就像瀑布悬崖不断向河流上游崩塌后退，河道变短了，水流遇到的总阻力随之减小，于是流量不升反降……不对，流量反而变大了！这个类比的局限在于，真实的夹断区并非没有电荷的“真空悬崖”，而是存在高速漂移（甚至速度饱和）的电子流与二维电场分布，且沟道缩短幅度受到漏端掺杂和栅氧电容的静电屏蔽限制。",
+    "principle": [
+     "在理想长沟道平方律模型（渐进沟道近似，GCA）中，当 $V_{DS}$ 达到饱和电压 $V_{DS,\\text{sat}} = V_{GS} - V_T$ 时，沟道在漏极边缘（$y=L$）发生夹断，之后继续增大 $V_{DS}$ 被认为不会改变沟道内部电势分布，因此 $I_D$ 保持恒定、输出电阻 $r_o = \\infty$。但在真实器件中，超出 $V_{DS,\\text{sat}}$ 的多余压降 $V_{DS} - V_{DS,\\text{sat}}$ 落在漏极与夹断点之间的高场耗尽区上，使该耗尽区宽度 $\\Delta L$ 随 $V_{DS}$ 增大而向源极侵入。",
+     "在夹断点（$y = L - \\Delta L$）处，沟道电势仍维持在 $V_{DS,\\text{sat}}$，而从源极到夹断点的有效反型沟道长度缩短为 $L_{\\text{eff}} = L - \\Delta L$。由于该段沟道的两端压降仍固定为 $V_{DS,\\text{sat}}$，其平均纵向电场增强、等效电阻按 $(L-\\Delta L)/L$ 比例减小，因而漏极电流增大为 $I_D = I_{D,\\text{sat}} \\cdot \\frac{L}{L - \\Delta L}$。从夹断点注入漏端耗尽区的电子，则在强横向电场下迅速漂移并被漏极收集。",
+     "在 $\\Delta L \\ll L$ 的一阶近似下，可将 $L/(L-\\Delta L) \\approx 1 + \\Delta L/L$ 线性化为电路设计常用的紧凑模型 $I_D \\approx I_{D,\\text{sat}}[1 + \\lambda (V_{DS} - V_{DS,\\text{sat}})]$（常简写为 $1 + \\lambda V_{DS}$），其中沟道长度调制系数 $\\lambda \\propto 1/L$。需要指出的是，简单的一维突变耗尽近似 $\\Delta L = \\sqrt{\\frac{2\\varepsilon_s}{qN_A}(V_{DS}-V_{DS,\\text{sat}})}$ 忽略了夹断点处的初始纵向电场与栅极的二维静电屏蔽；在短沟道器件中需采用准二维（quasi-2D）指数/对数模型，且常与速度饱和及漏致势垒降低（DIBL）同时出现。",
+     "在交互动画中向右拖动 $V_{DS}$ 滑块越过 $V_{DS,\\text{sat}}$ 后，你会看到漏端耗尽区向左推移、夹断点明显离开漏极边缘，同时输出特性曲线 $I_D$–$V_{DS}$ 在饱和区不再水平，而是呈现一条向上倾斜的斜线。将沟道长度 $L$ 滑块调小时，相同的 $\\Delta L$ 占 $L$ 的比例成倍放大，饱和区斜率立刻变陡（$\\lambda$ 增大、$r_o$ 急剧下降）；调高衬底掺杂 $N_A$ 则会压缩漏端耗尽区宽度 $\\Delta L$，使饱和曲线变得更平坦。"
+    ],
+    "equations": [
+     {
+      "name": "有效沟道缩短电流关系",
+      "tex": "I_D = I_{D,\\text{sat}} \\frac{L}{L - \\Delta L} \\approx I_{D,\\text{sat}} \\left(1 + \\frac{\\Delta L}{L}\\right)",
+      "meaning": "给出饱和区中因夹断点前移 $\\Delta L$ 引起的电流放大；右侧一阶展开要求 $\\Delta L \\ll L$，且假设夹断点左侧仍满足渐进沟道近似。",
+      "vars": [
+       [
+        "I_D",
+        "实际饱和漏极电流",
+        "\\text{A}"
+       ],
+       [
+        "I_{D,\\text{sat}}",
+        "夹断起始点（$V_{DS}=V_{DS,\\text{sat}}$）的饱和电流",
+        "\\text{A}"
+       ],
+       [
+        "L",
+        "冶金沟道长度",
+        "\\text{cm}"
+       ],
+       [
+        "\\Delta L",
+        "漏端夹断耗尽区侵入长度",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "一维耗尽近似夹断长度",
+      "tex": "\\Delta L = \\sqrt{\\frac{2\\varepsilon_s}{q N_A}\\left(V_{DS} - V_{DS,\\text{sat}}\\right)}",
+      "meaning": "基于一维单边突变结耗尽近似估算 $\\Delta L$；忽略了夹断点处的横向电场与栅极的二维电场耦合，通常高估短沟道器件的 $\\Delta L$，但清晰揭示了随 $V_{DS}$ 和 $N_A$ 的变化趋势。",
+      "vars": [
+       [
+        "\\varepsilon_s",
+        "硅介电常数（$1.036\\times 10^{-12}$）",
+        "\\text{F/cm}"
+       ],
+       [
+        "N_A",
+        "p 型衬底掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "V_{DS}",
+        "漏源电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{DS,\\text{sat}}",
+        "饱和起始漏源电压",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "紧凑模型与输出电阻",
+      "tex": "I_D = \\frac{1}{2}\\mu_n C_{ox}\\frac{W}{L}(V_{GS} - V_T)^2 \\left[1 + \\lambda (V_{DS} - V_{DS,\\text{sat}})\\right], \\quad r_o = \\left(\\frac{\\partial I_D}{\\partial V_{DS}}\\right)^{-1} \\approx \\frac{1}{\\lambda I_{D,\\text{sat}}}",
+      "meaning": "SPICE Level 1 与模拟电路分析中最常用的饱和区模型；$V_A = 1/\\lambda$ 称为等效厄利电压（Early voltage），适用于 $V_{DS} \\ge V_{DS,\\text{sat}}$ 且 $\\lambda V_{DS} \\ll 1$。",
+      "vars": [
+       [
+        "\\lambda",
+        "沟道长度调制系数（$\\propto 1/L$）",
+        "\\text{V}^{-1}"
+       ],
+       [
+        "r_o",
+        "小信号输出电阻",
+        "\\Omega"
+       ],
+       [
+        "\\mu_n",
+        "沟道电子有效迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "W/L",
+        "沟道宽长比",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "单管本征电压增益",
+      "tex": "A_{v0} = g_m r_o \\approx \\frac{2}{\\lambda (V_{GS} - V_T)}",
+      "meaning": "表征单个 MOSFET 在饱和区所能达到的理论最大直流电压增益（平方律近似下）；沟道长度调制直接限制了模拟放大器增益。",
+      "vars": [
+       [
+        "A_{v0}",
+        "单管本征电压增益",
+        "\\text{V/V}"
+       ],
+       [
+        "g_m",
+        "跨导（$= 2I_{D,\\text{sat}}/(V_{GS}-V_T)$）",
+        "\\text{S}"
+       ],
+       [
+        "V_{GS}-V_T",
+        "过驱动电压",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在长沟道平方律模型中，饱和起始点 $V_{DS} = V_{DS,\\text{sat}} = V_{GS} - V_T$ 处的漏极电流为 $I_{D,\\text{sat}} = \\frac{1}{2}\\mu_n C_{ox}\\frac{W}{L}(V_{GS}-V_T)^2$。",
+     "当 $V_{DS} > V_{DS,\\text{sat}}$ 时，夹断点从 $y=L$ 向源端移动 $\\Delta L$；在 $0 \\le y \\le L - \\Delta L$ 区间内沟道电压仍从 $0$ 升至 $V_{DS,\\text{sat}}$，因此有效沟道长度变为 $L_{\\text{eff}} = L - \\Delta L$。",
+     "将 $I_{D,\\text{sat}}$ 表达式中的 $L$ 替换为 $L - \\Delta L$，立即得到 $I_D = I_{D,\\text{sat}} \\frac{L}{L - \\Delta L}$。",
+     "对夹断点与漏极之间的耗尽区应用一维突变耗尽近似（忽略夹断点处横向电场，并将压降 $V_{DS}-V_{DS,\\text{sat}}$ 全部归入耗尽层），得 $\\Delta L = \\sqrt{\\frac{2\\varepsilon_s}{qN_A}(V_{DS} - V_{DS,\\text{sat}})}$。",
+     "对 $I_D$ 关于 $V_{DS}$ 求偏导可得小信号输出电导：$g_{ds} = \\frac{\\partial I_D}{\\partial V_{DS}} = \\frac{I_D}{L - \\Delta L}\\frac{\\partial (\\Delta L)}{\\partial V_{DS}}$，其倒数即为输出电阻 $r_o = 1/g_{ds}$。",
+     "为便于电路手算，在工作点附近将 $L/(L-\\Delta L)$ 线性化为 $1 + \\lambda(V_{DS} - V_{DS,\\text{sat}})$，于是 $\\lambda \\approx \\frac{1}{L}\\frac{\\partial (\\Delta L)}{\\partial V_{DS}} \\propto 1/L$，并且 $r_o \\approx 1/(\\lambda I_{D,\\text{sat}})$。"
+    ],
+    "example": "某 300 K 硅 NMOS 器件的 $L = 1.0\\text{ }\\mu\\text{m}$，$N_A = 5\\times 10^{16}\\text{ cm}^{-3}$，过驱动电压 $V_{GS}-V_T = 0.50\\text{ V}$（长沟道下 $V_{DS,\\text{sat}} = 0.50\\text{ V}$），在夹断起始点处 $I_{D,\\text{sat}} = 0.20\\text{ mA}$。用一维耗尽近似计算 $V_{DS} = 1.50\\text{ V}$ 时的 $\\Delta L$、$I_D$ 和小信号输出电阻 $r_o$。\n1. 耗尽区系数：$2\\varepsilon_s/(qN_A) = (2\\times 1.036\\times 10^{-12}) / (1.602\\times 10^{-19}\\times 5\\times 10^{16}) = 2.587\\times 10^{-10}\\text{ cm}^2/\\text{V}$。\n2. 夹断区侵入长度（$V_{DS} - V_{DS,\\text{sat}} = 1.00\\text{ V}$）：$\\Delta L = \\sqrt{2.587\\times 10^{-10}\\times 1.00} = 1.608\\times 10^{-5}\\text{ cm} = 0.161\\text{ }\\mu\\text{m}$，约占总沟道长度的 $16.1\\%$。\n3. 饱和漏极电流：$I_D = I_{D,\\text{sat}}\\frac{L}{L-\\Delta L} = 0.20\\times \\frac{1.0}{1.0 - 0.161} = 0.238\\text{ mA}$。\n4. 局部斜率与输出电阻：$\\frac{d(\\Delta L)}{dV_{DS}} = \\frac{\\Delta L}{2(V_{DS}-V_{DS,\\text{sat}})} = \\frac{0.161}{2\\times 1.00} = 0.0804\\text{ }\\mu\\text{m/V}$，于是 $g_{ds} = \\frac{I_D}{L-\\Delta L}\\frac{d(\\Delta L)}{dV_{DS}} = \\frac{0.238\\text{ mA}}{0.839\\text{ }\\mu\\text{m}}\\times 0.0804\\text{ }\\mu\\text{m/V} = 22.8\\text{ }\\mu\\text{S}$，故 $r_o = 1/g_{ds} = 43.8\\text{ k}\\Omega$（对应局部 $\\lambda \\approx 1/(r_o I_{D,\\text{sat}}) = 0.114\\text{ V}^{-1}$，$V_A \\approx 8.8\\text{ V}$）。",
+    "numbers": "长沟道工艺（$L \\ge 1\\text{ }\\mu\\text{m}$）中 $\\lambda \\approx 0.01\\text{--}0.1\\text{ V}^{-1}$（$V_A \\approx 10\\text{--}100\\text{ V}$），单管本征增益 $g_m r_o$ 可达 $50\\text{--}200$；在深亚微米短沟道（$L < 100\\text{ nm}$）器件中，$\\lambda$ 可升至 $0.2\\text{--}1\\text{ V}^{-1}$ 以上，$g_m r_o$ 常跌落至 $5\\text{--}20$。",
+    "history": "1964 年，V. G. K. Reddi 与 C. T. Sah 首次定量分析了 MOSFET 饱和区因夹断点移动引起的有限输出电导；1968 年 H. Shichman 与 D. A. Hodges 在电路仿真模型中引入简洁的 $\\lambda$ 因子（成为后来 SPICE Level 1 的标准形式），1969 年 D. Frohman-Bentchkowsky 与 A. S. Grove 建立了经典的漏端耗尽区解析模型。随着器件尺寸持续微缩，沟道长度调制成为限制模拟放大器增益与电流镜精度的核心非理想效应。",
+    "applications": "在模拟集成电路设计中，设计师常刻意选用非最小沟道长度（如 $3L_{\\min}$–$10L_{\\min}$）或采用共源共栅（cascode）结构来抑制沟道长度调制、提高电流镜匹配精度和运算放大器直流增益。",
+    "misconceptions": [
+     "误区：“饱和区 $I_D$ 随 $V_{DS}$ 增大是因为漏端夹断后沟道完全断开了，电子只能靠漏极雪崩击穿流过去。”纠正：夹断只是该点表面反型层厚度缩到极薄，载流子在强电场下以高速连续漂移通过漏端耗尽区，无需雪崩击穿；电流增大是因为未夹断沟道段变短了。",
+     "误区：“$\\lambda$ 是由工艺完全决定的常数，与晶体管尺寸和偏置无关。”纠正：$\\lambda$ 近似与沟道长度成反比（$\\lambda \\propto 1/L$），增大 $L$ 能显著减小 $\\lambda$；此外严格来看 $\\Delta L \\propto \\sqrt{V_{DS}-V_{DS,\\text{sat}}}$，因此输出电导 $g_{ds}$ 也会随 $V_{DS}$ 略有变化。",
+     "误区：“短沟道 MOSFET 饱和区曲线斜率变陡全都是沟道长度调制造成的。”纠正：在亚 $100\\text{ nm}$ 器件中，漏致势垒降低（DIBL，即高 $V_{DS}$ 直接拉低源端势垒、降低 $V_T$）往往与 CLM 共同抬高饱和区输出电导，甚至在超短沟道中占据主导。"
+    ],
+    "quiz": [
+     {
+      "q": "保持过驱动电压 $V_{GS}-V_T$ 和电流 $I_{D,\\text{sat}}$ 不变（同步将 $W$ 与 $L$ 一起放大为原来的 2 倍），小信号输出电阻 $r_o$ 近似如何变化？",
+      "options": [
+       "减小为原来的 $1/2$",
+       "保持不变",
+       "增大为原来的 $2$ 倍",
+       "增大为原来的 $4$ 倍"
+      ],
+      "answer": 2,
+      "explain": "由于 $\\lambda \\propto 1/L$，将 $L$ 加倍会使 $\\lambda$ 减半；在 $I_{D,\\text{sat}}$ 不变时，$r_o \\approx 1/(\\lambda I_{D,\\text{sat}})$ 增大为原来的 $2$ 倍。"
+     },
+     {
+      "q": "在简单的一维耗尽近似下，当 $V_{DS} > V_{DS,\\text{sat}}$ 时，增大衬底掺杂浓度 $N_A$ 对沟道长度调制的影响是？",
+      "options": [
+       "漏端耗尽区侵入长度 $\\Delta L$ 减小，饱和区 $I_D$–$V_{DS}$ 曲线更平坦",
+       "$\\Delta L$ 增大，饱和区曲线更陡峭",
+       "$\\Delta L$ 不变，仅 $V_{DS,\\text{sat}}$ 改变",
+       "导致器件立即失去饱和区"
+      ],
+      "answer": 0,
+      "explain": "由 $\\Delta L = \\sqrt{2\\varepsilon_s(V_{DS}-V_{DS,\\text{sat}})/(qN_A)}$ 可知，提高 $N_A$ 会缩短耗尽区宽度 $\\Delta L$，减弱沟道长度调制效应，使饱和区更平坦。"
+     },
+     {
+      "q": "对一个工作在饱和区的 MOSFET，若已知 $\\lambda = 0.05\\text{ V}^{-1}$、$I_{D,\\text{sat}} = 0.40\\text{ mA}$，其小信号输出电阻 $r_o$ 约为多少？",
+      "options": [
+       "$5\\text{ k}\\Omega$",
+       "$20\\text{ k}\\Omega$",
+       "$50\\text{ k}\\Omega$",
+       "$200\\text{ k}\\Omega$"
+      ],
+      "answer": 2,
+      "explain": "$r_o \\approx 1/(\\lambda I_{D,\\text{sat}}) = 1/(0.05\\text{ V}^{-1} \\times 0.40\\times 10^{-3}\\text{ A}) = 50\\text{ k}\\Omega$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In a saturated MOSFET, raising the drain-to-source voltage $V_{DS}$ above $V_{DS,\\text{sat}}$ widens the drain depletion region toward the source, shortening the effective channel length $L_{\\text{eff}} = L - \\Delta L$ and causing $I_D$ to slope upward with a finite output resistance $r_o$.",
+    "analogy": "Imagine the conducting channel as a river feeding a waterfall at the pinch-off point: once water reaches the cliff edge, strong gravity sweeps it straight into the drain basin. Increasing $V_{DS}$ erodes the cliff upstream so the river becomes shorter, reducing its total flow resistance and allowing a larger current to flow. The analogy fails in that the drain depletion zone is not empty air—carriers drift continuously across it at high (often saturated) velocity under a two-dimensional electric field shaped by both the drain and the gate.",
+    "principle": [
+     "In the ideal long-channel gradual-channel approximation (GCA), once $V_{DS}$ reaches $V_{DS,\\text{sat}} = V_{GS} - V_T$, the inversion layer pinches off at the drain edge ($y = L$) and any further rise in $V_{DS}$ leaves the channel untouched, predicting flat $I_D$ and infinite output resistance. In a real MOSFET, the excess voltage $V_{DS} - V_{DS,\\text{sat}}$ drops across a high-field depletion region between the drain and the pinch-off point, pushing that pinch-off point a distance $\\Delta L$ back toward the source.",
+     "Because the potential at the moving pinch-off point ($y = L - \\Delta L$) remains clamped near $V_{DS,\\text{sat}}$, the voltage across the remaining inverted channel is unchanged while its length shrinks to $L_{\\text{eff}} = L - \\Delta L$. A shorter channel with the same endpoint voltage carries proportionally more current, $I_D = I_{D,\\text{sat}} \\cdot \\frac{L}{L - \\Delta L}$. Electrons reaching the pinch-off point are injected into the drain depletion zone and swept rapidly into the drain by the strong lateral field.",
+     "For $\\Delta L \\ll L$, expanding $L/(L - \\Delta L) \\approx 1 + \\Delta L/L$ motivates the compact circuit model $I_D = I_{D,\\text{sat}}[1 + \\lambda (V_{DS} - V_{DS,\\text{sat}})]$ (often simplified to $1 + \\lambda V_{DS}$), where the channel-length modulation parameter scales as $\\lambda \\propto 1/L$. While the classic 1D abrupt depletion formula $\\Delta L = \\sqrt{\\frac{2\\varepsilon_s}{qN_A}(V_{DS} - V_{DS,\\text{sat}})}$ captures the basic physics, it neglects the nonzero lateral field at pinch-off and 2D gate screening; short-channel modeling requires quasi-2D solutions and must separate CLM from velocity saturation and drain-induced barrier lowering (DIBL).",
+     "In the interactive simulation, sliding $V_{DS}$ past $V_{DS,\\text{sat}}$ visibly expands the drain depletion zone leftward, pulls the pinch-off point away from the drain, and tilts the saturated $I_D$–$V_{DS}$ curve upward. Shortening the channel-length slider $L$ magnifies $\\Delta L/L$, steepening the saturation slope (higher $\\lambda$, lower $r_o$). Raising the substrate doping $N_A$ shrinks $\\Delta L$ and flattens the output curve."
+    ],
+    "equations": [
+     {
+      "name": "Effective-Length Current Scaling",
+      "tex": "I_D = I_{D,\\text{sat}} \\frac{L}{L - \\Delta L} \\approx I_{D,\\text{sat}} \\left(1 + \\frac{\\Delta L}{L}\\right)",
+      "meaning": "Relates saturation current enhancement to channel shortening $\\Delta L$; the first-order expansion requires $\\Delta L \\ll L$ and assumes GCA holds to the left of the pinch-off point.",
+      "vars": [
+       [
+        "I_D",
+        "Actual drain current in saturation",
+        "\\text{A}"
+       ],
+       [
+        "I_{D,\\text{sat}}",
+        "Drain current at pinch-off onset ($V_{DS}=V_{DS,\\text{sat}}$)",
+        "\\text{A}"
+       ],
+       [
+        "L",
+        "Metallurgical channel length",
+        "\\text{cm}"
+       ],
+       [
+        "\\Delta L",
+        "Pinch-off depletion length",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "1D Depletion-Approximation Pinch-Off Length",
+      "tex": "\\Delta L = \\sqrt{\\frac{2\\varepsilon_s}{q N_A}\\left(V_{DS} - V_{DS,\\text{sat}}\\right)}",
+      "meaning": "Estimates $\\Delta L$ using a 1D one-sided abrupt depletion model; neglects lateral field at pinch-off and 2D gate electrostatics, so it overestimates $\\Delta L$ in short channels but reveals the dependence on $V_{DS}$ and $N_A$.",
+      "vars": [
+       [
+        "\\varepsilon_s",
+        "Silicon permittivity ($1.036\\times 10^{-12}$)",
+        "\\text{F/cm}"
+       ],
+       [
+        "N_A",
+        "p-type substrate acceptor concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "V_{DS}",
+        "Drain-to-source voltage",
+        "\\text{V}"
+       ],
+       [
+        "V_{DS,\\text{sat}}",
+        "Saturation onset voltage",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Compact Model & Output Resistance",
+      "tex": "I_D = \\frac{1}{2}\\mu_n C_{ox}\\frac{W}{L}(V_{GS} - V_T)^2 \\left[1 + \\lambda (V_{DS} - V_{DS,\\text{sat}})\\right], \\quad r_o = \\left(\\frac{\\partial I_D}{\\partial V_{DS}}\\right)^{-1} \\approx \\frac{1}{\\lambda I_{D,\\text{sat}}}",
+      "meaning": "Standard circuit-level saturation model (SPICE Level 1); $V_A = 1/\\lambda$ is the Early-equivalent voltage. Valid for $V_{DS} \\ge V_{DS,\\text{sat}}$ and $\\lambda V_{DS} \\ll 1$.",
+      "vars": [
+       [
+        "\\lambda",
+        "Channel-length modulation parameter ($\\propto 1/L$)",
+        "\\text{V}^{-1}"
+       ],
+       [
+        "r_o",
+        "Small-signal output resistance",
+        "\\Omega"
+       ],
+       [
+        "\\mu_n",
+        "Effective electron channel mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "W/L",
+        "Channel width-to-length ratio",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Intrinsic Single-Transistor Gain",
+      "tex": "A_{v0} = g_m r_o \\approx \\frac{2}{\\lambda (V_{GS} - V_T)}",
+      "meaning": "Upper bound on DC voltage gain for a single square-law MOSFET in saturation; directly degraded by channel-length modulation.",
+      "vars": [
+       [
+        "A_{v0}",
+        "Intrinsic voltage gain",
+        "\\text{V/V}"
+       ],
+       [
+        "g_m",
+        "Transconductance ($2I_{D,\\text{sat}}/(V_{GS}-V_T)$)",
+        "\\text{S}"
+       ],
+       [
+        "V_{GS}-V_T",
+        "Overdrive voltage",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the long-channel square-law drain current at saturation onset $V_{DS} = V_{DS,\\text{sat}} = V_{GS} - V_T$: $I_{D,\\text{sat}} = \\frac{1}{2}\\mu_n C_{ox}\\frac{W}{L}(V_{GS}-V_T)^2$.",
+     "For $V_{DS} > V_{DS,\\text{sat}}$, the pinch-off point recedes from $y=L$ to $y = L - \\Delta L$. Over the remaining channel $0 \\le y \\le L - \\Delta L$, the channel potential still rises from $0$ to $V_{DS,\\text{sat}}$.",
+     "Replacing $L$ with the effective length $L_{\\text{eff}} = L - \\Delta L$ in the saturation-onset current gives $I_D = I_{D,\\text{sat}} \\frac{L}{L - \\Delta L}$.",
+     "Applying the 1D one-sided abrupt depletion approximation to the excess voltage $V_{DS} - V_{DS,\\text{sat}}$ dropped across the drain depletion region yields $\\Delta L = \\sqrt{\\frac{2\\varepsilon_s}{qN_A}(V_{DS} - V_{DS,\\text{sat}})}$.",
+     "Differentiating $I_D$ with respect to $V_{DS}$ gives the output conductance $g_{ds} = \\frac{\\partial I_D}{\\partial V_{DS}} = \\frac{I_D}{L - \\Delta L}\\frac{\\partial(\\Delta L)}{\\partial V_{DS}}$, and $r_o = 1/g_{ds}$.",
+     "Linearizing $L/(L-\\Delta L)$ around a bias point as $1 + \\lambda(V_{DS} - V_{DS,\\text{sat}})$ defines $\\lambda \\approx \\frac{1}{L}\\frac{\\partial(\\Delta L)}{\\partial V_{DS}} \\propto 1/L$ and the familiar circuit relation $r_o \\approx 1/(\\lambda I_{D,\\text{sat}})$."
+    ],
+    "example": "A silicon NMOS at $300\\text{ K}$ has $L = 1.0\\text{ }\\mu\\text{m}$, $N_A = 5\\times 10^{16}\\text{ cm}^{-3}$, $V_{GS} - V_T = 0.50\\text{ V}$ (so $V_{DS,\\text{sat}} = 0.50\\text{ V}$), and $I_{D,\\text{sat}} = 0.20\\text{ mA}$ at pinch-off. Using the 1D depletion approximation, find $\\Delta L$, $I_D$, and $r_o$ at $V_{DS} = 1.50\\text{ V}$.\n1. Depletion factor: $2\\varepsilon_s/(qN_A) = (2\\times 1.036\\times 10^{-12})/(1.602\\times 10^{-19}\\times 5\\times 10^{16}) = 2.587\\times 10^{-10}\\text{ cm}^2/\\text{V}$.\n2. Pinch-off length ($V_{DS}-V_{DS,\\text{sat}} = 1.00\\text{ V}$): $\\Delta L = \\sqrt{2.587\\times 10^{-10}\\times 1.00} = 1.608\\times 10^{-5}\\text{ cm} = 0.161\\text{ }\\mu\\text{m}$ ($16.1\\%$ of $L$).\n3. Drain current: $I_D = 0.20\\times \\frac{1.0}{1.0 - 0.161} = 0.238\\text{ mA}$.\n4. Local output resistance: $\\frac{d(\\Delta L)}{dV_{DS}} = \\frac{\\Delta L}{2(V_{DS}-V_{DS,\\text{sat}})} = 0.0804\\text{ }\\mu\\text{m/V}$, so $g_{ds} = \\frac{0.238\\text{ mA}}{0.839\\text{ }\\mu\\text{m}}\\times 0.0804\\text{ }\\mu\\text{m/V} = 22.8\\text{ }\\mu\\text{S}$ and $r_o = 1/g_{ds} = 43.8\\text{ k}\\Omega$ (corresponding to local $\\lambda \\approx 1/(r_o I_{D,\\text{sat}}) = 0.114\\text{ V}^{-1}$, $V_A \\approx 8.8\\text{ V}$).",
+    "numbers": "Long-channel MOSFETs ($L \\ge 1\\text{ }\\mu\\text{m}$) typically exhibit $\\lambda \\approx 0.01\\text{--}0.1\\text{ V}^{-1}$ ($V_A \\approx 10\\text{--}100\\text{ V}$) and intrinsic gain $g_m r_o \\approx 50\\text{--}200$; in sub-100 nm devices, $\\lambda$ rises above $0.2\\text{--}1\\text{ V}^{-1}$ and $g_m r_o$ often drops to $5\\text{--}20$.",
+    "history": "In 1964, V. G. K. Reddi and C. T. Sah first modeled finite MOSFET output conductance from pinch-off movement; H. Shichman and D. A. Hodges (1968) introduced the compact $\\lambda$ parameter into circuit simulation (SPICE Level 1), and D. Frohman-Bentchkowsky and A. S. Grove (1969) formulated the classic drain-depletion analysis. As channel lengths scaled downward, CLM became a primary bottleneck for analog voltage gain and current-mirror accuracy.",
+    "applications": "Analog designers routinely use longer-than-minimum channel lengths ($3L_{\\min}$–$10L_{\\min}$) or cascode stages to suppress channel-length modulation, boosting op-amp DC gain and current-mirror matching.",
+    "misconceptions": [
+     "Misconception: \"Saturation current rises with $V_{DS}$ because the pinched-off channel breaks open and avalanche breakdown carries the current.\" Correction: Pinch-off merely reduces inversion density at one point; electrons still drift rapidly through the drain depletion region without avalanche, and current rises because the unpinched channel is shorter.",
+     "Misconception: \"$\\lambda$ is a fixed process constant independent of transistor geometry and bias.\" Correction: $\\lambda$ scales roughly as $1/L$, so lengthening the channel strongly raises $r_o$; moreover, because $\\Delta L \\propto \\sqrt{V_{DS}-V_{DS,\\text{sat}}}$, $g_{ds}$ varies somewhat with $V_{DS}$.",
+     "Misconception: \"All saturation-region output slope in nanoscale MOSFETs comes solely from CLM.\" Correction: Below $100\\text{ nm}$, drain-induced barrier lowering (DIBL)—where high $V_{DS}$ lowers the source barrier and $V_T$—acts alongside CLM and often dominates $g_{ds}$."
+    ],
+    "quiz": [
+     {
+      "q": "If you double both $W$ and $L$ of a saturated MOSFET while holding $V_{GS}-V_T$ and $I_{D,\\text{sat}}$ constant, how does $r_o$ approximately change?",
+      "options": [
+       "It halves",
+       "It stays unchanged",
+       "It doubles",
+       "It quadruples"
+      ],
+      "answer": 2,
+      "explain": "Since $\\lambda \\propto 1/L$, doubling $L$ halves $\\lambda$. With $I_{D,\\text{sat}}$ unchanged, $r_o \\approx 1/(\\lambda I_{D,\\text{sat}})$ doubles."
+     },
+     {
+      "q": "Under the 1D depletion approximation in saturation ($V_{DS} > V_{DS,\\text{sat}}$), how does increasing substrate doping $N_A$ affect channel-length modulation?",
+      "options": [
+       "$\\Delta L$ shrinks and the saturated $I_D$–$V_{DS}$ curve becomes flatter",
+       "$\\Delta L$ grows and the curve becomes steeper",
+       "$\\Delta L$ is unaffected; only $V_{DS,\\text{sat}}$ shifts",
+       "The transistor loses its saturation region"
+      ],
+      "answer": 0,
+      "explain": "Because $\\Delta L = \\sqrt{2\\varepsilon_s(V_{DS}-V_{DS,\\text{sat}})/(qN_A)}$, heavier doping narrows the drain depletion region, reducing CLM and flattening the output curve."
+     },
+     {
+      "q": "A saturated MOSFET has $\\lambda = 0.05\\text{ V}^{-1}$ and $I_{D,\\text{sat}} = 0.40\\text{ mA}$. What is its approximate small-signal output resistance $r_o$?",
+      "options": [
+       "$5\\text{ k}\\Omega$",
+       "$20\\text{ k}\\Omega$",
+       "$50\\text{ k}\\Omega$",
+       "$200\\text{ k}\\Omega$"
+      ],
+      "answer": 2,
+      "explain": "$r_o \\approx 1/(\\lambda I_{D,\\text{sat}}) = 1/(0.05\\text{ V}^{-1}\\times 0.40\\times 10^{-3}\\text{ A}) = 50\\text{ k}\\Omega$."
+     }
+    ]
+   }
+  },
+  "mobility_degradation": {
+   "zh": {
+    "summary": "在 MOSFET 反型层中，随着垂直栅电场 $E_{\\text{eff}}$ 增强，载流子被强烈压向 $\\text{Si/SiO}_2$ 界面，声子散射与原子级界面粗糙度散射加剧，导致有效迁移率 $\\mu_{\\text{eff}}$ 远低于体硅迁移率并随 $V_{GS}$ 升高而持续下降。",
+    "analogy": "把在硅体内部运动的电子想象成在宽阔平坦的冰面上滑行，阻力很小；而在 MOSFET 中加大栅压，就像有一股强劲的侧风把滑冰者死死压到冰场边缘粗糙不平的护墙上——风越强（$V_{GS}$ 越高），滑冰者与护墙的摩擦越剧烈，前进速度反而上不去。这个类比的局限在于，反型层电子并非经典台球，而是被限制在几纳米厚三角势阱中的二维量子波包，它们同时受到声子振动、电离杂质库仑势和亚纳米界面起伏的量子散射，且随着载流子浓度升高，电离杂质散射反因静电屏蔽而减弱。",
+    "principle": [
+     "理想 MOSFET 教科书模型常将沟道迁移率视为常数，但实际 $\\text{Si/SiO}_2$ 反型层中的有效迁移率 $\\mu_{\\text{eff}}$ 往往只有同掺杂体硅迁移率的一半甚至四分之一，且随栅压 $V_{GS}$ 升高明显衰减。原因在于栅极垂直电场将反型层载流子紧束在距离 $\\text{Si/SiO}_2$ 界面仅 $1\\text{--}5\\text{ nm}$ 的势阱内，界面处的晶格周期性破缺、声子模耦合以及原子台阶起伏使载流子频繁发生动量散射。",
+     "根据马西森定则（Matthiessen's rule），三种主导机制共同决定 $\\mu_{\\text{eff}}$：（1）**库仑散射**（$\\mu_C$），源于耗尽层电离杂质与界面陷阱电荷，在低垂直电场、重掺杂及低温下主导；随着 $V_{GS}$ 升高，高浓度反型电子会屏蔽杂质势，因此 $\\mu_C$ 反而随 $E_{\\text{eff}}$ 略微上升。（2）**声子散射**（$\\mu_{ph}$），源于晶格热振动与表面声子，在中强电场和室温附近占主导，遵循 $\\mu_{ph} \\propto E_{\\text{eff}}^{-1/3} T^{-1.5\\sim -1.75}$。（3）**表面粗糙度散射**（$\\mu_{sr}$），源于 $\\text{Si/SiO}_2$ 界面几个原子层尺度的微起伏，在强垂直电场（$>0.5\\text{ MV/cm}$）下迅速主导，且对温度几乎不敏感，对 (100) 硅电子近似遵循 $\\mu_{sr} \\propto E_{\\text{eff}}^{-2}$。",
+     "Sabnis、Clemens 与 Takagi 等人发现，只要采用**有效垂直电场** $E_{\\text{eff}} = (|Q_d| + \\eta |Q_i|)/\\varepsilon_s$（高斯定律对反型层平均垂直电场的表征，其中 (100) 硅电子取 $\\eta = 1/2$、空穴取 $\\eta = 1/3$），不同衬底掺杂和栅氧厚度的室温实测数据在强反型区几乎全部重合到同一条“普适迁移率曲线（universal mobility curve）”上。在工程紧凑模型中，这一垂直电场退化常简化为 $\\mu_{\\text{eff}} = \\mu_0 / [1 + \\theta(V_{GS}-V_T)]$，需要与短沟道下由漏源**横向电场** $E_y$ 引起的载流子速度饱和（$v_d = \\mu_{\\text{eff}} E_y / (1 + E_y/E_c)$）严格区分。",
+     "当你拖动交互界面中的栅压 $V_{GS}$ 滑块增大时，可以看到反型层电荷质心向 $\\text{Si/SiO}_2$ 界面贴近，$E_{\\text{eff}}$ 右移，曲线从库仑区穿过声子区并急剧跌入 $E_{\\text{eff}}^{-2}$ 的表面粗糙度散射区，导致跨导 $g_m$ 在高栅压下不再线性增长甚至出现“峰值后回落”。若将温度 $T$ 滑块调高，声子散射区整体显著下移，但在极高 $E_{\\text{eff}}$ 的粗糙度主导区，不同温度的曲线会重新靠拢；调高衬底掺杂 $N_A$ 时，不仅 $|Q_d|$ 增大推高了 $E_{\\text{eff}}$，低场区的库仑散射也会更严重。"
+    ],
+    "equations": [
+     {
+      "name": "有效垂直电场",
+      "tex": "E_{\\text{eff}} = \\frac{1}{\\varepsilon_s}\\left(|Q_d| + \\eta |Q_i|\\right)",
+      "meaning": "表征反型层载流子所感受到的平均垂直电场；基于一维高斯定律与二维子带质心平均，对 Si(100) 电子 $\\eta = 1/2$，对空穴经验取 $\\eta = 1/3$（经典平均为 $1/2$，空穴因能带各向异性修正为 $1/3$）。",
+      "vars": [
+       [
+        "E_{\\text{eff}}",
+        "有效垂直电场",
+        "\\text{V/cm}"
+       ],
+       [
+        "Q_d",
+        "耗尽层固定电荷面密度",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "Q_i",
+        "反型层载流子电荷面密度",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "\\eta",
+        "反型电荷权重因子（电子 $1/2$，空穴 $1/3$）",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "马西森定则",
+      "tex": "\\frac{1}{\\mu_{\\text{eff}}} = \\frac{1}{\\mu_C} + \\frac{1}{\\mu_{ph}} + \\frac{1}{\\mu_{sr}}",
+      "meaning": "假设库仑、声子与表面粗糙度三种散射机制相互独立且散射率相加时，总有效迁移率的合成规律；在强量子限域或能量依赖散射时间差异极大时仅为近似。",
+      "vars": [
+       [
+        "\\mu_{\\text{eff}}",
+        "沟道有效迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\mu_C",
+        "库仑散射限制迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\mu_{ph}",
+        "声子散射限制迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\mu_{sr}",
+        "表面粗糙度散射限制迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ]
+      ]
+     },
+     {
+      "name": "普适迁移率经验拟合（Si(100) 电子）",
+      "tex": "\\mu_{\\text{eff}} = \\frac{\\mu_0}{1 + \\left(E_{\\text{eff}}/E_0\\right)^\\nu}",
+      "meaning": "300 K 下 Si(100) 电子在声子与表面粗糙度主导区的常用经验拟合（Taur & Ning：$\\mu_0 \\approx 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$E_0 \\approx 0.67\\text{ MV/cm}$，$\\nu \\approx 1.6$）；适用于中重反型且低场库仑散射不占主导的区间。",
+      "vars": [
+       [
+        "\\mu_0",
+        "低场拟合基准迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "E_0",
+        "特征退化电场",
+        "\\text{MV/cm}"
+       ],
+       [
+        "\\nu",
+        "经验幂指数",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "电路紧凑垂直场退化模型",
+      "tex": "\\mu_{\\text{eff}} = \\frac{\\mu_0}{1 + \\theta (V_{GS} - V_T)}",
+      "meaning": "手算与早期 SPICE 模型中常用的近似式，适用于均匀沟道线性区或弱饱和区；参数 $\\theta$ 近似与 $1/t_{ox}$ 成正比，实际提取值中常同时包含源漏串联电阻的影响。",
+      "vars": [
+       [
+        "\\theta",
+        "迁移率退化因子",
+        "\\text{V}^{-1}"
+       ],
+       [
+        "V_{GS}-V_T",
+        "栅极过驱动电压",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在 $\\text{Si/SiO}_2$ 界面（$x=0$）处，由一维高斯定律得硅表面垂直电场为 $E_s = (|Q_d| + |Q_i|)/\\varepsilon_s$；在反型层底部（$x = x_i$，进入耗尽区）处，垂直电场为 $E_b = |Q_d|/\\varepsilon_s$。",
+     "将反型层电子所受平均垂直电场取为上下界电场的算术平均，即得经典有效电场 $E_{\\text{eff}} = \\frac{1}{2}(E_s + E_b) = \\frac{|Q_d| + \\frac{1}{2}|Q_i|}{\\varepsilon_s}$；对 Si(100) 空穴，为使不同掺杂曲线重合，实验修正系数为 $\\eta = 1/3$。",
+     "设三种独立散射过程的平均自由时间分别为 $\\tau_C$、$\\tau_{ph}$ 和 $\\tau_{sr}$，总散射率为各机制之和：$1/\\tau_{\\text{eff}} = 1/\\tau_C + 1/\\tau_{ph} + 1/\\tau_{sr}$。",
+     "利用迁移率定义 $\\mu = q\\tau / m^*$（假设有效质量 $m^*$ 为常数），立即得到马西森定则：$1/\\mu_{\\text{eff}} = 1/\\mu_C + 1/\\mu_{ph} + 1/\\mu_{sr}$。",
+     "在强反型区，将 $|Q_i| \\approx C_{ox}(V_{GS} - V_T)$ 代入 $E_{\\text{eff}}$，并在 $\\mu_{\\text{eff}}(E_{\\text{eff}})$ 关于 $V_{GS} - V_T$ 做一阶倒数展开，即得到紧凑电路模型 $\\mu_{\\text{eff}} \\approx \\mu_0 / [1 + \\theta(V_{GS} - V_T)]$，其中 $\\theta \\propto C_{ox}/\\varepsilon_s \\propto 1/t_{ox}$。",
+     "将 $\\mu_{\\text{eff}}$ 代入线性区电流 $I_D = \\mu_{\\text{eff}} C_{ox}\\frac{W}{L}(V_{GS}-V_T)V_{DS}$ 并对 $V_{GS}$ 求导，可见 $g_m \\propto \\frac{1}{[1 + \\theta(V_{GS}-V_T)]^2}$，说明垂直场退化会使高栅压下的跨导明显衰减。"
+    ],
+    "example": "某 300 K 的 Si(100) NMOS 器件参数为 $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$，$t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$，$V_{SB} = 0\\text{ V}$。计算过驱动电压 $V_{GS} - V_T$ 从 $1.0\\text{ V}$ 升高到 $2.0\\text{ V}$ 时的有效垂直电场 $E_{\\text{eff}}$ 与有效电子迁移率 $\\mu_{\\text{eff}}$（采用经验公式 $\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$E_0 = 0.67\\text{ MV/cm}$，$\\nu = 1.6$）。\n1. 栅氧电容：$C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$。\n2. 耗尽电荷面密度（$2\\phi_F = 0.833\\text{ V}$）：$|Q_d| = \\sqrt{2 q \\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$。\n3. 当 $V_{GS}-V_T = 1.0\\text{ V}$ 时：$|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$，电子取 $\\eta = 0.5$，得 $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$。代入经验式：$(0.494/0.67)^{1.6} = 0.614$，$\\mu_{\\text{eff}} = 670 / (1 + 0.614) = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$（已远低于本征体硅的 $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$）。\n4. 当 $V_{GS}-V_T = 2.0\\text{ V}$ 时：$|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$，$E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$；$(0.827/0.67)^{1.6} = 1.401$，$\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，过驱动翻倍使迁移率再下降约 $33\\%$。",
+    "numbers": "300 K 下本征体硅电子迁移率约 $1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$、空穴约 $450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$；在 MOSFET 反型层中，当 $E_{\\text{eff}} = 0.5\\text{--}1.0\\text{ MV/cm}$ 时，Si(100) 电子 $\\mu_{\\text{eff}}$ 降至约 $400\\text{--}220\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，空穴降至约 $120\\text{--}70\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$；典型 $\\theta \\approx 0.1\\text{--}0.5\\text{ V}^{-1}$。",
+    "history": "1955 年，J. R. Schrieffer 最早建立了半导体表面反型层的漫散射理论；1979 年，A. G. Sabnis 与 J. T. Clemens 发现不同掺杂 MOSFET 的沟道迁移率按 $E_{\\text{eff}}$ 绘制时会汇聚为一条普适曲线，1994 年高木信一（S. Takagi）团队进一步系统揭示了不同晶面和温度下的各散射机制标度律。这一规律成为现代 BSIM 紧凑模型及应变硅、高-$\\kappa$ 介质沟道工程的物理基石。",
+    "applications": "为突破表面散射引起的迁移率天花板，现代逻辑工艺广泛采用应变硅（张应变提升 NMOS 电子迁移率、压应变提升 PMOS 空穴迁移率）、选择性晶面取向以及界面层优化来降低高-$\\kappa$ 栅堆叠的远程声子与库仑散射。",
+    "misconceptions": [
+     "误区：“MOSFET 沟道迁移率可以直接拿同掺杂浓度的体硅迁移率查表代入。”纠正：即便在中等栅压下，强垂直电场引入的表面声子与粗糙度散射也会使 $\\mu_{\\text{eff}}$ 只有体硅值的一半甚至更低，直接使用体迁移率会严重高估驱动电流。",
+     "误区：“提高温度一定会让所有电场下的沟道迁移率都大幅下降。”纠正：在中低电场声子主导区，升温确实使迁移率显著下降；但在极高 $E_{\\text{eff}}$ 的表面粗糙度主导区，粗糙度散射几乎与温度无关，迁移率随温度变化很微弱；而在极低场重掺杂库仑主导区，升温甚至可能略微提高迁移率。",
+     "误区：“迁移率退化就是载流子速度饱和。”纠正：垂直场迁移率退化是由栅极横向（垂直于界面）电场 $E_{\\text{eff}}$ 压迫载流子贴近界面引起的，即使 $V_{DS}$ 很小（线性区）也存在；速度饱和则是漏源纵向电场 $E_y$ 过高导致的高场效应，两者物理来源不同、在短沟道饱和区叠加作用。"
+    ],
+    "quiz": [
+     {
+      "q": "在 Si(100) NMOS 强反型高垂直电场区（$E_{\\text{eff}} > 0.8\\text{ MV/cm}$），主导迁移率急剧下降（近似 $\\propto E_{\\text{eff}}^{-2}$）且对温度不敏感的散射机制是？",
+      "options": [
+       "电离杂质库仑散射",
+       "光学声子散射",
+       "表面粗糙度散射",
+       "载流子-载流子散射"
+      ],
+      "answer": 2,
+      "explain": "在极高垂直电场下，反型层电子波函数被压紧到 $\\text{Si/SiO}_2$ 界面原子台阶处，几何起伏主导散射（$\\mu_{sr} \\propto E_{\\text{eff}}^{-2}$），且界面形貌不随温度变化。"
+     },
+     {
+      "q": "在普适迁移率曲线横坐标 $E_{\\text{eff}} = (|Q_d| + \\eta |Q_i|)/\\varepsilon_s$ 中，对于 Si(100) 晶面的电子和空穴，权重因子 $\\eta$ 分别取多少？",
+      "options": [
+       "电子 $1$，空穴 $1$",
+       "电子 $1/2$，空穴 $1/3$",
+       "电子 $1/3$，空穴 $1/2$",
+       "电子 $0$，空穴 $1/2$"
+      ],
+      "answer": 1,
+      "explain": "由高斯定律平均场得电子 $\\eta = 1/2$；而空穴受价带各向异性与子带占有影响，实验上取 $\\eta = 1/3$ 才能让不同衬底掺杂的曲线重合。"
+     },
+     {
+      "q": "为什么在极低垂直电场与重掺杂衬底条件下，适当增大 $V_{GS}$ 时库仑散射限制迁移率 $\\mu_C$ 反而会上升？",
+      "options": [
+       "因为高栅压中和了硅中的晶格振动",
+       "因为高浓度反型层电子对电离杂质与界面电荷产生了静电屏蔽",
+       "因为高栅压使界面原子台阶变平整",
+       "因为耗尽层宽度随 $V_{GS}$ 迅速归零"
+      ],
+      "answer": 1,
+      "explain": "反型层自由载流子浓度升高后，会形成更强的德拜/托马斯-费米静电屏蔽，削弱电离杂质和界面固定电荷的长程库仑散射势。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In a MOSFET inversion layer, increasing the vertical gate field $E_{\\text{eff}}$ pulls carriers tightly against the $\\text{Si/SiO}_2$ interface, intensifying surface phonon and atomic-scale surface-roughness scattering so that the effective mobility $\\mu_{\\text{eff}}$ drops far below bulk silicon values as $V_{GS}$ rises.",
+    "analogy": "Think of bulk silicon conduction as skating freely across the center of a smooth ice rink. Turning up the MOSFET gate voltage acts like a strong crosswind pressing the skater hard against a rough, uneven rink wall—the stronger the wind ($V_{GS}$), the more friction against the wall and the slower the forward glide. The analogy breaks down because inversion carriers are quantum wavepackets confined in a few-nanometer potential well, experiencing simultaneous phonon, Coulomb, and sub-nanometer roughness scattering—and unlike wall friction, Coulomb scattering actually weakens at higher carrier density due to electrostatic screening.",
+    "principle": [
+     "Elementary MOSFET equations often treat channel mobility as a constant, yet real $\\text{Si/SiO}_2$ inversion-layer mobility $\\mu_{\\text{eff}}$ is typically less than half of bulk silicon mobility and falls steadily with increasing $V_{GS}$. The gate's transverse electric field squeezes the inversion layer into a $1\\text{--}5\\text{ nm}$ triangular well right at the oxide interface, where broken crystal symmetry, surface phonons, and atomic steps scatter carrier momentum far more frequently than in the bulk.",
+     "By Matthiessen's rule, three mechanisms govern $\\mu_{\\text{eff}}$: (1) **Coulomb scattering** ($\\mu_C$) from ionized impurities and interface charges, dominant at low $E_{\\text{eff}}$, high doping, and low temperature—it actually improves as $E_{\\text{eff}}$ rises because denser inversion carriers screen the impurity potentials; (2) **phonon scattering** ($\\mu_{ph}$) from lattice and surface vibrations, dominant at moderate $E_{\\text{eff}}$ and room temperature, scaling roughly as $E_{\\text{eff}}^{-1/3} T^{-1.5\\text{ to }-1.75}$; and (3) **surface-roughness scattering** ($\\mu_{sr}$) from atomic-scale $\\text{Si/SiO}_2$ interface steps, dominant at high $E_{\\text{eff}}$ ($>0.5\\text{ MV/cm}$), nearly temperature-independent, and scaling steeply as $E_{\\text{eff}}^{-2}$ for Si(100) electrons.",
+     "Sabnis, Clemens, and Takagi showed that plotting room-temperature $\\mu_{\\text{eff}}$ against the **effective vertical field** $E_{\\text{eff}} = (|Q_d| + \\eta |Q_i|)/\\varepsilon_s$ (with $\\eta = 1/2$ for Si(100) electrons and $\\eta = 1/3$ for holes) collapses measurements across wide ranges of doping and oxide thickness onto a single universal mobility curve in strong inversion. Compact circuit models approximate this vertical-field roll-off as $\\mu_{\\text{eff}} = \\mu_0 / [1 + \\theta(V_{GS}-V_T)]$, which is physically distinct from **lateral-field** velocity saturation ($v_d = \\mu_{\\text{eff}} E_y / (1 + E_y/E_c)$) driven by high $V_{DS}$ in short channels.",
+     "In the interactive plot, raising the $V_{GS}$ slider pulls the inversion-charge centroid toward the $\\text{Si/SiO}_2$ interface and drives $E_{\\text{eff}}$ from the Coulomb region across the phonon slope into the steep $E_{\\text{eff}}^{-2}$ roughness roll-off—causing transconductance $g_m$ to peak and then droop at high gate overdrive. Increasing the temperature slider $T$ pushes the phonon-limited middle section sharply downward while leaving the high-field roughness tail nearly unchanged; increasing substrate doping $N_A$ raises $|Q_d|$ (shifting $E_{\\text{eff}}$ rightward) and depresses the low-field Coulomb branch."
+    ],
+    "equations": [
+     {
+      "name": "Effective Vertical Electric Field",
+      "tex": "E_{\\text{eff}} = \\frac{1}{\\varepsilon_s}\\left(|Q_d| + \\eta |Q_i|\\right)",
+      "meaning": "Average transverse field experienced by inversion carriers from 1D Gauss's law; $\\eta = 1/2$ for Si(100) electrons (exact classical average) and empirically $\\eta = 1/3$ for holes due to valence-band anisotropy.",
+      "vars": [
+       [
+        "E_{\\text{eff}}",
+        "Effective vertical electric field",
+        "\\text{V/cm}"
+       ],
+       [
+        "Q_d",
+        "Depletion charge density per unit area",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "Q_i",
+        "Inversion charge density per unit area",
+        "\\text{C/cm}^2"
+       ],
+       [
+        "\\eta",
+        "Inversion-charge weight ($1/2$ electrons, $1/3$ holes)",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Matthiessen's Rule",
+      "tex": "\\frac{1}{\\mu_{\\text{eff}}} = \\frac{1}{\\mu_C} + \\frac{1}{\\mu_{ph}} + \\frac{1}{\\mu_{sr}}",
+      "meaning": "Combines independent scattering mechanisms by summing their scattering rates; approximate when scattering relaxation times have strongly differing energy dependences.",
+      "vars": [
+       [
+        "\\mu_{\\text{eff}}",
+        "Effective channel mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\mu_C",
+        "Coulomb-limited mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\mu_{ph}",
+        "Phonon-limited mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\mu_{sr}",
+        "Surface-roughness-limited mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ]
+      ]
+     },
+     {
+      "name": "Universal Mobility Fit (Si(100) Electrons)",
+      "tex": "\\mu_{\\text{eff}} = \\frac{\\mu_0}{1 + \\left(E_{\\text{eff}}/E_0\\right)^\\nu}",
+      "meaning": "Empirical 300 K fit to Takagi's universal curve in the phonon/roughness regime (Taur & Ning: $\\mu_0 \\approx 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $E_0 \\approx 0.67\\text{ MV/cm}$, $\\nu \\approx 1.6$); valid in strong inversion where Coulomb scattering is secondary.",
+      "vars": [
+       [
+        "\\mu_0",
+        "Low-field fit mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "E_0",
+        "Characteristic degradation field",
+        "\\text{MV/cm}"
+       ],
+       [
+        "\\nu",
+        "Empirical exponent",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Compact Vertical-Field Model",
+      "tex": "\\mu_{\\text{eff}} = \\frac{\\mu_0}{1 + \\theta (V_{GS} - V_T)}",
+      "meaning": "Hand-calculation and early SPICE approximation for uniform-channel mobility roll-off; $\\theta$ scales roughly as $1/t_{ox}$ and in extracted parameters also absorbs source/drain series resistance.",
+      "vars": [
+       [
+        "\\theta",
+        "Mobility degradation factor",
+        "\\text{V}^{-1}"
+       ],
+       [
+        "V_{GS}-V_T",
+        "Gate overdrive voltage",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "By 1D Gauss's law, the vertical field in silicon is $E_s = (|Q_d| + |Q_i|)/\\varepsilon_s$ right at the $\\text{Si/SiO}_2$ interface ($x=0$) and drops to $E_b = |Q_d|/\\varepsilon_s$ at the bottom of the inversion layer.",
+     "Averaging the field across the inversion sheet gives the classical effective field $E_{\\text{eff}} = \\frac{1}{2}(E_s + E_b) = (|Q_d| + \\frac{1}{2}|Q_i|)/\\varepsilon_s$; empirically, replacing $1/2$ by $\\eta = 1/3$ collapses Si(100) hole data across doping levels.",
+     "Assuming independent Coulomb, phonon, and roughness scattering events with mean free times $\\tau_C$, $\\tau_{ph}$, and $\\tau_{sr}$, the total scattering rate adds: $1/\\tau_{\\text{eff}} = 1/\\tau_C + 1/\\tau_{ph} + 1/\\tau_{sr}$.",
+     "Substituting $\\mu = q\\tau / m^*$ (for constant conductivity effective mass $m^*$) yields Matthiessen's rule: $1/\\mu_{\\text{eff}} = 1/\\mu_C + 1/\\mu_{ph} + 1/\\mu_{sr}$.",
+     "In strong inversion, inserting $|Q_i| \\approx C_{ox}(V_{GS} - V_T)$ into $E_{\\text{eff}}$ and expanding $1/\\mu_{\\text{eff}}$ to first order in $V_{GS} - V_T$ gives the compact relation $\\mu_{\\text{eff}} \\approx \\mu_0 / [1 + \\theta(V_{GS} - V_T)]$ with $\\theta \\propto C_{ox}/\\varepsilon_s \\propto 1/t_{ox}$.",
+     "Plugging this into the linear-region current $I_D = \\mu_{\\text{eff}} C_{ox}\\frac{W}{L}(V_{GS}-V_T)V_{DS}$ and differentiating with respect to $V_{GS}$ yields $g_m \\propto [1 + \\theta(V_{GS}-V_T)]^{-2}$, showing why transconductance degrades at high overdrive."
+    ],
+    "example": "A Si(100) NMOS at $300\\text{ K}$ has $N_A = 1\\times 10^{17}\\text{ cm}^{-3}$, $t_{ox} = 5\\text{ nm} = 5\\times 10^{-7}\\text{ cm}$, and $V_{SB} = 0\\text{ V}$. Find $E_{\\text{eff}}$ and $\\mu_{\\text{eff}}$ at $V_{GS} - V_T = 1.0\\text{ V}$ and $2.0\\text{ V}$ using the universal fit ($\\mu_0 = 670\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $E_0 = 0.67\\text{ MV/cm}$, $\\nu = 1.6$).\n1. Oxide capacitance: $C_{ox} = 3.453\\times 10^{-13} / (5\\times 10^{-7}) = 6.906\\times 10^{-7}\\text{ F/cm}^2$.\n2. Depletion charge ($2\\phi_F = 0.833\\text{ V}$): $|Q_d| = \\sqrt{2q\\varepsilon_s N_A (2\\phi_F)} = 1.822\\times 10^{-7}\\times \\sqrt{0.833} = 1.663\\times 10^{-7}\\text{ C/cm}^2$.\n3. At $V_{GS}-V_T = 1.0\\text{ V}$: $|Q_i| \\approx C_{ox}(1.0) = 6.906\\times 10^{-7}\\text{ C/cm}^2$. With $\\eta = 0.5$, $E_{\\text{eff}} = (1.663 + 3.453)\\times 10^{-7} / (1.036\\times 10^{-12}) = 4.94\\times 10^5\\text{ V/cm} = 0.494\\text{ MV/cm}$. Then $(0.494/0.67)^{1.6} = 0.614$, giving $\\mu_{\\text{eff}} = 670 / 1.614 = 415\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (well below intrinsic bulk silicon's $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$).\n4. At $V_{GS}-V_T = 2.0\\text{ V}$: $|Q_i| = 1.381\\times 10^{-6}\\text{ C/cm}^2$, $E_{\\text{eff}} = (1.663 + 6.906)\\times 10^{-7} / (1.036\\times 10^{-12}) = 0.827\\text{ MV/cm}$, $(0.827/0.67)^{1.6} = 1.401$, and $\\mu_{\\text{eff}} = 670 / 2.401 = 279\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$—a further $33\\%$ drop when overdrive doubles.",
+    "numbers": "At 300 K, intrinsic bulk silicon mobilities are $\\sim 1400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (electrons) and $\\sim 450\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ (holes); in Si(100) MOSFET inversion layers at $E_{\\text{eff}} = 0.5\\text{--}1.0\\text{ MV/cm}$, electron $\\mu_{\\text{eff}}$ drops to $\\sim 400\\text{--}220\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ and hole $\\mu_{\\text{eff}}$ to $\\sim 120\\text{--}70\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, with typical $\\theta \\approx 0.1\\text{--}0.5\\text{ V}^{-1}$.",
+    "history": "J. R. Schrieffer first analyzed diffuse surface scattering in inversion layers in 1955; in 1979, A. G. Sabnis and J. T. Clemens discovered that Si(100) MOSFET mobility collapses onto a universal curve versus $E_{\\text{eff}}$, and S. Takagi et al. (1994) mapped the full temperature and orientation scaling of each scattering mechanism. This framework underpins modern BSIM compact models and motivated strained-silicon and high-$\\kappa$ interface engineering.",
+    "applications": "To overcome surface-scattering limits, modern CMOS technologies apply uniaxial channel strain (tensile for NMOS electrons, compressive for PMOS holes), tailor crystal orientations, and optimize interfacial oxides to curb remote phonon and Coulomb scattering in high-$\\kappa$/metal-gate stacks.",
+    "misconceptions": [
+     "Misconception: \"You can plug bulk silicon mobility at the same doping level directly into MOSFET current equations.\" Correction: Even at modest gate voltages, transverse-field phonon and roughness scattering cut inversion mobility to half or less of bulk values, so bulk mobility badly overpredicts drive current.",
+     "Misconception: \"Raising temperature always causes a steep drop in MOSFET mobility across all gate voltages.\" Correction: Temperature strongly reduces mobility in the phonon-dominated mid-field regime, but the high-field surface-roughness regime is nearly temperature-independent, and heavy-doping low-field Coulomb mobility can even rise slightly with temperature.",
+     "Misconception: \"Mobility degradation and velocity saturation are the same effect.\" Correction: Vertical-field mobility degradation comes from the transverse gate field $E_{\\text{eff}}$ pressing carriers against the oxide and occurs even at tiny $V_{DS}$; velocity saturation is a lateral-field ($E_y$) effect occurring at high $V_{DS}$ in short channels."
+    ],
+    "quiz": [
+     {
+      "q": "In a Si(100) NMOS at high vertical field ($E_{\\text{eff}} > 0.8\\text{ MV/cm}$), which scattering mechanism dominates with a steep $\\sim E_{\\text{eff}}^{-2}$ roll-off and weak temperature dependence?",
+      "options": [
+       "Ionized-impurity Coulomb scattering",
+       "Optical phonon scattering",
+       "Surface-roughness scattering",
+       "Carrier-carrier scattering"
+      ],
+      "answer": 2,
+      "explain": "At high $E_{\\text{eff}}$, carriers are pressed against atomic steps at the $\\text{Si/SiO}_2$ interface; this geometric roughness scatters carriers as $\\sim E_{\\text{eff}}^{-2}$ and barely varies with temperature."
+     },
+     {
+      "q": "In the universal-mobility effective field $E_{\\text{eff}} = (|Q_d| + \\eta |Q_i|)/\\varepsilon_s$, what values of $\\eta$ are used for Si(100) electrons and holes, respectively?",
+      "options": [
+       "$1$ for electrons, $1$ for holes",
+       "$1/2$ for electrons, $1/3$ for holes",
+       "$1/3$ for electrons, $1/2$ for holes",
+       "$0$ for electrons, $1/2$ for holes"
+      ],
+      "answer": 1,
+      "explain": "Gauss's-law field averaging gives $\\eta = 1/2$ for electrons, whereas Si(100) holes require the empirical weight $\\eta = 1/3$ due to valence-band anisotropy."
+     },
+     {
+      "q": "Why can Coulomb-limited mobility $\\mu_C$ actually increase with rising $V_{GS}$ at low vertical fields?",
+      "options": [
+       "Higher gate voltage suppresses lattice vibrations",
+       "Higher inversion electron density electrostatically screens ionized impurities and interface charges",
+       "Higher gate voltage flattens atomic interface steps",
+       "The depletion width collapses to zero as $V_{GS}$ increases"
+      ],
+      "answer": 1,
+      "explain": "As inversion carrier density builds up, mobile electrons screen the long-range Coulomb potentials of fixed charges and ionized dopants, weakening Coulomb scattering."
+     }
+    ]
+   }
+  },
+  "cmos_inverter": {
+   "zh": {
+    "summary": "CMOS 反相器将一只 PMOS 上拉管与一只 NMOS 下拉管互补串联，在稳态逻辑“0”和“1”时总有一管截止，从而以近乎零静态功耗实现满摆幅（rail-to-rail）逻辑反相与高噪声容限。",
+    "analogy": "可以把 CMOS 反相器想象成连接在一根水管（输出节点）上的两枚联动阀门：上阀（PMOS）连着高位水箱 $V_{DD}$，下阀（NMOS）通向排水地沟 GND，输入电压 $V_{\\text{in}}$ 同时转动两枚阀门但方向相反——开上阀时关下阀，开下阀时关上阀，平时几乎不漏水，只在阀门切换经过半开状态的那一瞬间会有短暂水流直通。这个类比的局限在于，真实的晶体管不是瞬间全开/全关的机械阀，而是遵循非线性 $I$–$V$ 曲线的电压控制电流源，且即使“关断”也仍有指数依赖 $V_T$ 的亚阈值漏电流，在十亿晶体管芯片上汇聚成不可忽视的静态功耗。",
+    "principle": [
+     "CMOS（互补金属-氧化物-半导体）反相器由源极接 $V_{DD}$ 的 PMOS 与源极接地的 NMOS 共栅极（作为输入 $V_{\\text{in}}$）、共漏极（作为输出 $V_{\\text{out}}$）构成。当 $V_{\\text{in}} = 0$ 时，NMOS 因 $V_{GSn} = 0 < V_{Tn}$ 截止，PMOS 因 $|V_{GSp}| = V_{DD} > |V_{Tp}|$ 导通并将输出牢牢拉到 $V_{OH} = V_{DD}$；当 $V_{\\text{in}} = V_{DD}$ 时，PMOS 截止、NMOS 导通并将输出拉到 $V_{OL} = 0$。由于两种稳态下电源到地之间不存在直流通路，理想静态功耗为零。",
+     "当 $V_{\\text{in}}$ 从 $0$ 连续扫描至 $V_{DD}$ 时，电压传输特性（VTC）按两管工作区依次经历五个阶段：（1）NMOS 截止、PMOS 线性（$V_{\\text{out}} = V_{DD}$）；（2）NMOS 饱和、PMOS 线性（$V_{\\text{out}}$ 开始缓慢下降）；（3）**双管同处饱和区**（$V_{\\text{in}} \\approx V_M$），此时两管均具有极高输出电阻 $r_{on} \\parallel r_{op}$，小信号增益 $A_v = -(g_{mn}+g_{mp})(r_{on}\\parallel r_{op})$ 极大，输出陡峭翻转，同时出现瞬时短路电流尖峰；（4）NMOS 线性、PMOS 饱和；（5）NMOS 线性、PMOS 截止（$V_{\\text{out}} = 0$）。",
+     "翻转阈值 $V_M$ 定义为 $V_{\\text{in}} = V_{\\text{out}} = V_M$ 处的电位。在长沟道平方律且忽略沟道长度调制近似下，令饱和电流 $I_{Dn} = |I_{Dp}|$ 可解出 $V_M$ 仅取决于电源电压、阈值电压及驱动能力比 $k_n/k_p$。由于硅中空穴迁移率约为电子的 $1/2\\text{--}1/3$，通常将 PMOS 宽度设为 NMOS 的 $2\\text{--}3$ 倍（使 $k_p \\approx k_n$），从而把 $V_M$ 对齐至 $V_{DD}/2$，获得对称的上升/下降延时与最大高低电平噪声容限（$NM_H$、$NM_L$）。",
+     "拖动交互界面中的 $V_{\\text{in}}$ 滑块，你可以同步看到 VTC 曲线上的工作点滑过五个区域，以及在 $V_{\\text{in}} \\approx V_M$ 处瞬时直通电流脉冲达到峰值。调大 PMOS/NMOS 宽长比 $(W_p/W_n)$ 时，VTC 陡变沿向右移动（$V_M$ 升高、$NM_L$ 增大而 $NM_H$ 减小）；降低电源电压 $V_{DD}$ 时，动态翻转功耗 $P_{\\text{dyn}} = \\alpha C_L V_{DD}^2 f$ 按平方急剧下降，但负载电容充放电变慢（延时增大）；若调高温度或降低阈值电压 $V_T$，稳态时的亚阈值漏电流 $I_{\\text{leak}}$ 会呈指数抬头。"
+    ],
+    "equations": [
+     {
+      "name": "翻转阈值（长沟道对称解析式）",
+      "tex": "V_M = \\frac{V_{DD} - |V_{Tp}| + \\sqrt{\\frac{k_n}{k_p}} V_{Tn}}{1 + \\sqrt{\\frac{k_n}{k_p}}}, \\quad k_n = \\mu_n C_{ox}\\left(\\frac{W}{L}\\right)_n, \\; k_p = \\mu_p C_{ox}\\left(\\frac{W}{L}\\right)_p",
+      "meaning": "给出 $V_{\\text{in}} = V_{\\text{out}} = V_M$ 处的逻辑翻转电压；基于两管同处长沟道饱和区且忽略沟道长度调制与速度饱和。当 $k_n = k_p$ 且 $V_{Tn} = |V_{Tp}|$ 时，精确有 $V_M = V_{DD}/2$。",
+      "vars": [
+       [
+        "V_M",
+        "逻辑翻转阈值电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{DD}",
+        "电源电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{Tn}, V_{Tp}",
+        "NMOS 与 PMOS 阈值电压",
+        "\\text{V}"
+       ],
+       [
+        "k_n, k_p",
+        "NMOS 与 PMOS 跨导因子",
+        "\\text{A/V}^2"
+       ]
+      ]
+     },
+     {
+      "name": "高低电平噪声容限",
+      "tex": "NM_H = V_{OH} - V_{IH} = V_{DD} - V_{IH}, \\quad NM_L = V_{IL} - V_{OL} = V_{IL}",
+      "meaning": "衡量反相器容忍输入端叠加噪声而不产生逻辑误判的能力；$V_{IL}$ 与 $V_{IH}$ 定义为 VTC 曲线斜率 $dV_{\\text{out}}/dV_{\\text{in}} = -1$ 的两个拐点。",
+      "vars": [
+       [
+        "NM_H, NM_L",
+        "高、低电平噪声容限",
+        "\\text{V}"
+       ],
+       [
+        "V_{IL}, V_{IH}",
+        "最大输入低电平与最小输入高电平",
+        "\\text{V}"
+       ],
+       [
+        "V_{OH}, V_{OL}",
+        "输出高电平（$V_{DD}$）与低电平（$0$）",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "动态开关功耗",
+      "tex": "P_{\\text{dyn}} = \\alpha C_L V_{DD}^2 f",
+      "meaning": "每次 $0 \\to 1$ 翻转对负载电容 $C_L$ 充电时，电源输出能量 $C_L V_{DD}^2$（一半储存在 $C_L$、一半耗散在 PMOS），随后 $1 \\to 0$ 时电容储存能量全部耗散在 NMOS 中；未计入短路功耗与亚阈值静态漏电功耗。",
+      "vars": [
+       [
+        "P_{\\text{dyn}}",
+        "平均动态开关功耗",
+        "\\text{W}"
+       ],
+       [
+        "\\alpha",
+        "开关活动因子（每周期 $0\\to 1$ 概率）",
+        "无量纲"
+       ],
+       [
+        "C_L",
+        "输出节点总负载电容",
+        "\\text{F}"
+       ],
+       [
+        "f",
+        "时钟频率",
+        "\\text{Hz}"
+       ]
+      ]
+     },
+     {
+      "name": "一阶传播延时估算",
+      "tex": "t_{pHL} \\approx \\frac{C_L V_{DD}}{2 I_{D,\\text{sat},n}}, \\quad t_{pLH} \\approx \\frac{C_L V_{DD}}{2 |I_{D,\\text{sat},p}|}",
+      "meaning": "估算输出从 $V_{DD}$ 降至 $V_{DD}/2$（或从 $0$ 升至 $V_{DD}/2$）的一阶传播延时；假设翻转前半程导通管主要工作在饱和恒流区，忽略输入信号有限上升/下降时间。",
+      "vars": [
+       [
+        "t_{pHL}, t_{pLH}",
+        "高到低、低到高传播延时",
+        "\\text{s}"
+       ],
+       [
+        "I_{D,\\text{sat},n}, I_{D,\\text{sat},p}",
+        "全栅压（$|V_{GS}|=V_{DD}$）下的饱和驱动电流",
+        "\\text{A}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "令输入与输出相等 $V_{\\text{in}} = V_{\\text{out}} = V_M$；此时对 NMOS 有 $V_{DSn} = V_{GSn} = V_M > V_M - V_{Tn}$，对 PMOS 有 $|V_{DSp}| = |V_{GSp}| = V_{DD} - V_M > V_{DD} - V_M - |V_{Tp}|$，故两管必然同时处于饱和区（假设 $V_{DD} > V_{Tn} + |V_{Tp}|$）。",
+     "在长沟道平方律且忽略沟道长度调制下，由节点电流守恒 $I_{Dn} = |I_{Dp}|$ 列出：$\\frac{1}{2} k_n (V_M - V_{Tn})^2 = \\frac{1}{2} k_p (V_{DD} - V_M - |V_{Tp}|)^2$。",
+     "两侧消去 $1/2$ 并取正平方根（因 $V_M > V_{Tn}$ 且 $V_{DD} - V_M > |V_{Tp}|$）：$\\sqrt{k_n}(V_M - V_{Tn}) = \\sqrt{k_p}(V_{DD} - V_M - |V_{Tp}|)$。",
+     "移项合并含 $V_M$ 的项：$\\left(\\sqrt{k_n} + \\sqrt{k_p}\\right) V_M = \\sqrt{k_p}(V_{DD} - |V_{Tp}|) + \\sqrt{k_n} V_{Tn}$。",
+     "分子分母同除以 $\\sqrt{k_p}$，即得翻转阈值解析式 $V_M = \\frac{V_{DD} - |V_{Tp}| + \\sqrt{k_n/k_p} V_{Tn}}{1 + \\sqrt{k_n/k_p}}$。",
+     "对于动态功耗，输出由 $0$ 充至 $V_{DD}$ 时电源送出总电荷 $Q = C_L V_{DD}$、总能量 $E_{DD} = Q V_{DD} = C_L V_{DD}^2$，其中 $\\frac{1}{2}C_L V_{DD}^2$ 耗散在 PMOS、$\\frac{1}{2}C_L V_{DD}^2$ 存于 $C_L$ 并在放电时耗散在 NMOS，乘以每秒翻转次数 $\\alpha f$ 即得 $P_{\\text{dyn}} = \\alpha C_L V_{DD}^2 f$。"
+    ],
+    "example": "某 CMOS 反相器采用 $V_{DD} = 1.8\\text{ V}$，$V_{Tn} = 0.45\\text{ V}$，$V_{Tp} = -0.45\\text{ V}$，沟道长度 $L_n = L_p$，电子与空穴有效迁移率之比 $\\mu_n / \\mu_p = 2.5$。\n1. 若取等宽设计 $W_p = W_n$，则 $k_n / k_p = 2.5$，$\\sqrt{k_n / k_p} = 1.581$，翻转阈值为 $V_M = \\frac{1.8 - 0.45 + 1.581\\times 0.45}{1 + 1.581} = \\frac{2.062}{2.581} = 0.80\\text{ V}$，比对称中心 $V_{DD}/2 = 0.90\\text{ V}$ 左偏了 $0.10\\text{ V}$（因 NMOS 驱动更强）。\n2. 若将 PMOS 宽度加宽为 $W_p = 2.5 W_n$ 以匹配驱动能力（$k_n = k_p$），则 $V_M = \\frac{1.8 - 0.45 + 0.45}{2} = 0.90\\text{ V}$，实现完全对称。\n3. 设该反相器驱动负载电容 $C_L = 20\\text{ fF}$，在时钟频率 $f = 1.0\\text{ GHz}$、活动因子 $\\alpha = 0.2$ 下工作，其动态功耗为 $P_{\\text{dyn}} = 0.2 \\times 20\\times 10^{-15} \\times (1.8)^2 \\times 10^9 = 13.0\\text{ }\\mu\\text{W}$。",
+    "numbers": "现代先进工艺 CMOS 反相器工作电压 $V_{DD} \\approx 0.7\\text{--}1.0\\text{ V}$（传统工艺 $1.8\\text{--}5\\text{ V}$），单门传播延时可低至 $5\\text{--}20\\text{ ps}$，单次翻转能量约 $0.1\\text{--}5\\text{ fJ}$，噪声容限通常达 $0.35\\text{--}0.45 V_{DD}$。",
+    "history": "1963 年，仙童半导体（Fairchild）的 Frank Wanlass 与 C. T. Sah 提出并发表了互补 MOS（CMOS）逻辑概念（1967 年获专利），1968 年 RCA 推出首批商用 CD4000 系列 CMOS 集成电路。CMOS 凭借极低静态功耗彻底打破了双极型和纯 NMOS 逻辑的散热瓶颈，使单芯片集成百亿级晶体管成为现实。",
+    "applications": "CMOS 反相器是所有数字集成电路（CPU、GPU、SRAM、标准单元库）的基石单元，也是环形振荡器、时钟缓冲器乃至低电压模拟反相放大器的基本构建模块。",
+    "misconceptions": [
+     "误区：“CMOS 反相器只在翻转瞬间消耗功率，平时绝对不耗电。”纠正：理想长沟道模型静态功耗为零，但在现代低 $V_T$ 纳米工艺中，关断态的亚阈值漏电和薄栅氧隧穿漏电导致静态功耗甚至可占芯片总功耗的 $20\\%\\text{--}50\\%$。",
+     "误区：“给负载电容充电时，减小 PMOS 导通电阻就能减少动态能耗。”纠正：电容充放电每周期耗散的总能量恒为 $C_L V_{DD}^2$，与晶体管导通电阻大小无关；减小电阻只能缩短充电延时，不能省电，真正能省动态能耗的是降低 $V_{DD}$、$C_L$ 或 $\\alpha$。",
+     "误区：“只要把 PMOS 和 NMOS 做得一样宽（$W_p = W_n$），反相器的上升和下降速度就会完全对称。”纠正：因为硅中空穴迁移率显著低于电子迁移率，等宽时 PMOS 驱动弱于 NMOS，上升延时更长且 $V_M < V_{DD}/2$；通常需把 PMOS 适当加宽（在现代应变硅 FinFET 中差距已缩小到约 $1.2\\text{--}1.5$ 倍）。"
+    ],
+    "quiz": [
+     {
+      "q": "在对称设计的 CMOS 反相器中，当输入电压恰好等于翻转阈值 $V_{\\text{in}} = V_M$（且 $V_{DD} > V_{Tn} + |V_{Tp}|$）时，NMOS 与 PMOS 分别工作在什么区？",
+      "options": [
+       "NMOS 线性区，PMOS 截止区",
+       "两管均处于线性区",
+       "两管均处于饱和区",
+       "NMOS 饱和区，PMOS 截止区"
+      ],
+      "answer": 2,
+      "explain": "在 $V_{\\text{in}} = V_{\\text{out}} = V_M$ 时，两管均满足 $|V_{DS}| = |V_{GS}| > |V_{GS}| - |V_T|$，同时工作在高输出阻抗的饱和区，从而产生极高的反相增益。"
+     },
+     {
+      "q": "若保持电路结构、负载电容 $C_L$ 与工作频率 $f$ 不变，将 CMOS 芯片的电源电压 $V_{DD}$ 降低为原来的 $1/2$，其动态开关功耗 $P_{\\text{dyn}}$ 变为原来的几倍？",
+      "options": [
+       "$1/2$",
+       "$1/4$",
+       "$1/8$",
+       "不变"
+      ],
+      "answer": 1,
+      "explain": "由 $P_{\\text{dyn}} = \\alpha C_L V_{DD}^2 f$ 可知，动态功耗与 $V_{DD}^2$ 成正比，电源电压减半使动态功耗降至原来的 $1/4$。"
+     },
+     {
+      "q": "在 CMOS 反相器中，若单独将 NMOS 沟道宽度 $W_n$ 增大为原来的 $4$ 倍（其余参数不变），电压传输特性（VTC）的翻转阈值 $V_M$ 会如何移动？",
+      "options": [
+       "向左移动（$V_M$ 降低）",
+       "向右移动（$V_M$ 升高）",
+       "保持在 $V_{DD}/2$ 不动",
+       "输出高电平 $V_{OH}$ 降至 $V_{DD}/2$"
+      ],
+      "answer": 0,
+      "explain": "增大 $W_n$ 使 $k_n/k_p$ 增大，NMOS 下拉能力变强，因此更低的输入电压就足以把输出拉低，VTC 曲线向左平移，$V_M$ 降低。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A CMOS inverter pairs a pull-up PMOS and a pull-down NMOS in series so that one transistor is always off in either steady logic state, delivering full rail-to-rail output swing, wide noise margins, and near-zero static power.",
+    "analogy": "Picture two linked water valves connected to one output pipe: an upper valve (PMOS) fed by a high reservoir $V_{DD}$ and a lower drain valve (NMOS) leading to ground, driven in opposite directions by one input lever $V_{\\text{in}}$. In either resting state, one valve is tightly shut so no steady current leaks straight from supply to ground—water only flows briefly through both valves mid-swing. The analogy breaks down because real MOSFETs are nonlinear voltage-controlled current sources rather than abrupt mechanical switches, and even an \"off\" nanoscale transistor leaks exponential subthreshold current that adds up across billions of gates.",
+    "principle": [
+     "A Complementary MOS (CMOS) inverter ties the gates of an NMOS (source at ground) and a PMOS (source at $V_{DD}$) together as input $V_{\\text{in}}$, and ties their drains together as output $V_{\\text{out}}$. When $V_{\\text{in}} = 0$, the NMOS is off ($V_{GSn} = 0 < V_{Tn}$) while the PMOS turns strongly on ($|V_{GSp}| = V_{DD} > |V_{Tp}|$), pulling the output all the way to $V_{OH} = V_{DD}$. When $V_{\\text{in}} = V_{DD}$, the roles reverse and the NMOS pulls the output cleanly to $V_{OL} = 0$. Because no direct DC path exists between $V_{DD}$ and ground in either logic state, ideal static power dissipation is zero.",
+     "As $V_{\\text{in}}$ sweeps from $0$ to $V_{DD}$, the voltage transfer characteristic (VTC) progresses through five distinct operating regions: (1) NMOS cutoff, PMOS linear ($V_{\\text{out}} = V_{DD}$); (2) NMOS saturation, PMOS linear; (3) **both transistors in saturation** near $V_{\\text{in}} = V_M$, where the high parallel output resistance $r_{on} \\parallel r_{op}$ yields a large negative gain $A_v = -(g_{mn}+g_{mp})(r_{on}\\parallel r_{op})$, a razor-sharp logic transition, and a brief shoot-through current spike; (4) NMOS linear, PMOS saturation; and (5) NMOS linear, PMOS cutoff ($V_{\\text{out}} = 0$).",
+     "The switching threshold $V_M$ is the point where $V_{\\text{in}} = V_{\\text{out}} = V_M$. Under the long-channel square-law model neglecting channel-length modulation, equating saturation currents $I_{Dn} = |I_{Dp}|$ shows that $V_M$ depends on $V_{DD}$, threshold voltages, and the strength ratio $k_n/k_p$. Because hole mobility in silicon is $2\\text{--}3\\times$ lower than electron mobility, designers traditionally size the PMOS wider ($W_p \\approx 2\\text{--}3 W_n$) so $k_p \\approx k_n$, centering $V_M$ near $V_{DD}/2$ for symmetric rise/fall delays and balanced noise margins ($NM_H$, $NM_L$).",
+     "In the interactive visualization, dragging the $V_{\\text{in}}$ slider moves the operating point smoothly across all five VTC regions while showing the brief supply current pulse peaking right at $V_M$. Increasing the width ratio $W_p/W_n$ shifts the transition edge rightward (raising $V_M$ and $NM_L$ at the expense of $NM_H$). Lowering the supply slider $V_{DD}$ slashes dynamic power quadratically ($P_{\\text{dyn}} = \\alpha C_L V_{DD}^2 f$) but slows output charging (higher delay); raising temperature or reducing $V_T$ causes the steady-state subthreshold leakage floor to climb exponentially."
+    ],
+    "equations": [
+     {
+      "name": "Switching Threshold (Long-Channel)",
+      "tex": "V_M = \\frac{V_{DD} - |V_{Tp}| + \\sqrt{\\frac{k_n}{k_p}} V_{Tn}}{1 + \\sqrt{\\frac{k_n}{k_p}}}, \\quad k_n = \\mu_n C_{ox}\\left(\\frac{W}{L}\\right)_n, \\; k_p = \\mu_p C_{ox}\\left(\\frac{W}{L}\\right)_p",
+      "meaning": "Voltage where $V_{\\text{in}} = V_{\\text{out}} = V_M$; derived for long-channel square-law devices in saturation neglecting CLM and velocity saturation. Reduces to $V_M = V_{DD}/2$ when $k_n = k_p$ and $V_{Tn} = |V_{Tp}|$.",
+      "vars": [
+       [
+        "V_M",
+        "Inverter switching threshold",
+        "\\text{V}"
+       ],
+       [
+        "V_{DD}",
+        "Supply voltage",
+        "\\text{V}"
+       ],
+       [
+        "V_{Tn}, V_{Tp}",
+        "NMOS and PMOS threshold voltages",
+        "\\text{V}"
+       ],
+       [
+        "k_n, k_p",
+        "NMOS and PMOS transconductance parameters",
+        "\\text{A/V}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Noise Margins",
+      "tex": "NM_H = V_{OH} - V_{IH} = V_{DD} - V_{IH}, \\quad NM_L = V_{IL} - V_{OL} = V_{IL}",
+      "meaning": "Quantifies immunity to additive noise at the input without corrupting logic levels; $V_{IL}$ and $V_{IH}$ are the two unity-gain points where $dV_{\\text{out}}/dV_{\\text{in}} = -1$.",
+      "vars": [
+       [
+        "NM_H, NM_L",
+        "High- and low-level noise margins",
+        "\\text{V}"
+       ],
+       [
+        "V_{IL}, V_{IH}",
+        "Maximum valid low and minimum valid high input voltages",
+        "\\text{V}"
+       ],
+       [
+        "V_{OH}, V_{OL}",
+        "Output high ($V_{DD}$) and low ($0$) voltages",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Dynamic Switching Power",
+      "tex": "P_{\\text{dyn}} = \\alpha C_L V_{DD}^2 f",
+      "meaning": "Average power dissipated charging and discharging load capacitance $C_L$: each $0\\to 1$ transition draws $C_L V_{DD}^2$ from the supply (half dissipated in the PMOS, half stored in $C_L$ and later dissipated in the NMOS on $1\\to 0$). Excludes short-circuit and leakage power.",
+      "vars": [
+       [
+        "P_{\\text{dyn}}",
+        "Average dynamic switching power",
+        "\\text{W}"
+       ],
+       [
+        "\\alpha",
+        "Switching activity factor ($0\\to 1$ transitions per clock cycle)",
+        "dimensionless"
+       ],
+       [
+        "C_L",
+        "Total output load capacitance",
+        "\\text{F}"
+       ],
+       [
+        "f",
+        "Clock frequency",
+        "\\text{Hz}"
+       ]
+      ]
+     },
+     {
+      "name": "First-Order Propagation Delay",
+      "tex": "t_{pHL} \\approx \\frac{C_L V_{DD}}{2 I_{D,\\text{sat},n}}, \\quad t_{pLH} \\approx \\frac{C_L V_{DD}}{2 |I_{D,\\text{sat},p}|}",
+      "meaning": "Estimates time for the output to cross $V_{DD}/2$ from high or low; assumes an abrupt input step and approximately constant saturation current during the first half of the output swing.",
+      "vars": [
+       [
+        "t_{pHL}, t_{pLH}",
+        "High-to-low and low-to-high propagation delays",
+        "\\text{s}"
+       ],
+       [
+        "I_{D,\\text{sat},n}, I_{D,\\text{sat},p}",
+        "Full-gate-drive ($|V_{GS}|=V_{DD}$) saturation currents",
+        "\\text{A}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Set $V_{\\text{in}} = V_{\\text{out}} = V_M$. Assuming $V_{DD} > V_{Tn} + |V_{Tp}|$, the NMOS satisfies $V_{DSn} = V_{GSn} = V_M > V_M - V_{Tn}$ and the PMOS satisfies $|V_{DSp}| = |V_{GSp}| = V_{DD} - V_M > V_{DD} - V_M - |V_{Tp}|$, so both devices are in saturation.",
+     "Equating drain currents under the long-channel square-law model (neglecting CLM): $\\frac{1}{2} k_n (V_M - V_{Tn})^2 = \\frac{1}{2} k_p (V_{DD} - V_M - |V_{Tp}|)^2$.",
+     "Cancel $1/2$ and take the positive square root (since $V_M > V_{Tn}$ and $V_{DD} - V_M > |V_{Tp}|$): $\\sqrt{k_n}(V_M - V_{Tn}) = \\sqrt{k_p}(V_{DD} - V_M - |V_{Tp}|)$.",
+     "Collect $V_M$ terms: $(\\sqrt{k_n} + \\sqrt{k_p}) V_M = \\sqrt{k_p}(V_{DD} - |V_{Tp}|) + \\sqrt{k_n} V_{Tn}$.",
+     "Divide numerator and denominator by $\\sqrt{k_p}$ to obtain $V_M = \\frac{V_{DD} - |V_{Tp}| + \\sqrt{k_n/k_p} V_{Tn}}{1 + \\sqrt{k_n/k_p}}$.",
+     "For dynamic power, charging $C_L$ from $0$ to $V_{DD}$ draws charge $Q = C_L V_{DD}$ and total energy $E_{DD} = Q V_{DD} = C_L V_{DD}^2$ from the supply—half dissipated in the PMOS during charging, half stored on $C_L$ and dissipated in the NMOS during discharging. Multiplying by the transition rate $\\alpha f$ yields $P_{\\text{dyn}} = \\alpha C_L V_{DD}^2 f$."
+    ],
+    "example": "Consider a CMOS inverter with $V_{DD} = 1.8\\text{ V}$, $V_{Tn} = 0.45\\text{ V}$, $V_{Tp} = -0.45\\text{ V}$, equal lengths $L_n = L_p$, and mobility ratio $\\mu_n / \\mu_p = 2.5$.\n1. With equal widths ($W_p = W_n$), $k_n/k_p = 2.5$ and $\\sqrt{k_n/k_p} = 1.581$, giving $V_M = \\frac{1.8 - 0.45 + 1.581\\times 0.45}{1 + 1.581} = \\frac{2.062}{2.581} = 0.80\\text{ V}$—shifted $0.10\\text{ V}$ below $V_{DD}/2 = 0.90\\text{ V}$ because the NMOS is stronger.\n2. Sizing $W_p = 2.5 W_n$ equalizes $k_n = k_p$ and centers $V_M = \\frac{1.8 - 0.45 + 0.45}{2} = 0.90\\text{ V}$.\n3. Driving $C_L = 20\\text{ fF}$ at $f = 1.0\\text{ GHz}$ with activity factor $\\alpha = 0.2$, the dynamic power is $P_{\\text{dyn}} = 0.2 \\times 20\\times 10^{-15} \\times (1.8)^2 \\times 10^9 = 13.0\\text{ }\\mu\\text{W}$.",
+    "numbers": "Modern advanced-node CMOS inverters operate at $V_{DD} \\approx 0.7\\text{--}1.0\\text{ V}$ (legacy nodes $1.8\\text{--}5\\text{ V}$), achieving $5\\text{--}20\\text{ ps}$ gate delays, $0.1\\text{--}5\\text{ fJ}$ per switching event, and noise margins around $0.35\\text{--}0.45 V_{DD}$.",
+    "history": "In 1963, Frank Wanlass and C. T. Sah at Fairchild Semiconductor invented and published the Complementary MOS (CMOS) logic circuit (patented 1967), and RCA released the first commercial CD4000 CMOS logic family in 1968. By eliminating steady-state DC dissipation, CMOS broke the thermal wall of bipolar and NMOS logic and enabled modern multi-billion-transistor microprocessors.",
+    "applications": "The CMOS inverter is the atomic building block of digital VLSI (CPUs, GPUs, SRAM cells, standard-cell libraries) and also serves in ring oscillators, clock buffers, and low-voltage inverter-based analog amplifiers.",
+    "misconceptions": [
+     "Misconception: \"A CMOS inverter draws zero power whenever it is not switching.\" Correction: While ideal DC current is zero, nanoscale low-$V_T$ transistors exhibit exponential subthreshold leakage and gate-oxide tunneling that can account for $20\\%\\text{--}50\\%$ of total chip power.",
+     "Misconception: \"Making the PMOS transistor wider (lower on-resistance) reduces dynamic switching energy per cycle.\" Correction: Charging and discharging $C_L$ always dissipates $C_L V_{DD}^2$ per cycle independent of transistor resistance; lower resistance only speeds up the transition, whereas energy savings require lowering $V_{DD}$, $C_L$, or $\\alpha$.",
+     "Misconception: \"Equal-width NMOS and PMOS transistors ($W_p = W_n$) automatically give symmetric rise and fall times.\" Correction: Because hole mobility in silicon is substantially lower than electron mobility, equal widths make the PMOS weaker, slowing rise times and shifting $V_M$ below $V_{DD}/2$ (though strained-silicon FinFETs narrow this gap to roughly $1.2\\text{--}1.5\\times$)."
+    ],
+    "quiz": [
+     {
+      "q": "In a CMOS inverter with $V_{DD} > V_{Tn} + |V_{Tp}|$, what operating regions are the NMOS and PMOS in when $V_{\\text{in}} = V_M$?",
+      "options": [
+       "NMOS linear, PMOS cutoff",
+       "Both in linear",
+       "Both in saturation",
+       "NMOS saturation, PMOS cutoff"
+      ],
+      "answer": 2,
+      "explain": "At $V_{\\text{in}} = V_{\\text{out}} = V_M$, both transistors satisfy $|V_{DS}| = |V_{GS}| > |V_{GS}| - |V_T|$, placing both in high-impedance saturation and producing steep voltage gain."
+     },
+     {
+      "q": "If the supply voltage $V_{DD}$ of a CMOS circuit is cut in half while $C_L$, $\\alpha$, and $f$ stay fixed, how does dynamic power $P_{\\text{dyn}}$ scale?",
+      "options": [
+       "Drops to $1/2$",
+       "Drops to $1/4$",
+       "Drops to $1/8$",
+       "Stays unchanged"
+      ],
+      "answer": 1,
+      "explain": "Because $P_{\\text{dyn}} = \\alpha C_L V_{DD}^2 f$, halving $V_{DD}$ cuts dynamic switching power by a factor of $4$."
+     },
+     {
+      "q": "If you quadruple only the NMOS width $W_n$ in a CMOS inverter, how does the switching threshold $V_M$ shift?",
+      "options": [
+       "Leftward ($V_M$ decreases)",
+       "Rightward ($V_M$ increases)",
+       "Remains fixed at $V_{DD}/2$",
+       "Output high voltage drops to $V_{DD}/2$"
+      ],
+      "answer": 0,
+      "explain": "Quadrupling $W_n$ strengthens the NMOS pull-down ($k_n/k_p$ increases), so a lower input voltage pulls the output down, shifting $V_M$ leftward."
+     }
+    ]
+   }
+  },
+  "jfet_mesfet": {
+   "zh": {
+    "summary": "JFET 与 MESFET 摒弃了栅氧化层，分别利用反偏 p-n 结和肖特基势垒的耗尽层宽度来挤压多数载流子导电沟道，从而以栅压控制漏极电流，兼具低噪声（JFET）或超高频（GaAs/SiC MESFET）优势。",
+    "analogy": "可以把 JFET/MESFET 想象成一根充满水流的柔软橡胶管（体导电沟道），栅极上的反向偏压就像你用手不断捏紧管壁（耗尽区扩张）：捏得越紧，管内截面积越窄、水流越小；捏到管壁完全贴合（夹断）时，水流彻底截断。这个类比的局限在于，当漏源电压 $V_{DS}$ 增大时，漏端的反偏压比源端更大，因此沟道呈楔形而非均匀变窄；更重要的是，夹断发生后并非“水流归零”，而是沟道中高速漂移的载流子穿透漏端夹断区使电流进入饱和平台。",
+    "principle": [
+     "与依靠栅氧化层感应表面反型层的 MOSFET 不同，结型场效应晶体管（JFET）和金属-半导体场效应晶体管（MESFET）属于**多数载流子体导电、无栅氧**器件。以标准常开（耗尽型）n 沟道结构为例，电流由多数载流子电子在 n 型半导体沟道内从源极流向漏极：JFET 通过在沟道上方（或上下两侧）制作重掺杂 $p^+$ 栅区形成 p-n 结，而 MESFET 直接在 n 沟道上淀积金属形成肖特基（Schottky）接触。两者的核心静电控制原理完全一致——都是利用反偏空间电荷区排空导电沟道中的自由电子。",
+     "施加负栅源电压 $V_{GS} < 0$ 时，栅结反偏电压 $V_{bi} - V_{GS}$ 增大，耗尽层宽度 $W(x) = \\sqrt{\\frac{2\\varepsilon_s}{q N_D}[V_{bi} - V_{GS} + V(x)]}$ 沿沟道向下扩展，压缩剩余中性导电沟道厚度 $a - W(x)$（此处 $a$ 取单栅结构总沟道厚度；对上下对称双栅 JFET，$a$ 为半沟道厚度且总电导乘以 $2$）。当施加漏源电压 $V_{DS} > 0$ 时，沟道内电位 $V(x)$ 从源端 $0$ 升至漏端 $V_{DS}$，使漏端耗尽区比源端更宽，沟道呈楔形收窄。",
+     "在耗尽近似、均匀沟道掺杂与渐进沟道近似（GCA）下，定义耗尽层刚好贯穿整个沟道厚度 $a$ 所需的总结压降为**内部夹断电压** $V_{p0} = \\frac{q N_D a^2}{2\\varepsilon_s}$，则对应的**栅源截止（夹断）电压**为 $V_P = V_{bi} - V_{p0}$（常开型满足 $V_{p0} > V_{bi}$，故 $V_P < 0$）。当漏端满足 $V_{bi} - V_{GS} + V_{DS} = V_{p0}$，即 $V_{DS} = V_{DS,\\text{sat}} = V_{GS} - V_P$ 时，漏端沟道夹断，器件进入饱和区；进一步增大 $V_{DS}$ 时电流近似保持饱和（近似服从肖克莱平方律 $I_{D,\\text{sat}} \\approx I_{DSS}(1 - V_{GS}/V_P)^2$），但实际上也会受沟道长度调制与短沟道速度饱和影响。",
+     "由于没有绝缘氧化层，栅压不能过度正向偏置（硅 JFET 超过约 $+0.6\\text{ V}$、GaAs MESFET 超过肖特基开启压约 $+0.7\\text{ V}$ 就会引发显著栅极正向导通电流），这限制了正栅压摆幅，但也使器件免于氧化层界面态散射与 $1/f$ 闪烁噪声，并允许在难以生长高质量本征氧化层的 GaAs、SiC 等化合物半导体上实现高频或高压晶体管。拖动交互滑块把 $V_{GS}$ 调得更负时，耗尽区整体加厚、沟道收窄直至在 $V_{GS} = V_P$ 处彻底关断；增大 $V_{DS}$ 时可清楚看到漏端耗尽层向下凸出并与下边界接触形成夹断；调高 $N_D$ 或加厚 $a$ 会使 $|V_P|$ 与 $I_{DSS}$ 迅速增大。"
+    ],
+    "equations": [
+     {
+      "name": "内部夹断电压与截止电压",
+      "tex": "V_{p0} = \\frac{q N_D a^2}{2 \\varepsilon_s}, \\quad V_P = V_{bi} - V_{p0}",
+      "meaning": "单边突变栅结（$p^+$-n JFET 或肖特基 MESFET）且沟道厚度 $a$ 内掺杂 $N_D$ 均匀时的夹断电压公式；常开器件 $V_{p0} > V_{bi}$ 使 $V_P < 0$，若做薄沟道使 $V_{p0} < V_{bi}$ 则可制成常关（增强型）MESFET。",
+      "vars": [
+       [
+        "V_{p0}",
+        "使耗尽层刚好等于 $a$ 的内部夹断电压",
+        "\\text{V}"
+       ],
+       [
+        "V_P",
+        "使 $I_D$ 归零的栅源截止电压（$V_{GS,\\text{off}}$）",
+        "\\text{V}"
+       ],
+       [
+        "V_{bi}",
+        "p-n 结或肖特基结内建电势",
+        "\\text{V}"
+       ],
+       [
+        "a",
+        "单栅沟道厚度（对称双栅 JFET 取半厚度）",
+        "\\text{cm}"
+       ],
+       [
+        "N_D",
+        "n 型沟道施主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "渐进沟道近似 $I_D$–$V_{DS}$ 方程（线性区）",
+      "tex": "I_D = G_0 \\left\\{ V_{DS} - \\frac{2}{3\\sqrt{V_{p0}}} \\left[ (V_{bi} - V_{GS} + V_{DS})^{3/2} - (V_{bi} - V_{GS})^{3/2} \\right] \\right\\}, \\quad G_0 = q \\mu_n N_D \\frac{W a}{L}",
+      "meaning": "单栅 n 沟道 JFET/MESFET 在非饱和区（$0 \\le V_{DS} \\le V_{GS} - V_P$）的精确 GCA 解析式；假设恒定迁移率、耗尽近似与长沟道（$L \\gg a$）。对称双栅 JFET（总厚 $2a$）的 $G_0$ 乘以 $2$。",
+      "vars": [
+       [
+        "I_D",
+        "漏极电流",
+        "\\text{A}"
+       ],
+       [
+        "G_0",
+        "无耗尽时的全沟道电导",
+        "\\text{S}"
+       ],
+       [
+        "\\mu_n",
+        "沟道电子迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "W, L",
+        "沟道宽度与长度",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "饱和区肖克莱平方律近似",
+      "tex": "I_{D,\\text{sat}} \\approx I_{DSS}\\left(1 - \\frac{V_{GS}}{V_P}\\right)^2, \\quad V_{DS,\\text{sat}} = V_{GS} - V_P",
+      "meaning": "在 $V_P \\le V_{GS} \\le 0$ 区间内对精确 GCA 饱和电流的极佳工程近似（误差通常在 $10\\%$ 左右），形式简洁，广泛用于模拟电路与器件手册。",
+      "vars": [
+       [
+        "I_{D,\\text{sat}}",
+        "饱和漏极电流",
+        "\\text{A}"
+       ],
+       [
+        "I_{DSS}",
+        "零栅压（$V_{GS}=0$）时的饱和漏极电流",
+        "\\text{A}"
+       ],
+       [
+        "V_{DS,\\text{sat}}",
+        "饱和起始漏源电压",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "饱和区跨导",
+      "tex": "g_m = \\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}} \\approx \\frac{2 I_{DSS}}{|V_P|}\\left(1 - \\frac{V_{GS}}{V_P}\\right)",
+      "meaning": "给出平方律近似下的小信号跨导，在 $V_{GS} = 0$ 处达到最大值 $g_{m0} = 2 I_{DSS}/|V_P|$；在精确 GCA 中 $g_m = G_0[1 - \\sqrt{(V_{bi}-V_{GS})/V_{p0}}]$。",
+      "vars": [
+       [
+        "g_m",
+        "小信号跨导",
+        "\\text{S}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在单边突变耗尽近似下，距源端 $y$ 处沟道电位为 $V(y)$，该处栅结反偏总压降为 $V_{bi} - V_{GS} + V(y)$，耗尽层宽度为 $W(y) = \\sqrt{\\frac{2\\varepsilon_s}{q N_D}[V_{bi} - V_{GS} + V(y)]} = a\\sqrt{\\frac{V_{bi} - V_{GS} + V(y)}{V_{p0}}}$，其中 $V_{p0} = \\frac{q N_D a^2}{2\\varepsilon_s}$。",
+     "该截面处剩余中性导电沟道厚度为 $h(y) = a - W(y)$，在长沟道恒迁移率与纯漂移近似下，漏极电流为 $I_D = q \\mu_n N_D W \\cdot h(y) \\frac{dV}{dy}$。",
+     "分离变量并从源端（$y=0, V=0$）积分到漏端（$y=L, V=V_{DS}$）：$I_D \\int_0^L dy = q \\mu_n N_D W a \\int_0^{V_{DS}} \\left[1 - \\sqrt{\\frac{V_{bi} - V_{GS} + V}{V_{p0}}}\\right] dV$。",
+     "利用幂函数积分 $\\int u^{1/2} du = \\frac{2}{3} u^{3/2}$，即得线性区渐进沟道方程：$I_D = G_0 \\left\\{V_{DS} - \\frac{2}{3\\sqrt{V_{p0}}}[(V_{bi} - V_{GS} + V_{DS})^{3/2} - (V_{bi} - V_{GS})^{3/2}]\\right\\}$，其中 $G_0 = q\\mu_n N_D \\frac{W a}{L}$。",
+     "令漏端耗尽宽度 $W(L) = a$，得到夹断条件 $V_{bi} - V_{GS} + V_{DS,\\text{sat}} = V_{p0}$，定义截止电压 $V_P = V_{bi} - V_{p0}$，即得 $V_{DS,\\text{sat}} = V_{GS} - V_P$。",
+     "将 $V_{DS} = V_{DS,\\text{sat}}$ 代入 GCA 方程得精确饱和电流 $I_{D,\\text{sat}} = G_0\\left[\\frac{V_{p0}}{3} - (V_{bi} - V_{GS}) + \\frac{2}{3}\\frac{(V_{bi} - V_{GS})^{3/2}}{\\sqrt{V_{p0}}}\\right]$；在 $V_{GS} = V_P$ 附近展开即可近似为简洁的肖克莱平方律 $I_{D,\\text{sat}} \\approx I_{DSS}(1 - V_{GS}/V_P)^2$。"
+    ],
+    "example": "某 300 K 单栅 n 沟道硅 $p^+$-n JFET 的参数为：$N_D = 1\\times 10^{16}\\text{ cm}^{-3}$，$N_A = 1\\times 10^{19}\\text{ cm}^{-3}$，沟道厚度 $a = 0.80\\text{ }\\mu\\text{m} = 8.0\\times 10^{-5}\\text{ cm}$，$W = 50\\text{ }\\mu\\text{m}$，$L = 5.0\\text{ }\\mu\\text{m}$，$\\mu_n = 1200\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。求 $V_{p0}$、$V_P$、$I_{DSS}$ 及 $V_{GS} = -2.0\\text{ V}$ 时的 $V_{DS,\\text{sat}}$ 与 $I_{D,\\text{sat}}$。\n1. 内建电势（取 $n_i = 1\\times 10^{10}\\text{ cm}^{-3}$）：$V_{bi} = 0.02585 \\ln(10^{16}\\times 10^{19}/10^{20}) = 0.893\\text{ V}$。\n2. 内部夹断电压与截止电压：$V_{p0} = \\frac{1.602\\times 10^{-19}\\times 10^{16}\\times (8.0\\times 10^{-5})^2}{2\\times 1.036\\times 10^{-12}} = 4.95\\text{ V}$，故 $V_P = 0.893 - 4.95 = -4.06\\text{ V}$。\n3. 全沟道电导：$G_0 = q\\mu_n N_D \\frac{W a}{L} = 1.602\\times 10^{-19}\\times 1200\\times 10^{16}\\times 10\\times 8.0\\times 10^{-5} = 1.54\\text{ mS}$。\n4. 由精确 GCA 得 $V_{GS}=0$ 时饱和电流：$I_{DSS} = 1.538\\text{ mS} \\times \\left[\\frac{4.95}{3} - 0.893 + \\frac{2}{3}\\frac{(0.893)^{3/2}}{\\sqrt{4.95}}\\right] = 1.538 \\times (1.649 - 0.893 + 0.253) = 1.55\\text{ mA}$。\n5. 当 $V_{GS} = -2.0\\text{ V}$ 时：$V_{DS,\\text{sat}} = -2.0 - (-4.06) = 2.06\\text{ V}$；肖克莱平方律估算 $I_{D,\\text{sat}} \\approx 1.55\\times (1 - 2.0/4.06)^2 = 0.40\\text{ mA}$（精确 GCA 计算为 $0.355\\text{ mA}$，误差约 $12\\%$）。",
+    "numbers": "硅 JFET 典型 $|V_P| \\approx 1\\text{--}6\\text{ V}$、$I_{DSS} \\approx 1\\text{--}20\\text{ mA}$，输入栅漏电流可低至 $\\text{pA}$ 级且 $1/f$ 噪声极低；GaAs MESFET 利用高达 $\\sim 4000\\text{--}6000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ 的电子迁移率，截止频率 $f_T$ 可达 $20\\text{--}100\\text{ GHz}$。",
+    "history": "1952 年，William Shockley 提出了单极型结型场效应晶体管（JFET）的完整理论，次年贝尔实验室的 George Dacey 与 Ian Ross 制成首批实测器件；1966 年，Carver Mead 提出金属-半导体肖特基栅 FET（MESFET），并很快在 GaAs 上实现。MESFET 绕开了化合物半导体缺乏优质原生氧化层的难题，开创了微波射频放大与高速化合物集成电路时代。",
+    "applications": "硅 JFET 凭借极低的 $1/f$ 闪烁噪声与高输入阻抗，广泛用于精密仪表放大器输入级、麦克风前置放大器和恒流二极管；GaAs/SiC MESFET（及其异质结演进形态 HEMT）则广泛应用于微波射频功放、雷达收发前端与耐高温高压功率开关。",
+    "misconceptions": [
+     "误区：“JFET 沟道夹断后，导电通路被耗尽层完全堵死，所以漏极电流降为零。”纠正：只有当 $V_{GS} \\le V_P$ 使整个沟道从源到漏全部耗尽时电流才归零；若 $V_{GS} > V_P$ 而仅由高 $V_{DS}$ 引起漏端局部夹断，电子仍会被漏端强电场拉过夹断区，形成恒定的饱和电流。",
+     "误区：“JFET 与 MESFET 只是名称不同，工艺和材料完全一样。”纠正：JFET 采用扩散或注入形成的 p-n 结栅（主要基于硅），而 MESFET 采用金属-半导体肖特基势垒栅，无需高温扩散且更容易做出超短栅长，主要应用在 GaAs、SiC 等高迁移率或宽禁带化合物半导体中。",
+     "误区：“因为 JFET 是电压控制器件，所以可以在栅极随意加几伏正电压来进一步提高电流。”纠正：无氧化层保护的栅极本质上是一个二极管；一旦正偏超过开启电压（约 $0.6\\text{--}0.7\\text{ V}$），栅结会强烈正向导通，输入阻抗骤降并可能烧毁器件。"
+    ],
+    "quiz": [
+     {
+      "q": "对于常开型 n 沟道硅 JFET，已知内建电势 $V_{bi} = 0.8\\text{ V}$、内部夹断电压 $V_{p0} = 4.0\\text{ V}$，当栅源电压为 $V_{GS} = -1.2\\text{ V}$ 时，进入饱和区所需的漏源电压 $V_{DS,\\text{sat}}$ 为多少？",
+      "options": [
+       "$1.2\\text{ V}$",
+       "$2.0\\text{ V}$",
+       "$2.8\\text{ V}$",
+       "$3.2\\text{ V}$"
+      ],
+      "answer": 1,
+      "explain": "先求截止电压 $V_P = V_{bi} - V_{p0} = 0.8 - 4.0 = -3.2\\text{ V}$，再由 $V_{DS,\\text{sat}} = V_{GS} - V_P = -1.2 - (-3.2) = 2.0\\text{ V}$。"
+     },
+     {
+      "q": "为何 GaAs 射频晶体管长期采用 MESFET（以及后来的 HEMT）结构，而极少做成传统的 GaAs $\\text{SiO}_2$ MOSFET？",
+      "options": [
+       "GaAs 的电子迁移率比硅低",
+       "GaAs 难以形成低界面态密度的优质原生氧化层，而肖特基金属栅无需栅氧化层且便于实现亚微米短栅",
+       "MESFET 不存在沟道夹断现象",
+       "MESFET 的栅极可以承受数十伏正向偏压"
+      ],
+      "answer": 1,
+      "explain": "GaAs 缺乏类似 $\\text{Si/SiO}_2$ 的高质量低缺陷界面氧化层，容易产生费米能级钉扎；采用金属肖特基栅的 MESFET 避开了栅氧难题并充分发挥了 GaAs 的高电子迁移率。"
+     },
+     {
+      "q": "若某 n 沟道 JFET 的 $I_{DSS} = 8.0\\text{ mA}$、$V_P = -4.0\\text{ V}$，利用肖克莱平方律估算其在 $V_{GS} = -2.0\\text{ V}$、$V_{DS} = 5.0\\text{ V}$ 时的漏极电流 $I_D$ 约为？",
+      "options": [
+       "$1.0\\text{ mA}$",
+       "$2.0\\text{ mA}$",
+       "$4.0\\text{ mA}$",
+       "$6.0\\text{ mA}$"
+      ],
+      "answer": 1,
+      "explain": "$V_{DS,\\text{sat}} = -2.0 - (-4.0) = 2.0\\text{ V} < 5.0\\text{ V}$，器件处于饱和区；$I_D \\approx I_{DSS}(1 - V_{GS}/V_P)^2 = 8.0\\times(1 - 0.5)^2 = 2.0\\text{ mA}$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "JFETs and MESFETs dispense with a gate oxide and instead modulate a bulk majority-carrier channel by expanding or shrinking the depletion region of a reverse-biased p-n junction (JFET) or Schottky barrier (MESFET), enabling ultra-low-noise silicon circuits and gigahertz compound-semiconductor amplifiers.",
+    "analogy": "Picture a flexible rubber hose carrying a steady stream of water (the bulk conducting channel), while reverse gate bias acts like your fingers pinching the hose shut (widening the depletion zone): squeezing harder narrows the cross-section and restricts flow until opposite walls meet and cut the stream off. Where the analogy breaks down is that applying a drain voltage $V_{DS}$ makes the reverse bias stronger near the drain, tapering the channel into a wedge—and once pinch-off occurs at the drain end, current does not stop; carriers are swept straight across the pinched-off depletion region at a saturated rate.",
+    "principle": [
+     "Unlike a MOSFET that induces a surface inversion layer across an insulating oxide, both the Junction FET (JFET) and Metal-Semiconductor FET (MESFET) are **oxide-free, majority-carrier bulk-channel** transistors. In a standard normally-on (depletion-mode) n-channel device, electrons flow from source to drain through an n-type semiconductor slab. A JFET controls this slab using a heavily doped $p^+$ p-n junction gate (common in silicon), whereas a MESFET deposits a metal Schottky barrier directly onto the n-channel (ideal for GaAs and SiC). Electrostatical control is identical in both: reverse gate bias widens the space-charge region and depletes free electrons from the channel.",
+     "Applying a negative gate bias $V_{GS} < 0$ increases the junction potential $V_{bi} - V_{GS}$, expanding the depletion depth $W(y) = \\sqrt{\\frac{2\\varepsilon_s}{q N_D}[V_{bi} - V_{GS} + V(y)]}$ into the channel and narrowing the neutral conducting thickness $a - W(y)$ (here $a$ is the full channel thickness for a single-gate MESFET/JFET, or half-thickness for a symmetric double-gate JFET whose conductance doubles). As $V_{DS} > 0$ raises the channel potential $V(y)$ from $0$ at the source to $V_{DS}$ at the drain, the depletion layer widens more strongly toward the drain, creating a wedge-shaped channel.",
+     "Under the depletion approximation, uniform doping, and the gradual-channel approximation (GCA, $L \\gg a$), the total junction voltage needed to deplete thickness $a$ completely is the **internal pinch-off voltage** $V_{p0} = \\frac{q N_D a^2}{2\\varepsilon_s}$, giving a **gate cutoff (pinch-off) voltage** $V_P = V_{bi} - V_{p0}$ ($V_P < 0$ for normally-on devices where $V_{p0} > V_{bi}$). Drain pinch-off occurs when $V_{bi} - V_{GS} + V_{DS} = V_{p0}$, i.e., $V_{DS,\\text{sat}} = V_{GS} - V_P$, above which the drain current saturates—closely approximated by Shockley's square law $I_{D,\\text{sat}} \\approx I_{DSS}(1 - V_{GS}/V_P)^2$—subject in real devices to channel-length modulation and short-channel velocity saturation.",
+     "Because there is no gate oxide, forward-biasing the gate past diode turn-on ($\\sim +0.6\\text{ V}$ for Si JFETs, $\\sim +0.7\\text{ V}$ for GaAs MESFETs) triggers heavy gate current, limiting positive voltage swing. Yet avoiding the oxide eliminates oxide-interface trapping and $1/f$ flicker noise in silicon JFETs and enables high-frequency MESFETs in III–V materials that lack a clean native oxide. In the interactive animation, sliding $V_{GS}$ more negative thickens the depletion zone uniformly until the channel shuts off at $V_{GS} = V_P$; raising $V_{DS}$ bulges the drain-side depletion edge downward until it pinches off; increasing $N_D$ or $a$ rapidly enlarges both $|V_P|$ and $I_{DSS}$."
+    ],
+    "equations": [
+     {
+      "name": "Internal Pinch-Off & Cutoff Voltage",
+      "tex": "V_{p0} = \\frac{q N_D a^2}{2 \\varepsilon_s}, \\quad V_P = V_{bi} - V_{p0}",
+      "meaning": "Pinch-off voltages for a one-sided abrupt gate ($p^+$-n JFET or Schottky MESFET) with uniform channel doping $N_D$ and thickness $a$. Normally-on devices have $V_{p0} > V_{bi}$ ($V_P < 0$); thin channels with $V_{p0} < V_{bi}$ yield enhancement-mode (normally-off) MESFETs.",
+      "vars": [
+       [
+        "V_{p0}",
+        "Internal pinch-off voltage (full depletion across $a$)",
+        "\\text{V}"
+       ],
+       [
+        "V_P",
+        "Gate-source cutoff voltage ($V_{GS,\\text{off}}$)",
+        "\\text{V}"
+       ],
+       [
+        "V_{bi}",
+        "Built-in potential of p-n or Schottky gate",
+        "\\text{V}"
+       ],
+       [
+        "a",
+        "Single-gate channel thickness (half-thickness for symmetric double-gate JFET)",
+        "\\text{cm}"
+       ],
+       [
+        "N_D",
+        "n-channel donor concentration",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "Gradual-Channel $I_D$–$V_{DS}$ Equation (Linear Region)",
+      "tex": "I_D = G_0 \\left\\{ V_{DS} - \\frac{2}{3\\sqrt{V_{p0}}} \\left[ (V_{bi} - V_{GS} + V_{DS})^{3/2} - (V_{bi} - V_{GS})^{3/2} \\right] \\right\\}, \\quad G_0 = q \\mu_n N_D \\frac{W a}{L}",
+      "meaning": "Exact GCA drain current for a single-gate n-channel JFET/MESFET in the linear region ($0 \\le V_{DS} \\le V_{GS} - V_P$) assuming constant mobility, abrupt depletion, and $L \\gg a$. Double $G_0$ for a symmetric double-gate JFET of total thickness $2a$.",
+      "vars": [
+       [
+        "I_D",
+        "Drain current",
+        "\\text{A}"
+       ],
+       [
+        "G_0",
+        "Full-channel (undepleted) conductance",
+        "\\text{S}"
+       ],
+       [
+        "\\mu_n",
+        "Electron mobility in channel",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "W, L",
+        "Channel width and length",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Shockley Square-Law Saturation Approximation",
+      "tex": "I_{D,\\text{sat}} \\approx I_{DSS}\\left(1 - \\frac{V_{GS}}{V_P}\\right)^2, \\quad V_{DS,\\text{sat}} = V_{GS} - V_P",
+      "meaning": "Compact engineering approximation to the exact GCA saturation current for $V_P \\le V_{GS} \\le 0$ (typically accurate within $\\sim 10\\%$); standard in datasheets and analog design.",
+      "vars": [
+       [
+        "I_{D,\\text{sat}}",
+        "Saturation drain current",
+        "\\text{A}"
+       ],
+       [
+        "I_{DSS}",
+        "Zero-gate-bias ($V_{GS}=0$) saturation drain current",
+        "\\text{A}"
+       ],
+       [
+        "V_{DS,\\text{sat}}",
+        "Drain saturation onset voltage",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Saturation Transconductance",
+      "tex": "g_m = \\frac{\\partial I_{D,\\text{sat}}}{\\partial V_{GS}} \\approx \\frac{2 I_{DSS}}{|V_P|}\\left(1 - \\frac{V_{GS}}{V_P}\\right)",
+      "meaning": "Small-signal transconductance under the square-law model, peaking at $g_{m0} = 2I_{DSS}/|V_P|$ when $V_{GS} = 0$; exact GCA yields $g_m = G_0[1 - \\sqrt{(V_{bi}-V_{GS})/V_{p0}}]$.",
+      "vars": [
+       [
+        "g_m",
+        "Small-signal transconductance",
+        "\\text{S}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under the one-sided abrupt depletion approximation, at position $y$ with channel potential $V(y)$, the reverse junction voltage is $V_{bi} - V_{GS} + V(y)$ and the depletion width is $W(y) = \\sqrt{\\frac{2\\varepsilon_s}{q N_D}[V_{bi} - V_{GS} + V(y)]} = a\\sqrt{\\frac{V_{bi} - V_{GS} + V(y)}{V_{p0}}}$, where $V_{p0} = \\frac{q N_D a^2}{2\\varepsilon_s}$.",
+     "The remaining neutral conducting height is $h(y) = a - W(y)$. Assuming pure drift with constant mobility $\\mu_n$, the drain current is $I_D = q\\mu_n N_D W \\cdot h(y) \\frac{dV}{dy}$.",
+     "Separate variables and integrate from source ($y=0, V=0$) to drain ($y=L, V=V_{DS}$): $I_D \\int_0^L dy = q\\mu_n N_D W a \\int_0^{V_{DS}} \\left[1 - \\sqrt{\\frac{V_{bi} - V_{GS} + V}{V_{p0}}}\\right] dV$.",
+     "Evaluating $\\int u^{1/2}\\,du = \\frac{2}{3}u^{3/2}$ yields the GCA linear-region formula $I_D = G_0 \\left\\{V_{DS} - \\frac{2}{3\\sqrt{V_{p0}}}[(V_{bi} - V_{GS} + V_{DS})^{3/2} - (V_{bi} - V_{GS})^{3/2}]\\right\\}$ with $G_0 = q\\mu_n N_D \\frac{W a}{L}$.",
+     "Pinch-off at the drain occurs when $W(L) = a$, giving $V_{bi} - V_{GS} + V_{DS,\\text{sat}} = V_{p0}$; defining $V_P = V_{bi} - V_{p0}$ immediately gives $V_{DS,\\text{sat}} = V_{GS} - V_P$.",
+     "Substituting $V_{DS} = V_{DS,\\text{sat}}$ yields the exact GCA saturation current $I_{D,\\text{sat}} = G_0\\left[\\frac{V_{p0}}{3} - (V_{bi} - V_{GS}) + \\frac{2}{3}\\frac{(V_{bi} - V_{GS})^{3/2}}{\\sqrt{V_{p0}}}\\right]$, which expands smoothly near cutoff into Shockley's compact square law $I_{D,\\text{sat}} \\approx I_{DSS}(1 - V_{GS}/V_P)^2$."
+    ],
+    "example": "A single-gate n-channel silicon $p^+$-n JFET at $300\\text{ K}$ has $N_D = 1\\times 10^{16}\\text{ cm}^{-3}$, $N_A = 1\\times 10^{19}\\text{ cm}^{-3}$, $a = 0.80\\text{ }\\mu\\text{m} = 8.0\\times 10^{-5}\\text{ cm}$, $W = 50\\text{ }\\mu\\text{m}$, $L = 5.0\\text{ }\\mu\\text{m}$, and $\\mu_n = 1200\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$. Find $V_{p0}$, $V_P$, $I_{DSS}$, and $V_{DS,\\text{sat}}$, $I_{D,\\text{sat}}$ at $V_{GS} = -2.0\\text{ V}$.\n1. Built-in potential (with $n_i = 1\\times 10^{10}\\text{ cm}^{-3}$): $V_{bi} = 0.02585\\ln(10^{16}\\times 10^{19}/10^{20}) = 0.893\\text{ V}$.\n2. Pinch-off voltages: $V_{p0} = \\frac{1.602\\times 10^{-19}\\times 10^{16}\\times (8.0\\times 10^{-5})^2}{2\\times 1.036\\times 10^{-12}} = 4.95\\text{ V}$, so $V_P = 0.893 - 4.95 = -4.06\\text{ V}$.\n3. Full-channel conductance: $G_0 = q\\mu_n N_D \\frac{W a}{L} = 1.602\\times 10^{-19}\\times 1200\\times 10^{16}\\times 10\\times 8.0\\times 10^{-5} = 1.54\\text{ mS}$.\n4. Exact GCA $I_{DSS}$ ($V_{GS} = 0$): $I_{DSS} = 1.538\\text{ mS}\\times \\left[\\frac{4.95}{3} - 0.893 + \\frac{2}{3}\\frac{(0.893)^{3/2}}{\\sqrt{4.95}}\\right] = 1.538\\times (1.649 - 0.893 + 0.253) = 1.55\\text{ mA}$.\n5. At $V_{GS} = -2.0\\text{ V}$: $V_{DS,\\text{sat}} = -2.0 - (-4.06) = 2.06\\text{ V}$; Shockley's square law estimates $I_{D,\\text{sat}} \\approx 1.55\\times (1 - 2.0/4.06)^2 = 0.40\\text{ mA}$ (compared to $0.355\\text{ mA}$ from exact GCA, a $\\sim 12\\%$ difference).",
+    "numbers": "Silicon JFETs typically have $|V_P| \\approx 1\\text{--}6\\text{ V}$, $I_{DSS} \\approx 1\\text{--}20\\text{ mA}$, picoampere gate leakage, and very low $1/f$ noise; GaAs MESFETs exploit electron mobilities of $4000\\text{--}6000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ to reach cutoff frequencies $f_T \\approx 20\\text{--}100\\text{ GHz}$.",
+    "history": "William Shockley published the theory of the unipolar junction FET in 1952, and George Dacey and Ian Ross demonstrated the first working devices at Bell Labs in 1953. In 1966, Carver Mead proposed the Schottky-gate MESFET, soon fabricated on GaAs, overcoming the lack of a high-quality native gate oxide and launching microwave compound-semiconductor electronics.",
+    "applications": "Silicon JFETs excel in ultra-low-noise instrumentation op-amp inputs, microphone preamplifiers, and current-regulator diodes, while GaAs and SiC MESFETs (and their heterostructure successor, the HEMT) power microwave RF amplifiers, radar front-ends, and high-voltage switches.",
+    "misconceptions": [
+     "Misconception: \"Once a JFET channel pinches off, the conducting path is completely blocked and drain current drops to zero.\" Correction: Current drops to zero only when $V_{GS} \\le V_P$ depletes the entire channel from source to drain; drain-end pinch-off at $V_{GS} > V_P$ simply saturates the current as electrons are swept across the high-field drain depletion region.",
+     "Misconception: \"JFET and MESFET are just two names for the same silicon transistor.\" Correction: A JFET uses a diffused/implanted p-n junction gate (mostly in silicon), whereas a MESFET uses a metal-semiconductor Schottky gate that requires no high-temperature diffusion, scales easily to short gate lengths, and is widely built on GaAs or SiC.",
+     "Misconception: \"Because JFETs are voltage-controlled, you can drive the gate several volts positive to get much higher current.\" Correction: With no insulating oxide, forward-biasing the gate junction past $\\sim 0.6\\text{--}0.7\\text{ V}$ turns on heavy diode current, collapsing input impedance and risking device damage."
+    ],
+    "quiz": [
+     {
+      "q": "A normally-on n-channel silicon JFET has $V_{bi} = 0.8\\text{ V}$ and $V_{p0} = 4.0\\text{ V}$. What drain voltage $V_{DS,\\text{sat}}$ initiates saturation at $V_{GS} = -1.2\\text{ V}$?",
+      "options": [
+       "$1.2\\text{ V}$",
+       "$2.0\\text{ V}$",
+       "$2.8\\text{ V}$",
+       "$3.2\\text{ V}$"
+      ],
+      "answer": 1,
+      "explain": "The cutoff voltage is $V_P = V_{bi} - V_{p0} = 0.8 - 4.0 = -3.2\\text{ V}$, so $V_{DS,\\text{sat}} = V_{GS} - V_P = -1.2 - (-3.2) = 2.0\\text{ V}$."
+     },
+     {
+      "q": "Why have GaAs microwave transistors historically used MESFET (and HEMT) structures instead of conventional oxide-gated MOSFETs?",
+      "options": [
+       "GaAs has lower electron mobility than silicon",
+       "GaAs lacks a low-defect native gate oxide, whereas a Schottky metal gate avoids oxide interface traps and allows very short gates",
+       "MESFETs never experience channel pinch-off",
+       "MESFET gates tolerate tens of volts of forward bias"
+      ],
+      "answer": 1,
+      "explain": "GaAs does not form a clean, low-interface-state native oxide like $\\text{Si/SiO}_2$; a Schottky gate bypasses Fermi-level pinning while harnessing GaAs's high electron mobility."
+     },
+     {
+      "q": "An n-channel JFET has $I_{DSS} = 8.0\\text{ mA}$ and $V_P = -4.0\\text{ V}$. Using Shockley's square-law approximation, what is $I_D$ at $V_{GS} = -2.0\\text{ V}$ and $V_{DS} = 5.0\\text{ V}$?",
+      "options": [
+       "$1.0\\text{ mA}$",
+       "$2.0\\text{ mA}$",
+       "$4.0\\text{ mA}$",
+       "$6.0\\text{ mA}$"
+      ],
+      "answer": 1,
+      "explain": "Since $V_{DS,\\text{sat}} = -2.0 - (-4.0) = 2.0\\text{ V} < 5.0\\text{ V}$, the JFET is saturated: $I_D \\approx I_{DSS}(1 - V_{GS}/V_P)^2 = 8.0\\times(1 - 0.5)^2 = 2.0\\text{ mA}$."
+     }
+    ]
+   }
+  }
+ }
+}

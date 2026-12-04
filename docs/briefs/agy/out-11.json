@@ -1,0 +1,1470 @@
+{
+ "topic": {
+  "velocity_sat": {
+   "zh": {
+    "summary": "当沟道横向电场超过临界值时，载流子因剧烈发射光学声子而无法继续加速，漂移速度趋于饱和值 $v_{\\mathrm{sat}}$，使短沟道 MOSFET 的饱和电流从平方律退化为线性律。",
+    "analogy": "把电子在沟道中漂移想象成在拥挤街道上奔跑的行人：平时跑得越急（电场越大），前进越快；但速度快到一定程度后，频繁撞击人群并交出能量（发射光学声子），再怎么加大推力，平均速度也会卡在上限附近。这个类比失效的地方在于：行人碰撞是纯机械弹性/非弹性减速，而半导体中的速度饱和源于量子化的光学声子能量阈值（硅中约 $63\\text{ meV}$），且在极短沟道（$<50\\text{ nm}$）内载流子来不及与晶格热平衡，甚至可能出现短暂超越饱和速度的“速度过冲”。",
+    "principle": [
+     "在长沟道低场近似下，载流子与晶格保持热平衡，平均漂移速度与横向电场 $\\mathcal{E}$ 成正比，即 $v_d = \\mu_{\\mathrm{eff}}\\mathcal{E}$。随着沟道长度 $L$ 缩短至亚微米量级，即使施加 $1\\text{ V}$ 左右的漏源电压 $V_{DS}$，横向电场也能轻松超过 $10^4\\text{ V/cm}$。此时电子在两次散射之间从电场获得的动能远大于热平衡能 $\\frac{3}{2}k_B T$，成为“热载流子”。",
+     "一旦热电子动能超过硅的光学声子能量 $\\hbar\\omega_{\\mathrm{op}} \\approx 63\\text{ meV}$，自发发射光学声子的散射通道迅速打开，成为极高效的能量耗散机制。进一步增大电场不再显著提升定向漂移速度，而是将额外能量几乎全部转化为晶格热振动，使漂移速度渐近于饱和速度 $v_{\\mathrm{sat}}$（$300\\text{ K}$ 下硅中电子约 $1.0\\times 10^7\\text{ cm/s}$，空穴约 $8\\times 10^6\\text{ cm/s}$）。",
+     "在短沟道 MOSFET 中，速度饱和改变了器件的饱和机制：夹断尚未发生前，漏端附近的横向电场就率先达到饱和临界场 $\\mathcal{E}_{\\mathrm{sat}} = 2v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$，使沟道载流子以最大速度 $v_{\\mathrm{sat}}$ 通过，从而在更低的漏压 $V_{DS,\\mathrm{sat}} < V_{GS}-V_T$ 下提前进入饱和。在交互动画中拖动沟道长度 $L$ 滑块使其变短，或增大过驱动电压 $V_{GS}-V_T$，你会看到输出特性曲线 $I_D\\text{–}V_{DS}$ 的膝点明显左移，且等步长增大 $V_{GS}$ 时，饱和电流曲线的垂直间距由二次递增逐渐变为等间距的线性增长。",
+     "此外，在动画中升高温度 $T$ 滑块时，晶格声子数增多，不仅低场迁移率 $\\mu_{\\mathrm{eff}}$ 下降，饱和速度 $v_{\\mathrm{sat}}$ 也会略有降低（硅中从 $300\\text{ K}$ 升至 $400\\text{ K}$ 约下降 $10\\%$），因此饱和驱动电流随之减小；而在极度速度饱和极限下，跨导 $g_{m,\\mathrm{sat}} \\approx W C_{\\mathrm{ox}} v_{\\mathrm{sat}}$ 不再随 $1/L$ 增长，也不再依赖低场迁移率 $\\mu_{\\mathrm{eff}}$。"
+    ],
+    "equations": [
+     {
+      "name": "分段速度-电场关系",
+      "tex": "v_d(\\mathcal{E}) = \\begin{cases} \\dfrac{\\mu_{\\mathrm{eff}}\\mathcal{E}}{1 + \\mathcal{E}/\\mathcal{E}_{\\mathrm{sat}}}, & \\mathcal{E} < \\mathcal{E}_{\\mathrm{sat}} \\\\ v_{\\mathrm{sat}}, & \\mathcal{E} \\ge \\mathcal{E}_{\\mathrm{sat}} \\end{cases}, \\quad \\mathcal{E}_{\\mathrm{sat}} = \\frac{2v_{\\mathrm{sat}}}{\\mu_{\\mathrm{eff}}}",
+      "meaning": "Taur & Ning 常用分段解析模型，将低场线性漂移平滑过渡至高场饱和速度 $v_{\\mathrm{sat}}$。适用条件：稳态均匀场传输、忽略非稳态速度过冲，且需区分经验 Caughey–Thomas 公式中的特征场 $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$（本分段式含因子 2 以保证在 $\\mathcal{E}=\\mathcal{E}_{\\mathrm{sat}}$ 处连续）。",
+      "vars": [
+       [
+        "v_d",
+        "载流子平均漂移速度",
+        "\\text{cm/s}"
+       ],
+       [
+        "\\mu_{\\mathrm{eff}}",
+        "沟道有效迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\mathcal{E}",
+        "沟道横向电场",
+        "\\text{V/cm}"
+       ],
+       [
+        "\\mathcal{E}_{\\mathrm{sat}}",
+        "分段模型的速度饱和临界电场",
+        "\\text{V/cm}"
+       ],
+       [
+        "v_{\\mathrm{sat}}",
+        "载流子饱和漂移速度",
+        "\\text{cm/s}"
+       ]
+      ]
+     },
+     {
+      "name": "速度饱和区漏源饱和电压",
+      "tex": "V_{DS,\\mathrm{sat}} = \\frac{(V_{GS} - V_T)\\mathcal{E}_{\\mathrm{sat}}L}{(V_{GS} - V_T) + \\mathcal{E}_{\\mathrm{sat}}L}",
+      "meaning": "给出漏端电场达到 $\\mathcal{E}_{\\mathrm{sat}}$ 时的饱和漏压，介于长沟道值 $V_{GS}-V_T$ 与深短沟道值 $\\mathcal{E}_{\\mathrm{sat}}L$ 之间。适用条件：渐变沟道近似、忽略体效应因子（设 $m\\approx 1$）与源漏寄生电阻。",
+      "vars": [
+       [
+        "V_{DS,\\mathrm{sat}}",
+        "速度饱和对应的饱和漏源电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{GS}",
+        "栅源电压",
+        "\\text{V}"
+       ],
+       [
+        "V_T",
+        "阈值电压",
+        "\\text{V}"
+       ],
+       [
+        "L",
+        "有效沟道长度",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "速度饱和漏极电流",
+      "tex": "I_{D,\\mathrm{sat}} = W C_{\\mathrm{ox}} v_{\\mathrm{sat}} (V_{GS} - V_T - V_{DS,\\mathrm{sat}}) = W C_{\\mathrm{ox}} v_{\\mathrm{sat}} \\frac{(V_{GS} - V_T)^2}{(V_{GS} - V_T) + \\mathcal{E}_{\\mathrm{sat}}L}",
+      "meaning": "统一描述长短沟道 MOSFET 的饱和电流：当 $\\mathcal{E}_{\\mathrm{sat}}L \\gg V_{GS}-V_T$ 时退化为平方律；当 $\\mathcal{E}_{\\mathrm{sat}}L \\ll V_{GS}-V_T$ 时趋近于与 $V_{GS}-V_T$ 成正比、与 $L$ 无关的线性律 $W C_{\\mathrm{ox}} v_{\\mathrm{sat}}(V_{GS}-V_T)$。适用条件：忽略沟道长度调制与 DIBL。",
+      "vars": [
+       [
+        "I_{D,\\mathrm{sat}}",
+        "饱和漏极电流",
+        "\\text{A}"
+       ],
+       [
+        "W",
+        "沟道宽度",
+        "\\text{cm}"
+       ],
+       [
+        "C_{\\mathrm{ox}}",
+        "单位面积栅氧电容",
+        "\\text{F/cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "深度速度饱和跨导极限",
+      "tex": "g_{m,\\mathrm{sat}} = \\frac{\\partial I_{D,\\mathrm{sat}}}{\\partial V_{GS}} \\xrightarrow{\\mathcal{E}_{\\mathrm{sat}}L \\ll V_{GS}-V_T} W C_{\\mathrm{ox}} v_{\\mathrm{sat}}",
+      "meaning": "在强速度饱和下，器件跨导由栅电容和饱和速度直接决定，缩短 $L$ 不再带来跨导倍增。适用条件：深度速度饱和、无源极串联电阻压降。",
+      "vars": [
+       [
+        "g_{m,\\mathrm{sat}}",
+        "饱和区跨导",
+        "\\text{S}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在渐变沟道近似下，位置 $x$ 处的反型层电荷密度为 $|Q_i(x)| = C_{\\mathrm{ox}}[V_{GS} - V_T - V(x)]$，漏电流满足 $I_D = W |Q_i(x)| v_d(\\mathcal{E})$，其中横向电场 $\\mathcal{E} = dV/dx$。",
+     "将分段速度关系 $v_d = \\frac{\\mu_{\\mathrm{eff}}(dV/dx)}{1 + (1/\\mathcal{E}_{\\mathrm{sat}})(dV/dx)}$ 代入电流方程，整理得 $I_D\\left(1 + \\frac{1}{\\mathcal{E}_{\\mathrm{sat}}}\\frac{dV}{dx}\\right) = W\\mu_{\\mathrm{eff}} C_{\\mathrm{ox}}[V_{GS}-V_T-V(x)]\\frac{dV}{dx}$。",
+     "沿沟道从源端 $(x=0, V=0)$ 积分至漏端 $(x=L, V=V_{DS})$，得线性区电流表达式 $I_D = \\frac{\\mu_{\\mathrm{eff}} C_{\\mathrm{ox}} W}{L(1 + V_{DS}/(\\mathcal{E}_{\\mathrm{sat}}L))}\\left[(V_{GS}-V_T)V_{DS} - \\frac{1}{2}V_{DS}^2\\right]$。",
+     "当漏压升至 $V_{DS} = V_{DS,\\mathrm{sat}}$ 时，漏端电场达到 $\\mathcal{E}_{\\mathrm{sat}}$，载流子以饱和速度 $v_{\\mathrm{sat}}$ 流出，因此 $I_{D,\\mathrm{sat}} = W C_{\\mathrm{ox}}(V_{GS} - V_T - V_{DS,\\mathrm{sat}})v_{\\mathrm{sat}}$。",
+     "将上式与线性区表达式在 $V_{DS} = V_{DS,\\mathrm{sat}}$ 处联立，并利用 $\\mu_{\\mathrm{eff}}\\mathcal{E}_{\\mathrm{sat}} = 2v_{\\mathrm{sat}}$，两边 $V_{DS,\\mathrm{sat}}^2$ 项恰好消去，解得 $V_{DS,\\mathrm{sat}} = \\frac{(V_{GS}-V_T)\\mathcal{E}_{\\mathrm{sat}}L}{(V_{GS}-V_T)+\\mathcal{E}_{\\mathrm{sat}}L}$。",
+     "将 $V_{DS,\\mathrm{sat}}$ 回代至 $I_{D,\\mathrm{sat}}$ 表达式，即得统一饱和电流公式 $I_{D,\\mathrm{sat}} = W C_{\\mathrm{ox}} v_{\\mathrm{sat}} \\frac{(V_{GS}-V_T)^2}{(V_{GS}-V_T)+\\mathcal{E}_{\\mathrm{sat}}L}$。"
+    ],
+    "example": "考虑 $300\\text{ K}$ 下的硅 nMOSFET：$L = 0.1\\,\\mu\\mathrm{m} = 1.0\\times 10^{-5}\\text{ cm}$，$W = 1.0\\,\\mu\\mathrm{m} = 1.0\\times 10^{-4}\\text{ cm}$，$t_{\\mathrm{ox}} = 2.5\\text{ nm}$（$\\varepsilon_{\\mathrm{ox}} = 3.9\\varepsilon_0$），有效迁移率 $\\mu_{\\mathrm{eff}} = 300\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，$v_{\\mathrm{sat}} = 1.0\\times 10^7\\text{ cm/s}$，偏置 $V_{GS}-V_T = 1.0\\text{ V}$。先求栅氧电容：$C_{\\mathrm{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{2.5\\times 10^{-7}} = 1.38\\times 10^{-6}\\text{ F/cm}^2$。饱和临界电场 $\\mathcal{E}_{\\mathrm{sat}} = \\frac{2\\times 10^7}{300} = 6.67\\times 10^4\\text{ V/cm}$，特征电压 $\\mathcal{E}_{\\mathrm{sat}}L = 6.67\\times 10^4\\times 10^{-5} = 0.667\\text{ V}$。于是 $V_{DS,\\mathrm{sat}} = \\frac{1.0\\times 0.667}{1.0 + 0.667} = 0.400\\text{ V}$，远小于长沟道夹断电压 $1.0\\text{ V}$。饱和电流 $I_{D,\\mathrm{sat}} = (1.0\\times 10^{-4})(1.38\\times 10^{-6})(1.0\\times 10^7)(1.0 - 0.400) = 0.828\\text{ mA}$。相比之下，忽略速度饱和的长沟道平方律给出 $I_{D,\\mathrm{sat}}^{\\mathrm{long}} = \\frac{1}{2}(300)(1.38\\times 10^{-6})(10)(1.0)^2 = 2.07\\text{ mA}$——速度饱和使驱动电流降至理想平方律预测值的 $40\\%$。",
+    "numbers": "$300\\text{ K}$ 硅中电子 $v_{\\mathrm{sat}} \\approx 1.0\\times 10^7\\text{ cm/s}$，空穴 $v_{\\mathrm{sat}} \\approx 8\\times 10^6\\text{ cm/s}$；有效迁移率 $\\mu_{\\mathrm{eff}} \\sim 200\\text{–}400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$ 时，$\\mathcal{E}_{\\mathrm{sat}} \\sim 5\\times 10^4\\text{–}1\\times 10^5\\text{ V/cm}$；$L = 100\\text{ nm}$ 时特征电压 $\\mathcal{E}_{\\mathrm{sat}}L \\sim 0.5\\text{–}1.0\\text{ V}$。",
+    "history": "1951—1953 年 Ryder 与 Shockley 在锗和硅中首次实验观测到高场热电子漂移速度饱和；1967 年 Caughey 与 Thomas 提出经典的经验速度-电场公式。1970 年代起随着 MOS 沟道进入微米及亚微米尺度，Sodini、Ko 与 Moll（1984）等学者建立了解析速度饱和 MOSFET 模型，彻底改写了集成电路设计的电流缩放预期。",
+    "applications": "现代深亚微米及纳米级 CMOS 紧凑模型（如 BSIM 系列）均将速度饱和作为核心物理模块，工程师借助应变硅、高迁移率沟道材料（如 SiGe、III-V）提升源端注入速度，以在低电源电压下获取更大驱动电流。",
+    "misconceptions": [
+     "误区：“发生速度饱和时，沟道漏端必定已经完全夹断（反型层电荷为零）。”纠正：恰恰相反，速度饱和在 $V_{DS,\\mathrm{sat}} < V_{GS}-V_T$ 时就提前发生，此时漏端仍有非零的有限反型层电荷 $C_{\\mathrm{ox}}(V_{GS}-V_T-V_{DS,\\mathrm{sat}})$，电流是靠载流子速度封顶而饱和的。",
+     "误区：“在任何器件中，电子的漂移速度都绝对不可能超过 $v_{\\mathrm{sat}}$。”纠正：$v_{\\mathrm{sat}}$ 是稳态均匀电场下的饱和值；在沟道短于约 $50\\text{ nm}$、渡越时间接近或短于能量弛豫时间（$\\sim 0.1\\text{ ps}$）时，载流子来不及充分发射光学声子，会出现瞬态“速度过冲”（velocity overshoot）。",
+     "误区：“深度速度饱和后，提高低场迁移率就完全没有意义了。”纠正：虽然公式极限里 $g_{m,\\mathrm{sat}} \\to W C_{\\mathrm{ox}} v_{\\mathrm{sat}}$，但实际器件处于过渡区，更高迁移率能降低 $\\mathcal{E}_{\\mathrm{sat}}$、减小源端背散射并提高近源端注入速度，仍能显著提升开态电流 $I_{\\mathrm{on}}$。"
+    ],
+    "quiz": [
+     {
+      "q": "在 $300\\text{ K}$ 的硅中，导致电子在高横向电场下发生漂移速度饱和的主要物理机制是？",
+      "options": [
+       "晶格电离杂质散射急剧增强",
+       "热电子大量自发发射光学声子，消耗电场提供的额外能量",
+       "载流子间库仑排斥导致有效质量趋于无穷大",
+       "栅氧发生击穿使横向电场停止增长"
+      ],
+      "answer": 1,
+      "explain": "当电子从高电场获得的动能超过硅的光学声子能量（约 $63\\text{ meV}$）时，光学声子发射成为极强的能量耗散机制，使平均漂移速度趋于饱和。"
+     },
+     {
+      "q": "对于工作在深度速度饱和区（$\\mathcal{E}_{\\mathrm{sat}}L \\ll V_{GS}-V_T$）的短沟道 MOSFET，若将过驱动电压 $V_{GS}-V_T$ 加倍，饱和电流 $I_{D,\\mathrm{sat}}$ 近似变为原来的几倍？",
+      "options": [
+       "约 4 倍",
+       "约 2 倍",
+       "基本不变（1 倍）",
+       "约 8 倍"
+      ],
+      "answer": 1,
+      "explain": "深度速度饱和时 $I_{D,\\mathrm{sat}} \\approx W C_{\\mathrm{ox}} v_{\\mathrm{sat}}(V_{GS}-V_T)$，电流与过驱动电压呈线性关系，因此加倍后电流约变为原来的 2 倍，而非长沟道平方律的 4 倍。"
+     },
+     {
+      "q": "在保持沟道宽度 $W$、栅氧电容 $C_{\\mathrm{ox}}$ 与偏置 $V_{GS}-V_T$ 不变的前提下，随着沟道长度 $L$ 不断缩短，速度饱和对应的饱和漏压 $V_{DS,\\mathrm{sat}}$ 如何变化？",
+      "options": [
+       "始终等于 $V_{GS}-V_T$",
+       "随 $L$ 缩短而增大",
+       "随 $L$ 缩短而减小，低于 $V_{GS}-V_T$",
+       "变为负值"
+      ],
+      "answer": 2,
+      "explain": "由 $V_{DS,\\mathrm{sat}} = \\frac{(V_{GS}-V_T)\\mathcal{E}_{\\mathrm{sat}}L}{(V_{GS}-V_T)+\\mathcal{E}_{\\mathrm{sat}}L}$ 可知，$L$ 越小，沟道在更低的 $V_{DS}$ 下就达到饱和临界电场，因此 $V_{DS,\\mathrm{sat}}$ 越低。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "When the lateral channel electric field exceeds a critical value, energetic carriers rapidly emit optical phonons and their drift velocity saturates at $v_{\\mathrm{sat}}$, shifting MOSFET saturation current from a quadratic to a linear dependence on overdrive voltage.",
+    "analogy": "Picture a runner sprinting down a crowded sidewalk: pushing harder (higher electric field) speeds them up at first, but once they move fast enough, frequent collisions shed energy as fast as they gain it, capping their average speed. The analogy breaks down because sidewalk collisions are classical momentum losses, whereas velocity saturation in silicon is governed by a discrete quantum energy threshold for optical phonon emission ($\\approx 63\\text{ meV}$), and in ultra-short channels ($<50\\text{ nm}$) carriers can even briefly exceed $v_{\\mathrm{sat}}$ via non-stationary velocity overshoot.",
+    "principle": [
+     "Under the long-channel, low-field approximation, carriers remain in thermal equilibrium with the lattice and drift linearly with lateral field, $v_d = \\mu_{\\mathrm{eff}}\\mathcal{E}$. As channel length $L$ shrinks into the sub-micron regime, even a modest $1\\text{ V}$ drain bias creates fields well above $10^4\\text{ V/cm}$. Electrons then absorb energy from the field faster than acoustic phonons can dissipate it, becoming \"hot carriers\" with effective temperatures far above the lattice.",
+     "Once carrier kinetic energy surpasses the optical phonon energy ($\\hbar\\omega_{\\mathrm{op}} \\approx 63\\text{ meV}$ in Si), spontaneous optical phonon emission opens as a highly efficient energy-loss channel. Further increases in electric field mostly heat the lattice rather than boosting directed drift, so the drift velocity asymptotically flattens at $v_{\\mathrm{sat}}$ (at $300\\text{ K}$ in Si, $\\approx 1.0\\times 10^7\\text{ cm/s}$ for electrons and $\\approx 8\\times 10^6\\text{ cm/s}$ for holes).",
+     "In a short-channel MOSFET, velocity saturation fundamentally alters current saturation: before the channel can pinch off, the field near the drain reaches $\\mathcal{E}_{\\mathrm{sat}} = 2v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$, capping carrier speed at $v_{\\mathrm{sat}}$ and causing saturation at a reduced drain voltage $V_{DS,\\mathrm{sat}} < V_{GS}-V_T$. In the interactive animation, when you drag the channel length $L$ slider shorter or raise the overdrive voltage $V_{GS}-V_T$, watch the knee of the $I_D\\text{–}V_{DS}$ curves shift left and notice that evenly spaced $V_{GS}$ steps transition from quadratic spacing to nearly uniform linear spacing.",
+     "Try raising the temperature $T$ slider as well: increased phonon populations degrade both low-field mobility $\\mu_{\\mathrm{eff}}$ and $v_{\\mathrm{sat}}$ (dropping roughly $10\\%$ from $300\\text{ K}$ to $400\\text{ K}$ in Si), pulling the output curves downward. In the extreme velocity-saturation limit, transconductance approaches $g_{m,\\mathrm{sat}} \\approx W C_{\\mathrm{ox}} v_{\\mathrm{sat}}$, becoming independent of both $L$ and low-field mobility."
+    ],
+    "equations": [
+     {
+      "name": "Piecewise Velocity–Field Model",
+      "tex": "v_d(\\mathcal{E}) = \\begin{cases} \\dfrac{\\mu_{\\mathrm{eff}}\\mathcal{E}}{1 + \\mathcal{E}/\\mathcal{E}_{\\mathrm{sat}}}, & \\mathcal{E} < \\mathcal{E}_{\\mathrm{sat}} \\\\ v_{\\mathrm{sat}}, & \\mathcal{E} \\ge \\mathcal{E}_{\\mathrm{sat}} \\end{cases}, \\quad \\mathcal{E}_{\\mathrm{sat}} = \\frac{2v_{\\mathrm{sat}}}{\\mu_{\\mathrm{eff}}}",
+      "meaning": "The analytical piecewise model (Taur & Ning) connecting linear drift to constant saturation velocity $v_{\\mathrm{sat}}$. Validity: steady-state transport without velocity overshoot; note the factor of 2 ensures continuity at $\\mathcal{E} = \\mathcal{E}_{\\mathrm{sat}}$, unlike the Caughey–Thomas scale field $\\mathcal{E}_c = v_{\\mathrm{sat}}/\\mu_{\\mathrm{eff}}$.",
+      "vars": [
+       [
+        "v_d",
+        "Average carrier drift velocity",
+        "\\text{cm/s}"
+       ],
+       [
+        "\\mu_{\\mathrm{eff}}",
+        "Effective channel mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "\\mathcal{E}",
+        "Lateral electric field",
+        "\\text{V/cm}"
+       ],
+       [
+        "\\mathcal{E}_{\\mathrm{sat}}",
+        "Critical saturation field in piecewise model",
+        "\\text{V/cm}"
+       ],
+       [
+        "v_{\\mathrm{sat}}",
+        "Saturation drift velocity",
+        "\\text{cm/s}"
+       ]
+      ]
+     },
+     {
+      "name": "Velocity-Saturated Pinch-Off Voltage",
+      "tex": "V_{DS,\\mathrm{sat}} = \\frac{(V_{GS} - V_T)\\mathcal{E}_{\\mathrm{sat}}L}{(V_{GS} - V_T) + \\mathcal{E}_{\\mathrm{sat}}L}",
+      "meaning": "Drain voltage at which the drain-end field reaches $\\mathcal{E}_{\\mathrm{sat}}$; smoothly interpolates between the long-channel limit $V_{GS}-V_T$ and the short-channel limit $\\mathcal{E}_{\\mathrm{sat}}L$. Validity: gradual-channel approximation, body-effect factor $m \\approx 1$, negligible series resistance.",
+      "vars": [
+       [
+        "V_{DS,\\mathrm{sat}}",
+        "Saturation drain-source voltage",
+        "\\text{V}"
+       ],
+       [
+        "V_{GS}",
+        "Gate-source voltage",
+        "\\text{V}"
+       ],
+       [
+        "V_T",
+        "Threshold voltage",
+        "\\text{V}"
+       ],
+       [
+        "L",
+        "Effective channel length",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Velocity-Saturated Drain Current",
+      "tex": "I_{D,\\mathrm{sat}} = W C_{\\mathrm{ox}} v_{\\mathrm{sat}} (V_{GS} - V_T - V_{DS,\\mathrm{sat}}) = W C_{\\mathrm{ox}} v_{\\mathrm{sat}} \\frac{(V_{GS} - V_T)^2}{(V_{GS} - V_T) + \\mathcal{E}_{\\mathrm{sat}}L}",
+      "meaning": "Unified saturation current expression: reduces to square-law $\\frac{1}{2}\\mu_{\\mathrm{eff}} C_{\\mathrm{ox}}(W/L)(V_{GS}-V_T)^2$ when $\\mathcal{E}_{\\mathrm{sat}}L \\gg V_{GS}-V_T$, and to the linear velocity-saturated law $W C_{\\mathrm{ox}} v_{\\mathrm{sat}}(V_{GS}-V_T)$ when $\\mathcal{E}_{\\mathrm{sat}}L \\ll V_{GS}-V_T$. Validity: neglects channel-length modulation and DIBL.",
+      "vars": [
+       [
+        "I_{D,\\mathrm{sat}}",
+        "Saturation drain current",
+        "\\text{A}"
+       ],
+       [
+        "W",
+        "Channel width",
+        "\\text{cm}"
+       ],
+       [
+        "C_{\\mathrm{ox}}",
+        "Gate oxide capacitance per unit area",
+        "\\text{F/cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Deep Velocity-Saturation Transconductance",
+      "tex": "g_{m,\\mathrm{sat}} = \\frac{\\partial I_{D,\\mathrm{sat}}}{\\partial V_{GS}} \\xrightarrow{\\mathcal{E}_{\\mathrm{sat}}L \\ll V_{GS}-V_T} W C_{\\mathrm{ox}} v_{\\mathrm{sat}}",
+      "meaning": "Upper-bound transconductance in strong velocity saturation, set solely by gate capacitance and saturation velocity rather than channel length. Validity: deep velocity saturation with negligible source series resistance.",
+      "vars": [
+       [
+        "g_{m,\\mathrm{sat}}",
+        "Saturation transconductance",
+        "\\text{S}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under the gradual-channel approximation, the inversion charge density at position $x$ is $|Q_i(x)| = C_{\\mathrm{ox}}[V_{GS} - V_T - V(x)]$, and current continuity gives $I_D = W |Q_i(x)| v_d(\\mathcal{E})$ with $\\mathcal{E} = dV/dx$.",
+     "Substitute the piecewise velocity relation $v_d = \\frac{\\mu_{\\mathrm{eff}}(dV/dx)}{1 + (1/\\mathcal{E}_{\\mathrm{sat}})(dV/dx)}$ and rearrange to obtain $I_D\\left(1 + \\frac{1}{\\mathcal{E}_{\\mathrm{sat}}}\\frac{dV}{dx}\\right) = W\\mu_{\\mathrm{eff}} C_{\\mathrm{ox}}[V_{GS} - V_T - V(x)]\\frac{dV}{dx}$.",
+     "Integrate from source $(x=0, V=0)$ to drain $(x=L, V=V_{DS})$ to find the triode current: $I_D = \\frac{\\mu_{\\mathrm{eff}} C_{\\mathrm{ox}} W}{L(1 + V_{DS}/(\\mathcal{E}_{\\mathrm{sat}}L))}\\left[(V_{GS}-V_T)V_{DS} - \\frac{1}{2}V_{DS}^2\\right]$.",
+     "At the onset of saturation ($V_{DS} = V_{DS,\\mathrm{sat}}$), carriers at the drain exit at $v_{\\mathrm{sat}}$, so $I_{D,\\mathrm{sat}} = W C_{\\mathrm{ox}}(V_{GS} - V_T - V_{DS,\\mathrm{sat}})v_{\\mathrm{sat}}$.",
+     "Equating this with the triode expression at $V_{DS} = V_{DS,\\mathrm{sat}}$ and substituting $\\mu_{\\mathrm{eff}}\\mathcal{E}_{\\mathrm{sat}} = 2v_{\\mathrm{sat}}$ cancels the quadratic $V_{DS,\\mathrm{sat}}^2$ terms cleanly, yielding $V_{DS,\\mathrm{sat}} = \\frac{(V_{GS}-V_T)\\mathcal{E}_{\\mathrm{sat}}L}{(V_{GS}-V_T)+\\mathcal{E}_{\\mathrm{sat}}L}$.",
+     "Substituting $V_{DS,\\mathrm{sat}}$ back into the drain-end current expression gives $I_{D,\\mathrm{sat}} = W C_{\\mathrm{ox}} v_{\\mathrm{sat}} \\frac{(V_{GS}-V_T)^2}{(V_{GS}-V_T)+\\mathcal{E}_{\\mathrm{sat}}L}$."
+    ],
+    "example": "Consider a Si nMOSFET at $300\\text{ K}$ with $L = 0.1\\,\\mu\\mathrm{m} = 1.0\\times 10^{-5}\\text{ cm}$, $W = 1.0\\,\\mu\\mathrm{m} = 1.0\\times 10^{-4}\\text{ cm}$, $t_{\\mathrm{ox}} = 2.5\\text{ nm}$ ($\\varepsilon_{\\mathrm{ox}} = 3.9\\varepsilon_0$), $\\mu_{\\mathrm{eff}} = 300\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $v_{\\mathrm{sat}} = 1.0\\times 10^7\\text{ cm/s}$, and $V_{GS}-V_T = 1.0\\text{ V}$. First, $C_{\\mathrm{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{2.5\\times 10^{-7}} = 1.38\\times 10^{-6}\\text{ F/cm}^2$. Next, $\\mathcal{E}_{\\mathrm{sat}} = \\frac{2\\times 10^7}{300} = 6.67\\times 10^4\\text{ V/cm}$, giving $\\mathcal{E}_{\\mathrm{sat}}L = 0.667\\text{ V}$. The saturation voltage is $V_{DS,\\mathrm{sat}} = \\frac{1.0\\times 0.667}{1.0 + 0.667} = 0.400\\text{ V}$ (far below $V_{GS}-V_T = 1.0\\text{ V}$). The saturation current is $I_{D,\\mathrm{sat}} = (1.0\\times 10^{-4})(1.38\\times 10^{-6})(1.0\\times 10^7)(1.0 - 0.400) = 0.828\\text{ mA}$. By contrast, the long-channel square-law formula predicts $I_{D,\\mathrm{sat}}^{\\mathrm{long}} = \\frac{1}{2}(300)(1.38\\times 10^{-6})(10)(1.0)^2 = 2.07\\text{ mA}$—velocity saturation cuts the drive current to $40\\%$ of the long-channel value.",
+    "numbers": "Si at $300\\text{ K}$: electron $v_{\\mathrm{sat}} \\approx 1.0\\times 10^7\\text{ cm/s}$, hole $v_{\\mathrm{sat}} \\approx 8\\times 10^6\\text{ cm/s}$; for $\\mu_{\\mathrm{eff}} \\sim 200\\text{–}400\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $\\mathcal{E}_{\\mathrm{sat}} \\sim 5\\times 10^4\\text{–}1\\times 10^5\\text{ V/cm}$, giving $\\mathcal{E}_{\\mathrm{sat}}L \\sim 0.5\\text{–}1.0\\text{ V}$ at $L = 100\\text{ nm}$.",
+    "history": "Ryder and Shockley (1951–1953) first demonstrated non-ohmic drift velocity saturation in Ge and Si, and Caughey and Thomas (1967) established the empirical velocity–field curve. As MOS channel lengths scaled toward sub-micron dimensions in the 1970s and 1980s, Sodini, Ko, and Moll (1984) formalized analytical velocity-saturated MOSFET equations that reshaped CMOS scaling models.",
+    "applications": "Every modern CMOS compact model (such as BSIM) incorporates velocity saturation to predict circuit delay and drive current, motivating strain engineering and high-mobility channels to boost carrier injection velocity near the source.",
+    "misconceptions": [
+     "Misconception: \"When a short-channel MOSFET saturates by velocity saturation, the drain end of the channel is pinched off to zero inversion charge.\" Correction: Saturation happens early at $V_{DS,\\mathrm{sat}} < V_{GS}-V_T$, leaving a finite inversion charge $C_{\\mathrm{ox}}(V_{GS}-V_T-V_{DS,\\mathrm{sat}})$ moving at speed $v_{\\mathrm{sat}}$.",
+     "Misconception: \"Carriers in silicon can never move faster than $v_{\\mathrm{sat}}$.\" Correction: $v_{\\mathrm{sat}}$ is a steady-state, uniform-field limit; in ultra-short channels ($<50\\text{ nm}$) where transit time approaches the energy relaxation time ($\\sim 0.1\\text{ ps}$), carriers can exhibit transient velocity overshoot.",
+     "Misconception: \"Once velocity saturation sets in, low-field mobility no longer matters.\" Correction: Real devices operate in the transition regime, and higher mobility reduces $\\mathcal{E}_{\\mathrm{sat}}$ and suppresses backscattering near the source barrier, still improving on-current $I_{\\mathrm{on}}$."
+    ],
+    "quiz": [
+     {
+      "q": "What physical mechanism primarily causes electron drift velocity saturation in silicon at $300\\text{ K}$ under high lateral fields?",
+      "options": [
+       "Increased ionized impurity scattering at high carrier energies",
+       "Rapid spontaneous emission of optical phonons once hot electrons exceed $\\hbar\\omega_{\\mathrm{op}} \\approx 63\\text{ meV}$",
+       "Electron-electron Coulomb repulsion increasing the effective mass to infinity",
+       "Gate oxide breakdown clamping the lateral channel field"
+      ],
+      "answer": 1,
+      "explain": "Once electrons gain kinetic energy above the Si optical phonon energy ($\\approx 63\\text{ meV}$), optical phonon emission efficiently dissipates extra energy from the field, capping the average drift velocity."
+     },
+     {
+      "q": "In the deep velocity-saturation limit ($\\mathcal{E}_{\\mathrm{sat}}L \\ll V_{GS}-V_T$), doubling the overdrive voltage $V_{GS}-V_T$ increases $I_{D,\\mathrm{sat}}$ by approximately what factor?",
+      "options": [
+       "About $4\\times$",
+       "About $2\\times$",
+       "About $1\\times$ (unchanged)",
+       "About $8\\times$"
+      ],
+      "answer": 1,
+      "explain": "In deep velocity saturation, $I_{D,\\mathrm{sat}} \\approx W C_{\\mathrm{ox}} v_{\\mathrm{sat}}(V_{GS}-V_T)$, so current scales linearly ($2\\times$) rather than quadratically ($4\\times$) with overdrive voltage."
+     },
+     {
+      "q": "Holding $W$, $C_{\\mathrm{ox}}$, and $V_{GS}-V_T$ fixed, how does $V_{DS,\\mathrm{sat}}$ change as the channel length $L$ is scaled shorter?",
+      "options": [
+       "It remains equal to $V_{GS}-V_T$",
+       "It increases above $V_{GS}-V_T$",
+       "It decreases below $V_{GS}-V_T$",
+       "It becomes negative"
+      ],
+      "answer": 2,
+      "explain": "From $V_{DS,\\mathrm{sat}} = \\frac{(V_{GS}-V_T)\\mathcal{E}_{\\mathrm{sat}}L}{(V_{GS}-V_T)+\\mathcal{E}_{\\mathrm{sat}}L}$, a shorter $L$ causes the lateral field to reach $\\mathcal{E}_{\\mathrm{sat}}$ at a smaller drain bias, reducing $V_{DS,\\mathrm{sat}}$."
+     }
+    ]
+   }
+  },
+  "vt_rolloff": {
+   "zh": {
+    "summary": "随着沟道长度 $L$ 缩短，源漏结耗尽区向沟道下方侵入并分担了原本由栅极控制的体耗尽电荷，导致形成强反型所需的阈值电压 $V_T$ 随 $L$ 减小而急剧下降。",
+    "analogy": "想象一块由三个人共同抬起的重木板：长沟道时，中间的栅极几乎独自承受整块木板的重量（体耗尽电荷）；当木板变短（短沟道）时，站在两端的源极和漏极顺势分担了相当大一部分重量，于是中间的栅极只需花更小的力气（更低的 $V_T$）就能把木板抬到指定高度。这个类比的局限在于：木板受力是线性叠加的刚体静力学，而半导体中的电荷分配受二维泊松方程支配，结深、氧化层厚度和掺杂分布都会非线性地重塑电场线。",
+    "principle": [
+     "在长沟道一维耗尽近似下，栅极电场线垂直向下终止于沟道正下方的体耗尽电荷 $Q_d = -q N_A W_{dm} L$（每单位宽度），阈值电压 $V_{T,\\mathrm{long}} = V_{FB} + 2\\phi_F + |Q_d|/C_{\\mathrm{ox}}$ 与沟道长度 $L$ 无关。这里已假设突变结、耗尽近似、均匀衬底掺杂及零漏压（$V_{DS} \\approx 0$）。",
+     "当沟道长度 $L$ 缩短至可与源漏结耗尽宽度 $W_{dm}$ 相比拟时，一维近似失效。源、漏 $n^+\\text{–}p$ 结即使在零偏压下也存在内建耗尽区，其电场线横向伸入沟道下方，将沟道两端三角形区域的受主离子电荷“接管”过去。既然栅极需要平衡的体耗尽电荷减少了，使表面达到强反型（$\\psi_s = 2\\phi_F$）所需的栅压也随之下降，这就是 $V_T$ 滚降（threshold roll-off）。",
+     "Yau（1974）提出的经典电荷共享梯形模型将栅极实际控制的耗尽区近似为一个上底为 $L$、下底为 $L' = L - 2\\Delta L$、高为 $W_{dm}$ 的梯形（设源漏结深为 $r_j$，且近似取源漏结耗尽宽度等于最大栅耗尽宽度 $W_{dm}$）。在交互动画中拖动沟道长度 $L$ 滑块变小，你会直观看到左右两侧的圆弧耗尽区向中心靠拢，绿色梯形面积占整个矩形的比例迅速萎缩，$V_T(L)$ 曲线在短沟道端陡然向下弯折。",
+     "再尝试调节结深 $r_j$、衬底掺杂 $N_A$ 与栅氧厚度 $t_{\\mathrm{ox}}$ 滑块：减小结深 $r_j$ 会缩小横向侵入量 $\\Delta L$，提高 $N_A$ 会压窄耗尽深度 $W_{dm}$，而减薄 $t_{\\mathrm{ox}}$（增大 $C_{\\mathrm{ox}}$）会增强栅极静电控制力并直接缩小 $|Q_d|/C_{\\mathrm{ox}}$ 项——这三种手段都能有效推迟 $V_T$ 滚降。在更精确的二维泊松分析中，滚降幅值随自然特征长度 $\\lambda$ 呈指数关系 $\\Delta V_T \\propto -e^{-L/(2\\lambda)}$，这正是先进节点采用超浅结、高 $k$ 薄等效氧化层与 FinFET/GAA 结构的物理根源。"
+    ],
+    "equations": [
+     {
+      "name": "Yau 电荷共享横向侵入量",
+      "tex": "\\Delta L = r_j \\left( \\sqrt{1 + \\frac{2 W_{dm}}{r_j}} - 1 \\right)",
+      "meaning": "给出源端或漏端结耗尽区在最大耗尽深度 $W_{dm}$ 处向沟道内侧的横向收缩量。适用条件：突变圆柱形源漏结、均匀衬底掺杂、$V_{DS} \\approx 0$、耗尽近似，且假设结耗尽宽度 $\\approx W_{dm}$。",
+      "vars": [
+       [
+        "\\Delta L",
+        "单侧源/漏结在耗尽底部的横向侵入长度",
+        "\\text{cm}"
+       ],
+       [
+        "r_j",
+        "源漏结冶金结深",
+        "\\text{cm}"
+       ],
+       [
+        "W_{dm}",
+        "沟道最大耗尽区宽度 $\\sqrt{2\\varepsilon_s(2\\phi_F)/(qN_A)}$",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "电荷共享阈值电压偏移",
+      "tex": "\\Delta V_T = V_T(L) - V_{T,\\mathrm{long}} = -\\frac{q N_A W_{dm}}{C_{\\mathrm{ox}}} \\cdot \\frac{r_j}{L} \\left( \\sqrt{1 + \\frac{2 W_{dm}}{r_j}} - 1 \\right)",
+      "meaning": "定量预测零漏压下 $V_T$ 随 $1/L$ 的下降量；减小 $t_{\\mathrm{ox}}$、$r_j$ 或 $W_{dm}$ 均可抑制 $|\\Delta V_T|$。适用条件：梯形下底 $L - 2\\Delta L > 0$（未发生穿通）、忽略二维电场弯曲与漏压 DIBL。",
+      "vars": [
+       [
+        "\\Delta V_T",
+        "短沟道阈值电压偏移量",
+        "\\text{V}"
+       ],
+       [
+        "N_A",
+        "p 型衬底受主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "C_{\\mathrm{ox}}",
+        "单位面积栅氧电容",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "L",
+        "有效沟道长度",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "静电自然长度标度",
+      "tex": "\\lambda = \\sqrt{\\frac{\\varepsilon_s}{\\varepsilon_{\\mathrm{ox}}} t_{\\mathrm{ox}} W_{dm}}, \\qquad \\Delta V_T \\propto -\\exp\\left(-\\frac{L}{2\\lambda}\\right)",
+      "meaning": "二维泊松方程（准二维模型）给出的特征衰减长度 $\\lambda$：通常要求 $L \\gtrsim 5\\lambda$ 才能将短沟道 $V_T$ 滚降控制在可接受范围内。适用条件：弱反型/阈值附近、体硅平面 MOSFET（全耗尽 SOI 或 FinFET 中 $W_{dm}$ 替换为硅体厚度 $t_{\\mathrm{Si}}$ 并除以等效栅数）。",
+      "vars": [
+       [
+        "\\lambda",
+        "静电自然特征长度",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_s",
+        "硅介电常数（$11.7\\varepsilon_0$）",
+        "\\text{F/cm}"
+       ],
+       [
+        "\\varepsilon_{\\mathrm{ox}}",
+        "栅介质介电常数（$\\mathrm{SiO}_2$ 为 $3.9\\varepsilon_0$）",
+        "\\text{F/cm}"
+       ],
+       [
+        "t_{\\mathrm{ox}}",
+        "栅氧化层厚度",
+        "\\text{cm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在长沟道 nMOSFET 中，栅极在强反型阈值点控制的单位宽度体耗尽电荷为 $|Q_{d,\\mathrm{long}}| = q N_A W_{dm} L$，对阈值电压的贡献为 $\\frac{|Q_{d,\\mathrm{long}}|}{L C_{\\mathrm{ox}}} = \\frac{q N_A W_{dm}}{C_{\\mathrm{ox}}}$。",
+     "在 Yau 几何模型中，以源结冶金边缘曲率中心为圆心，源端耗尽外边界近似为半径 $R = r_j + W_{dm}$ 的圆弧，该圆弧与深度为 $W_{dm}$ 的沟道耗尽底边相交。",
+     "对交点构成的直角三角形应用勾股定理，斜边为 $r_j + W_{dm}$，竖直边为 $W_{dm}$，水平边为 $r_j + \\Delta L$，于是 $(r_j + \\Delta L)^2 + W_{dm}^2 = (r_j + W_{dm})^2$。",
+     "展开并消去 $r_j^2 + W_{dm}^2$ 得 $\\Delta L^2 + 2 r_j \\Delta L - 2 r_j W_{dm} = 0$，取正根即得 $\\Delta L = r_j\\left(\\sqrt{1 + 2W_{dm}/r_j} - 1\\right)$。",
+     "栅极实际控制的梯形耗尽区截面积为 $A_{\\mathrm{trap}} = \\frac{L + (L - 2\\Delta L)}{2}W_{dm} = (L - \\Delta L)W_{dm}$，故电荷共享因子为 $F = \\frac{A_{\\mathrm{trap}}}{L W_{dm}} = 1 - \\frac{\\Delta L}{L}$。",
+     "将栅极控制的体耗尽电荷乘以 $F$，得阈值电压变化 $\\Delta V_T = (F - 1)\\frac{q N_A W_{dm}}{C_{\\mathrm{ox}}} = -\\frac{q N_A W_{dm}}{C_{\\mathrm{ox}}}\\frac{\\Delta L}{L}$。"
+    ],
+    "example": "以 $300\\text{ K}$ 硅 nMOSFET 为例：均匀衬底掺杂 $N_A = 1.0\\times 10^{17}\\text{ cm}^{-3}$，$t_{\\mathrm{ox}} = 10\\text{ nm}$，$r_j = 150\\text{ nm}$，沟道长度 $L = 500\\text{ nm}$，$V_{DS} \\approx 0$。采用教科书值 $n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$（现代精确值 $9.65\\times 10^9\\text{ cm}^{-3}$ 对结果影响不足 $0.2\\%$），费米势 $\\phi_F = 0.02585\\ln(10^7) = 0.417\\text{ V}$，故 $2\\phi_F = 0.834\\text{ V}$。最大耗尽宽度 $W_{dm} = \\sqrt{\\frac{2(11.7\\times 8.854\\times 10^{-14})(0.834)}{1.602\\times 10^{-19}\\times 10^{17}}} = 1.04\\times 10^{-5}\\text{ cm} = 104\\text{ nm}$。单位面积体耗尽电荷 $|Q_d| = q N_A W_{dm} = 1.66\\times 10^{-7}\\text{ C/cm}^2$，栅氧电容 $C_{\\mathrm{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{1.0\\times 10^{-6}} = 3.45\\times 10^{-7}\\text{ F/cm}^2$，故 $|Q_d|/C_{\\mathrm{ox}} = 0.482\\text{ V}$。单侧横向侵入 $\\Delta L = 150\\left(\\sqrt{1 + 2\\times 104/150} - 1\\right) = 150(1.545 - 1) = 81.7\\text{ nm}$。在 $L = 500\\text{ nm}$ 时，电荷共享比例 $\\Delta L/L = 16.3\\%$，阈值电压滚降 $\\Delta V_T = -0.482\\times 0.1635 = -79\\text{ mV}$；若将 $L$ 进一步缩短至 $250\\text{ nm}$，$\\Delta V_T$ 将恶化至 $-158\\text{ mV}$。",
+    "numbers": "当 $L$ 接近 $3\\lambda\\text{–}5\\lambda$ 时滚降变得剧烈，微米级以下平面工艺常出现 $50\\text{–}200\\text{ mV}$ 的 $V_T$ 下降；现代先进工艺通过浅结（$r_j \\sim 10\\text{–}20\\text{ nm}$）和 FinFET 要求将滚降控制在几十毫伏以内。",
+    "history": "1974 年贝尔实验室的 L. D. Yau 首次提出简洁优雅的电荷共享梯形几何模型，成功解释了短沟道 MOSFET 阈值电压随 $L$ 缩短而下降的实验规律。此后 1980—1990 年代发展出的准二维泊松模型与“静电自然长度”理论，直接指导了浅结、晕圈注入（halo）以及 FinFET 多栅晶体管的发明。",
+    "applications": "在芯片制造中，光刻线宽存在纳米级涨落（CD variation），若器件处于 $V_T$ 滚降陡峭区，极小的沟道长度偏差就会引起巨大的阈值失配与漏电激增，因此工艺与版图设计必须确保最小栅长位于 $V_T(L)$ 的平坦区。",
+    "misconceptions": [
+     "误区：“$V_T$ 滚降是由高漏压 $V_{DS}$ 引起的。”纠正：即使在极小漏压（$V_{DS} \\to 0$）下，源漏结自身的内建耗尽区也会分担沟道电荷而导致 $V_T$ 滚降；施加高 $V_{DS}$ 则是叠加了漏致势垒降低（DIBL），使 $V_T$ 进一步下降。",
+     "误区：“所有短沟道晶体管的 $V_T$ 都会随着 $L$ 缩短单调下降。”纠正：实际现代工艺常在源漏附近加入高掺杂晕圈（halo/pocket）注入，当 $L$ 缩短到一定范围时，两侧高掺杂区叠加反而会使 $V_T$ 先小幅上升再急剧滚降，称为“反向短沟道效应”（RSCE）。",
+     "误区：“只要不断增大沟道掺杂 $N_A$，就能无限制地消除 $V_T$ 滚降。”纠正：过高的 $N_A$ 会引起杂质散射降低迁移率、增大源漏结带间隧穿（BTBT）漏电，并在纳米尺度下加剧随机掺杂涨落（RDF），因此先进节点转而采用轻掺杂超薄体 FinFET/GAA 结构。"
+    ],
+    "quiz": [
+     {
+      "q": "在 Yau 电荷共享模型中，以下哪项工艺改动能够有效减小阈值电压滚降 $|\\Delta V_T|$？",
+      "options": [
+       "增大源漏结深 $r_j$",
+       "增厚栅氧化层 $t_{\\mathrm{ox}}$",
+       "采用更浅的源漏结（减小 $r_j$）并减薄栅氧 $t_{\\mathrm{ox}}$",
+       "降低衬底掺杂浓度 $N_A$ 以加宽耗尽区"
+      ],
+      "answer": 2,
+      "explain": "减小 $r_j$ 可缩小源漏耗尽区向沟道下方的横向侵入 $\\Delta L$，减薄 $t_{\\mathrm{ox}}$ 则增大 $C_{\\mathrm{ox}}$ 增强栅控并减小 $|Q_d|/C_{\\mathrm{ox}}$，两者均能显著抑制 $V_T$ 滚降。"
+     },
+     {
+      "q": "为什么零漏压（$V_{DS} \\approx 0$）时短沟道 MOSFET 依然会出现 $V_T$ 滚降？",
+      "options": [
+       "因为电子已经发生速度饱和",
+       "因为源漏 $p\\text{–}n$ 结存在内建电势 $V_{bi}$，零偏下就有耗尽区侵入沟道分担体电荷",
+       "因为栅氧化层发生了直接隧穿",
+       "因为衬底发生了雪崩击穿"
+      ],
+      "answer": 1,
+      "explain": "即使 $V_{DS}=0$，源漏与衬底间的内建电势 $V_{bi}$ 仍会形成耗尽区并终结部分沟道下方受主电荷的电场线，使栅极需控制的体电荷减少。"
+     },
+     {
+      "q": "在准二维泊松理论中，静电自然长度 $\\lambda = \\sqrt{(\\varepsilon_s/\\varepsilon_{\\mathrm{ox}}) t_{\\mathrm{ox}} W_{dm}}$ 的物理意义是？",
+      "options": [
+       "电子在发生光学声子散射前的平均自由程",
+       "源漏横向电场渗入沟道的特征衰减长度，通常要求 $L \\gtrsim 5\\lambda$ 以抑制短沟道效应",
+       "栅氧中电子隧穿波函数的衰减长度",
+       "载流子在沟道中的德布罗意波长"
+      ],
+      "answer": 1,
+      "explain": "$\\lambda$ 描述二维静电势扰动沿沟道方向的指数衰减尺度，减小 $\\lambda$（减薄 $t_{\\mathrm{ox}}$、采用高 $k$ 介质或超薄体多栅）能让器件在更短沟道下维持良好的栅极控制。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "As channel length $L$ shrinks, the source and drain junction depletion regions encroach beneath the gate and share the bulk depletion charge, reducing the gate voltage needed for strong inversion so that $V_T$ drops sharply at short $L$.",
+    "analogy": "Imagine three people lifting a heavy wooden plank: on a very long plank (long channel), the person in the middle (the gate) carries nearly the entire weight (bulk depletion charge). When the plank is cut short, the two people at the ends (source and drain) naturally take over a substantial fraction of the load, so the middle person needs less effort (a lower $V_T$) to lift it. The analogy breaks down because rigid-body forces add linearly, whereas electrostatic charge sharing obeys the 2D Poisson equation and depends nonlinearly on junction depth, oxide thickness, and doping profiles.",
+    "principle": [
+     "Under the 1D long-channel depletion approximation, gate field lines terminate vertically on the full bulk depletion charge $Q_d = -q N_A W_{dm} L$ (per unit width), yielding a length-independent threshold voltage $V_{T,\\mathrm{long}} = V_{FB} + 2\\phi_F + |Q_d|/C_{\\mathrm{ox}}$. Here we assume abrupt junctions, uniform substrate doping, depletion approximation, and near-zero drain bias ($V_{DS} \\approx 0$).",
+     "When $L$ approaches the source/drain depletion widths, the 1D picture breaks down. Even at $V_{DS} = 0$, the built-in potential of the source and drain $n^+\\text{–}p$ junctions creates depletion regions whose field lines extend laterally beneath the channel, terminating part of the ionized acceptor charge near both ends. Because the gate has less bulk charge left to balance, strong inversion ($\\psi_s = 2\\phi_F$) is reached at a lower gate bias—producing $V_T$ roll-off.",
+     "In Yau's classic (1974) charge-sharing model, the gate-controlled depletion zone is approximated as a trapezoid of top length $L$, bottom length $L' = L - 2\\Delta L$, and depth $W_{dm}$ (assuming cylindrical source/drain junctions of depth $r_j$ and junction depletion width $\\approx W_{dm}$). In the interactive animation, dragging the channel length $L$ slider shorter visibly pulls the source and drain depletion arcs closer together, shrinking the gate-controlled trapezoid fraction and bending the $V_T(L)$ curve steeply downward.",
+     "Adjusting the other knobs illustrates the standard scaling levers: reducing junction depth $r_j$ shrinks lateral encroachment $\\Delta L$, raising substrate doping $N_A$ narrows $W_{dm}$, and thinning the gate oxide $t_{\\mathrm{ox}}$ (increasing $C_{\\mathrm{ox}}$) strengthens vertical gate coupling and shrinks $|Q_d|/C_{\\mathrm{ox}}$. More rigorous quasi-2D Poisson analysis shows that roll-off scales exponentially with the electrostatic natural length $\\lambda$, $\\Delta V_T \\propto -e^{-L/(2\\lambda)}$, explaining why modern nodes rely on ultra-shallow junctions, thin EOT, and multi-gate FinFET/GAA geometries."
+    ],
+    "equations": [
+     {
+      "name": "Yau Lateral Depletion Encroachment",
+      "tex": "\\Delta L = r_j \\left( \\sqrt{1 + \\frac{2 W_{dm}}{r_j}} - 1 \\right)",
+      "meaning": "Lateral narrowing of the gate-controlled depletion region at depth $W_{dm}$ on each side of the channel. Validity: abrupt cylindrical junctions, uniform doping, $V_{DS} \\approx 0$, depletion approximation, and junction depletion width $\\approx W_{dm}$.",
+      "vars": [
+       [
+        "\\Delta L",
+        "One-sided lateral encroachment at depletion bottom",
+        "\\text{cm}"
+       ],
+       [
+        "r_j",
+        "Source/drain metallurgical junction depth",
+        "\\text{cm}"
+       ],
+       [
+        "W_{dm}",
+        "Maximum gate depletion depth $\\sqrt{2\\varepsilon_s(2\\phi_F)/(qN_A)}$",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Charge-Sharing Threshold Shift",
+      "tex": "\\Delta V_T = V_T(L) - V_{T,\\mathrm{long}} = -\\frac{q N_A W_{dm}}{C_{\\mathrm{ox}}} \\cdot \\frac{r_j}{L} \\left( \\sqrt{1 + \\frac{2 W_{dm}}{r_j}} - 1 \\right)",
+      "meaning": "Predicts the $1/L$ reduction in zero-bias $V_T$ due to charge sharing; smaller $t_{\\mathrm{ox}}$, $r_j$, or $W_{dm}$ reduces $|\\Delta V_T|$. Validity: requires $L > 2\\Delta L$ (before punch-through) and excludes high-$V_{DS}$ DIBL.",
+      "vars": [
+       [
+        "\\Delta V_T",
+        "Short-channel threshold voltage shift",
+        "\\text{V}"
+       ],
+       [
+        "N_A",
+        "p-type substrate acceptor concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "C_{\\mathrm{ox}}",
+        "Gate oxide capacitance per unit area",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "L",
+        "Effective channel length",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Electrostatic Natural Length",
+      "tex": "\\lambda = \\sqrt{\\frac{\\varepsilon_s}{\\varepsilon_{\\mathrm{ox}}} t_{\\mathrm{ox}} W_{dm}}, \\qquad \\Delta V_T \\propto -\\exp\\left(-\\frac{L}{2\\lambda}\\right)",
+      "meaning": "Characteristic decay length of 2D lateral electrostatic perturbations from source/drain; maintaining $L \\gtrsim 5\\lambda$ keeps $V_T$ roll-off well controlled. Validity: planar bulk MOSFET near threshold (for FD-SOI or multi-gate FETs, $W_{dm}$ is replaced by silicon body thickness $t_{\\mathrm{Si}}$ divided by effective gate count).",
+      "vars": [
+       [
+        "\\lambda",
+        "Electrostatic natural length",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Silicon permittivity ($11.7\\varepsilon_0$)",
+        "\\text{F/cm}"
+       ],
+       [
+        "\\varepsilon_{\\mathrm{ox}}",
+        "Gate dielectric permittivity ($3.9\\varepsilon_0$ for $\\mathrm{SiO}_2$)",
+        "\\text{F/cm}"
+       ],
+       [
+        "t_{\\mathrm{ox}}",
+        "Gate oxide thickness",
+        "\\text{cm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In a long-channel nMOSFET at threshold, the gate balances bulk depletion charge $|Q_{d,\\mathrm{long}}| = q N_A W_{dm} L$ per unit width, contributing $\\frac{q N_A W_{dm}}{C_{\\mathrm{ox}}}$ to $V_{T,\\mathrm{long}}$.",
+     "In Yau's geometry, the outer depletion boundary of a cylindrical source junction of depth $r_j$ is modeled as a circular arc of radius $r_j + W_{dm}$ intersecting the horizontal bottom of the gate depletion zone at depth $W_{dm}$.",
+     "Applying the Pythagorean theorem to the resulting right triangle (hypotenuse $r_j + W_{dm}$, vertical leg $W_{dm}$, horizontal leg $r_j + \\Delta L$) gives $(r_j + \\Delta L)^2 + W_{dm}^2 = (r_j + W_{dm})^2$.",
+     "Expanding and canceling $r_j^2 + W_{dm}^2$ yields $\\Delta L^2 + 2 r_j \\Delta L - 2 r_j W_{dm} = 0$, whose positive root is $\\Delta L = r_j\\left(\\sqrt{1 + 2W_{dm}/r_j} - 1\\right)$.",
+     "The gate-controlled trapezoidal area is $A_{\\mathrm{trap}} = \\frac{L + (L - 2\\Delta L)}{2}W_{dm} = (L - \\Delta L)W_{dm}$, giving a charge-sharing factor $F = \\frac{A_{\\mathrm{trap}}}{L W_{dm}} = 1 - \\frac{\\Delta L}{L}$.",
+     "Multiplying the bulk charge term by $F$ yields $\\Delta V_T = (F - 1)\\frac{q N_A W_{dm}}{C_{\\mathrm{ox}}} = -\\frac{q N_A W_{dm}}{C_{\\mathrm{ox}}}\\frac{\\Delta L}{L}$."
+    ],
+    "example": "Take a Si nMOSFET at $300\\text{ K}$ with $N_A = 1.0\\times 10^{17}\\text{ cm}^{-3}$, $t_{\\mathrm{ox}} = 10\\text{ nm}$, $r_j = 150\\text{ nm}$, $L = 500\\text{ nm}$, and $V_{DS} \\approx 0$. Using the textbook $n_i = 1.0\\times 10^{10}\\text{ cm}^{-3}$ (the modern $9.65\\times 10^9\\text{ cm}^{-3}$ alters $\\phi_F$ by $<0.2\\%$), $\\phi_F = 0.02585\\ln(10^7) = 0.417\\text{ V}$, so $2\\phi_F = 0.834\\text{ V}$. The maximum depletion depth is $W_{dm} = \\sqrt{\\frac{2(11.7\\times 8.854\\times 10^{-14})(0.834)}{1.602\\times 10^{-19}\\times 10^{17}}} = 104\\text{ nm}$, giving $|Q_d| = q N_A W_{dm} = 1.66\\times 10^{-7}\\text{ C/cm}^2$. With $C_{\\mathrm{ox}} = \\frac{3.9\\times 8.854\\times 10^{-14}}{1.0\\times 10^{-6}} = 3.45\\times 10^{-7}\\text{ F/cm}^2$, we have $|Q_d|/C_{\\mathrm{ox}} = 0.482\\text{ V}$. The lateral encroachment is $\\Delta L = 150\\left(\\sqrt{1 + 2(104)/150} - 1\\right) = 81.7\\text{ nm}$. At $L = 500\\text{ nm}$, $\\Delta L/L = 16.3\\%$, yielding $\\Delta V_T = -0.482\\times 0.1635 = -79\\text{ mV}$. Shrinking $L$ to $250\\text{ nm}$ doubles the roll-off to $\\Delta V_T = -158\\text{ mV}$.",
+    "numbers": "Roll-off accelerates sharply once $L$ approaches $3\\lambda\\text{–}5\\lambda$, producing $50\\text{–}200\\text{ mV}$ drops in sub-micron planar FETs; advanced nodes use ultra-shallow junctions ($r_j \\sim 10\\text{–}20\\text{ nm}$) and multi-gate architectures to keep roll-off within tens of millivolts.",
+    "history": "In 1974, L. D. Yau at Bell Labs introduced the simple geometric charge-sharing model that explained the rapid drop in $V_T$ observed in scaled MOSFETs. Subsequent quasi-2D Poisson and natural-length analyses in the 1980s–1990s guided the industry toward shallow junctions, halo implants, and ultimately FinFETs.",
+    "applications": "Because lithography introduces nanometer-scale gate-length variations across a die, operating on the steep cliff of the $V_T(L)$ roll-off curve causes severe threshold mismatch and runaway standby leakage; process technology is therefore engineered to keep nominal $L$ on the flat plateau.",
+    "misconceptions": [
+     "Misconception: \"$V_T$ roll-off only occurs when a large drain voltage $V_{DS}$ is applied.\" Correction: Even at $V_{DS} \\approx 0$, built-in source/drain junction depletion regions share channel charge and lower $V_T$; high $V_{DS}$ adds DIBL on top of zero-bias roll-off.",
+     "Misconception: \"In every real short-channel MOSFET, $V_T$ decreases monotonically as $L$ gets shorter.\" Correction: Modern processes add localized high-dose halo (pocket) implants near the source and drain; as $L$ shrinks, the halos overlap and initially raise $V_T$ before sharp roll-off—known as the reverse short-channel effect (RSCE).",
+     "Misconception: \"Increasing channel doping $N_A$ indefinitely solves $V_T$ roll-off.\" Correction: Excessive $N_A$ degrades mobility via impurity scattering, triggers band-to-band tunneling leakage at junctions, and worsens random dopant fluctuations (RDF), which is why FinFETs and GAA nanosheets rely on geometry rather than heavy doping."
+    ],
+    "quiz": [
+     {
+      "q": "According to Yau's charge-sharing model, which process change reduces threshold voltage roll-off $|\\Delta V_T|$?",
+      "options": [
+       "Increasing source/drain junction depth $r_j$",
+       "Thickening the gate oxide $t_{\\mathrm{ox}}$",
+       "Using shallower source/drain junctions (smaller $r_j$) and thinner gate oxide $t_{\\mathrm{ox}}$",
+       "Lowering substrate doping $N_A$ to widen the depletion region"
+      ],
+      "answer": 2,
+      "explain": "Smaller $r_j$ decreases lateral encroachment $\\Delta L$, while thinner $t_{\\mathrm{ox}}$ increases $C_{\\mathrm{ox}}$ and strengthens gate control, both reducing $|\\Delta V_T|$."
+     },
+     {
+      "q": "Why does $V_T$ roll-off still occur in a short-channel MOSFET even at near-zero drain bias ($V_{DS} \\approx 0$)?",
+      "options": [
+       "Carriers have already reached velocity saturation",
+       "The source and drain $p\\text{–}n$ junctions have built-in depletion regions at zero bias that share bulk charge with the gate",
+       "Direct quantum tunneling through the gate oxide has begun",
+       "Impact ionization occurs at the drain junction"
+      ],
+      "answer": 1,
+      "explain": "Built-in potential $V_{bi}$ creates depletion regions around the source and drain even at $V_{DS} = 0$, terminating part of the channel's bulk depletion charge."
+     },
+     {
+      "q": "What does the electrostatic natural length $\\lambda = \\sqrt{(\\varepsilon_s/\\varepsilon_{\\mathrm{ox}}) t_{\\mathrm{ox}} W_{dm}}$ represent?",
+      "options": [
+       "The mean free path before optical phonon emission",
+       "The characteristic decay length of 2D source/drain potential perturbations along the channel ($L \\gtrsim 5\\lambda$ keeps SCEs small)",
+       "The electron wavefunction decay length inside the gate oxide",
+       "The de Broglie wavelength of channel carriers"
+      ],
+      "answer": 1,
+      "explain": "$\\lambda$ sets the lateral scale over which source and drain fields penetrate the channel; shrinking $\\lambda$ allows shorter $L$ without severe $V_T$ roll-off."
+     }
+    ]
+   }
+  },
+  "dibl": {
+   "zh": {
+    "summary": "在短沟道 MOSFET 中，增大漏极电压 $V_{DS}$ 会通过二维静电耦合拉低源极-沟道交界处的电子势垒，使阈值电压随 $V_{DS}$ 线性下降并导致亚阈值关态漏电呈指数级暴增。",
+    "analogy": "把亚阈值区阻止源极电子流向漏极的沟道势垒想象成一座水坝：长沟道器件的坝体极厚，无论下游（漏极）水位降得多低，上游坝顶高度完全由闸门（栅极）控制；而在短沟道器件中，坝体很薄，下游水位一降低（增大 $V_{DS}$），就会从侧面拉塌上游坝顶，让原本关紧的“水库”大量渗漏。这个类比在物理细节上的不足是：水流漫坝遵循流体力学，而电子越过势垒遵循热发射的玻尔兹曼指数律，势垒每降低几十毫伏，漏电流就会成数量级飙升。",
+    "principle": [
+     "在长沟道 MOSFET 的亚阈值区，沟道沿线电势分布呈平顶势垒，势垒高度 $\\phi_B$（从源极费米能级到沟道表面电势最低点的高度）仅受栅压 $V_{GS}$ 调控。此时增大漏压 $V_{DS}$ 只会加深漏端势阱并拉宽漏结耗尽区，但只要源、漏相距足够远，漏极电场无法触及靠近源端的势垒顶点，因此 $V_T$ 和亚阈值曲线几乎不随 $V_{DS}$ 移动。",
+     "当沟道缩短至特征长度 $\\lambda$ 的数倍以内时，源端与漏端的耗尽区非常接近，漏极发出的二维电力线穿过沟道与体硅，直接拉高源端附近的表面电势（即降低电子势能垒）。每增加 $\\Delta V_{DS}$，势垒顶部就下降约 $\\Delta\\phi_B \\approx \\eta \\Delta V_{DS}$，等效于阈值电压降低了 $|\\Delta V_T| = \\mathrm{DIBL}\\cdot\\Delta V_{DS}$。",
+     "在交互动画中固定栅压处于关态或亚阈值区（如 $V_{GS} = 0$），缓慢向右拖动漏源电压 $V_{DS}$ 滑块：在能带图（导带底 $E_c(x)$）上，你会清楚看到漏端能带下沉的同时，原本高耸的源-沟道势垒峰值也被明显“拽低”；与此同时，转移特性半对数曲线 $\\log_{10} I_D\\text{–}V_{GS}$ 整体向左平移，关态电流 $I_{\\mathrm{off}}$（$V_{GS}=0$ 处截距）沿纵轴向上蹿升一个甚至多个数量级。",
+     "DIBL 不仅在关态引发剧烈的静态功耗漏电，在开态饱和区同样有害：随着 $V_{DS}$ 增加，$V_T$ 持续降低使 $I_D$ 不断上翘，与沟道长度调制叠加，严重压低模拟电路所需的输出电阻 $r_o$ 与本征电压增益 $g_m r_o$。在动画中缩短沟道 $L$ 会让 DIBL 迅速恶化，而减薄等效氧化层厚度或增强栅极包覆（如双栅/FinFET）能将漏极电力线屏蔽在沟道之外，大幅压低 DIBL 系数。"
+    ],
+    "equations": [
+     {
+      "name": "DIBL 系数定义",
+      "tex": "\\mathrm{DIBL} = -\\frac{\\Delta V_T}{\\Delta V_{DS}} = \\frac{V_T(V_{DS,\\mathrm{low}}) - V_T(V_{DS,\\mathrm{high}})}{V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}}}",
+      "meaning": "工程上表征漏致势垒降低的标准优值，单位常写为 $\\text{mV/V}$（通常取 $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$，$V_{DS,\\mathrm{high}} = V_{DD}$）。适用条件：弱反型/阈值提取电流恒定法、未进入穿通或雪崩区。",
+      "vars": [
+       [
+        "\\mathrm{DIBL}",
+        "漏致势垒降低系数（也记作 $\\eta$ 或 $\\sigma$）",
+        "\\text{mV/V}"
+       ],
+       [
+        "V_T",
+        "对应漏压下的阈值电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{DS,\\mathrm{low}}",
+        "低漏压测试点（典型 $0.05\\text{ V}$）",
+        "\\text{V}"
+       ],
+       [
+        "V_{DS,\\mathrm{high}}",
+        "高漏压测试点（典型 $V_{DD}$）",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "含 DIBL 的亚阈值电流",
+      "tex": "I_D = I_{D0} \\exp\\!\\left( \\frac{q(V_{GS} - V_{T0} + \\eta V_{DS})}{n k_B T} \\right) \\left( 1 - e^{-q V_{DS}/(k_B T)} \\right)",
+      "meaning": "展示 DIBL 系数 $\\eta$ 如何等效于向栅极注入了额外正偏压 $\\eta V_{DS}$，使亚阈值曲线左移。适用条件：弱反型区（$V_{GS} < V_T$）、玻尔兹曼统计与热电子扩散主导。",
+      "vars": [
+       [
+        "I_D",
+        "亚阈值漏极电流",
+        "\\text{A}"
+       ],
+       [
+        "V_{T0}",
+        "零漏压外推阈值电压",
+        "\\text{V}"
+       ],
+       [
+        "\\eta",
+        "无量纲 DIBL 系数（$\\text{V/V}$）",
+        "1"
+       ],
+       [
+        "n",
+        "亚阈值体效应因子 $1 + C_d/C_{\\mathrm{ox}}$",
+        "1"
+       ],
+       [
+        "k_B T/q",
+        "热电压（$300\\text{ K}$ 下约 $25.85\\text{ mV}$）",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "关态漏电放大倍数",
+      "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-q V_{DS,\\mathrm{high}}/(k_B T)}}{1 - e^{-q V_{DS,\\mathrm{low}}/(k_B T)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
+      "meaning": "由亚阈值摆幅 $S = n (k_B T/q)\\ln 10$ 直接估算高漏压引起的关态漏电暴增倍率；即使 $V_T$ 仅下降 $80\\text{–}100\\text{ mV}$，漏电也会跃升十倍以上。适用条件：亚阈值摆幅 $S$ 在该偏压区间近似恒定。",
+      "vars": [
+       [
+        "I_{\\mathrm{off}}",
+        "关态漏极电流（$V_{GS} = 0$）",
+        "\\text{A}"
+       ],
+       [
+        "S",
+        "亚阈值摆幅（$300\\text{ K}$ 理想下限 $60\\text{ mV/dec}$）",
+        "\\text{mV/dec}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在亚阈值区，沟道电流由源端电子热激发越过势垒峰并向漏端扩散决定，近似满足 $I_D \\propto \\exp\\left(\\frac{q \\psi_{s,\\min}}{k_B T}\\right)\\left(1 - e^{-q V_{DS}/(k_B T)}\\right)$，其中 $\\psi_{s,\\min}$ 为沟道表面电势最低值（势垒顶点）。",
+     "长沟道下 $\\psi_{s,\\min}$ 仅由栅氧电容 $C_{\\mathrm{ox}}$ 与体耗尽电容 $C_d$ 的分压决定，即 $\\frac{\\partial \\psi_{s,\\min}}{\\partial V_{GS}} = \\frac{1}{n} = \\frac{C_{\\mathrm{ox}}}{C_{\\mathrm{ox}} + C_d}$。",
+     "在短沟道中，可引入漏极到势垒峰的等效静电耦合电容 $C_{ds}$；由二维泊松方程（线性叠加原理）可得势垒顶点电势变化为 $\\Delta\\psi_{s,\\min} = \\frac{C_{\\mathrm{ox}}\\Delta V_{GS} + C_{ds}\\Delta V_{DS}}{C_{\\mathrm{ox}} + C_d + C_{ds}}$。",
+     "因此，在保持势垒高度（即恒定阈值电流）不变的条件下，令 $\\Delta\\psi_{s,\\min} = 0$，解得 $\\Delta V_T = \\Delta V_{GS} = -\\frac{C_{ds}}{C_{\\mathrm{ox}}}\\Delta V_{DS} = -\\eta \\Delta V_{DS}$，其中 $\\eta = C_{ds}/C_{\\mathrm{ox}}$ 即为 DIBL 系数。",
+     "进一步求解准二维泊松方程可知，漏极电势扰动沿沟道按自然长度 $\\lambda$ 指数衰减，故 $\\eta \\propto \\exp(-L/(2\\lambda))$（或 $1/\\cosh(L/2\\lambda)$）。",
+     "将 $\\Delta V_T = -\\eta\\Delta V_{DS}$ 代入亚阈值电流对数关系 $\\Delta(\\log_{10} I_D) = -\\Delta V_T / S$，即得到高漏压下 $I_{\\mathrm{off}}$ 随 $\\eta\\Delta V_{DS}/S$ 呈指数放大的结果。"
+    ],
+    "example": "某 $300\\text{ K}$ 短沟道硅 nMOSFET 的电源电压 $V_{DD} = 1.0\\text{ V}$，亚阈值摆幅 $S = 80\\text{ mV/dec}$。测试测得低漏压 $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$ 时阈值电压 $V_T = 0.350\\text{ V}$，高漏压 $V_{DS,\\mathrm{high}} = 1.0\\text{ V}$ 时降至 $V_T = 0.255\\text{ V}$。先求 DIBL 系数：$\\mathrm{DIBL} = \\frac{0.350 - 0.255}{1.0 - 0.05} = \\frac{0.095\\text{ V}}{0.95\\text{ V}} = 0.100\\text{ V/V} = 100\\text{ mV/V}$。高漏压引起的势垒降低项使关态漏电放大 $10^{95\\text{ mV} / (80\\text{ mV/dec})} = 10^{1.1875} \\approx 15.4$ 倍。再计入 $V_{DS} = 0.05\\text{ V}$ 处的因子 $1 - e^{-0.05/0.02585} = 0.855$（$1.0\\text{ V}$ 处约为 $1$），总关态电流增幅达 $15.4 / 0.855 \\approx 18.0$ 倍。若沟道进一步微缩使 DIBL 恶化到 $200\\text{ mV/V}$（$\\Delta V_T = -190\\text{ mV}$），仅势垒降低就会令漏电暴涨 $10^{190/80} \\approx 237$ 倍！",
+    "numbers": "先进逻辑晶体管通常要求 $\\mathrm{DIBL} < 50\\text{–}80\\text{ mV/V}$（优质 FinFET/GAA 可压低至 $20\\text{–}40\\text{ mV/V}$）；若 $\\mathrm{DIBL} > 100\\text{–}150\\text{ mV/V}$，静态漏电与模拟输出阻抗退化通常会变得难以接受。",
+    "history": "1979 年 IBM 工程师 R. R. Troutman 发表里程碑论文，系统提出并命名了“漏致势垒降低（DIBL）”概念，揭示其将成为超大规模集成电路微缩的核心瓶颈。为了控制 DIBL，半导体产业相继发展出浅结延伸、晕圈注入，并最终在 22 nm 节点从平面晶体管迈向三维 FinFET。",
+    "applications": "DIBL 是衡量纳米晶体管静电完整性（electrostatic integrity）的首要指标之一，直接决定移动芯片待机功耗（静态漏电）与模拟放大器的本征增益上限。",
+    "misconceptions": [
+     "误区：“DIBL 只是把 $I_D\\text{–}V_{GS}$ 曲线变平（增大亚阈值摆幅 $S$）。”纠正：纯 DIBL 的核心特征是在不同 $V_{DS}$ 下将亚阈值曲线整体平行左移（降低 $V_T$）；虽然强短沟道效应往往同时伴随 $S$ 退化，但两者物理定义不同（$S$ 反映栅极相对于体硅的静电分压，DIBL 反映漏极对源端势垒的耦合）。",
+     "误区：“DIBL 与零偏 $V_T$ 滚降是完全相同的现象。”纠正：零偏 $V_T$ 滚降在 $V_{DS} \\to 0$ 时就因内建耗尽区电荷共享而存在；DIBL 特指 $V_T$ 随漏压 $V_{DS}$ 升高而额外下降的动态漏极耦合效应，两者同源于二维静电竞争但测试维度不同。",
+     "误区：“DIBL 只影响关态，器件导通后就没关系了。”纠正：器件导通进入饱和区后，漏压升高继续通过 DIBL 拉低 $V_T$，导致饱和电流随 $V_{DS}$ 明显上升，大幅降低输出电阻 $r_o$，对模拟与射频电路极为不利。"
+    ],
+    "quiz": [
+     {
+      "q": "在测量短沟道 nMOSFET 的转移特性时，将 $V_{DS}$ 从 $0.05\\text{ V}$ 提高到 $1.05\\text{ V}$，发现亚阈值曲线整体向左平移了 $120\\text{ mV}$，则该器件的 DIBL 约为？",
+      "options": [
+       "$60\\text{ mV/V}$",
+       "$120\\text{ mV/V}$",
+       "$240\\text{ mV/V}$",
+       "$12\\text{ mV/V}$"
+      ],
+      "answer": 1,
+      "explain": "由定义 $\\mathrm{DIBL} = -\\Delta V_T / \\Delta V_{DS} = 120\\text{ mV} / (1.05 - 0.05)\\text{ V} = 120\\text{ mV/V}$。"
+     },
+     {
+      "q": "在能带图上，DIBL 的直接物理表现是什么？",
+      "options": [
+       "硅的禁带宽度 $E_g$ 随漏压增大而变窄",
+       "源极与沟道之间的导带势垒峰值随 $V_{DS}$ 增大而被拉低",
+       "栅氧化层的势垒高度 $\\Phi_B$ 降至零",
+       "漏极一侧的导带向上抬高"
+      ],
+      "answer": 1,
+      "explain": "漏极电力线穿过短沟道耦合至源端附近，拉高该处表面电势，即拉低电子的导带势垒峰值，使更多源极电子得以热激发进入沟道。"
+     },
+     {
+      "q": "若某短沟道晶体管的亚阈值摆幅 $S = 75\\text{ mV/dec}$，DIBL 导致 $V_T$ 在工作漏压下降低了 $150\\text{ mV}$，仅考虑势垒降低项，其关态漏电 $I_{\\mathrm{off}}$ 约增大为原来的多少倍？",
+      "options": [
+       "2 倍",
+       "10 倍",
+       "100 倍",
+       "1000 倍"
+      ],
+      "answer": 2,
+      "explain": "$I_{\\mathrm{off}}$ 放大倍数为 $10^{|\\Delta V_T|/S} = 10^{150/75} = 10^2 = 100$ 倍，可见几十到上百毫伏的 DIBL 就会带来极其严重的静态漏电。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "In a short-channel MOSFET, raising the drain voltage $V_{DS}$ electrostatically reaches across the channel to lower the source-to-channel potential barrier, reducing $V_T$ linearly with $V_{DS}$ and driving an exponential surge in off-state leakage.",
+    "analogy": "Picture the subthreshold channel barrier as a thick dam holding back a reservoir of source electrons: in a long channel, lowering the water level downstream (raising $V_{DS}$) has no effect on the dam crest height, which is controlled solely by the gate. In a short channel, the dam is so thin that lowering the downstream side pulls the crest down with it, letting water spill over even when the gate is supposedly \"off.\" The analogy breaks down because water overflow is mechanical, whereas electron injection over the barrier follows Boltzmann thermionic statistics—a barrier drop of just tens of millivolts multiplies leakage by orders of magnitude.",
+    "principle": [
+     "In a long-channel MOSFET biased in subthreshold, the surface potential forms a flat barrier plateau whose height $\\phi_B$ near the source is governed solely by $V_{GS}$ (and body bias). Increasing $V_{DS}$ deepens the potential well at the drain and widens the drain depletion region, but the drain field decays well before reaching the source-side barrier peak, leaving $V_T$ and subthreshold current insensitive to $V_{DS}$.",
+     "When $L$ shrinks to within a few electrostatic natural lengths $\\lambda$, 2D electric field lines from the drain penetrate through the channel and substrate all the way to the source-channel junction. Raising $V_{DS}$ pulls up the minimum surface potential (lowering the electron energy barrier) by $\\Delta\\phi_B \\approx \\eta \\Delta V_{DS}$, effectively lowering the threshold voltage by $|\\Delta V_T| = \\mathrm{DIBL}\\cdot\\Delta V_{DS}$.",
+     "In the interactive animation, hold $V_{GS}$ in the off or subthreshold region (e.g., $V_{GS} = 0$) and slide $V_{DS}$ higher: on the conduction-band energy diagram $E_c(x)$, watch the source-side barrier peak visibly dip downward as the drain end drops. Simultaneously, the $\\log_{10} I_D\\text{–}V_{GS}$ transfer curve shifts horizontally to the left, pushing the off-state leakage intercept $I_{\\mathrm{off}}$ up by one or more decades.",
+     "DIBL hurts active operation as well as standby power: in saturation, continuing to raise $V_{DS}$ keeps depressing $V_T$, causing $I_D$ to slope upward alongside channel-length modulation and degrading output resistance $r_o$ and intrinsic gain $g_m r_o$. Try shortening $L$ in the animation to see DIBL intensify rapidly, whereas thinning the gate oxide or improving gate wrap-around (double-gate/FinFET) shields the source barrier from drain field lines."
+    ],
+    "equations": [
+     {
+      "name": "DIBL Figure of Merit",
+      "tex": "\\mathrm{DIBL} = -\\frac{\\Delta V_T}{\\Delta V_{DS}} = \\frac{V_T(V_{DS,\\mathrm{low}}) - V_T(V_{DS,\\mathrm{high}})}{V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}}}",
+      "meaning": "Standard metric of drain-induced barrier lowering, usually quoted in $\\text{mV/V}$ between $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$ and $V_{DS,\\mathrm{high}} = V_{DD}$. Validity: constant-current $V_T$ extraction in subthreshold, prior to punch-through or avalanche breakdown.",
+      "vars": [
+       [
+        "\\mathrm{DIBL}",
+        "Drain-induced barrier lowering coefficient (also written $\\eta$ or $\\sigma$)",
+        "\\text{mV/V}"
+       ],
+       [
+        "V_T",
+        "Threshold voltage measured at specified $V_{DS}$",
+        "\\text{V}"
+       ],
+       [
+        "V_{DS,\\mathrm{low}}",
+        "Low drain bias reference (typically $0.05\\text{ V}$)",
+        "\\text{V}"
+       ],
+       [
+        "V_{DS,\\mathrm{high}}",
+        "High drain bias reference (typically $V_{DD}$)",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Subthreshold Current with DIBL",
+      "tex": "I_D = I_{D0} \\exp\\!\\left( \\frac{q(V_{GS} - V_{T0} + \\eta V_{DS})}{n k_B T} \\right) \\left( 1 - e^{-q V_{DS}/(k_B T)} \\right)",
+      "meaning": "Shows that DIBL acts like an unwanted positive gate bias $+\\eta V_{DS}$, shifting the entire subthreshold curve leftward. Validity: weak inversion ($V_{GS} < V_T$), Boltzmann statistics, diffusion-dominated transport.",
+      "vars": [
+       [
+        "I_D",
+        "Subthreshold drain current",
+        "\\text{A}"
+       ],
+       [
+        "V_{T0}",
+        "Zero-drain-bias extrapolated threshold voltage",
+        "\\text{V}"
+       ],
+       [
+        "\\eta",
+        "Dimensionless DIBL coefficient ($\\text{V/V}$)",
+        "1"
+       ],
+       [
+        "n",
+        "Subthreshold body-effect factor $1 + C_d/C_{\\mathrm{ox}}$",
+        "1"
+       ],
+       [
+        "k_B T/q",
+        "Thermal voltage ($\\approx 25.85\\text{ mV}$ at $300\\text{ K}$)",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Off-State Leakage Multiplier",
+      "tex": "\\frac{I_{\\mathrm{off}}(V_{DS,\\mathrm{high}})}{I_{\\mathrm{off}}(V_{DS,\\mathrm{low}})} \\approx \\frac{1 - e^{-q V_{DS,\\mathrm{high}}/(k_B T)}}{1 - e^{-q V_{DS,\\mathrm{low}}/(k_B T)}} \\cdot 10^{\\frac{\\eta (V_{DS,\\mathrm{high}} - V_{DS,\\mathrm{low}})}{S}}",
+      "meaning": "Quantifies the exponential jump in standby leakage from low to high $V_{DS}$ via subthreshold swing $S = n(k_B T/q)\\ln 10$; even an $80\\text{–}100\\text{ mV}$ shift increases $I_{\\mathrm{off}}$ by over an order of magnitude. Validity: roughly constant $S$ over the bias range.",
+      "vars": [
+       [
+        "I_{\\mathrm{off}}",
+        "Off-state drain leakage current ($V_{GS}=0$)",
+        "\\text{A}"
+       ],
+       [
+        "S",
+        "Subthreshold swing (ideal $60\\text{ mV/dec}$ at $300\\text{ K}$)",
+        "\\text{mV/dec}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In weak inversion, current is governed by thermionic injection of source electrons over the minimum surface potential $\\psi_{s,\\min}$ followed by diffusion: $I_D \\propto \\exp\\left(\\frac{q\\psi_{s,\\min}}{k_B T}\\right)\\left(1 - e^{-qV_{DS}/(k_B T)}\\right)$.",
+     "In a long channel, $\\psi_{s,\\min}$ is set strictly by capacitive division between gate oxide $C_{\\mathrm{ox}}$ and bulk depletion capacitance $C_d$, giving $\\frac{\\partial \\psi_{s,\\min}}{\\partial V_{GS}} = \\frac{1}{n} = \\frac{C_{\\mathrm{ox}}}{C_{\\mathrm{ox}} + C_d}$.",
+     "In a short channel, 2D electrostatics introduces a drain-to-barrier coupling capacitance $C_{ds}$. By linear superposition in the 2D Poisson equation, $\\Delta\\psi_{s,\\min} = \\frac{C_{\\mathrm{ox}}\\Delta V_{GS} + C_{ds}\\Delta V_{DS}}{C_{\\mathrm{ox}} + C_d + C_{ds}}$.",
+     "Holding the barrier height (and thus constant threshold current) fixed by setting $\\Delta\\psi_{s,\\min} = 0$ gives $\\Delta V_T = \\Delta V_{GS} = -\\frac{C_{ds}}{C_{\\mathrm{ox}}}\\Delta V_{DS} = -\\eta\\Delta V_{DS}$, identifying $\\eta = C_{ds}/C_{\\mathrm{ox}}$.",
+     "Solving the quasi-2D Poisson equation shows that drain potential perturbations decay along the channel on the natural length scale $\\lambda$, so $\\eta \\propto \\exp(-L/(2\\lambda))$ (or $1/\\cosh(L/2\\lambda)$).",
+     "Substituting $\\Delta V_T = -\\eta\\Delta V_{DS}$ into $\\Delta(\\log_{10} I_D) = -\\Delta V_T / S$ yields the exponential leakage amplification factor $10^{\\eta\\Delta V_{DS}/S}$."
+    ],
+    "example": "Consider a short-channel Si nMOSFET at $300\\text{ K}$ with $V_{DD} = 1.0\\text{ V}$ and subthreshold swing $S = 80\\text{ mV/dec}$. Measurements give $V_T = 0.350\\text{ V}$ at $V_{DS,\\mathrm{low}} = 0.05\\text{ V}$ and $V_T = 0.255\\text{ V}$ at $V_{DS,\\mathrm{high}} = 1.0\\text{ V}$. First, $\\mathrm{DIBL} = \\frac{0.350 - 0.255}{1.0 - 0.05} = \\frac{0.095\\text{ V}}{0.95\\text{ V}} = 0.100\\text{ V/V} = 100\\text{ mV/V}$. The barrier-lowering shift alone boosts off-state leakage by $10^{95\\text{ mV}/(80\\text{ mV/dec})} = 10^{1.1875} \\approx 15.4\\times$. Accounting for the $1 - e^{-q V_{DS}/(k_B T)}$ factor ($0.855$ at $0.05\\text{ V}$ vs. $\\approx 1$ at $1.0\\text{ V}$), total leakage rises by $15.4 / 0.855 \\approx 18.0\\times$. If further scaling degrades DIBL to $200\\text{ mV/V}$ ($\\Delta V_T = -190\\text{ mV}$), barrier lowering alone multiplies $I_{\\mathrm{off}}$ by $10^{190/80} \\approx 237\\times$.",
+    "numbers": "Well-controlled advanced CMOS targets $\\mathrm{DIBL} < 50\\text{–}80\\text{ mV/V}$ (modern FinFETs/GAA achieve $20\\text{–}40\\text{ mV/V}$); values above $100\\text{–}150\\text{ mV/V}$ generally cause unacceptable standby leakage and poor analog output impedance.",
+    "history": "R. R. Troutman at IBM (1979) formally analyzed and named Drain-Induced Barrier Lowering as a fundamental VLSI scaling limit. Controlling DIBL drove decades of transistor engineering—from shallow junctions and halo implants to the 22 nm transition from planar CMOS to 3D FinFETs.",
+    "applications": "DIBL is a primary benchmark of electrostatic integrity in logic and memory transistors, directly dictating chip standby power consumption and analog amplifier gain.",
+    "misconceptions": [
+     "Misconception: \"DIBL simply flattens the subthreshold slope (increasing $S$).\" Correction: Pure DIBL shifts the $\\log_{10} I_D\\text{–}V_{GS}$ curve rigidly to the left as $V_{DS}$ rises; although short channels often experience degraded $S$ too, $S$ reflects gate-vs-body capacitance division whereas DIBL measures drain-to-source-barrier coupling.",
+     "Misconception: \"DIBL and zero-bias $V_T$ roll-off are the exact same phenomenon.\" Correction: Zero-bias roll-off occurs even as $V_{DS} \\to 0$ due to built-in junction depletion sharing, whereas DIBL specifically captures the additional dynamic $V_T$ drop induced by increasing $V_{DS}$.",
+     "Misconception: \"DIBL only matters when the transistor is turned off.\" Correction: In the on-state saturation region, increasing $V_{DS}$ keeps lowering $V_T$ via DIBL, increasing output conductance and severely reducing analog output resistance $r_o$."
+    ],
+    "quiz": [
+     {
+      "q": "Raising $V_{DS}$ from $0.05\\text{ V}$ to $1.05\\text{ V}$ shifts a short-channel nMOSFET's subthreshold curve leftward by $120\\text{ mV}$. What is its DIBL?",
+      "options": [
+       "$60\\text{ mV/V}$",
+       "$120\\text{ mV/V}$",
+       "$240\\text{ mV/V}$",
+       "$12\\text{ mV/V}$"
+      ],
+      "answer": 1,
+      "explain": "By definition, $\\mathrm{DIBL} = -\\Delta V_T / \\Delta V_{DS} = 120\\text{ mV} / (1.05 - 0.05)\\text{ V} = 120\\text{ mV/V}$."
+     },
+     {
+      "q": "How does DIBL manifest directly on the conduction-band energy diagram along the channel?",
+      "options": [
+       "The silicon bandgap $E_g$ shrinks as $V_{DS}$ rises",
+       "The source-to-channel conduction-band barrier peak is pulled downward as $V_{DS}$ rises",
+       "The gate-oxide barrier height $\\Phi_B$ drops to zero",
+       "The drain-side conduction band moves upward"
+      ],
+      "answer": 1,
+      "explain": "Drain electric field lines reach across the short channel and increase the surface potential near the source, pulling the electron energy barrier peak downward."
+     },
+     {
+      "q": "If a transistor has subthreshold swing $S = 75\\text{ mV/dec}$ and DIBL lowers $V_T$ by $150\\text{ mV}$ at full $V_{DD}$, by roughly what factor does barrier lowering alone increase $I_{\\mathrm{off}}$?",
+      "options": [
+       "$2\\times$",
+       "$10\\times$",
+       "$100\\times$",
+       "$1000\\times$"
+      ],
+      "answer": 2,
+      "explain": "The leakage multiplier from barrier lowering is $10^{|\\Delta V_T|/S} = 10^{150/75} = 10^2 = 100\\times$."
+     }
+    ]
+   }
+  },
+  "punch_through": {
+   "zh": {
+    "summary": "当短沟道 MOSFET 的漏压大到使漏结耗尽区与源结耗尽区在硅表面下方贯通合并时，源漏势垒坍塌并产生不受栅极控制的体漏电流，这就是源漏穿通。",
+    "analogy": "可以把栅极想象成地面上负责看管水闸的管理员，平时水流只能沿着紧贴地面的浅沟（表面反型层）通过；发生穿通时，就像下游水压太大，在地下深处冲出了一条直通上游的暗道，水流直接从地下绕过闸门汹涌而出，管理员哪怕把地面水闸死死关上（$V_{GS}=0$ 甚至负偏压）也无济于事。这个类比的局限在于：地下暗道是物理掏空管道，而穿通是空间电荷区合并引起的纯静电势垒坍塌，一旦撤除高漏压（未烧毁前提下），晶体管便可完全恢复。",
+    "principle": [
+     "在短沟道器件中，源漏穿通可视为 DIBL 发展到极端状态后的灾难性失效模式。当漏源电压 $V_{DS}$ 持续升高时，反偏的漏-衬底 $p\\text{–}n$ 结耗尽宽度 $W_D$ 不断向源端扩展；一旦满足 $W_S + W_D \\ge L$（$L$ 为有效沟道长度），原本将源漏隔离的中性体硅区域完全消失，两个耗尽区融为一体。",
+     "穿通几乎总是优先发生在**硅表面下方一定深度**（典型在结深 $r_j$ 附近），称为亚表面穿通（subsurface punch-through）。原因在于：紧贴 $\\mathrm{Si/SiO}_2$ 界面的区域受栅极强静电屏蔽，表面电势被栅极牢牢钉扎；而随着深入体硅，栅极的静电控制力迅速减弱，且表面阈值调节注入往往使深层衬底掺杂比表层更轻、耗尽区更宽，从而在地下形成势垒最低的泄露捷径。",
+     "一旦发生穿通，源极电子直接越过被拉平的亚表面势垒注入耗尽区，并在漏极横向电场驱动下形成大电流（常表现为空间电荷限制电流，随 $V_{DS}$ 呈二次或更陡的急剧上升）。在交互动画中，固定 $V_{GS} = 0$（关态），调短沟道 $L$ 或降低衬底掺杂 $N_A$，再增大 $V_{DS}$ 滑块：你会看到漏端耗尽区轮廓一路扩张直至与源端耗尽区相切合并，随后等势线在亚表面打通，漏电流 $I_D$ 突然陡峭起飞；此时即使把 $V_{GS}$ 滑块拉到负值，也几乎关不断这条亚表面电流。",
+     "必须将穿通与雪崩击穿区分开：雪崩击穿是高电场下的碰撞电离倍增，提高衬底掺杂 $N_A$ 会增大结峰值电场，从而**降低**雪崩击穿电压；而穿通源于耗尽区扩展触碰，提高衬底掺杂 $N_A$（或在亚表面加入防穿通注入 APT、倒掺杂阱、晕圈注入）会大幅压缩耗尽宽度，从而显著**提高**穿通电压 $V_{PT}$。"
+    ],
+    "equations": [
+     {
+      "name": "源漏耗尽区贯通条件",
+      "tex": "W_S + W_D = \\sqrt{\\frac{2\\varepsilon_s (V_{bi} + V_{SB})}{q N_A}} + \\sqrt{\\frac{2\\varepsilon_s (V_{bi} + V_{DS} + V_{SB})}{q N_A}} = L",
+      "meaning": "以一维突变结耗尽近似估算源、漏耗尽区刚触碰时的临界几何条件。适用条件：均匀衬底掺杂、忽略栅极对亚表面的二维屏蔽、$L$ 为有效冶金沟道长度。",
+      "vars": [
+       [
+        "W_S",
+        "源结耗尽宽度",
+        "\\text{cm}"
+       ],
+       [
+        "W_D",
+        "漏结耗尽宽度",
+        "\\text{cm}"
+       ],
+       [
+        "V_{bi}",
+        "源/漏 $p\\text{–}n$ 结内建电势",
+        "\\text{V}"
+       ],
+       [
+        "V_{SB}",
+        "源衬反偏电压",
+        "\\text{V}"
+       ],
+       [
+        "N_A",
+        "衬底受主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "L",
+        "有效冶金沟道长度",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "一维穿通电压估算",
+      "tex": "V_{PT} = \\frac{q N_A}{2\\varepsilon_s} (L - W_S)^2 - V_{bi} - V_{SB}",
+      "meaning": "由 $W_D = L - W_S$ 直接解出的穿通起始电压；当 $L \\gg W_S$ 且 $V_{SB}=0$ 时近似满足 $V_{PT} \\propto N_A L^2$，表明缩短沟道时 $V_{PT}$ 急剧下降，而提高 $N_A$ 可迅速抬高 $V_{PT}$。适用条件：一维突变结近似，通常给出实际二维器件的下界估计。",
+      "vars": [
+       [
+        "V_{PT}",
+        "源漏穿通电压",
+        "\\text{V}"
+       ],
+       [
+        "\\varepsilon_s",
+        "硅介电常数（$11.7\\varepsilon_0$）",
+        "\\text{F/cm}"
+       ],
+       [
+        "q",
+        "元电荷（$1.602\\times 10^{-19}\\text{ C}$）",
+        "\\text{C}"
+       ]
+      ]
+     },
+     {
+      "name": "穿通区空间电荷限制电流趋势",
+      "tex": "I_{D,\\mathrm{PT}} \\propto (V_{DS} - V_{PT})^m, \\quad m \\approx 2",
+      "meaning": "穿通后耗尽区中注入的电子电荷自身参与调节电场分布，形成类似 Mott–Gurney 空间电荷限制流（SCLC）的陡增特性，几乎不受 $V_{GS}$ 控制。适用条件：$V_{DS} > V_{PT}$、忽略热效应与速度饱和修正。",
+      "vars": [
+       [
+        "I_{D,\\mathrm{PT}}",
+        "穿通漏极电流",
+        "\\text{A}"
+       ],
+       [
+        "m",
+        "幂律指数（经典低场 SCLC 为 $2$）",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在均匀掺杂 $p$ 型硅衬底中，按一维突变结耗尽近似，源结向沟道侧伸展的耗尽宽度为 $W_S = \\sqrt{\\frac{2\\varepsilon_s(V_{bi}+V_{SB})}{q N_A}}$。",
+     "同理，施加漏压 $V_{DS}$ 后，漏结向沟道侧伸展的耗尽宽度为 $W_D = \\sqrt{\\frac{2\\varepsilon_s(V_{bi}+V_{DS}+V_{SB})}{q N_A}}$。",
+     "随着 $V_{DS}$ 增大，当两耗尽区在远离栅极控制的亚表面处刚好相接时，定义 $V_{DS} = V_{PT}$，满足 $W_S + W_D = L$，即 $W_D = L - W_S$。",
+     "对 $W_D = L - W_S$ 两边平方得 $\\frac{2\\varepsilon_s(V_{bi} + V_{PT} + V_{SB})}{q N_A} = (L - W_S)^2$。",
+     "整理求解 $V_{PT}$，即得一维穿通电压公式 $V_{PT} = \\frac{q N_A}{2\\varepsilon_s}(L - W_S)^2 - V_{bi} - V_{SB}$；注意当 $W_S \\ge L$ 时，器件甚至在零漏压下就已发生“零偏穿通”。"
+    ],
+    "example": "考虑 $300\\text{ K}$ 下均匀轻掺杂的硅 nMOSFET：$N_A = 1.0\\times 10^{16}\\text{ cm}^{-3}$，$n^+$ 源漏（取 $V_{bi} \\approx 0.92\\text{ V}$），有效沟道长度 $L = 0.80\\,\\mu\\mathrm{m} = 8.0\\times 10^{-5}\\text{ cm}$，$V_{SB} = 0$。硅介电常数 $\\varepsilon_s = 11.7\\times 8.854\\times 10^{-14} = 1.036\\times 10^{-12}\\text{ F/cm}$，故 $\\frac{2\\varepsilon_s}{q N_A} = \\frac{2.072\\times 10^{-12}}{1.602\\times 10^{-3}} = 1.293\\times 10^{-9}\\text{ cm}^2/\\text{V}$。源结耗尽宽度 $W_S = \\sqrt{1.293\\times 10^{-9}\\times 0.92} = 0.345\\,\\mu\\mathrm{m}$，留给漏结的剩余距离 $L - W_S = 0.455\\,\\mu\\mathrm{m}$。因此穿通电压仅为 $V_{PT} = \\frac{(4.55\\times 10^{-5})^2}{1.293\\times 10^{-9}} - 0.92 = 1.60 - 0.92 = 0.68\\text{ V}$，器件几乎无法正常工作！若在亚表面实施防穿通注入将掺杂提高 $5$ 倍至 $N_A = 5.0\\times 10^{16}\\text{ cm}^{-3}$（$V_{bi} \\approx 0.96\\text{ V}$），则 $W_S$ 缩窄至 $0.158\\,\\mu\\mathrm{m}$，$L - W_S$ 增至 $0.642\\,\\mu\\mathrm{m}$，$V_{PT}$ 骤增至 $\\frac{(6.42\\times 10^{-5})^2}{2.586\\times 10^{-10}} - 0.96 \\approx 15.0\\text{ V}$，彻底消除了低电压穿通风险。",
+    "numbers": "典型 $p\\text{–}n$ 结在 $N_A = 10^{16}\\text{ cm}^{-3}$ 时零偏耗尽宽约 $0.35\\,\\mu\\mathrm{m}$，在 $10^{17}\\text{ cm}^{-3}$ 时缩至约 $0.11\\,\\mu\\mathrm{m}$；现代逻辑器件必须设计为 $V_{PT} \\gg V_{DD}$，而功率与高压模拟器件常需专门的场板或漂移区防穿通。",
+    "history": "穿通物理最早于 1950 年代在双极晶体管基区耗尽分析中提出（与厄利效应同源）；1970 年代中期（Bateman 等 1974，Barnes 等 1979）MOS 沟道微缩至微米级时，亚表面穿通成为击穿漏电的主因，直接催生了防穿通注入（APT）、倒掺杂阱以及后来将亚表面体硅物理切除的 SOI 与 FinFET 结构。",
+    "applications": "在平面 CMOS 中常采用亚表面防穿通注入和晕圈注入来阻断地下漏电通道，而在 22 nm 以下节点，FinFET、FD-SOI 与 GAA 纳米片通过超薄体/绝缘埋层从几何上彻底消除了远离栅极控制的深层亚表面路径。",
+    "misconceptions": [
+     "误区：“源漏穿通就是雪崩击穿，一旦发生器件必定永久烧毁。”纠正：穿通是纯粹的静电耗尽区贯通，本身无需碰撞电离、是可逆的（只要外电路限流避免焦耳热烧毁）；并且提高衬底掺杂 $N_A$ 会升高 $V_{PT}$，却会降低雪崩击穿电压 $BV$。",
+     "误区：“穿通电流主要沿着 $\\mathrm{Si/SiO}_2$ 表面反型层流动。”纠正：表面电势紧受栅极控制，难以被漏压完全压垮；穿通电流通常绕行于远离栅极、静电屏蔽最弱的亚表面深处（约在结深附近），这正是关断栅压也无法掐断穿通的原因。",
+     "误区：“穿通只发生在高漏压大功率器件中，低压先进工艺不会穿通。”纠正：穿通电压大致按 $N_A L^2$ 缩放，沟道越短越容易在极低电压下穿通，只不过先进节点通过极高局部掺杂或直接改用无深层体硅的 FinFET/GAA 才将其抑制住。"
+    ],
+    "quiz": [
+     {
+      "q": "当沟道长度 $L$ 固定时，提高衬底掺杂浓度 $N_A$ 对源漏穿通电压 $V_{PT}$ 和漏结雪崩击穿电压 $BV$ 的影响分别是？",
+      "options": [
+       "$V_{PT}$ 降低，$BV$ 降低",
+       "$V_{PT}$ 升高，$BV$ 降低",
+       "$V_{PT}$ 降低，$BV$ 升高",
+       "$V_{PT}$ 升高，$BV$ 升高"
+      ],
+      "answer": 1,
+      "explain": "提高 $N_A$ 使耗尽区变窄，更难贯通沟道，因此 $V_{PT}$ 升高；但耗尽区变窄导致结内峰值电场增大，更容易触发碰撞电离，因此雪崩击穿电压 $BV$ 降低。"
+     },
+     {
+      "q": "为什么发生源漏穿通后，即使将 nMOSFET 的栅压 $V_{GS}$ 降到 $0\\text{ V}$ 甚至负值，也难以关断漏电流？",
+      "options": [
+       "栅氧化层已经熔化短路",
+       "穿通路径主要位于远离栅极静电控制的硅亚表面深处",
+       "负栅压会增加电子迁移率",
+       "源极与衬底形成了正向导通二极管"
+      ],
+      "answer": 1,
+      "explain": "栅极只对靠近 $\\mathrm{Si/SiO}_2$ 界面的浅层区域有强控制力，而穿通发生在深层亚表面，栅压无法有效抬高该处的势垒。"
+     },
+     {
+      "q": "以下哪种器件结构最能从根本上消除亚表面源漏穿通路径？",
+      "options": [
+       "加厚栅氧化层并降低衬底掺杂",
+       "加深源漏结深 $r_j$",
+       "采用全耗尽 SOI（FD-SOI）或超薄鳍片 FinFET/GAA，物理去除不受栅控的深层体硅",
+       "将沟道宽度 $W$ 扩大一倍"
+      ],
+      "answer": 2,
+      "explain": "FD-SOI 下方有绝缘埋氧层，FinFET/GAA 用多面栅包覆超薄硅体，均从物理上切除了远离栅极控制的亚表面漏电通道。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Source–drain punch-through occurs in a short-channel MOSFET when drain bias expands the drain depletion region until it merges with the source depletion region beneath the surface, collapsing the barrier and causing large leakage that the gate cannot turn off.",
+    "analogy": "Imagine the gate as a lockkeeper guarding a surface canal (the inversion layer): normally water can only pass when the gate opens the lock. During punch-through, high downstream pressure opens a deep underground tunnel directly connecting upstream and downstream; water pours beneath the lock even if the surface gate is slammed shut ($V_{GS} \\le 0$). The analogy breaks down because punch-through carves no physical cavity—it is a reversible electrostatic merger of depletion zones, and removing the high drain bias restores normal blocking behavior provided thermal damage is avoided.",
+    "principle": [
+     "Punch-through is the extreme limit of DIBL in a short-channel MOSFET. As $V_{DS}$ increases, the reverse-biased drain-substrate depletion width $W_D$ expands toward the source; once $W_S + W_D \\ge L$ (where $L$ is the effective metallurgical channel length), the neutral body separating source and drain vanishes and the two depletion regions merge.",
+     "Crucially, punch-through almost always initiates **below the silicon surface** (subsurface punch-through, typically near the junction depth $r_j$). Close to the $\\mathrm{Si/SiO}_2$ interface, the gate electrode strongly shields and pins the potential; deeper in the bulk, gate leverage weakens and substrate doping is often lighter than a surface threshold-adjust implant, creating a low-barrier subsurface bypass.",
+     "Once merged, electrons inject from the source over the lowered subsurface barrier and sweep to the drain as a steeply rising space-charge-limited current ($I_D \\propto (V_{DS}-V_{PT})^m$). In the interactive animation, hold $V_{GS} = 0$ (off), shorten $L$ or lower $N_A$, and sweep $V_{DS}$ upward: watch the drain depletion boundary expand until it touches the source depletion region below the surface, opening an equipotential bridge while $I_D$ shoots sharply upward—and notice that dragging $V_{GS}$ negative fails to shut the current off.",
+     "Punch-through must be distinguished from avalanche breakdown: avalanche is driven by impact ionization at high fields, so raising substrate doping $N_A$ narrows the junction, boosts peak field, and **lowers** breakdown voltage $BV$. By contrast, raising $N_A$ (or adding subsurface anti-punch-through / retrograde-well / halo implants) narrows $W_S$ and $W_D$ and dramatically **raises** the punch-through voltage $V_{PT}$."
+    ],
+    "equations": [
+     {
+      "name": "Depletion-Region Merger Condition",
+      "tex": "W_S + W_D = \\sqrt{\\frac{2\\varepsilon_s (V_{bi} + V_{SB})}{q N_A}} + \\sqrt{\\frac{2\\varepsilon_s (V_{bi} + V_{DS} + V_{SB})}{q N_A}} = L",
+      "meaning": "1D abrupt-junction depletion criterion marking the onset of source–drain depletion merger. Validity: uniform substrate doping, abrupt junctions, ignores 2D gate shielding near the surface.",
+      "vars": [
+       [
+        "W_S",
+        "Source junction depletion width",
+        "\\text{cm}"
+       ],
+       [
+        "W_D",
+        "Drain junction depletion width",
+        "\\text{cm}"
+       ],
+       [
+        "V_{bi}",
+        "Source/drain $p\\text{–}n$ junction built-in potential",
+        "\\text{V}"
+       ],
+       [
+        "V_{SB}",
+        "Source-to-body reverse bias",
+        "\\text{V}"
+       ],
+       [
+        "N_A",
+        "Substrate acceptor concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "L",
+        "Effective metallurgical channel length",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "1D Punch-Through Voltage Estimate",
+      "tex": "V_{PT} = \\frac{q N_A}{2\\varepsilon_s} (L - W_S)^2 - V_{bi} - V_{SB}",
+      "meaning": "Approximate drain voltage for punch-through onset obtained from $W_D = L - W_S$; when $L \\gg W_S$ and $V_{SB}=0$, it scales as $V_{PT} \\propto N_A L^2$, highlighting strong sensitivity to $L$ and $N_A$. Validity: 1D abrupt step-junction estimate (typically a conservative lower bound for subsurface onset).",
+      "vars": [
+       [
+        "V_{PT}",
+        "Source–drain punch-through voltage",
+        "\\text{V}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Silicon permittivity ($11.7\\varepsilon_0$)",
+        "\\text{F/cm}"
+       ],
+       [
+        "q",
+        "Elementary charge ($1.602\\times 10^{-19}\\text{ C}$)",
+        "\\text{C}"
+       ]
+      ]
+     },
+     {
+      "name": "Space-Charge-Limited Punch-Through Current",
+      "tex": "I_{D,\\mathrm{PT}} \\propto (V_{DS} - V_{PT})^m, \\quad m \\approx 2",
+      "meaning": "Above $V_{PT}$, injected mobile electrons modify the depleted region's electrostatics, producing a steep Mott–Gurney-like space-charge-limited current largely uncontrolled by $V_{GS}$. Validity: $V_{DS} > V_{PT}$, neglecting velocity saturation and self-heating.",
+      "vars": [
+       [
+        "I_{D,\\mathrm{PT}}",
+        "Punch-through drain current",
+        "\\text{A}"
+       ],
+       [
+        "m",
+        "Power-law exponent ($\\approx 2$ in classic low-field SCLC)",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In a uniformly doped $p$-type silicon substrate under the 1D abrupt-junction depletion approximation, the source depletion width extending into the channel is $W_S = \\sqrt{\\frac{2\\varepsilon_s(V_{bi} + V_{SB})}{q N_A}}$.",
+     "Similarly, at drain bias $V_{DS}$, the drain depletion width extending toward the source is $W_D = \\sqrt{\\frac{2\\varepsilon_s(V_{bi} + V_{DS} + V_{SB})}{q N_A}}$.",
+     "Deep enough below the surface that gate shielding is weak, punch-through occurs at $V_{DS} = V_{PT}$ when the two depletion edges meet: $W_S + W_D = L$, or $W_D = L - W_S$.",
+     "Squaring both sides yields $\\frac{2\\varepsilon_s(V_{bi} + V_{PT} + V_{SB})}{q N_A} = (L - W_S)^2$.",
+     "Solving for $V_{PT}$ gives $V_{PT} = \\frac{q N_A}{2\\varepsilon_s}(L - W_S)^2 - V_{bi} - V_{SB}$ (note that if $W_S \\ge L$, the device suffers punch-through even at zero drain bias)."
+    ],
+    "example": "Consider a uniformly doped Si nMOSFET at $300\\text{ K}$ with $N_A = 1.0\\times 10^{16}\\text{ cm}^{-3}$, $n^+$ source/drain ($V_{bi} \\approx 0.92\\text{ V}$), $L = 0.80\\,\\mu\\mathrm{m} = 8.0\\times 10^{-5}\\text{ cm}$, and $V_{SB} = 0$. Using $\\varepsilon_s = 11.7\\times 8.854\\times 10^{-14} = 1.036\\times 10^{-12}\\text{ F/cm}$, we obtain $\\frac{2\\varepsilon_s}{q N_A} = 1.293\\times 10^{-9}\\text{ cm}^2/\\text{V}$. Thus $W_S = \\sqrt{1.293\\times 10^{-9}\\times 0.92} = 0.345\\,\\mu\\mathrm{m}$, leaving $L - W_S = 0.455\\,\\mu\\mathrm{m}$. The punch-through voltage is only $V_{PT} = \\frac{(4.55\\times 10^{-5})^2}{1.293\\times 10^{-9}} - 0.92 = 1.60 - 0.92 = 0.68\\text{ V}$—unusable for typical logic! Raising subsurface doping $5\\times$ to $N_A = 5.0\\times 10^{16}\\text{ cm}^{-3}$ ($V_{bi} \\approx 0.96\\text{ V}$) shrinks $W_S$ to $0.158\\,\\mu\\mathrm{m}$, widens $L - W_S$ to $0.642\\,\\mu\\mathrm{m}$, and lifts $V_{PT}$ to $\\frac{(6.42\\times 10^{-5})^2}{2.586\\times 10^{-10}} - 0.96 \\approx 15.0\\text{ V}$, completely eliminating low-voltage punch-through.",
+    "numbers": "Zero-bias $p\\text{–}n$ depletion width in Si is $\\approx 0.35\\,\\mu\\mathrm{m}$ at $10^{16}\\text{ cm}^{-3}$ and $\\approx 0.11\\,\\mu\\mathrm{m}$ at $10^{17}\\text{ cm}^{-3}$; logic FETs are engineered so $V_{PT} \\gg V_{DD}$ across all process corners.",
+    "history": "Punch-through was first recognized in bipolar transistors in the 1950s (closely linked to the Early effect) and became a central breakdown limit for micron-scale MOSFETs in the mid-1970s (Bateman et al. 1974; Barnes et al. 1979). Combating subsurface punch-through spurred anti-punch-through (APT) implants, retrograde wells, and eventually SOI and FinFET architectures that eliminate the deep bulk path altogether.",
+    "applications": "Planar CMOS relies on subsurface APT and halo implants to block deep leakage paths, while sub-22 nm FinFETs, FD-SOI, and GAA nanosheets physically remove the uncontrolled bulk region underneath the channel.",
+    "misconceptions": [
+     "Misconception: \"Punch-through is the same as avalanche breakdown and permanently destroys the transistor.\" Correction: Punch-through is a reversible electrostatic merger of depletion regions requiring no impact ionization (if current-limited against thermal burnout); raising $N_A$ increases $V_{PT}$ but decreases avalanche breakdown voltage $BV$.",
+     "Misconception: \"Punch-through current flows right along the $\\mathrm{Si/SiO}_2$ surface inversion channel.\" Correction: The gate tightly controls the surface, so punch-through preferentially opens a subsurface path deeper in the silicon where gate shielding is weakest.",
+     "Misconception: \"Punch-through only affects high-voltage power devices, never low-voltage logic.\" Correction: Because $V_{PT} \\propto N_A L^2$, ultra-short logic FETs would punch through at sub-volt biases without heavy localized doping or thin-body FinFET/GAA geometries."
+    ],
+    "quiz": [
+     {
+      "q": "For a fixed channel length $L$, how does increasing substrate doping $N_A$ affect punch-through voltage $V_{PT}$ and avalanche breakdown voltage $BV$?",
+      "options": [
+       "Both $V_{PT}$ and $BV$ decrease",
+       "$V_{PT}$ increases while $BV$ decreases",
+       "$V_{PT}$ decreases while $BV$ increases",
+       "Both $V_{PT}$ and $BV$ increase"
+      ],
+      "answer": 1,
+      "explain": "Higher $N_A$ narrows depletion widths so punch-through requires a higher voltage ($V_{PT}$ increases), whereas the steeper junction field triggers impact ionization earlier ($BV$ decreases)."
+     },
+     {
+      "q": "Why does reducing $V_{GS}$ to $0\\text{ V}$ or negative values fail to turn off punch-through current in an nMOSFET?",
+      "options": [
+       "The gate oxide has melted into a short circuit",
+       "Punch-through conducts along a subsurface path deep below the surface where gate electrostatic control is weak",
+       "Negative gate voltage raises electron mobility",
+       "The source-to-body junction becomes forward biased"
+      ],
+      "answer": 1,
+      "explain": "Gate electric fields terminate near the surface; deep subsurface paths between source and drain remain poorly shielded by the gate."
+     },
+     {
+      "q": "Which device architecture most fundamentally eliminates the subsurface punch-through path?",
+      "options": [
+       "Thickening the gate oxide and lowering substrate doping",
+       "Deepening the source/drain junction depth $r_j$",
+       "FD-SOI or thin-body FinFET/GAA transistors that physically remove the deep uncontrolled bulk silicon",
+       "Doubling the channel width $W$"
+      ],
+      "answer": 2,
+      "explain": "FD-SOI places an insulating buried oxide beneath an ultra-thin silicon channel, and FinFET/GAA wrap gates around thin silicon bodies, physically eliminating deep subsurface bypasses."
+     }
+    ]
+   }
+  },
+  "gate_leakage": {
+   "zh": {
+    "summary": "当 $\\mathrm{SiO}_2$ 栅氧化层减薄至约 $2\\text{ nm}$ 以下时，电子通过量子力学直接隧穿穿过绝缘层导致栅漏电呈指数级激增，引入高介电常数（高 $k$）介质可在保持相同等效氧化层厚度（EOT）的同时大幅加厚物理势垒，从而抑制漏电数个数量级。",
+    "analogy": "把栅极和沟道之间的绝缘层想象成一堵隔音防漏墙：为了听清对方（维持高栅电容），工程师不断把普通的砖墙（$\\mathrm{SiO}_2$）削薄，薄到只剩几层原子时，电子就像能“穿墙而过”的幽灵，直接隧穿过去造成严重漏水。改用高 $k$ 介质好比换成高透声率的厚混凝土墙——它让电场依然轻松穿透（电容不变），却靠厚实的物理厚度把“穿墙幽灵”牢牢挡住。这个类比的局限在于：隧穿概率不仅取决于墙的厚度，还指数级敏感于材料势垒高度 $\\Phi_B$ 与隧穿有效质量 $m^*$，而高 $k$ 材料往往势垒更低，必须在高 $k$ 与高 $\\Phi_B$ 之间权衡。",
+    "principle": [
+     "为了在缩短沟道时抑制 DIBL 和 $V_T$ 滚降，Dennard 缩放要求同步减薄 $\\mathrm{SiO}_2$ 栅氧化层厚度 $t_{\\mathrm{ox}}$ 以增大 $C_{\\mathrm{ox}} = \\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}}$。$\\mathrm{SiO}_2$ 拥有高达 $9\\text{ eV}$ 的禁带宽度，相对硅导带具有 $\\Phi_B \\approx 3.1\\text{ eV}$ 的高势垒，在经典物理下 $300\\text{ K}$ 的热电子（$k_B T \\approx 26\\text{ meV}$）绝对不可能翻越。",
+     "然而在量子力学中，电子波函数在势垒内并非瞬间归零，而是以衰减常数 $\\kappa = \\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}/\\hbar$ 呈指数衰减。当氧化层电压 $q V_{\\mathrm{ox}} > \\Phi_B$（较厚氧化层加高场，如闪存擦写）时，电子穿过三角形势垒，称为 **Fowler–Nordheim（FN）隧穿**；而当逻辑器件 $t_{\\mathrm{ox}}$ 缩至 $3\\text{ nm}$ 以下且工作在低电压（$q V_{\\mathrm{ox}} < \\Phi_B$）时，电子直接穿透整个梯形势垒到达另一侧，称为**直接隧穿**（direct tunneling）。由 WKB 近似可知，在 $\\mathrm{SiO}_2$ 中，厚度每减小区区 $0.2\\text{ nm}$（不到一个分子层），栅极隧穿电流密度 $J_G$ 就暴增约 $1$ 个数量级！",
+     "到 $1.2\\text{ nm}$ 左右时，$\\mathrm{SiO}_2$ 厚度仅约 $4\\text{–}5$ 层原子，静态栅漏电密度超过 $10\\text{–}100\\text{ A/cm}^2$，芯片哪怕不计算也会迅速过热，宣告了传统 $\\mathrm{SiO}_2$ 缩放的终结。解决之道是引入高 $k$ 介质（如 $\\mathrm{HfO}_2$，$k \\approx 22\\text{–}25$，约为 $\\mathrm{SiO}_2$ 介电常数 $3.9$ 的 $6$ 倍）：在维持相同电容（即相同等效氧化层厚度 $\\mathrm{EOT} = t_{\\mathrm{hk}} \\cdot k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}}$）的前提下，物理厚度 $t_{\\mathrm{hk}}$ 可增大数倍，从而令 WKB 指数项 $-2\\kappa t$ 急剧加深，将栅漏电削减 $10^3\\text{–}10^5$ 倍。",
+     "在交互动画中，先保持介质为 $\\mathrm{SiO}_2$（$k=3.9$），向左拖动氧化层厚度 $t_{\\mathrm{ox}}$ 滑块从 $3\\text{ nm}$ 降至 $1\\text{ nm}$：你会看到波函数穿透势垒后的振幅显著抬升，漏电仪表盘沿对数坐标狂飙数个数量级；接着切换或调高介电常数 $k$ 滑块（固定 EOT 不变），观察势垒的物理宽度大幅拉宽——尽管高 $k$ 材料的势垒高度 $\\Phi_B$ 略低于 $\\mathrm{SiO}_2$，更厚的物理势垒依然使透射波函数迅速衰减、漏电流骤降。同时需注意，实用工艺必须搭配金属栅（HKMG）取代多晶硅栅，以消除多晶硅耗尽效应及界面费米能级钉扎。"
+    ],
+    "equations": [
+     {
+      "name": "WKB 直接隧穿透射概率（低偏压近似）",
+      "tex": "T \\approx \\exp\\!\\left(-2 \\kappa t_{\\mathrm{phys}}\\right), \\qquad \\kappa = \\frac{\\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}}{\\hbar}",
+      "meaning": "给出低氧化层压降下电子穿透矩形势垒的概率，揭示漏电对物理厚度 $t_{\\mathrm{phys}}$、势垒高度 $\\Phi_B$ 和隧穿有效质量 $m_{\\mathrm{ox}}^*$ 的指数敏感性。适用条件：WKB 半经典近似、$q V_{\\mathrm{ox}} \\ll \\Phi_B$（梯形势垒时需对 $\\kappa(x)$ 沿厚度积分）。",
+      "vars": [
+       [
+        "T",
+        "量子力学隧穿透射概率",
+        "1"
+       ],
+       [
+        "\\kappa",
+        "势垒内波函数空间衰减常数",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "t_{\\mathrm{phys}}",
+        "栅介质物理厚度",
+        "\\text{m}"
+       ],
+       [
+        "m_{\\mathrm{ox}}^*",
+        "介质中电子隧穿有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "\\Phi_B",
+        "硅-介质导带势垒高度",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Fowler–Nordheim 隧穿电流密度",
+      "tex": "J_{\\mathrm{FN}} = \\frac{q^3 \\mathcal{E}_{\\mathrm{ox}}^2}{16\\pi^2 \\hbar \\Phi_B} \\exp\\!\\left( -\\frac{4 \\sqrt{2 m_{\\mathrm{ox}}^*} \\Phi_B^{3/2}}{3 q \\hbar \\mathcal{E}_{\\mathrm{ox}}} \\right)",
+      "meaning": "高氧化层电场下电子穿透三角形势垒的电流密度，仅取决于氧化层电场 $\\mathcal{E}_{\\mathrm{ox}}$ 而与物理厚度无直接关系。适用条件：$q V_{\\mathrm{ox}} > \\Phi_B$（厚氧化层高压区，常见于 NAND 闪存编程/擦除）、WKB 近似、忽略镜像力势垒降低。",
+      "vars": [
+       [
+        "J_{\\mathrm{FN}}",
+        "Fowler–Nordheim 隧穿电流密度",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "\\mathcal{E}_{\\mathrm{ox}}",
+        "氧化层内电场 $V_{\\mathrm{ox}}/t_{\\mathrm{ox}}$",
+        "\\text{V/cm}"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数（$1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$）",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "等效氧化层厚度（EOT）",
+      "tex": "\\mathrm{EOT} = t_{\\mathrm{IL}} + t_{\\mathrm{hk}} \\frac{k_{\\mathrm{SiO}_2}}{k_{\\mathrm{hk}}}",
+      "meaning": "将包含界面层 $t_{\\mathrm{IL}}$ 与高 $k$ 介质 $t_{\\mathrm{hk}}$ 的串联栅介质叠层折算为等效电容对应的 $\\mathrm{SiO}_2$ 厚度，保证 $C_{\\mathrm{ox}} = \\varepsilon_0 k_{\\mathrm{SiO}_2}/\\mathrm{EOT}$。适用条件：平行板电容模型、忽略量子反型层质心厚度（计入后称电容等效厚度 CET）。",
+      "vars": [
+       [
+        "\\mathrm{EOT}",
+        "等效氧化层厚度",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\mathrm{IL}}",
+        "硅界面 $\\mathrm{SiO}_2$ 过渡层厚度",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\mathrm{hk}}",
+        "高 $k$ 介质物理厚度",
+        "\\text{nm}"
+       ],
+       [
+        "k_{\\mathrm{SiO}_2}",
+        "二氧化硅相对介电常数（$3.9$）",
+        "1"
+       ],
+       [
+        "k_{\\mathrm{hk}}",
+        "高 $k$ 介质相对介电常数（$\\mathrm{HfO}_2$ 约 $22\\text{–}25$）",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "将栅介质建模为一维势垒 $U(x)$，根据量子力学 WKB 近似，能量为 $E$ 的电子穿透厚度为 $t_{\\mathrm{phys}}$ 的势垒的概率为 $T \\approx \\exp\\left(-2\\int_0^{t_{\\mathrm{phys}}} \\frac{\\sqrt{2 m_{\\mathrm{ox}}^*(U(x)-E)}}{\\hbar}\\,dx\\right)$。",
+     "在低氧化层压降下（$q V_{\\mathrm{ox}} \\ll \\Phi_B$），势垒近似为高度恒定的矩形 $U(x)-E \\approx \\Phi_B$，直接积分得到 $T \\approx \\exp(-2\\kappa t_{\\mathrm{phys}})$，其中 $\\kappa = \\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}/\\hbar$。",
+     "若施加高电场使 $q V_{\\mathrm{ox}} > \\Phi_B$，电子仅需穿透斜率为 $-q\\mathcal{E}_{\\mathrm{ox}}$ 的三角形势垒，积分上限为隧穿出口 $x_0 = \\Phi_B/(q\\mathcal{E}_{\\mathrm{ox}})$，积分 $\\int_0^{x_0} \\sqrt{\\Phi_B - q\\mathcal{E}_{\\mathrm{ox}} x}\\,dx = \\frac{2\\Phi_B^{3/2}}{3 q\\mathcal{E}_{\\mathrm{ox}}}$，代入指数即得 Fowler–Nordheim 因子 $\\exp\\left(-\\frac{4\\sqrt{2 m_{\\mathrm{ox}}^*}\\Phi_B^{3/2}}{3 q\\hbar\\mathcal{E}_{\\mathrm{ox}}}\\right)$。",
+     "为了维持栅电容 $C_{\\mathrm{ox}} = \\frac{\\varepsilon_0 k_{\\mathrm{SiO}_2}}{\\mathrm{EOT}}$ 不变，用高 $k$ 叠层替代纯 $\\mathrm{SiO}_2$ 时，由串联电容关系 $\\frac{1}{C_{\\mathrm{ox}}} = \\frac{t_{\\mathrm{IL}}}{\\varepsilon_0 k_{\\mathrm{SiO}_2}} + \\frac{t_{\\mathrm{hk}}}{\\varepsilon_0 k_{\\mathrm{hk}}}$ 可得 $t_{\\mathrm{hk}} = (\\mathrm{EOT} - t_{\\mathrm{IL}})\\frac{k_{\\mathrm{hk}}}{k_{\\mathrm{SiO}_2}}$。",
+     "叠层的总 WKB 指数变为 $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{IL}} + 2\\kappa_{\\mathrm{hk}} t_{\\mathrm{hk}}$；只要高 $k$ 材料满足品质因数 $k_{\\mathrm{hk}}\\sqrt{m_{\\mathrm{hk}}^* \\Phi_{B,\\mathrm{hk}}} > k_{\\mathrm{SiO}_2}\\sqrt{m_{\\mathrm{SiO}_2}^* \\Phi_{B,\\mathrm{SiO}_2}}$，总指数便大于纯 $\\mathrm{SiO}_2$，隧穿漏电呈指数级下降。"
+    ],
+    "example": "设定目标等效氧化层厚度 $\\mathrm{EOT} = 1.0\\text{ nm}$（对应 $C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$），比较低偏压矩形势垒近似下纯 $\\mathrm{SiO}_2$ 与 $\\mathrm{HfO}_2$ 高 $k$ 叠层的隧穿透射率。方案 A（纯 $\\mathrm{SiO}_2$，$t_{\\mathrm{ox}} = 1.0\\text{ nm}$）：取 $\\Phi_B = 3.1\\text{ eV}$，$m_{\\mathrm{ox}}^* = 0.50 m_0$，则 $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$，指数项 $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$。方案 B（实际高 $k$ 叠层：$t_{\\mathrm{IL}} = 0.5\\text{ nm}$ $\\mathrm{SiO}_2$ 界面层 + $\\mathrm{HfO}_2$，取 $k_{\\mathrm{hk}} = 22$，$\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$，$m_{\\mathrm{hk}}^* = 0.20 m_0$）：维持 $\\mathrm{EOT} = 1.0\\text{ nm}$ 需 $\\mathrm{HfO}_2$ 物理厚度 $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$（总物理厚 $3.32\\text{ nm}$）。计算 $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$，叠层总指数为 $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$。透射比 $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$——在电容完全相同的前提下，高 $k$ 叠层将隧穿漏电骤降了超过 $1.2\\times 10^4$ 倍！",
+    "numbers": "$\\mathrm{SiO}_2$（$k=3.9,\\, \\Phi_B\\approx 3.1\\text{ eV}$）厚度每减薄 $0.2\\text{ nm}$，直接隧穿电流约增 $10\\times$；$t_{\\mathrm{ox}} = 1.2\\text{ nm}$ 时 $J_G \\sim 10\\text{–}100\\text{ A/cm}^2$。$\\mathrm{HfO}_2$（$k\\approx 22\\text{–}25,\\, E_g\\approx 5.7\\text{ eV},\\, \\Phi_B\\approx 1.5\\text{ eV}$）在相同 EOT 下可将栅漏电降低 $10^3\\text{–}10^5$ 倍。",
+    "history": "1990 年代中期，随着 $\\mathrm{SiO}_2$ 栅氧逼近 $2\\text{ nm}$ 量子隧穿墙（Lo 等 1997；Wilk 等 2001 综述），产业界展开了长达十年的高 $k$ 替代材料攻关。2007 年 Intel 率先在 $45\\text{ nm}$ 节点量产铪基高 $k$/金属栅（HKMG）晶体管，被誉为 MOSFET 诞生以来最具革命性的材料变革。",
+    "applications": "高 $k$/金属栅（HKMG）已成为所有 $45\\text{ nm}$ 及以下先进逻辑工艺的标准配置；而在非易失性存储器（NAND 闪存）中，工程师则巧妙利用厚氧化层下的 Fowler–Nordheim 隧穿来实现浮栅/电荷俘获层的编程与擦除。",
+    "misconceptions": [
+     "误区：“栅氧化层越薄越漏电，是因为氧化层内部出现了物理针孔或裂纹。”纠正：即使完美无缺陷、原子级平整的 $\\mathrm{SiO}_2$，在厚度低于 $2\\text{–}3\\text{ nm}$ 时也会发生本征量子力学直接隧穿，这是波粒二象性决定的物理极限而非工艺缺陷。",
+     "误区：“高 $k$ 材料的介电常数 $k$ 越大就一定越好，例如 $k\\approx 80$ 的 $\\mathrm{TiO}_2$ 肯定优于 $\\mathrm{HfO}_2$。”纠正：介电常数越高，材料禁带宽度通常越窄、导带势垒 $\\Phi_B$ 越低（$\\mathrm{TiO}_2$ 相对硅的电子势垒几乎为零），反而会导致严重热发射和隧穿漏电；此外还必须与硅热力学稳定不反应，$\\mathrm{HfO}_2$ 正是兼顾高 $k$、适中势垒与热稳定性的黄金平衡点。",
+     "误区：“只要把 $\\mathrm{SiO}_2$ 换成 $\\mathrm{HfO}_2$，原有低成本多晶硅栅可以继续保留。”纠正：多晶硅与 $\\mathrm{HfO}_2$ 直接接触会产生严重的费米能级钉扎（导致阈值电压失控）和远程声子散射，且多晶硅耗尽效应会白白浪费 $0.3\\text{–}0.4\\text{ nm}$ 的 EOT，因此高 $k$ 介质必须与金属栅（HKMG）成对引入。"
+    ],
+    "quiz": [
+     {
+      "q": "当 $\\mathrm{SiO}_2$ 栅氧化层厚度在 $1.2\\text{–}2.0\\text{ nm}$ 区间再减薄 $0.4\\text{ nm}$ 时，低电压下的直接隧穿栅漏电流密度大致变为原来的多少倍？",
+      "options": [
+       "约 2 倍",
+       "约 4 倍",
+       "约 100 倍",
+       "基本不变"
+      ],
+      "answer": 2,
+      "explain": "$\\mathrm{SiO}_2$ 厚度每减小约 $0.2\\text{ nm}$，直接隧穿电流增加约 $1$ 个数量级（$10\\times$），因此减薄 $0.4\\text{ nm}$ 会使漏电暴增约 $10^2 = 100$ 倍。"
+     },
+     {
+      "q": "相比直接隧穿，Fowler–Nordheim（FN）隧穿的典型特征是？",
+      "options": [
+       "发生在低电压（$qV_{\\mathrm{ox}} < \\Phi_B$）且穿过梯形势垒",
+       "发生在高电压（$qV_{\\mathrm{ox}} > \\Phi_B$），电子穿过三角形势垒，电流密度主要取决于氧化层电场 $\\mathcal{E}_{\\mathrm{ox}}$",
+       "不需要量子力学机制，完全由热电子翻越势垒引起",
+       "只发生在高 $k$ 介质中，不发生在 $\\mathrm{SiO}_2$ 中"
+      ],
+      "answer": 1,
+      "explain": "当 $qV_{\\mathrm{ox}} > \\Phi_B$ 时，电子只需穿过氧化层禁带中一段三角形势垒即可进入氧化层导带，其 WKB 隧穿概率由电场 $\\mathcal{E}_{\\mathrm{ox}}$ 唯一决定，即 FN 隧穿。"
+     },
+     {
+      "q": "若某高 $k$ 栅叠层由 $0.5\\text{ nm}$ 的 $\\mathrm{SiO}_2$ 界面层（$k=3.9$）与 $3.9\\text{ nm}$ 的 $\\mathrm{HfO}_2$（设 $k=23.4$）串联构成，其等效氧化层厚度（EOT）为？",
+      "options": [
+       "$4.40\\text{ nm}$",
+       "$1.15\\text{ nm}$",
+       "$0.65\\text{ nm}$",
+       "$2.20\\text{ nm}$"
+      ],
+      "answer": 1,
+      "explain": "$\\mathrm{EOT} = t_{\\mathrm{IL}} + t_{\\mathrm{hk}}(k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}}) = 0.5 + 3.9\\times(3.9/23.4) = 0.5 + 0.65 = 1.15\\text{ nm}$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Once $\\mathrm{SiO}_2$ gate oxide thins below $\\sim 2\\text{ nm}$, electrons quantum-mechanically tunnel straight through the insulator causing exponential gate leakage; high-$k$ dielectrics allow a physically thicker barrier at the same Equivalent Oxide Thickness (EOT), cutting leakage by orders of magnitude.",
+    "analogy": "Think of the gate insulator as a wall separating the gate from the channel: to keep strong electrostatic coupling (high capacitance), engineers kept shaving the conventional brick wall ($\\mathrm{SiO}_2$) thinner until only a few atomic layers remained, allowing electrons to ghost straight through it by quantum tunneling. Switching to a high-$k$ dielectric is like building a much thicker wall out of a material that lets electric fields pass effortlessly while physically blocking the ghosts. The analogy breaks down because tunneling probability depends exponentially not only on physical thickness, but also on barrier height $\\Phi_B$ and tunneling effective mass $m^*$—and higher-$k$ materials typically have lower barriers, forcing a careful materials trade-off.",
+    "principle": [
+     "To preserve gate control and suppress DIBL and $V_T$ roll-off, Dennard scaling thinned the $\\mathrm{SiO}_2$ gate dielectric in step with channel length $L$, boosting $C_{\\mathrm{ox}} = \\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}}$. With a wide bandgap ($\\approx 9\\text{ eV}$) and a large conduction-band offset ($\\Phi_B \\approx 3.1\\text{ eV}$ relative to Si), $\\mathrm{SiO}_2$ completely blocks classical thermionic emission at $300\\text{ K}$ ($k_B T \\approx 26\\text{ meV}$).",
+     "Quantum mechanically, however, an electron's wavefunction does not vanish abruptly at the barrier; it decays exponentially inside the insulator with decay constant $\\kappa = \\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}/\\hbar$. At high oxide bias ($q V_{\\mathrm{ox}} > \\Phi_B$, typical of thick oxides in flash memory), electrons tunnel through a triangular barrier via **Fowler–Nordheim (FN) tunneling**. When logic oxides thin below $\\sim 3\\text{ nm}$ at low bias ($q V_{\\mathrm{ox}} < \\Phi_B$), electrons penetrate the entire trapezoidal barrier via **direct tunneling**. Under the WKB approximation, thinning $\\mathrm{SiO}_2$ by just $0.2\\text{ nm}$ (less than one monolayer) multiplies gate leakage density $J_G$ by roughly $10\\times$.",
+     "By $t_{\\mathrm{ox}} \\approx 1.2\\text{ nm}$ (only 4–5 atomic layers), direct tunneling pushes $J_G$ past $10\\text{–}100\\text{ A/cm}^2$, making standby power unsustainable and ending pure $\\mathrm{SiO}_2$ scaling. High-$k$ dielectrics such as $\\mathrm{HfO}_2$ ($k \\approx 22\\text{–}25$, roughly $6\\times$ larger than $\\mathrm{SiO}_2$'s $3.9$) break this bottleneck: to achieve the same capacitance—expressed as Equivalent Oxide Thickness $\\mathrm{EOT} = t_{\\mathrm{hk}}(k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}})$—the physical layer can be made several times thicker, deepening the WKB exponent $-2\\kappa t$ and cutting leakage by $10^3\\text{–}10^5\\times$.",
+     "In the interactive animation, first keep $\\mathrm{SiO}_2$ ($k=3.9$) and slide $t_{\\mathrm{ox}}$ down from $3\\text{ nm}$ to $1\\text{ nm}$: watch the transmitted electron wavefunction grow rapidly and the logarithmic leakage meter soar by orders of magnitude. Then increase the dielectric constant $k$ slider at fixed EOT: even though the barrier height $\\Phi_B$ drops slightly for high-$k$ oxides, the much wider physical barrier chokes off the evanescent wave and drops leakage dramatically. In real CMOS, a metal gate (HKMG) must replace polysilicon alongside $\\mathrm{HfO}_2$ to eliminate poly-depletion and interface Fermi-level pinning."
+    ],
+    "equations": [
+     {
+      "name": "WKB Direct-Tunneling Transmission (Low Bias)",
+      "tex": "T \\approx \\exp\\!\\left(-2 \\kappa t_{\\mathrm{phys}}\\right), \\qquad \\kappa = \\frac{\\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}}{\\hbar}",
+      "meaning": "Transmission probability across a rectangular barrier at small oxide bias, showing exponential sensitivity to physical thickness $t_{\\mathrm{phys}}$, barrier height $\\Phi_B$, and tunneling effective mass $m_{\\mathrm{ox}}^*$. Validity: WKB approximation, $q V_{\\mathrm{ox}} \\ll \\Phi_B$ (for trapezoidal barriers, integrate $\\kappa(x)$ across thickness).",
+      "vars": [
+       [
+        "T",
+        "Quantum tunneling transmission probability",
+        "1"
+       ],
+       [
+        "\\kappa",
+        "Wavefunction spatial decay constant in oxide",
+        "\\text{m}^{-1}"
+       ],
+       [
+        "t_{\\mathrm{phys}}",
+        "Physical dielectric thickness",
+        "\\text{m}"
+       ],
+       [
+        "m_{\\mathrm{ox}}^*",
+        "Electron tunneling effective mass in dielectric",
+        "\\text{kg}"
+       ],
+       [
+        "\\Phi_B",
+        "Si-to-dielectric conduction-band barrier height",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Fowler–Nordheim Tunneling Current Density",
+      "tex": "J_{\\mathrm{FN}} = \\frac{q^3 \\mathcal{E}_{\\mathrm{ox}}^2}{16\\pi^2 \\hbar \\Phi_B} \\exp\\!\\left( -\\frac{4 \\sqrt{2 m_{\\mathrm{ox}}^*} \\Phi_B^{3/2}}{3 q \\hbar \\mathcal{E}_{\\mathrm{ox}}} \\right)",
+      "meaning": "Tunneling current density through a triangular barrier at high oxide fields, depending solely on $\\mathcal{E}_{\\mathrm{ox}}$ rather than thickness directly. Validity: $q V_{\\mathrm{ox}} > \\Phi_B$ (e.g., NAND flash program/erase), WKB approximation, neglecting image-force barrier lowering.",
+      "vars": [
+       [
+        "J_{\\mathrm{FN}}",
+        "Fowler–Nordheim tunneling current density",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "\\mathcal{E}_{\\mathrm{ox}}",
+        "Oxide electric field $V_{\\mathrm{ox}}/t_{\\mathrm{ox}}$",
+        "\\text{V/cm}"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant ($1.055\\times 10^{-34}\\text{ J}\\cdot\\text{s}$)",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Equivalent Oxide Thickness (EOT)",
+      "tex": "\\mathrm{EOT} = t_{\\mathrm{IL}} + t_{\\mathrm{hk}} \\frac{k_{\\mathrm{SiO}_2}}{k_{\\mathrm{hk}}}",
+      "meaning": "The $\\mathrm{SiO}_2$ thickness that would deliver the same capacitance $C_{\\mathrm{ox}} = \\varepsilon_0 k_{\\mathrm{SiO}_2}/\\mathrm{EOT}$ as a series stack of interfacial $\\mathrm{SiO}_2$ ($t_{\\mathrm{IL}}$) and high-$k$ dielectric ($t_{\\mathrm{hk}}$). Validity: parallel-plate capacitance model, excluding quantum inversion-layer centroid thickness (included in CET).",
+      "vars": [
+       [
+        "\\mathrm{EOT}",
+        "Equivalent oxide thickness",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\mathrm{IL}}",
+        "Interfacial $\\mathrm{SiO}_2$ layer thickness",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\mathrm{hk}}",
+        "Physical high-$k$ dielectric thickness",
+        "\\text{nm}"
+       ],
+       [
+        "k_{\\mathrm{SiO}_2}",
+        "Relative permittivity of $\\mathrm{SiO}_2$ ($3.9$)",
+        "1"
+       ],
+       [
+        "k_{\\mathrm{hk}}",
+        "Relative permittivity of high-$k$ dielectric ($\\approx 22\\text{–}25$ for $\\mathrm{HfO}_2$)",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Modeling the gate insulator as a 1D potential barrier $U(x)$, the WKB approximation gives tunneling probability $T \\approx \\exp\\left(-2\\int_0^{t_{\\mathrm{phys}}} \\frac{\\sqrt{2 m_{\\mathrm{ox}}^*(U(x)-E)}}{\\hbar}\\,dx\\right)$.",
+     "At small oxide voltage ($q V_{\\mathrm{ox}} \\ll \\Phi_B$), the barrier is nearly rectangular with constant height $U(x)-E \\approx \\Phi_B$, integrating directly to $T \\approx \\exp(-2\\kappa t_{\\mathrm{phys}})$ with $\\kappa = \\sqrt{2 m_{\\mathrm{ox}}^* \\Phi_B}/\\hbar$.",
+     "At high fields ($q V_{\\mathrm{ox}} > \\Phi_B$), electrons tunnel through a triangular barrier of slope $-q\\mathcal{E}_{\\mathrm{ox}}$ up to exit point $x_0 = \\Phi_B/(q\\mathcal{E}_{\\mathrm{ox}})$; evaluating $\\int_0^{x_0} \\sqrt{\\Phi_B - q\\mathcal{E}_{\\mathrm{ox}}x}\\,dx = \\frac{2\\Phi_B^{3/2}}{3 q\\mathcal{E}_{\\mathrm{ox}}}$ produces the Fowler–Nordheim exponent $-\\frac{4\\sqrt{2 m_{\\mathrm{ox}}^*}\\Phi_B^{3/2}}{3 q\\hbar\\mathcal{E}_{\\mathrm{ox}}}$.",
+     "To keep $C_{\\mathrm{ox}} = \\frac{\\varepsilon_0 k_{\\mathrm{SiO}_2}}{\\mathrm{EOT}}$ constant with a high-$k$ stack, series capacitance $\\frac{1}{C_{\\mathrm{ox}}} = \\frac{t_{\\mathrm{IL}}}{\\varepsilon_0 k_{\\mathrm{SiO}_2}} + \\frac{t_{\\mathrm{hk}}}{\\varepsilon_0 k_{\\mathrm{hk}}}$ dictates $t_{\\mathrm{hk}} = (\\mathrm{EOT} - t_{\\mathrm{IL}})\\frac{k_{\\mathrm{hk}}}{k_{\\mathrm{SiO}_2}}$.",
+     "The combined WKB exponent becomes $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{IL}} + 2\\kappa_{\\mathrm{hk}} t_{\\mathrm{hk}}$; whenever a candidate dielectric satisfies $k_{\\mathrm{hk}}\\sqrt{m_{\\mathrm{hk}}^* \\Phi_{B,\\mathrm{hk}}} > k_{\\mathrm{SiO}_2}\\sqrt{m_{\\mathrm{SiO}_2}^* \\Phi_{B,\\mathrm{SiO}_2}}$, the stack suppresses leakage exponentially at identical EOT."
+    ],
+    "example": "Compare low-bias rectangular-barrier WKB transmission at a target $\\mathrm{EOT} = 1.0\\text{ nm}$ ($C_{\\mathrm{ox}} = 3.45\\,\\mu\\mathrm{F/cm}^2$). Case A (pure $\\mathrm{SiO}_2$, $t_{\\mathrm{ox}} = 1.0\\text{ nm}$): with $\\Phi_B = 3.1\\text{ eV}$ and $m_{\\mathrm{ox}}^* = 0.50 m_0$, $\\kappa_{\\mathrm{SiO}_2} = \\frac{\\sqrt{2(0.50\\times 9.109\\times 10^{-31})(3.1\\times 1.602\\times 10^{-19})}}{1.055\\times 10^{-34}} = 6.38\\text{ nm}^{-1}$, giving exponent $2\\kappa_{\\mathrm{SiO}_2} t_{\\mathrm{ox}} = 12.76$. Case B (realistic high-$k$ stack: $t_{\\mathrm{IL}} = 0.5\\text{ nm}$ interfacial $\\mathrm{SiO}_2$ plus $\\mathrm{HfO}_2$ with $k_{\\mathrm{hk}} = 22$, $\\Phi_{B,\\mathrm{hk}} = 1.5\\text{ eV}$, $m_{\\mathrm{hk}}^* = 0.20 m_0$): matching $\\mathrm{EOT} = 1.0\\text{ nm}$ requires $t_{\\mathrm{hk}} = (1.0 - 0.5)\\times\\frac{22}{3.9} = 2.82\\text{ nm}$ (total physical thickness $3.32\\text{ nm}$). Here $\\kappa_{\\mathrm{hk}} = 6.38\\sqrt{\\frac{0.20\\times 1.5}{0.50\\times 3.1}} = 2.81\\text{ nm}^{-1}$, yielding a total exponent $12.76(0.5) + 5.61(2.82) = 6.38 + 15.82 = 22.20$. The transmission ratio is $T_{\\mathrm{B}}/T_{\\mathrm{A}} = \\exp(12.76 - 22.20) = e^{-9.44} \\approx 8.0\\times 10^{-5}$—over $1.2\\times 10^4\\times$ lower leakage at the exact same gate capacitance!",
+    "numbers": "In $\\mathrm{SiO}_2$ ($k=3.9,\\, \\Phi_B \\approx 3.1\\text{ eV}$), thinning by $0.2\\text{ nm}$ increases direct tunneling by $\\sim 10\\times$, reaching $J_G \\sim 10\\text{–}100\\text{ A/cm}^2$ at $1.2\\text{ nm}$. $\\mathrm{HfO}_2$ ($k \\approx 22\\text{–}25,\\, E_g \\approx 5.7\\text{ eV},\\, \\Phi_B \\approx 1.5\\text{ eV}$) cuts leakage by $10^3\\text{–}10^5\\times$ at equal EOT.",
+    "history": "As $\\mathrm{SiO}_2$ neared the $2\\text{ nm}$ direct-tunneling wall in the mid-1990s (Lo et al. 1997; Wilk, Wallace & Anthony 2001), the industry spent a decade screening alternative oxides. In 2007, Intel introduced hafnium-based High-$k$/Metal Gate (HKMG) stacks in 45 nm volume production, marking the biggest materials shift in CMOS since the 1960s.",
+    "applications": "HKMG stacks are universal in 45 nm and smaller logic CMOS to keep standby gate power in check, while NAND flash memory intentionally harnesses Fowler–Nordheim tunneling through thicker oxides to program and erase stored charge.",
+    "misconceptions": [
+     "Misconception: \"Ultrathin $\\mathrm{SiO}_2$ leaks because of pinholes or manufacturing defects.\" Correction: Even an atomically flawless $\\mathrm{SiO}_2$ layer below $2\\text{–}3\\text{ nm}$ leaks heavily via intrinsic quantum-mechanical direct tunneling, a fundamental consequence of wave–particle duality.",
+     "Misconception: \"Higher $k$ is always better—for example, $\\mathrm{TiO}_2$ ($k \\approx 80$) must outperform $\\mathrm{HfO}_2$.\" Correction: Very high-$k$ oxides generally have narrow bandgaps and tiny conduction-band offsets ($\\Phi_B \\approx 0$ for $\\mathrm{TiO}_2$ on Si), inviting massive leakage, and can react with Si; $\\mathrm{HfO}_2$ hits the optimal balance of high $k$, adequate $\\Phi_B$, and thermal stability.",
+     "Misconception: \"You can simply drop $\\mathrm{HfO}_2$ beneath a conventional polysilicon gate.\" Correction: Polysilicon on $\\mathrm{HfO}_2$ suffers from severe Fermi-level pinning (shifting $V_T$), remote phonon scattering, and poly-depletion that wastes $0.3\\text{–}0.4\\text{ nm}$ of EOT—making metal gates an essential partner (HKMG)."
+    ],
+    "quiz": [
+     {
+      "q": "If an ultrathin $\\mathrm{SiO}_2$ gate oxide in the $1.2\\text{–}2.0\\text{ nm}$ range is thinned by an additional $0.4\\text{ nm}$, roughly how much does low-bias direct tunneling leakage increase?",
+      "options": [
+       "About $2\\times$",
+       "About $4\\times$",
+       "About $100\\times$",
+       "Virtually unchanged"
+      ],
+      "answer": 2,
+      "explain": "Direct tunneling in $\\mathrm{SiO}_2$ increases by roughly one order of magnitude ($10\\times$) per $0.2\\text{ nm}$ of thinning, so $0.4\\text{ nm}$ produces about $10^2 = 100\\times$ higher leakage."
+     },
+     {
+      "q": "How does Fowler–Nordheim (FN) tunneling differ from direct tunneling?",
+      "options": [
+       "FN tunneling occurs at low bias ($q V_{\\mathrm{ox}} < \\Phi_B$) across a trapezoidal barrier",
+       "FN tunneling occurs at high bias ($q V_{\\mathrm{ox}} > \\Phi_B$) through a triangular barrier, depending primarily on the oxide electric field $\\mathcal{E}_{\\mathrm{ox}}$",
+       "FN tunneling is purely classical thermionic emission over the barrier",
+       "FN tunneling only occurs in high-$k$ dielectrics and not in $\\mathrm{SiO}_2$"
+      ],
+      "answer": 1,
+      "explain": "When $q V_{\\mathrm{ox}} > \\Phi_B$, electrons tunnel through a triangular portion of the oxide barrier into the oxide conduction band, so the WKB probability is governed directly by $\\mathcal{E}_{\\mathrm{ox}}$."
+     },
+     {
+      "q": "What is the Equivalent Oxide Thickness (EOT) of a gate stack consisting of $0.5\\text{ nm}$ interfacial $\\mathrm{SiO}_2$ ($k=3.9$) in series with $3.9\\text{ nm}$ $\\mathrm{HfO}_2$ ($k=23.4$)?",
+      "options": [
+       "$4.40\\text{ nm}$",
+       "$1.15\\text{ nm}$",
+       "$0.65\\text{ nm}$",
+       "$2.20\\text{ nm}$"
+      ],
+      "answer": 1,
+      "explain": "$\\mathrm{EOT} = t_{\\mathrm{IL}} + t_{\\mathrm{hk}}(k_{\\mathrm{SiO}_2}/k_{\\mathrm{hk}}) = 0.5 + 3.9\\times(3.9/23.4) = 0.5 + 0.65 = 1.15\\text{ nm}$."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "scaling": {
+   "zh": "当 MOSFET 沿着摩尔定律从微米尺度微缩至纳米尺度，经典一维长沟道近似全面失效：高横向电场引发速度饱和，二维源漏耦合带来阈值电压滚降、DIBL 与源漏穿通，原子级栅氧则撞上量子隧穿漏电墙。本专题系统剖析这些核心短沟道非理想效应的物理机制，并揭示它们如何一步步驱动高 $k$/金属栅（HKMG）、FinFET 与环栅（GAA）纳米片等先进晶体管架构的诞生。",
+   "en": "As MOSFETs scaled along Moore's Law from micrometers down to nanometers, classical 1D long-channel approximations broke down: intense lateral fields trigger velocity saturation, 2D source–drain electrostatics cause threshold roll-off, DIBL, and punch-through, and atomic-scale oxides hit the quantum tunneling wall. This section unpacks the physics behind these non-ideal short-channel effects and shows how overcoming them drove modern innovations from High-$k$/Metal Gate (HKMG) stacks to FinFET and Gate-All-Around (GAA) nanosheet transistors."
+  }
+ }
+}

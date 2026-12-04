@@ -1,0 +1,476 @@
+{
+ "topic": {
+  "fet_2d": {
+   "zh": {
+    "summary": "二维材料晶体管以单层或少层范德华半导体（如厚度仅约 $0.65\\text{ nm}$ 的单层 $\\mathrm{MoS}_2$）作为沟道，利用原子级超薄且无悬挂键的晶格突破硅在亚 $3\\text{ nm}$ 厚度下的迁移率崩溃，从而将栅控微缩延伸至亚 $5\\text{ nm}$ 栅长，目前正处于接触电阻、栅介质集成与晶圆级工艺攻关的研究阶段。",
+    "analogy": "把栅极关断沟道想象成用手捏扁一根水管来止水：传统体硅或较厚的硅鳍就像管壁厚而硬的橡胶管，只用一根手指（超短栅长）根本捏不严，水流仍会从管心漏过去；而单层 $\\mathrm{MoS}_2$ 就像一条纸一样薄、表面绝对光滑的微米丝带，哪怕只捏住极窄的一段也能把水流彻底截断。不过这个类比有两处失效：第一，电子是量子波，栅长短到几纳米时即使“捏平”了也可能直接量子隧穿过去，因此仍需要足够宽的禁带和有效质量来挡住隧穿；第二，现实中无法像接水管那样对单原子层做常规离子注入重掺杂，把三维金属电极接到二维薄片上会产生肖特基势垒与费米能级钉扎，好比在极其顺滑的细管两端装上了生锈的窄阀门。",
+    "principle": [
+     "在 FinFET 之后，要继续缩短栅长 $L_g$ 并抑制漏致势垒降低（DIBL）与阈值电压滚降等短沟道效应，核心在于缩小决定漏端电场横向穿透深度的特征微缩长度 $\\lambda$，经验上通常需要满足 $L_g \\ge 5\\lambda$。减小 $\\lambda$ 最直接的途径就是减薄沟道厚度 $t_{\\mathrm{ch}}$。然而，硅（Si，室温 $300\\text{ K}$ 下 $E_g = 1.12\\text{ eV}$、$n_i \\approx 1\\times 10^{10}\\text{ cm}^{-3}$、现代修正值 $9.65\\times 10^{9}\\text{ cm}^{-3}$、$\\varepsilon_r = 11.7$）是三维共价键晶体：一旦将硅沟道减薄到 $3\\text{–}5\\text{ nm}$ 以下，界面处哪怕仅一个原子层的厚度起伏 $\\Delta t_{\\mathrm{ch}}$ 也会引起量子限域子带能量 $E_1 \\propto t_{\\mathrm{ch}}^{-2}$ 的剧烈波动，导致表面粗糙度散射迁移率按 $\\mu_{\\mathrm{sr}} \\propto t_{\\mathrm{ch}}^6$ 断崖式下跌，同时表面大量悬挂键会引入高密度界面态。",
+     "以过渡金属硫族化合物（TMD，如 $\\mathrm{MoS}_2$、$\\mathrm{WS}_2$、$\\mathrm{WSe}_2$）为代表的二维层状半导体打破了这一困境：层内以强共价键结合，层间则由弱范德华力（vdW）堆叠，剥离或生长出的单层薄膜天然具有原子级平整且自钝化、无悬挂键的上下表面。以研究最成熟的单层 $\\mathrm{MoS}_2$ 为例，其厚度仅 $t_{\\mathrm{ch}} \\approx 0.65\\text{ nm}$、面外相对介电常数约 $4\\text{–}6.4$（显著低于硅的 $11.7$），在相同等效氧化层厚度（EOT）下可将双栅 $\\lambda_{\\mathrm{DG}}$ 压到 $1\\text{ nm}$ 以下；同时单层 $\\mathrm{MoS}_2$ 具有约 $1.8\\text{–}1.9\\text{ eV}$ 的直接禁带（体相为约 $1.2\\text{ eV}$ 间接禁带）与较大的电子有效质量（$m^* \\approx 0.45\\text{–}0.55\\,m_0$），能强力抑制短沟道源漏直接隧穿，使器件在 $L_g < 10\\text{ nm}$ 下仍保持接近 $60\\text{ mV/dec}$ 的陡峭亚阈值摆幅（SS）与高达 $10^8$ 以上的开关比。",
+     "在交互动画中调节各项参数时，可以直观看到二维沟道的优势与瓶颈：将沟道从 $5\\text{ nm}$ 硅切换为 $0.65\\text{ nm}$ 单层 $\\mathrm{MoS}_2$（或减小层数与 $t_{\\mathrm{ch}}$），沟道电势对栅压 $V_{GS}$ 的响应明显收紧，增大漏压 $V_{DS}$ 时的势垒下拉（DIBL）和关态漏电流大幅减小；缩短栅长 $L_g$ 时，若 $L_g$ 逼近 $5\\lambda_{\\mathrm{DG}}$，短沟道漏电开始抬头，而在线性区驱动电流的增幅却远不及 $1/L_g$，因为接触电阻占比越来越大；提高 $V_{GS}$ 不仅压低沟道势垒以感应二维电子气，还会使源端肖特基势垒变薄、促进热辅助隧穿注入；而降低肖特基势垒高度 $\\Phi_B$（对应采用半金属接触等工艺）会立刻抬升线性区 $I_D\\text{–}V_{DS}$ 斜率与开态电流 $I_{\\mathrm{on}}$；升高温度 $T$ 则既会按 $SS \\propto T$ 展宽亚阈值摆幅，也会增强载流子越过肖特基势垒的热发射；增大栅介质介电常数 $\\varepsilon_{\\mathrm{ox}}$ 或减薄 $t_{\\mathrm{ox}}$ 会同时缩小 $\\lambda_{\\mathrm{DG}}$ 并提升栅控电容，但界面陷阱密度 $D_{\\mathrm{it}}$ 增大会直接劣化 $SS$。",
+     "制约二维晶体管走向大规模集成的三大核心物理与工艺难题，恰恰与其二维本性密切相关。第一是接触电阻 $R_c$：传统离子注入会击穿单原子层晶格，器件大多采用金属直接接触形成肖特基结，金属诱导能隙态（MIGS）和硫空位等缺陷造成强烈的费米能级钉扎，使常规金属接触的 $R_c$ 高达 $500\\text{–}2000\\ \\Omega\\cdot\\mu\\text{m}$，在短沟道下吞噬绝大部分压降；近年采用铋（Bi）、锑（Sb）等在费米面附近态密度极低的半金属电极，成功抑制 MIGS 并将 $R_c$ 压至 $40\\text{–}120\\ \\Omega\\cdot\\mu\\text{m}$ 量级。第二是高 $\\kappa$ 栅介质集成：无悬挂键表面虽然保护了载流子输运，却使常规原子层沉积（ALD）缺乏成核位点，难以直接长出无针孔的超薄 $\\mathrm{HfO}_2$，往往需要分子晶种层或范德华绝缘体（如 h-BN、$\\mathrm{CaF}_2$）。第三是 p 型与 n 型互补（CMOS）匹配及大面积单晶外延一致性，例如 $\\mathrm{MoS}_2$ 偏 n 型而 $\\mathrm{WSe}_2$ 偏 p 型或双极性，实现对称低阻的 p 型接触至今仍比 n 型更具挑战。"
+    ],
+    "equations": [
+     {
+      "name": "双栅自然微缩长度",
+      "tex": "\\lambda_{\\mathrm{DG}} = \\sqrt{\\frac{\\varepsilon_{\\mathrm{ch}}}{2\\,\\varepsilon_{\\mathrm{ox}}}\\,t_{\\mathrm{ch}}\\,t_{\\mathrm{ox}}}",
+      "meaning": "衡量漏端电场向沟道横向穿透的特征衰减长度，抑制短沟道效应一般要求 $L_g \\ge 5\\lambda_{\\mathrm{DG}}$。成立条件：亚阈值全耗尽沟道、沿沟道厚度方向的抛物线电势近似，以及超薄体极限（$\\varepsilon_{\\mathrm{ox}} t_{\\mathrm{ch}} \\ll 4\\,\\varepsilon_{\\mathrm{ch}} t_{\\mathrm{ox}}$）。",
+      "vars": [
+       [
+        "\\lambda_{\\mathrm{DG}}",
+        "双栅自然微缩长度",
+        "\\mathrm{nm}"
+       ],
+       [
+        "\\varepsilon_{\\mathrm{ch}}",
+        "沟道材料面外介电常数",
+        "\\mathrm{F/m}"
+       ],
+       [
+        "\\varepsilon_{\\mathrm{ox}}",
+        "栅介质介电常数",
+        "\\mathrm{F/m}"
+       ],
+       [
+        "t_{\\mathrm{ch}}",
+        "沟道厚度",
+        "\\mathrm{nm}"
+       ],
+       [
+        "t_{\\mathrm{ox}}",
+        "单侧栅介质物理厚度",
+        "\\mathrm{nm}"
+       ]
+      ]
+     },
+     {
+      "name": "量子限域与表面粗糙度散射标度律",
+      "tex": "E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* t_{\\mathrm{ch}}^2}, \\qquad \\mu_{\\mathrm{sr}} \\propto \\left|\\frac{\\mathrm{d}E_1}{\\mathrm{d}t_{\\mathrm{ch}}}\\right|^{-2} \\propto t_{\\mathrm{ch}}^6",
+      "meaning": "在无限深势阱近似下，三维超薄体（如超薄硅）的基态子带能 $E_1$ 随厚度平方反比急剧升高，原子台阶起伏 $\\Delta t_{\\mathrm{ch}}$ 引起的散射势正比于 $|\\mathrm{d}E_1/\\mathrm{d}t_{\\mathrm{ch}}| \\propto t_{\\mathrm{ch}}^{-3}$，从而导致粗糙度散射限制迁移率按 $t_{\\mathrm{ch}}^6$ 崩溃；单层二维材料厚度严格均一，因而避开了这一机制。成立条件：无限深一维势阱与抛物线能带近似、弹性表面粗糙度散射主导。",
+      "vars": [
+       [
+        "E_1",
+        "第一量子限域子带底能量",
+        "\\mathrm{J}\\text{ 或 }\\mathrm{eV}"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\mathrm{J\\cdot s}"
+       ],
+       [
+        "m_z^*",
+        "垂直沟道方向有效质量",
+        "\\mathrm{kg}"
+       ],
+       [
+        "t_{\\mathrm{ch}}",
+        "沟道物理厚度",
+        "\\mathrm{m}"
+       ],
+       [
+        "\\mu_{\\mathrm{sr}}",
+        "表面粗糙度散射限制迁移率",
+        "\\mathrm{cm^2/(V\\cdot s)}"
+       ]
+      ]
+     },
+     {
+      "name": "二维态密度与量子电容",
+      "tex": "D_{\\mathrm{2D}} = \\frac{g_s g_v m^*}{2\\pi \\hbar^2}, \\qquad C_Q = q^2 D_{\\mathrm{2D}}",
+      "meaning": "二维电子气的态密度在单个抛物线子带内为与能量无关的常数，对应有限量子电容 $C_Q$，与栅氧化层电容串联给出总栅电容 $C_G = (C_{\\mathrm{ox}}^{-1} + C_Q^{-1})^{-1}$。成立条件：强反型简并极限（$E_F - E_1 \\gg k_B T$）且抛物线各向同性能带；对单层 $\\mathrm{MoS}_2$（$g_s g_v = 4$、$m^* \\approx 0.45\\,m_0$），$C_Q \\approx 60\\ \\mu\\mathrm{F/cm^2} \\gg C_{\\mathrm{ox}}$，因此不会像石墨烯或低有效质量 III-V 沟道那样遭遇严重的量子电容瓶颈。",
+      "vars": [
+       [
+        "D_{\\mathrm{2D}}",
+        "二维单位面积态密度",
+        "\\mathrm{J^{-1}\\cdot m^{-2}}"
+       ],
+       [
+        "g_s",
+        "自旋简并度（通常为 $2$）",
+        "1"
+       ],
+       [
+        "g_v",
+        "能谷简并度（单层 $\\mathrm{MoS}_2$ 为 $2$）",
+        "1"
+       ],
+       [
+        "m^*",
+        "面内态密度有效质量",
+        "\\mathrm{kg}"
+       ],
+       [
+        "C_Q",
+        "单位面积量子电容",
+        "\\mathrm{F/m^2}"
+       ],
+       [
+        "q",
+        "元电荷",
+        "\\mathrm{C}"
+       ]
+      ]
+     },
+     {
+      "name": "短沟道总导通电阻分解",
+      "tex": "R_{\\mathrm{tot}} \\cdot W = 2 R_c + \\frac{L_g}{\\mu\\, C_{\\mathrm{ox,eff}}\\, (V_{GS} - V_{th})}",
+      "meaning": "按沟道宽度归一化的总导通电阻等于源漏两端接触电阻 $2R_c$ 与本征沟道电阻之和，揭示了当 $L_g$ 缩至数十纳米以下时 $R_c$ 如何反客为主成为性能主导项。成立条件：线性区（$V_{DS} \\ll V_{GS} - V_{th}$）、缓变沟道近似、恒定迁移率与扩散输运假设（忽略弹道接触电阻极限）。",
+      "vars": [
+       [
+        "R_{\\mathrm{tot}} \\cdot W",
+        "宽度归一化总导通电阻",
+        "\\Omega\\cdot\\mu\\mathrm{m}"
+       ],
+       [
+        "R_c",
+        "单端宽度归一化接触电阻",
+        "\\Omega\\cdot\\mu\\mathrm{m}"
+       ],
+       [
+        "L_g",
+        "栅长",
+        "\\mu\\mathrm{m}"
+       ],
+       [
+        "\\mu",
+        "沟道有效迁移率",
+        "\\mathrm{cm^2/(V\\cdot s)}"
+       ],
+       [
+        "C_{\\mathrm{ox,eff}}",
+        "单位面积有效栅电容",
+        "\\mathrm{F/cm^2}"
+       ],
+       [
+        "V_{GS} - V_{th}",
+        "栅过驱动电压",
+        "\\mathrm{V}"
+       ]
+      ]
+     },
+     {
+      "name": "全耗尽二维沟道亚阈值摆幅",
+      "tex": "SS = \\ln(10)\\,\\frac{k_B T}{q}\\left(1 + \\frac{C_{\\mathrm{it}}}{C_{\\mathrm{ox}}}\\right)",
+      "meaning": "给出漏电流变化一个数量级所需的栅压增量；二维单层无体耗尽层电容（$C_d \\approx 0$），在界面态电容 $C_{\\mathrm{it}} \\to 0$ 时可逼近 $300\\text{ K}$ 下约 $59.6\\text{ mV/dec}$ 的玻尔兹曼热发射极限。成立条件：热发射输运、长沟道或充分栅控（$L_g \\ge 5\\lambda_{\\mathrm{DG}}$）、源漏直接隧穿可忽略。",
+      "vars": [
+       [
+        "SS",
+        "亚阈值摆幅",
+        "\\mathrm{mV/dec}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "\\mathrm{J/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "C_{\\mathrm{it}}",
+        "单位面积界面陷阱电容（$q^2 D_{\\mathrm{it}}$）",
+        "\\mathrm{F/cm^2}"
+       ],
+       [
+        "C_{\\mathrm{ox}}",
+        "单位面积栅介质电容",
+        "\\mathrm{F/cm^2}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从亚阈值全耗尽、近本征超薄双栅沟道的二维拉普拉斯方程出发（忽略少量可动载流子电荷 $\\rho \\approx 0$）：$\\frac{\\partial^2 \\psi(x,y)}{\\partial x^2} + \\frac{\\partial^2 \\psi(x,y)}{\\partial y^2} = 0$，其中 $x \\in [0, L_g]$ 沿沟道方向，$y \\in [-t_{\\mathrm{ch}}/2, +t_{\\mathrm{ch}}/2]$ 垂直于上下对称双栅。",
+     "引入沿厚度方向的抛物线电势近似，利用上下双栅对称性消去奇次项，设 $\\psi(x,y) = \\psi_c(x) + c_2(x)\\,y^2$，其中 $\\psi_c(x) = \\psi(x,0)$ 为沟道中心面电势。",
+     "在上界面 $y = +t_{\\mathrm{ch}}/2$ 处施加电位移矢量连续边界条件（设栅氧化层内垂直电场均匀）：$\\varepsilon_{\\mathrm{ch}}\\left.\\frac{\\partial\\psi}{\\partial y}\\right|_{y=t_{\\mathrm{ch}}/2} = \\varepsilon_{\\mathrm{ox}}\\frac{V_G' - \\psi_s(x)}{t_{\\mathrm{ox}}}$，其中 $V_G' = V_{GS} - \\Phi_{ms}$ 为有效栅势，$\\psi_s(x) = \\psi_c(x) + c_2(x)t_{\\mathrm{ch}}^2/4$ 为表面电势。",
+     "将 $\\left.\\frac{\\partial\\psi}{\\partial y}\\right|_{y=t_{\\mathrm{ch}}/2} = c_2(x)\\,t_{\\mathrm{ch}}$ 与 $\\psi_s(x)$ 代入边界条件并解出 $c_2(x)$，得到 $c_2(x) = \\frac{V_G' - \\psi_c(x)}{(\\varepsilon_{\\mathrm{ch}}/\\varepsilon_{\\mathrm{ox}})\\,t_{\\mathrm{ch}} t_{\\mathrm{ox}}[1 + \\varepsilon_{\\mathrm{ox}} t_{\\mathrm{ch}}/(4\\varepsilon_{\\mathrm{ch}} t_{\\mathrm{ox}})]}$。在超薄体极限 $\\varepsilon_{\\mathrm{ox}} t_{\\mathrm{ch}} \\ll 4\\varepsilon_{\\mathrm{ch}} t_{\\mathrm{ox}}$ 下，中括弧近似为 $1$（即 $\\psi_s \\approx \\psi_c$）。",
+     "将 $\\frac{\\partial^2\\psi}{\\partial y^2} = 2c_2(x)$ 代回 $y=0$ 处的二维拉普拉斯方程，化简为关于中心电势的一维控制方程：$\\frac{\\mathrm{d}^2 \\psi_c}{\\mathrm{d}x^2} - \\frac{\\psi_c(x) - V_G'}{\\lambda_{\\mathrm{DG}}^2} = 0$，由此直接定义出双栅自然微缩长度 $\\lambda_{\\mathrm{DG}} = \\sqrt{\\frac{\\varepsilon_{\\mathrm{ch}}}{2\\varepsilon_{\\mathrm{ox}}}\\,t_{\\mathrm{ch}}\\,t_{\\mathrm{ox}}}$。",
+     "该方程的通解表明，源漏电势扰动沿沟道按 $\\exp(-x/\\lambda_{\\mathrm{DG}})$ 指数衰减；为使沟道中段势垒免受漏压干扰，必须保证 $L_g \\ge 5\\lambda_{\\mathrm{DG}}$。因此将 $t_{\\mathrm{ch}}$ 缩至单层二维材料的 $0.65\\text{ nm}$ 并配合低 $\\varepsilon_{\\mathrm{ch}}$，即可将 $\\lambda_{\\mathrm{DG}}$ 压至亚纳米量级，为亚 $5\\text{ nm}$ 栅长奠定静电学基础。"
+    ],
+    "example": "比较相同双栅 $\\mathrm{HfO}_2$ 介质（单侧 $t_{\\mathrm{ox}} = 4.0\\text{ nm}$、$\\varepsilon_{\\mathrm{ox}} = 16\\,\\varepsilon_0$，对应 $\\mathrm{EOT} \\approx 0.98\\text{ nm}$）下，单层 $\\mathrm{MoS}_2$（$t_{\\mathrm{ch}} = 0.65\\text{ nm}$、$\\varepsilon_{\\mathrm{ch}} = 6.4\\,\\varepsilon_0$）与 $5.0\\text{ nm}$ 超薄硅（$\\varepsilon_{\\mathrm{Si}} = 11.7\\,\\varepsilon_0$）的微缩极限，并计算 $L_g = 20\\text{ nm}$ $\\mathrm{MoS}_2$ 器件的接触电阻占比。第一步，计算自然微缩长度：单层 $\\mathrm{MoS}_2$ 为 $\\lambda_{\\mathrm{DG,MoS_2}} = \\sqrt{\\frac{6.4}{2\\times 16}\\times 0.65\\times 4.0} = \\sqrt{0.52} \\approx 0.72\\text{ nm}$（验证超薄体修正项 $\\frac{16\\times 0.65}{4\\times 6.4\\times 4.0} \\approx 0.10 \\ll 1$），对应最小栅长 $L_{g,\\min} \\approx 5\\lambda_{\\mathrm{DG}} \\approx 3.6\\text{ nm}$；而 $5.0\\text{ nm}$ 硅沟道为 $\\lambda_{\\mathrm{DG,Si}} = \\sqrt{\\frac{11.7}{2\\times 16}\\times 5.0\\times 4.0} = \\sqrt{7.31} \\approx 2.70\\text{ nm}$，对应 $L_{g,\\min} \\approx 13.5\\text{ nm}$。第二步，在缓变沟道与恒定迁移率线性区近似下（设 $\\mu = 50\\text{ cm^2/(V\\cdot s)}$、$V_{GS}-V_{th} = 0.60\\text{ V}$，忽略量子电容约 $10\\%$ 的小修正），双栅总氧化层电容 $C_{\\mathrm{ox,DG}} = 2\\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}} = 2\\times 16\\times 8.854\\times 10^{-12}/(4.0\\times 10^{-9}) = 7.08\\times 10^{-2}\\text{ F/m}^2 = 7.08\\ \\mu\\mathrm{F/cm}^2$，沟道方块电导 $\\sigma_{\\mathrm{sh}} = \\mu C_{\\mathrm{ox,DG}}(V_{GS}-V_{th}) = 50\\times 7.08\\times 10^{-6}\\times 0.60 = 2.12\\times 10^{-4}\\text{ S}$，即方块电阻 $R_{\\mathrm{sh}} \\approx 4710\\ \\Omega/\\text{sq}$。对 $L_g = 20\\text{ nm} = 0.020\\ \\mu\\mathrm{m}$，本征沟道电阻 $R_{\\mathrm{ch}}\\cdot W = 4710\\times 0.020 \\approx 94\\ \\Omega\\cdot\\mu\\mathrm{m}$。第三步，计入接触电阻：若用常规金属接触（$R_c = 1000\\ \\Omega\\cdot\\mu\\mathrm{m}$），总电阻 $R_{\\mathrm{tot}}\\cdot W = 2\\times 1000 + 94 = 2094\\ \\Omega\\cdot\\mu\\mathrm{m}$，接触损耗高达 $95.5\\%$；若换用半金属接触（$R_c = 100\\ \\Omega\\cdot\\mu\\mathrm{m}$），总电阻骤降至 $294\\ \\Omega\\cdot\\mu\\mathrm{m}$，线性区驱动电流提升约 $7.1$ 倍，但接触电阻仍占总电阻的 $68\\%$。",
+    "numbers": "单层 $\\mathrm{MoS}_2$ 厚度 $t_{\\mathrm{ch}} \\approx 0.65\\text{ nm}$，直接禁带 $E_g \\approx 1.8\\text{–}1.9\\text{ eV}$（体相间接禁带 $\\approx 1.2\\text{ eV}$），$m^* \\approx 0.45\\text{–}0.55\\,m_0$，室温声子限制本征迁移率 $\\sim 100\\text{–}400\\text{ cm^2/(V\\cdot s)}$（常规 CVD 器件实测约 $10\\text{–}80\\text{ cm^2/(V\\cdot s)}$）；开关比 $I_{\\mathrm{on}}/I_{\\mathrm{off}} > 10^8$，实验室 $SS$ 可低至 $60\\text{–}70\\text{ mV/dec}$，半金属接触电阻 $R_c$ 已推进至 $40\\text{–}123\\ \\Omega\\cdot\\mu\\mathrm{m}$（IRDS 先进逻辑目标 $< 100\\ \\Omega\\cdot\\mu\\mathrm{m}$）。",
+    "history": "2004 年 Geim 与 Novoselov 剥离出石墨烯掀起了二维材料热潮，但石墨烯为零禁带半金属，无法在数字逻辑中有效关断。2011 年瑞士洛桑联邦理工学院（EPFL）Andras Kis 团队（Radisavljevic 等人在《Nature Nanotechnology》发表）首次制备出带 $\\mathrm{HfO}_2$ 顶栅的单层 $\\mathrm{MoS}_2$ MOSFET，实现 $10^8$ 开关比与可媲美超薄硅的迁移率，正式开启二维半导体晶体管时代。此后 2016 年 $1\\text{ nm}$ 碳纳米管栅极 $\\mathrm{MoS}_2$ 晶体管以及 2021–2023 年铋/锑半金属超低阻接触等突破，推动台积电、英特尔与 imec 将二维沟道纳入后 GAA 世代的研发路线图。",
+    "applications": "目前处于前沿研究与晶圆厂先期技术探索（IRDS 路线图）阶段，主要瞄准硅纳米片物理微缩极限之后的亚 $1\\text{ nm}$ 节点全环绕栅极（GAA）堆叠沟道逻辑晶体管。此外，由于范德华薄膜支持低温转移与异质集成，二维晶体管也被重点用于单片三维（M3D）集成电路的后道工艺（BEOL）存算层、超低功耗柔性电子以及原子级光电与化学传感。",
+    "misconceptions": [
+     "误区：石墨烯迁移率极高，因此是最适合做数字逻辑晶体管的二维材料。纠正：单层石墨烯没有禁带（$E_g = 0$），栅压无法彻底关断沟道，开关比通常不足 $10$，远低于数字 CMOS 所需的 $10^6$ 以上；数字逻辑必须选用 $\\mathrm{MoS}_2$、$\\mathrm{WS}_2$、$\\mathrm{WSe}_2$ 等带禁带的二维半导体。",
+     "误区：二维晶体管能直接突破室温 $60\\text{ mV/dec}$ 的亚阈值摆幅极限。纠正：常规二维 MOSFET 仍依赖载流子热发射越过沟道势垒，室温 $300\\text{ K}$ 下依然受制于玻尔兹曼极限 $\\ln(10)k_B T/q \\approx 60\\text{ mV/dec}$；它的优势是在亚 $10\\text{ nm}$ 极短栅长下仍能把 $SS$ 稳住在 $60\\text{ mV/dec}$ 附近，而非突破热力学下限。",
+     "误区：单层 $\\mathrm{MoS}_2$ 的载流子迁移率比硅更高。纠正：室温下体硅电子迁移率约 $1400\\text{ cm^2/(V\\cdot s)}$，远高于单层 $\\mathrm{MoS}_2$（理论声子极限仅数百，实用器件多为 $10\\text{–}80\\text{ cm^2/(V\\cdot s)}$）；$\\mathrm{MoS}_2$ 的胜出仅发生在 $t_{\\mathrm{ch}} < 2\\text{–}3\\text{ nm}$ 的超薄极限区，此时硅迁移率因 $t_{\\mathrm{ch}}^6$ 粗糙度散射雪崩，而二维单层保持稳定。",
+     "误区：二维表面没有悬挂键，所以沉积高 $\\kappa$ 栅介质比硅更容易。纠正：恰好相反，常规原子层沉积（ALD）需要表面悬挂键或羟基作为化学吸附成核位点；在化学惰性的范德华表面上直接 ALD 往往形成岛状堆积和针孔，必须借助分子晶种层、缓冲层或二维绝缘体才能获得均匀超薄高 $\\kappa$ 介质。"
+    ],
+    "quiz": [
+     {
+      "q": "当沟道厚度缩减至 $1\\text{ nm}$ 以下时，单层 $\\mathrm{MoS}_2$ 相比超薄体硅在静电微缩和载流子迁移率上的核心优势来自哪里？",
+      "options": [
+       "单层 $\\mathrm{MoS}_2$ 禁带宽度为零，因此导电能力远超硅",
+       "单层 $\\mathrm{MoS}_2$ 具有原子级均一厚度且无表面悬挂键，同时面外介电常数更低，既缩小了 $\\lambda_{\\mathrm{DG}}$ 又避免了硅的 $t_{\\mathrm{ch}}^6$ 表面粗糙度散射崩溃",
+       "单层 $\\mathrm{MoS}_2$ 可以直接用高能离子注入形成超低阻欧姆接触",
+       "单层 $\\mathrm{MoS}_2$ 在室温下不存在声子散射，本征迁移率高于体硅"
+      ],
+      "answer": 1,
+      "explain": "三维硅减薄到 $3\\text{–}5\\text{ nm}$ 以下时，单原子层厚度起伏导致量子限域能剧烈波动，粗糙度散射迁移率按 $t_{\\mathrm{ch}}^6$ 急剧恶化；而单层 $\\mathrm{MoS}_2$ 厚度严格均一（$\\approx 0.65\\text{ nm}$）、无悬挂键且面外 $\\varepsilon_{\\mathrm{ch}}$ 更低，既压缩了 $\\lambda_{\\mathrm{DG}}$ 又保留了可用的迁移率。"
+     },
+     {
+      "q": "在采用常规金属电极的 $\\mathrm{MoS}_2$ 晶体管中，将栅长 $L_g$ 从 $1\\ \\mu\\mathrm{m}$ 缩短到 $20\\text{ nm}$ 时，线性区开态电流往往远不能按 $1/L_g$ 成比例提升，最主要的原因是什么？",
+      "options": [
+       "短沟道下单层 $\\mathrm{MoS}_2$ 的禁带突然消失",
+       "源漏接触处的肖特基势垒和费米能级钉扎带来较大的接触电阻 $2R_c$，它不随 $L_g$ 缩小并在短沟道下主导总电阻 $R_{\\mathrm{tot}} = 2R_c + R_{\\mathrm{ch}}$",
+       "栅氧化层电容随 $L_g$ 缩短而指数衰减",
+       "沟道电子有效质量随 $L_g$ 缩短增大了 $50$ 倍"
+      ],
+      "answer": 1,
+      "explain": "沟道电阻 $R_{\\mathrm{ch}} \\propto L_g$ 随微缩减小，但由肖特基势垒与 MIGS 费米能级钉扎引起的接触电阻 $2R_c$ 不随 $L_g$ 减小；当 $L_g$ 缩至数十纳米时 $2R_c \\gg R_{\\mathrm{ch}}$，大部分漏压降落在接触端，限制了电流提升。"
+     },
+     {
+      "q": "对于一个工作在 $300\\text{ K}$、界面态密度 $D_{\\mathrm{it}} = 0$ 且满足长沟道/良好栅控条件（$L_g \\gg \\lambda_{\\mathrm{DG}}$）的理想单层 $\\mathrm{MoS}_2$ MOSFET，其可达到的最小亚阈值摆幅 $SS$ 约为多少？",
+      "options": [
+       "$0\\text{ mV/dec}$，因为单层无耗尽层电容",
+       "$15\\text{ mV/dec}$，因为量子限域改变了玻尔兹曼分布",
+       "约 $60\\text{ mV/dec}$，因为热发射输运仍受限于室温玻尔兹曼极限 $\\ln(10)k_B T/q$",
+       "约 $120\\text{ mV/dec}$，因为单层 $\\mathrm{MoS}_2$ 的有效质量较大"
+      ],
+      "answer": 2,
+      "explain": "即便二维单层实现了 $C_d \\approx 0$ 且 $C_{\\mathrm{it}} = 0$，常规 MOSFET 仍靠热发射越过沟道势垒导通，因此 $SS = \\ln(10)k_B T/q \\approx 59.6\\text{ mV/dec}$（$300\\text{ K}$）是不可逾越的热力学下限。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "2D-material transistors use monolayer or few-layer van der Waals semiconductors—most notably $\\approx 0.65\\text{ nm}$-thick monolayer $\\mathrm{MoS}_2$—to bypass silicon's sub-$3\\text{ nm}$ mobility collapse and push electrostatic gate-length scaling below $5\\text{ nm}$, while remaining in active research to solve contact resistance, gate-dielectric integration, and wafer-scale manufacturing.",
+    "analogy": "Pinching off a transistor channel with a gate is like squeezing a garden hose shut with your hand to stop water flowing from source to drain. A thick, stiff rubber hose (a bulk or thick-body silicon channel) refuses to flatten under a narrow grip, so water leaks through the middle unless you pinch a long section (long $L_g$); a monolayer of $\\mathrm{MoS}_2$ acts like a paper-thin, atomically smooth ribbon hose that even a fingertip-wide gate can clamp completely shut. The analogy breaks down in two crucial ways: first, electrons behave as quantum waves that can tunnel straight through an ultra-short barrier even when electrostatically pinched off, so a wide band gap and adequate effective mass remain essential; second, you cannot simply weld doped silicon pipes onto a one-atom-thick sheet—attaching 3D metal wires introduces Schottky barriers and Fermi-level pinning, like coupling a slick micro-hose to rusty, constricted valves.",
+    "principle": [
+     "Beyond FinFETs, continuing to shrink gate length $L_g$ without severe short-channel effects—drain-induced barrier lowering (DIBL) and threshold-voltage roll-off—requires shrinking the natural electrostatic scaling length $\\lambda$, with $L_g \\ge 5\\lambda$ as a standard design guideline. The most direct lever on $\\lambda$ is thinning the channel thickness $t_{\\mathrm{ch}}$. However, silicon ($E_g = 1.12\\text{ eV}$, textbook $n_i \\approx 1\\times 10^{10}\\text{ cm}^{-3}$ or modern $9.65\\times 10^{9}\\text{ cm}^{-3}$, and $\\varepsilon_r = 11.7$ at $300\\text{ K}$) is a 3D covalently bonded crystal: once thinned below $3\\text{–}5\\text{ nm}$, even single-atomic-step thickness variations $\\Delta t_{\\mathrm{ch}}$ strongly perturb the quantum-confinement subband energy $E_1 \\propto t_{\\mathrm{ch}}^{-2}$, driving surface-roughness-limited mobility down steeply as $\\mu_{\\mathrm{sr}} \\propto t_{\\mathrm{ch}}^6$ while exposed dangling bonds introduce high interface trap densities.",
+     "Layered 2D semiconductors such as transition metal dichalcogenides (TMDs: $\\mathrm{MoS}_2$, $\\mathrm{WS}_2$, $\\mathrm{WSe}_2$) sidestep this physical wall. Their atoms are strongly covalently bonded in-plane but stacked out-of-plane by weak van der Waals (vdW) forces, yielding atomically uniform, self-passivated surfaces free of dangling bonds. Monolayer $\\mathrm{MoS}_2$, the workhorse research channel, has a body thickness of only $t_{\\mathrm{ch}} \\approx 0.65\\text{ nm}$ and a low out-of-plane relative permittivity ($\\varepsilon_{\\mathrm{ch}}/\\varepsilon_0 \\approx 4\\text{–}6.4$ vs. $11.7$ for Si), pushing the double-gate $\\lambda_{\\mathrm{DG}}$ below $1\\text{ nm}$ at sub-$1\\text{ nm}$ EOT. Equally important, its wider direct band gap ($E_g \\approx 1.8\\text{–}1.9\\text{ eV}$ for 1L vs. $\\approx 1.2\\text{ eV}$ indirect for bulk) and heavier electron effective mass ($m^* \\approx 0.45\\text{–}0.55\\,m_0$) strongly suppress direct source-to-drain quantum tunneling, preserving near-ideal subthreshold swing ($SS \\approx 60\\text{ mV/dec}$) and $I_{\\mathrm{on}}/I_{\\mathrm{off}} > 10^8$ even below $L_g = 10\\text{ nm}$.",
+     "Moving the sliders in the interactive animation highlights both the electrostatic triumph and the practical bottlenecks of 2D FETs. Switching the channel from $5\\text{ nm}$ Si to $0.65\\text{ nm}$ monolayer $\\mathrm{MoS}_2$ (or reducing layer count and $t_{\\mathrm{ch}}$) visibly tightens gate control over the channel potential, suppressing DIBL and off-state leakage when drain bias $V_{DS}$ rises. Shortening $L_g$ toward $5\\lambda_{\\mathrm{DG}}$ causes short-channel leakage to creep up, while linear-regime on-current fails to grow as $1/L_g$ because contact resistance takes over an ever-larger share of the total voltage drop. Raising $V_{GS}$ not only lowers the channel barrier to induce mobile charge, it also narrows the source Schottky barrier to boost thermally assisted tunneling; lowering the Schottky barrier height $\\Phi_B$ (mimicking semimetal contacts) dramatically steepens the linear $I_D\\text{–}V_{DS}$ slope and lifts $I_{\\mathrm{on}}$. Increasing temperature $T$ widens $SS \\propto T$ while assisting thermionic injection over $\\Phi_B$, and increasing $\\varepsilon_{\\mathrm{ox}}$ or thinning $t_{\\mathrm{ox}}$ shrinks $\\lambda_{\\mathrm{DG}}$ and boosts $C_{\\mathrm{ox}}$, whereas raising interface trap density $D_{\\mathrm{it}}$ directly degrades $SS$.",
+     "The three toughest engineering hurdles for 2D FETs stem directly from the same atomic-thinness and vdW chemistry that make them attractive. First is contact resistance $R_c$: conventional ion implantation destroys a single-atom-thick lattice, so devices rely on direct metal-semiconductor Schottky contacts where metal-induced gap states (MIGS) and chalcogen vacancies pin the Fermi level, leaving conventional contacts at $R_c \\sim 500\\text{–}2000\\ \\Omega\\cdot\\mu\\mathrm{m}$; semimetal contacts such as Bi and Sb—which have vanishing density of states at $E_F$—suppress MIGS and have lowered $R_c$ to $40\\text{–}120\\ \\Omega\\cdot\\mu\\mathrm{m}$. Second is gate-dielectric integration: the inert, dangling-bond-free surface resists uniform nucleation during conventional atomic layer deposition (ALD) of high-$\\kappa$ oxides like $\\mathrm{HfO}_2$, requiring seeding layers or crystalline vdW insulators (e.g., h-BN, $\\mathrm{CaF}_2$). Third is complementary CMOS integration and wafer-scale single-crystal uniformity—pairing low-$R_c$ n-type channels ($\\mathrm{MoS}_2$) with equally high-performance p-type channels ($\\mathrm{WSe}_2$) remains an active frontier."
+    ],
+    "equations": [
+     {
+      "name": "Double-Gate Natural Scaling Length",
+      "tex": "\\lambda_{\\mathrm{DG}} = \\sqrt{\\frac{\\varepsilon_{\\mathrm{ch}}}{2\\,\\varepsilon_{\\mathrm{ox}}}\\,t_{\\mathrm{ch}}\\,t_{\\mathrm{ox}}}",
+      "meaning": "Characteristic decay length of lateral drain-field penetration into the channel; keeping short-channel effects under control typically requires $L_g \\ge 5\\lambda_{\\mathrm{DG}}$. Valid for a fully depleted subthreshold channel under the parabolic vertical-potential approximation in the thin-body limit ($\\varepsilon_{\\mathrm{ox}} t_{\\mathrm{ch}} \\ll 4\\,\\varepsilon_{\\mathrm{ch}} t_{\\mathrm{ox}}$).",
+      "vars": [
+       [
+        "\\lambda_{\\mathrm{DG}}",
+        "Double-gate natural scaling length",
+        "\\mathrm{nm}"
+       ],
+       [
+        "\\varepsilon_{\\mathrm{ch}}",
+        "Out-of-plane channel permittivity",
+        "\\mathrm{F/m}"
+       ],
+       [
+        "\\varepsilon_{\\mathrm{ox}}",
+        "Gate dielectric permittivity",
+        "\\mathrm{F/m}"
+       ],
+       [
+        "t_{\\mathrm{ch}}",
+        "Channel physical thickness",
+        "\\mathrm{nm}"
+       ],
+       [
+        "t_{\\mathrm{ox}}",
+        "Single-side gate oxide thickness",
+        "\\mathrm{nm}"
+       ]
+      ]
+     },
+     {
+      "name": "Confinement & Surface-Roughness Mobility Scaling",
+      "tex": "E_1 = \\frac{\\pi^2 \\hbar^2}{2 m_z^* t_{\\mathrm{ch}}^2}, \\qquad \\mu_{\\mathrm{sr}} \\propto \\left|\\frac{\\mathrm{d}E_1}{\\mathrm{d}t_{\\mathrm{ch}}}\\right|^{-2} \\propto t_{\\mathrm{ch}}^6",
+      "meaning": "In an infinite square-well approximation for a 3D ultrathin body (such as Si), atomic thickness fluctuations $\\Delta t_{\\mathrm{ch}}$ shift the ground subband energy $E_1$ by $\\Delta E_1 \\propto t_{\\mathrm{ch}}^{-3}$, causing surface-roughness scattering rates to blow up as $t_{\\mathrm{ch}}^{-6}$ and collapsing mobility below $3\\text{–}5\\text{ nm}$; atomically uniform 2D monolayers avoid this thickness-step scattering. Valid for parabolic bands under elastic roughness scattering.",
+      "vars": [
+       [
+        "E_1",
+        "Ground quantum-confinement subband energy",
+        "\\mathrm{J}\\text{ or }\\mathrm{eV}"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "\\mathrm{J\\cdot s}"
+       ],
+       [
+        "m_z^*",
+        "Out-of-plane effective mass",
+        "\\mathrm{kg}"
+       ],
+       [
+        "t_{\\mathrm{ch}}",
+        "Channel physical thickness",
+        "\\mathrm{m}"
+       ],
+       [
+        "\\mu_{\\mathrm{sr}}",
+        "Surface-roughness-limited mobility",
+        "\\mathrm{cm^2/(V\\cdot s)}"
+       ]
+      ]
+     },
+     {
+      "name": "2D Density of States & Quantum Capacitance",
+      "tex": "D_{\\mathrm{2D}} = \\frac{g_s g_v m^*}{2\\pi \\hbar^2}, \\qquad C_Q = q^2 D_{\\mathrm{2D}}",
+      "meaning": "A parabolic 2D subband has a constant, energy-independent density of states, giving a finite quantum capacitance $C_Q$ in series with the oxide capacitance: $C_G = (C_{\\mathrm{ox}}^{-1} + C_Q^{-1})^{-1}$. Valid in the degenerate strong-inversion regime ($E_F - E_1 \\gg k_B T$) with isotropic parabolic dispersion; for monolayer $\\mathrm{MoS}_2$ ($g_s g_v = 4$, $m^* \\approx 0.45\\,m_0$), $C_Q \\approx 60\\ \\mu\\mathrm{F/cm^2} \\gg C_{\\mathrm{ox}}$, avoiding the quantum-capacitance bottleneck that plagues low-mass graphene or III-V channels.",
+      "vars": [
+       [
+        "D_{\\mathrm{2D}}",
+        "2D density of states per unit area",
+        "\\mathrm{J^{-1}\\cdot m^{-2}}"
+       ],
+       [
+        "g_s",
+        "Spin degeneracy (typically $2$)",
+        "1"
+       ],
+       [
+        "g_v",
+        "Valley degeneracy ($2$ for monolayer $\\mathrm{MoS}_2$)",
+        "1"
+       ],
+       [
+        "m^*",
+        "In-plane density-of-states effective mass",
+        "\\mathrm{kg}"
+       ],
+       [
+        "C_Q",
+        "Quantum capacitance per unit area",
+        "\\mathrm{F/m^2}"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "\\mathrm{C}"
+       ]
+      ]
+     },
+     {
+      "name": "Width-Normalized Total On-Resistance",
+      "tex": "R_{\\mathrm{tot}} \\cdot W = 2 R_c + \\frac{L_g}{\\mu\\, C_{\\mathrm{ox,eff}}\\, (V_{GS} - V_{th})}",
+      "meaning": "Decomposes total width-normalized on-resistance into source/drain contact resistance $2R_c$ plus intrinsic channel resistance, showing why $2R_c$ dominates once $L_g$ scales below a few tens of nanometers. Valid in the linear regime ($V_{DS} \\ll V_{GS} - V_{th}$) under the gradual-channel, constant-mobility, and diffusive-transport approximations (neglecting the ballistic contact resistance limit).",
+      "vars": [
+       [
+        "R_{\\mathrm{tot}} \\cdot W",
+        "Width-normalized total on-resistance",
+        "\\Omega\\cdot\\mu\\mathrm{m}"
+       ],
+       [
+        "R_c",
+        "Single-contact width-normalized resistance",
+        "\\Omega\\cdot\\mu\\mathrm{m}"
+       ],
+       [
+        "L_g",
+        "Gate length",
+        "\\mu\\mathrm{m}"
+       ],
+       [
+        "\\mu",
+        "Effective channel mobility",
+        "\\mathrm{cm^2/(V\\cdot s)}"
+       ],
+       [
+        "C_{\\mathrm{ox,eff}}",
+        "Effective gate capacitance per unit area",
+        "\\mathrm{F/cm^2}"
+       ],
+       [
+        "V_{GS} - V_{th}",
+        "Gate overdrive voltage",
+        "\\mathrm{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Subthreshold Swing of a Fully Depleted 2D Channel",
+      "tex": "SS = \\ln(10)\\,\\frac{k_B T}{q}\\left(1 + \\frac{C_{\\mathrm{it}}}{C_{\\mathrm{ox}}}\\right)",
+      "meaning": "Gate-voltage change required per decade of drain current in subthreshold; a fully depleted monolayer has essentially zero bulk depletion capacitance ($C_d \\approx 0$), allowing $SS$ to approach the $300\\text{ K}$ Boltzmann limit of $59.6\\text{ mV/dec}$ as $C_{\\mathrm{it}} \\to 0$. Valid for thermionic transport with adequate electrostatic control ($L_g \\ge 5\\lambda_{\\mathrm{DG}}$) and negligible direct source-to-drain tunneling.",
+      "vars": [
+       [
+        "SS",
+        "Subthreshold swing",
+        "\\mathrm{mV/dec}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "\\mathrm{J/K}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "C_{\\mathrm{it}}",
+        "Interface-trap capacitance ($q^2 D_{\\mathrm{it}}$)",
+        "\\mathrm{F/cm^2}"
+       ],
+       [
+        "C_{\\mathrm{ox}}",
+        "Gate oxide capacitance per unit area",
+        "\\mathrm{F/cm^2}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from the 2D Laplace equation in a fully depleted, undoped ultrathin double-gate channel in subthreshold (mobile charge negligible, $\\rho \\approx 0$): $\\frac{\\partial^2 \\psi(x,y)}{\\partial x^2} + \\frac{\\partial^2 \\psi(x,y)}{\\partial y^2} = 0$, with $x \\in [0, L_g]$ along the channel and $y \\in [-t_{\\mathrm{ch}}/2, +t_{\\mathrm{ch}}/2]$ across the thickness between symmetric top and bottom gates.",
+     "Apply the parabolic vertical-potential approximation; by top-bottom symmetry the linear $y$-term vanishes, leaving $\\psi(x,y) = \\psi_c(x) + c_2(x)\\,y^2$, where $\\psi_c(x) = \\psi(x,0)$ is the mid-channel potential.",
+     "Enforce displacement-field continuity at the upper interface $y = +t_{\\mathrm{ch}}/2$ (assuming a uniform vertical electric field in each gate dielectric): $\\varepsilon_{\\mathrm{ch}}\\left.\\frac{\\partial\\psi}{\\partial y}\\right|_{y=t_{\\mathrm{ch}}/2} = \\varepsilon_{\\mathrm{ox}}\\frac{V_G' - \\psi_s(x)}{t_{\\mathrm{ox}}}$, where $V_G' = V_{GS} - \\Phi_{ms}$ and $\\psi_s(x) = \\psi_c(x) + c_2(x)t_{\\mathrm{ch}}^2/4$ is the surface potential.",
+     "Substitute $\\left.\\frac{\\partial\\psi}{\\partial y}\\right|_{y=t_{\\mathrm{ch}}/2} = c_2(x)\\,t_{\\mathrm{ch}}$ and $\\psi_s(x)$ into the boundary condition to solve for $c_2(x) = \\frac{V_G' - \\psi_c(x)}{(\\varepsilon_{\\mathrm{ch}}/\\varepsilon_{\\mathrm{ox}})\\,t_{\\mathrm{ch}} t_{\\mathrm{ox}}[1 + \\varepsilon_{\\mathrm{ox}} t_{\\mathrm{ch}}/(4\\varepsilon_{\\mathrm{ch}} t_{\\mathrm{ox}})]}$. In the thin-body limit ($\\varepsilon_{\\mathrm{ox}} t_{\\mathrm{ch}} \\ll 4\\varepsilon_{\\mathrm{ch}} t_{\\mathrm{ox}}$), the bracket approaches $1$ (meaning $\\psi_s \\approx \\psi_c$).",
+     "Insert $\\frac{\\partial^2\\psi}{\\partial y^2} = 2c_2(x)$ into the 2D Laplace equation at $y=0$ to obtain a 1D governing equation for the mid-channel potential: $\\frac{\\mathrm{d}^2 \\psi_c}{\\mathrm{d}x^2} - \\frac{\\psi_c(x) - V_G'}{\\lambda_{\\mathrm{DG}}^2} = 0$, which defines the natural scaling length $\\lambda_{\\mathrm{DG}} = \\sqrt{\\frac{\\varepsilon_{\\mathrm{ch}}}{2\\varepsilon_{\\mathrm{ox}}}\\,t_{\\mathrm{ch}}\\,t_{\\mathrm{ox}}}$.",
+     "The general solution shows that source/drain boundary perturbations decay laterally as $\\exp(-x/\\lambda_{\\mathrm{DG}})$. Protecting the central channel barrier from drain-bias lowering requires $L_g \\ge 5\\lambda_{\\mathrm{DG}}$; shrinking $t_{\\mathrm{ch}}$ to a $0.65\\text{ nm}$ monolayer with low $\\varepsilon_{\\mathrm{ch}}$ drives $\\lambda_{\\mathrm{DG}}$ below $1\\text{ nm}$, unlocking sub-$5\\text{ nm}$ gate lengths."
+    ],
+    "example": "Compare electrostatic scaling for a double-gate monolayer $\\mathrm{MoS}_2$ FET ($t_{\\mathrm{ch}} = 0.65\\text{ nm}$, $\\varepsilon_{\\mathrm{ch}} = 6.4\\,\\varepsilon_0$) versus a $5.0\\text{ nm}$ ultrathin-body Si DG-FET ($\\varepsilon_{\\mathrm{Si}} = 11.7\\,\\varepsilon_0$) using identical $\\mathrm{HfO}_2$ gate dielectrics ($t_{\\mathrm{ox}} = 4.0\\text{ nm}$ per gate, $\\varepsilon_{\\mathrm{ox}} = 16\\,\\varepsilon_0$, $\\mathrm{EOT} \\approx 0.98\\text{ nm}$), and evaluate the contact-resistance bottleneck at $L_g = 20\\text{ nm}$. Step 1 (natural scaling length): For monolayer $\\mathrm{MoS}_2$, $\\lambda_{\\mathrm{DG,MoS_2}} = \\sqrt{\\frac{6.4}{2\\times 16}\\times 0.65\\times 4.0} = \\sqrt{0.52} \\approx 0.72\\text{ nm}$ (checking the thin-body correction $\\frac{16\\times 0.65}{4\\times 6.4\\times 4.0} \\approx 0.10 \\ll 1$), giving $L_{g,\\min} \\approx 5\\lambda_{\\mathrm{DG}} \\approx 3.6\\text{ nm}$. For $5.0\\text{ nm}$ Si, $\\lambda_{\\mathrm{DG,Si}} = \\sqrt{\\frac{11.7}{2\\times 16}\\times 5.0\\times 4.0} = \\sqrt{7.31} \\approx 2.70\\text{ nm}$, requiring $L_{g,\\min} \\approx 13.5\\text{ nm}$. Step 2 (channel resistance in the gradual-channel, constant-mobility linear approximation, neglecting the $\\sim 10\\%$ quantum-capacitance correction): With $\\mu = 50\\text{ cm^2/(V\\cdot s)}$ and $V_{GS}-V_{th} = 0.60\\text{ V}$, the double-gate oxide capacitance is $C_{\\mathrm{ox,DG}} = 2\\varepsilon_{\\mathrm{ox}}/t_{\\mathrm{ox}} = 2\\times 16\\times 8.854\\times 10^{-12}/(4.0\\times 10^{-9}) = 7.08\\times 10^{-2}\\text{ F/m}^2 = 7.08\\ \\mu\\mathrm{F/cm}^2$. Sheet conductance is $\\sigma_{\\mathrm{sh}} = \\mu C_{\\mathrm{ox,DG}}(V_{GS}-V_{th}) = 50\\times 7.08\\times 10^{-6}\\times 0.60 = 2.12\\times 10^{-4}\\text{ S}$ ($R_{\\mathrm{sh}} \\approx 4710\\ \\Omega/\\text{sq}$), so for $L_g = 20\\text{ nm} = 0.020\\ \\mu\\mathrm{m}$, the intrinsic channel resistance is $R_{\\mathrm{ch}}\\cdot W = 4710\\times 0.020 \\approx 94\\ \\Omega\\cdot\\mu\\mathrm{m}$. Step 3 (contact impact): With conventional pinned metal contacts ($R_c = 1000\\ \\Omega\\cdot\\mu\\mathrm{m}$), $R_{\\mathrm{tot}}\\cdot W = 2(1000) + 94 = 2094\\ \\Omega\\cdot\\mu\\mathrm{m}$—contacts consume $95.5\\%$ of the voltage drop. Switching to semimetal contacts ($R_c = 100\\ \\Omega\\cdot\\mu\\mathrm{m}$) slashes $R_{\\mathrm{tot}}\\cdot W$ to $294\\ \\Omega\\cdot\\mu\\mathrm{m}$ (a $7.1\\times$ boost in linear drive current), yet contacts still account for $68\\%$ of the total resistance.",
+    "numbers": "Monolayer $\\mathrm{MoS}_2$: $t_{\\mathrm{ch}} \\approx 0.65\\text{ nm}$, direct $E_g \\approx 1.8\\text{–}1.9\\text{ eV}$ (bulk indirect $\\approx 1.2\\text{ eV}$), $m^* \\approx 0.45\\text{–}0.55\\,m_0$, room-temperature phonon-limited $\\mu \\sim 100\\text{–}400\\text{ cm^2/(V\\cdot s)}$ (typical CVD devices $10\\text{–}80\\text{ cm^2/(V\\cdot s)}$); $I_{\\mathrm{on}}/I_{\\mathrm{off}} > 10^8$, lab $SS \\approx 60\\text{–}70\\text{ mV/dec}$, and semimetal $R_c$ down to $40\\text{–}123\\ \\Omega\\cdot\\mu\\mathrm{m}$ (IRDS logic target $< 100\\ \\Omega\\cdot\\mu\\mathrm{m}$).",
+    "history": "After Andre Geim and Konstantin Novoselov's 2004 isolation of graphene revealed a zero-bandgap semimetal unsuited for low-leakage digital logic, Andras Kis's group at EPFL (Radisavljevic et al., Nature Nanotechnology, 2011) demonstrated the first top-gated monolayer $\\mathrm{MoS}_2$ MOSFET with a $\\mathrm{HfO}_2$ dielectric, achieving an on/off ratio of $10^8$ and room-temperature mobility competitive with ultrathin silicon. Subsequent breakthroughs—including $1\\text{ nm}$ carbon-nanotube-gated $\\mathrm{MoS}_2$ FETs (2016) and ultralow-resistance Bi/Sb semimetal contacts (2021–2023)—elevated 2D TMDs into foundry pathfinding programs at TSMC, Intel, and imec as prime post-silicon channel candidates.",
+    "applications": "Currently in research and pre-competitive foundry pathfinding (IRDS roadmap) to replace silicon nanosheets in stacked gate-all-around (GAA) logic transistors at sub-$1\\text{ nm}$ nodes beyond silicon's thickness scaling wall. Because van der Waals layers support low-thermal-budget transfer and growth, 2D FETs are also targeted for back-end-of-line (BEOL) transistors in monolithic 3D (M3D) logic-over-memory integration, ultra-low-power flexible electronics, and atomic-scale optoelectronic or chemical sensors.",
+    "misconceptions": [
+     "Misconception: Graphene is the best 2D channel for digital logic transistors because of its ultra-high carrier mobility. Correction: Monolayer graphene has zero band gap ($E_g = 0$), so graphene FETs cannot turn off ($I_{\\mathrm{on}}/I_{\\mathrm{off}} < 10$ vs. $> 10^6$ needed for CMOS); digital logic requires gapped 2D semiconductors like $\\mathrm{MoS}_2$, $\\mathrm{WS}_2$, or $\\mathrm{WSe}_2$.",
+     "Misconception: 2D-material FETs break the $60\\text{ mV/dec}$ room-temperature subthreshold swing limit. Correction: Conventional 2D MOSFETs still rely on thermionic injection over a gate-modulated barrier and remain strictly bounded by the Boltzmann limit $\\ln(10)k_B T/q \\approx 60\\text{ mV/dec}$ at $300\\text{ K}$; their advantage is staying near $60\\text{ mV/dec}$ at sub-$10\\text{ nm}$ gate lengths where silicon degrades.",
+     "Misconception: Monolayer $\\mathrm{MoS}_2$ has higher carrier mobility than bulk silicon. Correction: Bulk silicon electron mobility at $300\\text{ K}$ ($\\sim 1400\\text{ cm^2/(V\\cdot s)}$) is far higher than monolayer $\\mathrm{MoS}_2$ (intrinsic phonon limit $\\sim 100\\text{–}400\\text{ cm^2/(V\\cdot s)}$, practical devices $10\\text{–}80\\text{ cm^2/(V\\cdot s)}$); $\\mathrm{MoS}_2$ wins only below $t_{\\mathrm{ch}} \\approx 2\\text{–}3\\text{ nm}$, where silicon's mobility collapses via $t_{\\mathrm{ch}}^6$ roughness scattering.",
+     "Misconception: Dangling-bond-free 2D surfaces make depositing high-$\\kappa$ gate oxides easier than on silicon. Correction: The opposite holds for standard atomic layer deposition (ALD), which relies on reactive surface groups to nucleate uniformly; on chemically inert van der Waals surfaces, direct ALD forms pinholes and islands unless seeding layers or crystalline vdW dielectrics are introduced."
+    ],
+    "quiz": [
+     {
+      "q": "Below $1\\text{ nm}$ channel thickness, what is the primary physical reason monolayer $\\mathrm{MoS}_2$ outperforms ultrathin-body silicon for logic scaling?",
+      "options": [
+       "Monolayer $\\mathrm{MoS}_2$ has a zero band gap, giving higher conductivity than silicon",
+       "Monolayer $\\mathrm{MoS}_2$ has an atomically uniform, dangling-bond-free $0.65\\text{ nm}$ body and lower out-of-plane permittivity, shrinking $\\lambda_{\\mathrm{DG}}$ while avoiding silicon's $t_{\\mathrm{ch}}^6$ roughness-scattering collapse",
+       "Monolayer $\\mathrm{MoS}_2$ can be heavily doped via standard high-energy ion implantation without lattice damage",
+       "Monolayer $\\mathrm{MoS}_2$ has no phonon scattering at $300\\text{ K}$ and beats bulk silicon mobility"
+      ],
+      "answer": 1,
+      "explain": "Thinning 3D silicon below $3\\text{–}5\\text{ nm}$ causes atomic-step thickness variations to severely perturb quantum confinement ($\\mu_{\\mathrm{sr}} \\propto t_{\\mathrm{ch}}^6$). Monolayer $\\mathrm{MoS}_2$ has a uniform $0.65\\text{ nm}$ thickness, self-passivated surfaces, and lower $\\varepsilon_{\\mathrm{ch}}$, reducing $\\lambda_{\\mathrm{DG}}$ without catastrophic roughness scattering."
+     },
+     {
+      "q": "When scaling gate length $L_g$ from $1\\ \\mu\\mathrm{m}$ down to $20\\text{ nm}$ in a conventionally contacted $\\mathrm{MoS}_2$ FET, why does linear-regime drive current fail to increase proportionally to $1/L_g$?",
+      "options": [
+       "The monolayer $\\mathrm{MoS}_2$ band gap vanishes at short gate lengths",
+       "Width-normalized contact resistance $2R_c$ from Schottky barriers and Fermi-level pinning does not scale with $L_g$ and dominates $R_{\\mathrm{tot}} = 2R_c + R_{\\mathrm{ch}}$",
+       "Gate oxide capacitance drops exponentially as $L_g$ shrinks",
+       "The electron effective mass increases by $50\\times$ at $L_g = 20\\text{ nm}$"
+      ],
+      "answer": 1,
+      "explain": "While intrinsic channel resistance shrinks as $R_{\\mathrm{ch}} \\propto L_g$, the contact resistance $2R_c$ set by Schottky barriers and MIGS stays constant and swamps $R_{\\mathrm{ch}}$ at short $L_g$, dropping most of $V_{DS}$ across the contacts."
+     },
+     {
+      "q": "For an ideal monolayer $\\mathrm{MoS}_2$ MOSFET at $300\\text{ K}$ with zero interface traps ($D_{\\mathrm{it}} = 0$) and strong electrostatic control ($L_g \\gg \\lambda_{\\mathrm{DG}}$), what is the minimum achievable subthreshold swing $SS$?",
+      "options": [
+       "$0\\text{ mV/dec}$, because a monolayer has no bulk depletion capacitance",
+       "$15\\text{ mV/dec}$, because 2D confinement alters Boltzmann statistics",
+       "Approximately $60\\text{ mV/dec}$, set by the room-temperature Boltzmann thermionic limit $\\ln(10)k_B T/q$",
+       "Approximately $120\\text{ mV/dec}$, due to the heavier effective mass of $\\mathrm{MoS}_2$"
+      ],
+      "answer": 2,
+      "explain": "Even with $C_d \\approx 0$ and $C_{\\mathrm{it}} = 0$, a conventional 2D MOSFET injects carriers thermally over the channel barrier, so its subthreshold swing cannot drop below $\\ln(10)k_B T/q \\approx 59.6\\text{ mV/dec}$ at $300\\text{ K}$."
+     }
+    ]
+   }
+  }
+ }
+}

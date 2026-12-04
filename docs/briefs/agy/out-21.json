@@ -1,0 +1,1560 @@
+{
+ "topic": {
+  "hot_carrier": {
+   "zh": {
+    "summary": "热载流子注入（HCI）是指短沟道 MOSFET 漏端强横向电场将载流子加速到远高于晶格热平衡的动能，使其注入栅介质或打断界面键从而造成器件参数永久退化的现象。",
+    "analogy": "可以把沟道中的电子想象成沿着陡坡冲刺的滑板手：平时在缓坡上他们不断与路面的减速带（晶格声子）碰撞，速度保持温和；但一旦接近漏端极其陡峭的“悬崖”（夹断区强电场），少数运气极佳、中途没撞到减速带的滑板手会积攒出惊人的动能，直接飞跃护栏（$\\text{Si/SiO}_2$ 势垒）撞坏墙面。这个类比在尺度极小时会失效：电子并非经典刚体，而是具有波动性的量子粒子，既可以不必越过势垒顶端就发生隧穿，也可能在低电压下通过电子-电子散射交换能量而“合力”变热。",
+    "principle": [
+     "在短沟道 MOSFET 处于饱和区（$V_{DS} > V_{DS,\\text{sat}}$）工作时，绝大部分漏源超额压降 $V_{DS} - V_{DS,\\text{sat}}$ 集中在漏极附近的狭窄夹断区（特征长度 $l$ 仅数十纳米）。该处横向峰值电场 $E_m$ 可轻易达到 $0.3\\text{–}1\\text{ MV/cm}$，载流子在两次声子散射之间获得的动能远超室温热平衡能量 $\\frac{3}{2}k_B T \\approx 0.039\\text{ eV}$（300 K），等效载流子温度可达数千开尔文，因此称为“热载流子”。在交互动画中拖动漏压 $V_{DS}$ 滑块或缩短沟道长度 $L$ 时，你会看到漏端电场尖峰急剧隆起，高能载流子轨迹明显增多。",
+     "经典物理上常用胡正明等人提出的“幸运电子模型（Lucky-Electron Model）”定量描述 HCI：在忽略电子-电子散射的近似下，电子在恒定局部强场 $E_m$ 中无碰撞飞行距离 $d$ 的概率为 $\\exp(-d/\\lambda)$（$\\lambda$ 为热电子光学声子散射平均自由程）。要引发碰撞电离（产生衬底电流 $I_{\\text{sub}}$），电子需获得 $\\phi_i \\approx 1.3\\text{ eV}$；要越过 $\\text{Si/SiO}_2$ 势垒注入栅极形成栅电流 $I_G$，需获得 $\\phi_b \\approx 3.1\\text{–}3.2\\text{ eV}$；要打断界面钝化的 $\\equiv\\text{Si–H}$ 键生成界面态 $N_{it}$，则需约 $\\phi_{it} \\approx 3.7\\text{ eV}$。由于硅中电子有效质量更小、平均自由程更长且势垒（约 $3.1\\text{ eV}$）低于空穴（约 $4.7\\text{ eV}$），传统 NMOS 的 HCI 退化远重于 PMOS。",
+     "调节动画中的栅压 $V_{GS}$ 滑块时，会观察到一个关键的非单调特征：在传统微米至百纳米级 NMOS 中，衬底电流 $I_{\\text{sub}}$ 随 $V_{GS}$ 呈钟形曲线，峰值通常出现在 $V_{GS} \\approx V_{DS}/2$ 处。原因是 $V_{GS}$ 过低时沟道电流 $I_D$ 太小，而 $V_{GS}$ 过高时饱和电压 $V_{DS,\\text{sat}}$ 增大导致 $V_{DS}-V_{DS,\\text{sat}}$ 缩小、峰值电场 $E_m$ 反而下降。栅电流 $I_G$ 的峰值则偏向 $V_{GS} \\approx V_{DS}$，因为此时纵向栅电场有利于将热电子拉向栅极。但在深度缩放的先进节点（低 $V_{DD}$、超短沟道）中，多载流子激发与电子-电子散射占主导，最恶劣应力条件常移动至 $V_{GS} = V_{DS}$。",
+     "令人意外的是，拖动温度 $T$ 滑块降低温度时，经典 HCI 反而会加剧！这是因为低温下晶格热振动减弱，声子散射率下降，热电子平均自由程 $\\lambda$ 变长，更容易在碰撞前加速到高能量。由热载流子在漏端附近局域生成的界面态和氧化层固定电荷，会导致阈值电压 $V_{th}$ 漂移、跨导 $g_m$ 和饱和电流 $I_{D,\\text{sat}}$ 下降，且由于损伤高度局域在漏端，交换源漏测量会出现明显的不对称性。工程上广泛采用轻掺杂漏（LDD）结构来拉宽漏端耗尽区、增大特征长度 $l$，从而有效削平电场尖峰。"
+    ],
+    "equations": [
+     {
+      "name": "漏端峰值横向电场",
+      "tex": "E_m \\approx \\frac{V_{DS} - V_{DS,\\text{sat}}}{l}, \\quad l = \\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{\\varepsilon_{\\text{ox}}} t_{\\text{ox}} x_j}",
+      "meaning": "伪二维高斯定律近似下饱和 MOSFET 漏端夹断区的最大横向电场，适用于突变结且 $V_{DS} > V_{DS,\\text{sat}}$；实际 LDD 结构会使有效特征长度 $l$ 更大、$E_m$ 更低。",
+      "vars": [
+       [
+        "E_m",
+        "漏端横向峰值电场",
+        "\\text{V/cm}"
+       ],
+       [
+        "V_{DS}",
+        "漏源偏置电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{DS,\\text{sat}}",
+        "沟道夹断饱和电压",
+        "\\text{V}"
+       ],
+       [
+        "l",
+        "夹断区特征长度",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}},\\varepsilon_{\\text{ox}}",
+        "硅与二氧化硅相对介电常数（11.7 与 3.9）",
+        "1"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "栅氧化层厚度",
+        "\\text{cm}"
+       ],
+       [
+        "x_j",
+        "漏区结深",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "碰撞电离衬底电流",
+      "tex": "I_{\\text{sub}} \\approx C_1 I_D \\exp\\!\\left(-\\frac{\\phi_i}{q \\lambda E_m}\\right)",
+      "meaning": "幸运电子近似下的碰撞电离衬底电流表达式，假设单载流子加速占主导且 $I_{\\text{sub}} \\ll I_D$；常作为 HCI 退化强度的无损监测指标。",
+      "vars": [
+       [
+        "I_{\\text{sub}}",
+        "碰撞电离产生的衬底电流",
+        "\\text{A}"
+       ],
+       [
+        "I_D",
+        "漏极沟道电流",
+        "\\text{A}"
+       ],
+       [
+        "\\phi_i",
+        "电子碰撞电离阈值能量（硅中约 $1.3\\text{ eV}$）",
+        "\\text{eV}"
+       ],
+       [
+        "q",
+        "元电荷（$1.602\\times 10^{-19}\\text{ C}$）",
+        "\\text{C}"
+       ],
+       [
+        "\\lambda",
+        "热电子散射平均自由程（硅中约 $9\\text{ nm}$）",
+        "\\text{cm}"
+       ],
+       [
+        "C_1",
+        "与器件几何及电离系数相关的前因子",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "胡氏 HCI 寿命关联式",
+      "tex": "\\tau_{\\text{HCI}} \\cdot \\frac{I_D}{W} = B \\left(\\frac{I_{\\text{sub}}}{I_D}\\right)^{-m}, \\quad m = \\frac{\\phi_{it}}{\\phi_i}",
+      "meaning": "将器件 HCI 寿命与易测的归一化衬底电流直接挂钩，适用于传统由单热电子打断 $\\text{Si–H}$ 键主导的退化机制（$m \\approx 2.8\\text{–}3.0$）。",
+      "vars": [
+       [
+        "\\tau_{\\text{HCI}}",
+        "达到规定退化判据（如 $\\Delta I_D/I_D = 10\\%$）的器件寿命",
+        "\\text{s}"
+       ],
+       [
+        "W",
+        "沟道宽度",
+        "\\text{cm}"
+       ],
+       [
+        "B",
+        "与工艺钝化及寿命判据相关的常数",
+        "\\text{A}\\cdot\\text{s/cm}"
+       ],
+       [
+        "m",
+        "退化斜率指数（$\\phi_{it}/\\phi_i \\approx 2.85$）",
+        "1"
+       ],
+       [
+        "\\phi_{it}",
+        "产生界面态所需的临界能量（约 $3.7\\text{ eV}$）",
+        "\\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在漏端夹断区内对薄矩形高斯盒应用伪二维高斯定律，忽略可动载流子电荷并在耗尽近似下，得到横向电场的指数增长分布，其空间特征长度为 $l = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{ox}} x_j}$。",
+     "将该横向电场在夹断区长度上积分并令总压降等于 $V_{DS} - V_{DS,\\text{sat}}$，即可得到漏端峰值横向电场 $E_m \\approx (V_{DS} - V_{DS,\\text{sat}})/l$。",
+     "由幸运电子假设，电子在电场 $E_m$ 中获得能量 $\\phi$ 至少需要无散射加速距离 $d = \\phi/(q E_m)$，其概率服从泊松无碰撞分布 $P(\\phi) = \\exp[-\\phi/(q\\lambda E_m)]$。",
+     "代入碰撞电离阈值 $\\phi_i$，可得衬底电流与沟道电流之比满足 $I_{\\text{sub}}/I_D \\propto \\exp[-\\phi_i/(q\\lambda E_m)]$。",
+     "同理，打断界面 $\\text{Si–H}$ 键产生界面态的速率与单位宽度载流子通量 $I_D/W$ 及高能概率 $\\exp[-\\phi_{it}/(q\\lambda E_m)]$ 成正比：$\\mathrm{d}N_{it}/\\mathrm{d}t \\propto (I_D/W)\\exp[-\\phi_{it}/(q\\lambda E_m)]$。",
+     "将两式中的指数项消去 $q\\lambda E_m$，得到 $\\exp[-\\phi_{it}/(q\\lambda E_m)] = \\{\\exp[-\\phi_i/(q\\lambda E_m)]\\}^{\\phi_{it}/\\phi_i} \\propto (I_{\\text{sub}}/I_D)^m$（其中 $m = \\phi_{it}/\\phi_i$），代入临界损伤密度 $N_{it,\\text{crit}}$ 即推出胡氏寿命方程 $\\tau_{\\text{HCI}}(I_D/W) = B (I_{\\text{sub}}/I_D)^{-m}$。"
+    ],
+    "example": "已知一硅 NMOS 器件的栅氧厚度 $t_{\\text{ox}} = 5\\text{ nm}$、漏结深 $x_j = 60\\text{ nm}$，室温 $300\\text{ K}$ 下 $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 11.7/3.9 = 3.0$，热电子平均自由程 $\\lambda = 9.0\\text{ nm}$，界面态生成能 $\\phi_{it} = 3.7\\text{ eV}$。求漏压由 $2.5\\text{ V}$ 升至 $3.0\\text{ V}$（$V_{DS,\\text{sat}} = 1.0\\text{ V}$ 基本不变）时，界面态生成速率的变化倍数。\\n第一步，计算夹断特征长度：$l = \\sqrt{3.0 \\times 5\\text{ nm} \\times 60\\text{ nm}} = 30\\text{ nm} = 3.0 \\times 10^{-6}\\text{ cm}$。\\n第二步，$V_{DS} = 2.5\\text{ V}$ 时，$E_m = (2.5 - 1.0)/(3.0 \\times 10^{-6}) = 5.0 \\times 10^5\\text{ V/cm}$，单程加速能量 $q\\lambda E_m = 9.0 \\times 10^{-7}\\text{ cm} \\times 5.0 \\times 10^5\\text{ V/cm} = 0.45\\text{ eV}$，幸运电子概率因子为 $\\exp(-3.7/0.45) = \\exp(-8.22) \\approx 2.69 \\times 10^{-4}$。\\n第三步，$V_{DS} = 3.0\\text{ V}$ 时，$E_m' = (3.0 - 1.0)/(3.0 \\times 10^{-6}) = 6.67 \\times 10^5\\text{ V/cm}$，$q\\lambda E_m' = 0.60\\text{ eV}$，概率因子跃升至 $\\exp(-3.7/0.60) = \\exp(-6.17) \\approx 2.10 \\times 10^{-3}$。\\n第四步，两者比值为 $2.10 \\times 10^{-3} / (2.69 \\times 10^{-4}) \\approx 7.8$。可见漏压仅提高 $20\\%$，在相近电流下 HCI 退化速率就暴增约 $7.8$ 倍（寿命骤降至原来的约 $1/8$）。",
+    "numbers": "硅中 $\\text{Si/SiO}_2$ 势垒：电子约 $3.1\\text{ eV}$、空穴约 $4.7\\text{ eV}$；热电子散射平均自由程 $\\lambda \\approx 9\\text{ nm}$；碰撞电离能 $\\phi_i \\approx 1.3\\text{ eV}$，界面态生成能 $\\phi_{it} \\approx 3.7\\text{ eV}$；典型漏端峰值电场 $E_m \\sim 0.3\\text{–}1.0\\text{ MV/cm}$，工业寿命目标通常要求 10 年内 $\\Delta I_{D,\\text{sat}}/I_{D,\\text{sat}} < 10\\%$。",
+    "history": "20 世纪 70 年代后期，当 MOSFET 沟道长度缩至微米级而电源电压仍维持 $5\\text{ V}$ 时，T. H. Ning、P. E. Cottrell 等人在 1977–1979 年系统揭示了沟道热电子注入导致的器件退化问题。1984–1985 年，胡正明（Chenming Hu）与 S. Tam 建立了著名的“幸运电子模型”及衬底电流寿命预测法，直接推动了轻掺杂漏（LDD）结构成为现代 CMOS 的标准工艺。",
+    "applications": "在数字和模拟 IC 设计中，HCI 决定了最高允许工作电压与 LDD/晕环注入工艺窗口；有趣的是，非易失性存储器（EPROM 与 NOR Flash）反而刻意利用沟道热电子注入将电子写入浮栅来存储数据。",
+    "misconceptions": [
+     "误区：“热载流子意味着整个芯片发烫，因此温度越高 HCI 越严重。”纠正：热载流子指的是载流子自身动能远高于晶格温度（非热平衡），而非晶格升温；在传统微米/亚微米器件中，低温反而减少声子散射、增大 $\\lambda$，导致 HCI 更严重（仅在超短沟道低电压多载流子模式下才可能出现高温加速）。",
+     "误区：“在饱和区栅压 $V_{GS}$ 越大，电流越大，HCI 一定越严重。”纠正：经典 NMOS 中 $V_{GS}$ 过大反而使 $V_{DS,\\text{sat}}$ 升高、压缩 $V_{DS}-V_{DS,\\text{sat}}$，削弱漏端电场 $E_m$，因此衬底电流和传统 HCI 损伤通常在 $V_{GS} \\approx V_{DS}/2$ 处最严重。",
+     "误区：“热载流子造成的损伤均匀分布在整个沟道里。”纠正：高横向电场高度集中在漏极边缘的夹断区，因此界面态和陷阱电荷局域在漏端附近，将源漏互换测量会得到截然不同的退化表现。"
+    ],
+    "quiz": [
+     {
+      "q": "在传统短沟道 NMOS 中，固定漏压 $V_{DS}$ 并缓慢增大栅压 $V_{GS}$ 时，碰撞电离衬底电流 $I_{\\text{sub}}$ 通常呈现什么变化规律？",
+      "options": [
+       "随 $V_{GS}$ 单调线性增大",
+       "在 $V_{GS} \\approx V_{DS}/2$ 附近出现极大值（钟形曲线）",
+       "随 $V_{GS}$ 单调指数衰减",
+       "与 $V_{GS}$ 完全无关，仅取决于 $V_{DS}$"
+      ],
+      "answer": 1,
+      "explain": "当 $V_{GS}$ 很低时沟道电流 $I_D$ 很小，缺少可供加速的载流子；当 $V_{GS}$ 接近 $V_{DS}$ 时饱和电压 $V_{DS,\\text{sat}}$ 升高，使夹断区压降 $V_{DS}-V_{DS,\\text{sat}}$ 变小、峰值电场 $E_m$ 下降，因此两者折中在 $V_{GS} \\approx V_{DS}/2$ 附近产生峰值。"
+     },
+     {
+      "q": "为什么在传统单载流子主导的 NMOS 中，降低环境温度反而可能使 HCI 退化加重？",
+      "options": [
+       "低温使 $\\text{Si/SiO}_2$ 势垒高度大幅降低",
+       "低温使硅禁带宽度缩小到零",
+       "低温减弱晶格声子散射，增大了热电子平均自由程 $\\lambda$",
+       "低温下氧化层电容变为负值"
+      ],
+      "answer": 2,
+      "explain": "温度降低时晶格声子数减少，电子与声子的散射变弱，平均自由程 $\\lambda$ 变长，电子在碰撞前能从强电场中获得更高动能，从而增大越过势垒和打断 $\\text{Si–H}$ 键的概率。"
+     },
+     {
+      "q": "在 CMOS 工艺中引入轻掺杂漏（LDD）结构缓解 HCI 的核心物理机理是什么？",
+      "options": [
+       "拉宽漏端耗尽区并增大特征长度 $l$，从而降低漏端横向峰值电场 $E_m$",
+       "将沟道载流子从电子切换为空穴",
+       "完全阻断漏极电流流通",
+       "把二氧化硅势垒提高一倍"
+      ],
+      "answer": 0,
+      "explain": "LDD 在高掺杂漏区与沟道之间插入一段轻掺杂延伸区，平缓了掺杂梯度、增大了夹断区空间展宽，使相同的 $V_{DS}-V_{DS,\\text{sat}}$ 分布在更长的距离上，从而显著压低峰值电场 $E_m$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Hot-carrier injection (HCI) occurs when the intense lateral electric field near a short-channel MOSFET drain accelerates carriers far above thermal equilibrium, driving them into the gate dielectric or breaking interface bonds to permanently degrade device parameters.",
+    "analogy": "Picture channel electrons as skateboarders speeding down a ramp: on a gentle slope they keep hitting speed bumps (lattice phonons) and stay at a modest speed, but near the steep cliff at the drain (the pinch-off region), a few lucky riders miss several bumps in a row, build up huge kinetic energy, and vault right over the guardrail (the $\\text{Si/SiO}_2$ barrier) or crack the wall. The analogy breaks down at nanoscale dimensions because electrons are quantum waves that can tunnel without clearing the top of the barrier, and at low supply voltages they can also share energy via electron-electron scattering to become hot collectively.",
+    "principle": [
+     "When a short-channel MOSFET operates in saturation ($V_{DS} > V_{DS,\\text{sat}}$), almost the entire excess voltage $V_{DS} - V_{DS,\\text{sat}}$ drops across a narrow pinch-off region of characteristic length $l$ (tens of nanometers) next to the drain. Peak lateral electric fields $E_m$ readily reach $0.3\\text{–}1\\text{ MV/cm}$, giving carriers kinetic energies far above the $300\\text{ K}$ thermal average $\\frac{3}{2}k_B T \\approx 0.039\\text{ eV}$—an effective carrier temperature of several thousand Kelvin, hence \"hot carriers.\" In the interactive animation, dragging the $V_{DS}$ slider upward or shortening channel length $L$ sharpens this drain field spike and floods the pinch-off zone with energetic trajectories.",
+     "HCI is quantitatively captured by the lucky-electron model (C. Hu and S. Tam): neglecting electron-electron scattering, an electron traveling distance $d$ in a uniform local field $E_m$ without suffering an optical-phonon collision has probability $\\exp(-d/\\lambda)$, where $\\lambda$ is the hot-electron scattering mean free path. Triggering impact ionization (substrate current $I_{\\text{sub}}$) requires $\\phi_i \\approx 1.3\\text{ eV}$, surmounting the $\\text{Si/SiO}_2$ barrier into the gate ($I_G$) requires $\\phi_b \\approx 3.1\\text{–}3.2\\text{ eV}$, and breaking passivated $\\equiv\\text{Si–H}$ bonds to form interface traps $N_{it}$ requires $\\phi_{it} \\approx 3.7\\text{ eV}$. Because electrons in silicon have a longer mean free path and a lower oxide barrier ($\\sim 3.1\\text{ eV}$) than holes ($\\sim 4.7\\text{ eV}$), classic HCI degrades NMOS far more severely than PMOS.",
+     "Sweeping the gate bias $V_{GS}$ slider reveals a signature non-monotonic curve in classical micron-to-100 nm NMOS: the substrate current $I_{\\text{sub}}$ forms a bell shape peaking near $V_{GS} \\approx V_{DS}/2$. At low $V_{GS}$ the channel current $I_D$ is too small, whereas at high $V_{GS}$ the saturation voltage $V_{DS,\\text{sat}}$ rises, shrinking $V_{DS} - V_{DS,\\text{sat}}$ and lowering $E_m$. Gate current $I_G$ peaks closer to $V_{GS} \\approx V_{DS}$, where the vertical oxide field aids electron collection. In deeply scaled low-$V_{DD}$ nodes, however, electron-electron scattering and multi-carrier excitation shift worst-case HCI toward $V_{GS} = V_{DS}$.",
+     "Counterintuitively, sliding the temperature $T$ down makes classical HCI worse! Lower lattice temperature reduces phonon scattering, lengthening the mean free path $\\lambda$ so electrons accelerate to higher energies before colliding. The resulting interface traps and trapped oxide charge sit strictly near the drain, shifting $V_{th}$ and lowering $g_m$ and $I_{D,\\text{sat}}$ asymmetrically (swapping source and drain yields a different $I\\text{–}V$ curve). Process engineers mitigate HCI with lightly doped drain (LDD) extensions that widen the drain depletion region, increasing $l$ and blunting the peak electric field."
+    ],
+    "equations": [
+     {
+      "name": "Peak Drain Lateral Field",
+      "tex": "E_m \\approx \\frac{V_{DS} - V_{DS,\\text{sat}}}{l}, \\quad l = \\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{\\varepsilon_{\\text{ox}}} t_{\\text{ox}} x_j}",
+      "meaning": "Pseudo-2D Gauss's-law approximation for the peak lateral electric field in the drain pinch-off region of a saturated MOSFET ($V_{DS} > V_{DS,\\text{sat}}$, abrupt junction); LDD profiles enlarge the effective $l$ and lower $E_m$.",
+      "vars": [
+       [
+        "E_m",
+        "Peak lateral electric field at drain",
+        "\\text{V/cm}"
+       ],
+       [
+        "V_{DS}",
+        "Drain-to-source voltage",
+        "\\text{V}"
+       ],
+       [
+        "V_{DS,\\text{sat}}",
+        "Channel pinch-off saturation voltage",
+        "\\text{V}"
+       ],
+       [
+        "l",
+        "Pinch-off characteristic length",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}},\\varepsilon_{\\text{ox}}",
+        "Relative permittivities of Si (11.7) and $\\text{SiO}_2$ (3.9)",
+        "1"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "Gate oxide thickness",
+        "\\text{cm}"
+       ],
+       [
+        "x_j",
+        "Drain junction depth",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Impact-Ionization Substrate Current",
+      "tex": "I_{\\text{sub}} \\approx C_1 I_D \\exp\\!\\left(-\\frac{\\phi_i}{q \\lambda E_m}\\right)",
+      "meaning": "Lucky-electron expression for impact-ionization substrate current under single-carrier acceleration with $I_{\\text{sub}} \\ll I_D$; serves as a real-time non-destructive monitor of HCI stress.",
+      "vars": [
+       [
+        "I_{\\text{sub}}",
+        "Substrate impact-ionization current",
+        "\\text{A}"
+       ],
+       [
+        "I_D",
+        "Drain channel current",
+        "\\text{A}"
+       ],
+       [
+        "\\phi_i",
+        "Electron impact-ionization threshold ($\\approx 1.3\\text{ eV}$ in Si)",
+        "\\text{eV}"
+       ],
+       [
+        "q",
+        "Elementary charge ($1.602\\times 10^{-19}\\text{ C}$)",
+        "\\text{C}"
+       ],
+       [
+        "\\lambda",
+        "Hot-electron scattering mean free path ($\\approx 9\\text{ nm}$ in Si)",
+        "\\text{cm}"
+       ],
+       [
+        "C_1",
+        "Geometry- and ionization-dependent prefactor",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Hu HCI Lifetime Correlation",
+      "tex": "\\tau_{\\text{HCI}} \\cdot \\frac{I_D}{W} = B \\left(\\frac{I_{\\text{sub}}}{I_D}\\right)^{-m}, \\quad m = \\frac{\\phi_{it}}{\\phi_i}",
+      "meaning": "Links HCI device lifetime directly to measurable normalized substrate current in the classical single-carrier $\\text{Si–H}$ bond-breaking regime ($m \\approx 2.8\\text{–}3.0$).",
+      "vars": [
+       [
+        "\\tau_{\\text{HCI}}",
+        "Device lifetime to failure criterion (e.g., $10\\%$ $\\Delta I_D/I_D$)",
+        "\\text{s}"
+       ],
+       [
+        "W",
+        "Channel width",
+        "\\text{cm}"
+       ],
+       [
+        "B",
+        "Process- and criterion-dependent constant",
+        "\\text{A}\\cdot\\text{s/cm}"
+       ],
+       [
+        "m",
+        "Power-law slope ($\\phi_{it}/\\phi_i \\approx 2.85$)",
+        "1"
+       ],
+       [
+        "\\phi_{it}",
+        "Critical energy for interface-trap creation ($\\approx 3.7\\text{ eV}$)",
+        "\\text{eV}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Apply pseudo-2D Gauss's law to a thin rectangular box in the drain pinch-off region under the depletion approximation (neglecting mobile carrier charge) to obtain an exponentially growing lateral field with characteristic length $l = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{ox}} x_j}$.",
+     "Integrate the lateral field across the pinch-off zone and equate the total potential drop to $V_{DS} - V_{DS,\\text{sat}}$, yielding peak field $E_m \\approx (V_{DS} - V_{DS,\\text{sat}})/l$.",
+     "Under the lucky-electron model, gaining energy $\\phi$ in field $E_m$ requires ballistic travel over distance $d = \\phi/(q E_m)$, which occurs with Poisson survival probability $P(\\phi) = \\exp[-\\phi/(q\\lambda E_m)]$.",
+     "Evaluating at the impact-ionization energy $\\phi_i$ gives $I_{\\text{sub}}/I_D \\propto \\exp[-\\phi_i/(q\\lambda E_m)]$.",
+     "Similarly, interface-trap generation scales with the carrier flux per unit width $I_D/W$ times the probability of reaching $\\phi_{it}$: $\\mathrm{d}N_{it}/\\mathrm{d}t \\propto (I_D/W)\\exp[-\\phi_{it}/(q\\lambda E_m)]$.",
+     "Eliminating $q\\lambda E_m$ gives $\\exp[-\\phi_{it}/(q\\lambda E_m)] = \\{\\exp[-\\phi_i/(q\\lambda E_m)]\\}^{\\phi_{it}/\\phi_i} \\propto (I_{\\text{sub}}/I_D)^m$ with $m = \\phi_{it}/\\phi_i$, and integrating to a critical trap density $N_{it,\\text{crit}}$ produces Hu's lifetime law $\\tau_{\\text{HCI}}(I_D/W) = B (I_{\\text{sub}}/I_D)^{-m}$."
+    ],
+    "example": "Consider a Si NMOS with $t_{\\text{ox}} = 5\\text{ nm}$, drain junction depth $x_j = 60\\text{ nm}$, $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 11.7/3.9 = 3.0$, hot-electron mean free path $\\lambda = 9.0\\text{ nm}$, and interface-trap energy $\\phi_{it} = 3.7\\text{ eV}$ at $300\\text{ K}$. Find how much faster traps form when $V_{DS}$ increases from $2.5\\text{ V}$ to $3.0\\text{ V}$ at fixed $V_{DS,\\text{sat}} = 1.0\\text{ V}$.\\nStep 1: Characteristic length $l = \\sqrt{3.0 \\times 5\\text{ nm} \\times 60\\text{ nm}} = 30\\text{ nm} = 3.0 \\times 10^{-6}\\text{ cm}$.\\nStep 2: At $V_{DS} = 2.5\\text{ V}$, $E_m = (2.5 - 1.0)/(3.0 \\times 10^{-6}) = 5.0 \\times 10^5\\text{ V/cm}$, so $q\\lambda E_m = 9.0 \\times 10^{-7}\\text{ cm} \\times 5.0 \\times 10^5\\text{ V/cm} = 0.45\\text{ eV}$ and $\\exp(-3.7/0.45) = \\exp(-8.22) \\approx 2.69 \\times 10^{-4}$.\\nStep 3: At $V_{DS} = 3.0\\text{ V}$, $E_m' = (3.0 - 1.0)/(3.0 \\times 10^{-6}) = 6.67 \\times 10^5\\text{ V/cm}$, giving $q\\lambda E_m' = 0.60\\text{ eV}$ and $\\exp(-3.7/0.60) = \\exp(-6.17) \\approx 2.10 \\times 10^{-3}$.\\nStep 4: Ratio $= 2.10 \\times 10^{-3} / (2.69 \\times 10^{-4}) \\approx 7.8$. Raising $V_{DS}$ by just $20\\%$ accelerates HCI degradation by nearly $8\\times$ (cutting lifetime to roughly one-eighth at comparable $I_D$).",
+    "numbers": "$\\text{Si/SiO}_2$ barriers: $\\approx 3.1\\text{ eV}$ (electrons), $\\approx 4.7\\text{ eV}$ (holes); $\\lambda \\approx 9\\text{ nm}$; $\\phi_i \\approx 1.3\\text{ eV}$, $\\phi_{it} \\approx 3.7\\text{ eV}$; typical peak drain fields $E_m \\sim 0.3\\text{–}1.0\\text{ MV/cm}$; standard 10-year criterion $\\Delta I_{D,\\text{sat}}/I_{D,\\text{sat}} < 10\\%$.",
+    "history": "In the late 1970s (1977–1979), as MOSFET channels shrank to micron dimensions while supply voltages stayed at $5\\text{ V}$, T. H. Ning, P. E. Cottrell, and colleagues documented channel hot-electron degradation. In 1984–1985, Chenming Hu and S. Tam formulated the lucky-electron framework and substrate-current lifetime model, catalyzing universal adoption of lightly doped drain (LDD) engineering in CMOS.",
+    "applications": "HCI sets maximum voltage guardbands and drain-extension doping rules in digital and analog CMOS; conversely, EPROM and NOR Flash memories harness channel hot-electron injection deliberately to program floating-gate cells.",
+    "misconceptions": [
+     "Misconception: \"Hot carriers mean the chip is hot, so HCI gets worse at higher temperatures.\" Correction: \"Hot\" refers to non-equilibrium carrier kinetic energy, not lattice heat; in classical single-carrier HCI, lower temperatures reduce phonon scattering and lengthen $\\lambda$, making HCI worse (only deeply scaled low-$V_{DD}$ multi-carrier modes invert this trend).",
+     "Misconception: \"Higher $V_{GS}$ always worsens HCI because channel current increases.\" Correction: In classical NMOS, raising $V_{GS}$ too high increases $V_{DS,\\text{sat}}$ and reduces $V_{DS}-V_{DS,\\text{sat}}$, lowering $E_m$; peak $I_{\\text{sub}}$ and damage typically occur near $V_{GS} \\approx V_{DS}/2$.",
+     "Misconception: \"HCI damage is uniform along the entire channel.\" Correction: The high lateral field is confined to the drain pinch-off edge, so traps localize near the drain and produce asymmetric $I\\text{–}V$ degradation when source and drain are swapped."
+    ],
+    "quiz": [
+     {
+      "q": "In a classical short-channel NMOS held at fixed $V_{DS}$, how does the impact-ionization substrate current $I_{\\text{sub}}$ vary as $V_{GS}$ is swept upward?",
+      "options": [
+       "It increases linearly with $V_{GS}$",
+       "It exhibits a bell-shaped peak near $V_{GS} \\approx V_{DS}/2$",
+       "It decays exponentially with $V_{GS}$",
+       "It is completely independent of $V_{GS}$"
+      ],
+      "answer": 1,
+      "explain": "At low $V_{GS}$ there is little channel current $I_D$, whereas at high $V_{GS}$ the rising $V_{DS,\\text{sat}}$ shrinks $V_{DS}-V_{DS,\\text{sat}}$ and lowers $E_m$; the trade-off peaks near $V_{GS} \\approx V_{DS}/2$."
+     },
+     {
+      "q": "Why does lowering ambient temperature typically worsen classical single-carrier HCI in NMOS?",
+      "options": [
+       "The $\\text{Si/SiO}_2$ barrier height collapses at low temperature",
+       "Silicon's bandgap shrinks to zero",
+       "Reduced lattice phonon scattering increases the hot-electron mean free path $\\lambda$",
+       "Gate oxide capacitance becomes negative"
+      ],
+      "answer": 2,
+      "explain": "Fewer lattice phonons at lower temperatures mean fewer scattering collisions, giving a longer mean free path $\\lambda$ so electrons gain more kinetic energy from the drain field."
+     },
+     {
+      "q": "How does a lightly doped drain (LDD) structure mitigate HCI?",
+      "options": [
+       "It widens the drain depletion region and increases $l$, lowering the peak lateral field $E_m$",
+       "It replaces channel electrons with holes",
+       "It blocks drain current flow completely",
+       "It doubles the $\\text{Si/SiO}_2$ barrier height"
+      ],
+      "answer": 0,
+      "explain": "An LDD extension grades the drain doping profile so $V_{DS}-V_{DS,\\text{sat}}$ drops across a wider pinch-off length $l$, cutting the peak electric field $E_m$."
+     }
+    ]
+   }
+  },
+  "bti": {
+   "zh": {
+    "summary": "偏压温度不稳定性（BTI）是指 MOSFET 在高温与恒定栅偏压应力下，界面键断裂与栅介质电荷俘获共同引起阈值电压 $|V_{th}|$ 随时间漂移、且撤去应力后可部分恢复的老化效应。",
+    "analogy": "这就像高温下被重物长期压着的记忆海绵垫：压得越重（栅场 $E_{\\text{ox}}$ 越强）、环境越热（温度 $T$ 越高），海绵塌陷得越深（$|V_{th}|$ 漂移越大）；一旦搬走重物（撤去栅压或进入交流关断半周期），海绵会很快回弹一部分，但很难完全复原。该类比的局限在于：BTI 背后并非单一的力学形变，而是包含界面 $\\text{Si–H}$ 键化学断键后的氢扩散过程以及量子隧穿进氧化层缺陷的载流子俘获-释放过程，且两者的恢复时间尺度跨越皮秒到数天。",
+    "principle": [
+     "偏压温度不稳定性按栅压极性分为负偏压温度不稳定性（NBTI）和正偏压温度不稳定性（PBTI）。在传统 $\\text{SiO}_2$/多晶硅及氮氧化硅（SiON）工艺中，NBTI 是 PMOS 的头号可靠性瓶颈：当 PMOS 栅极施加负压（沟道反型、富含空穴）且芯片处于高温（通常 $100\\text{–}150\\,^\\circ\\text{C}$）时，界面处的空穴会诱发钝化硅悬挂键的 $\\equiv\\text{Si–H}$ 键断裂，产生带正电的界面态 $\\Delta N_{it}$，同时空穴还会隧穿进入近界面氧化层缺陷（边界陷阱）形成固定正电荷 $\\Delta N_{ot}$，两者叠加使 PMOS 的 $|V_{th}|$ 升高、驱动电流下降。",
+     "当工艺进入高介电常数金属栅（HKMG，如 $\\text{HfO}_2$）时代后，NMOS 在正栅压下的 PBTI 迅速凸显。因为 $\\text{HfO}_2$ 介质中天然存在较高密度的氧空位电子陷阱，在正栅压下沟道电子易于通过直接隧穿或声子辅助隧穿被这些预存缺陷俘获，使 NMOS 的 $V_{th}$ 正向漂移。因此先进节点 CMOS 必须同时对 PMOS 的 NBTI 与 NMOS 的 PBTI 留出时序老化余量。",
+     "目前解释 BTI 动力学主要有两大互补模型。第一是反应-扩散（Reaction-Diffusion, R-D）模型：假设在准平衡近似下，界面 $\\text{Si–H}$ 断键反应速率与释放出的氢（$\\text{H}$ 或二聚体 $\\text{H}_2$）向栅氧内部一维菲克扩散的速率达到平衡，导出长期应力下 $\\Delta V_{th} \\propto t^n$ 的幂律增长（$\\text{H}_2$ 扩散主导时 $n \\approx 1/6$）。第二是俘获-发射（Trapping-Detrapping / Capture-Emission）模型：认为氧化层内分布着时间常数横跨多个数量级的预存缺陷，开关态下载流子按指数时间常数进出陷阱，自然解释了撤压后极快发生的对数式恢复。",
+     "在交互动画中调节各个旋钮时，你可以直观看到 BTI 与经典 HCI 的鲜明对比：调高温度 $T$ 或增大栅压 $|V_{GS}|$（即提高纵向电场 $E_{\\text{ox}}$），$\\Delta V_{th}(t)$ 曲线都会剧烈抬升（BTI 是典型的热激活过程，而经典 HCI 在低温更重）；把应力模式从直流（DC）切到交流方波（AC）或点击“撤去偏压”，曲线会立刻出现锯齿状回落——这正是 BTI 最著名的“恢复（Recovery）”特性。因此，对数字逻辑电路而言，直流应力测试往往会显著高估真实交流开关工况下的老化程度。"
+    ],
+    "equations": [
+     {
+      "name": "陷阱电荷引起的阈值电压漂移",
+      "tex": "|\\Delta V_{th}| = \\frac{q (\\Delta N_{it} + \\Delta N_{ot})}{C_{\\text{ox}}}",
+      "meaning": "电荷片层近似（假设陷阱电荷均紧邻 $\\text{Si/SiO}_2$ 界面）下阈值电压漂移与界面态、氧化层陷阱密度的关系；对深埋在介质中的体陷阱需按质心位置加权。",
+      "vars": [
+       [
+        "\\Delta V_{th}",
+        "阈值电压漂移量",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta N_{it}",
+        "新增界面态面密度",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "\\Delta N_{ot}",
+        "新增氧化层有效陷阱电荷面密度",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "单位面积栅氧化层电容（$\\varepsilon_{\\text{ox}}\\varepsilon_0 / \\text{EOT}$）",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "q",
+        "元电荷",
+        "\\text{C}"
+       ]
+      ]
+     },
+     {
+      "name": "BTI 幂律-阿伦尼乌斯退化模型",
+      "tex": "|\\Delta V_{th}(t)| = A \\cdot E_{\\text{ox}}^{\\gamma} \\exp\\!\\left(-\\frac{E_a}{k_B T}\\right) t^n",
+      "meaning": "恒定直流应力下的经验与 R-D 综合模型，适用于未饱和的中长期应力区间；时间指数 $n \\approx 1/6$（$\\text{H}_2$ 扩散主导），电场指数 $\\gamma \\approx 3\\text{–}6$。",
+      "vars": [
+       [
+        "E_{\\text{ox}}",
+        "栅介质等效电场（$|V_{GS} - V_{th}|/\\text{EOT}$）",
+        "\\text{MV/cm}"
+       ],
+       [
+        "E_a",
+        "固定时间下 $\\Delta V_{th}$ 的表观激活能（约 $0.1\\text{–}0.2\\text{ eV}$）",
+        "\\text{eV}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数（$8.617\\times 10^{-5}\\text{ eV/K}$）",
+        "\\text{eV/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\text{K}"
+       ],
+       [
+        "t",
+        "应力时间",
+        "\\text{s}"
+       ],
+       [
+        "n",
+        "时间幂律指数（约 $0.16\\text{–}0.25$）",
+        "1"
+       ],
+       [
+        "A,\\gamma",
+        "工艺相关系数与电场加速指数",
+        "\\text{视单位而定}, 1"
+       ]
+      ]
+     },
+     {
+      "name": "反应-扩散界面平衡方程",
+      "tex": "\\frac{\\mathrm{d}N_{it}}{\\mathrm{d}t} = k_F (N_0 - N_{it}) - k_R N_{it} N_H(0,t), \\quad \\frac{\\partial N_H}{\\partial t} = D_H \\frac{\\partial^2 N_H}{\\partial x^2}",
+      "meaning": "R-D 模型的核心耦合微分方程，描述界面 $\\text{Si–H}$ 键的正向断裂、逆向再钝化及氢物种向介质一维扩散。",
+      "vars": [
+       [
+        "N_0",
+        "初始未断 $\\text{Si–H}$ 键面密度",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "k_F, k_R",
+        "正向断键与逆向退火速率常数",
+        "\\text{s}^{-1}, \\text{cm}^3/\\text{s}"
+       ],
+       [
+        "N_H(x,t)",
+        "距界面 $x$ 处氢物种浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "D_H",
+        "氢物种在介质中的扩散系数",
+        "\\text{cm}^2/\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在反应-扩散（R-D）模型中，当应力时间远大于初期瞬态后，断键与再钝化近似处于准平衡（$\\mathrm{d}N_{it}/\\mathrm{d}t \\approx 0$）且断键比例较小（$N_{it} \\ll N_0$），得到 $N_{it} \\cdot N_H(0,t) \\approx (k_F/k_R) N_0$。",
+     "由一维菲克扩散方程，时间 $t$ 内氢原子从界面扩散出去的特征深度约为 $\\sqrt{D_H t}$，采用三角形浓度剖面近似，氧化层中总氢量等于断键数：$N_{it} \\approx \\frac{1}{2} N_H(0,t)\\sqrt{D_H t}$。",
+     "将 $N_H(0,t) \\approx 2 N_{it}/\\sqrt{D_H t}$ 代入准平衡式，得 $N_{it}^2 \\propto (k_F/k_R) N_0 \\sqrt{D_H t}$，故单原子氢扩散时 $N_{it} \\propto (D_H t)^{1/4}$。",
+     "若界面释放的氢迅速二聚为分子 $\\text{H}_2$（平衡关系 $N_{\\text{H}_2} \\propto N_H^2$），则质量守恒变为 $N_{it} \\propto N_{\\text{H}_2}(0,t)\\sqrt{D_{\\text{H}_2} t} \\propto N_H(0,t)^2 \\sqrt{D_{\\text{H}_2} t}$。",
+     "把 $N_H(0,t) \\propto 1/N_{it}$ 代入上式，立即推出 $N_{it}^3 \\propto \\sqrt{D_{\\text{H}_2} t}$，即 $N_{it}(t) \\propto (D_{\\text{H}_2} t)^{1/6}$，这与现代测量中常观测到的 $n \\approx 1/6$ 高度吻合。",
+     "令 $|\\Delta V_{th}(\\tau)| = \\Delta V_{th,\\text{crit}}$ 反解器件寿命 $\\tau$，可得 $\\tau \\propto E_{\\text{ox}}^{-\\gamma/n} \\exp[E_a/(n k_B T)]$；由此可见寿命的有效激活能 $E_{a,\\tau} = E_a/n$（约 $0.6\\text{–}1.0\\text{ eV}$），比固定时间测得的表观激活能 $E_a$ 大 $1/n$ 倍。"
+    ],
+    "example": "某 PMOS 器件等效氧化层厚度 $\\text{EOT} = 1.5\\text{ nm}$（$\\varepsilon_{\\text{ox}} = 3.9$），在 $T_1 = 125\\,^\\circ\\text{C}$（$398\\text{ K}$）、$E_{\\text{ox}} = 6.0\\text{ MV/cm}$ 的直流 NBTI 应力下，经 $t_1 = 1000\\text{ s}$ 后测得 $|\\Delta V_{th}| = 18\\text{ mV}$。已知幂律指数 $n = 1/6$，表观激活能 $E_a = 0.12\\text{ eV}$。求对应等效陷阱密度，并推算 $10$ 年（$3.15\\times 10^8\\text{ s}$）在 $125\\,^\\circ\\text{C}$ 与 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）下的漂移量。\\n第一步，计算栅氧电容：$C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$。\\n第二步，计算 $1000\\text{ s}$ 对应的有效陷阱电荷密度：$\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$。\\n第三步，按 $t^{1/6}$ 外推至 $10$ 年：时间比为 $3.15\\times 10^8 / 1000 = 3.15\\times 10^5$，$(3.15\\times 10^5)^{1/6} \\approx 8.25$，故 $125\\,^\\circ\\text{C}$ 直流 $10$ 年漂移为 $18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$（已远超典型 $50\\text{ mV}$ 寿命上限）。\\n第四步，计算降温至 $85\\,^\\circ\\text{C}$（$358\\text{ K}$）的阿伦尼乌斯因子：$\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398} - \\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$，故 $85\\,^\\circ\\text{C}$ 直流 $10$ 年漂移降至约 $100\\text{ mV}$（若计入实际电路交流恢复与更低工作电压，可进一步降至允许范围内）。",
+    "numbers": "典型表观激活能 $E_a \\approx 0.1\\text{–}0.2\\text{ eV}$（对应寿命激活能 $0.6\\text{–}1.0\\text{ eV}$）；时间幂律指数 $n \\approx 0.16\\text{–}0.20$；10 年寿命判据常取 $|\\Delta V_{th}| = 30\\text{–}50\\text{ mV}$；撤压后毫秒至秒级即可恢复 $20\\%\\text{–}50\\%$。",
+    "history": "早在 1966–1967 年，Y. Miura 与 B. E. Deal 等人就报道了负栅压高温下 MOS 电容平带电压漂移的现象；1977 年 K. O. Jeppson 与 C. M. Svensson 提出了经典的反应-扩散模型。2000 年代栅氧化层减薄至 $2\\text{ nm}$ 以下且引入氮化硅（SiON）后，NBTI 取代 HCI 成为 CMOS 最严峻的可靠性障碍，而 45 nm 及以下高-$\\kappa$ 金属栅的普及又让 PBTI 同步成为核心课题。",
+    "applications": "芯片设计流程通过老化仿真（如 Reliability SPICE）预留 BTI 时序保护带（Guardband），SRAM 单元与模拟差分对尤为敏感；工艺上通过优化栅氧氮分布、采用氘（D）替代氢钝化以及高-$\\kappa$ 退火工艺来抑制 BTI。",
+    "misconceptions": [
+     "误区：“BTI 测完应力后慢慢测 $V_{th}$ 没关系，漂移量不会变。”纠正：撤去栅偏压后微秒到毫秒内就会发生剧烈恢复，传统慢速直流扫描会漏测高达一半的真实漂移，因此工业界必须采用超快测量（On-the-fly 或微秒级脉冲 $I\\text{–}V$）。",
+     "误区：“只有 PMOS 有 BTI，NMOS 完全免疫。”纠正：在传统 $\\text{SiO}_2$ 工艺中 NMOS 的 PBTI 确实微弱，但在现代 $\\text{HfO}_2$ 高-$\\kappa$ 金属栅工艺中，电子被高-$\\kappa$ 层预存陷阱俘获导致 NMOS 的 PBTI 已与 PMOS 的 NBTI 同样关键。",
+     "误区：“BTI 和 HCI 一样，都需要很高的漏源电压 $V_{DS}$ 才能触发。”纠正：BTI 主要由垂直栅电场 $E_{\\text{ox}}$ 与温度驱动，即使 $V_{DS} = 0\\text{ V}$（例如静态待机中的反相器或 SRAM 保持态）同样会发生严重退化。"
+    ],
+    "quiz": [
+     {
+      "q": "以下哪种工作状态下，一颗 PMOS 最容易遭受严重的 NBTI 退化？",
+      "options": [
+       "低温、$V_{GS} = 0\\text{ V}$、大 $V_{DS}$",
+       "高温、强负栅压 $V_{GS} < 0$、即使 $V_{DS} = 0\\text{ V}$",
+       "低温、强正栅压 $V_{GS} > 0$",
+       "高温、栅极悬空且无任何偏置"
+      ],
+      "answer": 1,
+      "explain": "NBTI 由高温和垂直负栅压（使 PMOS 处于反型态，沟道充满空穴且氧化层存在强纵向电场）共同驱动，不需要横向漏源电压 $V_{DS}$。"
+     },
+     {
+      "q": "在反应-扩散（R-D）模型中，当 $\\text{H}_2$ 分子扩散主导长期 NBTI 动力学时，阈值电压漂移 $|\\Delta V_{th}(t)|$ 随应力时间 $t$ 的幂律指数 $n$ 约为多少？",
+      "options": [
+       "$1$（线性增长）",
+       "$1/2$",
+       "$1/6$",
+       "$-1$（随时间减小）"
+      ],
+      "answer": 2,
+      "explain": "在准平衡与 $\\text{H}_2$ 扩散主导条件下，$N_{it}^3 \\propto \\sqrt{D_{\\text{H}_2} t}$，解得 $N_{it} \\propto t^{1/6}$，即 $n \\approx 1/6 \\approx 0.167$。"
+     },
+     {
+      "q": "为什么在现代高-$\\kappa$ 金属栅（HKMG）工艺中，NMOS 的 PBTI 从几乎可以忽略变成重要可靠性问题？",
+      "options": [
+       "金属栅熔点太低",
+       "高-$\\kappa$ 介质（如 $\\text{HfO}_2$）含有较高密度的预存电子陷阱，正栅压下沟道电子易于隧穿被俘获",
+       "高-$\\kappa$ 材料完全阻挡了空穴运动",
+       "NMOS 在 HKMG 中改用空穴导电"
+      ],
+      "answer": 1,
+      "explain": "相比热生长的完美 $\\text{SiO}_2$，沉积态高-$\\kappa$ 介质（如 $\\text{HfO}_2$）中的氧空位等预存缺陷密度高得多，正栅偏压下沟道电子易隧穿进入这些陷阱引起显著的 $V_{th}$ 正漂。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Bias-temperature instability (BTI) is the gradual drift of MOSFET threshold voltage $|V_{th}|$ under sustained gate bias and elevated temperature, driven by interface bond breaking and dielectric charge trapping, with notable partial recovery once stress is removed.",
+    "analogy": "Imagine a memory-foam cushion compressed under a heavy weight in a warm room: the heavier the load (oxide field $E_{\\text{ox}}$) and the hotter the room (temperature $T$), the deeper the indentation ($|\\Delta V_{th}|$), and once you lift the weight (remove gate stress), the foam quickly springs part of the way back without fully erasing the mark. The analogy falls short because BTI is not a single mechanical creep process—it combines chemical $\\text{Si–H}$ bond dissociation plus hydrogen diffusion with quantum-mechanical carrier capture and emission across oxide traps spanning picoseconds to days.",
+    "principle": [
+     "BTI is classified by gate-bias polarity into negative BTI (NBTI) and positive BTI (PBTI). In conventional $\\text{SiO}_2$/SiON CMOS, NBTI is the dominant reliability threat in PMOS: under negative gate bias (hole inversion) at elevated temperatures ($100\\text{–}150\\,^\\circ\\text{C}$), channel holes assist the breaking of passivated $\\equiv\\text{Si–H}$ bonds at the $\\text{Si/SiO}_2$ interface, creating positively charged interface states $\\Delta N_{it}$, while holes also tunnel into near-interface oxide defects (border traps, $\\Delta N_{ot}$). Together they raise PMOS $|V_{th}|$ and degrade drive current.",
+     "With the industry transition to high-$\\kappa$ metal-gate (HKMG, e.g., $\\text{HfO}_2$) stacks, NMOS PBTI surged to comparable importance. Deposited $\\text{HfO}_2$ contains a far higher density of pre-existing oxygen-vacancy traps than thermally grown $\\text{SiO}_2$, so under positive $V_{GS}$ channel electrons tunnel into these bulk traps and shift NMOS $V_{th}$ upward. Modern CMOS timing sign-off must therefore budget aging guardbands for both PMOS NBTI and NMOS PBTI.",
+     "Two complementary frameworks describe BTI kinetics. The Reaction-Diffusion (R-D) model assumes quasi-equilibrium between $\\text{Si–H}$ bond dissociation/re-passivation at the interface and 1D Fickian diffusion of released hydrogen ($\\text{H}$ or $\\text{H}_2$) into the gate stack, yielding a power-law growth $\\Delta V_{th} \\propto t^n$ ($n \\approx 1/6$ for $\\text{H}_2$-limited diffusion). The Capture-Emission (trapping-detrapping) model treats oxide defects with broadly distributed capture and emission time constants, naturally capturing the rapid logarithmic recovery observed immediately after removing gate stress.",
+     "Moving the sliders in the interactive animation highlights how BTI contrasts with classical HCI: raising temperature $T$ or gate bias $|V_{GS}|$ (vertical field $E_{\\text{ox}}$) sharply accelerates $|\\Delta V_{th}(t)|$ (BTI is thermally activated, opposite to classic HCI). Toggling from DC stress to an AC square wave or turning stress off immediately reveals BTI's hallmark recovery—a sawtooth drop in $|\\Delta V_{th}|$ as trapped charges detrap and hydrogen re-passivates bonds. Consequently, DC stress severely overestimates aging in switching digital logic."
+    ],
+    "equations": [
+     {
+      "name": "Threshold-Voltage Shift from Trapped Charge",
+      "tex": "|\\Delta V_{th}| = \\frac{q (\\Delta N_{it} + \\Delta N_{ot})}{C_{\\text{ox}}}",
+      "meaning": "Relates $|\\Delta V_{th}|$ to interface-trap and effective oxide-charge densities under the sheet-charge approximation (all charge placed at the $\\text{Si/dielectric}$ interface; bulk oxide traps must be weighted by their spatial centroid).",
+      "vars": [
+       [
+        "\\Delta V_{th}",
+        "Threshold-voltage shift",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta N_{it}",
+        "Generated interface-trap density",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "\\Delta N_{ot}",
+        "Effective trapped oxide-charge density",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "Gate oxide capacitance per unit area ($\\varepsilon_{\\text{ox}}\\varepsilon_0 / \\text{EOT}$)",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "\\text{C}"
+       ]
+      ]
+     },
+     {
+      "name": "Power-Law Arrhenius BTI Model",
+      "tex": "|\\Delta V_{th}(t)| = A \\cdot E_{\\text{ox}}^{\\gamma} \\exp\\!\\left(-\\frac{E_a}{k_B T}\\right) t^n",
+      "meaning": "Standard DC degradation law in the unsaturated mid-to-long-term stress regime, with time exponent $n \\approx 1/6$ ($\\text{H}_2$-diffusion-limited) and field exponent $\\gamma \\approx 3\\text{–}6$.",
+      "vars": [
+       [
+        "E_{\\text{ox}}",
+        "Equivalent oxide field ($|V_{GS}-V_{th}|/\\text{EOT}$)",
+        "\\text{MV/cm}"
+       ],
+       [
+        "E_a",
+        "Apparent activation energy of $\\Delta V_{th}$ at fixed $t$ ($\\approx 0.1\\text{–}0.2\\text{ eV}$)",
+        "\\text{eV}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant ($8.617\\times 10^{-5}\\text{ eV/K}$)",
+        "\\text{eV/K}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "\\text{K}"
+       ],
+       [
+        "t",
+        "Stress duration",
+        "\\text{s}"
+       ],
+       [
+        "n",
+        "Time power-law exponent ($\\approx 0.16\\text{–}0.25$)",
+        "1"
+       ],
+       [
+        "A,\\gamma",
+        "Process prefactor and field-acceleration exponent",
+        "\\text{varies}, 1"
+       ]
+      ]
+     },
+     {
+      "name": "Reaction-Diffusion Coupled Equations",
+      "tex": "\\frac{\\mathrm{d}N_{it}}{\\mathrm{d}t} = k_F (N_0 - N_{it}) - k_R N_{it} N_H(0,t), \\quad \\frac{\\partial N_H}{\\partial t} = D_H \\frac{\\partial^2 N_H}{\\partial x^2}",
+      "meaning": "Governs forward $\\text{Si–H}$ dissociation, reverse annealing at the interface, and 1D Fickian diffusion of released hydrogen species into the dielectric.",
+      "vars": [
+       [
+        "N_0",
+        "Initial passivated $\\text{Si–H}$ bond density",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "k_F, k_R",
+        "Forward dissociation and reverse annealing rate constants",
+        "\\text{s}^{-1}, \\text{cm}^3/\\text{s}"
+       ],
+       [
+        "N_H(x,t)",
+        "Hydrogen concentration at depth $x$ and time $t$",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "D_H",
+        "Hydrogen diffusivity in the gate stack",
+        "\\text{cm}^2/\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Beyond initial transients, assume quasi-equilibrium at the interface ($\\mathrm{d}N_{it}/\\mathrm{d}t \\approx 0$) and small fractional bond breaking ($N_{it} \\ll N_0$), giving $N_{it} \\cdot N_H(0,t) \\approx (k_F/k_R) N_0$.",
+     "From 1D Fickian diffusion, released hydrogen spreads over a diffusion length $\\sim \\sqrt{D_H t}$; using a triangular concentration profile, mass conservation equates broken bonds to total diffused hydrogen: $N_{it} \\approx \\frac{1}{2} N_H(0,t)\\sqrt{D_H t}$.",
+     "Substituting $N_H(0,t) \\approx 2 N_{it}/\\sqrt{D_H t}$ yields $N_{it}^2 \\propto (k_F/k_R) N_0 \\sqrt{D_H t}$, so atomic-H diffusion gives $N_{it} \\propto (D_H t)^{1/4}$.",
+     "If released H atoms dimerize into molecular $\\text{H}_2$ ($N_{\\text{H}_2} \\propto N_H^2$), mass conservation instead reads $N_{it} \\propto N_{\\text{H}_2}(0,t)\\sqrt{D_{\\text{H}_2} t} \\propto N_H(0,t)^2 \\sqrt{D_{\\text{H}_2} t}$.",
+     "Inserting $N_H(0,t) \\propto 1/N_{it}$ gives $N_{it}^3 \\propto \\sqrt{D_{\\text{H}_2} t}$, or $N_{it}(t) \\propto (D_{\\text{H}_2} t)^{1/6}$, matching the experimentally observed $n \\approx 1/6$ slope.",
+     "Setting $|\\Delta V_{th}(\\tau)| = \\Delta V_{th,\\text{crit}}$ and solving for lifetime $\\tau$ yields $\\tau \\propto E_{\\text{ox}}^{-\\gamma/n} \\exp[E_a/(n k_B T)]$, showing that the lifetime activation energy $E_{a,\\tau} = E_a/n$ ($\\sim 0.6\\text{–}1.0\\text{ eV}$) is $1/n$ times larger than the fixed-time apparent $E_a$."
+    ],
+    "example": "A PMOS transistor with equivalent oxide thickness $\\text{EOT} = 1.5\\text{ nm}$ ($\\varepsilon_{\\text{ox}} = 3.9$) is stressed under DC NBTI at $T_1 = 125\\,^\\circ\\text{C}$ ($398\\text{ K}$) and $E_{\\text{ox}} = 6.0\\text{ MV/cm}$, showing $|\\Delta V_{th}| = 18\\text{ mV}$ after $t_1 = 1000\\text{ s}$. Using $n = 1/6$ and apparent $E_a = 0.12\\text{ eV}$, find the trapped charge density and extrapolate the 10-year ($3.15\\times 10^8\\text{ s}$) shift at $125\\,^\\circ\\text{C}$ and $85\\,^\\circ\\text{C}$ ($358\\text{ K}$).\\nStep 1: Oxide capacitance $C_{\\text{ox}} = \\frac{3.9 \\times 8.854\\times 10^{-14}\\text{ F/cm}}{1.5\\times 10^{-7}\\text{ cm}} = 2.30\\times 10^{-6}\\text{ F/cm}^2$.\\nStep 2: Effective areal trap density at $1000\\text{ s}$: $\\Delta N_{\\text{eff}} = \\frac{C_{\\text{ox}}|\\Delta V_{th}|}{q} = \\frac{2.30\\times 10^{-6} \\times 0.018}{1.602\\times 10^{-19}} \\approx 2.59\\times 10^{11}\\text{ cm}^{-2}$.\\nStep 3: Extrapolating to 10 years via $t^{1/6}$: time ratio $= 3.15\\times 10^8 / 1000 = 3.15\\times 10^5$, and $(3.15\\times 10^5)^{1/6} \\approx 8.25$, so $|\\Delta V_{th}(10\\text{ yr}, 125\\,^\\circ\\text{C})| = 18\\text{ mV} \\times 8.25 \\approx 149\\text{ mV}$ (far exceeding a typical $50\\text{ mV}$ budget).\\nStep 4: Cooling to $85\\,^\\circ\\text{C}$ ($358\\text{ K}$) multiplies the shift by $\\exp\\!\\left[\\frac{0.12}{8.617\\times 10^{-5}}\\left(\\frac{1}{398}-\\frac{1}{358}\\right)\\right] = \\exp(-0.391) \\approx 0.676$, lowering the 10-year DC shift to $\\approx 100\\text{ mV}$ (with AC recovery and lower operating $V_{DD}$ cutting it further into spec).",
+    "numbers": "Apparent $E_a \\approx 0.1\\text{–}0.2\\text{ eV}$ (lifetime $E_{a,\\tau} \\approx 0.6\\text{–}1.0\\text{ eV}$); time exponent $n \\approx 0.16\\text{–}0.20$; typical 10-year criterion $|\\Delta V_{th}| = 30\\text{–}50\\text{ mV}$; $20\\%\\text{–}50\\%$ recovery occurs within milliseconds to seconds after stress removal.",
+    "history": "Y. Miura and B. E. Deal et al. first reported negative bias-temperature flatband shifts in MOS capacitors in 1966–1967, and K. O. Jeppson and C. M. Svensson formulated the Reaction-Diffusion model in 1977. When gate oxides thinned below $2\\text{ nm}$ with nitrided oxides in the 2000s, NBTI overtook HCI as the premier CMOS aging limit, followed by PBTI rising alongside 45 nm high-$\\kappa$ metal-gate adoption.",
+    "applications": "Circuit designers use aging-aware SPICE simulators to budget BTI timing guardbands—especially in SRAM cells and matched analog differential pairs—while foundries suppress BTI via nitrogen profile engineering, deuterium passivation, and high-$\\kappa$ reliability anneals.",
+    "misconceptions": [
+     "Misconception: \"Waiting a few seconds after stress before measuring $V_{th}$ does not affect BTI results.\" Correction: Rapid recovery begins within microseconds of removing gate bias, so slow conventional DC sweeps can miss up to half the true shift; modern testing uses fast pulse or on-the-fly measurements.",
+     "Misconception: \"Only PMOS suffers from BTI; NMOS is immune.\" Correction: While NMOS PBTI was minor in pure $\\text{SiO}_2$, pre-existing electron traps in $\\text{HfO}_2$ high-$\\kappa$ stacks make NMOS PBTI a primary aging concern in advanced nodes.",
+     "Misconception: \"Like HCI, BTI requires a high drain-to-source voltage $V_{DS}$.\" Correction: BTI is driven by the vertical gate field $E_{\\text{ox}}$ and temperature, so it degrades transistors even at $V_{DS} = 0\\text{ V}$ (such as standby inverters and static SRAM cells)."
+    ],
+    "quiz": [
+     {
+      "q": "Under which bias and thermal condition does a PMOS transistor experience the most severe NBTI degradation?",
+      "options": [
+       "Low temperature, $V_{GS} = 0\\text{ V}$, high $V_{DS}$",
+       "High temperature, strong negative $V_{GS} < 0$, even with $V_{DS} = 0\\text{ V}$",
+       "Low temperature, strong positive $V_{GS} > 0$",
+       "High temperature with a floating, unbiased gate"
+      ],
+      "answer": 1,
+      "explain": "NBTI is driven by elevated temperature and a strong vertical negative gate field (inverting the PMOS channel with holes); no lateral $V_{DS}$ bias is needed."
+     },
+     {
+      "q": "In the Reaction-Diffusion model, when molecular $\\text{H}_2$ diffusion governs long-term NBTI, what is the power-law time exponent $n$ in $|\\Delta V_{th}| \\propto t^n$?",
+      "options": [
+       "$1$ (linear)",
+       "$1/2$",
+       "$1/6$",
+       "$-1$ (decaying)"
+      ],
+      "answer": 2,
+      "explain": "Quasi-equilibrium coupled with $\\text{H}_2$ dimerization and 1D diffusion yields $N_{it}^3 \\propto \\sqrt{D_{\\text{H}_2} t}$, giving $N_{it} \\propto t^{1/6}$ ($n \\approx 0.167$)."
+     },
+     {
+      "q": "Why did NMOS PBTI become a major reliability limiter in high-$\\kappa$ metal-gate (HKMG) technologies?",
+      "options": [
+       "Metal gates melt at room temperature",
+       "High-$\\kappa$ dielectrics like $\\text{HfO}_2$ contain high densities of pre-existing bulk electron traps that capture tunneling electrons under positive $V_{GS}$",
+       "High-$\\kappa$ layers block all holes from entering silicon",
+       "NMOS conducts via holes in HKMG"
+      ],
+      "answer": 1,
+      "explain": "Compared with thermally grown $\\text{SiO}_2$, deposited $\\text{HfO}_2$ has abundant oxygen-vacancy electron traps that readily capture electrons under positive gate bias, shifting NMOS $V_{th}$ upward."
+     }
+    ]
+   }
+  },
+  "tddb": {
+   "zh": {
+    "summary": "栅介质经时击穿（TDDB）是指在远低于瞬时击穿场强的长期工作电场下，栅介质内部不断累积随机缺陷并最终连通成渗流导电通道，导致绝缘失效的统计性老化现象。",
+    "analogy": "可以想象一场持续冲刷大坝的暴雨：哪怕水压远不足以瞬间冲垮坝体（低于瞬时击穿场强 $E_{\\text{BD}}$），水流也会在坝体内部随机掏出一个个微小的空洞（氧化层缺陷）；一旦某处偶然串起一条从上游直通下游的洞穴链（渗流路径），大坝便会突然溃决。这个类比在极薄栅氧（$< 3\\text{ nm}$）处会出现偏差：超薄介质的首次连通往往只形成一条高阻、充满随机电报噪声的细微漏电通道（软击穿 SBD），晶体管甚至还能勉强开关一段时间，之后才在焦耳热作用下恶化为彻底熔穿的硬击穿（HBD）。",
+    "principle": [
+     "优质热生长 $\\text{SiO}_2$ 的本征瞬时击穿场强高达 $10\\text{–}15\\text{ MV/cm}$，但在持续栅压应力下，即便工作电场只有 $4\\text{–}6\\text{ MV/cm}$，介质最终也会失效——这就是经时击穿（TDDB）。失效本质上是缺陷累积过程：高电场削弱极性 $\\text{Si–O}$ 键使其发生热化学断裂，或者穿过栅氧的隧穿电子在阳极激发热空穴并反向注入氧化层，在介质体内部随机产生中性电子陷阱。",
+     "R. Degraeve 等人提出的“渗流（Percolation）模型”给出了清晰的几何图像：假设每个缺陷是一个半径为 $r_0$（直径 $a_0 \\approx 0.4\\text{–}0.5\\text{ nm}$）的小球，随着应力时间推进，缺陷球在厚度为 $t_{\\text{ox}}$ 的栅介质中随机生成；当任意一串相邻重叠的缺陷恰好从阴极贯通到阳极时，击穿即发生。在交互动画中调薄栅氧厚度 $t_{\\text{ox}}$ 时，你会直观看到只需很少几个缺陷（甚至 $2\\text{–}4$ 个）就能搭起“桥梁”，不仅平均击穿时间 $t_{\\text{BD}}$ 骤降，不同样品间击穿时间的离散度也显著变宽。",
+     "因为只要芯片总栅极面积 $A$ 内的任意一处率先形成渗流路径就会导致整机失效，TDDB 属于典型的“最弱环（Weakest-Link）”极值统计问题，其失效时间服从威布尔（Weibull）分布。威布尔斜率 $\\beta$ 随栅氧减薄近线性下降（厚度越薄、所需串联缺陷数越少，统计随机性越大），导致面积缩放效应 $(A_1/A_2)^{1/\\beta}$ 在超薄栅氧中极其严酷：在单个小电容上测得的很长寿命，换算到含数亿晶体管的整颗芯片及 $100\\text{ ppm}$ 低失效率时，可能暴跌数个数量级。",
+     "拖动动画中的栅压 $V_G$ 和温度 $T$ 滑块可以看到剧烈的加速效应。工业界根据氧化层厚度与电场区间采用三种主流加速模型：热化学 $E$ 模型（$\\ln t_{\\text{BD}} \\propto -\\gamma E_{\\text{ox}}$，适用于中低场与较厚氧化层）、阳极空穴注入 $1/E$ 模型（$\\ln t_{\\text{BD}} \\propto G/E_{\\text{ox}}$，适用于 FN 隧穿主导区）以及超薄直接隧穿氧化层（$< 3\\text{ nm}$）常用的电压幂律模型（$t_{\\text{BD}} \\propto V_G^{-n}$，$n \\approx 40\\text{–}45$）。此外，温度升高通过阿伦尼乌斯因子 $\\exp(E_a / k_B T)$ 进一步缩短击穿寿命。"
+    ],
+    "equations": [
+     {
+      "name": "威布尔失效分布与威布尔图",
+      "tex": "F(t) = 1 - \\exp\\!\\left[-\\left(\\frac{t}{\\eta}\\right)^{\\beta}\\right] \\iff \\ln\\!\\left[-\\ln(1 - F)\\right] = \\beta \\ln\\!\\left(\\frac{t}{\\eta}\\right)",
+      "meaning": "最弱环极值统计下 TDDB 击穿时间的累积失效概率分布；在双对数威布尔坐标系中呈斜率为 $\\beta$ 的直线，适用于本征（非外源针孔缺陷）击穿总体。",
+      "vars": [
+       [
+        "F(t)",
+        "截止时间 $t$ 的累积失效概率",
+        "1"
+       ],
+       [
+        "\\eta",
+        "特征寿命（$F = 1 - e^{-1} \\approx 63.2\\%$ 对应的时间 $t_{63.2\\%}$）",
+        "\\text{s}"
+       ],
+       [
+        "\\beta",
+        "威布尔形状参数（斜率），随 $t_{\\text{ox}}$ 减小而降低",
+        "1"
+       ],
+       [
+        "t",
+        "恒定应力时间",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "栅面积与低失效率缩放律",
+      "tex": "t_{\\text{BD}}(A_2, F) = \\eta_1 \\left(\\frac{A_1}{A_2}\\right)^{1/\\beta} \\left[-\\ln(1 - F)\\right]^{1/\\beta}",
+      "meaning": "假定缺陷空间分布均匀且各子区域击穿相互独立，将小测试电容（面积 $A_1$）的特征寿命 $\\eta_1$ 换算至大芯片总栅面积 $A_2$ 及极低失效率 $F$ 处的可靠寿命。",
+      "vars": [
+       [
+        "A_1, A_2",
+        "测试器件面积与目标芯片总有效栅面积",
+        "\\text{cm}^2"
+       ],
+       [
+        "\\eta_1",
+        "面积为 $A_1$ 时的特征寿命",
+        "\\text{s}"
+       ],
+       [
+        "t_{\\text{BD}}",
+        "面积 $A_2$、失效率 $F$ 下的击穿寿命",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "热化学 $E$ 模型与超薄氧电压幂律模型",
+      "tex": "t_{\\text{BD}} = A_E \\exp(-\\gamma E_{\\text{ox}}) \\exp\\!\\left(\\frac{E_a}{k_B T}\\right), \\quad t_{\\text{BD}} \\propto V_G^{-n} \\exp\\!\\left(\\frac{E_a}{k_B T}\\right)",
+      "meaning": "左式为热化学 $E$ 模型（电场线性降低极性键断裂势垒）；右式为 $< 3\\text{ nm}$ 超薄直接隧穿氧化层常用的经验电压幂律模型（$n \\approx 40\\text{–}45$）。",
+      "vars": [
+       [
+        "E_{\\text{ox}}",
+        "栅介质电场",
+        "\\text{MV/cm}"
+       ],
+       [
+        "\\gamma",
+        "电场加速因子（典型 $3\\text{–}5\\text{ cm/MV}$）",
+        "\\text{cm/MV}"
+       ],
+       [
+        "E_a",
+        "热激活能（典型 $0.6\\text{–}0.9\\text{ eV}$）",
+        "\\text{eV}"
+       ],
+       [
+        "V_G",
+        "栅极工作电压",
+        "\\text{V}"
+       ],
+       [
+        "n",
+        "电压幂律加速指数",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "将总栅面积 $A$ 划分为 $N = A / a_0^2$ 个截面积为 $a_0^2$ 的独立微小柱体，每个柱体沿厚度方向包含 $m = t_{\\text{ox}}/a_0$ 层缺陷位点。",
+     "设应力时间 $t$ 内单个位点产生缺陷的概率为 $p(t) \\propto t^\\alpha$（假设 $p \\ll 1$），则单个柱体全部 $m$ 层都出现缺陷而导通的概率为 $p_{\\text{col}} = p(t)^m \\propto t^{m\\alpha}$。",
+     "由于所有 $N$ 个柱体并联，整个器件存活（无一柱体击穿）的概率为 $1 - F(t) = (1 - p_{\\text{col}})^N$。",
+     "当 $N$ 极大而 $p_{\\text{col}}$ 极小时，利用 $(1 - p_{\\text{col}})^N \\approx \\exp(-N p_{\\text{col}})$，立得 $F(t) = 1 - \\exp[-N p(t)^m] = 1 - \\exp[-(t/\\eta)^\\beta]$，其中威布尔斜率 $\\beta = m\\alpha \\propto t_{\\text{ox}}/a_0$，直观解释了为何氧化层越薄、$\\beta$ 越小。",
+     "对于面积分别为 $A_1$ 和 $A_2$ 的两个器件，在相同时间 $t$ 下存活概率满足 $1 - F_2(t) = [1 - F_1(t)]^{A_2/A_1}$，即 $(t/\\eta_2)^\\beta = (A_2/A_1)(t/\\eta_1)^\\beta$。",
+     "解出 $\\eta_2 = \\eta_1 (A_1/A_2)^{1/\\beta}$，再代入 $F(t)$ 反函数即得完整的面积与分位数缩放律 $t_{\\text{BD}}(A_2, F) = \\eta_1 (A_1/A_2)^{1/\\beta} [-\\ln(1-F)]^{1/\\beta}$。"
+    ],
+    "example": "某可靠性工程师对面积 $A_1 = 10^{-5}\\text{ cm}^2$、厚度 $t_{\\text{ox}} = 2.5\\text{ nm}$ 的 $\\text{SiO}_2$ 电容在加速应力 $V_1 = 3.0\\text{ V}$（$E_1 = 12\\text{ MV/cm}$）下做 TDDB 测试，测得特征寿命 $\\eta_1 = 200\\text{ s}$、威布尔斜率 $\\beta = 2.0$。采用热化学 $E$ 模型（$\\gamma = 4.0\\text{ cm/MV}$），求总栅面积 $A_2 = 0.1\\text{ cm}^2$ 的整颗芯片在工作电压 $V_2 = 1.5\\text{ V}$（$E_2 = 6.0\\text{ MV/cm}$）、目标失效率 $F = 100\\text{ ppm} = 10^{-4}$ 下的寿命。\\n第一步，由加速电场外推至工作电场（面积仍为 $A_1$）：$\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$。\\n第二步，按面积比 $A_2/A_1 = 0.1 / 10^{-5} = 10^4$ 缩放到芯片级特征寿命：$\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$。\\n第三步，缩放到 $F = 10^{-4}$（$-\\ln(1 - 10^{-4}) \\approx 10^{-4}$）：$t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$。\\n第四步，换算为年（$1\\text{ 年} \\approx 3.154\\times 10^7\\text{ s}$）：$t_{0.01\\%} = 5.30\\times 10^8 / (3.154\\times 10^7) \\approx 16.8\\text{ 年}$，满足 $10$ 年可靠性要求。",
+    "numbers": "热生长 $\\text{SiO}_2$ 瞬时击穿场强 $E_{\\text{BD}} \\approx 10\\text{–}15\\text{ MV/cm}$，长期工作场强一般限制在 $\\le 5\\text{–}6\\text{ MV/cm}$；超薄氧威布尔斜率 $\\beta \\approx 1.0\\text{–}2.0$，厚氧 $\\beta > 3$；激活能 $E_a \\approx 0.6\\text{–}0.9\\text{ eV}$；工业标准常要求 10 年、全芯片面积下失效率 $< 100\\text{ ppm}$。",
+    "history": "20 世纪 70 年代初，随着 MOS 集成电路开始量产，C. M. Osburn、D. L. Crook 等人系统研究了栅氧化层的经时击穿统计规律。1985 年 I. C. Chen、S. Holland 与胡正明提出了阳极空穴注入 $1/E$ 模型，J. W. McPherson 完善了热化学 $E$ 模型；1995–1998 年 R. Degraeve 与 J. H. Stathis 建立的渗流模型则成功统一了超薄栅氧的威布尔斜率减薄效应与软击穿现象。",
+    "applications": "TDDB 直接限定了先进逻辑器件的最高工作电压 $V_{\\text{max}}$、栅介质最小等效厚度，以及高压功率器件和后道低-$\\kappa$ 金属间介质（BEOL TDDB）的最小线间距规则。",
+    "misconceptions": [
+     "误区：“只要工作电压低于栅氧的瞬时击穿电压，氧化层就永远不会击穿。”纠正：瞬时击穿是几秒内斜坡升压测得的极限，而 TDDB 是缺陷随时间累积的渗流过程，在低于瞬时击穿场强一半的电场下经年累月依然会击穿。",
+     "误区：“只要单个小测试管寿命达到 10 年，整颗芯片就一定能用 10 年。”纠正：由于最弱环面积缩放律 $(A_1/A_2)^{1/\\beta}$，芯片总栅面积往往比测试管大 $10^4\\text{–}10^6$ 倍，且要求百 ppm 级失效率，单管寿命必须远超 10 年很多个数量级。",
+     "误区：“超薄栅氧一旦发生首次击穿，晶体管就会立刻完全死掉。”纠正：在 $< 3\\text{ nm}$ 超薄氧化层中，首次渗流连通通常表现为软击穿（SBD），漏电仅温和跳升并伴随噪声，逻辑电路有时仍可工作直到进展为硬击穿（HBD）。"
+    ],
+    "quiz": [
+     {
+      "q": "当栅氧化层厚度 $t_{\\text{ox}}$ 不断减薄时，根据渗流模型，TDDB 的威布尔斜率 $\\beta$ 会如何变化，对芯片面积缩放有何影响？",
+      "options": [
+       "$\\beta$ 增大，面积缩放带来的寿命折损变小",
+       "$\\beta$ 减小，面积缩放 $(A_1/A_2)^{1/\\beta}$ 带来的寿命折损更严酷",
+       "$\\beta$ 保持恒定不变",
+       "$\\beta$ 变为负数，面积越大寿命越长"
+      ],
+      "answer": 1,
+      "explain": "厚度越薄，连通阴阳极所需的串联缺陷数 $m$ 越少，导致威布尔斜率 $\\beta \\propto m$ 减小，击穿时间分布更宽；因此 $(A_1/A_2)^{1/\\beta}$ 的缩减因子变得更大，大面积芯片的寿命惩罚更严峻。"
+     },
+     {
+      "q": "在威布尔统计下，将有效栅面积扩大 $100$ 倍（$A_2 = 100 A_1$），若威布尔斜率 $\\beta = 2$，同一失效率对应的击穿寿命 $t_{\\text{BD}}$ 会变为原来的多少？",
+      "options": [
+       "$1/100$",
+       "$1/10$",
+       "$1/2$",
+       "$10$ 倍"
+      ],
+      "answer": 1,
+      "explain": "由面积缩放律 $t_{\\text{BD}}(A_2)/t_{\\text{BD}}(A_1) = (A_1/A_2)^{1/\\beta} = (1/100)^{1/2} = 1/10$。"
+     },
+     {
+      "q": "以下关于软击穿（SBD）与硬击穿（HBD）的描述，哪一项是正确的？",
+      "options": [
+       "软击穿只发生在厚度大于 $50\\text{ nm}$ 的厚氧化层中",
+       "硬击穿撤去电压后可以完全自愈",
+       "超薄栅氧首次形成局部渗流路径时常先出现高阻、多噪声的软击穿，随后才可能因焦耳热演变为低阻短路的硬击穿",
+       "软击穿说明氧化层内部没有任何缺陷"
+      ],
+      "answer": 2,
+      "explain": "在 $< 3\\text{ nm}$ 超薄氧化层中，首条渗流通道能量释放有限，常先呈现可控漏电增加与随机噪声的软击穿（SBD），随着电流和局域发热加剧才演变为灾难性的硬击穿（HBD）。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Time-dependent dielectric breakdown (TDDB) is the statistical wear-out of a gate insulator under prolonged electric stress far below its instantaneous breakdown field, occurring when randomly generated defects link up into a conductive percolation path.",
+    "analogy": "Think of relentless rain pressing against a dam: even when water pressure is far too low to burst the wall immediately (below $E_{\\text{BD}}$), seepage slowly carves random microscopic cavities (oxide traps) inside the concrete; the moment one random chain of cavities connects upstream to downstream (a percolation path), the dam ruptures. The analogy breaks down in ultra-thin oxides ($< 3\\text{ nm}$), where the first connected chain often creates only a noisy, resistive trickle—soft breakdown (SBD)—allowing the transistor to keep switching until Joule heating triggers a catastrophic hard breakdown (HBD).",
+    "principle": [
+     "High-quality thermally grown $\\text{SiO}_2$ withstands an intrinsic instantaneous field of $10\\text{–}15\\text{ MV/cm}$, yet under sustained bias at just $4\\text{–}6\\text{ MV/cm}$ it eventually wears out through TDDB. Stress steadily creates neutral defects inside the dielectric—either via field-assisted thermochemical breaking of strained polar $\\text{Si–O}$ bonds or via tunneling electrons generating hot holes at the anode that inject back into the oxide.",
+     "The percolation model (R. Degraeve et al.) captures this geometrically: traps are modeled as spheres of effective radius $r_0$ (diameter $a_0 \\approx 0.4\\text{–}0.5\\text{ nm}$) nucleating randomly inside thickness $t_{\\text{ox}}$ until an overlapping cluster bridges cathode to anode. Lowering the oxide-thickness slider $t_{\\text{ox}}$ in the interactive animation shows that only a handful of defects ($2\\text{–}4$) are needed to bridge an ultra-thin film, sharply reducing both the median time-to-breakdown $t_{\\text{BD}}$ and the statistical uniformity across devices.",
+     "Because any single percolation path anywhere across total gate area $A$ causes failure, TDDB obeys weakest-link extreme-value statistics described by a Weibull distribution. As $t_{\\text{ox}}$ shrinks, fewer defects are needed to span the film, so the Weibull slope $\\beta$ drops nearly linearly. A smaller $\\beta$ amplifies area scaling $(A_1/A_2)^{1/\\beta}$: a reassuring lifetime measured on one tiny test capacitor can plummet by orders of magnitude when scaled to a full chip's gate area and a $100\\text{ ppm}$ failure target.",
+     "Adjusting the gate-voltage $V_G$ and temperature $T$ sliders demonstrates extreme acceleration. Industry relies on three field/voltage models depending on thickness and field regime: the thermochemical $E$-model ($\\ln t_{\\text{BD}} \\propto -\\gamma E_{\\text{ox}}$, dominant at lower fields and thicker oxides), the anode-hole-injection $1/E$-model ($\\ln t_{\\text{BD}} \\propto G/E_{\\text{ox}}$, Fowler-Nordheim regime), and the voltage power-law model ($t_{\\text{BD}} \\propto V_G^{-n}$, $n \\approx 40\\text{–}45$) widely used for direct-tunneling ultra-thin oxides ($< 3\\text{ nm}$). Higher temperature further accelerates wear-out through an Arrhenius factor $\\exp(E_a / k_B T)$."
+    ],
+    "equations": [
+     {
+      "name": "Weibull Failure Distribution & Weibit Plot",
+      "tex": "F(t) = 1 - \\exp\\!\\left[-\\left(\\frac{t}{\\eta}\\right)^{\\beta}\\right] \\iff \\ln\\!\\left[-\\ln(1 - F)\\right] = \\beta \\ln\\!\\left(\\frac{t}{\\eta}\\right)",
+      "meaning": "Weakest-link cumulative failure distribution for intrinsic TDDB (excluding extrinsic pinhole defects); plots as a straight line of slope $\\beta$ in Weibull coordinates.",
+      "vars": [
+       [
+        "F(t)",
+        "Cumulative failure probability by time $t$",
+        "1"
+       ],
+       [
+        "\\eta",
+        "Characteristic lifetime ($t_{63.2\\%}$, where $F = 1 - e^{-1}$)",
+        "\\text{s}"
+       ],
+       [
+        "\\beta",
+        "Weibull shape parameter (slope), decreasing with thinner $t_{\\text{ox}}$",
+        "1"
+       ],
+       [
+        "t",
+        "Constant stress time",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Area & Percentile Scaling Law",
+      "tex": "t_{\\text{BD}}(A_2, F) = \\eta_1 \\left(\\frac{A_1}{A_2}\\right)^{1/\\beta} \\left[-\\ln(1 - F)\\right]^{1/\\beta}",
+      "meaning": "Scales characteristic lifetime $\\eta_1$ measured on a small test capacitor ($A_1$) to a full-chip gate area ($A_2$) and low target failure fraction $F$, assuming spatially uniform, independent defect generation.",
+      "vars": [
+       [
+        "A_1, A_2",
+        "Test-structure area and total chip active gate area",
+        "\\text{cm}^2"
+       ],
+       [
+        "\\eta_1",
+        "Characteristic lifetime at area $A_1$",
+        "\\text{s}"
+       ],
+       [
+        "t_{\\text{BD}}",
+        "Projected lifetime at area $A_2$ and failure fraction $F$",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Thermochemical $E$-Model & Voltage Power-Law",
+      "tex": "t_{\\text{BD}} = A_E \\exp(-\\gamma E_{\\text{ox}}) \\exp\\!\\left(\\frac{E_a}{k_B T}\\right), \\quad t_{\\text{BD}} \\propto V_G^{-n} \\exp\\!\\left(\\frac{E_a}{k_B T}\\right)",
+      "meaning": "Left: thermochemical $E$-model where electric field linearly lowers the polar bond-breaking barrier. Right: empirical voltage power-law ($n \\approx 40\\text{–}45$) suited to direct-tunneling oxides under $3\\text{ nm}$.",
+      "vars": [
+       [
+        "E_{\\text{ox}}",
+        "Oxide electric field",
+        "\\text{MV/cm}"
+       ],
+       [
+        "\\gamma",
+        "Field-acceleration factor (typically $3\\text{–}5\\text{ cm/MV}$)",
+        "\\text{cm/MV}"
+       ],
+       [
+        "E_a",
+        "Thermal activation energy (typically $0.6\\text{–}0.9\\text{ eV}$)",
+        "\\text{eV}"
+       ],
+       [
+        "V_G",
+        "Gate voltage",
+        "\\text{V}"
+       ],
+       [
+        "n",
+        "Voltage power-law acceleration exponent",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Divide total gate area $A$ into $N = A/a_0^2$ independent vertical columns of cross-section $a_0^2$, each containing $m = t_{\\text{ox}}/a_0$ stacked defect cells across the oxide thickness.",
+     "Let the probability that one cell becomes defective by time $t$ be $p(t) \\propto t^\\alpha$ (with $p \\ll 1$); a single column breaks down when all $m$ cells fill, with probability $p_{\\text{col}} = p(t)^m \\propto t^{m\\alpha}$.",
+     "Because all $N$ columns act in parallel, the device survives only if every column survives: $1 - F(t) = (1 - p_{\\text{col}})^N$.",
+     "For large $N$ and small $p_{\\text{col}}$, $(1 - p_{\\text{col}})^N \\approx \\exp(-N p_{\\text{col}})$, yielding the Weibull law $F(t) = 1 - \\exp[-(t/\\eta)^\\beta]$ with slope $\\beta = m\\alpha \\propto t_{\\text{ox}}/a_0$—explaining why thinner oxides have smaller $\\beta$.",
+     "Comparing areas $A_1$ and $A_2$ at the same stress time $t$, survival scales as $1 - F_2(t) = [1 - F_1(t)]^{A_2/A_1}$, so $(t/\\eta_2)^\\beta = (A_2/A_1)(t/\\eta_1)^\\beta$.",
+     "Solving gives $\\eta_2 = \\eta_1 (A_1/A_2)^{1/\\beta}$, and inverting $F(t)$ yields $t_{\\text{BD}}(A_2, F) = \\eta_1 (A_1/A_2)^{1/\\beta} [-\\ln(1-F)]^{1/\\beta}$."
+    ],
+    "example": "Small $\\text{SiO}_2$ test capacitors ($A_1 = 10^{-5}\\text{ cm}^2$, $t_{\\text{ox}} = 2.5\\text{ nm}$) stressed at $V_1 = 3.0\\text{ V}$ ($E_1 = 12\\text{ MV/cm}$) exhibit $\\eta_1 = 200\\text{ s}$ and Weibull slope $\\beta = 2.0$. Using the $E$-model with $\\gamma = 4.0\\text{ cm/MV}$, project the lifetime at $F = 100\\text{ ppm}$ ($10^{-4}$) for a full chip with gate area $A_2 = 0.1\\text{ cm}^2$ operating at $V_2 = 1.5\\text{ V}$ ($E_2 = 6.0\\text{ MV/cm}$).\\nStep 1: Field extrapolation at area $A_1$: $\\eta_1(E_2) = 200\\text{ s} \\times \\exp[4.0 \\times (12 - 6)] = 200 \\times e^{24}\\text{ s} \\approx 200 \\times 2.65\\times 10^{10} = 5.30\\times 10^{12}\\text{ s}$.\\nStep 2: Area scaling ($A_2/A_1 = 10^4$) with $\\beta = 2.0$: $\\eta_2 = 5.30\\times 10^{12} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^{10}\\text{ s}$.\\nStep 3: Percentile scaling to $F = 10^{-4}$ ($-\\ln(1-10^{-4}) \\approx 10^{-4}$): $t_{0.01\\%} = 5.30\\times 10^{10} \\times (10^{-4})^{1/2.0} = 5.30\\times 10^8\\text{ s}$.\\nStep 4: Converting to years ($3.154\\times 10^7\\text{ s/yr}$): $t_{0.01\\%} \\approx 16.8\\text{ years}$, clearing a 10-year qualification target.",
+    "numbers": "Intrinsic $\\text{SiO}_2$ breakdown field $E_{\\text{BD}} \\approx 10\\text{–}15\\text{ MV/cm}$; safe DC operating field $\\le 5\\text{–}6\\text{ MV/cm}$; Weibull slope $\\beta \\approx 1.0\\text{–}2.0$ (ultra-thin) to $> 3$ (thick); $E_a \\approx 0.6\\text{–}0.9\\text{ eV}$; typical spec $< 100\\text{ ppm}$ over 10 years at full-chip area.",
+    "history": "In the early 1970s, C. M. Osburn and D. L. Crook established the statistical foundations of oxide wear-out as MOS ICs entered volume production. In 1985, I. C. Chen, S. Holland, and Chenming Hu introduced the anode-hole-injection $1/E$-model while J. W. McPherson advanced the thermochemical $E$-model; in 1995–1998, R. Degraeve and J. H. Stathis unified ultra-thin oxide statistics and soft breakdown via percolation theory.",
+    "applications": "TDDB sets maximum safe supply voltages ($V_{\\max}$), minimum equivalent oxide thickness in logic and memory, and minimum interconnect spacing rules for back-end low-$\\kappa$ inter-metal dielectrics (BEOL TDDB).",
+    "misconceptions": [
+     "Misconception: \"Operating below the instantaneous breakdown voltage guarantees infinite oxide life.\" Correction: Instantaneous breakdown is a fast ramp test; TDDB accumulates random defects over years and will eventually fail even at half the ramp breakdown field.",
+     "Misconception: \"If a single small test capacitor survives 10 years, the full chip will too.\" Correction: Weakest-link area scaling $(A_1/A_2)^{1/\\beta}$ over $10^4\\text{–}10^6\\times$ larger chip area and $100\\text{ ppm}$ percentiles requires single-capacitor lifetimes many orders of magnitude longer than 10 years.",
+     "Misconception: \"The very first breakdown event in an ultra-thin oxide instantly kills the transistor.\" Correction: Below $3\\text{ nm}$, initial percolation usually produces soft breakdown (SBD)—a modest, noisy leakage increase—which can persist before Joule heating drives catastrophic hard breakdown (HBD)."
+    ],
+    "quiz": [
+     {
+      "q": "According to the percolation model, how does thinning the gate oxide $t_{\\text{ox}}$ change the Weibull slope $\\beta$ and chip-level area scaling?",
+      "options": [
+       "$\\beta$ increases, making area scaling less severe",
+       "$\\beta$ decreases, making area scaling $(A_1/A_2)^{1/\\beta}$ much harsher",
+       "$\\beta$ stays constant regardless of thickness",
+       "$\\beta$ becomes negative so larger chips last longer"
+      ],
+      "answer": 1,
+      "explain": "Thinner oxides require fewer defects $m$ to bridge the film, lowering $\\beta \\propto m$, broadening failure spread, and amplifying the lifetime penalty $(A_1/A_2)^{1/\\beta}$ for large-area chips."
+     },
+     {
+      "q": "Under Weibull statistics with slope $\\beta = 2$, increasing total gate area by $100\\times$ ($A_2 = 100 A_1$) multiplies the time to a given failure percentile by what factor?",
+      "options": [
+       "$1/100$",
+       "$1/10$",
+       "$1/2$",
+       "$10$"
+      ],
+      "answer": 1,
+      "explain": "From area scaling, $t_{\\text{BD}}(A_2)/t_{\\text{BD}}(A_1) = (A_1/A_2)^{1/\\beta} = (1/100)^{1/2} = 1/10$."
+     },
+     {
+      "q": "Which statement accurately compares soft breakdown (SBD) and hard breakdown (HBD)?",
+      "options": [
+       "SBD occurs only in thick oxides above $50\\text{ nm}$",
+       "HBD fully heals once bias is removed",
+       "In ultra-thin oxides, the first percolation path often causes resistive, noisy SBD before Joule heating evolves it into a low-resistance HBD short",
+       "SBD occurs without any defects forming in the oxide"
+      ],
+      "answer": 2,
+      "explain": "In $< 3\\text{ nm}$ oxides, limited power dissipation in the initial percolation filament produces a noisy, resistive leakage jump (SBD), which can later escalate into thermal runaway and permanent shorting (HBD)."
+     }
+    ]
+   }
+  },
+  "latchup": {
+   "zh": {
+    "summary": "CMOS 闩锁效应是指体硅 CMOS 中由 PMOS 与 NMOS 共同寄生的 p-n-p-n 晶闸管（SCR）结构在瞬态干扰下被触发并形成正反馈自锁，在电源与地之间产生大电流低阻通路的灾难性寄生效应。",
+    "analogy": "可以把一对互相耦合的寄生三极管想象成两个人背靠背推着两扇联动闸门：平时两人都坐着不动，但只要一阵强风（瞬态过冲电流）推开了甲的门，甲冲出去的力道又把乙的门撞开，乙反过来把甲的门顶得更死，哪怕最初那阵风早就停了，洪水（电源大电流）依然奔涌不止，除非彻底关掉总水阀（断电）。这个类比的局限在于：实际体硅中的寄生三极管并非分立零件，而是共享同一块三维硅衬底与阱区电阻网络，电流分布与电阻耦合远比两扇独立门复杂。",
+    "principle": [
+     "在标准体硅 n 阱 CMOS 反相器中，PMOS 的 $p^+$ 源区、n 阱、p 型衬底以及 NMOS 的 $n^+$ 源区天然构成一个四层 $p\\text{-}n\\text{-}p\\text{-}n$ 结构，等效于一对交叉耦合的寄生双极晶体管：纵向 PNP 管 $Q_1$（$p^+$ 源为发射极、n 阱为基极、p 衬底为集电极）与横向 NPN 管 $Q_2$（$n^+$ 源为发射极、p 衬底为基极、n 阱为集电极）。此外，n 阱自身存在寄生电阻 $R_w$（连至 $V_{DD}$），p 衬底存在寄生电阻 $R_s$（连至地）。",
+     "正常工作时，两个寄生三极管的基-射结均为零偏或反偏，处于截止状态。但在 I/O 引脚遭遇电压过冲/下冲、静电脉冲、高能粒子辐射或快速上电 $dV/dt$ 干扰时，会有瞬态电流 $I_{\\text{trig}}$ 注入衬底或阱区。一旦压降 $I_{\\text{trig}} R_s \\gtrsim 0.7\\text{ V}$（或 $I_{\\text{trig}} R_w \\gtrsim 0.7\\text{ V}$），其中一个寄生管便导通；它的集电极电流随即流过另一只管的基极并联电阻，触发另一只管导通并形成强烈正反馈。当两管电流增益乘积满足 $\\beta_n \\beta_p > 1$ 且电源能提供超过维持电流 $I_H$ 与维持电压 $V_H$ 的能量时，即便触发脉冲消失，器件仍锁定在低阻大电流状态，短时间内即可烧毁金属互连或硅片。",
+     "在交互动画中拖动各个结构与环境滑块，可以清晰验证闩锁的判据与防护手段：把衬底电阻 $R_s$ 或阱电阻 $R_w$ 调大（相当于阱/衬底接触孔离晶体管太远），触发电流 $I_{\\text{trig}}$ 与维持电流 $I_H$ 都会显著下降，稍加脉冲就会发生自锁；缩短 $n^+$ 到 $p^+$ 的横向间距会缩小横向 NPN 基区宽度、拉高 $\\beta_n$，使环路增益 $\\beta_n \\beta_p$ 急剧攀升；升高温度 $T$ 更是雪上加霜，因为硅电阻率（$R_s, R_w$）和 $\\beta$ 随温度升高而增大，同时 $V_{BE,\\text{on}}$ 以约 $-2\\text{ mV/K}$ 下降，使高温下极易闩锁。",
+     "工程上消除或抑制闩锁遵循两条铁律：一是压低增益乘积，力争 $\\beta_n \\beta_p < 1$（例如加大 $n^+$ 与 $p^+$ 间距、在 I/O 周围布置双保护环收集少数载流子，或采用绝缘体上硅 SOI、深沟槽隔离 DTI 从物理上彻底切断 $p\\text{-}n\\text{-}p\\text{-}n$ 通路）；二是压低 $R_w, R_s$ 以提高触发与维持电流（例如密集布置阱/衬底接触孔、采用高掺杂 $p^+$ 衬底上生长轻掺杂 $p$ 型外延层的 $p/p^+$ 外延片）。此外，现代先进核心电路的电源电压若低于维持电压（$V_{DD} < V_H \\approx 1.0\\text{ V}$），在物理上便无法维持自锁。"
+    ],
+    "equations": [
+     {
+      "name": "理想闩锁环路增益判据",
+      "tex": "\\beta_n \\beta_p > 1 \\iff \\alpha_n + \\alpha_p > 1",
+      "meaning": "忽略并联电阻分流（$R_w, R_s \\to \\infty$）时，交叉耦合寄生 NPN 与 PNP 形成正反馈自锁的必要条件（集总小信号与直流再生模型）。",
+      "vars": [
+       [
+        "\\beta_n, \\beta_p",
+        "寄生横向 NPN 与纵向 PNP 的共射极电流增益",
+        "1"
+       ],
+       [
+        "\\alpha_n, \\alpha_p",
+        "寄生 NPN 与 PNP 的共基极电流传输比（$\\alpha = \\beta/(\\beta+1)$）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "含寄生电阻的维持电流",
+      "tex": "I_H = \\frac{\\beta_n (\\beta_p + 1) I_{R_s} + \\beta_p (\\beta_n + 1) I_{R_w}}{\\beta_n \\beta_p - 1}, \\quad I_{R_s} = \\frac{V_{BE,\\text{on}}}{R_s}, \\; I_{R_w} = \\frac{V_{EB,\\text{on}}}{R_w}",
+      "meaning": "在集总寄生电阻模型与双管临界放大假设下，维持闩锁不熄灭所需的最小电源电流；当 $R_s, R_w$ 越小时 $I_H$ 越大，器件越难自锁。",
+      "vars": [
+       [
+        "I_H",
+        "闩锁维持电流",
+        "\\text{A}"
+       ],
+       [
+        "I_{R_s}, I_{R_w}",
+        "衬底与阱区并联电阻中的分流电流",
+        "\\text{A}"
+       ],
+       [
+        "R_s, R_w",
+        "p 衬底与 n 阱的等效寄生电阻",
+        "\\Omega"
+       ],
+       [
+        "V_{BE,\\text{on}}, V_{EB,\\text{on}}",
+        "寄生 NPN/PNP 发射结开启压降（室温约 $0.7\\text{ V}$）",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "维持电压近似式",
+      "tex": "V_H \\approx V_{BE,\\text{sat}} + V_{CE,\\text{sat}} + I_H R_{\\text{on}}",
+      "meaning": "闩锁导通后 $V_{DD}$ 与地之间的最低维持压降（通常约 $0.9\\text{–}1.5\\text{ V}$）；若电源电压 $V_{DD} < V_H$，则无法维持闩锁。",
+      "vars": [
+       [
+        "V_H",
+        "闩锁维持电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{BE,\\text{sat}}, V_{CE,\\text{sat}}",
+        "饱和三极管的基-射压降（$\\approx 0.7\\text{ V}$）与集-射压降（$\\approx 0.2\\text{ V}$）",
+        "\\text{V}"
+       ],
+       [
+        "R_{\\text{on}}",
+        "导通后阱与衬底的串联残余电阻",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在双寄生 BJT 等效电路中，令 $Q_1$（PNP）的基极电流为 $I_{B1}$、集电极电流 $I_{C1} = \\beta_p I_{B1}$，令 $Q_2$（NPN）的基极电流为 $I_{B2}$、集电极电流 $I_{C2} = \\beta_n I_{B2}$。",
+     "在 n 阱节点（$Q_1$ 基极兼 $Q_2$ 集电极）写基尔霍夫电流定律（KCL）：流向 $Q_2$ 集电极的电流等于 $Q_1$ 基极流出电流与阱电阻分流之和，即 $I_{C2} = I_{B1} + I_{R_w}$，整理得 $I_{B1} = \\beta_n I_{B2} - I_{R_w}$。",
+     "在 p 衬底节点（$Q_2$ 基极兼 $Q_1$ 集电极）写 KCL：$I_{C1} = I_{B2} + I_{R_s}$，即 $I_{B2} = \\beta_p I_{B1} - I_{R_s}$。",
+     "将 $I_{B2}$ 代入 $I_{B1}$ 的方程，消去 $I_{B2}$ 得 $I_{B1} = \\beta_n (\\beta_p I_{B1} - I_{R_s}) - I_{R_w}$，解出 $I_{B1} = \\frac{\\beta_n I_{R_s} + I_{R_w}}{\\beta_n \\beta_p - 1}$（要求分母 $\\beta_n \\beta_p > 1$ 才有正的非零解）。",
+     "维持点处总电源电流等于 $Q_1$ 发射极电流与 $R_w$ 分流之和：$I_H = I_{E1} + I_{R_w} = (\\beta_p + 1) I_{B1} + I_{R_w}$。",
+     "代入 $I_{B1}$ 并通分：$\\frac{\\beta_n(\\beta_p+1)I_{R_s} + [(\\beta_p+1)+(\\beta_n\\beta_p-1)]I_{R_w}}{\\beta_n\\beta_p - 1} = \\frac{\\beta_n(\\beta_p+1)I_{R_s} + \\beta_p(\\beta_n+1)I_{R_w}}{\\beta_n\\beta_p - 1}$，即得含并联电阻的经典维持电流公式。"
+    ],
+    "example": "某体硅 CMOS I/O 单元在 $300\\text{ K}$ 下寄生参数为 $\\beta_p = 4$、$\\beta_n = 3$、$R_w = 500\\,\\Omega$、$R_s = 200\\,\\Omega$，开启压降 $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$。求衬底触发电流与维持电流，并计算改用外延衬底与密集接触将 $R_s$ 降至 $20\\,\\Omega$ 后的变化。\\n第一步，检查环路增益：$\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$，存在自锁风险。\\n第二步，计算分流电流：$I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$（亦近似为衬底最小触发电流），$I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$。\\n第三步，计算维持电流：$I_H = \\frac{3\\times(4+1)\\times 3.5 + 4\\times(3+1)\\times 1.4}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$。\\n第四步，将 $R_s$ 减至 $20\\,\\Omega$ 后，$I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$（触发阈值提高 $10$ 倍），新维持电流 $I_H' = \\frac{15\\times 35 + 16\\times 1.4}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$，抗闩锁能力提升 $7$ 倍以上；若再通过保护环使 $\\beta_n$ 降至 $0.2$，则 $\\beta_n \\beta_p = 0.8 < 1$，实现无条件抗闩锁。",
+    "numbers": "典型寄生增益 $\\beta_p \\sim 1\\text{–}20$、$\\beta_n \\sim 0.5\\text{–}10$；维持电压 $V_H \\approx 0.9\\text{–}1.5\\text{ V}$；JEDEC 闩锁考核（JESD78）通常要求 I/O 引脚承受 $\\pm 100\\text{ mA}$ 以上注入电流与 $1.5 V_{DD}$ 过压脉冲而不触发闩锁。",
+    "history": "20 世纪 70 年代中期，随着体硅 CMOS 从航天走向商用大规模集成电路，B. L. Gregory、B. D. Shafer（1973）与 D. B. Estreich、R. W. Dutton（1976–1978）系统建模了辐射与电脉冲诱导的 CMOS 闩锁机理。1986 年 R. R. Troutman 的经典专著奠定了保护环、外延衬底与版图设计规则的工程体系，使体硅 CMOS 得以安全迈入超大规模时代。",
+    "applications": "几乎所有体硅 CMOS 芯片的版图设计规则（DRC）都包含严格的阱接触间距（Tap Rule）和 I/O 双保护环规范；在航天抗辐射芯片或高压隔离芯片中，则常直接选用 SOI 或深沟槽隔离工艺根除闩锁。",
+    "misconceptions": [
+     "误区：“只要把外部干扰信号撤掉，CMOS 闩锁就会自动恢复正常。”纠正：闩锁一旦进入正反馈再生区，就会由芯片电源 $V_{DD}$ 自我维持，撤去输入干扰不会熄灭，必须切断电源（使电压低于 $V_H$ 或电流低于 $I_H$）才能解除。",
+     "误区：“闩锁是 MOSFET 沟道导通太大引起的，和双极晶体管无关。”纠正：闩锁的真正主角是体硅 CMOS 阱区与源漏扩散区无意中构成的寄生纵向 PNP 和横向 NPN 双极晶体管，即使所有 MOSFET 栅极都关闭，寄生 SCR 依然能导通大电流。",
+     "误区：“降低芯片工作温度会更容易发生闩锁。”纠正：恰恰相反，高温下硅电阻率升高（$R_s, R_w$ 变大）、双极增益 $\\beta$ 上升且 $V_{BE,\\text{on}}$ 降低，三者叠加使高温成为闩锁最危险的工况。"
+    ],
+    "quiz": [
+     {
+      "q": "在标准体硅 n 阱 CMOS 结构中，触发闩锁后必须满足哪项条件才能靠正反馈持续自锁？",
+      "options": [
+       "寄生双极增益满足 $\\beta_n \\beta_p > 1$，且电源能提供超过 $V_H$ 与 $I_H$ 的偏置",
+       "MOSFET 栅氧化层必须先发生硬击穿",
+       "环境温度必须低于 $0\\,^\\circ\\text{C}$",
+       "必须同时给所有输入引脚施加零电平"
+      ],
+      "answer": 0,
+      "explain": "只有当交叉耦合寄生 NPN 与 PNP 的环路增益满足 $\\beta_n \\beta_p > 1$，且外部供电超过维持电压 $V_H$ 和维持电流 $I_H$ 时，正反馈才能自我维持。"
+     },
+     {
+      "q": "芯片版图中经常强制要求每隔一定距离插入 n 阱接触（$n^+$ tap）和 p 衬底接触（$p^+$ tap），其对抑制闩锁最直接的作用是什么？",
+      "options": [
+       "提高寄生三极管的 $\\beta_n$",
+       "显著降低寄生阱电阻 $R_w$ 和衬底电阻 $R_s$，从而提高触发电流与维持电流",
+       "把 CMOS 变成全 NMOS 电路",
+       "增大电源电压 $V_{DD}$"
+      ],
+      "answer": 1,
+      "explain": "密集的阱与衬底接触大幅缩短了寄生电流到电源/地的路径，降低了 $R_w$ 和 $R_s$，需要大得多的干扰电流才能产生 $0.7\\text{ V}$ 压降来导通寄生 BJT，同时也大幅提高了 $I_H$。"
+     },
+     {
+      "q": "以下哪种工艺措施能够从物理结构上最彻底地消除传统体硅 CMOS 的寄生 p-n-p-n 闩锁通路？",
+      "options": [
+       "提高衬底掺杂阻抗（使用超高阻衬底）",
+       "把 PMOS 与 NMOS 紧贴放置以节省面积",
+       "采用绝缘体上硅（SOI）工艺将每个晶体管的硅岛用埋氧层彻底隔离",
+       "将工作温度提高到 $150\\,^\\circ\\text{C}$"
+      ],
+      "answer": 2,
+      "explain": "SOI 工艺通过埋氧层（BOX）与浅沟槽将 NMOS 与 PMOS 的体区完全电学隔离，物理上消除了寄生 p-n-p-n 晶闸管结构，从而免疫传统体硅闩锁。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "CMOS latch-up is a destructive parasitic effect in bulk CMOS where an unintended four-layer p-n-p-n thyristor (SCR) formed by adjacent PMOS and NMOS wells is triggered by a transient and locks into a self-sustaining, low-impedance high-current short between $V_{DD}$ and ground.",
+    "analogy": "Imagine two people standing behind linked spring-loaded floodgates: normally both sit still, but if a gust of wind (a transient current pulse) shoves Person A's gate open, A's momentum slams open Person B's gate, and B in turn braces A's gate wide open—even after the gust vanishes, the flood ($V_{DD}$ current) keeps roaring until you shut off the main valve (power cycle). The analogy breaks down because the parasitic BJTs in bulk silicon are not discrete boxes; they share a continuous 3D resistive substrate and well network with distributed current flow.",
+    "principle": [
+     "A standard bulk n-well CMOS inverter inherently contains a four-layer $p\\text{-}n\\text{-}p\\text{-}n$ structure formed by the PMOS $p^+$ source, the n-well, the p-substrate, and the NMOS $n^+$ source. This acts as two cross-coupled parasitic bipolar transistors: a vertical PNP $Q_1$ ($p^+$ source emitter, n-well base, p-substrate collector) and a lateral NPN $Q_2$ ($n^+$ source emitter, p-substrate base, n-well collector), shunted by finite parasitic n-well resistance $R_w$ (to $V_{DD}$) and p-substrate resistance $R_s$ (to ground).",
+     "In normal operation both base-emitter junctions stay unbiased and off. However, an I/O voltage overshoot or undershoot, an ESD strike, heavy-ion radiation, or a fast power-up $dV/dt$ can inject transient current $I_{\\text{trig}}$ into the substrate or well. Once $I_{\\text{trig}} R_s \\gtrsim 0.7\\text{ V}$ (or $I_{\\text{trig}} R_w \\gtrsim 0.7\\text{ V}$), one parasitic BJT turns on and drives collector current into the other's shunt resistor, launching positive regenerative feedback. If the loop gain satisfies $\\beta_n \\beta_p > 1$ and the supply exceeds the holding voltage $V_H$ and holding current $I_H$, the path latches permanently even after the trigger disappears, quickly fusing metal lines or silicon.",
+     "Adjusting the knobs in the interactive animation makes every latch-up lever immediately visible: increasing $R_s$ or $R_w$ (simulating sparse well/substrate taps) lowers both trigger current $I_{\\text{trig}}$ and holding current $I_H$; shrinking the $n^+$-to-$p^+$ spacing narrows the lateral NPN base, boosting $\\beta_n$ and pushing $\\beta_n \\beta_p$ well above unity; and raising temperature $T$ worsens latch-up on all fronts—silicon resistivity ($R_s, R_w$) and current gains ($\\beta_n, \\beta_p$) increase while $V_{BE,\\text{on}}$ falls at roughly $-2\\text{ mV/K}$.",
+     "Latch-up immunity rests on two principles: forcing $\\beta_n \\beta_p < 1$ (via generous $n^+/p^+$ spacing, minority-carrier guard rings, or physically severing the p-n-p-n path with silicon-on-insulator (SOI) or deep trench isolation) and minimizing $R_s, R_w$ (via dense well/substrate taps and a thin epitaxial $p$-layer on a low-resistivity $p^+$ substrate). Moreover, modern low-voltage core domains operating with $V_{DD} < V_H \\approx 1.0\\text{ V}$ cannot physically sustain latch-up."
+    ],
+    "equations": [
+     {
+      "name": "Ideal Regenerative Loop-Gain Criterion",
+      "tex": "\\beta_n \\beta_p > 1 \\iff \\alpha_n + \\alpha_p > 1",
+      "meaning": "Necessary condition for regenerative latch-up in the lumped cross-coupled BJT model when shunt resistances are ignored ($R_w, R_s \\to \\infty$).",
+      "vars": [
+       [
+        "\\beta_n, \\beta_p",
+        "Common-emitter current gains of parasitic lateral NPN and vertical PNP",
+        "1"
+       ],
+       [
+        "\\alpha_n, \\alpha_p",
+        "Common-base current gains ($\\alpha = \\beta/(\\beta+1)$)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Holding Current with Shunt Resistances",
+      "tex": "I_H = \\frac{\\beta_n (\\beta_p + 1) I_{R_s} + \\beta_p (\\beta_n + 1) I_{R_w}}{\\beta_n \\beta_p - 1}, \\quad I_{R_s} = \\frac{V_{BE,\\text{on}}}{R_s}, \\; I_{R_w} = \\frac{V_{EB,\\text{on}}}{R_w}",
+      "meaning": "Minimum supply current needed to sustain latch-up under the lumped parasitic-resistor model at the edge of active-to-saturation conduction; smaller $R_s, R_w$ raise $I_H$ and harden the circuit.",
+      "vars": [
+       [
+        "I_H",
+        "Latch-up holding current",
+        "\\text{A}"
+       ],
+       [
+        "I_{R_s}, I_{R_w}",
+        "Shunt currents through substrate and well resistances",
+        "\\text{A}"
+       ],
+       [
+        "R_s, R_w",
+        "Effective parasitic p-substrate and n-well resistances",
+        "\\Omega"
+       ],
+       [
+        "V_{BE,\\text{on}}, V_{EB,\\text{on}}",
+        "Forward turn-on voltages of parasitic BJTs ($\\approx 0.7\\text{ V}$ at $300\\text{ K}$)",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Holding Voltage Approximation",
+      "tex": "V_H \\approx V_{BE,\\text{sat}} + V_{CE,\\text{sat}} + I_H R_{\\text{on}}",
+      "meaning": "Minimum supply-to-ground voltage required to maintain both parasitic BJTs in saturation (typically $0.9\\text{–}1.5\\text{ V}$); if $V_{DD} < V_H$, latch-up is impossible.",
+      "vars": [
+       [
+        "V_H",
+        "Latch-up holding voltage",
+        "\\text{V}"
+       ],
+       [
+        "V_{BE,\\text{sat}}, V_{CE,\\text{sat}}",
+        "Saturated BJT base-emitter ($\\approx 0.7\\text{ V}$) and collector-emitter ($\\approx 0.2\\text{ V}$) drops",
+        "\\text{V}"
+       ],
+       [
+        "R_{\\text{on}}",
+        "Residual series resistance of latched well and substrate",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the cross-coupled parasitic BJT model, denote PNP ($Q_1$) currents by $I_{B1}$ and $I_{C1} = \\beta_p I_{B1}$, and NPN ($Q_2$) currents by $I_{B2}$ and $I_{C2} = \\beta_n I_{B2}$.",
+     "Apply Kirchhoff's current law (KCL) at the n-well node ($Q_1$ base / $Q_2$ collector): $I_{C2} = I_{B1} + I_{R_w}$, giving $I_{B1} = \\beta_n I_{B2} - I_{R_w}$.",
+     "Apply KCL at the p-substrate node ($Q_2$ base / $Q_1$ collector): $I_{C1} = I_{B2} + I_{R_s}$, giving $I_{B2} = \\beta_p I_{B1} - I_{R_s}$.",
+     "Substitute $I_{B2}$ into the $I_{B1}$ equation: $I_{B1} = \\beta_n(\\beta_p I_{B1} - I_{R_s}) - I_{R_w}$, so $I_{B1} = \\frac{\\beta_n I_{R_s} + I_{R_w}}{\\beta_n \\beta_p - 1}$ (requiring $\\beta_n \\beta_p > 1$ for a positive solution).",
+     "At the holding point, total supply current equals $Q_1$'s emitter current plus the n-well shunt current: $I_H = I_{E1} + I_{R_w} = (\\beta_p + 1) I_{B1} + I_{R_w}$.",
+     "Substituting $I_{B1}$ and combining terms over $\\beta_n \\beta_p - 1$ gives $I_H = \\frac{\\beta_n(\\beta_p + 1) I_{R_s} + \\beta_p(\\beta_n + 1) I_{R_w}}{\\beta_n \\beta_p - 1}$."
+    ],
+    "example": "A bulk CMOS I/O cell at $300\\text{ K}$ has parasitic parameters $\\beta_p = 4$, $\\beta_n = 3$, $R_w = 500\\,\\Omega$, $R_s = 200\\,\\Omega$, and $V_{BE,\\text{on}} = V_{EB,\\text{on}} = 0.70\\text{ V}$. Find its substrate trigger current and holding current, then recalculate when an epitaxial $p/p^+$ substrate and dense taps cut $R_s$ to $20\\,\\Omega$.\\nStep 1: Check loop gain: $\\beta_n \\beta_p = 3 \\times 4 = 12 > 1$, so latch-up can be sustained.\\nStep 2: Shunt currents: $I_{R_s} = 0.70 / 200 = 3.5\\text{ mA}$ (also the approximate minimum substrate trigger current) and $I_{R_w} = 0.70 / 500 = 1.4\\text{ mA}$.\\nStep 3: Holding current: $I_H = \\frac{3(4+1)(3.5) + 4(3+1)(1.4)}{12 - 1} = \\frac{52.5 + 22.4}{11} \\approx 6.81\\text{ mA}$.\\nStep 4: Reducing $R_s$ to $20\\,\\Omega$ raises $I_{R_s}' = 0.70 / 20 = 35\\text{ mA}$ ($10\\times$ higher trigger threshold) and lifts $I_H' = \\frac{15(35) + 16(1.4)}{11} = \\frac{547.4}{11} \\approx 49.8\\text{ mA}$ (over $7\\times$ higher holding current). Adding guard rings to push $\\beta_n$ to $0.2$ makes $\\beta_n \\beta_p = 0.8 < 1$, rendering the cell unconditionally latch-up-free.",
+    "numbers": "Typical parasitic gains $\\beta_p \\sim 1\\text{–}20$, $\\beta_n \\sim 0.5\\text{–}10$; holding voltage $V_H \\approx 0.9\\text{–}1.5\\text{ V}$; JEDEC qualification (JESD78) typically requires I/O pins to survive $\\ge \\pm 100\\text{ mA}$ current injection and $1.5 V_{DD}$ overvoltage pulses without latching.",
+    "history": "In the mid-1970s as bulk CMOS moved from aerospace into mainstream ICs, B. L. Gregory and B. D. Shafer (1973) along with D. B. Estreich and R. W. Dutton (1976–1978) modeled radiation- and electrically-induced latch-up. R. R. Troutman's landmark 1986 monograph codified guard-ring, epitaxial-substrate, and layout tap rules that enabled safe VLSI bulk CMOS scaling.",
+    "applications": "Every bulk CMOS design-rule deck enforces maximum well/substrate tap spacing and double guard rings around I/O pads; radiation-hardened aerospace and high-voltage ICs often adopt SOI or deep-trench isolation to eliminate latch-up outright.",
+    "misconceptions": [
+     "Misconception: \"Once the external noise spike ends, CMOS latch-up resets on its own.\" Correction: Positive feedback keeps the parasitic SCR conducting from $V_{DD}$ indefinitely after the trigger disappears; only cycling power below $V_H$ or limiting current below $I_H$ extinguishes it.",
+     "Misconception: \"Latch-up is caused by excessive MOSFET channel conduction.\" Correction: Latch-up flows through the unintended parasitic vertical PNP and lateral NPN bipolar transistors in the wells and substrate, even when every MOSFET gate is turned completely off.",
+     "Misconception: \"Cold temperatures make latch-up easier to trigger.\" Correction: High temperature is worst-case for latch-up because silicon resistivity ($R_s, R_w$) and BJT gains rise while $V_{BE,\\text{on}}$ drops."
+    ],
+    "quiz": [
+     {
+      "q": "What condition must hold for a triggered parasitic p-n-p-n path in bulk CMOS to remain self-latched?",
+      "options": [
+       "$\\beta_n \\beta_p > 1$, with the supply exceeding both $V_H$ and $I_H$",
+       "The MOSFET gate oxide must first suffer hard breakdown",
+       "The chip must be cooled below $0\\,^\\circ\\text{C}$",
+       "All logic inputs must be grounded simultaneously"
+      ],
+      "answer": 0,
+      "explain": "Self-sustaining regeneration requires a parasitic loop gain above unity ($\\beta_n \\beta_p > 1$) plus a supply capable of delivering more than the holding voltage $V_H$ and holding current $I_H$."
+     },
+     {
+      "q": "What is the primary purpose of placing frequent n-well ($n^+$) and p-substrate ($p^+$) tap contacts across a bulk CMOS layout?",
+      "options": [
+       "To increase parasitic $\\beta_n$",
+       "To reduce parasitic resistances $R_w$ and $R_s$, raising both trigger current and holding current",
+       "To convert CMOS into all-NMOS logic",
+       "To raise the supply voltage $V_{DD}$"
+      ],
+      "answer": 1,
+      "explain": "Dense taps keep $R_w$ and $R_s$ small, forcing a much larger transient current before $I R$ drops reach $0.7\\text{ V}$ to turn on either parasitic BJT, and dramatically increasing $I_H$."
+     },
+     {
+      "q": "Which process technology physically eliminates the bulk CMOS parasitic p-n-p-n latch-up path most completely?",
+      "options": [
+       "Using a very high-resistivity bulk substrate",
+       "Placing PMOS and NMOS diffusions as close together as possible",
+       "Silicon-on-insulator (SOI), which isolates each transistor island with buried oxide",
+       "Operating the chip at $150\\,^\\circ\\text{C}$"
+      ],
+      "answer": 2,
+      "explain": "SOI surrounds each transistor body with dielectric isolation (buried oxide and trench), physically severing the four-layer p-n-p-n thyristor path."
+     }
+    ]
+   }
+  },
+  "esd": {
+   "zh": {
+    "summary": "静电放电（ESD）保护通过在芯片引脚处集成专用瞬态钳位器件，在纳秒级数千伏静电脉冲到达时迅速开启低阻泄放通道，将引脚电压钳位在核心栅氧与结击穿极限以下，防止器件烧毁。",
+    "analogy": "ESD 保护电路就像精密化工厂入口处的防爆泄压阀：平时管道维持正常工作压力（$V_{DD}$）时阀门纹丝不动，零泄漏；一旦上游突袭一道高压冲击波（静电脉冲），阀门必须在毫秒甚至纳秒间瞬间弹开，把洪峰导入专用泄洪沟（地线），使厂内脆弱的玻璃仪表（超薄栅氧化层）承受的压力始终低于破裂上限。这个类比在深亚微米多指保护管中会失效：现实中并联的数十个“泄压阀”（晶体管指条）由于负微分电阻效应，往往会出现第一个开启的指条独自抢走全部电流而瞬间熔毁，必须靠串联镇流电阻强迫大家均匀分担。",
+    "principle": [
+     "人体或自动化设备积累的静电荷在接触芯片引脚时，会在极短时间内释放安培至十几安培的浪涌电流。工业界最常用的两种考核标准是人体模型（HBM：$100\\text{ pF}$ 电容经 $1.5\\text{ k}\\Omega$ 电阻放电，特征时间 $\\tau = 150\\text{ ns}$，$2\\text{ kV}$ 对应峰值约 $1.33\\text{ A}$）与带电器件模型（CDM：芯片封装自身带电对地直接泄放，脉冲仅 $1\\text{–}5\\text{ ns}$ 但峰值高达 $5\\text{–}15\\text{ A}$）。若无保护，如此大的电流在纳秒内即可使几纳米厚的栅氧电压冲破 $5\\text{–}10\\text{ V}$ 击穿极限，或通过焦耳热将 pn 结烧出热失控熔丝。",
+     "所有 ESD 保护电路都必须精准落入狭窄的“ESD 设计窗口（Design Window）”：一方面，触发电压 $V_{t1}$ 与回滞维持电压 $V_h$ 必须高于芯片最高工作电压 $V_{DD,\\max}$（留出安全裕量，既保证平时不漏电，又防止触发后被电源自锁引发闩锁）；另一方面，在整个 ESD 峰值电流下，引脚被钳住的最高电压 $V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}}$ 必须严格低于被保护核心电路的瞬态失效电压 $V_{\\text{fail}}$。随着工艺演进，核心栅氧击穿电压不断逼近 $V_{DD}$，设计窗口正变得越来越窄。",
+     "接地栅 NMOS（ggNMOS）是最具代表性的回滞型（Snapback）ESD 钳位器件。在交互动画中升高引脚脉冲电流 $I_{\\text{ESD}}$ 时，你可以看到典型的“S 形回滞”$I\\text{–}V$ 曲线：起初漏-衬底反偏结在 $V_{t1}$ 处发生雪崩击穿，雪崩空穴电流 $I_{\\text{sub}}$ 流过衬底电阻 $R_{\\text{sub}}$，一旦 $I_{\\text{sub}} R_{\\text{sub}} \\ge 0.7\\text{ V}$，漏-衬底-源构成的寄生横向 NPN 管便导通；此后雪崩倍增因子 $M$ 只需满足 $(M-1)\\beta \\approx 1$（不再需要 $M \\to \\infty$），漏压骤降至维持电压 $V_h$，器件进入低导通电阻 $R_{\\text{on}}$ 的大电流泄放态。若继续调大电流至二次击穿电流 $I_{t2}$，局域焦耳热使硅升温至本征临界温度 $T_{\\text{crit}}$（此时 $n_i(T) \\approx N_D$），热生载流子失控引发电流细丝化与永久热毁伤。",
+     "拖动动画中的器件宽度 $W$、脉冲宽度 $t_p$ 和镇流电阻滑块时，会看到两条重要工程规律：按 Wunsch-Bell 热失效定律，单位面积失效功率随脉冲宽度满足 $P_f/A \\propto t_p^{-1/2}$，脉冲越宽器件越容易烧毁；此外，单纯增加多指 ggNMOS 宽度并不能保证所有指条同步回滞，往往需要加入非硅化区（SAB）镇流电阻抬高导通压降，确保 $V_h + I_{\\text{finger}} R_{\\text{on}} > V_{t1}$ 才能触发全部指条均匀泄流。现代先进 CMOS I/O 还广泛采用“双二极管 + RC 触发大尺寸电源钳位 MOSFET”或精心抬高 $V_h$ 的 ESD 晶闸管（SCR）——巧妙地将原本令人头疼的闩锁结构变废为宝。"
+    ],
+    "equations": [
+     {
+      "name": "HBM 放电峰值电流与储能",
+      "tex": "I_{\\text{peak}} \\approx \\frac{V_{\\text{ESD}}}{R_{\\text{HBM}}}, \\quad \\tau_{\\text{HBM}} = R_{\\text{HBM}} C_{\\text{HBM}}, \\quad E_{\\text{ESD}} = \\frac{1}{2} C_{\\text{HBM}} V_{\\text{ESD}}^2",
+      "meaning": "在钳位电压远小于静电电压（$V_{\\text{clamp}} \\ll V_{\\text{ESD}}$）且忽略寄生电感的近似下，估算标准人体模型（$C_{\\text{HBM}} = 100\\text{ pF}$，$R_{\\text{HBM}} = 1.5\\text{ k}\\Omega$）的峰值电流与时间常数。",
+      "vars": [
+       [
+        "V_{\\text{ESD}}",
+        "静电预充电压（常见考核等级 $2\\text{ kV}$）",
+        "\\text{V}"
+       ],
+       [
+        "I_{\\text{peak}}",
+        "HBM 放电峰值电流",
+        "\\text{A}"
+       ],
+       [
+        "R_{\\text{HBM}}, C_{\\text{HBM}}",
+        "人体模型等效电阻（$1.5\\text{ k}\\Omega$）与电容（$100\\text{ pF}$）",
+        "\\Omega, \\text{F}"
+       ],
+       [
+        "\\tau_{\\text{HBM}}",
+        "放电指数衰减时间常数（$150\\text{ ns}$）",
+        "\\text{s}"
+       ],
+       [
+        "E_{\\text{ESD}}",
+        "静电源总初始储能",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "ESD 钳位电压与设计窗口条件",
+      "tex": "V_{DD,\\max} < V_h < V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}} < V_{\\text{fail}}, \\quad I_{\\text{ESD}} < I_{t2}",
+      "meaning": "安全 ESD 保护必须同时满足的无闩锁下限、栅氧保护上限及热二次击穿电流裕量条件，适用于恒流 TLP 或 HBM 峰值评估。",
+      "vars": [
+       [
+        "V_h",
+        "回滞后的维持电压",
+        "\\text{V}"
+       ],
+       [
+        "V_{\\text{clamp}}",
+        "峰值电流下引脚实际钳位电压",
+        "\\text{V}"
+       ],
+       [
+        "R_{\\text{on}}",
+        "钳位器件开启后的动态导通电阻",
+        "\\Omega"
+       ],
+       [
+        "V_{\\text{fail}}",
+        "被保护核心电路的瞬态击穿电压",
+        "\\text{V}"
+       ],
+       [
+        "I_{t2}",
+        "钳位器件发生热二次击穿的极限电流",
+        "\\text{A}"
+       ]
+      ]
+     },
+     {
+      "name": "Wunsch-Bell 热二次击穿定律",
+      "tex": "\\frac{P_f}{A} = \\frac{I_{t2} V_{t2}}{A} = \\sqrt{\\pi k \\rho c_p}\\,(T_{\\text{crit}} - T_0)\\, t_p^{-1/2}",
+      "meaning": "基于一维半无限大硅块瞬态热扩散方程导出的热失效功率密度公式，适用于脉宽约 $10\\text{ ns}\\text{–}10\\,\\mu\\text{s}$ 的扩散主导区；更短脉冲趋近绝热区（$\\propto t_p^{-1}$），更长脉冲趋近稳态。",
+      "vars": [
+       [
+        "P_f / A",
+        "导致热失效的临界脉冲功率密度",
+        "\\text{W/cm}^2"
+       ],
+       [
+        "k, \\rho, c_p",
+        "硅的热导率、密度与比热容",
+        "\\text{W/(cm}\\cdot\\text{K)}, \\text{g/cm}^3, \\text{J/(g}\\cdot\\text{K)}"
+       ],
+       [
+        "T_{\\text{crit}}, T_0",
+        "结区热失控临界温度与环境初始温度",
+        "\\text{K}"
+       ],
+       [
+        "t_p",
+        "矩形等效 ESD 脉冲持续时间（TLP 常取 $100\\text{ ns}$）",
+        "\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "对于 ggNMOS 的寄生横向 NPN 管，集电极雪崩倍增使电流满足 $I_C = M(\\alpha I_E + I_{CBO})$；设发射结导通后基极电流主要靠雪崩空穴经 $R_{\\text{sub}}$ 提供，则稳态导通要求雪崩产生的空穴足以补充复合与衬底分流，理想化简为 $(M - 1)\\beta \\approx 1$。",
+     "采用 Miller 雪崩倍增近似 $M = [1 - (V_{DS}/BV_{CBO})^n]^{-1}$，代入 $(M-1)\\beta = 1$ 得 $M = 1 + 1/\\beta = (\\beta + 1)/\\beta$，从而解出回滞维持电压 $V_h \\approx BV_{CEO} = BV_{CBO} / (\\beta + 1)^{1/n} < BV_{CBO} \\approx V_{t1}$，严格解释了电压为何从 $V_{t1}$ 骤降至 $V_h$。",
+     "进入回滞低阻区后，串联体电阻与镇流电阻产生线性压降，使总钳位电压为 $V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}}$。",
+     "为求热失效极限 $I_{t2}$，将结区耗散视为恒定热流密度 $q'' = P/A$ 注入一维半无限大硅体，求解热传导方程 $\\frac{\\partial T}{\\partial t} = \\frac{k}{\\rho c_p}\\frac{\\partial^2 T}{\\partial x^2}$。",
+     "其表面温升解析解为 $\\Delta T(t_p) = \\frac{2 q''}{\\sqrt{\\pi k \\rho c_p}}\\sqrt{t_p}$（若热量向结区两侧双向对称扩散，则系数为 $1$ 而非 $2$）。",
+     "令 $\\Delta T(t_p) = T_{\\text{crit}} - T_0$，即得双向扩散下的 Wunsch-Bell 公式 $P_f/A = \\sqrt{\\pi k \\rho c_p}(T_{\\text{crit}} - T_0) t_p^{-1/2}$，揭示失效功率与脉冲宽度的平方根成反比。"
+    ],
+    "example": "某 $3.3\\text{ V}$ I/O 接口需通过 $2\\text{ kV}$ HBM 静电测试（$R_{\\text{HBM}} = 1.5\\text{ k}\\Omega$，$C_{\\text{HBM}} = 100\\text{ pF}$），被保护内部栅氧的脉冲失效电压 $V_{\\text{fail}} = 8.5\\text{ V}$。现采用多指 ggNMOS 钳位，参数为 $V_{t1} = 7.2\\text{ V}$、$V_h = 4.5\\text{ V}$、$R_{\\text{on}} = 1.8\\,\\Omega$，单位宽度二次击穿能力 $I_{t2}/W = 8\\text{ mA}/\\mu\\text{m}$（$100\\text{ ns}$ TLP 脉冲）。校验钳位电压并计算所需最小总宽度 $W_{\\min}$。\\n第一步，计算 HBM 峰值电流：$I_{\\text{ESD}} \\approx 2000\\text{ V} / 1500\\,\\Omega = 1.33\\text{ A}$。\\n第二步，校核设计窗口与钳位电压：$V_h = 4.5\\text{ V} > 3.3\\text{ V}$（满足无闩锁条件）；峰值电流下的钳位电压 $V_{\\text{clamp}} = 4.5 + 1.33 \\times 1.8 = 6.90\\text{ V} < 8.5\\text{ V}$（留有 $1.6\\text{ V}$ 栅氧安全裕量）。\\n第三步，计算最小总栅宽：$W_{\\min} = I_{\\text{ESD}} / (I_{t2}/W) = 1.33\\text{ A} / (8\\times 10^{-3}\\text{ A}/\\mu\\text{m}) \\approx 167\\,\\mu\\text{m}$；工程上通常取 $200\\text{–}250\\,\\mu\\text{m}$ 并配非硅化镇流区以保证多指均匀导通。\\n第四步，顺便估算热量：静电源总储能 $\\frac{1}{2} C_{\\text{HBM}} V_{\\text{ESD}}^2 = 200\\,\\mu\\text{J}$，但绝大部分消耗在 $1.5\\text{ k}\\Omega$ 电阻中，钳位管自身仅吸收 $V_h C V_{\\text{ESD}} + \\frac{1}{2} R_{\\text{on}} I_{\\text{ESD}}^2 \\tau \\approx 0.90 + 0.24 = 1.14\\,\\mu\\text{J}$（峰值瞬时功率约 $9.2\\text{ W}$）。",
+    "numbers": "标准 HBM：$100\\text{ pF} + 1.5\\text{ k}\\Omega$（$2\\text{ kV} \\Rightarrow 1.33\\text{ A}$，$\\tau = 150\\text{ ns}$）；CDM 脉宽 $1\\text{–}5\\text{ ns}$、峰值 $5\\text{–}15\\text{ A}$；典型 ggNMOS 单位宽度耐流 $I_{t2}/W \\approx 5\\text{–}12\\text{ mA}/\\mu\\text{m}$，SCR 可达 $30\\text{–}80\\text{ mA}/\\mu\\text{m}$；芯片级通常考核 $\\ge 2\\text{ kV}$ HBM 与 $\\ge 500\\text{ V}$ CDM。",
+    "history": "20 世纪 70–80 年代，随着 MOS 栅氧化层减薄至百纳米以下，静电毁伤成为电子制造中最大的隐形杀手；D. C. Wunsch 与 R. R. Bell（1968）奠定了半导体热脉冲失效模型，1985 年 T. J. Maloney 与 N. Khurana 引入的传输线脉冲（TLP）测试技术则彻底革新了片上 ESD 器件（如 ggNMOS、双二极管与 ESD-SCR）的定量表征与设计。",
+    "applications": "几乎每颗现代集成电路的每个外部焊盘（I/O、电源与地）都必须配备片上 ESD 保护网络；在高速射频（RF）与 SerDes 接口中，设计者还必须在强泄放能力与极低寄生电容（几十 fF 级）之间精妙折中。",
+    "misconceptions": [
+     "误区：“ESD 保护管的维持电压 $V_h$ 越低越好，这样钳位电压最低、最安全。”纠正：如果 $V_h$ 低于芯片最高工作电压 $V_{DD,\\max}$，一旦ESD或噪声触发保护管，芯片自身电源就会把保护管死死锁在导通状态，引发致命的电源闩锁烧毁。",
+     "误区：“HBM $2\\text{ kV}$ 的静电会把芯片里所有 $200\\,\\mu\\text{J}$ 能量都灌进保护管里。”纠正：HBM 等效电路串联了 $1.5\\text{ k}\\Omega$ 电阻，而开启后的钳位管压降仅几伏，因此超过 $99\\%$ 的能量耗散在外部 $1.5\\text{ k}\\Omega$ 电阻上，只有约 $1\\,\\mu\\text{J}$ 量级落在片上保护管中。",
+     "误区：“只要通过了 $2\\text{ kV}$ HBM 测试，芯片就能自动免疫 CDM 静电。”纠正：CDM 脉冲上升时间在亚纳秒级、峰值电流高达十安培且电流路径从内部衬底向外冲，很多开启较慢的 HBM 保护结构来不及响应，往往需要额外靠近核心栅极加装二级 CDM 钳位。"
+    ],
+    "quiz": [
+     {
+      "q": "在设计电源电压为 $3.3\\text{ V}$、核心栅氧脉冲失效电压为 $8.0\\text{ V}$ 的芯片 ESD 钳位器件时，以下哪组参数（$V_{t1}, V_h, V_{\\text{clamp}}$）最合理？",
+      "options": [
+       "$V_{t1} = 2.5\\text{ V}$，$V_h = 1.5\\text{ V}$，$V_{\\text{clamp}} = 3.0\\text{ V}$",
+       "$V_{t1} = 6.5\\text{ V}$，$V_h = 4.2\\text{ V}$，$V_{\\text{clamp}} = 6.8\\text{ V}$",
+       "$V_{t1} = 9.5\\text{ V}$，$V_h = 5.0\\text{ V}$，$V_{\\text{clamp}} = 9.0\\text{ V}$",
+       "$V_{t1} = 6.0\\text{ V}$，$V_h = 2.0\\text{ V}$，$V_{\\text{clamp}} = 4.5\\text{ V}$"
+      ],
+      "answer": 1,
+      "explain": "必须同时满足 $V_h > V_{DD,\\max}$（防闩锁，排除 A、D）以及 $V_{t1}, V_{\\text{clamp}} < V_{\\text{fail}}$（保护栅氧，排除 C），只有选项 B 完整落在 ESD 设计窗口内。"
+     },
+     {
+      "q": "在 ggNMOS 发生“回滞（Snapback）”的过程中，漏源电压从触发电压 $V_{t1}$ 骤降至更低的维持电压 $V_h$，其核心物理原因是什么？",
+      "options": [
+       "栅氧化层发生软击穿",
+       "寄生横向 NPN 晶体管导通后，维持电流只需 $(M-1)\\beta \\approx 1$ 即可，不再需要接近纯雪崩击穿所需的无穷大倍增因子 $M$",
+       "沟道电子迁移率瞬间增加十倍",
+       "器件温度降到绝对零度"
+      ],
+      "answer": 1,
+      "explain": "雪崩击穿产生衬底电流使寄生横向 NPN 开启后，双极放大效应提供了额外载流子反馈，只需小得多的雪崩倍增因子 $M = 1 + 1/\\beta$ 就能维持导通，因此所需漏压回落至 $BV_{CEO} < BV_{CBO}$。"
+     },
+     {
+      "q": "根据 Wunsch-Bell 热二次击穿定律，当 ESD 矩形脉冲的持续时间 $t_p$ 延长为原来的 $4$ 倍（仍处于热扩散主导区）时，器件单位面积所能承受的临界失效功率 $P_f/A$ 变为原来的多少？",
+      "options": [
+       "$4$ 倍",
+       "$2$ 倍",
+       "$1/2$",
+       "$1/4$"
+      ],
+      "answer": 2,
+      "explain": "在热扩散主导区 $P_f/A \\propto t_p^{-1/2}$，脉宽变为 $4$ 倍时，临界功率密度变为 $4^{-1/2} = 1/2$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Electrostatic discharge (ESD) protection places specialized transient clamps at chip pads that stay completely off during normal operation yet snap into a low-impedance shunt path within nanoseconds to clamp kilovolt surges safely below core breakdown limits.",
+    "analogy": "An on-chip ESD clamp works like an emergency relief valve at the inlet of a chemical plant: at normal line pressure ($V_{DD}$) it stays tightly sealed with zero leak, but when a high-pressure shockwave (an ESD strike) hits, it must pop open in nanoseconds and divert the flood into a drain (ground) so fragile glass gauges inside (ultra-thin gate oxides) never see overpressure. The analogy breaks down in multi-finger clamps, where negative differential resistance can make the first finger to turn on hog all the current and melt unless ballast resistance forces every finger to share the load uniformly.",
+    "principle": [
+     "Electrostatic charge built up on humans or handling machinery discharges amps to tens of amps into IC pins over nanoseconds. Two standard stress models govern qualification: the Human Body Model (HBM: a $100\\text{ pF}$ capacitor discharging through $1.5\\text{ k}\\Omega$, time constant $\\tau = 150\\text{ ns}$, giving $\\approx 1.33\\text{ A}$ peak at $2\\text{ kV}$) and the Charged Device Model (CDM: the chip package itself discharging directly to ground in $1\\text{–}5\\text{ ns}$ with sub-nanosecond rise times and $5\\text{–}15\\text{ A}$ peaks). Without protection, such pulses instantly rupture thin gate oxides ($5\\text{–}10\\text{ V}$) or melt silicon junctions via Joule heating.",
+     "Every ESD clamp must fit inside a strict \"ESD design window\": both its trigger voltage $V_{t1}$ and holding voltage $V_h$ must stay above the maximum supply voltage $V_{DD,\\max}$ (preventing leakage and supply-driven latch-up), while its clamping voltage at peak ESD current, $V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}}$, must stay safely below the protected circuit's transient failure voltage $V_{\\text{fail}}$. As gate oxides thin toward $V_{DD}$, this design window grows steadily narrower.",
+     "The grounded-gate NMOS (ggNMOS) illustrates snapback ESD clamping. Sweeping the ESD current slider $I_{\\text{ESD}}$ in the interactive animation traces a classic S-shaped snapback $I\\text{–}V$ curve: the reverse-biased drain-substrate junction first avalanches at $V_{t1}$, sending hole current $I_{\\text{sub}}$ through substrate resistance $R_{\\text{sub}}$ until $I_{\\text{sub}} R_{\\text{sub}} \\ge 0.7\\text{ V}$ turns on the parasitic lateral NPN (drain collector, substrate base, source emitter). Once bipolar gain $\\beta$ kicks in, conduction requires only $(M-1)\\beta \\approx 1$ rather than $M \\to \\infty$, so voltage snaps back from $V_{t1}$ to a lower holding voltage $V_h$ with low on-resistance $R_{\\text{on}}$. Pushing current up to the second-breakdown threshold $I_{t2}$ heats silicon to its critical intrinsic temperature $T_{\\text{crit}}$ (where $n_i(T) \\approx N_D$), triggering thermal runaway, current filamentation, and permanent destruction.",
+     "Moving the device-width $W$, pulse-width $t_p$, and ballasting sliders highlights two key engineering rules: by the Wunsch-Bell thermal law, failure power density scales as $P_f/A \\propto t_p^{-1/2}$ (longer pulses melt devices at lower power), and wide multi-finger ggNMOS clamps need silicide-blocked ballast resistance so that $V_h + I_{\\text{finger}} R_{\\text{on}} > V_{t1}$ forces all fingers to trigger together. Modern CMOS I/Os also widely pair dual steering diodes with RC-triggered rail-clamp bigFETs—or use latch-up-hardened ESD silicon-controlled rectifiers (SCRs) that deliberately harness the very thyristor physics that bulk CMOS layouts try to suppress."
+    ],
+    "equations": [
+     {
+      "name": "HBM Peak Current & Stored Energy",
+      "tex": "I_{\\text{peak}} \\approx \\frac{V_{\\text{ESD}}}{R_{\\text{HBM}}}, \\quad \\tau_{\\text{HBM}} = R_{\\text{HBM}} C_{\\text{HBM}}, \\quad E_{\\text{ESD}} = \\frac{1}{2} C_{\\text{HBM}} V_{\\text{ESD}}^2",
+      "meaning": "Estimates peak discharge current, decay constant, and total stored energy for the standard Human Body Model ($C_{\\text{HBM}} = 100\\text{ pF}$, $R_{\\text{HBM}} = 1.5\\text{ k}\\Omega$) assuming $V_{\\text{clamp}} \\ll V_{\\text{ESD}}$ and negligible series inductance.",
+      "vars": [
+       [
+        "V_{\\text{ESD}}",
+        "Pre-charge ESD stress voltage (common spec $2\\text{ kV}$)",
+        "\\text{V}"
+       ],
+       [
+        "I_{\\text{peak}}",
+        "Peak HBM discharge current",
+        "\\text{A}"
+       ],
+       [
+        "R_{\\text{HBM}}, C_{\\text{HBM}}",
+        "HBM series resistance ($1.5\\text{ k}\\Omega$) and capacitance ($100\\text{ pF}$)",
+        "\\Omega, \\text{F}"
+       ],
+       [
+        "\\tau_{\\text{HBM}}",
+        "Exponential decay time constant ($150\\text{ ns}$)",
+        "\\text{s}"
+       ],
+       [
+        "E_{\\text{ESD}}",
+        "Total energy initially stored on HBM capacitor",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "ESD Design Window & Clamping Voltage",
+      "tex": "V_{DD,\\max} < V_h < V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}} < V_{\\text{fail}}, \\quad I_{\\text{ESD}} < I_{t2}",
+      "meaning": "Simultaneous requirements for latch-up immunity ($V_h > V_{DD,\\max}$), core oxide protection ($V_{\\text{clamp}} < V_{\\text{fail}}$), and thermal survival ($I_{\\text{ESD}} < I_{t2}$) evaluated at peak HBM or 100 ns TLP current.",
+      "vars": [
+       [
+        "V_h",
+        "Post-snapback holding voltage",
+        "\\text{V}"
+       ],
+       [
+        "V_{\\text{clamp}}",
+        "Pad clamping voltage at peak ESD current",
+        "\\text{V}"
+       ],
+       [
+        "R_{\\text{on}}",
+        "Dynamic on-resistance in high-current conduction",
+        "\\Omega"
+       ],
+       [
+        "V_{\\text{fail}}",
+        "Transient failure voltage of protected core circuit",
+        "\\text{V}"
+       ],
+       [
+        "I_{t2}",
+        "Thermal second-breakdown current limit",
+        "\\text{A}"
+       ]
+      ]
+     },
+     {
+      "name": "Wunsch-Bell Thermal Breakdown Law",
+      "tex": "\\frac{P_f}{A} = \\frac{I_{t2} V_{t2}}{A} = \\sqrt{\\pi k \\rho c_p}\\,(T_{\\text{crit}} - T_0)\\, t_p^{-1/2}",
+      "meaning": "Critical failure power density from 1D transient heat diffusion into silicon, valid in the diffusive pulse regime ($10\\text{ ns} \\lesssim t_p \\lesssim 10\\,\\mu\\text{s}$); shorter pulses approach adiabatic scaling ($\\propto t_p^{-1}$).",
+      "vars": [
+       [
+        "P_f / A",
+        "Critical failure power density",
+        "\\text{W/cm}^2"
+       ],
+       [
+        "k, \\rho, c_p",
+        "Thermal conductivity, density, and specific heat of Si",
+        "\\text{W/(cm}\\cdot\\text{K)}, \\text{g/cm}^3, \\text{J/(g}\\cdot\\text{K)}"
+       ],
+       [
+        "T_{\\text{crit}}, T_0",
+        "Critical thermal-runaway temperature and ambient temperature",
+        "\\text{K}"
+       ],
+       [
+        "t_p",
+        "Equivalent rectangular ESD pulse width (e.g., $100\\text{ ns}$ TLP)",
+        "\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the ggNMOS parasitic lateral NPN, collector avalanche multiplication yields $I_C = M(\\alpha I_E + I_{CBO})$; once the emitter-base junction turns on, steady-state self-biasing of the base by avalanche holes simplifies (neglecting shunt loss) to $(M - 1)\\beta \\approx 1$.",
+     "Substituting Miller's empirical avalanche law $M = [1 - (V_{DS}/BV_{CBO})^n]^{-1}$ into $M = 1 + 1/\\beta = (\\beta + 1)/\\beta$ gives $V_h \\approx BV_{CEO} = BV_{CBO}/(\\beta + 1)^{1/n} < BV_{CBO} \\approx V_{t1}$, explaining why the voltage snaps back sharply from $V_{t1}$ to $V_h$.",
+     "Once in low-impedance snapback, series silicon and ballasting resistance add a linear voltage rise: $V_{\\text{clamp}} = V_h + I_{\\text{ESD}} R_{\\text{on}}$.",
+     "To find the thermal second-breakdown limit $I_{t2}$, model junction Joule heating as a constant heat flux $q'' = P/A$ diffusing into a 1D semi-infinite silicon block via $\\frac{\\partial T}{\\partial t} = \\frac{k}{\\rho c_p}\\frac{\\partial^2 T}{\\partial x^2}$.",
+     "The junction temperature rise at pulse end $t_p$ is $\\Delta T(t_p) = \\frac{q''}{\\sqrt{\\pi k \\rho c_p}}\\sqrt{t_p}$ for symmetric two-sided heat flow into both sides of the junction (twice as large for one-sided flow).",
+     "Setting $\\Delta T(t_p) = T_{\\text{crit}} - T_0$ yields the Wunsch-Bell relation $P_f/A = \\sqrt{\\pi k \\rho c_p}(T_{\\text{crit}} - T_0) t_p^{-1/2}$, showing inverse-square-root dependence on pulse width."
+    ],
+    "example": "A $3.3\\text{ V}$ I/O pad must pass a $2\\text{ kV}$ HBM test ($R_{\\text{HBM}} = 1.5\\text{ k}\\Omega$, $C_{\\text{HBM}} = 100\\text{ pF}$) while protecting an internal gate oxide with pulsed failure voltage $V_{\\text{fail}} = 8.5\\text{ V}$. A multi-finger ggNMOS clamp has $V_{t1} = 7.2\\text{ V}$, $V_h = 4.5\\text{ V}$, $R_{\\text{on}} = 1.8\\,\\Omega$, and 100 ns TLP second-breakdown strength $I_{t2}/W = 8\\text{ mA}/\\mu\\text{m}$. Verify the clamping voltage and find the minimum width $W_{\\min}$.\\nStep 1: Peak HBM current $I_{\\text{ESD}} \\approx 2000\\text{ V} / 1500\\,\\Omega = 1.33\\text{ A}$.\\nStep 2: Window check: $V_h = 4.5\\text{ V} > 3.3\\text{ V}$ (latch-up safe), and $V_{\\text{clamp}} = 4.5 + 1.33 \\times 1.8 = 6.90\\text{ V} < 8.5\\text{ V}$ ($1.6\\text{ V}$ margin below gate-oxide failure).\\nStep 3: Minimum total width $W_{\\min} = I_{\\text{ESD}} / (I_{t2}/W) = 1.33\\text{ A} / (8\\times 10^{-3}\\text{ A}/\\mu\\text{m}) \\approx 167\\,\\mu\\text{m}$ (typically sized to $200\\text{–}250\\,\\mu\\text{m}$ with silicide-blocked ballasting for uniform multi-finger turn-on).\\nStep 4: Energy check: although the HBM capacitor stores $\\frac{1}{2} C_{\\text{HBM}} V_{\\text{ESD}}^2 = 200\\,\\mu\\text{J}$, over $99\\%$ dissipates in the $1.5\\text{ k}\\Omega$ series resistor; the clamp itself absorbs only $V_h C V_{\\text{ESD}} + \\frac{1}{2} R_{\\text{on}} I_{\\text{ESD}}^2 \\tau \\approx 0.90 + 0.24 = 1.14\\,\\mu\\text{J}$ (peak power $\\approx 9.2\\text{ W}$).",
+    "numbers": "HBM: $100\\text{ pF} + 1.5\\text{ k}\\Omega$ ($1.33\\text{ A}$ at $2\\text{ kV}$, $\\tau = 150\\text{ ns}$); CDM: $1\\text{–}5\\text{ ns}$ width, $5\\text{–}15\\text{ A}$ peak; typical 100 ns $I_{t2}/W$: $5\\text{–}12\\text{ mA}/\\mu\\text{m}$ (ggNMOS), $30\\text{–}80\\text{ mA}/\\mu\\text{m}$ (SCR); common chip-level targets $\\ge 2\\text{ kV}$ HBM and $\\ge 500\\text{ V}$ CDM.",
+    "history": "As MOS gate oxides thinned below $100\\text{ nm}$ in the 1970s–1980s, electrostatic damage became a leading field and manufacturing failure mechanism. Building on the D. C. Wunsch and R. R. Bell thermal failure model (1968), T. J. Maloney and N. Khurana's 1985 introduction of transmission-line pulse (TLP) testing revolutionized quantitative design of on-chip ggNMOS, diode, and SCR protection networks.",
+    "applications": "Virtually every external pad (I/O, power, and ground) on modern ICs integrates an on-chip ESD clamp network; in RF and high-speed SerDes links, designers carefully co-optimize ESD robustness against ultra-low parasitic capacitance (tens of femtofarads).",
+    "misconceptions": [
+     "Misconception: \"A lower holding voltage $V_h$ is always better because it clamps lower.\" Correction: If $V_h < V_{DD,\\max}$, an ESD pulse or noise glitch can latch the clamp onto the power supply, burning out the chip via supply-driven latch-up.",
+     "Misconception: \"A $2\\text{ kV}$ HBM strike dumps all $200\\,\\mu\\text{J}$ of stored energy into the on-chip clamp.\" Correction: Because the clamp voltage is only a few volts compared with $2\\text{ kV}$, over $99\\%$ of the energy dissipates in the $1.5\\text{ k}\\Omega$ series resistance, leaving roughly $1\\,\\mu\\text{J}$ in the clamp.",
+     "Misconception: \"Passing $2\\text{ kV}$ HBM guarantees survival against CDM.\" Correction: CDM pulses have sub-nanosecond rise times, higher peak currents, and discharge from the charged silicon substrate outward, often requiring fast local secondary clamps right next to thin-oxide input gates."
+    ],
+    "quiz": [
+     {
+      "q": "For a $3.3\\text{ V}$ I/O domain protecting a core oxide with transient failure voltage $V_{\\text{fail}} = 8.0\\text{ V}$, which ESD clamp parameter set ($V_{t1}, V_h, V_{\\text{clamp}}$) is safest?",
+      "options": [
+       "$V_{t1} = 2.5\\text{ V}$, $V_h = 1.5\\text{ V}$, $V_{\\text{clamp}} = 3.0\\text{ V}$",
+       "$V_{t1} = 6.5\\text{ V}$, $V_h = 4.2\\text{ V}$, $V_{\\text{clamp}} = 6.8\\text{ V}$",
+       "$V_{t1} = 9.5\\text{ V}$, $V_h = 5.0\\text{ V}$, $V_{\\text{clamp}} = 9.0\\text{ V}$",
+       "$V_{t1} = 6.0\\text{ V}$, $V_h = 2.0\\text{ V}$, $V_{\\text{clamp}} = 4.5\\text{ V}$"
+      ],
+      "answer": 1,
+      "explain": "Safe ESD design requires $V_h > V_{DD,\\max}$ to prevent latch-up (ruling out A and D) and both $V_{t1}, V_{\\text{clamp}} < V_{\\text{fail}}$ to protect the oxide (ruling out C), leaving only B inside the ESD design window."
+     },
+     {
+      "q": "What causes the drain voltage of a ggNMOS to snap back from $V_{t1}$ down to a lower holding voltage $V_h$ during ESD stress?",
+      "options": [
+       "Soft breakdown of the gate oxide",
+       "Turn-on of the parasitic lateral NPN lowers the required avalanche multiplication from $M \\to \\infty$ to $(M - 1)\\beta \\approx 1$",
+       "A tenfold jump in electron mobility",
+       "Cooling of the junction to absolute zero"
+      ],
+      "answer": 1,
+      "explain": "Once avalanche hole current turns on the parasitic lateral NPN, bipolar amplification sustains the current with a much smaller avalanche factor $M = 1 + 1/\\beta$, dropping the voltage from $BV_{CBO}$ down to $BV_{CEO}$."
+     },
+     {
+      "q": "According to the Wunsch-Bell law in the thermal diffusion regime, if a rectangular ESD pulse lasts $4\\times$ longer ($4 t_p$), how does the critical failure power density $P_f/A$ change?",
+      "options": [
+       "Increases by $4\\times$",
+       "Increases by $2\\times$",
+       "Drops to $1/2$",
+       "Drops to $1/4$"
+      ],
+      "answer": 2,
+      "explain": "Since $P_f/A \\propto t_p^{-1/2}$ in the diffusive regime, quadrupling the pulse width reduces the allowable failure power density by $4^{-1/2} = 1/2$."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "reliab": {
+   "zh": "现实中的半导体器件并非永久理想：高电场与高温会持续驱动热载流子注入（HCI）、偏压温度不稳定性（BTI）及栅介质经时击穿（TDDB）等渐进老化机制，而体硅结构中暗藏的寄生双极通路与外部瞬态冲击更可能触发 CMOS 闩锁或静电放电（ESD）烧毁。本板块从微观物理出发，串联起器件寿命统计预测、老化裕量评估以及片上防闩锁与 ESD 保护电路的核心设计法则。",
+   "en": "Real-world semiconductor devices do not remain ideal forever: intense electric fields and elevated temperatures steadily drive wear-out mechanisms such as hot-carrier injection (HCI), bias-temperature instability (BTI), and time-dependent dielectric breakdown (TDDB), while unintended parasitic paths and external transients can trigger catastrophic CMOS latch-up or electrostatic discharge (ESD) failure. This section connects those microscopic failure physics directly to statistical lifetime projection, aging guardbands, and on-chip protection engineering."
+  }
+ }
+}

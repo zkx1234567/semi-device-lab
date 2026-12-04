@@ -1,0 +1,734 @@
+{
+ "topic": {
+  "self_heating": {
+   "zh": {
+    "summary": "自热效应（Self-Heating Effect, SHE）是指半导体器件功耗在沟道局部转化为晶格热能且难以迅速散出，导致局部温度高于环境温度并反过来改变迁移率、阈值电压与可靠性的电热耦合现象。",
+    "analogy": "可以把器件沟道想象成冬天盖着厚棉被的电热丝：即使发热功率不大，只要周围隔热太好，电热丝温度就会越积越高，最终把自己“烤”到电阻改变甚至老化加速。但这个类比有两个局限：一是半导体中声子在纳米尺度下会出现界面散射，导热率不再是宏观常数；二是电流与温度之间存在双向电热反馈，温度升高既可能抑制电流（负反馈），也可能在某些偏置下进一步放大电流（正反馈引发热失控）。",
+    "principle": [
+     "当器件导通并承受偏压时，电功率 $P = I_D V_{DS}$ 主要通过焦耳热释放：载流子在漏端高场夹断区获得动能后，经由发射光学声子与声学声子将能量传递给晶格，使局部晶格温度 $T_L$ 升高至 $T_0 + \\Delta T$。在集总参数一阶热阻—热容（$R_{\\mathrm{th}}$–$C_{\\mathrm{th}}$）近似下（假设沟道温度均匀、材料导热率 $\\kappa$ 随温升变化可线性化），稳态温升正比于热阻与功耗之积 $\\Delta T = R_{\\mathrm{th}} P$。在交互动画中拉大 $V_{DS}$ 或 $V_{GS}$ 提高功耗时，可以看到沟道热点颜色迅速变亮、温度曲线抬升。",
+     "自热效应在绝缘体上硅（SOI）MOSFET、FinFET 与全环绕栅（GAA）纳米片器件中尤为严峻。室温 $300\\text{ K}$ 下体硅导热率约为 $\\kappa_{\\mathrm{Si}} \\approx 148\\text{ W/(m}\\cdot\\text{K)}$，而埋氧层（BOX）及浅槽隔离所用的 $\\mathrm{SiO}_2$ 导热率仅约 $\\kappa_{\\mathrm{SiO}_2} \\approx 1.4\\text{ W/(m}\\cdot\\text{K)}$，相差约两个数量级；此外，当硅膜厚度或鳍片宽度缩至 $20\\text{ nm}$ 以下时，声子边界散射会进一步把硅的有效导热率压低至 $10\\text{–}40\\text{ W/(m}\\cdot\\text{K)}$。拖动动画中的热阻 $R_{\\mathrm{th}}$ 或从体硅切换至 SOI/FinFET 结构时，相同功耗下的稳态 $\\Delta T$ 会骤增一个数量级。",
+     "晶格升温通过两条相反途径反馈到电流：一方面声子散射加剧，反型层载流子迁移率按 $\\mu(T) \\propto T^{-\\alpha}$ 下降（硅中声学声子主导近似下 $\\alpha \\approx 1.5$，室温反型层实测通常为 $1.5\\text{–}2.4$）；另一方面本征载流子浓度 $n_i(T)$ 指数级上升使费米势绝对值 $|\\phi_F|$ 减小，阈值电压以 $\\mathrm{d}V_{th}/\\mathrm{d}T \\approx -(1\\text{–}2)\\text{ mV/K}$ 下降。在高于零温度系数（ZTC）点的高过驱动电压下，迁移率退化占主导，$\\partial I_D / \\partial T < 0$，因此在直流 $I_D\\text{–}V_{DS}$ 输出曲线的饱和区会出现电流随 $V_{DS}$ 增大反而下降的负微分电导（NDC）；而在低于 ZTC 点的弱反型区或功率双极器件中，$\\partial I_D / \\partial T > 0$，若正反馈过强将诱发热失控（thermal runaway）。",
+     "自热具有有限的热时间常数 $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}}$（典型值从数纳秒到数百纳秒）。当器件工作在高频交流信号或极窄脉冲（脉宽 $t_p \\ll \\tau_{\\mathrm{th}}$、频率 $f \\gg f_{\\mathrm{th}} = 1/(2\\pi \\tau_{\\mathrm{th}})$）下时，晶格温度来不及跟随瞬时功耗起伏，仅响应平均功耗；在动画中缩短脉宽或提高频率，直流曲线上的负斜率会消失，恢复为真正的等温（isothermal）$I_D\\text{–}V_{DS}$ 特性。同时，由于偏置温度不稳定性（BTI）、热载流子注入（HCI）与电迁移（EM）等退化速率均服从阿伦尼乌斯（Arrhenius）规律，几十开尔文的自热温升即可将器件寿命缩短一个数量级。"
+    ],
+    "equations": [
+     {
+      "name": "稳态集总自热温升",
+      "tex": "\\Delta T = T_L - T_0 = R_{\\mathrm{th}} P = R_{\\mathrm{th}} I_D V_{DS}",
+      "meaning": "稳态下器件局部晶格温升与直流功耗成正比；基于单极点集总热路、沟道温度均匀及导热率常数近似，大温升时需考虑 $\\kappa_{\\mathrm{Si}}(T)$ 随温度下降带来的非线性加剧。",
+      "vars": [
+       [
+        "\\Delta T",
+        "晶格温升",
+        "\\mathrm{K}"
+       ],
+       [
+        "T_L",
+        "局部晶格温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "T_0",
+        "环境或衬底温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "R_{\\mathrm{th}}",
+        "等效热阻",
+        "\\mathrm{K/W}"
+       ],
+       [
+        "P",
+        "耗散电功率",
+        "\\mathrm{W}"
+       ],
+       [
+        "I_D",
+        "漏极电流",
+        "\\mathrm{A}"
+       ],
+       [
+        "V_{DS}",
+        "漏源电压",
+        "\\mathrm{V}"
+       ]
+      ]
+     },
+     {
+      "name": "阶跃功耗瞬态热响应",
+      "tex": "\\Delta T(t) = R_{\\mathrm{th}} P_0 \\left(1 - e^{-t/\\tau_{\\mathrm{th}}}\\right), \\quad \\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}}",
+      "meaning": "施加恒定阶跃功率 $P_0$ 时温升按指数趋近稳态；适用于一阶集总 RC 热模型，当脉宽 $t_p \\ll \\tau_{\\mathrm{th}}$ 时自热被显著抑制（真实三维散热通常需多阶 Foster/Cauer 热网络拟合）。",
+      "vars": [
+       [
+        "\\Delta T(t)",
+        "时刻 $t$ 的温升",
+        "\\mathrm{K}"
+       ],
+       [
+        "P_0",
+        "阶跃耗散功率",
+        "\\mathrm{W}"
+       ],
+       [
+        "\\tau_{\\mathrm{th}}",
+        "热时间常数",
+        "\\mathrm{s}"
+       ],
+       [
+        "C_{\\mathrm{th}}",
+        "等效热容",
+        "\\mathrm{J/K}"
+       ]
+      ]
+     },
+     {
+      "name": "交流小信号热阻抗",
+      "tex": "Z_{\\mathrm{th}}(\\omega) = \\frac{R_{\\mathrm{th}}}{1 + j\\omega \\tau_{\\mathrm{th}}}, \\quad f_{\\mathrm{th}} = \\frac{1}{2\\pi \\tau_{\\mathrm{th}}}",
+      "meaning": "描述晶格温度对角频率 $\\omega$ 的功耗调制的幅相响应；当 $f \\gg f_{\\mathrm{th}}$ 时 $|Z_{\\mathrm{th}}| \\to 0$，交流小信号输出电导回归等温值 $g_{ds,0}$。",
+      "vars": [
+       [
+        "Z_{\\mathrm{th}}(\\omega)",
+        "复热阻抗",
+        "\\mathrm{K/W}"
+       ],
+       [
+        "\\omega",
+        "调制角频率",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "f_{\\mathrm{th}}",
+        "热截止频率",
+        "\\mathrm{Hz}"
+       ]
+      ]
+     },
+     {
+      "name": "含自热的直流输出电导",
+      "tex": "g_{ds,\\mathrm{DC}} = \\frac{\\mathrm{d}I_D}{\\mathrm{d}V_{DS}} = \\frac{g_{ds,0} + R_{\\mathrm{th}} I_D \\left(\\partial I_D / \\partial T\\right)_{V_{DS}}}{1 - R_{\\mathrm{th}} V_{DS} \\left(\\partial I_D / \\partial T\\right)_{V_{DS}}}",
+      "meaning": "在恒定 $V_{GS}$ 下将等温输出电导 $g_{ds,0}$ 与电热反馈联系起来：当 $\\partial I_D/\\partial T < 0$ 且 $R_{\\mathrm{th}} I_D |\\partial I_D/\\partial T| > g_{ds,0}$ 时出现负微分电导（$g_{ds,\\mathrm{DC}} < 0$）；当 $\\partial I_D/\\partial T > 0$ 且分母趋近零时发生热失控。",
+      "vars": [
+       [
+        "g_{ds,\\mathrm{DC}}",
+        "直流实测输出电导",
+        "\\mathrm{S}"
+       ],
+       [
+        "g_{ds,0}",
+        "等温输出电导 $(\\partial I_D/\\partial V_{DS})_T$",
+        "\\mathrm{S}"
+       ],
+       [
+        "(\\partial I_D/\\partial T)_{V_{DS}}",
+        "恒偏压电流温度系数",
+        "\\mathrm{A/K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在固定栅源电压 $V_{GS}$ 下，将漏极电流视为漏源电压与局部晶格温度的函数 $I_D = I_D(V_{DS}, T)$，并采用稳态集总热模型 $T = T_0 + R_{\\mathrm{th}} I_D V_{DS}$。",
+     "对 $I_D$ 取全微分，得到等温项与温度变化项之和：$\\mathrm{d}I_D = g_{ds,0}\\,\\mathrm{d}V_{DS} + \\left(\\frac{\\partial I_D}{\\partial T}\\right)_{V_{DS}} \\mathrm{d}T$，其中 $g_{ds,0} = \\left(\\frac{\\partial I_D}{\\partial V_{DS}}\\right)_T$ 为无自热时的等温输出电导。",
+     "对稳态热关系式取微分，假设 $R_{\\mathrm{th}}$ 在工作点附近近似为常数：$\\mathrm{d}T = R_{\\mathrm{th}}(I_D\\,\\mathrm{d}V_{DS} + V_{DS}\\,\\mathrm{d}I_D)$。",
+     "将 $\\mathrm{d}T$ 代入 $\\mathrm{d}I_D$ 表达式并移项合并同类项：$\\mathrm{d}I_D \\left[1 - R_{\\mathrm{th}} V_{DS}\\left(\\frac{\\partial I_D}{\\partial T}\\right)_{V_{DS}}\\right] = \\left[g_{ds,0} + R_{\\mathrm{th}} I_D\\left(\\frac{\\partial I_D}{\\partial T}\\right)_{V_{DS}}\\right]\\mathrm{d}V_{DS}$。",
+     "两边相除即得含自热的直流输出电导 $g_{ds,\\mathrm{DC}} = \\frac{g_{ds,0} + R_{\\mathrm{th}} I_D (\\partial I_D / \\partial T)}{1 - R_{\\mathrm{th}} V_{DS} (\\partial I_D / \\partial T)}$。高过驱动饱和区中 $\\partial I_D/\\partial T < 0$ 使分母大于 $1$（热稳定），但分子可变为负值从而呈现负微分电导；而当 $\\partial I_D/\\partial T > 0$ 且 $R_{\\mathrm{th}} V_{DS}(\\partial I_D/\\partial T) \\to 1$ 时，$g_{ds,\\mathrm{DC}} \\to \\infty$，即热失控判据。"
+    ],
+    "example": "某 SOI NMOS 器件在环境温度 $T_0 = 300\\text{ K}$ 下工作于 $V_{DS} = 1.0\\text{ V}$、$I_D = 1.2\\text{ mA}$，测得等效热阻 $R_{\\mathrm{th}} = 2.5\\times 10^4\\text{ K/W}$，热容 $C_{\\mathrm{th}} = 2.0\\text{ pJ/K}$。① 稳态功耗 $P = I_D V_{DS} = 1.2\\times 10^{-3}\\text{ A}\\times 1.0\\text{ V} = 1.2\\text{ mW}$，稳态温升 $\\Delta T = R_{\\mathrm{th}} P = (2.5\\times 10^4\\text{ K/W})(1.2\\times 10^{-3}\\text{ W}) = 30\\text{ K}$，局部晶格温度 $T_L = 330\\text{ K}$。② 按声学声子散射近似 $\\mu(T)/\\mu(T_0) = (T_L/T_0)^{-1.5}$，迁移率比值为 $(330/300)^{-1.5} = 1.1^{-1.5} \\approx 0.867$，即仅自热一项就使迁移率下降 $13.3\\%$。③ 热时间常数 $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}} = (2.5\\times 10^4)(2.0\\times 10^{-12}) = 50\\text{ ns}$，对应热截止频率 $f_{\\mathrm{th}} = 1/(2\\pi\\tau_{\\mathrm{th}}) \\approx 3.18\\text{ MHz}$。若改用脉宽 $t_p = 5\\text{ ns}$（$0.1\\tau_{\\mathrm{th}}$）的脉冲测试，温升仅为 $\\Delta T(5\\text{ ns}) = 30\\times(1 - e^{-0.1}) \\approx 2.9\\text{ K}$，不到直流温升的 $10\\%$。",
+    "numbers": "室温导热率：体硅 $\\approx 148\\text{ W/(m}\\cdot\\text{K)}$，$\\mathrm{SiO}_2 \\approx 1.4\\text{ W/(m}\\cdot\\text{K)}$，纳米硅鳍有效值 $10\\text{–}40\\text{ W/(m}\\cdot\\text{K)}$；先进 FinFET/SOI 单管 $R_{\\mathrm{th}} \\sim 10^4\\text{–}10^5\\text{ K/W}$，$\\tau_{\\mathrm{th}} \\sim 10\\text{–}200\\text{ ns}$，直流工作温升常达 $10\\text{–}60\\text{ K}$。",
+    "history": "器件级热失控最早在 1950 年代末的功率双极晶体管二次击穿研究中被系统分析（如 Thornton 与 Simmons, 1958）。约 1990 年前后，随着 SOI CMOS 走向实用化，McDaid（1989）和斯坦福大学 Su 等人（1994）定量揭示了埋氧层引发的严重自热与负微分电导，推动了 BSIM-SOI 等电热紧凑模型的建立。2011 年后 3D FinFET 与 GAA 纳米片成为主流，即便在体硅衬底上，细窄硅鳍与周围介电隔离也使自热成为先进节点可靠性的核心瓶颈。",
+    "applications": "在模拟与射频电路中，自热会扭曲低频输出阻抗与匹配精度，因此器件参数提取普遍采用纳秒级脉冲 $I\\text{–}V$ 测试并在 SPICE 模型中引入热节点（T-node）；在先进 FinFET/GAA 与功率 GaN/SiC 芯片中，必须借助热仿真与金属互联散热通孔（thermal via）协同优化版图。",
+    "misconceptions": [
+     "误区：“只有体硅上的大功率器件才有自热，低电压先进逻辑 FinFET 功耗以毫瓦计，不会明显升温。”纠正：虽然单管功耗小，但纳米级硅鳍截面极小且被低导热介电层包围，热阻 $R_{\\mathrm{th}}$ 高达 $10^4\\text{–}10^5\\text{ K/W}$，毫瓦级功耗即可产生数十开尔文的局部热点。",
+     "误区：“直流测试中看到的饱和区负斜率（负微分电导）说明晶体管在高频逻辑开关时电流也会掉下去。”纠正：高速数字开关周期（皮秒至亚纳秒级）远小于热时间常数 $\\tau_{\\mathrm{th}}$（数十纳秒），晶格温度只跟随平均功耗而非单个开关瞬态，真正受影响的通常是直流模拟偏置与长期可靠性。",
+     "误区：“只要器件变热，漏极电流一定会越来越大并发生热失控。”纠正：MOSFET 存在零温度系数（ZTC）工作点；高于 ZTC 点的大电流区中迁移率退化占主导，升温反而压低电流（负反馈），不会发生热失控，热失控主要出现在 $\\partial I_D/\\partial T > 0$ 的弱反型区、雪崩区或双极晶体管中。"
+    ],
+    "quiz": [
+     {
+      "q": "在相同直流功耗下，SOI MOSFET 与 FinFET 的自热温升远大于传统平面体硅 MOSFET，最根本的物理原因是什么？",
+      "options": [
+       "埋氧层/周围 $\\mathrm{SiO}_2$ 导热率比体硅低约两个数量级，且纳米硅通道中的声子边界散射进一步增大了热阻 $R_{\\mathrm{th}}$",
+       "二氧化硅绝缘层漏电流极大，产生了额外的焦耳热",
+       "$\\mathrm{SiO}_2$ 界面使硅的禁带宽度 $E_g$ 减半，导致复合发热翻倍",
+       "FinFET 的等效热容 $C_{\\mathrm{th}}$ 更大，从而直接增大了稳态温升 $\\Delta T = R_{\\mathrm{th}} P$"
+      ],
+      "answer": 0,
+      "explain": "稳态温升 $\\Delta T = R_{\\mathrm{th}} P$ 由热阻而非热容决定。$\\mathrm{SiO}_2$ 导热率仅约 $1.4\\text{ W/(m}\\cdot\\text{K)}$（体硅约 $148\\text{ W/(m}\\cdot\\text{K)}$），叠加纳米尺度声子边界散射，使热量难以向下传导至衬底，$R_{\\mathrm{th}}$ 显著升高。"
+     },
+     {
+      "q": "在较高栅压过驱动下测量 SOI NMOS 的直流 $I_D\\text{–}V_{DS}$ 曲线时，饱和区电流随 $V_{DS}$ 增大而轻微下降。其成因及测得等温特性的正确方法是？",
+      "options": [
+       "碰撞电离消耗了沟道载流子；降低 $V_{GS}$ 即可测得等温曲线",
+       "自热升温导致载流子迁移率退化超过阈值电压下降的影响；使用脉宽远小于 $\\tau_{\\mathrm{th}}$ 的短脉冲测试可抑制自热",
+       "栅氧化层电容随 $V_{DS}$ 减小；减慢扫描速度即可消除",
+       "正反馈热失控导致电流饱和；增大热阻 $R_{\\mathrm{th}}$ 可使曲线变平"
+      ],
+      "answer": 1,
+      "explain": "高过驱动下 $\\partial I_D/\\partial T < 0$，随 $V_{DS}$ 增大功耗升高、迁移率下降，引起负微分电导；采用 $t_p \\ll \\tau_{\\mathrm{th}}$ 的脉冲测量使晶格来不及升温，可还原等温 $I\\text{–}V$ 曲线。"
+     },
+     {
+      "q": "某 FinFET 的热阻 $R_{\\mathrm{th}} = 4\\times 10^4\\text{ K/W}$、热容 $C_{\\mathrm{th}} = 1\\text{ pJ/K}$。若希望脉冲测试中的自热温升控制在直流稳态温升的 $10\\%$ 以内，脉冲宽度 $t_p$ 大约不应超过多少？",
+      "options": [
+       "$400\\text{ ns}$",
+       "$40\\text{ ns}$",
+       "$4\\text{ ns}$",
+       "$4\\text{ }\\mu\\text{s}$"
+      ],
+      "answer": 2,
+      "explain": "热时间常数 $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}} = 4\\times 10^4 \\times 10^{-12} = 40\\text{ ns}$。由 $1 - e^{-t_p/\\tau_{\\mathrm{th}}} \\le 0.1$ 得 $t_p \\lesssim 0.105\\tau_{\\mathrm{th}} \\approx 4.2\\text{ ns}$，因此脉宽需控制在约 $4\\text{ ns}$ 以内。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The Self-Heating Effect (SHE) occurs when electrical power dissipated inside a semiconductor device raises the local lattice temperature above ambient because heat cannot escape fast enough, feeding back into carrier mobility, threshold voltage, and long-term reliability.",
+    "analogy": "Picture a space-heater wire wrapped in a thick winter blanket: even modest power makes the wire grow hot because the heat has nowhere to go, changing its resistance and aging the insulation. The analogy breaks down in two ways: in nanometer silicon channels, phonon boundary scattering reduces thermal conductivity well below its bulk value, and a transistor exhibits two-way electro-thermal feedback—heating can either suppress current (negative feedback) or amplify it into thermal runaway (positive feedback) depending on bias.",
+    "principle": [
+     "During operation, dissipated power $P = I_D V_{DS}$ converts into lattice heat as carriers accelerated in the high-field drain pinch-off region relax by emitting optical and acoustic phonons, raising the local lattice temperature to $T_L = T_0 + \\Delta T$. Under a single-pole lumped thermal RC approximation (assuming a uniform channel temperature and constant thermal conductivity $\\kappa$), the steady-state temperature rise scales linearly with power as $\\Delta T = R_{\\mathrm{th}} P$. Increasing $V_{DS}$ or $V_{GS}$ in the interactive animation raises $P$, making the hotspot glow brighter and lifting the temperature trace.",
+     "Self-heating is far more pronounced in Silicon-on-Insulator (SOI) MOSFETs, FinFETs, and Gate-All-Around (GAA) nanosheets than in planar bulk silicon devices. At $300\\text{ K}$, bulk silicon has a thermal conductivity of $\\kappa_{\\mathrm{Si}} \\approx 148\\text{ W/(m}\\cdot\\text{K)}$, whereas the buried oxide (BOX) and surrounding $\\mathrm{SiO}_2$ isolation conduct heat roughly 100 times worse ($\\kappa_{\\mathrm{SiO}_2} \\approx 1.4\\text{ W/(m}\\cdot\\text{K)}$). In addition, phonon boundary scattering in silicon films or fins thinner than $20\\text{ nm}$ depresses effective $\\kappa_{\\mathrm{Si}}$ to $10\\text{–}40\\text{ W/(m}\\cdot\\text{K)}$. Switching the animation from bulk Si to SOI/FinFET or raising $R_{\\mathrm{th}}$ immediately multiplies $\\Delta T$ for the same bias power.",
+     "Elevated lattice temperature feeds back into drain current through two competing mechanisms: intensified phonon scattering reduces inversion-layer mobility as $\\mu(T) \\propto T^{-\\alpha}$ ($\\alpha \\approx 1.5$ for pure acoustic phonon scattering; typically $1.5\\text{–}2.4$ in Si inversion layers near $300\\text{ K}$), while rising intrinsic concentration $n_i(T)$ lowers $|\\phi_F|$ and shifts threshold voltage at $\\mathrm{d}V_{th}/\\mathrm{d}T \\approx -(1\\text{–}2)\\text{ mV/K}$. Above the Zero-Temperature-Coefficient (ZTC) bias point (high gate overdrive), mobility loss dominates ($\\partial I_D/\\partial T < 0$), causing the DC saturation curve to droop downward as $V_{DS}$ increases—known as Negative Differential Conductance (NDC). Below the ZTC point (weak inversion) or in bipolar/power devices, $\\partial I_D/\\partial T > 0$, creating positive feedback that can trigger thermal runaway.",
+     "Because the thermal network has a finite time constant $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}}$ (tens to hundreds of nanoseconds), lattice temperature cannot follow fast power swings when the signal frequency greatly exceeds $f_{\\mathrm{th}} = 1/(2\\pi \\tau_{\\mathrm{th}})$ or during short pulses ($t_p \\ll \\tau_{\\mathrm{th}}$); it responds only to average power. Shortening the pulse width or raising the AC frequency slider in the animation flattens the NDC droop back to the true isothermal $I_D\\text{–}V_{DS}$ curve. Even when switching transients are isothermal, elevated average temperature exponentially accelerates Arrhenius-activated degradation mechanisms such as BTI, HCI, and electromigration."
+    ],
+    "equations": [
+     {
+      "name": "Steady-State Lumped Temperature Rise",
+      "tex": "\\Delta T = T_L - T_0 = R_{\\mathrm{th}} P = R_{\\mathrm{th}} I_D V_{DS}",
+      "meaning": "Relates steady-state channel heating to DC power dissipation; assumes a lumped single-node thermal resistance and constant $\\kappa$ (at large $\\Delta T$, decreasing $\\kappa_{\\mathrm{Si}}(T)$ causes super-linear heating).",
+      "vars": [
+       [
+        "\\Delta T",
+        "lattice temperature rise",
+        "\\mathrm{K}"
+       ],
+       [
+        "T_L",
+        "local lattice temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "T_0",
+        "ambient or substrate temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "R_{\\mathrm{th}}",
+        "effective thermal resistance",
+        "\\mathrm{K/W}"
+       ],
+       [
+        "P",
+        "dissipated electrical power",
+        "\\mathrm{W}"
+       ],
+       [
+        "I_D",
+        "drain current",
+        "\\mathrm{A}"
+       ],
+       [
+        "V_{DS}",
+        "drain-to-source voltage",
+        "\\mathrm{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Transient Step Thermal Response",
+      "tex": "\\Delta T(t) = R_{\\mathrm{th}} P_0 \\left(1 - e^{-t/\\tau_{\\mathrm{th}}}\\right), \\quad \\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}}",
+      "meaning": "Gives the exponential rise of channel temperature under a step power $P_0$ in a first-order thermal RC model; pulses with $t_p \\ll \\tau_{\\mathrm{th}}$ remain nearly isothermal (exact 3D heat spreading requires multi-pole RC networks).",
+      "vars": [
+       [
+        "\\Delta T(t)",
+        "temperature rise at time $t$",
+        "\\mathrm{K}"
+       ],
+       [
+        "P_0",
+        "step power dissipation",
+        "\\mathrm{W}"
+       ],
+       [
+        "\\tau_{\\mathrm{th}}",
+        "thermal time constant",
+        "\\mathrm{s}"
+       ],
+       [
+        "C_{\\mathrm{th}}",
+        "effective thermal capacitance",
+        "\\mathrm{J/K}"
+       ]
+      ]
+     },
+     {
+      "name": "AC Thermal Impedance",
+      "tex": "Z_{\\mathrm{th}}(\\omega) = \\frac{R_{\\mathrm{th}}}{1 + j\\omega \\tau_{\\mathrm{th}}}, \\quad f_{\\mathrm{th}} = \\frac{1}{2\\pi \\tau_{\\mathrm{th}}}",
+      "meaning": "Describes the frequency-dependent thermal response to small-signal power modulation; above $f_{\\mathrm{th}}$, $|Z_{\\mathrm{th}}|$ rolls off and the AC output conductance approaches the isothermal value $g_{ds,0}$.",
+      "vars": [
+       [
+        "Z_{\\mathrm{th}}(\\omega)",
+        "complex thermal impedance",
+        "\\mathrm{K/W}"
+       ],
+       [
+        "\\omega",
+        "modulation angular frequency",
+        "\\mathrm{rad/s}"
+       ],
+       [
+        "f_{\\mathrm{th}}",
+        "thermal cutoff frequency",
+        "\\mathrm{Hz}"
+       ]
+      ]
+     },
+     {
+      "name": "DC Output Conductance with Self-Heating",
+      "tex": "g_{ds,\\mathrm{DC}} = \\frac{\\mathrm{d}I_D}{\\mathrm{d}V_{DS}} = \\frac{g_{ds,0} + R_{\\mathrm{th}} I_D \\left(\\partial I_D / \\partial T\\right)_{V_{DS}}}{1 - R_{\\mathrm{th}} V_{DS} \\left(\\partial I_D / \\partial T\\right)_{V_{DS}}}",
+      "meaning": "Links observed DC output conductance to isothermal $g_{ds,0}$ and electro-thermal feedback at fixed $V_{GS}$: yields NDC ($g_{ds,\\mathrm{DC}} < 0$) when $\\partial I_D/\\partial T < 0$ and $R_{\\mathrm{th}} I_D |\\partial I_D/\\partial T| > g_{ds,0}$, and thermal runaway as the denominator approaches zero when $\\partial I_D/\\partial T > 0$.",
+      "vars": [
+       [
+        "g_{ds,\\mathrm{DC}}",
+        "measured DC output conductance",
+        "\\mathrm{S}"
+       ],
+       [
+        "g_{ds,0}",
+        "isothermal output conductance $(\\partial I_D/\\partial V_{DS})_T$",
+        "\\mathrm{S}"
+       ],
+       [
+        "(\\partial I_D/\\partial T)_{V_{DS}}",
+        "current temperature sensitivity at fixed bias",
+        "\\mathrm{A/K}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Treat drain current at fixed $V_{GS}$ as a function of bias and local lattice temperature, $I_D = I_D(V_{DS}, T)$, coupled to the steady-state lumped thermal relation $T = T_0 + R_{\\mathrm{th}} I_D V_{DS}$.",
+     "Take the total differential of $I_D$: $\\mathrm{d}I_D = g_{ds,0}\\,\\mathrm{d}V_{DS} + \\left(\\frac{\\partial I_D}{\\partial T}\\right)_{V_{DS}} \\mathrm{d}T$, where $g_{ds,0} = \\left(\\frac{\\partial I_D}{\\partial V_{DS}}\\right)_T$ is the isothermal output conductance.",
+     "Differentiate the thermal equation assuming locally constant $R_{\\mathrm{th}}$: $\\mathrm{d}T = R_{\\mathrm{th}}(I_D\\,\\mathrm{d}V_{DS} + V_{DS}\\,\\mathrm{d}I_D)$.",
+     "Substitute $\\mathrm{d}T$ into the $\\mathrm{d}I_D$ equation and group the $\\mathrm{d}I_D$ terms on the left: $\\mathrm{d}I_D \\left[1 - R_{\\mathrm{th}} V_{DS}\\left(\\frac{\\partial I_D}{\\partial T}\\right)_{V_{DS}}\\right] = \\left[g_{ds,0} + R_{\\mathrm{th}} I_D\\left(\\frac{\\partial I_D}{\\partial T}\\right)_{V_{DS}}\\right]\\mathrm{d}V_{DS}$.",
+     "Divide through by $\\mathrm{d}V_{DS}$ to obtain $g_{ds,\\mathrm{DC}} = \\frac{g_{ds,0} + R_{\\mathrm{th}} I_D (\\partial I_D/\\partial T)}{1 - R_{\\mathrm{th}} V_{DS} (\\partial I_D/\\partial T)}$. In high-overdrive saturation ($\\partial I_D/\\partial T < 0$), the denominator exceeds $1$ (thermally stable) while the numerator can turn negative (NDC); conversely, when $\\partial I_D/\\partial T > 0$ and $R_{\\mathrm{th}} V_{DS}(\\partial I_D/\\partial T) \\to 1$, $g_{ds,\\mathrm{DC}}$ diverges, marking the onset of thermal runaway."
+    ],
+    "example": "Consider an SOI NMOS operating at $T_0 = 300\\text{ K}$ with $V_{DS} = 1.0\\text{ V}$, $I_D = 1.2\\text{ mA}$, $R_{\\mathrm{th}} = 2.5\\times 10^4\\text{ K/W}$, and $C_{\\mathrm{th}} = 2.0\\text{ pJ/K}$. First, steady-state power is $P = I_D V_{DS} = 1.2\\text{ mW}$, giving $\\Delta T = R_{\\mathrm{th}} P = (2.5\\times 10^4\\text{ K/W})(1.2\\times 10^{-3}\\text{ W}) = 30\\text{ K}$ and $T_L = 330\\text{ K}$. Second, using the acoustic-phonon approximation $\\mu(T)/\\mu(T_0) = (T_L/T_0)^{-1.5}$, mobility drops to $(330/300)^{-1.5} = 1.1^{-1.5} \\approx 0.867$—a $13.3\\%$ reduction from self-heating alone. Third, the thermal time constant is $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}} = (2.5\\times 10^4)(2.0\\times 10^{-12}) = 50\\text{ ns}$, corresponding to $f_{\\mathrm{th}} = 1/(2\\pi\\tau_{\\mathrm{th}}) \\approx 3.18\\text{ MHz}$. Under a short $t_p = 5\\text{ ns}$ pulse ($0.1\\tau_{\\mathrm{th}}$), heating reaches only $\\Delta T(5\\text{ ns}) = 30(1 - e^{-0.1}) \\approx 2.9\\text{ K}$, less than $10\\%$ of the DC rise.",
+    "numbers": "Room-temperature $\\kappa$: bulk Si $\\approx 148\\text{ W/(m}\\cdot\\text{K)}$, $\\mathrm{SiO}_2 \\approx 1.4\\text{ W/(m}\\cdot\\text{K)}$, nanoscale Si fins $10\\text{–}40\\text{ W/(m}\\cdot\\text{K)}$; single FinFET/SOI $R_{\\mathrm{th}} \\sim 10^4\\text{–}10^5\\text{ K/W}$, $\\tau_{\\mathrm{th}} \\sim 10\\text{–}200\\text{ ns}$, typical DC $\\Delta T \\sim 10\\text{–}60\\text{ K}$.",
+    "history": "Electro-thermal instability was first analyzed in power BJTs in the late 1950s (e.g., Thornton & Simmons, 1958, on secondary breakdown). Around 1990, the emergence of SOI CMOS brought self-heating into VLSI design—McDaid et al. (1989) and Su et al. (1994) quantified BOX-induced heating and NDC, driving self-heating nodes into compact models like BSIM-SOI. After 2011, the transition to 3D FinFETs and GAA nanosheets made self-heating a first-order reliability constraint even on bulk silicon wafers.",
+    "applications": "Device characterization uses nanosecond pulsed $I\\text{–}V$ sweeps to separate intrinsic transport from self-heating, while SPICE compact models add thermal subcircuits for analog/RF matching and reliability sign-off. In advanced FinFET/GAA and wide-bandgap GaN/SiC power chips, layout-level thermal vias and interconnect heat-spreading paths are co-designed with the transistors.",
+    "misconceptions": [
+     "Misconception: Low-voltage digital FinFETs dissipate only milliwatts, so self-heating is negligible compared to power transistors. Correction: Nanoscale fins surrounded by low-$\\kappa$ dielectrics have $R_{\\mathrm{th}} \\sim 10^4\\text{–}10^5\\text{ K/W}$, so milliwatt power still generates tens of kelvins of local heating.",
+     "Misconception: Negative differential conductance seen on a DC curve means a FinFET loses drive current during every gigahertz switching cycle. Correction: Sub-nanosecond logic edges are much faster than $\\tau_{\\mathrm{th}}$ (tens of nanoseconds), so the lattice tracks average power rather than individual pulses; the main impacts are DC analog bias shift and accelerated aging.",
+     "Misconception: Self-heating always causes current to run away exponentially. Correction: Above the Zero-Temperature-Coefficient (ZTC) point in MOSFETs, mobility degradation makes $\\partial I_D/\\partial T < 0$, creating stabilizing negative feedback; thermal runaway requires $\\partial I_D/\\partial T > 0$, such as in subthreshold, avalanche, or bipolar regimes."
+    ],
+    "quiz": [
+     {
+      "q": "Why is self-heating much more severe in SOI MOSFETs and FinFETs than in planar bulk silicon MOSFETs at the same power dissipation?",
+      "options": [
+       "Surrounding $\\mathrm{SiO}_2$ has ~100× lower thermal conductivity than bulk Si, and nanoscale silicon confinement adds phonon boundary scattering, sharply increasing $R_{\\mathrm{th}}$.",
+       "$\\mathrm{SiO}_2$ conducts large leakage currents that generate extra Joule heating.",
+       "The $\\mathrm{SiO}_2$ interface cuts silicon's bandgap $E_g$ in half, doubling recombination heat.",
+       "FinFETs have a larger thermal capacitance $C_{\\mathrm{th}}$, which directly raises steady-state $\\Delta T = R_{\\mathrm{th}} P$."
+      ],
+      "answer": 0,
+      "explain": "Steady-state $\\Delta T = R_{\\mathrm{th}} P$ is governed by thermal resistance, not thermal capacitance. $\\mathrm{SiO}_2$ conducts heat ~100× worse than bulk Si ($1.4$ vs. $148\\text{ W/(m}\\cdot\\text{K)}$), and phonon boundary scattering in narrow fins raises $R_{\\mathrm{th}}$ further."
+     },
+     {
+      "q": "During a DC $I_D\\text{–}V_{DS}$ sweep of an SOI NMOS at high gate overdrive, $I_D$ slopes downward in saturation. What causes this, and how can the isothermal curve be measured?",
+      "options": [
+       "Impact ionization depletes channel carriers; lowering $V_{GS}$ yields the isothermal curve.",
+       "Rising lattice temperature degrades mobility faster than $V_{th}$ drops; using short pulses with $t_p \\ll \\tau_{\\mathrm{th}}$ suppresses heating.",
+       "Gate oxide capacitance decreases with $V_{DS}$; sweeping more slowly removes the droop.",
+       "Thermal runaway saturates the current; increasing $R_{\\mathrm{th}}$ flattens the curve."
+      ],
+      "answer": 1,
+      "explain": "At high overdrive $\\partial I_D/\\partial T < 0$, so rising power with $V_{DS}$ lowers mobility and causes NDC. Pulsed $I\\text{–}V$ measurements shorter than $\\tau_{\\mathrm{th}}$ keep $\\Delta T \\approx 0$ and recover the isothermal curve."
+     },
+     {
+      "q": "A FinFET has $R_{\\mathrm{th}} = 4\\times 10^4\\text{ K/W}$ and $C_{\\mathrm{th}} = 1\\text{ pJ/K}$. Roughly how short must a measurement pulse $t_p$ be to keep self-heating below $10\\%$ of its DC steady-state value?",
+      "options": [
+       "$400\\text{ ns}$",
+       "$40\\text{ ns}$",
+       "$4\\text{ ns}$",
+       "$4\\text{ }\\mu\\text{s}$"
+      ],
+      "answer": 2,
+      "explain": "The thermal time constant is $\\tau_{\\mathrm{th}} = R_{\\mathrm{th}} C_{\\mathrm{th}} = 40\\text{ ns}$. Requiring $1 - e^{-t_p/\\tau_{\\mathrm{th}}} \\le 0.1$ gives $t_p \\lesssim 0.105\\tau_{\\mathrm{th}} \\approx 4.2\\text{ ns}$, so $t_p \\approx 4\\text{ ns}$."
+     }
+    ]
+   }
+  },
+  "noise": {
+   "zh": {
+    "summary": "半导体器件的本征电噪声主要包括源于热平衡载流子随机运动的白噪声（热噪声）、源于离散电荷越过势垒的散粒噪声，以及主导低频段的 $1/f$（闪烁）噪声，它们共同决定了电路的最小可探测信号下限。",
+    "analogy": "可以把三种噪声比作雨夜听声：热噪声像是空气分子永不停歇的微弱热骚动（哪怕没下雨也存在）；散粒噪声像是雨点一颗颗随机敲在铁皮屋顶上的“噼啪”声（雨越大、单颗雨滴越明显，声音涨落越强）；$1/f$ 噪声则像是屋檐排水口不时被落叶堵住又冲开所造成的缓慢流量起伏。但这个类比在深层物理上并不完整：宏观雨滴彼此几乎独立，而导体欧姆区中电子受库仑斥力与频繁散射关联，并不产生全散粒噪声；此外，纳米级 MOSFET 中仅几个界面陷阱即可表现出分立的随机电报噪声（RTN），而非平滑连续的 $1/f$ 谱。",
+    "principle": [
+     "**热噪声（Thermal / Johnson-Nyquist 噪声）**源于自由载流子在晶格热平衡中的随机布朗运动，受涨落—耗散定理支配，即使在零直流偏压下也必然存在。在量子修正可忽略的瑞利—金斯近似下（$hf \\ll k_B T$，室温 $300\\text{ K}$ 时 $k_B T/h \\approx 6.25\\text{ THz}$），热噪声在所有常规电子频段内均为平坦的“白噪声”。对电阻 $R$，其单边电流功率谱密度（PSD）为 $S_I = 4k_B T / R$；对饱和区 MOSFET，反型沟道本身像一个非均匀压控电阻，在长沟道缓变沟道近似（GCA）下其沟道热噪声为 $S_{I_d,\\mathrm{th}} = 4k_B T \\gamma g_{d0}$，饱和区中 $g_{d0} = g_m$ 且噪声系数 $\\gamma = 2/3$（零偏压线性区 $\\gamma = 1$）。短沟道器件中因速度饱和与热载流子效应，$\\gamma$ 通常升至 $1\\text{–}2$。在交互动画中提高温度 $T$ 或跨导 $g_m$，可以看到高频白噪声基底整体上移（但折合到栅极的等效输入噪声电压 $S_{V_g,\\mathrm{th}} = 4k_B T\\gamma/g_m$ 反而随 $g_m$ 增大而降低）。",
+     "**散粒噪声（Shot Noise）**源于电荷的量子离散性（元电荷 $q$）：当载流子彼此独立、随机地越过势垒（如 p-n 结、肖特基结或双极晶体管基射结）时，载流子到达时刻服从泊松分布，产生与频率无关（直至渡越时间倒数 $1/\\tau_t$）的电流涨落 $S_{I,\\mathrm{shot}} = 2q I_{\\mathrm{DC}}$。在热平衡的普通欧姆电阻中并无决定电流的势垒，且载流子受弹性/非弹性散射强烈关联，因此没有散粒噪声。对于正向或反向偏置的理想 p-n 结，正反两股独立扩散电流分别贡献散粒噪声，总谱密度为 $S_I = 2q(I + 2I_s)$；当 $V = 0$、$I = 0$ 时，$S_I = 4q I_s = 4k_B T / r_d$，自然退化为热噪声，体现了统计物理的自洽性。在动画中增大二极管直流电流 $I_{\\mathrm{DC}}$，散粒噪声平台线性抬升。",
+     "**$1/f$ 噪声（闪烁噪声 / Flicker Noise）**在低频段占据主导，其功率谱密度近似按 $1/f^\\beta$（$\\beta \\approx 0.8\\text{–}1.2$）衰减。半导体中主要有两类物理机制：在 MOSFET 中，**McWhorter 载流子数涨落模型（$\\Delta N$）**通常占主导（尤其在 NMOS 中），即沟道电子通过量子隧穿随机进出 $\\mathrm{Si}/\\mathrm{SiO}_2$ 界面附近的慢氧化层陷阱，每个陷阱产生一个洛伦兹型的随机电报噪声（RTN）谱，而空间均匀分布的陷阱对应指数级跨度的俘获时间常数，叠加后形成平滑的 $1/f$ 谱；此外，**Hooge 迁移率涨落模型（$\\Delta \\mu$）**描述体声子散射引起的迁移率波动（$S_I/I^2 = \\alpha_H/(Nf)$），现代紧凑模型（如 BSIM）则采用将二者耦合的统一模型。",
+     "在双对数坐标下绘制 MOSFET 折合输入噪声电压谱 $S_{V_g}(f)$ 时，低频呈 $-10\\text{ dB/dec}$ 斜率的 $1/f$ 直线，高频为水平的热噪声平台，两者的交点称为**噪声拐角频率（corner frequency）$f_c$**。在动画中增大栅面积 $WL$ 或降低氧化层陷阱密度 $N_{ot}$，可明显看到 $1/f$ 斜线整体下移、$f_c$ 向低频左移；而固定 $WL$ 仅增大 $g_m$ 时，热噪声平台下移但 $1/f$ 线基本不变，反而会使交点 $f_c$ 向高频右移。"
+    ],
+    "equations": [
+     {
+      "name": "电阻热噪声（Johnson-Nyquist）",
+      "tex": "S_V = 4 k_B T R, \\quad S_I = \\frac{4 k_B T}{R}",
+      "meaning": "热平衡下电阻的单边电压与电流噪声功率谱密度；在 $hf \\ll k_B T$（室温下远低于太赫兹）的瑞利—金斯近似下成立，与直流偏置无关。",
+      "vars": [
+       [
+        "S_V",
+        "单边电压噪声功率谱密度",
+        "\\mathrm{V^2/Hz}"
+       ],
+       [
+        "S_I",
+        "单边电流噪声功率谱密度",
+        "\\mathrm{A^2/Hz}"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数（$1.38\\times 10^{-23}$）",
+        "\\mathrm{J/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "\\mathrm{K}"
+       ],
+       [
+        "R",
+        "电阻值",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "MOSFET 沟道热噪声",
+      "tex": "S_{I_d,\\mathrm{th}} = 4 k_B T \\gamma g_{d0} \\approx 4 k_B T \\gamma g_m, \\quad S_{V_g,\\mathrm{th}} = \\frac{4 k_B T \\gamma}{g_m}",
+      "meaning": "饱和区 MOSFET 的漏极热噪声电流谱及折合至栅极的等效输入噪声电压谱；长沟道缓变沟道近似下 $\\gamma = 2/3$ 且 $g_{d0} = g_m$，短沟道器件中 $\\gamma$ 典型值为 $1\\text{–}2$。",
+      "vars": [
+       [
+        "S_{I_d,\\mathrm{th}}",
+        "漏极热噪声电流 PSD",
+        "\\mathrm{A^2/Hz}"
+       ],
+       [
+        "S_{V_g,\\mathrm{th}}",
+        "等效输入热噪声电压 PSD",
+        "\\mathrm{V^2/Hz}"
+       ],
+       [
+        "\\gamma",
+        "沟道热噪声系数",
+        "1"
+       ],
+       [
+        "g_{d0}",
+        "零漏压沟道电导",
+        "\\mathrm{S}"
+       ],
+       [
+        "g_m",
+        "跨导",
+        "\\mathrm{S}"
+       ]
+      ]
+     },
+     {
+      "name": "势垒散粒噪声（Schottky 公式）",
+      "tex": "S_{I,\\mathrm{shot}} = 2 q I_{\\mathrm{DC}}",
+      "meaning": "无关联离散载流子越过势垒（如 p-n 结、BJT 基射结）产生的全散粒噪声单边电流 PSD；假设载流子到达服从独立泊松过程（法诺因子 $F = 1$）且频率远低于渡越时间倒数 $1/\\tau_t$。",
+      "vars": [
+       [
+        "S_{I,\\mathrm{shot}}",
+        "散粒噪声电流 PSD",
+        "\\mathrm{A^2/Hz}"
+       ],
+       [
+        "q",
+        "元电荷（$1.602\\times 10^{-19}$）",
+        "\\mathrm{C}"
+       ],
+       [
+        "I_{\\mathrm{DC}}",
+        "直流结电流",
+        "\\mathrm{A}"
+       ]
+      ]
+     },
+     {
+      "name": "MOSFET 1/f 噪声与拐角频率",
+      "tex": "S_{V_g,1/f}(f) = \\frac{K_f}{C_{ox} W L f}, \\quad f_c = \\frac{K_f g_m}{4 k_B T \\gamma C_{ox} W L}",
+      "meaning": "折合至栅极的经验紧凑 $1/f$ 噪声电压谱及其与热噪声相等的拐角频率 $f_c$（在 McWhorter 物理模型中，$K_f/C_{ox} \\propto q^2 k_B T N_{ot}/(\\alpha_t C_{ox}^2)$）；要求器件面积足够大以对大量独立陷阱做统计平均，极小器件会退化为分立 RTN。",
+      "vars": [
+       [
+        "S_{V_g,1/f}(f)",
+        "等效输入 $1/f$ 噪声电压 PSD",
+        "\\mathrm{V^2/Hz}"
+       ],
+       [
+        "K_f",
+        "工艺相关 $1/f$ 噪声系数",
+        "\\mathrm{V^2\\cdot F}"
+       ],
+       [
+        "C_{ox}",
+        "单位面积栅氧电容",
+        "\\mathrm{F/m^2}"
+       ],
+       [
+        "W, L",
+        "沟道宽度与长度",
+        "\\mathrm{m}"
+       ],
+       [
+        "f",
+        "频率",
+        "\\mathrm{Hz}"
+       ],
+       [
+        "f_c",
+        "噪声拐角频率",
+        "\\mathrm{Hz}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "从 McWhorter 氧化层陷阱隧穿模型出发：距 $\\mathrm{Si}/\\mathrm{SiO}_2$ 界面深度为 $x$ 的单个慢陷阱，通过 WKB 量子隧穿与沟道交换载流子，其平均俘获/发射时间常数随深度呈指数增长：$\\tau(x) = \\tau_0 \\exp(\\alpha_t x)$（硅/二氧化硅势垒中衰减常数 $\\alpha_t \\approx 10^8\\text{ cm}^{-1}$）。",
+     "根据 Machlup 两态马尔可夫过程（随机电报噪声 RTN）理论，单个陷阱引起的载流子数涨落功率谱为洛伦兹型：$S_{\\mathrm{trap}}(f) \\propto \\frac{4\\tau}{1 + (2\\pi f \\tau)^2}$。",
+     "假设陷阱在氧化层深度 $x$ 上近似均匀分布，由 $\\mathrm{d}x = \\frac{\\mathrm{d}\\tau}{\\alpha_t \\tau}$ 可得时间常数分布密度 $g(\\tau) \\propto \\frac{1}{\\alpha_t \\tau}$，分布区间为 $[\\tau_{\\min}, \\tau_{\\max}]$。",
+     "假定各陷阱相互独立，将所有陷阱的洛伦兹谱叠加积分：$S_{1/f}(f) \\propto \\int_{\\tau_{\\min}}^{\\tau_{\\max}} \\frac{4\\tau}{1 + (2\\pi f \\tau)^2} \\frac{\\mathrm{d}\\tau}{\\alpha_t \\tau} = \\frac{2}{\\pi \\alpha_t f} \\left[\\arctan(2\\pi f \\tau)\\right]_{\\tau_{\\min}}^{\\tau_{\\max}}$。",
+     "在极宽的中频段 $\\frac{1}{2\\pi \\tau_{\\max}} \\ll f \\ll \\frac{1}{2\\pi \\tau_{\\min}}$ 内，$\\arctan(2\\pi f \\tau_{\\max}) \\approx \\frac{\\pi}{2}$ 且 $\\arctan(2\\pi f \\tau_{\\min}) \\approx 0$，于是 $S_{1/f}(f) \\propto \\frac{1}{\\alpha_t f}$，自然导出 $1/f$ 频谱；又因单陷阱引起的相对电压扰动 $\\propto 1/(C_{ox}WL)$ 而陷阱总数 $\\propto WL$，叠加后方差与栅面积 $WL$ 成反比，写作 $S_{V_g,1/f}(f) = \\frac{K_f}{C_{ox} W L f}$。",
+     "将互不相关的热噪声与 $1/f$ 噪声均折合到栅极叠加：$S_{V_g}(f) = \\frac{4 k_B T \\gamma}{g_m} + \\frac{K_f}{C_{ox} W L f}$；令两项相等即得拐角频率 $f_c = \\frac{K_f g_m}{4 k_B T \\gamma C_{ox} W L}$。"
+    ],
+    "example": "考虑室温 $T = 300\\text{ K}$（$4k_B T = 1.657\\times 10^{-20}\\text{ J}$）下的硅 NMOS，尺寸 $W = 10\\text{ }\\mu\\text{m}$、$L = 0.5\\text{ }\\mu\\text{m}$（$WL = 5.0\\times 10^{-12}\\text{ m}^2$），栅氧厚 $t_{ox} = 10\\text{ nm}$（$C_{ox} = 3.45\\times 10^{-3}\\text{ F/m}^2$，故 $C_{ox} W L = 17.25\\text{ fF}$），饱和区跨导 $g_m = 2.0\\text{ mS}$，取长沟道近似 $\\gamma = 2/3$，工艺闪烁噪声系数 $K_f = 1.0\\times 10^{-25}\\text{ V}^2\\cdot\\text{F}$。① 沟道热噪声电流谱：$S_{I_d,\\mathrm{th}} = 4k_B T \\gamma g_m = (1.657\\times 10^{-20})(\\frac{2}{3})(2.0\\times 10^{-3}) = 2.21\\times 10^{-23}\\text{ A}^2/\\text{Hz}$，电流噪声密度为 $\\sqrt{S_{I_d,\\mathrm{th}}} \\approx 4.70\\text{ pA}/\\sqrt{\\text{Hz}}$。② 折合输入热噪声电压谱：$S_{V_g,\\mathrm{th}} = S_{I_d,\\mathrm{th}}/g_m^2 = 5.52\\times 10^{-18}\\text{ V}^2/\\text{Hz}$，即 $2.35\\text{ nV}/\\sqrt{\\text{Hz}}$（在 $10\\text{ MHz}$ 白噪声带宽内积分得均方根噪声约 $7.43\\text{ }\\mu\\text{V}_{\\mathrm{rms}}$）。③ 噪声拐角频率：$f_c = \\frac{1.0\\times 10^{-25}}{(1.725\\times 10^{-14})(5.52\\times 10^{-18})} \\approx 1.05\\text{ MHz}$。④ 作为对比，流过 $I_{\\mathrm{DC}} = 1.0\\text{ mA}$ 直流电流的 p-n 二极管散粒噪声为 $S_{I,\\mathrm{shot}} = 2q I_{\\mathrm{DC}} = 3.20\\times 10^{-22}\\text{ A}^2/\\text{Hz}$，即 $17.9\\text{ pA}/\\sqrt{\\text{Hz}}$。",
+    "numbers": "$300\\text{ K}$ 下 $1\\text{ k}\\Omega$ 电阻热噪声约 $4.07\\text{ nV}/\\sqrt{\\text{Hz}}$；$1\\text{ mA}$ 结电流散粒噪声约 $17.9\\text{ pA}/\\sqrt{\\text{Hz}}$；CMOS $K_f \\sim 10^{-26}\\text{–}10^{-24}\\text{ V}^2\\cdot\\text{F}$（PMOS 通常低于 NMOS），MOSFET 拐角频率 $f_c$ 可从数千赫兹（大尺寸长沟道）延伸至数十兆赫兹（深亚微米短沟道）。",
+    "history": "1918 年 Walter Schottky 在研究真空管电流涨落时提出散粒噪声理论；1925 年 John B. Johnson 首次在真空管中发现低频 $1/f$（闪烁）噪声，并于 1927–1928 年测得电阻热噪声，随后 Harry Nyquist 在 1928 年给出热噪声的热力学推导。进入半导体时代后，Alan L. McWhorter（1957）提出了 MOS 界面陷阱隧穿产生 $1/f$ 噪声的经典理论，F. N. Hooge（1969）提出了体迁移率涨落经验公式，而 1984 年 Ralls 等人在亚微米 MOSFET 中直接观测到单陷阱随机电报噪声（RTN），从实验上证实了微观陷阱机制。",
+    "applications": "热噪声与散粒噪声决定射频低噪声放大器（LNA）的噪声系数与光电探测器的灵敏度极限，而 $1/f$ 噪声主导精密运算放大器、生物传感器前端的基带误差及射频振荡器（VCO）的近端相位噪声，工程上常通过增大输入管面积 $WL$、优先选用低陷阱密度的 PMOS 或采用斩波稳零（chopper）技术加以抑制。",
+    "misconceptions": [
+     "误区：“只要没有直流电流流过，器件就完全没有噪声。”纠正：热噪声来自晶格热平衡中的载流子随机热运动，在 $I = 0$ 时依然存在（如零偏电阻 $S_V = 4k_B T R$）；只有散粒噪声和 $1/f$ 噪声需要非零直流偏置才会显现。",
+     "误区：“任何导通直流电流的器件（包括普通电阻）都会产生 $2qI_{\\mathrm{DC}}$ 的全散粒噪声。”纠正：散粒噪声需要载流子以彼此独立的泊松过程跨越势垒（如 p-n 结或亚阈值势垒）；普通欧姆电阻或强反型扩散/漂移沟道中的载流子受散射和屏蔽效应强烈关联，表现为热噪声而非全散粒噪声。",
+     "误区：“为了降低 MOSFET 的噪声拐角频率 $f_c$，只要尽量增大跨导 $g_m$ 就行。”纠正：在栅面积 $WL$ 固定时，增大 $g_m$ 确实能压低高频等效输入热噪声 $S_{V_g,\\mathrm{th}} = 4k_B T\\gamma/g_m$，但并不降低 $1/f$ 电压谱 $S_{V_g,1/f}$，因此两者交点 $f_c$ 反而会升高；降低 $f_c$ 必须增大栅面积 $WL$ 或改善氧化层界面质量。"
+    ],
+    "quiz": [
+     {
+      "q": "下列关于热噪声与散粒噪声区别的表述中，哪一项是正确的？",
+      "options": [
+       "两者都必须在有直流偏置电流时才存在",
+       "热噪声源于热平衡载流子随机运动（零偏压下也存在），而散粒噪声源于离散载流子彼此独立地越过势垒（需有直流电流）",
+       "散粒噪声呈 $1/f$ 频谱，热噪声呈白噪声频谱",
+       "热噪声只存在于 p-n 结中，散粒噪声只存在于零偏欧姆电阻中"
+      ],
+      "answer": 1,
+      "explain": "热噪声由涨落—耗散定理保证，在零偏压热平衡下依然存在；散粒噪声源于元电荷 $q$ 跨越势垒的泊松统计涨落，需要直流电流，且两者在截止频率以下均为白噪声。"
+     },
+     {
+      "q": "在保持工艺参数和过驱动电压不变的前提下，若要将某 MOSFET 的低频折合输入 $1/f$ 噪声功率谱密度 $S_{V_g,1/f}(f)$ 减半，应采用哪种版图调整？",
+      "options": [
+       "将栅面积 $WL$ 减半",
+       "将栅面积 $WL$ 增大一倍（例如固定 $L$ 将 $W$ 加倍，或将 $W$ 与 $L$ 均放大 $\\sqrt{2}$ 倍）",
+       "将饱和区漏源电压 $V_{DS}$ 增大一倍",
+       "将单位面积栅氧电容 $C_{ox}$ 减半"
+      ],
+      "answer": 1,
+      "explain": "由 $S_{V_g,1/f}(f) = K_f / (C_{ox} W L f)$ 可见，在相同工艺下（$K_f$、$C_{ox}$ 不变），将栅面积 $WL$ 增大一倍即可使 $1/f$ 噪声功率谱密度减半。"
+     },
+     {
+      "q": "某长沟道饱和区 NMOS 在 $300\\text{ K}$ 下跨导为 $g_m = 4\\text{ mS}$（$\\gamma = 2/3$）。若保持栅面积 $WL$ 与 $K_f$ 不变，通过偏置将 $g_m$ 提高一倍至 $8\\text{ mS}$，其等效输入热噪声电压谱 $S_{V_g,\\mathrm{th}}$ 与噪声拐角频率 $f_c$ 将如何变化？",
+      "options": [
+       "$S_{V_g,\\mathrm{th}}$ 减半，$f_c$ 减半",
+       "$S_{V_g,\\mathrm{th}}$ 加倍，$f_c$ 减半",
+       "$S_{V_g,\\mathrm{th}}$ 减半，$f_c$ 加倍",
+       "两者均保持不变"
+      ],
+      "answer": 2,
+      "explain": "$S_{V_g,\\mathrm{th}} = 4k_B T\\gamma/g_m$ 与 $g_m$ 成反比，故减半；而 $S_{V_g,1/f} = K_f/(C_{ox} W L f)$ 在 $WL$ 固定时不变，热噪声水平下移使交点 $f_c = K_f g_m / (4k_B T\\gamma C_{ox} W L)$ 加倍。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Intrinsic electrical noise in semiconductor devices comprises equilibrium thermal (Johnson-Nyquist) white noise, discrete-charge shot noise across potential barriers, and low-frequency $1/f$ (flicker) noise, together setting the fundamental minimum detectable signal floor.",
+    "analogy": "Think of the three mechanisms as sounds on a rainy night: thermal noise is the constant faint hiss of jostling air molecules present even with no rain; shot noise is the random patter of discrete raindrops striking a tin roof (louder as the rainfall rate increases); and $1/f$ noise is the slow, erratic surge of water from a gutter repeatedly blocked and cleared by leaves. The analogy breaks down microscopically: carriers in an ohmic resistor interact via scattering and screening rather than arriving independently like raindrops (so no full shot noise appears), and in nanometer MOSFETs a handful of individual oxide traps produce discrete Random Telegraph Noise (RTN) steps rather than a smooth $1/f$ spectrum.",
+    "principle": [
+     "**Thermal (Johnson-Nyquist) noise** originates from the random Brownian agitation of free carriers in thermal equilibrium, dictated by the fluctuation-dissipation theorem even at zero DC bias. Under the Rayleigh-Jeans approximation ($hf \\ll k_B T$, valid well below $k_B T/h \\approx 6.25\\text{ THz}$ at $300\\text{ K}$), its spectrum is flat (white). A resistor $R$ exhibits one-sided current power spectral density (PSD) $S_I = 4k_B T/R$. In a MOSFET, the inversion channel behaves as a nonuniform bias-controlled resistor; under the long-channel gradual-channel approximation (GCA), drain thermal noise is $S_{I_d,\\mathrm{th}} = 4k_B T \\gamma g_{d0}$, where $g_{d0} = g_m$ and $\\gamma = 2/3$ in saturation ($\\gamma = 1$ at $V_{DS} = 0$). Short-channel velocity saturation and carrier heating elevate $\\gamma$ to roughly $1\\text{–}2$. Raising temperature $T$ in the interactive animation lifts the white noise floor, while raising $g_m$ raises drain current noise $S_{I_d,\\mathrm{th}}$ yet lowers input-referred voltage noise $S_{V_g,\\mathrm{th}} = 4k_B T \\gamma / g_m$.",
+     "**Shot noise** arises from the quantized nature of the elementary charge $q$ when carriers cross a potential barrier (such as a p-n junction, Schottky barrier, or BJT emitter-base junction) independently as a Poisson process. It requires a DC current flow and produces a white spectrum up to frequencies near the inverse transit time $1/\\tau_t$, given by Schottky's formula $S_{I,\\mathrm{shot}} = 2q I_{\\mathrm{DC}}$. An unbiased or ohmic resistor lacks a rate-limiting barrier and exhibits strong carrier correlation, so it shows thermal noise rather than full shot noise. In an ideal p-n diode, forward and reverse carrier fluxes contribute independently, yielding $S_I = 2q(I + 2I_s)$; at $V = 0$ ($I = 0$), this collapses to $4qI_s = 4k_B T/r_d$, seamlessly recovering Nyquist thermal noise. Increasing the DC bias current knob in the animation raises the shot-noise plateau proportionally.",
+     "**Flicker ($1/f$) noise** dominates at low frequencies with a PSD scaling as $1/f^\\beta$ ($\\beta \\approx 0.8\\text{–}1.2$). Two physical models explain it: in MOSFETs (especially NMOS), the **McWhorter number-fluctuation ($\\Delta N$) model** is usually dominant—channel carriers stochastically tunnel into and out of slow oxide traps near the $\\mathrm{Si}/\\mathrm{SiO}_2$ interface. Each individual trap yields a Lorentzian Random Telegraph Noise (RTN) spectrum, and a spatially uniform depth distribution of traps spans decades of tunneling time constants whose superposition integrates to $1/f$. In bulk conductors and some p-channel devices, the empirical **Hooge mobility-fluctuation ($\\Delta \\mu$) model** ($S_I/I^2 = \\alpha_H/(Nf)$) also contributes; modern compact models (such as BSIM) combine both into a unified correlated model.",
+     "Plotting a MOSFET's input-referred voltage noise PSD $S_{V_g}(f)$ on a log-log scale shows a $-10\\text{ dB/dec}$ $1/f$ slope at low frequencies meeting the flat thermal-noise floor at the **noise corner frequency $f_c$**. Enlarging gate area $WL$ or lowering oxide trap density $N_{ot}$ in the animation drops the $1/f$ line and shifts $f_c$ to the left; increasing $g_m$ at fixed $WL$ lowers the thermal floor while leaving the $1/f$ line intact, actually shifting $f_c$ to the right."
+    ],
+    "equations": [
+     {
+      "name": "Johnson-Nyquist Thermal Noise",
+      "tex": "S_V = 4 k_B T R, \\quad S_I = \\frac{4 k_B T}{R}",
+      "meaning": "One-sided voltage and current PSD of a resistor in thermal equilibrium; valid for $hf \\ll k_B T$ (up to terahertz frequencies at $300\\text{ K}$) and independent of DC bias.",
+      "vars": [
+       [
+        "S_V",
+        "one-sided voltage noise PSD",
+        "\\mathrm{V^2/Hz}"
+       ],
+       [
+        "S_I",
+        "one-sided current noise PSD",
+        "\\mathrm{A^2/Hz}"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant ($1.38\\times 10^{-23}$)",
+        "\\mathrm{J/K}"
+       ],
+       [
+        "T",
+        "absolute temperature",
+        "\\mathrm{K}"
+       ],
+       [
+        "R",
+        "resistance",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "MOSFET Channel Thermal Noise",
+      "tex": "S_{I_d,\\mathrm{th}} = 4 k_B T \\gamma g_{d0} \\approx 4 k_B T \\gamma g_m, \\quad S_{V_g,\\mathrm{th}} = \\frac{4 k_B T \\gamma}{g_m}",
+      "meaning": "Drain current and gate-referred voltage thermal noise PSD of a saturated MOSFET; long-channel GCA gives $\\gamma = 2/3$ and $g_{d0} = g_m$, while short-channel effects typically raise $\\gamma$ to $1\\text{–}2$.",
+      "vars": [
+       [
+        "S_{I_d,\\mathrm{th}}",
+        "drain thermal noise current PSD",
+        "\\mathrm{A^2/Hz}"
+       ],
+       [
+        "S_{V_g,\\mathrm{th}}",
+        "input-referred thermal voltage PSD",
+        "\\mathrm{V^2/Hz}"
+       ],
+       [
+        "\\gamma",
+        "excess thermal noise factor",
+        "1"
+       ],
+       [
+        "g_{d0}",
+        "zero-$V_{DS}$ channel conductance",
+        "\\mathrm{S}"
+       ],
+       [
+        "g_m",
+        "transconductance",
+        "\\mathrm{S}"
+       ]
+      ]
+     },
+     {
+      "name": "Schottky Shot Noise",
+      "tex": "S_{I,\\mathrm{shot}} = 2 q I_{\\mathrm{DC}}",
+      "meaning": "One-sided current PSD for uncorrelated discrete carriers crossing a potential barrier (p-n diode, BJT); assumes Poisson arrival statistics (Fano factor $F = 1$) and $f \\ll 1/\\tau_t$.",
+      "vars": [
+       [
+        "S_{I,\\mathrm{shot}}",
+        "shot noise current PSD",
+        "\\mathrm{A^2/Hz}"
+       ],
+       [
+        "q",
+        "elementary charge ($1.602\\times 10^{-19}$)",
+        "\\mathrm{C}"
+       ],
+       [
+        "I_{\\mathrm{DC}}",
+        "DC barrier current",
+        "\\mathrm{A}"
+       ]
+      ]
+     },
+     {
+      "name": "MOSFET 1/f Noise and Corner Frequency",
+      "tex": "S_{V_g,1/f}(f) = \\frac{K_f}{C_{ox} W L f}, \\quad f_c = \\frac{K_f g_m}{4 k_B T \\gamma C_{ox} W L}",
+      "meaning": "Compact gate-referred flicker noise PSD and the corner frequency $f_c$ where $1/f$ noise equals thermal noise (in McWhorter's physical model, $K_f/C_{ox} \\propto q^2 k_B T N_{ot}/(\\alpha_t C_{ox}^2)$); requires enough gate area to ensemble-average many traps—deeply scaled devices show discrete RTN.",
+      "vars": [
+       [
+        "S_{V_g,1/f}(f)",
+        "input-referred $1/f$ voltage PSD",
+        "\\mathrm{V^2/Hz}"
+       ],
+       [
+        "K_f",
+        "process-dependent flicker noise coefficient",
+        "\\mathrm{V^2\\cdot F}"
+       ],
+       [
+        "C_{ox}",
+        "gate oxide capacitance per unit area",
+        "\\mathrm{F/m^2}"
+       ],
+       [
+        "W, L",
+        "channel width and length",
+        "\\mathrm{m}"
+       ],
+       [
+        "f",
+        "frequency",
+        "\\mathrm{Hz}"
+       ],
+       [
+        "f_c",
+        "noise corner frequency",
+        "\\mathrm{Hz}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start with McWhorter's oxide-trap tunneling model: a single slow trap at depth $x$ inside $\\mathrm{SiO}_2$ exchanges carriers with the channel by WKB tunneling, giving an exponentially distributed time constant $\\tau(x) = \\tau_0 \\exp(\\alpha_t x)$ (with tunneling attenuation constant $\\alpha_t \\approx 10^8\\text{ cm}^{-1}$ for $\\mathrm{Si}/\\mathrm{SiO}_2$).",
+     "By Machlup's two-state Markov (Random Telegraph Noise) result, a single trap's occupancy fluctuation has a Lorentzian spectrum: $S_{\\mathrm{trap}}(f) \\propto \\frac{4\\tau}{1 + (2\\pi f \\tau)^2}$.",
+     "Assuming a spatially uniform trap density in depth $x$, differentiating $\\tau(x)$ gives $\\mathrm{d}x = \\frac{\\mathrm{d}\\tau}{\\alpha_t \\tau}$, so the distribution of time constants is $g(\\tau) \\propto \\frac{1}{\\alpha_t \\tau}$ over $[\\tau_{\\min}, \\tau_{\\max}]$.",
+     "Summing uncorrelated traps across the oxide depth integrates to $S_{1/f}(f) \\propto \\int_{\\tau_{\\min}}^{\\tau_{\\max}} \\frac{4\\tau}{1 + (2\\pi f \\tau)^2} \\frac{\\mathrm{d}\\tau}{\\alpha_t \\tau} = \\frac{2}{\\pi \\alpha_t f} \\left[\\arctan(2\\pi f \\tau)\\right]_{\\tau_{\\min}}^{\\tau_{\\max}}$.",
+     "Across the broad frequency band $\\frac{1}{2\\pi \\tau_{\\max}} \\ll f \\ll \\frac{1}{2\\pi \\tau_{\\min}}$, $\\arctan(2\\pi f \\tau_{\\max}) \\approx \\frac{\\pi}{2}$ and $\\arctan(2\\pi f \\tau_{\\min}) \\approx 0$, yielding $S_{1/f}(f) \\propto \\frac{1}{\\alpha_t f}$. Because each trap perturbs gate voltage by $\\propto 1/(C_{ox}WL)$ while trap count scales as $WL$, the summed variance scales inversely with gate area: $S_{V_g,1/f}(f) = \\frac{K_f}{C_{ox} W L f}$.",
+     "Combining uncorrelated thermal and flicker components referred to the gate gives $S_{V_g}(f) = \\frac{4 k_B T \\gamma}{g_m} + \\frac{K_f}{C_{ox} W L f}$; equating the two terms yields the corner frequency $f_c = \\frac{K_f g_m}{4 k_B T \\gamma C_{ox} W L}$."
+    ],
+    "example": "Take a silicon NMOS at $T = 300\\text{ K}$ ($4k_B T = 1.657\\times 10^{-20}\\text{ J}$) with $W = 10\\text{ }\\mu\\text{m}$, $L = 0.5\\text{ }\\mu\\text{m}$ ($WL = 5.0\\times 10^{-12}\\text{ m}^2$), $t_{ox} = 10\\text{ nm}$ ($C_{ox} = 3.45\\times 10^{-3}\\text{ F/m}^2$, so $C_{ox} W L = 17.25\\text{ fF}$), $g_m = 2.0\\text{ mS}$, long-channel $\\gamma = 2/3$, and $K_f = 1.0\\times 10^{-25}\\text{ V}^2\\cdot\\text{F}$. First, drain thermal noise is $S_{I_d,\\mathrm{th}} = 4k_B T \\gamma g_m = (1.657\\times 10^{-20})(\\frac{2}{3})(2.0\\times 10^{-3}) = 2.21\\times 10^{-23}\\text{ A}^2/\\text{Hz}$, or $4.70\\text{ pA}/\\sqrt{\\text{Hz}}$. Second, gate-referred thermal noise is $S_{V_g,\\mathrm{th}} = S_{I_d,\\mathrm{th}}/g_m^2 = 5.52\\times 10^{-18}\\text{ V}^2/\\text{Hz}$, or $2.35\\text{ nV}/\\sqrt{\\text{Hz}}$ (integrating to $7.43\\text{ }\\mu\\text{V}_{\\mathrm{rms}}$ over a $10\\text{ MHz}$ white-noise bandwidth). Third, the corner frequency is $f_c = \\frac{1.0\\times 10^{-25}}{(1.725\\times 10^{-14})(5.52\\times 10^{-18})} \\approx 1.05\\text{ MHz}$. For comparison, a p-n diode carrying $I_{\\mathrm{DC}} = 1.0\\text{ mA}$ has shot noise $S_{I,\\mathrm{shot}} = 2qI_{\\mathrm{DC}} = 3.20\\times 10^{-22}\\text{ A}^2/\\text{Hz}$, or $17.9\\text{ pA}/\\sqrt{\\text{Hz}}$.",
+    "numbers": "At $300\\text{ K}$: a $1\\text{ k}\\Omega$ resistor has $\\approx 4.07\\text{ nV}/\\sqrt{\\text{Hz}}$ thermal noise; a $1\\text{ mA}$ junction carries $\\approx 17.9\\text{ pA}/\\sqrt{\\text{Hz}}$ shot noise; CMOS $K_f \\sim 10^{-26}\\text{–}10^{-24}\\text{ V}^2\\cdot\\text{F}$ (PMOS typically lower than NMOS), with MOSFET $f_c$ spanning kilohertz (large analog devices) to tens of megahertz (minimum-length RF devices).",
+    "history": "Walter Schottky predicted shot noise in vacuum tubes in 1918. John B. Johnson first discovered $1/f$ flicker noise in 1925 and measured resistor thermal noise in 1927–1928, which Harry Nyquist explained thermodynamically in 1928. In semiconductors, Alan L. McWhorter (1957) developed the oxide-trap tunneling theory of $1/f$ noise, F. N. Hooge (1969) proposed empirical bulk mobility fluctuations, and Ralls et al. (1984) directly observed single-trap Random Telegraph Noise in submicron MOSFETs.",
+    "applications": "Thermal and shot noise set the noise figure of RF low-noise amplifiers (LNAs) and the sensitivity limit of optical receivers, whereas $1/f$ noise governs precision op-amp offsets, sensor front-ends, and close-in VCO phase noise—mitigated by larger gate areas $WL$, PMOS input pairs, or chopper stabilization.",
+    "misconceptions": [
+     "Misconception: A device with zero DC current produces zero electrical noise. Correction: Thermal noise stems from equilibrium carrier agitation and persists at $I = 0$ ($S_V = 4k_B T R$); only shot noise and $1/f$ noise require a non-zero DC bias.",
+     "Misconception: Any component carrying DC current—including an ordinary resistor—generates full shot noise $2qI_{\\mathrm{DC}}$. Correction: Shot noise requires uncorrelated Poisson crossings over a potential barrier (e.g., p-n or Schottky junction); frequent scattering and screening in an ohmic resistor suppress shot noise, leaving thermal noise.",
+     "Misconception: Increasing a MOSFET's transconductance $g_m$ always lowers its noise corner frequency $f_c$. Correction: At fixed gate area $WL$, raising $g_m$ lowers the thermal floor $S_{V_g,\\mathrm{th}} = 4k_B T\\gamma/g_m$ while leaving $S_{V_g,1/f}$ unchanged, which pushes their intersection $f_c$ higher; lowering $f_c$ requires increasing $WL$ or reducing oxide trap density."
+    ],
+    "quiz": [
+     {
+      "q": "Which statement correctly distinguishes thermal noise from shot noise?",
+      "options": [
+       "Both require a non-zero DC bias current to exist.",
+       "Thermal noise arises from equilibrium carrier agitation even at zero bias, whereas shot noise arises from discrete uncorrelated carriers crossing a potential barrier under DC current.",
+       "Shot noise has a $1/f$ spectrum while thermal noise is white.",
+       "Thermal noise occurs only in p-n junctions while shot noise dominates in unbiased ohmic resistors."
+      ],
+      "answer": 1,
+      "explain": "Thermal noise is guaranteed at zero bias by the fluctuation-dissipation theorem, whereas shot noise requires DC current crossing a barrier as discrete Poisson events; both are white below their physical cutoffs."
+     },
+     {
+      "q": "To halve the low-frequency input-referred $1/f$ noise PSD $S_{V_g,1/f}(f)$ of a MOSFET while keeping the same process and overdrive voltage, which layout change works?",
+      "options": [
+       "Halve the gate area $WL$.",
+       "Double the gate area $WL$ (e.g., double $W$ at fixed $L$, or scale both $W$ and $L$ by $\\sqrt{2}$).",
+       "Double $V_{DS}$ deep in saturation.",
+       "Halve the gate oxide capacitance per unit area $C_{ox}$."
+      ],
+      "answer": 1,
+      "explain": "Since $S_{V_g,1/f}(f) = K_f / (C_{ox} W L f)$, doubling the gate area $WL$ at fixed process parameters halves the $1/f$ voltage noise PSD."
+     },
+     {
+      "q": "A long-channel saturated NMOS at $300\\text{ K}$ has $g_m = 4\\text{ mS}$ and $\\gamma = 2/3$. If bias is adjusted to double $g_m$ to $8\\text{ mS}$ at fixed $WL$ and $K_f$, how do $S_{V_g,\\mathrm{th}}$ and $f_c$ change?",
+      "options": [
+       "$S_{V_g,\\mathrm{th}}$ halves and $f_c$ halves.",
+       "$S_{V_g,\\mathrm{th}}$ doubles and $f_c$ halves.",
+       "$S_{V_g,\\mathrm{th}}$ halves and $f_c$ doubles.",
+       "Both remain unchanged."
+      ],
+      "answer": 2,
+      "explain": "$S_{V_g,\\mathrm{th}} = 4k_B T\\gamma/g_m$ halves when $g_m$ doubles, while $S_{V_g,1/f}(f)$ stays fixed at constant $WL$, so the crossover frequency $f_c = K_f g_m / (4k_B T\\gamma C_{ox} W L)$ doubles."
+     }
+    ]
+   }
+  }
+ }
+}

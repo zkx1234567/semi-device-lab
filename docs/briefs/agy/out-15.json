@@ -1,0 +1,1590 @@
+{
+ "topic": {
+  "pin_diode": {
+   "zh": {
+    "summary": "PIN 功率二极管在 $P^+$ 与 $N^+$ 区之间插入一层宽而轻掺杂的 $I$（实际为 $N^-$）漂移区，反偏时靠近乎均匀的电场承受高压，正偏时靠双极电导调制大幅压低导通压降。",
+    "analogy": "可以把宽轻掺杂的 $I$ 区想象成一段宽阔的干涸河床：反向加压时，这片宽阔的隔离带能稳稳拦住高水位而不被击穿；正向加压时，两岸的 $P^+$ 和 $N^+$ 闸门同时开闸放水，高浓度的电子与空穴瞬间把河床灌满成奔腾的导电流体，阻力骤降。不过这个比喻在关断时会失效——水流不能凭空消失，半导体中注入的电子空穴等离子体需要时间抽离与复合，由此带来反向恢复电流尖峰和开关损耗，且载流子还受量子统计与载流子-载流子散射约束。",
+    "principle": [
+     "普通高压 $PN$ 结要想耐高压，必须做得很轻掺杂、很宽，但轻掺杂漂移区在正向导通时会像一只大串联电阻一样带来巨大压降。PIN 二极管通过在重掺杂 $P^+$ 阳极与 $N^+$ 阴极之间夹入一层厚度为 $W_I$、掺杂极低（实际并非严格本征 $n_i \\approx 1\\times 10^{10}\\text{ cm}^{-3}$，现代测得 $300\\text{ K}$ 下硅的 $n_i \\approx 9.65\\times 10^9\\text{ cm}^{-3}$，工程上常用 $N_D \\sim 10^{13}\\text{–}10^{14}\\text{ cm}^{-3}$ 的 $N^-$ 区）的漂移区，巧妙解耦了高压阻断与低阻导通的矛盾。",
+     "在反向偏置下，基于一维突变结与耗尽层近似，耗尽区很快完全穿通（punch-through）整个 $I$ 区，被重掺杂的 $N^+$ 衬底截止。因为 $I$ 区电离施主密度极低，泊松方程 $\\mathrm{d}E/\\mathrm{d}x = q N_D / \\varepsilon_s$ 给出的电场斜率很平缓，电场分布由普通非穿通结的三角形变为近乎矩形的梯形。相同漂移区宽度 $W_I$ 和临界雪崩场强 $E_c$ 下，理想矩形电场的击穿电压可达三角形电场的约 $2$ 倍。在交互动画中拉大 $W_I$ 或降低 $N_D$，可以看到电场梯形底部抬高、面积（即反向击穿电压 $BV$）显著增大。",
+     "在正向大电流偏置下，$P^+$ 区向 $I$ 区注入大量空穴，$N^+$ 区向 $I$ 区注入大量电子。当注入载流子浓度远高于背景掺杂（高注入条件 $\\Delta n \\approx \\Delta p \\gg N_D$）且满足准电中性时，$I$ 区充满浓度高达 $10^{16}\\text{–}10^{17}\\text{ cm}^{-3}$ 的电子-空穴等离子体，电导率提升上千倍，这就是电导调制（conductivity modulation）。在双极扩散长度 $L_a = \\sqrt{D_a \\tau_{HL}}$ 覆盖 $I$ 区（$W_I \\lesssim 2 L_a$，Hall 均匀等离子体近似）时，中心区欧姆压降几乎不随电流密度急剧上升，总正向压降 $V_F$ 维持在 $1\\text{ V}$ 左右。拖动动画中的载流子寿命 $\\tau_{HL}$ 或正向偏压滑块，能直观看到 $I$ 区载流子浓度呈悬链线状抬升、中心区电阻骤降。",
+     "电导调制并非没有代价：关断瞬间从正向切换为反向电压时，$I$ 区储存的巨额电荷 $Q_s \\approx I_F \\tau_{HL}$ 无法瞬时消失，在被反向电流抽空和复合完毕前，器件仍表现为低阻态并产生显著的反向恢复电流尖峰 $I_{RM}$ 与反向恢复时间 $t_{rr}$。调小 $\\tau_{HL}$（例如工程中用金/铂扩散或电子辐照做寿命控制）虽能缩短 $t_{rr}$、降低开关损耗，但会削弱电导调制并推高 $V_F$；升高温度则会延长 $\\tau_{HL}$、增加反向恢复电荷，这是 PIN 功率二极管最核心的 $V_F\\text{–}t_{rr}$ 折中。"
+    ],
+    "equations": [
+     {
+      "name": "梯形电场击穿电压",
+      "tex": "BV \\approx E_c W_I - \\frac{q N_D W_I^2}{2\\varepsilon_s}",
+      "meaning": "一维耗尽层近似且完全穿通（$q N_D W_I / \\varepsilon_s < E_c$）时的反向雪崩击穿电压；当 $N_D \\to 0$ 时退化为理想矩形电场结果 $BV \\approx E_c W_I$。",
+      "vars": [
+       [
+        "BV",
+        "反向雪崩击穿电压",
+        "\\text{V}"
+       ],
+       [
+        "E_c",
+        "硅的临界雪崩击穿场强",
+        "\\text{V/cm}"
+       ],
+       [
+        "W_I",
+        "$I$（$N^-$）漂移区厚度",
+        "\\text{cm}"
+       ],
+       [
+        "N_D",
+        "$I$ 区残余施主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\varepsilon_s",
+        "硅介电常数（$11.7\\varepsilon_0 \\approx 1.036\\times 10^{-12}$）",
+        "\\text{F/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "高注入双极扩散长度",
+      "tex": "L_a = \\sqrt{D_a \\tau_{HL}}, \\quad D_a = \\frac{2 D_n D_p}{D_n + D_p}",
+      "meaning": "高注入准电中性条件下电子-空穴等离子体在 $I$ 区扩散的特征长度；要求 $W_I \\lesssim 2 L_a$ 才能实现全区域有效电导调制。",
+      "vars": [
+       [
+        "L_a",
+        "高注入双极扩散长度",
+        "\\text{cm}"
+       ],
+       [
+        "D_a",
+        "双极扩散系数",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "D_n, D_p",
+        "电子与空穴扩散系数",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "\\tau_{HL}",
+        "高注入 SRH 复合寿命（$\\tau_{n0} + \\tau_{p0}$）",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "正向电流与总压降（Hall 近似）",
+      "tex": "J_F \\approx \\frac{q \\bar{p} W_I}{\\tau_{HL}}, \\quad V_F \\approx \\frac{2 k_B T}{q}\\ln\\!\\left(\\frac{\\bar{p}}{n_i}\\right) + \\frac{W_I^2}{(\\mu_n + \\mu_p)\\tau_{HL}}",
+      "meaning": "在 $W_I \\lesssim 2 L_a$、忽略端区复合与俄歇复合的 Hall 近似下，正向电流由 $I$ 区复合主导，中心漂移区压降 $V_m = W_I^2/[(\\mu_n+\\mu_p)\\tau_{HL}]$ 近似与电流密度无关。",
+      "vars": [
+       [
+        "J_F",
+        "正向电流密度",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "\\bar{p}",
+        "$I$ 区平均注入载流子浓度（$\\bar{p}\\approx\\bar{n}$）",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "V_F",
+        "正向导通总压降（端结压降与中心区压降之和）",
+        "\\text{V}"
+       ],
+       [
+        "n_i",
+        "本征载流子浓度（$300\\text{ K}$ 硅教材值 $1\\times 10^{10}$）",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\mu_n, \\mu_p",
+        "高注入有效电子与空穴迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ]
+      ]
+     },
+     {
+      "name": "稳态储存电荷",
+      "tex": "Q_s = q \\bar{p} A W_I \\approx I_F \\tau_{HL}",
+      "meaning": "导通稳态下储存在 $I$ 区中的过剩载流子总电荷量，直接决定反向恢复过程的电荷抽离负担（忽略端区注入与俄歇复合）。",
+      "vars": [
+       [
+        "Q_s",
+        "漂移区稳态储存电荷",
+        "\\text{C}"
+       ],
+       [
+        "A",
+        "器件有效导电面积",
+        "\\text{cm}^2"
+       ],
+       [
+        "I_F",
+        "正向导通电流",
+        "\\text{A}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "反向穿通击穿推导：在耗尽层近似下，一维泊松方程为 $\\frac{\\mathrm{d}E}{\\mathrm{d}x} = \\frac{q N_D}{\\varepsilon_s}$。设 $P^+/I$ 结界面（$x=0$）处电场达到临界值 $E(0)=E_c$，则在 $0 \\le x \\le W_I$ 内电场线性下降为 $E(x) = E_c - \\frac{q N_D}{\\varepsilon_s} x$。",
+     "当满足穿通条件 $E(W_I) > 0$ 时，将电场沿 $I$ 区积分即得反向击穿电压：$BV = \\int_0^{W_I} E(x)\\,\\mathrm{d}x = E_c W_I - \\frac{q N_D W_I^2}{2\\varepsilon_s}$。",
+     "正向电导调制推导：高注入且准电中性（$n(x) \\approx p(x) \\gg N_D$）下，将电子与空穴的稳态连续性方程合并消去电场梯度，得到双极扩散方程 $D_a \\frac{\\mathrm{d}^2 p}{\\mathrm{d}x^2} = \\frac{p}{\\tau_{HL}}$，其中 $D_a = \\frac{2 D_n D_p}{D_n + D_p}$，解为悬链线分布，特征长度 $L_a = \\sqrt{D_a \\tau_{HL}}$。",
+     "若 $W_I \\lesssim 2 L_a$ 且忽略端区复合（Hall 近似），整个 $I$ 区载流子近似均匀为 $\\bar{p}$，电流完全用于补充 $I$ 区复合损耗：$J_F = q \\int_0^{W_I} \\frac{p(x)}{\\tau_{HL}}\\,\\mathrm{d}x \\approx \\frac{q \\bar{p} W_I}{\\tau_{HL}}$。",
+     "中心区电导率为 $\\sigma_m \\approx q(\\mu_n + \\mu_p)\\bar{p}$，因此中心区欧姆压降为 $V_m = \\frac{J_F W_I}{\\sigma_m} = \\frac{(q\\bar{p} W_I / \\tau_{HL}) W_I}{q(\\mu_n+\\mu_p)\\bar{p}} = \\frac{W_I^2}{(\\mu_n+\\mu_p)\\tau_{HL}}$，平均浓度 $\\bar{p}$ 在分子分母中恰好消去。",
+     "两端结压降在玻尔兹曼统计下之和为 $V_{P^+I} + V_{IN^+} = \\frac{k_B T}{q}\\ln\\!\\left(\\frac{p(0) n(W_I)}{n_i^2}\\right) \\approx \\frac{2 k_B T}{q}\\ln\\!\\left(\\frac{\\bar{p}}{n_i}\\right)$，与 $V_m$ 相加即得总正向压降 $V_F$。"
+    ],
+    "example": "设一支 $300\\text{ K}$ 硅 PIN 功率二极管参数为：$W_I = 100\\,\\mu\\text{m} = 1.0\\times 10^{-2}\\text{ cm}$，$N_D = 5\\times 10^{13}\\text{ cm}^{-3}$，$E_c = 2.0\\times 10^5\\text{ V/cm}$，$\\tau_{HL} = 2.0\\,\\mu\\text{s}$，考虑载流子-载流子散射后 $\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，有效面积 $A = 0.5\\text{ cm}^2$，正向电流 $I_F = 50\\text{ A}$（$J_F = 100\\text{ A/cm}^2$）。(1) 反向击穿电压：$\\frac{q N_D W_I^2}{2\\varepsilon_s} = \\frac{1.602\\times 10^{-19} \\times 5\\times 10^{13} \\times 10^{-4}}{2 \\times 1.036\\times 10^{-12}} \\approx 387\\text{ V}$，故 $BV \\approx 2.0\\times 10^5 \\times 10^{-2} - 387 = 1613\\text{ V}$（末端场强 $E(W_I) = 1.23\\times 10^5\\text{ V/cm} > 0$，确为穿通）。(2) 注入浓度：$\\bar{p} = \\frac{J_F \\tau_{HL}}{q W_I} = \\frac{100 \\times 2.0\\times 10^{-6}}{1.602\\times 10^{-19} \\times 10^{-2}} \\approx 1.25\\times 10^{17}\\text{ cm}^{-3}$，为 $N_D$ 的 $2500$ 倍。(3) 正向压降：中心区压降 $V_m = \\frac{(10^{-2})^2}{1000 \\times 2.0\\times 10^{-6}} = 0.050\\text{ V}$（若无电导调制，仅漂移区电阻就将产生约 $89\\text{ V}$ 压降！）；两端结压降 $V_j = 2\\times 0.0259 \\times \\ln(1.25\\times 10^{17} / 1.0\\times 10^{10}) \\approx 0.85\\text{ V}$（取 $n_i=9.65\\times 10^9\\text{ cm}^{-3}$ 时仍为 $0.85\\text{ V}$），故总压降 $V_F \\approx 0.90\\text{ V}$。(4) 储存电荷：$Q_s = I_F \\tau_{HL} = 50 \\times 2.0\\times 10^{-6} = 100\\,\\mu\\text{C}$。",
+    "numbers": "典型硅 PIN 功率二极管耐压 $600\\text{ V}\\text{–}6.5\\text{ kV}$，$W_I \\sim 50\\text{–}600\\,\\mu\\text{m}$，$N_D \\sim 10^{13}\\text{–}10^{14}\\text{ cm}^{-3}$；正向压降 $V_F \\approx 0.9\\text{–}2.0\\text{ V}$，高注入寿命 $\\tau_{HL} \\sim 0.1\\text{–}20\\,\\mu\\text{s}$，快恢复型 $t_{rr} \\sim 30\\text{–}300\\text{ ns}$。",
+    "history": "1950 至 1952 年间，日本学者西泽润一（Jun-ichi Nishizawa）与渡边宁率先提出并研制了 PIN 结构二极管，同期美国通用电气实验室的 Robert N. Hall 于 1952 年系统建立了高注入电导调制理论。这一突破使高压整流器首次同时具备千伏级阻断能力与伏特级低导通损耗，并成为射频开关与现代大功率快恢复续流二极管的基础。",
+    "applications": "广泛用于工业变频器、光伏逆变器与电动汽车逆变器的续流二极管（FWD）、高压工频整流器，以及利用可控高注入电阻特性实现的射频/微波衰减器与开关。",
+    "misconceptions": [
+     "误区：“PIN 中的 I 区是纯度绝对完美的本征硅（$n=p=n_i$）。” 纠正：实际工艺难以制备严格本征硅，功率 PIN 的中区通常是极轻掺杂的 $N^-$（或 $P^-$）区（$10^{13}\\text{–}10^{14}\\text{ cm}^{-3}$），在高压反偏下近似完全耗尽、在正偏高注入下远低于等离子体浓度，因此表现如同本征层。",
+     "误区：“正向导通时，宽轻掺杂的 $I$ 区必然带来巨大的串联欧姆压降。” 纠正：高注入电导调制使 $I$ 区充满 $10^{16}\\text{–}10^{17}\\text{ cm}^{-3}$ 的电子-空穴等离子体，电导率提升数个数量级，在 $W_I \\lesssim 2 L_a$ 时中心区压降可低至零点几伏。",
+     "误区：“只要尽量增大载流子寿命 $\\tau_{HL}$，PIN 二极管的性能就越全面优越。” 纠正：增大 $\\tau_{HL}$ 虽能降低 $V_F$，但储存电荷 $Q_s \\approx I_F \\tau_{HL}$ 线性增大，会导致关断反向恢复时间 $t_{rr}$ 和反向恢复损耗剧增，高频应用必须精确控制寿命。"
+    ],
+    "quiz": [
+     {
+      "q": "相同漂移区宽度 $W_I$ 与相同临界击穿场强 $E_c$ 下，理想矩形电场的 PIN 二极管比非穿通三角形电场的普通 $P^+N^-$ 结击穿电压大约高多少？",
+      "options": [
+       "相同（1 倍）",
+       "约 2 倍",
+       "约 4 倍",
+       "更低（0.5 倍）"
+      ],
+      "answer": 1,
+      "explain": "击穿电压等于电场分布曲线下的面积。相同底边 $W_I$ 与高 $E_c$ 时，矩形面积 $E_c W_I$ 是三角形面积 $\\frac{1}{2} E_c W_I$ 的 2 倍。"
+     },
+     {
+      "q": "在 $W_I \\lesssim 2 L_a$ 的 Hall 近似下，若把某快恢复 PIN 二极管的高注入寿命 $\\tau_{HL}$ 缩短为原来的一半（其余参数不变），最直接的物理后果是什么？",
+      "options": [
+       "储存电荷 $Q_s$ 减半，同时中心区导通压降 $V_m$ 翻倍",
+       "储存电荷 $Q_s$ 翻倍，中心区压降 $V_m$ 减半",
+       "反向击穿电压 $BV$ 减半，$V_m$ 不变",
+       "$Q_s$ 与 $V_m$ 均减半"
+      ],
+      "answer": 0,
+      "explain": "由 $Q_s \\approx I_F \\tau_{HL}$ 和 $V_m \\approx W_I^2/[(\\mu_n+\\mu_p)\\tau_{HL}]$ 可知，缩短 $\\tau_{HL}$ 会按比例减小储存电荷、加快反向恢复，但同时削弱电导调制并使中心区压降翻倍。"
+     },
+     {
+      "q": "为什么高温下硅 PIN 功率二极管的关断反向恢复损耗通常会明显上升？",
+      "options": [
+       "高温使禁带宽度增大，阻断电场增强",
+       "高温使高注入复合寿命 $\\tau_{HL}$ 延长，储存电荷 $Q_s$ 增多",
+       "高温下 PIN 二极管转变为纯多子导电，没有电导调制",
+       "高温使 $I$ 区彻底失去耗尽能力"
+      ],
+      "answer": 1,
+      "explain": "硅中 SRH 高注入寿命 $\\tau_{HL}$ 随温度升高而增大，导致相同正向电流下漂移区储存的电子-空穴电荷 $Q_s \\approx I_F \\tau_{HL}$ 增加，关断时需要抽走更多电荷。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A PIN power diode inserts a wide, lightly doped $I$ (practically $N^-$) drift region between $P^+$ and $N^+$ end layers so that a nearly flat electric field blocks high reverse voltage while bipolar conductivity modulation keeps the forward drop low.",
+    "analogy": "Think of the wide $I$-region as a broad dry riverbed between two floodgates: under reverse bias, the wide dry span easily holds back a towering head of water without spilling over; under forward bias, both the $P^+$ and $N^+$ gates open together and flood the entire channel with dense electron-hole plasma, dropping flow resistance drastically. The analogy breaks at turn-off, because semiconductor carriers cannot simply drain instantaneously—the stored plasma must be swept out and recombined, creating a reverse-recovery current spike and switching loss, while carrier-carrier scattering and Auger recombination limit conductivity at extreme currents.",
+    "principle": [
+     "A conventional high-voltage $PN$ junction requires a wide, lightly doped drift region to sustain avalanche blocking, yet that same region behaves like a huge series resistor in forward conduction. The PIN diode resolves this conflict by placing a lightly doped drift layer of thickness $W_I$ (not strictly intrinsic $n_i \\approx 1\\times 10^{10}\\text{ cm}^{-3}$, or modern $9.65\\times 10^9\\text{ cm}^{-3}$ in Si at $300\\text{ K}$, but typically $N_D \\sim 10^{13}\\text{–}10^{14}\\text{ cm}^{-3}$) between heavily doped $P^+$ anode and $N^+$ cathode emitters.",
+     "Under reverse bias, assuming the 1D abrupt-junction depletion approximation, the space-charge region punches through the entire $I$-region and stops at the $N^+$ cathode. Because $N_D$ is tiny, Poisson's equation $\\mathrm{d}E/\\mathrm{d}x = q N_D / \\varepsilon_s$ yields a very shallow slope, reshaping the field profile from a triangle into a near-rectangular trapezoid. For the same drift thickness $W_I$ and critical field $E_c$, an ideal rectangular field supports twice the breakdown voltage of a triangular field. In the interactive view, increasing $W_I$ or lowering $N_D$ raises the far-end field floor and expands the area under $E(x)$—directly boosting $BV$.",
+     "Under forward bias, the $P^+$ anode injects holes and the $N^+$ cathode injects electrons into the drift layer. Once the injected density vastly exceeds the background doping (high-level injection, $\\Delta n \\approx \\Delta p \\gg N_D$) with quasi-neutrality, a dense electron-hole plasma ($10^{16}\\text{–}10^{17}\\text{ cm}^{-3}$) floods the $I$-region and boosts conductivity by orders of magnitude—a mechanism called conductivity modulation. When the ambipolar diffusion length $L_a = \\sqrt{D_a \\tau_{HL}}$ spans the drift region ($W_I \\lesssim 2 L_a$, Hall's uniform-plasma approximation), the middle-region ohmic drop stays small and nearly independent of current density, keeping total $V_F \\approx 1\\text{ V}$. Dragging the lifetime $\\tau_{HL}$ or forward-bias knob reveals the catenary plasma profile rising across $W_I$ while the drift voltage collapses.",
+     "Conductivity modulation carries a switching penalty: when commutated from forward conduction to reverse blocking, the stored plasma charge $Q_s \\approx I_F \\tau_{HL}$ keeps the diode conducting in reverse until swept out and recombined, producing a reverse-recovery current peak $I_{RM}$ and recovery time $t_{rr}$. Reducing $\\tau_{HL}$ via gold/platinum doping or electron irradiation cuts $t_{rr}$ and switching loss at the expense of higher $V_F$, while raising temperature lengthens $\\tau_{HL}$ and increases reverse-recovery charge—defining the classic $V_F\\text{–}t_{rr}$ trade-off."
+    ],
+    "equations": [
+     {
+      "name": "Punch-Through Trapezoidal Breakdown Voltage",
+      "tex": "BV \\approx E_c W_I - \\frac{q N_D W_I^2}{2\\varepsilon_s}",
+      "meaning": "Reverse avalanche breakdown voltage under the 1D depletion approximation when the field punches through ($q N_D W_I / \\varepsilon_s < E_c$); reduces to the ideal rectangular-field limit $BV \\approx E_c W_I$ as $N_D \\to 0$.",
+      "vars": [
+       [
+        "BV",
+        "Reverse avalanche breakdown voltage",
+        "\\text{V}"
+       ],
+       [
+        "E_c",
+        "Critical avalanche electric field in Si",
+        "\\text{V/cm}"
+       ],
+       [
+        "W_I",
+        "$I$ ($N^-$) drift-region thickness",
+        "\\text{cm}"
+       ],
+       [
+        "N_D",
+        "Residual donor doping in the $I$-region",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Silicon permittivity ($11.7\\varepsilon_0 \\approx 1.036\\times 10^{-12}$)",
+        "\\text{F/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Ambipolar Diffusion Length",
+      "tex": "L_a = \\sqrt{D_a \\tau_{HL}}, \\quad D_a = \\frac{2 D_n D_p}{D_n + D_p}",
+      "meaning": "Characteristic diffusion length of the high-injection electron-hole plasma under quasi-neutrality; effective modulation across the drift layer requires $W_I \\lesssim 2 L_a$.",
+      "vars": [
+       [
+        "L_a",
+        "Ambipolar diffusion length",
+        "\\text{cm}"
+       ],
+       [
+        "D_a",
+        "Ambipolar diffusivity",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "D_n, D_p",
+        "Electron and hole diffusivities",
+        "\\text{cm}^2/\\text{s}"
+       ],
+       [
+        "\\tau_{HL}",
+        "High-level SRH recombination lifetime ($\\tau_{n0} + \\tau_{p0}$)",
+        "\\text{s}"
+       ]
+      ]
+     },
+     {
+      "name": "Forward Current and Voltage Drop (Hall Model)",
+      "tex": "J_F \\approx \\frac{q \\bar{p} W_I}{\\tau_{HL}}, \\quad V_F \\approx \\frac{2 k_B T}{q}\\ln\\!\\left(\\frac{\\bar{p}}{n_i}\\right) + \\frac{W_I^2}{(\\mu_n + \\mu_p)\\tau_{HL}}",
+      "meaning": "Valid for $W_I \\lesssim 2 L_a$ neglecting end-region and Auger recombination: forward current supplies drift-region recombination, and the middle-region ohmic drop $V_m = W_I^2/[(\\mu_n+\\mu_p)\\tau_{HL}]$ becomes nearly independent of $J_F$.",
+      "vars": [
+       [
+        "J_F",
+        "Forward current density",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "\\bar{p}",
+        "Mean injected plasma density ($\\bar{p} \\approx \\bar{n}$)",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "V_F",
+        "Total forward voltage drop (end junctions plus drift region)",
+        "\\text{V}"
+       ],
+       [
+        "n_i",
+        "Intrinsic carrier concentration ($1\\times 10^{10}$ textbook Si value at $300\\text{ K}$)",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\mu_n, \\mu_p",
+        "Effective electron and hole mobilities under high injection",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ]
+      ]
+     },
+     {
+      "name": "Steady-State Stored Charge",
+      "tex": "Q_s = q \\bar{p} A W_I \\approx I_F \\tau_{HL}",
+      "meaning": "Excess carrier charge stored in the $I$-region during steady forward conduction (neglecting end-region recombination), governing reverse-recovery switching loss.",
+      "vars": [
+       [
+        "Q_s",
+        "Steady-state stored drift-region charge",
+        "\\text{C}"
+       ],
+       [
+        "A",
+        "Active device area",
+        "\\text{cm}^2"
+       ],
+       [
+        "I_F",
+        "Forward conduction current",
+        "\\text{A}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Reverse breakdown: under the 1D depletion approximation, Poisson's equation $\\frac{\\mathrm{d}E}{\\mathrm{d}x} = \\frac{q N_D}{\\varepsilon_s}$ with peak field $E(0)=E_c$ at the $P^+/I$ junction gives $E(x) = E_c - \\frac{q N_D}{\\varepsilon_s}x$ across $0 \\le x \\le W_I$.",
+     "When the field punches through ($E(W_I) > 0$), integrating $E(x)$ across $W_I$ yields $BV = \\int_0^{W_I} E(x)\\,\\mathrm{d}x = E_c W_I - \\frac{q N_D W_I^2}{2\\varepsilon_s}$.",
+     "Forward conductivity modulation: under high-level injection and quasi-neutrality ($n(x) \\approx p(x) \\gg N_D$), combining the steady-state electron and hole continuity equations eliminates the electric-field term and gives the ambipolar diffusion equation $D_a \\frac{\\mathrm{d}^2 p}{\\mathrm{d}x^2} = \\frac{p}{\\tau_{HL}}$, with $D_a = \\frac{2 D_n D_p}{D_n + D_p}$ and $L_a = \\sqrt{D_a \\tau_{HL}}$.",
+     "For $W_I \\lesssim 2 L_a$ with negligible end-region recombination (Hall's approximation), the carrier profile is nearly flat at $\\bar{p}$, so $J_F = q \\int_0^{W_I} \\frac{p(x)}{\\tau_{HL}}\\,\\mathrm{d}x \\approx \\frac{q \\bar{p} W_I}{\\tau_{HL}}$.",
+     "With modulated conductivity $\\sigma_m \\approx q(\\mu_n + \\mu_p)\\bar{p}$, the drift voltage drop is $V_m = \\frac{J_F W_I}{\\sigma_m} = \\frac{(q \\bar{p} W_I/\\tau_{HL}) W_I}{q(\\mu_n + \\mu_p)\\bar{p}} = \\frac{W_I^2}{(\\mu_n + \\mu_p)\\tau_{HL}}$, in which $\\bar{p}$ cancels out.",
+     "Using Boltzmann statistics across both end junctions gives $V_{P^+I} + V_{IN^+} = \\frac{k_B T}{q}\\ln\\!\\left(\\frac{p(0) n(W_I)}{n_i^2}\\right) \\approx \\frac{2 k_B T}{q}\\ln\\!\\left(\\frac{\\bar{p}}{n_i}\\right)$; adding $V_m$ yields the total forward drop $V_F$."
+    ],
+    "example": "Consider a Si PIN diode at $300\\text{ K}$ with $W_I = 100\\,\\mu\\text{m} = 1.0\\times 10^{-2}\\text{ cm}$, $N_D = 5\\times 10^{13}\\text{ cm}^{-3}$, $E_c = 2.0\\times 10^5\\text{ V/cm}$, $\\tau_{HL} = 2.0\\,\\mu\\text{s}$, carrier-scattering-reduced $\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, active area $A = 0.5\\text{ cm}^2$, and $I_F = 50\\text{ A}$ ($J_F = 100\\text{ A/cm}^2$). (1) Breakdown voltage: $\\frac{q N_D W_I^2}{2\\varepsilon_s} = \\frac{1.602\\times 10^{-19}\\times 5\\times 10^{13}\\times 10^{-4}}{2\\times 1.036\\times 10^{-12}} \\approx 387\\text{ V}$, giving $BV \\approx 2000 - 387 = 1613\\text{ V}$ (with $E(W_I) = 1.23\\times 10^5\\text{ V/cm} > 0$, confirming punch-through). (2) Plasma density: $\\bar{p} = \\frac{100 \\times 2.0\\times 10^{-6}}{1.602\\times 10^{-19} \\times 10^{-2}} \\approx 1.25\\times 10^{17}\\text{ cm}^{-3}$, which is $2500\\times N_D$. (3) Forward drop: $V_m = \\frac{(10^{-2})^2}{1000 \\times 2.0\\times 10^{-6}} = 0.050\\text{ V}$ (compared to $\\sim 89\\text{ V}$ without modulation!), and $V_j = 2\\times 0.0259\\times\\ln(1.25\\times 10^{17}/1.0\\times 10^{10}) \\approx 0.85\\text{ V}$ (virtually identical with $n_i = 9.65\\times 10^9\\text{ cm}^{-3}$), so $V_F \\approx 0.90\\text{ V}$. (4) Stored charge: $Q_s = 50 \\times 2.0\\times 10^{-6} = 100\\,\\mu\\text{C}$.",
+    "numbers": "Typical Si PIN power diodes span $BV = 600\\text{ V}\\text{–}6.5\\text{ kV}$, $W_I \\sim 50\\text{–}600\\,\\mu\\text{m}$, $N_D \\sim 10^{13}\\text{–}10^{14}\\text{ cm}^{-3}$, $V_F \\approx 0.9\\text{–}2.0\\text{ V}$, $\\tau_{HL} \\sim 0.1\\text{–}20\\,\\mu\\text{s}$, and fast-recovery $t_{rr} \\sim 30\\text{–}300\\text{ ns}$.",
+    "history": "Jun-ichi Nishizawa and Yasushi Watanabe in Japan conceived and demonstrated the PIN diode structure in 1950–1952, while Robert N. Hall at General Electric Research Laboratory published the foundational high-injection theory of power rectifiers in 1952. By uniting kilovolt blocking with ~1 V forward drops, the PIN diode became the workhorse of high-voltage rectification, freewheeling stages, and RF switching.",
+    "applications": "Used as high-voltage freewheeling diodes (FWDs) alongside IGBTs in motor drives, solar inverters, and EV traction systems, in utility-scale line rectifiers, and as current-controlled RF/microwave switches and attenuators.",
+    "misconceptions": [
+     "Misconception: \"The I-layer in a PIN diode is literally pure intrinsic silicon ($n=p=n_i$).\" Correction: Commercial power PIN diodes use an ultra-lightly doped $N^-$ (or $P^-$) drift layer ($10^{13}\\text{–}10^{14}\\text{ cm}^{-3}$) that behaves like an intrinsic layer because it depletes completely in reverse and is dwarfed by injected plasma in forward conduction.",
+     "Misconception: \"A wide, lightly doped drift region must cause a huge ohmic drop during forward conduction.\" Correction: Double injection floods the $I$-region with $10^{16}\\text{–}10^{17}\\text{ cm}^{-3}$ electrons and holes, slashing drift resistance by orders of magnitude so $V_m$ drops to a fraction of a volt when $W_I \\lesssim 2 L_a$.",
+     "Misconception: \"Making $\\tau_{HL}$ as long as possible always produces a better power diode.\" Correction: Longer $\\tau_{HL}$ reduces $V_F$, but linearly increases stored charge $Q_s \\approx I_F \\tau_{HL}$, worsening reverse-recovery current spikes and switching losses at higher frequencies."
+    ],
+    "quiz": [
+     {
+      "q": "For the same drift thickness $W_I$ and critical electric field $E_c$, how does the breakdown voltage of an ideal rectangular-field PIN diode compare with a non-punch-through triangular-field $P^+N^-$ junction?",
+      "options": [
+       "The same (1x)",
+       "Roughly 2x higher",
+       "Roughly 4x higher",
+       "Half as large (0.5x)"
+      ],
+      "answer": 1,
+      "explain": "Breakdown voltage equals the integral (area) under the electric-field curve. For equal width $W_I$ and peak field $E_c$, a rectangle ($E_c W_I$) has twice the area of a triangle ($\\frac{1}{2} E_c W_I$)."
+     },
+     {
+      "q": "Under Hall's approximation ($W_I \\lesssim 2 L_a$), if lifetime control cuts $\\tau_{HL}$ in half while keeping $I_F$ and geometry fixed, what happens to stored charge $Q_s$ and drift drop $V_m$?",
+      "options": [
+       "$Q_s$ halves while $V_m$ doubles",
+       "$Q_s$ doubles while $V_m$ halves",
+       "$BV$ halves while $V_m$ stays constant",
+       "Both $Q_s$ and $V_m$ halve"
+      ],
+      "answer": 0,
+      "explain": "Since $Q_s \\approx I_F \\tau_{HL}$ and $V_m \\approx W_I^2/[(\\mu_n+\\mu_p)\\tau_{HL}]$, halving $\\tau_{HL}$ cuts stored charge in half for faster recovery but doubles the middle-region ohmic drop."
+     },
+     {
+      "q": "Why does reverse-recovery switching loss in a Si PIN diode generally increase with temperature?",
+      "options": [
+       "Higher temperature widens the bandgap and increases avalanche field",
+       "Higher temperature lengthens $\\tau_{HL}$, increasing stored charge $Q_s$",
+       "Higher temperature turns the PIN diode into a unipolar device",
+       "Higher temperature eliminates the depletion layer"
+      ],
+      "answer": 1,
+      "explain": "In silicon, high-level SRH lifetime $\\tau_{HL}$ rises with temperature, so at a given $I_F$ more charge $Q_s \\approx I_F \\tau_{HL}$ is stored in the drift layer and must be removed during turn-off."
+     }
+    ]
+   }
+  },
+  "power_mosfet": {
+   "zh": {
+    "summary": "功率 MOSFET 通过垂直导电结构和多子沟道实现高速电压驱动开关，并借由沟槽栅消减元胞电阻、借由超结电荷平衡打破传统一维硅比导通电阻极限。",
+    "analogy": "一维平面 VDMOS 就像把高耐压所需的长长收费通道直接串在主干道上，为了防洪（耐高压）不得不把车道缩窄变长（低掺杂、厚漂移区），导致通行阻力随耐压剧增；沟槽栅相当于把收费站竖起来密排以消除入口瓶颈；超结则像在主干道旁交替修筑成对的泄洪槽（$P/N$ 柱），通车时 $N$ 柱车道可以修得极宽敞（高掺杂），泄洪时相邻 $P/N$ 柱横向互相抵消电荷来平摊水压。不过这个比喻忽略了沟槽底角电场集中、开关时的米勒电容 $C_{gd}$ 充放电以及寄生体二极管的反向恢复等半导体特有效应。",
+    "principle": [
+     "传统横向 CMOS 晶体管把源、栅、漏全做在芯片表面，既耐高压又过大电流会消耗惊人的芯片面积。垂直双扩散功率 MOSFET（VDMOS）把源极与平面多晶硅栅留在芯片正面、漏极置于背面衬底，通过同一栅窗先后扩散形成 $P$ 体区与 $N^+$ 源区，自对准定义出短沟道（$0.5\\text{–}2\\,\\mu\\text{m}$）。正向导通时，多数载流子（电子）先横向流经反型沟道，再在相邻 $P$ 体区之间的 JFET 颈区转向垂直流过轻掺杂 $N^-$ 外延漂移区到达 $N^+$ 漏极。因为无少子储存，MOSFET 开关极快且栅极仅需驱动电容，几乎无稳态直流驱动功耗；又因硅中迁移率随温度升高而下降（$\\mu_n \\propto T^{-2.3}$），导通电阻 $R_{\\text{on}}$ 具有正温度系数，天然利于多管并联均流。同时结构中自带由 $P$ 体区短接 $N^+$ 源极形成的寄生体二极管，并靠源极金属短接来抑制寄生 NPN 导通。",
+     "在一维非穿通耗尽层近似下，耐压 $BV$ 越高，$N^-$ 漂移区就必须更厚（$W_D = 2 BV/E_c$）且掺杂更低（$N_D \\propto 1/BV$），导致理想比导通电阻按 $R_{\\text{on,sp}} = 4 BV^2 / (\\varepsilon_s \\mu_n E_c^3)$ 急剧攀升。计入硅电离积分决定的 $E_c$ 随掺杂微弱下降（Fulop 近似），即得到著名的「一维硅极限」$R_{\\text{on,sp,Si}} \\approx 5.93\\times 10^{-9} BV^{2.5}\\;\\Omega\\cdot\\text{cm}^2$。在交互面板上把目标耐压滑块从 $100\\text{ V}$ 推向 $600\\text{ V}$，可以清楚看到漂移区变厚、$N_D$ 变淡，$R_{\\text{on,sp}}$ 飙升近百倍！",
+     "总导通电阻可分解为 $R_{\\text{on}} = R_{ch} + R_a + R_{\\text{JFET}} + R_d + R_{\\text{sub}}$。在中低压（$20\\text{–}150\\text{ V}$）器件中，沟道电阻 $R_{ch}$ 与 JFET 颈区电阻 $R_{\\text{JFET}}$ 占大头；沟槽栅 MOSFET（Trench / UMOS）把栅极垂直刻蚀进硅槽中，彻底消除了相邻 $P$ 体间的 JFET 夹断电阻并成倍提高元胞密度，但需精心圆化槽底氧化层以防电场集中。",
+     "在高压（$500\\text{–}900\\text{ V}$）领域，漂移区电阻 $R_d$ 占绝对主导。超结（Superjunction, SJ）将均匀的 $N^-$ 漂移区替换为高掺杂、交替排列的竖直 $P$ 柱与 $N$ 柱，并满足精确的电荷平衡条件 $N_D W_N = N_A W_P$。反偏时，$P/N$ 柱先横向完全互相耗尽，把纵向电场由三角形拉平为近乎矩形，从而在相同耐压下将 $N$ 柱掺杂提高约一个数量级；正偏时高掺杂 $N$ 柱提供低阻导电通道，使比导通电阻从 $BV^{2.5}$ 降为近似与 $BV \\cdot W_N$ 成线性关系，突破一维硅极限。在动画中调节超结电荷失配率时，一旦 $N_D W_N \\ne N_A W_P$，纵向电场立刻倾斜、击穿电压急剧跌落。"
+    ],
+    "equations": [
+     {
+      "name": "一维漂移区理想比导通电阻",
+      "tex": "R_{\\text{on,sp,ideal}} = \\frac{W_D}{q \\mu_n N_D} = \\frac{4 BV^2}{\\varepsilon_s \\mu_n E_c^3}",
+      "meaning": "一维非穿通三角形电场与恒定临界场强 $E_c$ 近似下，单极器件漂移区的理论最低比导通电阻，揭示了高 $E_c$ 宽禁带材料的巨大优势（Baliga 优值 $\\varepsilon_s \\mu_n E_c^3$）。",
+      "vars": [
+       [
+        "R_{\\text{on,sp,ideal}}",
+        "理想漂移区比导通电阻（$R_d \\cdot A$）",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "W_D",
+        "漂移区厚度",
+        "\\text{cm}"
+       ],
+       [
+        "N_D",
+        "漂移区施主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\mu_n",
+        "电子迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "E_c",
+        "临界雪崩击穿场强",
+        "\\text{V/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "一维硅极限（Fulop 电离近似）",
+      "tex": "R_{\\text{on,sp,Si}} \\approx 5.93\\times 10^{-9}\\, BV^{2.5}",
+      "meaning": "考虑硅中 $E_c$ 随掺杂浓度降低而微弱下降后的经验理论下限，适用于 $300\\text{ K}$ 传统一维垂直硅功率 MOSFET（$BV$ 单位为 $\\text{V}$，结果单位为 $\\Omega\\cdot\\text{cm}^2$）。",
+      "vars": [
+       [
+        "R_{\\text{on,sp,Si}}",
+        "一维硅极限比导通电阻",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "BV",
+        "目标反向雪崩击穿电压",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "超结电荷平衡与线性标度",
+      "tex": "N_D W_N = N_A W_P, \\quad R_{\\text{on,sp,SJ}} \\approx \\frac{2 W_D}{q \\mu_n N_D} \\propto \\frac{BV \\cdot W_N}{\\varepsilon_s \\mu_n E_c^2}",
+      "meaning": "等宽 $P/N$ 柱完全横向耗尽且电荷严格平衡时的超结比导通电阻（系数 $2$ 源于仅一半面积为导电 $N$ 柱）；缩小柱宽 $W_N$ 可在相同 $BV$ 下继续拉低 $R_{\\text{on,sp}}$。",
+      "vars": [
+       [
+        "N_D, N_A",
+        "$N$ 柱与 $P$ 柱掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "W_N, W_P",
+        "$N$ 柱与 $P$ 柱宽度（对称设计 $W_N = W_P$）",
+        "\\text{cm}"
+       ],
+       [
+        "R_{\\text{on,sp,SJ}}",
+        "超结漂移区比导通电阻",
+        "\\Omega\\cdot\\text{cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "功率 MOSFET 总导通电阻分解",
+      "tex": "R_{\\text{on}} = R_{ch} + R_a + R_{\\text{JFET}} + R_d + R_{\\text{sub}}",
+      "meaning": "总导通电阻为沟道、积累层、JFET 颈区、漂移区及衬底电阻串联之和；低压由 $R_{ch}$、$R_{\\text{JFET}}$ 主导，高压由 $R_d$ 主导。",
+      "vars": [
+       [
+        "R_{ch}, R_a",
+        "反型沟道与栅下积累层电阻",
+        "\\Omega"
+       ],
+       [
+        "R_{\\text{JFET}}",
+        "相邻 $P$ 体区间的 JFET 夹断区电阻（沟槽栅中消失）",
+        "\\Omega"
+       ],
+       [
+        "R_d, R_{\\text{sub}}",
+        "外延漂移区与重掺杂衬底电阻",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "对于一维非穿通 $P^+/N^-$ 突变结，在耗尽层近似下，临界击穿时电场呈三角形分布，故 $BV = \\frac{1}{2} E_c W_D$，解得最小漂移区厚度 $W_D = \\frac{2 BV}{E_c}$。",
+     "由一维泊松方程，峰值电场满足 $E_c = \\frac{q N_D W_D}{\\varepsilon_s}$，代入 $W_D$ 得到最大允许掺杂浓度 $N_D = \\frac{\\varepsilon_s E_c^2}{2 q BV}$。",
+     "将 $W_D$ 与 $N_D$ 代入纯漂移区比导通电阻 $R_{\\text{on,sp,ideal}} = \\frac{W_D}{q \\mu_n N_D}$，立刻得到 $R_{\\text{on,sp,ideal}} = \\frac{2 BV / E_c}{q \\mu_n (\\varepsilon_s E_c^2 / 2 q BV)} = \\frac{4 BV^2}{\\varepsilon_s \\mu_n E_c^3}$。",
+     "引入硅中 Fulop 有效电离率近似 $\\alpha_{\\text{eff}} = 1.8\\times 10^{-35} E^7$，可得临界场强随耐压按 $E_c \\propto BV^{-1/6}$ 缓降，代入上式即得一维硅极限 $R_{\\text{on,sp,Si}} \\approx 5.93\\times 10^{-9} BV^{2.5}$。",
+     "在超结结构中，宽度为 $W_N$ 的 $N$ 柱受两侧 $P$ 柱对称横向耗尽，其半宽 $W_N/2$ 承受最大横向电场 $E_{\\text{lat}} = \\frac{q N_D (W_N/2)}{\\varepsilon_s}$，从而允许掺杂提高至 $N_D = \\frac{2 \\varepsilon_s E_{\\text{lat}}}{q W_N}$。",
+     "由于电荷平衡使纵向电场趋于均匀（$W_D \\approx BV / E_y$），且 $N$ 柱仅占总芯片面积的 $\\frac{W_N}{W_N+W_P} = \\frac{1}{2}$，故 $R_{\\text{on,sp,SJ}} = \\frac{2 W_D}{q \\mu_n N_D} = \\frac{BV \\cdot W_N}{\\varepsilon_s \\mu_n E_y E_{\\text{lat}}}$，耐压指数由 $2.5$ 降为 $1$。"
+    ],
+    "example": "对比 $300\\text{ K}$ 下两款 $BV = 600\\text{ V}$ 硅功率 MOSFET（有效面积 $A = 0.1\\text{ cm}^2$）：(1) 传统一维 VDMOS：按一维硅极限计算，$R_{\\text{on,sp,Si}} = 5.93\\times 10^{-9} \\times 600^{2.5} = 5.93\\times 10^{-9} \\times 8.818\\times 10^6 \\approx 52.3\\text{ m}\\Omega\\cdot\\text{cm}^2$，对应漂移区电阻下限 $R_d = 523\\text{ m}\\Omega$。(2) 电荷平衡超结 MOSFET：设对称柱宽 $W_N = W_P = 5.0\\,\\mu\\text{m} = 5.0\\times 10^{-4}\\text{ cm}$，取纵向均匀场强 $E_y = 2.0\\times 10^5\\text{ V/cm}$、横向峰值场强 $E_{\\text{lat}} = 1.5\\times 10^5\\text{ V/cm}$（合场强 $\\sqrt{E_y^2+E_{\\text{lat}}^2} = 2.5\\times 10^5\\text{ V/cm} = E_c$），则漂移区厚度仅需 $W_D = BV/E_y = 30\\,\\mu\\text{m}$；允许 $N$ 柱掺杂 $N_D = \\frac{2 \\varepsilon_s E_{\\text{lat}}}{q W_N} = \\frac{2 \\times 1.036\\times 10^{-12} \\times 1.5\\times 10^5}{1.602\\times 10^{-19} \\times 5.0\\times 10^{-4}} \\approx 3.88\\times 10^{15}\\text{ cm}^{-3}$（比一维漂移区高约 $10$ 倍）。取 $\\mu_n = 1200\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，得 $R_{\\text{on,sp,SJ}} = \\frac{2 W_D}{q \\mu_n N_D} = \\frac{2\\times 3.0\\times 10^{-3}}{1.602\\times 10^{-19} \\times 1200 \\times 3.88\\times 10^{15}} \\approx 8.04\\text{ m}\\Omega\\cdot\\text{cm}^2$，对应漂移区电阻仅 $80.4\\text{ m}\\Omega$，较一维硅极限降低 $6.5$ 倍。",
+    "numbers": "低压沟槽 Si MOSFET（$30\\text{–}100\\text{ V}$）：$R_{\\text{on,sp}} \\sim 0.1\\text{–}1.5\\text{ m}\\Omega\\cdot\\text{cm}^2$，开关频率 $100\\text{ kHz}\\text{–}2\\text{ MHz}$；$600\\text{ V}$ 超结 Si MOSFET：$R_{\\text{on,sp}} \\sim 10\\text{–}25\\text{ m}\\Omega\\cdot\\text{cm}^2$，常见开关频率 $50\\text{–}300\\text{ kHz}$。",
+    "history": "1974 至 1979 年间，硅谷与国际整流器公司（IR）相继推出 V 型槽 VMOS 与平面六角元胞 VDMOS（HEXFET），开启了电压驱动高频功率开关时代；1985 年上田大助等人发展出沟槽栅 UMOS 结构。针对高压一维硅极限，David J. Coe 与陈星弼于 1988–1993 年提出电荷补偿/复合缓冲层思想，藤平龙彦（Fujihira）于 1997 年给出超结理论，英飞凌于 1998 年量产 CoolMOS，彻底重塑了 600 V 级电源市场。",
+    "applications": "沟槽 MOSFET 主导服务器主板降压变换器（VRM）、电池保护与车载 $12\\text{ V}/48\\text{ V}$ 负载驱动；超结 MOSFET 则是开关电源（SMPS）、PFC 级、车载充电机（OBC）与快充适配器的主力器件。",
+    "misconceptions": [
+     "误区：“功率 MOSFET 的栅极完全绝缘，所以无论开关多快驱动功率都接近零。” 纠正：静态栅极漏电确实极小，但高频开关时必须反复对输入电容 $C_{iss}$ 与米勒电容 $C_{gd}$ 充放电，驱动损耗 $P_g = Q_g V_{GS} f_{sw}$ 在百千赫兹以上非常可观。",
+     "误区：“超结 MOSFET 只要把 $N$ 柱掺杂做高，就能无限降低 $R_{\\text{on}}$ 且不影响耐压。” 纠正：超结对电荷平衡 $N_D W_N = N_A W_P$ 极为敏感，仅 $\\pm 5\\%\\text{–}10\\%$ 的剂量失配就会让电场分布失衡并大幅拉低击穿电压。",
+     "误区：“MOSFET 是纯多子器件，所以完全没有反向恢复问题。” 纠正：正向导通确实是纯多子导电，但在桥式电路死区续流时，其内置寄生 $P\\text{-}N^-$ 体二极管会作为双极二极管导通并储存少子，硬开关换流时仍存在体二极管反向恢复损耗。"
+    ],
+    "quiz": [
+     {
+      "q": "在传统一维硅功率 MOSFET 中，若将目标击穿电压 $BV$ 提高到原来的 $2$ 倍，理想一维硅极限比导通电阻 $R_{\\text{on,sp,Si}}$ 大约会变为原来的多少倍？",
+      "options": [
+       "约 2 倍",
+       "约 4 倍",
+       "约 5.7 倍（$2^{2.5}$）",
+       "保持不变"
+      ],
+      "answer": 2,
+      "explain": "根据一维硅极限 $R_{\\text{on,sp,Si}} \\approx 5.93\\times 10^{-9} BV^{2.5}$，当 $BV$ 翻倍时比导通电阻增大为 $2^{2.5} \\approx 5.66$ 倍。"
+     },
+     {
+      "q": "在 $30\\text{ V}$ 同步整流降压应用中，沟槽栅 MOSFET（Trench）相比同代平面 VDMOS 的核心优势是什么？",
+      "options": [
+       "引入了双极电导调制",
+       "消除了 JFET 颈区电阻并大幅提高元胞沟道密度",
+       "靠 $P/N$ 超结柱把耐压提升到 $650\\text{ V}$",
+       "彻底消除了寄生体二极管"
+      ],
+      "answer": 1,
+      "explain": "低压功率 MOSFET 中 $R_{ch}$ 和 $R_{\\text{JFET}}$ 占总导通电阻的大部分；沟槽栅把栅极竖直置入硅槽，既消除了 JFET 夹断区又缩小了元胞节距。"
+     },
+     {
+      "q": "为什么功率 MOSFET 相比 BJT 和早期穿通型 IGBT 更容易直接多颗并联以扩大电流？",
+      "options": [
+       "MOSFET 没有栅极电容",
+       "硅中多子迁移率随温度升高而下降，使 $R_{\\text{on}}$ 呈正温度系数，自动抑制电流集中",
+       "MOSFET 的阈值电压随温度升高而增大",
+       "MOSFET 在导通时没有漂移区压降"
+      ],
+      "answer": 1,
+      "explain": "在导通区，若某颗并联 MOSFET 分流偏大而发热，其晶格散射增强、迁移率下降导致 $R_{\\text{on}}$ 升高，从而自动把电流推向较冷的并联器件，避免热失控。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Power MOSFETs combine a vertical drift architecture with majority-carrier MOS channel control for fast voltage-driven switching, using trench gates to shrink cell resistance and superjunction charge balance to surpass the 1D silicon limit.",
+    "analogy": "A planar VDMOS is like putting a long, narrow flood-control corridor directly inline with a highway: holding back higher floods (voltage) forces a longer, tighter corridor (thicker, lighter-doped drift layer), making traffic resistance skyrocket. A trench gate stacks tollbooths vertically to remove the entry bottleneck, while a superjunction places alternating drainage canals ($P$- and $N$-pillars) side by side—so the traffic lane can be wide and heavily doped during conduction while neighboring pillars neutralize each other laterally during blocking. The analogy leaves out trench-corner field crowding, Miller capacitance ($C_{gd}$) switching dynamics, and reverse recovery of the intrinsic body diode.",
+    "principle": [
+     "Placing source, gate, and drain all on the top surface wastes massive die area when high voltage and high current are needed together. The vertical double-diffused MOSFET (VDMOS) puts the source and planar polysilicon gate on top and the drain on the wafer backside; diffusing the $P$-body and $N^+$ source through the same gate window self-aligns a short channel ($0.5\\text{–}2\\,\\mu\\text{m}$). During conduction, electrons flow laterally through the inversion channel, turn vertically through the JFET neck between adjacent $P$-bodies, and traverse the lightly doped $N^-$ epitaxial drift layer to the $N^+$ substrate. Because conduction relies solely on majority carriers, there is no minority-carrier storage delay, gate drive is purely capacitive in steady state, and phonon scattering ($\\mu_n \\propto T^{-2.3}$) gives $R_{\\text{on}}$ a positive temperature coefficient that promotes self-ballasting in parallel operation. Shorting the $P$-body to the $N^+$ source suppresses the parasitic NPN BJT while leaving an intrinsic antiparallel body diode.",
+     "Under the 1D non-punch-through depletion approximation, raising breakdown voltage $BV$ simultaneously demands a thicker drift region ($W_D = 2 BV/E_c$) and lower doping ($N_D \\propto 1/BV$), driving ideal specific on-resistance up as $R_{\\text{on,sp}} = 4 BV^2 / (\\varepsilon_s \\mu_n E_c^3)$. Including the mild drop of $E_c$ at lighter doping via Fulop's ionization integral yields the classic 1D silicon limit $R_{\\text{on,sp,Si}} \\approx 5.93\\times 10^{-9}\\, BV^{2.5}\\;\\Omega\\cdot\\text{cm}^2$. Sweeping the voltage-rating knob from $100\\text{ V}$ to $600\\text{ V}$ in the interactive animation visibly thickens the drift layer, dilutes $N_D$, and inflates $R_{\\text{on,sp}}$ nearly a hundredfold.",
+     "Total on-resistance decomposes into $R_{\\text{on}} = R_{ch} + R_a + R_{\\text{JFET}} + R_d + R_{\\text{sub}}$. At low to medium voltages ($20\\text{–}150\\text{ V}$), channel resistance $R_{ch}$ and JFET neck resistance $R_{\\text{JFET}}$ dominate. Etching the gate vertically into a silicon trench (Trench / UMOS) eliminates the JFET neck altogether and dramatically boosts channel packing density, though rounded trench corners and careful gate-oxide engineering are required to prevent corner field crowding.",
+     "At high voltages ($500\\text{–}900\\text{ V}$), drift resistance $R_d$ dominates. A superjunction (SJ) replaces the uniform $N^-$ drift layer with alternating, heavily doped vertical $P$- and $N$-pillars satisfying charge balance ($N_D W_N = N_A W_P$). Under reverse bias, adjacent pillars deplete laterally into each other, flattening the vertical electric field from triangular to nearly rectangular and permitting an order-of-magnitude higher $N$-pillar doping for the same $BV$. This turns the $BV^{2.5}$ penalty into an approximately linear $R_{\\text{on,sp,SJ}} \\propto BV \\cdot W_N$ scaling, shattering the 1D silicon limit. Adjusting the charge-imbalance slider in the simulation immediately tilts the vertical field and collapses $BV$ once $N_D W_N \\ne N_A W_P$."
+    ],
+    "equations": [
+     {
+      "name": "Ideal 1D Drift Specific On-Resistance",
+      "tex": "R_{\\text{on,sp,ideal}} = \\frac{W_D}{q \\mu_n N_D} = \\frac{4 BV^2}{\\varepsilon_s \\mu_n E_c^3}",
+      "meaning": "Theoretical minimum drift resistance per unit area under a 1D non-punch-through triangular field with constant $E_c$; its denominator is Baliga's figure of merit ($\\varepsilon_s \\mu_n E_c^3$).",
+      "vars": [
+       [
+        "R_{\\text{on,sp,ideal}}",
+        "Ideal drift specific on-resistance ($R_d \\cdot A$)",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "W_D",
+        "Drift-region thickness",
+        "\\text{cm}"
+       ],
+       [
+        "N_D",
+        "Drift-region donor concentration",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\mu_n",
+        "Electron mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "E_c",
+        "Critical avalanche electric field",
+        "\\text{V/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "1D Silicon Limit (Fulop Approximation)",
+      "tex": "R_{\\text{on,sp,Si}} \\approx 5.93\\times 10^{-9}\\, BV^{2.5}",
+      "meaning": "Empirical lower bound for 1D vertical unipolar Si devices at $300\\text{ K}$ incorporating the doping dependence of $E_c$ ($BV$ in $\\text{V}$, result in $\\Omega\\cdot\\text{cm}^2$).",
+      "vars": [
+       [
+        "R_{\\text{on,sp,Si}}",
+        "1D silicon-limit specific on-resistance",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "BV",
+        "Target avalanche breakdown voltage",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Superjunction Charge Balance and Linear Scaling",
+      "tex": "N_D W_N = N_A W_P, \\quad R_{\\text{on,sp,SJ}} \\approx \\frac{2 W_D}{q \\mu_n N_D} \\propto \\frac{BV \\cdot W_N}{\\varepsilon_s \\mu_n E_c^2}",
+      "meaning": "Specific drift resistance for symmetric, fully charge-balanced $P/N$ pillars (factor of $2$ accounts for $N$-pillars occupying half the die area); narrowing pillar width $W_N$ reduces $R_{\\text{on,sp}}$ linearly at fixed $BV$.",
+      "vars": [
+       [
+        "N_D, N_A",
+        "Donor and acceptor densities in $N$- and $P$-pillars",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "W_N, W_P",
+        "Widths of $N$- and $P$-pillars ($W_N = W_P$ when symmetric)",
+        "\\text{cm}"
+       ],
+       [
+        "R_{\\text{on,sp,SJ}}",
+        "Superjunction specific drift resistance",
+        "\\Omega\\cdot\\text{cm}^2"
+       ]
+      ]
+     },
+     {
+      "name": "Power MOSFET On-Resistance Breakdown",
+      "tex": "R_{\\text{on}} = R_{ch} + R_a + R_{\\text{JFET}} + R_d + R_{\\text{sub}}",
+      "meaning": "Series sum of channel, accumulation, JFET-neck, epitaxial drift, and substrate resistances; $R_{ch}$ and $R_{\\text{JFET}}$ dominate at low $BV$, whereas $R_d$ dominates at high $BV$.",
+      "vars": [
+       [
+        "R_{ch}, R_a",
+        "Inversion-channel and accumulation-layer resistances",
+        "\\Omega"
+       ],
+       [
+        "R_{\\text{JFET}}",
+        "JFET pinch-off resistance between $P$-bodies (absent in Trench)",
+        "\\Omega"
+       ],
+       [
+        "R_d, R_{\\text{sub}}",
+        "Epitaxial drift and heavily doped substrate resistances",
+        "\\Omega"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "For a 1D non-punch-through abrupt $P^+/N^-$ junction under the depletion approximation, a triangular field at breakdown gives $BV = \\frac{1}{2} E_c W_D$, so the minimum drift thickness is $W_D = \\frac{2 BV}{E_c}$.",
+     "Poisson's equation sets the peak field $E_c = \\frac{q N_D W_D}{\\varepsilon_s}$; substituting $W_D$ gives the maximum allowed doping $N_D = \\frac{\\varepsilon_s E_c^2}{2 q BV}$.",
+     "Substituting both $W_D$ and $N_D$ into $R_{\\text{on,sp,ideal}} = \\frac{W_D}{q \\mu_n N_D}$ yields $R_{\\text{on,sp,ideal}} = \\frac{2 BV / E_c}{q \\mu_n (\\varepsilon_s E_c^2 / 2 q BV)} = \\frac{4 BV^2}{\\varepsilon_s \\mu_n E_c^3}$.",
+     "Accounting for silicon's ionization integral (Fulop's approximation $\\alpha_{\\text{eff}} = 1.8\\times 10^{-35} E^7$) causes $E_c \\propto BV^{-1/6}$, raising the exponent from $2$ to $2.5$: $R_{\\text{on,sp,Si}} \\approx 5.93\\times 10^{-9}\\, BV^{2.5}$.",
+     "In a superjunction, each $N$-pillar of width $W_N$ depletes laterally from both neighboring $P$-pillars, so half-width $W_N/2$ sustains peak lateral field $E_{\\text{lat}} = \\frac{q N_D (W_N/2)}{\\varepsilon_s}$, allowing much higher doping $N_D = \\frac{2 \\varepsilon_s E_{\\text{lat}}}{q W_N}$.",
+     "Because charge balance flattens the vertical field ($W_D \\approx BV / E_y$) while the $N$-pillars carry current across half the chip area ($W_N/(W_N+W_P) = 1/2$), we obtain $R_{\\text{on,sp,SJ}} = \\frac{2 W_D}{q \\mu_n N_D} = \\frac{BV \\cdot W_N}{\\varepsilon_s \\mu_n E_y E_{\\text{lat}}}$, scaling linearly with $BV$."
+    ],
+    "example": "Compare two $600\\text{ V}$ Si power MOSFETs at $300\\text{ K}$ with active area $A = 0.1\\text{ cm}^2$. (1) Conventional 1D VDMOS: the 1D silicon limit gives $R_{\\text{on,sp,Si}} = 5.93\\times 10^{-9} \\times 600^{2.5} = 5.93\\times 10^{-9} \\times 8.818\\times 10^6 \\approx 52.3\\text{ m}\\Omega\\cdot\\text{cm}^2$, so the minimum drift resistance is $R_d = 523\\text{ m}\\Omega$. (2) Charge-balanced superjunction: take symmetric pillars $W_N = W_P = 5.0\\,\\mu\\text{m} = 5.0\\times 10^{-4}\\text{ cm}$ with uniform vertical field $E_y = 2.0\\times 10^5\\text{ V/cm}$ and peak lateral field $E_{\\text{lat}} = 1.5\\times 10^5\\text{ V/cm}$ (resultant $\\sqrt{E_y^2 + E_{\\text{lat}}^2} = 2.5\\times 10^5\\text{ V/cm} = E_c$). Then $W_D = BV / E_y = 30\\,\\mu\\text{m}$, and $N_D = \\frac{2\\varepsilon_s E_{\\text{lat}}}{q W_N} = \\frac{2 \\times 1.036\\times 10^{-12} \\times 1.5\\times 10^5}{1.602\\times 10^{-19} \\times 5.0\\times 10^{-4}} \\approx 3.88\\times 10^{15}\\text{ cm}^{-3}$ (~10x higher than 1D). With $\\mu_n = 1200\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, $R_{\\text{on,sp,SJ}} = \\frac{2 W_D}{q \\mu_n N_D} = \\frac{2\\times 3.0\\times 10^{-3}}{1.602\\times 10^{-19}\\times 1200\\times 3.88\\times 10^{15}} \\approx 8.04\\text{ m}\\Omega\\cdot\\text{cm}^2$, yielding $R_d = 80.4\\text{ m}\\Omega$—a $6.5\\times$ reduction below the 1D silicon limit.",
+    "numbers": "Low-voltage trench Si MOSFETs ($30\\text{–}100\\text{ V}$): $R_{\\text{on,sp}} \\sim 0.1\\text{–}1.5\\text{ m}\\Omega\\cdot\\text{cm}^2$, $f_{sw} \\sim 100\\text{ kHz}\\text{–}2\\text{ MHz}$; $600\\text{ V}$ superjunction Si MOSFETs: $R_{\\text{on,sp}} \\sim 10\\text{–}25\\text{ m}\\Omega\\cdot\\text{cm}^2$, $f_{sw} \\sim 50\\text{–}300\\text{ kHz}$.",
+    "history": "Following V-groove VMOS demonstrations in 1974–1976, International Rectifier commercialized planar vertical double-diffused MOSFETs (HEXFET) in 1978–1979, establishing voltage-controlled high-frequency power switching, while Daisuke Ueda and colleagues introduced trench UMOS in 1985. To break the 1D silicon limit, David J. Coe and Xingbi Chen independently patented charge-compensation drift layers (1988–1993), Tatsuhiko Fujihira formalized superjunction theory in 1997, and Infineon launched commercial CoolMOS devices in 1998.",
+    "applications": "Trench MOSFETs dominate server VRMs, battery management, and $12\\text{ V}/48\\text{ V}$ automotive loads, whereas superjunction MOSFETs power switched-mode power supplies (SMPS), PFC stages, fast chargers, and EV onboard chargers.",
+    "misconceptions": [
+     "Misconception: \"Because the MOSFET gate is insulated, driving it consumes virtually zero power at any switching frequency.\" Correction: While DC gate leakage is negligible, charging and discharging input and Miller capacitances every cycle costs $P_g = Q_g V_{GS} f_{sw}$, which becomes significant above hundreds of kilohertz.",
+     "Misconception: \"Increasing $N$-pillar doping in a superjunction always improves $R_{\\text{on}}$ without hurting breakdown voltage.\" Correction: Superjunction breakdown relies strictly on $N_D W_N = N_A W_P$; even a $5\\%\\text{–}10\\%$ charge imbalance skews the vertical electric field and sharply lowers $BV$.",
+     "Misconception: \"Since power MOSFETs are unipolar, they never experience reverse-recovery loss.\" Correction: Forward channel conduction is unipolar, but during bridge dead-time freewheeling the intrinsic $P\\text{-}N^-$ body diode conducts as a bipolar junction and stores minority charge, producing reverse-recovery spikes upon hard commutation."
+    ],
+    "quiz": [
+     {
+      "q": "In a conventional 1D silicon power MOSFET, doubling the target breakdown voltage $BV$ multiplies the 1D silicon-limit specific on-resistance $R_{\\text{on,sp,Si}}$ by roughly what factor?",
+      "options": [
+       "About 2x",
+       "About 4x",
+       "About 5.7x ($2^{2.5}$)",
+       "It stays unchanged"
+      ],
+      "answer": 2,
+      "explain": "Because the 1D silicon limit scales as $R_{\\text{on,sp,Si}} \\propto BV^{2.5}$, doubling $BV$ raises specific on-resistance by $2^{2.5} \\approx 5.66\\times$."
+     },
+     {
+      "q": "In a $30\\text{ V}$ synchronous buck converter, what is the primary advantage of a trench MOSFET over an equivalent planar VDMOS?",
+      "options": [
+       "It adds bipolar conductivity modulation",
+       "It eliminates JFET neck resistance and raises channel packing density",
+       "It uses superjunction pillars to reach $650\\text{ V}$",
+       "It removes the intrinsic body diode"
+      ],
+      "answer": 1,
+      "explain": "At low voltages, $R_{ch}$ and $R_{\\text{JFET}}$ dominate total $R_{\\text{on}}$; recessing the gate vertically into a trench removes the JFET pinch-off region and shrinks cell pitch."
+     },
+     {
+      "q": "Why are power MOSFETs inherently easier to parallel for high current than BJTs or early punch-through IGBTs?",
+      "options": [
+       "MOSFETs have zero gate capacitance",
+       "Majority-carrier mobility falls with temperature, giving $R_{\\text{on}}$ a positive temperature coefficient that prevents current hogging",
+       "MOSFET threshold voltage rises strongly with temperature",
+       "MOSFETs have no drift-region resistance"
+      ],
+      "answer": 1,
+      "explain": "In the on-state, any warmer MOSFET experiences stronger phonon scattering and higher $R_{\\text{on}}$, automatically shedding excess current to cooler parallel devices."
+     }
+    ]
+   }
+  },
+  "ldmos": {
+   "zh": {
+    "summary": "LDMOS 将源、栅、漏全部做在硅片正面以便与 CMOS/BCD 工艺单片集成，并借助 RESURF 二维耗尽效应拉平表面电场，在有限横向漂移长度内同时实现高耐压与低导通电阻。",
+    "analogy": "没有 RESURF 的横向高压器件就像一张只靠一根细桩撑起的帐篷，所有拉力都集中在桩顶（$P$ 体区边缘），帐篷很快在局部撕裂（表面提前击穿）；RESURF 则是在漂移区下方铺设整片 $P^-$ 衬底作为「横向托底支撑」，反向加压时从下向上把 $N$ 漂移区整体抽空，让原本挤在一点的电场均匀铺开到整张帐篷面上。不过，帐篷比喻是纯力学静平衡，无法体现硅中 $N$ 漂移区总剂量 $N_d t_n \\approx 1\\times 10^{12}\\text{ cm}^{-2}$ 的精确电荷窗口，以及过掺杂与欠掺杂分别在左右两端引发击穿的非对称物理机制。",
+    "principle": [
+     "与漏极在背面的垂直 VDMOS 不同，横向扩散 MOSFET（LDMOS）将源、栅、漏三个电极全部排布在芯片表面，因而能直接与模拟/逻辑电路集成在同一颗 BCD（Bipolar-CMOS-DMOS）功率 IC 中；在射频功放中，源极还可通过深 $P^+$ 下沉扩散（sinker）直接低感接地，使反馈电容 $C_{gd}$ 极小。其导电沟道同样由栅极边缘自对准横向双扩散形成的 $P$ 体区与 $N^+$ 源区定义，而漏端则插入一段长度为 $L_d$、厚度为 $t_n$ 的轻掺杂 $N$ 型外延漂移区来承受高压。",
+     "若仅仅把轻掺杂 $N$ 漂移区做在绝缘衬底或高阻区上，一维效应会让绝大部分反偏压降集中在 $P$ 体区/$N$ 漂移区浅结的硅表面拐角处，局部电场迅速超过临界场强 $E_c$ 而提前雪崩击穿，远端漂移区几乎没有分担电压。为了破解这一瓶颈，Appels 与 Vaes 提出了 RESURF（REduced SURface Field，降低表面电场）原理：让薄 $N$ 漂移区坐落在轻掺杂 $P^-$ 衬底之上。",
+     "在漏极加高压反偏时，二维耗尽从两个正交方向同时向 $N$ 漂移区推进——既从左侧 $P$ 体区横向扩展，也从底部 $P^-$ 衬底/ $N$ 漂移区结纵向向上扩展。基于二维耗尽层近似，只要满足最优 RESURF 电荷窗口 $Q_{\\text{RESURF}} = N_d t_n \\approx \\varepsilon_s E_c / q \\approx 1.0\\text{–}1.2\\times 10^{12}\\text{ cm}^{-2}$，在表面横向电场达到 $E_c$ 之前，$N$ 漂移区就已在纵向上被完全耗尽。此时漂移区不再存在中性导电区把高压直接引到左端，表面横向电场被「摊平」为左右近似对称的双峰分布，击穿位置被成功推入 $N^+$ 漏极正下方的体内 $N$/$P^-$ 结，使平均横向耐压效率达到 $10\\text{–}15\\text{ V}/\\mu\\text{m}$。",
+     "在交互演示中拖动 $N$ 漂移区剂量（$N_d t_n$）滑块，可以清晰观察到著名的「倒 V 形」$BV$ 曲线：当剂量过高（$>1.5\\times 10^{12}\\text{ cm}^{-2}$）时，纵向来不及完全耗尽，电场死死顶在左侧 $P$ 体表面导致提前击穿；当剂量过低（$<0.8\\times 10^{12}\\text{ cm}^{-2}$）时，漂移区过早耗尽，电场反而堆积到右侧 $N^+$ 漏极边缘，不仅击穿电压回落，而且漂移区方块电阻剧增。工程上还常配合栅/源场板（field plate）延伸到厚场氧（LOCOS/STI）上方以进一步削弱栅角场峰，或引入顶层 $P$-top 构成双 RESURF（Double RESURF），从上下两面同时耗尽 $N$ 漂移区，将允许剂量翻倍至 $\\sim 2\\times 10^{12}\\text{ cm}^{-2}$、导通电阻近似减半。"
+    ],
+    "equations": [
+     {
+      "name": "单 RESURF 最优电荷判据",
+      "tex": "Q_{\\text{RESURF}} = N_d t_n \\approx \\frac{\\varepsilon_s E_c}{q} \\approx 1\\times 10^{12}\\text{ cm}^{-2}",
+      "meaning": "硅中单 RESURF LDMOS 实现二维完全耗尽与表面电场最优化的经典剂量窗口（实际工程常取 $1.0\\text{–}1.2\\times 10^{12}\\text{ cm}^{-2}$）；剂量过高在源端表面击穿，过低在漏端击穿。",
+      "vars": [
+       [
+        "Q_{\\text{RESURF}}",
+        "$N$ 漂移区单位面积总施主剂量",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "N_d",
+        "$N$ 漂移区平均施主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "t_n",
+        "$N$ 漂移区结深/外延厚度",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_s",
+        "硅介电常数（$1.036\\times 10^{-12}$）",
+        "\\text{F/cm}"
+       ],
+       [
+        "E_c",
+        "临界击穿场强",
+        "\\text{V/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "漂移区方块电阻与比导通电阻",
+      "tex": "R_{\\text{sh}} = \\frac{1}{q \\mu_n N_d t_n}, \\quad R_{\\text{drift,sp}} \\approx R_{\\text{sh}} L_d L_{\\text{cell}} = \\frac{L_d L_{\\text{cell}}}{q \\mu_n Q_{\\text{RESURF}}}",
+      "meaning": "忽略沟道、接触与积累区电阻时的纯横向漂移区比导通电阻；因单 RESURF 限制了 $Q_{\\text{RESURF}}$ 上限，$R_{\\text{drift,sp}}$ 大致随 $L_d^2$（即 $BV^2$）增长。",
+      "vars": [
+       [
+        "R_{\\text{sh}}",
+        "$N$ 漂移区方块电阻",
+        "\\Omega/\\text{sq}"
+       ],
+       [
+        "L_d",
+        "横向漂移区长度",
+        "\\text{cm}"
+       ],
+       [
+        "L_{\\text{cell}}",
+        "LDMOS 元胞横向节距",
+        "\\text{cm}"
+       ],
+       [
+        "R_{\\text{drift,sp}}",
+        "漂移区比导通电阻",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "\\mu_n",
+        "漂移区电子迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ]
+      ]
+     },
+     {
+      "name": "RESURF 横向耐压估算",
+      "tex": "BV \\approx \\min\\!\\left(\\bar{E}_{\\text{lat}} L_d,\\; BV_{\\text{vert}}\\right)",
+      "meaning": "最优 RESURF 下的击穿电压同时受限于横向漂移区长度 $L_d$（硅中有效平均横向场强 $\\bar{E}_{\\text{lat}} \\approx 1.0\\text{–}1.5\\times 10^5\\text{ V/cm}$）以及底部 $N$/$P^-$ 结的纵向体击穿电压 $BV_{\\text{vert}}$。",
+      "vars": [
+       [
+        "BV",
+        "LDMOS 漏源反向击穿电压",
+        "\\text{V}"
+       ],
+       [
+        "\\bar{E}_{\\text{lat}}",
+        "沿漂移区长度的平均横向电场",
+        "\\text{V/cm}"
+       ],
+       [
+        "BV_{\\text{vert}}",
+        "漏极下方 $N$ 漂移区与 $P^-$ 衬底结的纵向击穿电压",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "建立二维泊松方程：在完全耗尽的 $N$ 漂移区内，$\\frac{\\partial E_x}{\\partial x} + \\frac{\\partial E_y}{\\partial y} = \\frac{q N_d}{\\varepsilon_s}$，其中 $x$ 沿表面横向（源指向漏），$y$ 沿纵向（表面指向衬底）。",
+     "将上式在纵向 $0 \\le y \\le t_n$ 上积分（忽略表面界面电荷，取顶面 $E_y(0)\\approx 0$），得到 $t_n \\frac{\\mathrm{d}\\bar{E}_x}{\\mathrm{d}x} + E_y(t_n) = \\frac{q N_d t_n}{\\varepsilon_s}$。",
+     "若要消除表面横向电场梯度（使 $\\bar{E}_x$ 沿 $x$ 近似恒定，不向左侧 $P$ 体区堆积），纵向底面电场必须恰好平衡漂移区全部正电离施主电荷：$E_y(t_n) \\approx \\frac{q N_d t_n}{\\varepsilon_s}$。",
+     "同时为防止纵向结提前雪崩，要求 $E_y(t_n) < E_c$，由此直接导出单 RESURF 的电荷上限判据 $N_d t_n \\lesssim \\frac{\\varepsilon_s E_c}{q} \\approx 1\\times 10^{12}\\text{ cm}^{-2}$。",
+     "对于双 RESURF（在 $N$ 漂移区上方加 $P$-top 层），顶面也提供反向纵向电场 $E_y(0) \\approx -E_c$，积分项翻倍为 $E_y(t_n) - E_y(0) \\approx 2 E_c$，使允许剂量 $N_d t_n$ 翻倍至 $\\sim 2\\times 10^{12}\\text{ cm}^{-2}$。",
+     "在单位沟道宽度 $Z$ 上，漂移区电阻为 $R_{\\text{drift}} = R_{\\text{sh}} (L_d/Z)$，元胞面积为 $A = L_{\\text{cell}} Z$，两者相乘即得与 $Z$ 无关的比导通电阻 $R_{\\text{drift,sp}} = R_{\\text{sh}} L_d L_{\\text{cell}} = \\frac{L_d L_{\\text{cell}}}{q \\mu_n (N_d t_n)}$。"
+    ],
+    "example": "设计一款 $300\\text{ K}$ 下 $100\\text{ V}$ 级硅单 RESURF LDMOS：漂移长度 $L_d = 10\\,\\mu\\text{m} = 1.0\\times 10^{-3}\\text{ cm}$，元胞节距 $L_{\\text{cell}} = 14\\,\\mu\\text{m} = 1.4\\times 10^{-3}\\text{ cm}$，$N$ 漂移层厚度 $t_n = 2.0\\,\\mu\\text{m} = 2.0\\times 10^{-4}\\text{ cm}$，选定 RESURF 剂量 $Q_{\\text{RESURF}} = N_d t_n = 1.1\\times 10^{12}\\text{ cm}^{-2}$，电子迁移率 $\\mu_n = 1100\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$。(1) 漂移区掺杂浓度：$N_d = Q_{\\text{RESURF}} / t_n = 1.1\\times 10^{12} / (2.0\\times 10^{-4}) = 5.5\\times 10^{15}\\text{ cm}^{-3}$。(2) 纵向完全耗尽峰值场强：$E_{y,\\max} = \\frac{q N_d t_n}{\\varepsilon_s} = \\frac{1.602\\times 10^{-19}\\times 1.1\\times 10^{12}}{1.036\\times 10^{-12}} \\approx 1.70\\times 10^5\\text{ V/cm} < E_c$，满足提前完全耗尽条件。(3) 击穿电压：取有效平均横向场强 $\\bar{E}_{\\text{lat}} = 1.2\\times 10^5\\text{ V/cm}$（$12\\text{ V}/\\mu\\text{m}$），得 $BV \\approx 1.2\\times 10^5 \\times 1.0\\times 10^{-3} = 120\\text{ V}$（需配轻掺杂 $P^-$ 衬底确保 $BV_{\\text{vert}} > 120\\text{ V}$）。(4) 漂移区方块电阻与比导通电阻：$R_{\\text{sh}} = \\frac{1}{1.602\\times 10^{-19}\\times 1100\\times 1.1\\times 10^{12}} \\approx 5.16\\text{ k}\\Omega/\\text{sq}$；$R_{\\text{drift,sp}} = 5159 \\times 1.0\\times 10^{-3} \\times 1.4\\times 10^{-3} \\approx 7.22\\text{ m}\\Omega\\cdot\\text{cm}^2$。若改用双 RESURF 将 $Q_N$ 翻倍，$R_{\\text{drift,sp}}$ 可进一步降至约 $3.6\\text{ m}\\Omega\\cdot\\text{cm}^2$。",
+    "numbers": "BCD 功率 IC 中的 LDMOS 耐压通常为 $20\\text{–}700\\text{ V}$；单 RESURF 剂量 $N_d t_n \\approx (1.0\\text{–}1.2)\\times 10^{12}\\text{ cm}^{-2}$，双 RESURF 约 $2\\times 10^{12}\\text{ cm}^{-2}$；有效横向耐压约 $10\\text{–}15\\text{ V}/\\mu\\text{m}$；射频 LDMOS 工作频率可达 $0.5\\text{–}3.8\\text{ GHz}$。",
+    "history": "横向双扩散 MOS（LDMOS）最初由垂井康夫等人（1969）和 Sigg 等人（1972）提出，用于高速与高压平面集成。真正的拐点出现在 1979 年，飞利浦实验室的 Jan A. Appels 与 Henk M. J. Vaes 发明了 RESURF 原理，解决了横向高压器件表面提前击穿的顽疾，催生了现代智能功率 IC（BCD 工艺）与基站射频功率放大器。",
+    "applications": "核心应用于电源管理芯片（PMIC）、栅极驱动 IC、汽车智能高边/低边开关等 BCD 集成电路，以及蜂窝基站、广播发射机和工业射频等离子体源的高功率射频放大器。",
+    "misconceptions": [
+     "误区：“只要把 LDMOS 的漂移区长度 $L_d$ 无限加长，击穿电压就能一直线性提高。” 纠正：当 $L_d$ 足够长后，横向击穿不再是瓶颈，击穿电压会被漏极下方 $N$ 漂移区与 $P^-$ 衬底结的纵向体击穿电压 $BV_{\\text{vert}}$ 封顶。",
+     "误区：“为了获得最高耐压，LDMOS 的 $N$ 漂移区掺杂应该越低越好。” 纠正：RESURF 存在明确的最优剂量窗口（$\\sim 1\\times 10^{12}\\text{ cm}^{-2}$）；剂量过低会使电场集中到 $N^+$ 漏极一侧，反而降低耐压并让导通电阻剧增。",
+     "误区：“RESURF 只是加一块金属场板把电场盖住。” 纠正：RESURF 的本质是利用 $P^-$ 衬底与 $N$ 漂移区之间的二维体耗尽电荷耦合来重塑内部电势；场板是与之互补的表面电势调控手段，两者常联合使用但物理机制不同。"
+    ],
+    "quiz": [
+     {
+      "q": "在硅单 RESURF LDMOS 中，当 $N$ 漂移区剂量 $N_d t_n$ 明显高于最优值（如达到 $2.5\\times 10^{12}\\text{ cm}^{-2}$）时，反偏击穿通常会提前发生在哪里？",
+      "options": [
+       "左侧 $P$ 体区与 $N$ 漂移区的表面结处",
+       "右侧 $N$ 漂移区与 $N^+$ 漏极的交界处",
+       "源极金属引线下方",
+       "$P^-$ 衬底背面"
+      ],
+      "answer": 0,
+      "explain": "剂量过高时，$P^-$ 衬底无法在表面达到临界场强前将 $N$ 漂移区纵向完全耗尽，中性区把高漏压直接传导至左侧，导致 $P$ 体区/$N$ 漂移区表面结电场过载而提前击穿。"
+     },
+     {
+      "q": "双 RESURF（Double RESURF）在 $N$ 漂移区上方增加一层 $P$-top 的主要物理目的是什么？",
+      "options": [
+       "完全阻断漏极电流",
+       "从上下两侧同时纵向耗尽 $N$ 漂移区，使允许 $N$ 漂移剂量翻倍、比导通电阻近似减半",
+       "把 LDMOS 转化为双极晶闸管",
+       "消除 $P^-$ 衬底的作用"
+      ],
+      "answer": 1,
+      "explain": "上下两个 $P/N$ 结同时向 $N$ 漂移区提供纵向耗尽电场，使完全耗尽所允许的施主总剂量从 $\\sim 1\\times 10^{12}$ 提升到 $\\sim 2\\times 10^{12}\\text{ cm}^{-2}$，大幅压低漂移区电阻。"
+     },
+     {
+      "q": "为什么 LDMOS 特别适合集成到 BCD 功率芯片中，而传统垂直 VDMOS 难以直接单片多路集成？",
+      "options": [
+       "LDMOS 的击穿电压总是高于 VDMOS",
+       "LDMOS 的源、栅、漏全部位于晶圆顶面，便于各功率管相互隔离并与 CMOS 逻辑同片互联",
+       "LDMOS 不需要任何漂移区",
+       "LDMOS 具有电导调制效应"
+      ],
+      "answer": 1,
+      "explain": "垂直 VDMOS 共用芯片背面作为漏极，多个独立开关难以共片隔离；LDMOS 所有电极都在正面，天然兼容标准平面隔离与 CMOS/BCD 工艺。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "An LDMOS places source, gate, and drain on the top silicon surface for monolithic CMOS/BCD integration and relies on 2D RESURF depletion to flatten the surface electric field for high breakdown voltage with low lateral drift resistance.",
+    "analogy": "A lateral high-voltage transistor without RESURF is like a tent held up by a single skinny pole: all tension concentrates at one sharp tip (the $P$-body surface junction) and tears the fabric early (premature surface breakdown). RESURF adds a broad supporting frame underneath (vertical depletion from the $P^-$ substrate) that lifts and spreads the tension evenly across the entire canopy. Where the mechanical picture breaks is that silicon demands a razor-sharp charge window ($N_d t_n \\approx 1\\times 10^{12}\\text{ cm}^{-2}$), with over-doping and under-doping triggering breakdown at opposite ends of the drift region.",
+    "principle": [
+     "Unlike vertical VDMOS devices whose drain sits on the wafer backside, a Laterally Diffused MOSFET (LDMOS) locates source, gate, and drain on the top surface. That planar layout integrates seamlessly with analog and digital circuitry in BCD (Bipolar-CMOS-DMOS) power ICs, while in RF power amplifiers a deep $P^+$ sinker grounds the source directly to the backside substrate with minimal inductance and ultra-low feedback capacitance $C_{gd}$. Like VDMOS, lateral double diffusion of the $P$-body and $N^+$ source from the gate edge self-aligns a short channel, followed by a lightly doped $N$-drift extension of length $L_d$ and thickness $t_n$ on the drain side.",
+     "If that lateral $N$-drift region sits on an insulating or uncoupled substrate, 1D field crowding packs nearly all of the reverse drain voltage into the shallow $P$-body/$N$-drift surface corner, causing premature avalanche breakdown while most of the drift length goes unused. To overcome this, Appels and Vaes introduced RESURF (REduced SURface Field) by placing a thin $N$-drift layer on top of a lightly doped $P^-$ substrate.",
+     "Under high reverse drain bias, depletion advances into the $N$-drift layer along two orthogonal axes: laterally from the $P$-body junction and vertically upward from the $P^-$ substrate junction. Under the 2D depletion approximation, tuning the drift charge dose to the optimal RESURF window $Q_{\\text{RESURF}} = N_d t_n \\approx \\varepsilon_s E_c / q \\approx 1.0\\text{–}1.2\\times 10^{12}\\text{ cm}^{-2}$ ensures the $N$-drift layer depletes completely vertically just before the surface field reaches $E_c$. With no undepleted neutral channel left to bring full drain potential to the left corner, the surface field flattens into two balanced peaks at the source and drain edges, shifting avalanche safely into the bulk $N/P^-$ junction under the drain and achieving $10\\text{–}15\\text{ V}/\\mu\\text{m}$ lateral blocking efficiency.",
+     "Sweeping the $N$-drift dose slider ($N_d t_n$) in the interactive visualizer traces the famous inverted-V breakdown curve: above $\\sim 1.5\\times 10^{12}\\text{ cm}^{-2}$, vertical depletion fails to finish and field piles up at the left $P$-body surface; below $\\sim 0.8\\times 10^{12}\\text{ cm}^{-2}$, the drift depletes too early, crowding field at the right $N^+$ drain edge while simultaneously driving up drift resistance. Extending gate or source field plates over thick field oxide (LOCOS/STI) further suppresses surface peaks, and adding a top $P$-layer (Double RESURF) depletes the $N$-drift from both top and bottom, doubling the allowable dose to $\\sim 2\\times 10^{12}\\text{ cm}^{-2}$ and roughly halving $R_{\\text{drift,sp}}$."
+    ],
+    "equations": [
+     {
+      "name": "Single-RESURF Optimal Dose Criterion",
+      "tex": "Q_{\\text{RESURF}} = N_d t_n \\approx \\frac{\\varepsilon_s E_c}{q} \\approx 1\\times 10^{12}\\text{ cm}^{-2}",
+      "meaning": "Classic silicon charge window (typically $1.0\\text{–}1.2\\times 10^{12}\\text{ cm}^{-2}$) for full vertical depletion prior to surface avalanche; exceeding it causes source-side breakdown, while falling below causes drain-side breakdown.",
+      "vars": [
+       [
+        "Q_{\\text{RESURF}}",
+        "Integrated $N$-drift donor dose per unit area",
+        "\\text{cm}^{-2}"
+       ],
+       [
+        "N_d",
+        "Average donor concentration of the $N$-drift layer",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "t_n",
+        "Thickness/junction depth of the $N$-drift layer",
+        "\\text{cm}"
+       ],
+       [
+        "\\varepsilon_s",
+        "Silicon permittivity ($1.036\\times 10^{-12}$)",
+        "\\text{F/cm}"
+       ],
+       [
+        "E_c",
+        "Critical avalanche electric field",
+        "\\text{V/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Lateral Drift Sheet and Specific On-Resistance",
+      "tex": "R_{\\text{sh}} = \\frac{1}{q \\mu_n N_d t_n}, \\quad R_{\\text{drift,sp}} \\approx R_{\\text{sh}} L_d L_{\\text{cell}} = \\frac{L_d L_{\\text{cell}}}{q \\mu_n Q_{\\text{RESURF}}}",
+      "meaning": "Pure drift-region specific on-resistance neglecting channel and contact contributions; because single RESURF caps $Q_{\\text{RESURF}}$, $R_{\\text{drift,sp}}$ scales roughly as $L_d^2 \\propto BV^2$.",
+      "vars": [
+       [
+        "R_{\\text{sh}}",
+        "Sheet resistance of the $N$-drift layer",
+        "\\Omega/\\text{sq}"
+       ],
+       [
+        "L_d",
+        "Lateral drift-region length",
+        "\\text{cm}"
+       ],
+       [
+        "L_{\\text{cell}}",
+        "Lateral cell pitch of the LDMOS",
+        "\\text{cm}"
+       ],
+       [
+        "R_{\\text{drift,sp}}",
+        "Drift-region specific on-resistance",
+        "\\Omega\\cdot\\text{cm}^2"
+       ],
+       [
+        "\\mu_n",
+        "Drift-region electron mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ]
+      ]
+     },
+     {
+      "name": "RESURF Breakdown Voltage Bound",
+      "tex": "BV \\approx \\min\\!\\left(\\bar{E}_{\\text{lat}} L_d,\\; BV_{\\text{vert}}\\right)",
+      "meaning": "Optimal RESURF breakdown is bounded by both the lateral drift span ($\\bar{E}_{\\text{lat}} \\approx 1.0\\text{–}1.5\\times 10^5\\text{ V/cm}$ in Si) and the vertical bulk breakdown $BV_{\\text{vert}}$ of the $N$-drift/$P^-$ substrate junction.",
+      "vars": [
+       [
+        "BV",
+        "Drain-source reverse breakdown voltage",
+        "\\text{V}"
+       ],
+       [
+        "\\bar{E}_{\\text{lat}}",
+        "Average lateral electric field across $L_d$",
+        "\\text{V/cm}"
+       ],
+       [
+        "BV_{\\text{vert}}",
+        "Vertical breakdown voltage of the $N$-drift/$P^-$ substrate junction",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Start from 2D Poisson's equation inside the fully depleted $N$-drift layer: $\\frac{\\partial E_x}{\\partial x} + \\frac{\\partial E_y}{\\partial y} = \\frac{q N_d}{\\varepsilon_s}$, with $x$ pointing laterally from source to drain and $y$ pointing vertically into the substrate.",
+     "Integrate across the drift thickness $0 \\le y \\le t_n$ (neglecting surface interface charge so $E_y(0) \\approx 0$): $t_n \\frac{\\mathrm{d}\\bar{E}_x}{\\mathrm{d}x} + E_y(t_n) = \\frac{q N_d t_n}{\\varepsilon_s}$.",
+     "To eliminate lateral field crowding ($\\frac{\\mathrm{d}\\bar{E}_x}{\\mathrm{d}x} \\approx 0$, keeping $\\bar{E}_x$ flat along the surface), the vertical substrate junction field must absorb the drift donor charge: $E_y(t_n) \\approx \\frac{q N_d t_n}{\\varepsilon_s}$.",
+     "Requiring $E_y(t_n) < E_c$ to avoid premature vertical breakdown immediately yields the single-RESURF charge criterion $N_d t_n \\lesssim \\frac{\\varepsilon_s E_c}{q} \\approx 1\\times 10^{12}\\text{ cm}^{-2}$.",
+     "In Double RESURF, adding a top $P$-layer introduces an opposite top vertical field $E_y(0) \\approx -E_c$, doubling the vertical flux difference $E_y(t_n) - E_y(0) \\approx 2 E_c$ and doubling the allowable drift dose to $\\sim 2\\times 10^{12}\\text{ cm}^{-2}$.",
+     "For unit channel width $Z$, drift resistance is $R_{\\text{drift}} = R_{\\text{sh}}(L_d/Z)$ and cell area is $A = L_{\\text{cell}} Z$; multiplying them eliminates $Z$ and gives $R_{\\text{drift,sp}} = R_{\\text{sh}} L_d L_{\\text{cell}} = \\frac{L_d L_{\\text{cell}}}{q \\mu_n (N_d t_n)}$."
+    ],
+    "example": "Design a $100\\text{ V}$-class single-RESURF Si LDMOS at $300\\text{ K}$ with $L_d = 10\\,\\mu\\text{m} = 1.0\\times 10^{-3}\\text{ cm}$, cell pitch $L_{\\text{cell}} = 14\\,\\mu\\text{m} = 1.4\\times 10^{-3}\\text{ cm}$, $t_n = 2.0\\,\\mu\\text{m} = 2.0\\times 10^{-4}\\text{ cm}$, $Q_{\\text{RESURF}} = N_d t_n = 1.1\\times 10^{12}\\text{ cm}^{-2}$, and $\\mu_n = 1100\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$. (1) Required drift doping: $N_d = 1.1\\times 10^{12} / (2.0\\times 10^{-4}) = 5.5\\times 10^{15}\\text{ cm}^{-3}$. (2) Peak vertical field at full depletion: $E_{y,\\max} = \\frac{q N_d t_n}{\\varepsilon_s} = \\frac{1.602\\times 10^{-19}\\times 1.1\\times 10^{12}}{1.036\\times 10^{-12}} \\approx 1.70\\times 10^5\\text{ V/cm} < E_c$, confirming full vertical depletion before avalanche. (3) Breakdown estimate: with $\\bar{E}_{\\text{lat}} = 1.2\\times 10^5\\text{ V/cm}$ ($12\\text{ V}/\\mu\\text{m}$), $BV \\approx 1.2\\times 10^5 \\times 1.0\\times 10^{-3} = 120\\text{ V}$ (provided the $P^-$ substrate supports $BV_{\\text{vert}} > 120\\text{ V}$). (4) Sheet and specific drift resistance: $R_{\\text{sh}} = \\frac{1}{1.602\\times 10^{-19}\\times 1100\\times 1.1\\times 10^{12}} \\approx 5.16\\text{ k}\\Omega/\\text{sq}$, giving $R_{\\text{drift,sp}} = 5159 \\times 1.0\\times 10^{-3} \\times 1.4\\times 10^{-3} \\approx 7.22\\text{ m}\\Omega\\cdot\\text{cm}^2$. Upgrading to Double RESURF (doubling $Q_N$) cuts $R_{\\text{drift,sp}}$ to roughly $3.6\\text{ m}\\Omega\\cdot\\text{cm}^2$.",
+    "numbers": "BCD power-IC LDMOS ratings span $20\\text{–}700\\text{ V}$; single-RESURF dose $N_d t_n \\approx (1.0\\text{–}1.2)\\times 10^{12}\\text{ cm}^{-2}$ (Double RESURF $\\approx 2\\times 10^{12}\\text{ cm}^{-2}$); lateral blocking efficiency $10\\text{–}15\\text{ V}/\\mu\\text{m}$; RF LDMOS amplifiers operate up to $0.5\\text{–}3.8\\text{ GHz}$.",
+    "history": "Lateral double-diffused MOS structures were first explored by Yasuo Tarui et al. (1969) and H. J. Sigg et al. (1972) for high-frequency planar integration. The decisive breakthrough came in 1979 when Jan A. Appels and Henk M. J. Vaes at Philips Research Laboratories introduced the RESURF principle, overcoming surface breakdown and enabling modern BCD smart-power ICs and cellular base-station RF power amplifiers.",
+    "applications": "Essential to power-management ICs (PMICs), high-voltage gate drivers, and automotive smart switches in BCD technologies, as well as high-power RF amplifiers in wireless base stations, broadcast transmitters, and industrial plasma generators.",
+    "misconceptions": [
+     "Misconception: \"Extending the lateral drift length $L_d$ indefinitely increases LDMOS breakdown voltage without bound.\" Correction: Once $L_d$ is long enough, breakdown saturates at the vertical bulk breakdown voltage $BV_{\\text{vert}}$ of the $N$-drift/$P^-$ substrate junction beneath the drain.",
+     "Misconception: \"To maximize breakdown voltage, the $N$-drift doping in an LDMOS should be made as low as possible.\" Correction: RESURF has a sharp optimum around $1\\times 10^{12}\\text{ cm}^{-2}$; under-doping shifts the field spike to the $N^+$ drain edge, lowering $BV$ while sharply increasing $R_{\\text{on,sp}}$.",
+     "Misconception: \"RESURF is simply another name for adding a metal field plate over oxide.\" Correction: RESURF is a 2D bulk-semiconductor charge-coupling mechanism between the $N$-drift layer and $P^-$ substrate; field plates are a complementary surface-potential shaping technique often used alongside RESURF."
+    ],
+    "quiz": [
+     {
+      "q": "In a silicon single-RESURF LDMOS, if the $N$-drift dose $N_d t_n$ is set far above optimum (e.g., $2.5\\times 10^{12}\\text{ cm}^{-2}$), where does premature breakdown occur?",
+      "options": [
+       "At the left $P$-body/$N$-drift surface junction",
+       "At the right $N$-drift/$N^+$ drain boundary",
+       "Beneath the source contact metal",
+       "At the backside of the $P^-$ substrate"
+      ],
+      "answer": 0,
+      "explain": "With excess drift charge, the $P^-$ substrate cannot fully deplete the $N$-drift vertically before the surface field reaches $E_c$; the remaining neutral layer passes high drain potential to the $P$-body corner, triggering premature breakdown there."
+     },
+     {
+      "q": "What is the key physical advantage of adding a top $P$-layer to form a Double-RESURF LDMOS?",
+      "options": [
+       "It blocks all drain current completely",
+       "Depleting the $N$-drift from both top and bottom doubles the allowable $N$-drift dose and roughly halves $R_{\\text{drift,sp}}$",
+       "It converts the LDMOS into a latching thyristor",
+       "It eliminates the need for a $P^-$ substrate"
+      ],
+      "answer": 1,
+      "explain": "Depleting the $N$-drift layer symmetrically from both the top $P$-layer and bottom $P^-$ substrate doubles the charge balance window to $\\sim 2\\times 10^{12}\\text{ cm}^{-2}$, cutting lateral drift resistance roughly in half."
+     },
+     {
+      "q": "Why is LDMOS preferred over vertical VDMOS for multi-channel BCD power ICs?",
+      "options": [
+       "LDMOS always achieves higher breakdown voltage than VDMOS",
+       "All three LDMOS terminals sit on the top surface, allowing independent isolation and integration with CMOS circuitry",
+       "LDMOS requires no drift region",
+       "LDMOS relies on bipolar conductivity modulation"
+      ],
+      "answer": 1,
+      "explain": "Vertical VDMOS devices share a common backside wafer drain, making multiple isolated switches on one die impractical; LDMOS keeps every terminal on top for planar integration."
+     }
+    ]
+   }
+  },
+  "igbt": {
+   "zh": {
+    "summary": "IGBT 将功率 MOSFET 的绝缘栅电压控制与宽基区双极晶体管的电导调制合二为一，在 $600\\text{ V}$ 以上高压大电流领域实现极低导通压降，代价是关断拖尾电流限制了高频能力。",
+    "analogy": "IGBT 就像一套「电动先导阀 + 主水闸」的联动系统：栅极只需极小的电信号打开轻巧的 MOS 先导沟道（注入电子），这股电子流随即触发底部的 $P^+$ 集电极大水闸向漂移区涌入海量空穴，让整个通道像 PIN 二极管一样满载畅通。这个比喻在关断时会出现裂痕：当先导阀迅速关死后，主通道内滞留的大量空穴无处直接抽走，只能慢慢靠复合消散，形成拖尾电流；而且若空穴横向分流过大，还会意外把内部隐藏的寄生晶闸管「死锁」触发，使栅极彻底失控。",
+    "principle": [
+     "在 $600\\text{ V}$ 以上的高压大电流场景中，单极硅功率 MOSFET 的漂移区电阻按 $BV^{2.5}$ 急剧膨胀，而双极晶体管（BJT）虽有电导调制却需要庞大的持续基极驱动电流。绝缘栅双极晶体管（IGBT）的构思极为精妙：把垂直 $N$ 沟道功率 MOSFET 芯片背面的 $N^+$ 漏极衬底直接换成 $P^+$ 集电极，构成 $N^+\\text{-}P\\text{-}N^-\\text{-}P^+$ 四层三端器件（栅极 G、发射极 E、集电极 C）。其等效电路正是一只 MOS 管驱动一只宽基区垂直 $P^+\\text{-}N^-\\text{-}P$ 双极晶体管的基极，总集电极电流满足 $I_C = I_{\\text{MOS}} + I_{p,\\text{BJT}} = I_{\\text{MOS}} / (1 - \\alpha_{PNP})$。",
+     "正向导通时，当 $V_{GE} > V_{th}$，顶层 MOS 沟道开启并将电子注入 $N^-$ 漂移区（即宽基区 PNP 的基区）。一旦集射电压 $V_{CE}$ 跨过底部 $P^+\\text{-}N^-$ 结约 $0.7\\text{ V}$ 的开启膝点电压，底部 $P^+$ 集电极便向 $N^-$ 区大量注入空穴，触发高注入电导调制（$\\bar{p} \\approx \\bar{n} \\gg N_D$）。因此 IGBT 的导通特性就像「一只 PIN 二极管串联一只低阻 MOS 沟道」，即使耐压高达 $1200\\text{–}6500\\text{ V}$，饱和压降 $V_{CE,\\text{sat}}$ 仍可控制在 $1.5\\text{–}3\\text{ V}$。在交互动画中拖动 $V_{CE}$ 滑块，可以看到 $I_C\\text{-}V_{CE}$ 曲线在 $0.7\\text{ V}$ 以下几乎为零（区别于从原点线性起跳的 MOSFET），跨过膝点后迅速陡升。",
+     "关断时，$V_{GE}$ 迅速降到阈值以下，MOS 沟道立即切断电子流 $I_{\\text{MOS}}$，$I_C$ 先陡降一段；但宽基区 PNP 没有外接基极引出端，漂移区中残留的少子空穴只能靠开基区复合缓慢衰减，形成以寿命 $\\tau_{HL}$ 为时间常数的拖尾电流（tail current）$I_{\\text{tail}}(t) \\approx I_{\\text{tail},0}\\exp(-t/\\tau_{HL})$。由于此时 $V_{CE}$ 已升至全母线高压，拖尾电流会产生可观的关断损耗 $E_{\\text{off}}$，将 IGBT 的典型工作频率限制在 $5\\text{–}50\\text{ kHz}$。在动画中增大 $\\tau_{HL}$ 或升高温度，能直观看到导通压降略降而关断拖尾显著拉长。",
+     "此外，IGBT 四层结构内天然潜伏着一只寄生 $P^+\\text{-}N^-\\text{-}P\\text{-}N^+$ 晶闸管：流向顶部 $P$ 体区的空穴电流 $I_p$ 若在 $N^+$ 发射极下方的体区横向电阻 $R_P$ 上产生超过约 $0.7\\text{ V}$ 的压降（$I_p R_P \\gtrsim 0.7\\text{ V}$），就会导通寄生 NPN 并满足 $\\alpha_{NPN} + \\alpha_{PNP} \\ge 1$，引发致命的闩锁（latch-up）使栅极失去关断能力。现代沟槽场截止型（Trench-FS）IGBT 通过重掺杂 $P^+$ 体接触抑制闩锁，并用薄硅片、浅 $N$ 场截止（Field-Stop）缓冲层与可控低效率透明 $P^+$ 集电极取代传统寿命控制，兼顾了极低 $V_{CE,\\text{sat}}$、正温度系数并联能力与优异短路耐量。"
+    ],
+    "equations": [
+     {
+      "name": "集电极电流分配与 PNP 放大",
+      "tex": "I_C = I_{\\text{MOS}} + I_p = \\frac{I_{\\text{MOS}}}{1 - \\alpha_{PNP}}, \\quad I_p = \\alpha_{PNP} I_C",
+      "meaning": "正常非闩锁区（寄生 NPN 截止）中，MOS 电子流充当宽基区 PNP 的基极驱动电流，空穴流占总电流比例等于共基极增益 $\\alpha_{PNP}$。",
+      "vars": [
+       [
+        "I_C",
+        "集电极总电流",
+        "\\text{A}"
+       ],
+       [
+        "I_{\\text{MOS}}",
+        "经由顶层 MOS 沟道注入的电子电流",
+        "\\text{A}"
+       ],
+       [
+        "I_p",
+        "经由宽基区 PNP 收集的空穴电流",
+        "\\text{A}"
+       ],
+       [
+        "\\alpha_{PNP}",
+        "宽基区寄生/本征 PNP 晶体管共基极电流增益（典型 $0.2\\text{–}0.5$）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "导通饱和压降（PIN + MOS 串联模型）",
+      "tex": "V_{CE,\\text{sat}} \\approx \\frac{2 k_B T}{q}\\ln\\!\\left(\\frac{\\bar{p}}{n_i}\\right) + \\frac{J_C W_B}{q(\\mu_n + \\mu_p)\\bar{p}} + V_{ch}",
+      "meaning": "由底部 $P^+\\text{-}N^-$ 结高注入膝点压降、电导调制后的漂移区压降与顶层 MOS 沟道压降三部分构成（高注入准电中性近似）。",
+      "vars": [
+       [
+        "V_{CE,\\text{sat}}",
+        "导通饱和集射压降",
+        "\\text{V}"
+       ],
+       [
+        "\\bar{p}",
+        "$N^-$ 漂移区平均注入等离子体浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "J_C",
+        "集电极电流密度（$I_C/A$）",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "W_B",
+        "$N^-$ 漂移基区宽度",
+        "\\text{cm}"
+       ],
+       [
+        "V_{ch}",
+        "顶层 MOS 反型沟道压降",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "关断拖尾电流与拖尾损耗",
+      "tex": "I_{\\text{tail}}(t) \\approx \\alpha_{PNP} I_C \\exp\\!\\left(-\\frac{t}{\\tau_{HL}}\\right), \\quad E_{\\text{tail}} \\approx V_{\\text{bus}} \\alpha_{PNP} I_C \\tau_{HL}",
+      "meaning": "感性负载硬关断近似（假设 MOS 沟道切断时集射电压已升至母线电压 $V_{\\text{bus}}$），说明减小 $\\alpha_{PNP}$ 或 $\\tau_{HL}$ 可压低关断拖尾能耗。",
+      "vars": [
+       [
+        "I_{\\text{tail}}(t)",
+        "关断阶段的指数衰减拖尾电流",
+        "\\text{A}"
+       ],
+       [
+        "\\tau_{HL}",
+        "开基区高注入载流子复合寿命",
+        "\\text{s}"
+       ],
+       [
+        "V_{\\text{bus}}",
+        "直流母线关断电压",
+        "\\text{V}"
+       ],
+       [
+        "E_{\\text{tail}}",
+        "单次关断拖尾能量损耗",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "静态闩锁判据",
+      "tex": "I_p R_P = \\alpha_{PNP} I_C R_P \\ge V_{\\text{bi,NPN}} \\approx 0.7\\text{ V}",
+      "meaning": "流经 $N^+$ 发射极下方 $P$ 体区横向电阻 $R_P$ 的空穴压降达到约 $0.7\\text{ V}$ 时，寄生 NPN 开启并触发四层晶闸管闩锁；设计上必须使最大故障电流下 $I_p R_P \\ll 0.7\\text{ V}$。",
+      "vars": [
+       [
+        "R_P",
+        "$N^+$ 发射极下方 $P$ 体区的等效横向电阻",
+        "\\Omega"
+       ],
+       [
+        "V_{\\text{bi,NPN}}",
+        "寄生 $P\\text{-}N^+$ 发射结正向开启电压",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "写出稳态电流守恒：栅极开启后，电子流 $I_{\\text{MOS}}$ 经顶层 MOS 沟道进入 $N^-$ 区并充当宽基区 PNP 的基极电流 $I_{B,PNP} = I_{\\text{MOS}}$。",
+     "宽基区 PNP 的集电极（即顶部 $P$ 体区）收集到的空穴电流为 $I_p = \\beta_{PNP} I_{\\text{MOS}} = \\frac{\\alpha_{PNP}}{1 - \\alpha_{PNP}} I_{\\text{MOS}}$，因此总集电极电流 $I_C = I_{\\text{MOS}} + I_p = \\frac{I_{\\text{MOS}}}{1 - \\alpha_{PNP}}$，空穴电流占比 $I_p = \\alpha_{PNP} I_C$。",
+     "在底部 $P^+\\text{-}N^-$ 结边界处，高注入准电中性给出 $n_0 \\approx p_0 \\approx \\bar{p}$，由准费米能级分裂与玻尔兹曼统计得 $n_0 p_0 = n_i^2 \\exp(q V_j / k_B T)$，从而结压降 $V_j \\approx \\frac{2 k_B T}{q}\\ln(\\bar{p}/n_i)$。",
+     "宽度为 $W_B$ 的电导调制漂移区平均电导率为 $\\sigma \\approx q(\\mu_n+\\mu_p)\\bar{p}$，故漂移区压降 $V_{\\text{drift}} = \\frac{J_C W_B}{q(\\mu_n+\\mu_p)\\bar{p}}$；叠加上顶层沟道压降 $V_{ch}$ 即得 $V_{CE,\\text{sat}}$。",
+     "关断瞬间 $I_{\\text{MOS}}$ 快速归零，总电流由 $I_C$ 骤降至剩余空穴支路 $I_{\\text{tail},0} \\approx \\alpha_{PNP} I_C$；由于开基区载流子以指数 $\\exp(-t/\\tau_{HL})$ 复合衰减，对 $V_{\\text{bus}} I_{\\text{tail}}(t)$ 从 $0$ 积分至 $\\infty$ 即得拖尾损耗 $E_{\\text{tail}} \\approx V_{\\text{bus}} \\alpha_{PNP} I_C \\tau_{HL}$。"
+    ],
+    "example": "设一颗 $1200\\text{ V}$ 场截止硅 IGBT 在 $300\\text{ K}$ 下工作：$W_B = 110\\,\\mu\\text{m} = 1.1\\times 10^{-2}\\text{ cm}$，$\\alpha_{PNP} = 0.35$，$\\tau_{HL} = 1.5\\,\\mu\\text{s}$，$\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$，有效面积 $A = 0.5\\text{ cm}^2$，集电极电流 $I_C = 100\\text{ A}$（$J_C = 200\\text{ A/cm}^2$），漂移区平均等离子体浓度 $\\bar{p} = 5.0\\times 10^{16}\\text{ cm}^{-3}$，MOS 沟道压降 $V_{ch} = 0.45\\text{ V}$。(1) 电流分配：$I_{\\text{MOS}} = (1-0.35)\\times 100 = 65\\text{ A}$，$I_p = 35\\text{ A}$。(2) 导通压降：底部结膝点压降 $V_j = 2\\times 0.0259 \\times \\ln(5.0\\times 10^{16}/1.0\\times 10^{10}) \\approx 0.80\\text{ V}$；漂移区压降 $V_{\\text{drift}} = \\frac{200\\times 1.1\\times 10^{-2}}{1.602\\times 10^{-19}\\times 1000\\times 5.0\\times 10^{16}} \\approx 0.28\\text{ V}$；总压降 $V_{CE,\\text{sat}} = 0.80 + 0.28 + 0.45 = 1.53\\text{ V}$（作为对比，同耐压 $1200\\text{ V}$ 一维硅 MOSFET 在 $200\\text{ A/cm}^2$ 下仅漂移区就会产生约 $59\\text{ V}$ 压降！）。(3) 关断拖尾能耗：在 $V_{\\text{bus}} = 600\\text{ V}$ 下硬关断，$E_{\\text{tail}} \\approx 600 \\times 35 \\times 1.5\\times 10^{-6} = 31.5\\text{ mJ}$；若在 $10\\text{ kHz}$ 下开关，仅拖尾损耗就达 $315\\text{ W}$。(4) 闩锁裕度：若等效体区电阻 $R_P = 5\\text{ m}\\Omega$，则 $I_p R_P = 0.175\\text{ V} \\ll 0.7\\text{ V}$，远离闩锁。",
+    "numbers": "常见硅 IGBT 耐压 $600\\text{ V}\\text{–}6.5\\text{ kV}$，单模块电流数十安至数千安；$V_{CE,\\text{sat}} \\approx 1.4\\text{–}2.8\\text{ V}$，典型开关频率 $2\\text{–}40\\text{ kHz}$，短路耐受时间 $t_{sc} \\approx 5\\text{–}10\\,\\mu\\text{s}$。",
+    "history": "1982 年，美国通用电气研究中心的 B. Jayant Baliga 成功演示了绝缘栅整流器（IGBT 的早期形态），同年 RCA 公司的 Hans W. Becke 与 Carl F. Wheatley 也独立取得类似专利；1984 年东芝的中川明夫（Akio Nakagawa）有效攻克了寄生闩锁难题。此后 IGBT 历经 PT、NPT 到沟槽场截止（Trench-FS）演进，成为高铁、新能源与工业电机的核心电力芯片。",
+    "applications": "广泛用于电动汽车主驱逆变器、高铁与地铁牵引变流器、风电与光伏大功率并网逆变器、工业伺服变频器以及电磁炉等中高功率变流系统。",
+    "misconceptions": [
+     "误区：“IGBT 在所有电压和电流下都比功率 MOSFET 导通损耗更低。” 纠正：IGBT 存在约 $0.7\\text{–}1.0\\text{ V}$ 的底部 $PN$ 结膝点压降，在低压（$<300\\text{ V}$）或轻载小电流下，纯阻性的 MOSFET 导通压降反而远低于 IGBT。",
+     "误区：“IGBT 和 MOSFET 一样自带可反向大电流续流的寄生体二极管。” 纠正：标准非逆导 IGBT 的底部 $P^+\\text{-}N^-$ 结在反向时处于反偏阻断状态，无法反向导通大电流，因此模块中通常需要反并联一只外部快恢复 PIN 二极管（或在芯片上专门集成逆导 RC-IGBT 结构）。",
+     "误区：“把 IGBT 栅极电压拉负得足够深，就能彻底消除关断拖尾电流。” 纠正：负栅压只能加快顶层 MOS 沟道关断并防止米勒误导通，但漂移区中残留的少子空穴并不受栅极直接控制，拖尾时间仍由 $\\tau_{HL}$ 与背面发射极效率决定。"
+    ],
+    "quiz": [
+     {
+      "q": "从器件结构上看，垂直 $N$ 沟道 IGBT 与垂直 $N$ 沟道功率 MOSFET 最核心的一处区别是什么？",
+      "options": [
+       "栅氧化层厚度加倍",
+       "将底部的 $N^+$ 漏极衬底替换为 $P^+$ 集电极以向漂移区注入空穴",
+       "去掉了 $N^-$ 外延漂移区",
+       "把沟道改成了空穴导电的 $P$ 沟道"
+      ],
+      "answer": 1,
+      "explain": "把底部的 $N^+$ 漏区换成 $P^+$ 集电极后，正向导通时 $P^+$ 区向 $N^-$ 漂移区注入大量空穴，形成高注入电导调制，使高压导通压降大幅下降。"
+     },
+     {
+      "q": "IGBT 关断时出现明显拖尾电流（tail current）的根本物理原因是什么？",
+      "options": [
+       "栅极氧化层漏电缓慢放电",
+       "顶层 MOS 沟道关闭后，宽基区 PNP 中储存的少子空穴没有外接基极通路，只能靠复合缓慢衰减",
+       "底部 $P^+$ 集电极发生雪崩击穿",
+       "芯片封装电感无限大"
+      ],
+      "answer": 1,
+      "explain": "MOS 沟道切断电子注入后，漂移区残留的电子-空穴等离子体无法由栅极直接抽出，只能随开基区复合寿命 $\\tau_{HL}$ 指数衰减，产生拖尾电流。"
+     },
+     {
+      "q": "以下哪种情况最容易诱发 IGBT 内部的寄生晶闸管闩锁（latch-up）？",
+      "options": [
+       "工作电流远小于额定值",
+       "过大空穴电流流经 $N^+$ 发射极下方的 $P$ 体区横向电阻 $R_P$，使 $I_p R_P$ 超过约 $0.7\\text{ V}$",
+       "增大栅极关断电阻",
+       "降低集电极电源电压至 $5\\text{ V}$"
+      ],
+      "answer": 1,
+      "explain": "当 $I_p R_P \\gtrsim 0.7\\text{ V}$ 时，寄生 $N^+\\text{-}P\\text{-}N^-$ 晶体管的发射结被正向偏置而导通，与本征 PNP 形成正反馈再生闩锁，栅极随之失去关断控制。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "The IGBT combines an insulated MOS gate for low-power voltage control with a wide-base bipolar drift region for conductivity modulation, delivering low on-state drops above $600\\text{ V}$ at the cost of a turn-off tail current.",
+    "analogy": "Think of an IGBT as a motorized pilot valve controlling a massive main floodgate: a tiny electrical nudge on the MOS gate opens a narrow electron stream, which triggers the bottom $P^+$ collector to flood the entire drift channel with holes so heavy current flows effortlessly. The analogy cracks at turn-off, because closing the pilot valve leaves a huge pool of stored holes trapped in the drift region with no drain line—they must slowly vanish by recombination (the tail current)—and if too much hole current detours sideways, it can trip a hidden mechanical latch (parasitic thyristor latch-up) that locks the valve permanently open.",
+    "principle": [
+     "Above $600\\text{ V}$, a unipolar silicon MOSFET suffers from the $BV^{2.5}$ drift-resistance penalty, while a power BJT achieves conductivity modulation only by demanding large continuous base current. The Insulated-Gate Bipolar Transistor (IGBT) solves both problems with one elegant modification: replacing the backside $N^+$ drain substrate of a vertical $N$-channel power MOSFET with a $P^+$ collector. This creates a four-layer $N^+\\text{-}P\\text{-}N^-\\text{-}P^+$ device (Gate, Emitter, Collector) whose equivalent circuit is an input MOSFET driving the base of a wide-base vertical $P^+\\text{-}N^-\\text{-}P$ bipolar transistor, giving $I_C = I_{\\text{MOS}} + I_{p,\\text{BJT}} = I_{\\text{MOS}}/(1 - \\alpha_{PNP})$.",
+     "When $V_{GE} > V_{th}$, the MOS inversion channel injects electrons into the $N^-$ drift region (the base of the PNP). Once $V_{CE}$ exceeds the $\\sim 0.7\\text{ V}$ knee voltage of the bottom $P^+\\text{-}N^-$ junction, the $P^+$ collector injects dense holes into the $N^-$ layer, establishing high-level conductivity modulation ($\\bar{p} \\approx \\bar{n} \\gg N_D$). Effectively, an on-state IGBT behaves like a PIN diode in series with a low-voltage MOS channel, keeping $V_{CE,\\text{sat}} \\approx 1.5\\text{–}3\\text{ V}$ even at $1200\\text{–}6500\\text{ V}$ blocking ratings. Sweeping $V_{CE}$ in the interactive animation highlights this $\\sim 0.7\\text{ V}$ offset knee—absent in a resistive MOSFET—followed by a steep current rise.",
+     "At turn-off, dropping $V_{GE}$ below $V_{th}$ rapidly shuts off the MOS electron current $I_{\\text{MOS}}$, causing a sharp initial drop in $I_C$. However, because the wide-base PNP has no external base terminal to extract stored holes from the $N^-$ drift layer, the remaining plasma decays slowly by open-base recombination with time constant $\\tau_{HL}$, producing an exponential tail current $I_{\\text{tail}}(t) \\approx I_{\\text{tail},0}\\exp(-t/\\tau_{HL})$ while $V_{CE}$ is already at full bus voltage. This tail loss $E_{\\text{off}}$ caps practical IGBT switching frequencies around $5\\text{–}50\\text{ kHz}$. Increasing $\\tau_{HL}$ or temperature in the visualizer visibly lowers $V_{CE,\\text{sat}}$ slightly while stretching the turn-off tail.",
+     "Because the structure contains four alternating layers ($P^+\\text{-}N^-\\text{-}P\\text{-}N^+$), it harbors a parasitic thyristor: if hole current $I_p$ flowing laterally through the $P$-body resistance $R_P$ beneath the $N^+$ emitter creates $I_p R_P \\gtrsim 0.7\\text{ V}$, the parasitic NPN turns on, $\\alpha_{NPN} + \\alpha_{PNP} \\ge 1$, and catastrophic latch-up strips away gate control. Modern Trench Field-Stop (Trench-FS) IGBTs suppress latch-up with heavily doped $P^+$ body contacts and combine thin float-zone wafers, shallow $N$ field-stop buffers, and transparent $P^+$ collectors to achieve low $V_{CE,\\text{sat}}$, positive temperature coefficient for paralleling, and robust short-circuit withstand."
+    ],
+    "equations": [
+     {
+      "name": "Collector Current Partition",
+      "tex": "I_C = I_{\\text{MOS}} + I_p = \\frac{I_{\\text{MOS}}}{1 - \\alpha_{PNP}}, \\quad I_p = \\alpha_{PNP} I_C",
+      "meaning": "Valid in normal non-latching operation (parasitic NPN off): MOS electron current serves as base drive for the wide-base PNP, so the hole fraction equals $\\alpha_{PNP}$.",
+      "vars": [
+       [
+        "I_C",
+        "Total collector current",
+        "\\text{A}"
+       ],
+       [
+        "I_{\\text{MOS}}",
+        "Electron current through the top MOS channel",
+        "\\text{A}"
+       ],
+       [
+        "I_p",
+        "Hole current collected by the $P$-body",
+        "\\text{A}"
+       ],
+       [
+        "\\alpha_{PNP}",
+        "Common-base gain of the wide-base PNP (typically $0.2\\text{–}0.5$)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "On-State Saturation Voltage (PIN + MOS Model)",
+      "tex": "V_{CE,\\text{sat}} \\approx \\frac{2 k_B T}{q}\\ln\\!\\left(\\frac{\\bar{p}}{n_i}\\right) + \\frac{J_C W_B}{q(\\mu_n + \\mu_p)\\bar{p}} + V_{ch}",
+      "meaning": "Sum of the bottom $P^+\\text{-}N^-$ high-injection junction drop, conductivity-modulated drift drop, and MOS channel drop under high-injection quasi-neutrality.",
+      "vars": [
+       [
+        "V_{CE,\\text{sat}}",
+        "Collector-emitter saturation voltage",
+        "\\text{V}"
+       ],
+       [
+        "\\bar{p}",
+        "Mean injected plasma density in the $N^-$ drift region",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "J_C",
+        "Collector current density ($I_C/A$)",
+        "\\text{A/cm}^2"
+       ],
+       [
+        "W_B",
+        "$N^-$ drift-base width",
+        "\\text{cm}"
+       ],
+       [
+        "V_{ch}",
+        "Top MOS inversion-channel voltage drop",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Turn-Off Tail Current and Tail Energy",
+      "tex": "I_{\\text{tail}}(t) \\approx \\alpha_{PNP} I_C \\exp\\!\\left(-\\frac{t}{\\tau_{HL}}\\right), \\quad E_{\\text{tail}} \\approx V_{\\text{bus}} \\alpha_{PNP} I_C \\tau_{HL}",
+      "meaning": "Clamped-inductive turn-off approximation assuming $V_{CE}$ reaches full bus voltage $V_{\\text{bus}}$ as $I_{\\text{MOS}}$ cuts off; shows how lowering $\\alpha_{PNP}$ or $\\tau_{HL}$ reduces switching loss.",
+      "vars": [
+       [
+        "I_{\\text{tail}}(t)",
+        "Exponentially decaying turn-off tail current",
+        "\\text{A}"
+       ],
+       [
+        "\\tau_{HL}",
+        "Open-base high-level recombination lifetime",
+        "\\text{s}"
+       ],
+       [
+        "V_{\\text{bus}}",
+        "DC link blocking voltage",
+        "\\text{V}"
+       ],
+       [
+        "E_{\\text{tail}}",
+        "Turn-off tail energy loss per switching cycle",
+        "\\text{J}"
+       ]
+      ]
+     },
+     {
+      "name": "Static Latch-Up Criterion",
+      "tex": "I_p R_P = \\alpha_{PNP} I_C R_P \\ge V_{\\text{bi,NPN}} \\approx 0.7\\text{ V}",
+      "meaning": "If lateral hole current through the $P$-body resistance $R_P$ under the $N^+$ emitter drops $\\sim 0.7\\text{ V}$, the parasitic NPN turns on and latches the four-layer structure; safe design enforces $I_p R_P \\ll 0.7\\text{ V}$.",
+      "vars": [
+       [
+        "R_P",
+        "Effective lateral $P$-body resistance beneath the $N^+$ emitter",
+        "\\Omega"
+       ],
+       [
+        "V_{\\text{bi,NPN}}",
+        "Turn-on voltage of the parasitic $P\\text{-}N^+$ emitter junction",
+        "\\text{V}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Apply steady-state current balance: with $V_{GE} > V_{th}$, the MOS channel electron flow $I_{\\text{MOS}}$ enters the $N^-$ region and acts as the base current $I_{B,PNP} = I_{\\text{MOS}}$ of the vertical PNP transistor.",
+     "The PNP collects hole current $I_p = \\beta_{PNP} I_{\\text{MOS}} = \\frac{\\alpha_{PNP}}{1 - \\alpha_{PNP}} I_{\\text{MOS}}$, giving total collector current $I_C = I_{\\text{MOS}} + I_p = \\frac{I_{\\text{MOS}}}{1 - \\alpha_{PNP}}$ and hole fraction $I_p = \\alpha_{PNP} I_C$.",
+     "At the bottom $P^+\\text{-}N^-$ junction under high-level injection ($n_0 \\approx p_0 \\approx \\bar{p}$), Boltzmann statistics give $n_0 p_0 = n_i^2 \\exp(q V_j / k_B T)$, yielding the junction knee drop $V_j \\approx \\frac{2 k_B T}{q}\\ln(\\bar{p}/n_i)$.",
+     "With modulated drift conductivity $\\sigma \\approx q(\\mu_n + \\mu_p)\\bar{p}$, the drift drop is $V_{\\text{drift}} = \\frac{J_C W_B}{q(\\mu_n + \\mu_p)\\bar{p}}$; adding the MOS channel drop $V_{ch}$ produces $V_{CE,\\text{sat}}$.",
+     "Upon rapid gate turn-off, $I_{\\text{MOS}} \\to 0$ and collector current drops abruptly from $I_C$ to $I_{\\text{tail},0} \\approx \\alpha_{PNP} I_C$; integrating the open-base exponential decay $V_{\\text{bus}} I_{\\text{tail},0} \\exp(-t/\\tau_{HL})$ from $0$ to $\\infty$ yields $E_{\\text{tail}} \\approx V_{\\text{bus}} \\alpha_{PNP} I_C \\tau_{HL}$."
+    ],
+    "example": "Take a $1200\\text{ V}$ field-stop Si IGBT at $300\\text{ K}$ with $W_B = 110\\,\\mu\\text{m} = 1.1\\times 10^{-2}\\text{ cm}$, $\\alpha_{PNP} = 0.35$, $\\tau_{HL} = 1.5\\,\\mu\\text{s}$, $\\mu_n + \\mu_p = 1000\\text{ cm}^2/(\\text{V}\\cdot\\text{s})$, active area $A = 0.5\\text{ cm}^2$, $I_C = 100\\text{ A}$ ($J_C = 200\\text{ A/cm}^2$), mean modulated plasma $\\bar{p} = 5.0\\times 10^{16}\\text{ cm}^{-3}$, and $V_{ch} = 0.45\\text{ V}$. (1) Current split: $I_{\\text{MOS}} = (1-0.35)\\times 100 = 65\\text{ A}$ and $I_p = 35\\text{ A}$. (2) On-state drop: $V_j = 2\\times 0.0259\\times\\ln(5.0\\times 10^{16}/1.0\\times 10^{10}) \\approx 0.80\\text{ V}$; $V_{\\text{drift}} = \\frac{200\\times 1.1\\times 10^{-2}}{1.602\\times 10^{-19}\\times 1000\\times 5.0\\times 10^{16}} \\approx 0.28\\text{ V}$; total $V_{CE,\\text{sat}} = 0.80 + 0.28 + 0.45 = 1.53\\text{ V}$ (by comparison, a $1200\\text{ V}$ 1D Si MOSFET at $200\\text{ A/cm}^2$ would drop $\\sim 59\\text{ V}$ across its drift layer alone!). (3) Turn-off tail loss at $V_{\\text{bus}} = 600\\text{ V}$: $E_{\\text{tail}} \\approx 600 \\times 35 \\times 1.5\\times 10^{-6} = 31.5\\text{ mJ}$ (representing $315\\text{ W}$ at $10\\text{ kHz}$). (4) Latch-up margin: with lumped $R_P = 5\\text{ m}\\Omega$, $I_p R_P = 0.175\\text{ V} \\ll 0.7\\text{ V}$, safely latch-up free.",
+    "numbers": "Commercial Si IGBTs span $BV = 600\\text{ V}\\text{–}6.5\\text{ kV}$ and tens to thousands of amperes per module, with $V_{CE,\\text{sat}} \\approx 1.4\\text{–}2.8\\text{ V}$, switching frequencies $2\\text{–}40\\text{ kHz}$, and short-circuit withstand $t_{sc} \\approx 5\\text{–}10\\,\\mu\\text{s}$.",
+    "history": "B. Jayant Baliga at General Electric Research Center demonstrated the insulated-gate rectifier (IGBT) in 1982, while Hans W. Becke and Carl F. Wheatley at RCA independently patented a closely related structure; Akio Nakagawa at Toshiba resolved latch-up in 1984 to unlock commercial adoption. Evolving from punch-through (PT) and non-punch-through (NPT) to Trench Field-Stop designs, the IGBT became the cornerstone of modern rail traction, renewables, and industrial motor drives.",
+    "applications": "Powers electric-vehicle traction inverters, high-speed rail and metro drives, utility-scale wind and solar inverters, industrial variable-frequency drives, and induction-heating appliances.",
+    "misconceptions": [
+     "Misconception: \"An IGBT always has lower conduction loss than a power MOSFET.\" Correction: Because of its $\\sim 0.7\\text{–}1.0\\text{ V}$ collector-junction knee drop, a resistive MOSFET actually has much lower conduction loss at low voltages ($<300\\text{ V}$) or light loads.",
+     "Misconception: \"Like a power MOSFET, a standard IGBT has a built-in body diode that conducts full reverse current.\" Correction: In a conventional IGBT, the bottom $P^+\\text{-}N^-$ junction blocks reverse current, so inverter modules pair it with a co-packaged fast-recovery PIN freewheeling diode (unless specifically fabricated as a reverse-conducting RC-IGBT).",
+     "Misconception: \"Driving the IGBT gate strongly negative at turn-off eliminates the tail current.\" Correction: Negative gate bias speeds up MOS channel turn-off and improves Miller immunity, but once the MOS channel closes, remaining holes in the $N^-$ base are decoupled from the gate and still decay over $\\tau_{HL}$."
+    ],
+    "quiz": [
+     {
+      "q": "Structurally, what is the defining difference between a vertical $N$-channel IGBT and a vertical $N$-channel power MOSFET?",
+      "options": [
+       "Doubling the gate-oxide thickness",
+       "Replacing the bottom $N^+$ drain substrate with a $P^+$ collector to inject holes into the drift region",
+       "Eliminating the $N^-$ epitaxial drift layer",
+       "Using a $P$-type inversion channel instead of an $N$-type channel"
+      ],
+      "answer": 1,
+      "explain": "Replacing the $N^+$ drain with a $P^+$ collector enables hole injection into the $N^-$ drift layer during conduction, providing conductivity modulation for low high-voltage $V_{CE,\\text{sat}}$."
+     },
+     {
+      "q": "What is the fundamental physical origin of the IGBT turn-off tail current?",
+      "options": [
+       "Slow discharge through gate-oxide leakage",
+       "Stored minority holes in the wide-base PNP have no external base terminal after the MOS channel closes and must decay by recombination",
+       "Avalanche breakdown of the bottom $P^+$ collector",
+       "Infinite package lead inductance"
+      ],
+      "answer": 1,
+      "explain": "Once the MOS channel shuts off electron injection, excess electron-hole plasma trapped in the $N^-$ drift region cannot be pulled out by the gate and decays exponentially with open-base lifetime $\\tau_{HL}$."
+     },
+     {
+      "q": "Which condition directly triggers parasitic thyristor latch-up inside an IGBT?",
+      "options": [
+       "Operating far below rated current",
+       "Excessive lateral hole current through $P$-body resistance $R_P$ beneath the $N^+$ emitter producing $I_p R_P \\gtrsim 0.7\\text{ V}$",
+       "Increasing the external turn-off gate resistor",
+       "Lowering the collector supply voltage to $5\\text{ V}$"
+      ],
+      "answer": 1,
+      "explain": "When $I_p R_P$ reaches $\\sim 0.7\\text{ V}$, the parasitic $N^+\\text{-}P\\text{-}N^-$ emitter junction forward-biases, engaging positive regenerative feedback ($\\alpha_{NPN} + \\alpha_{PNP} \\ge 1$) and causing loss of gate control."
+     }
+    ]
+   }
+  },
+  "thyristor": {
+   "zh": {
+    "summary": "晶闸管（SCR）是由 $P_1\\text{-}N_1\\text{-}P_2\\text{-}N_2$ 四层构成的双稳态再生开关，当微弱触发脉冲使耦合双晶体管电流增益之和达到 $\\alpha_1 + \\alpha_2 = 1$ 时便瞬间雪崩式自锁导通，常用于超高压超大电流电力控制。",
+    "analogy": "晶闸管就像一只带「弹簧卡扣」的双向闸门：平时哪怕门外水压很高（正向阻断），卡扣也能死死顶住；只需用手指轻轻拨动一下门闩（极小的门极触发电流 $I_G$），两扇互推的联动机构立刻形成正反馈把整扇巨门弹开并自动锁死在全开位置，哪怕松开手指门也不会关上——直到水流几乎断流（电流降到维持电流 $I_H$ 以下），卡扣才会重新复位。不过机械门闩忽略了中间结电容在快速升压时产生的 $C_{J2}\\,\\mathrm{d}V/\\mathrm{d}t$ 位移电流误触发，以及开通区需要从门极边缘以有限速度向整片晶圆横向扩展的 $\\mathrm{d}I/\\mathrm{d}t$ 热烧毁风险。",
+    "principle": [
+     "晶闸管（硅控整流器，SCR）采用交替四层 $P_1\\text{-}N_1\\text{-}P_2\\text{-}N_2$ 结构，包含三个 $PN$ 结（$J_1, J_2, J_3$）与阳极（A）、阴极（K）、门极（G）三个端子。反向加压（$V_{AK} < 0$）时，$J_1$ 与 $J_3$ 均反偏，主要由宽轻掺杂 $N_1$ 基区支撑高压，使 SCR 天然具备与正向相当的双向高耐压能力；正向阻断（$V_{AK} > 0, I_G = 0$）时，$J_1$ 和 $J_3$ 正偏，但中间结 $J_2$ 反偏并承受几乎全部正向电压，仅流过微安级漏电流。",
+     "理解晶闸管触发机制最经典的模型是双晶体管等效模型：把四层结构沿中心切分为一只 $P_1\\text{-}N_1\\text{-}P_2$（PNP，共基极增益 $\\alpha_1$）和一只 $N_1\\text{-}P_2\\text{-}N_2$（NPN，共基极增益 $\\alpha_2$），两管的集电极互相直接馈入对方的基极。忽略高场倍增时的阳极电流为 $I_A = (\\alpha_2 I_G + I_{CBO}) / [1 - (\\alpha_1 + \\alpha_2)]$。在微安级小电流下，势垒区复合占优使 $\\alpha_1$ 和 $\\alpha_2$ 都很小，$\\alpha_1 + \\alpha_2 \\ll 1$，器件稳稳停留在高阻断态。",
+     "一旦向门极注入短暂触发脉冲 $I_G$（或阳极电压逼近转折电压 $V_{BO}$ 使雪崩倍增因子 $M$ 增大，或快速上升的 $\\mathrm{d}V/\\mathrm{d}t$ 经由中间结电容 $C_{J2}$ 注入位移电流），流经两管的电流迅速抬高，而双极晶体管的 $\\alpha(I)$ 随注入电流单调上升。当 $\\alpha_1 + \\alpha_2$ 逼近 $1$ 时，分母趋零引发强烈正反馈再生：中间结 $J_2$ 由反偏翻转为正偏，整个 $N_1\\text{-}P_2$ 中心区充满高浓度电子-空穴等离子体（与 PIN 二极管类似的双极电导调制），阳极压降瞬间回折（snap-back）至 $1\\text{–}1.5\\text{ V}$，电流仅受外部负载限制。在交互动画中轻推门极电流滑块越过临界点，能直观看到 $\\alpha_1 + \\alpha_2$ 冲破 $1$、电压骤降并自锁的 S 型负阻回折轨迹。",
+     "普通 SCR 一旦擎住导通（电流超过擎住电流 $I_L$），撤去门极脉冲后仍保持导通，且无法靠常规门极信号关断，必须依靠交流电网过零或外部换流电路迫使阳极电流降到维持电流 $I_H$（通常 $I_L \\approx 2\\text{–}3 I_H$）以下，让 $\\alpha_1 + \\alpha_2$ 回落至小于 $1$ 并等待储存电荷复合完毕（关断时间 $t_q \\sim 10\\text{–}400\\,\\mu\\text{s}$）。为防止高 $\\mathrm{d}V/\\mathrm{d}t$ 误触发，实用 SCR 普遍在阴极制作分布式的「阴极短路孔（cathode shorts）」，将微小位移/漏电流直接旁路到阴极而不偏置 $J_3$；而为抵御过快 $\\mathrm{d}I/\\mathrm{d}t$ 导致的局部热点烧毁（导通前沿横向扩散速度仅约 $50\\text{–}100\\,\\mu\\text{m}/\\mu\\text{s}$），大功率晶闸管采用放大门极与叉指门极设计。"
+    ],
+    "equations": [
+     {
+      "name": "双晶体管耦合阳极电流方程",
+      "tex": "I_A = \\frac{\\alpha_2 I_G + I_{CBO}}{1 - (\\alpha_1 + \\alpha_2)}",
+      "meaning": "低场（无雪崩倍增 $M=1$）正向阻断区内的阳极电流表达式；直观揭示门极电流 $I_G$ 如何通过提高电流与 $\\alpha_1(I), \\alpha_2(I)$ 将分母推向零。",
+      "vars": [
+       [
+        "I_A",
+        "阳极电流",
+        "\\text{A}"
+       ],
+       [
+        "I_G",
+        "门极触发电流",
+        "\\text{A}"
+       ],
+       [
+        "I_{CBO}",
+        "反偏中间结 $J_2$ 的反向饱和漏电流之和",
+        "\\text{A}"
+       ],
+       [
+        "\\alpha_1, \\alpha_2",
+        "耦合 PNP 与 NPN 晶体管的共基极直流电流增益",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "再生触发与雪崩转折条件",
+      "tex": "\\alpha_1 + \\alpha_2 = 1 \\quad \\bigl(\\text{计入雪崩倍增时}\\; M(\\alpha_1 + \\alpha_2) = 1\\bigr)",
+      "meaning": "晶闸管从正向阻断态跃迁进入低阻导通态的再生正反馈阈值（严格动态判据为小信号微商增益之和 $\\tilde{\\alpha}_1 + \\tilde{\\alpha}_2 = 1$）。",
+      "vars": [
+       [
+        "\\alpha_1, \\alpha_2",
+        "耦合 PNP 与 NPN 的共基极电流增益",
+        "1"
+       ],
+       [
+        "M",
+        "中间结 $J_2$ 耗尽区内的雪崩倍增因子",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "dV/dt 位移电流误触发极限",
+      "tex": "i_{\\text{disp}} = C_{J2} \\frac{\\mathrm{d}V_{AK}}{\\mathrm{d}t}, \\quad \\left(\\frac{\\mathrm{d}V}{\\mathrm{d}t}\\right)_{\\max} \\approx \\frac{I_{\\text{crit}}}{C_{J2}}",
+      "meaning": "忽略结电容随电压的非线性变化时，快速升压经反偏中间结电容 $C_{J2}$ 注入 $P_2$ 基区的等效触发电流；阴极短路孔可大幅提高临界电流 $I_{\\text{crit}}$。",
+      "vars": [
+       [
+        "i_{\\text{disp}}",
+        "经 $J_2$ 注入 $P_2$ 区的位移电流",
+        "\\text{A}"
+       ],
+       [
+        "C_{J2}",
+        "反偏中间结 $J_2$ 的势垒电容",
+        "\\text{F}"
+       ],
+       [
+        "\\mathrm{d}V_{AK}/\\mathrm{d}t",
+        "阳阴极电压上升速率",
+        "\\text{V/s}"
+       ],
+       [
+        "I_{\\text{crit}}",
+        "足以使 $J_3$ 导通并触发晶闸管的临界基极电流",
+        "\\text{A}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "将四层 $P_1\\text{-}N_1\\text{-}P_2\\text{-}N_2$ 结构拆分为耦合的 PNP（$P_1\\text{-}N_1\\text{-}P_2$，增益 $\\alpha_1$）与 NPN（$N_1\\text{-}P_2\\text{-}N_2$，增益 $\\alpha_2$），两者共用反偏中间结 $J_2$ 作为集电结。",
+     "由节点电流定律，阴极总电流 $I_K = I_A + I_G$，其中 PNP 集电极电流为 $I_{C1} = \\alpha_1 I_A + I_{CBO1}$，NPN 集电极电流为 $I_{C2} = \\alpha_2 I_K + I_{CBO2}$。",
+     "因为整个阳极电流必须穿过中间结 $J_2$，故 $I_A = I_{C1} + I_{C2} = \\alpha_1 I_A + \\alpha_2 (I_A + I_G) + I_{CBO}$（令 $I_{CBO} = I_{CBO1} + I_{CBO2}$）。",
+     "移项合并 $I_A$，得到 $[1 - (\\alpha_1 + \\alpha_2)] I_A = \\alpha_2 I_G + I_{CBO}$，即 $I_A = \\frac{\\alpha_2 I_G + I_{CBO}}{1 - (\\alpha_1 + \\alpha_2)}$。",
+     "若高压使 $J_2$ 产生雪崩倍增因子 $M$，穿过 $J_2$ 的载流子被放大 $M$ 倍，方程变为 $I_A = \\frac{M(\\alpha_2 I_G + I_{CBO})}{1 - M(\\alpha_1 + \\alpha_2)}$，因而即便 $I_G = 0$，只要电压升至使 $M(\\alpha_1 + \\alpha_2) = 1$（正向转折电压 $V_{BO}$），也会发生无门极触发。",
+     "导通后两管深度饱和，$J_2$ 转为正偏，阳极压降为三个正偏结的代数和 $V_{AK} = V_{J1} - V_{J2} + V_{J3} + V_{\\text{drift}} \\approx 1.0\\text{–}1.5\\text{ V}$，表现如同单只高注入 PIN 二极管。"
+    ],
+    "example": "考察一支 $300\\text{ K}$ 硅 SCR，设中间结漏电流 $I_{CBO} = 10\\,\\mu\\text{A}$。(1) 正向阻断态（$I_G = 0$）：微安级电流下 $\\alpha_1 = 0.30$、$\\alpha_2 = 0.20$，则 $I_A = \\frac{10\\,\\mu\\text{A}}{1 - (0.30 + 0.20)} = 20\\,\\mu\\text{A}$，器件牢牢处于阻断态。(2) 注入门极脉冲 $I_G = 5.0\\text{ mA}$：阴极电流增大把增益推升至 $\\alpha_1 = 0.35$、$\\alpha_2 = 0.60$（$\\alpha_1+\\alpha_2 = 0.95$），此时 $I_A = \\frac{0.60\\times 5.0\\text{ mA} + 0.01\\text{ mA}}{1 - 0.95} = 60.2\\text{ mA}$；电流飙升进一步把 $\\alpha_1 + \\alpha_2$ 推过 $1$，器件瞬间自锁导通。若外部为 $400\\text{ V}$ 直流源串 $R_L = 4.0\\,\\Omega$ 负载且通态压降 $V_{\\text{on}} = 1.2\\text{ V}$，稳态电流由外电路决定：$I_A = (400 - 1.2)/4.0 = 99.7\\text{ A}$。(3) $\\mathrm{d}V/\\mathrm{d}t$ 误触发极限：设中间结电容 $C_{J2} = 50\\text{ pF}$，临界触发电流 $I_{\\text{crit}} = 5.0\\text{ mA}$，则最大安全升压速率为 $(\\mathrm{d}V/\\mathrm{d}t)_{\\max} = \\frac{5.0\\times 10^{-3}}{50\\times 10^{-12}} = 1.0\\times 10^8\\text{ V/s} = 100\\text{ V}/\\mu\\text{s}$。",
+    "numbers": "特高压大功率压接式光控/电控晶闸管单晶圆口径可达 $100\\text{–}150\\text{ mm}$，单管耐压高达 $8.5\\text{ kV}$、通态电流达 $6\\text{ kA}$；通态压降 $V_T \\approx 1.2\\text{–}2.5\\text{ V}$，关断时间 $t_q \\sim 10\\text{–}400\\,\\mu\\text{s}$，典型工作于 $50/60\\text{ Hz}$ 工频至数千赫兹。",
+    "history": "1950 年 William Shockley 最早构想了四层 $p\\text{-}n\\text{-}p\\text{-}n$ 开关结构；1956 年贝尔实验室的 John L. Moll、M. Tanenbaum、J. M. Goldey 与 Nick Holonyak Jr. 率先完成理论分析与硅器件实验演示。1957–1958 年通用电气的 Gordon Hall 与 Frank W. Gutzwiller 团队将其商品化为硅控整流器（SCR），正式拉开了现代大功率电力电子技术的序幕。",
+    "applications": "主宰特高压直流输电（HVDC）换流阀、大型可控硅整流与软启动器、无功补偿装置（SVC）、高能脉冲电源以及由其衍生出的双向晶闸管（TRIAC）调光调速与全控型 GTO/IGCT 大功率变流器。",
+    "misconceptions": [
+     "误区：“只要撤掉晶闸管的门极电流，晶闸管就会立刻像晶体管一样关断。” 纠正：普通 SCR 是半控自锁器件，一旦触发且电流超过擎住电流 $I_L$，撤除门极信号后依然导通，必须依靠外电路把主电流降到维持电流 $I_H$ 以下才能关断。",
+     "误区：“晶闸管有三个 $PN$ 结串联，所以导通时正向压降必然是 $3 \\times 0.7\\text{ V} = 2.1\\text{ V}$ 以上。” 纠正：导通态中中间结 $J_2$ 转为正偏且方向与 $J_1, J_3$ 相反，三个结压降代数相消为一个结（$V_{J1} - V_{J2} + V_{J3} \\approx 0.7\\text{–}1.0\\text{ V}$），加上电导调制漂移区压降，总压降仅约 $1.0\\text{–}1.5\\text{ V}$。",
+     "误区：“只要静态阳极电压不超过额定击穿电压，SCR 在关断态就不会意外导通。” 纠正：过快的正向电压上升率 $\\mathrm{d}V/\\mathrm{d}t$ 会通过 $C_{J2}$ 产生位移电流触发 SCR，过高的结温也会增大漏电流与 $\\alpha$ 引发热误触发。"
+    ],
+    "quiz": [
+     {
+      "q": "在双晶体管模型中，普通晶闸管（SCR）从正向阻断态进入再生自锁导通的临界条件（忽略雪崩倍增）是什么？",
+      "options": [
+       "$\\alpha_1 = \\alpha_2$",
+       "$\\alpha_1 + \\alpha_2 = 1$",
+       "$\\alpha_1 \\cdot \\alpha_2 = 1$",
+       "$\\alpha_1 + \\alpha_2 = 0$"
+      ],
+      "answer": 1,
+      "explain": "由 $I_A = (\\alpha_2 I_G + I_{CBO})/[1 - (\\alpha_1 + \\alpha_2)]$ 可见，当 $\\alpha_1 + \\alpha_2 \\to 1$ 时分母趋零，内部正反馈再生启动，器件迅速翻转至低阻导通态。"
+     },
+     {
+      "q": "为什么实用功率晶闸管通常在阴极设计「阴极短路孔（cathode shorts）」结构？",
+      "options": [
+       "为了降低导通时的阳极电流",
+       "将小幅 $\\mathrm{d}V/\\mathrm{d}t$ 位移电流和高温漏电流直接旁路到阴极，防止误触发",
+       "为了让普通 SCR 可以用正门极脉冲直接关断",
+       "为了降低反向阻断耐压"
+      ],
+      "answer": 1,
+      "explain": "阴极短路孔让 $P_2$ 区的小电流绕过 $P_2\\text{-}N_2$ 结（$J_3$）直接流入阴极金属，避免 $J_3$ 提前正偏，显著提高器件的抗 $\\mathrm{d}V/\\mathrm{d}t$ 误触发能力与高温阻断稳定性。"
+     },
+     {
+      "q": "如何使已经稳定导通的普通晶闸管（SCR）可靠关断？",
+      "options": [
+       "只需把门极电流降为零",
+       "通过外部换流或交流过零使阳极电流降到维持电流 $I_H$ 以下并持续超过关断时间 $t_q$",
+       "给门极施加更强的正向脉冲",
+       "略微提高阳极正向电压"
+      ],
+      "answer": 1,
+      "explain": "普通 SCR 一旦擎住，门极即失去关断能力；必须由外电路将主电流压至 $I_H$ 以下使 $\\alpha_1 + \\alpha_2 < 1$，并留出 $t_q$ 让漂移区储存电荷复合完毕。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A thyristor (SCR) is a four-layer $P_1\\text{-}N_1\\text{-}P_2\\text{-}N_2$ bistable regenerative switch that latches into low-drop bipolar conduction once a brief trigger drives its coupled two-transistor current gains to $\\alpha_1 + \\alpha_2 = 1$.",
+    "analogy": "Think of an SCR as a heavy floodgate with a spring-loaded over-center latch: even under immense water pressure (forward blocking), the latch holds tight, yet a tiny finger tap on the release pin (a brief gate current pulse $I_G$) engages an internal positive-feedback linkage that snaps the gate wide open and locks it there even after you let go. The gate only resets once the river slows to a trickle (anode current drops below holding current $I_H$). Where the mechanical latch falls short is that a real SCR can also trip falsely from rapid voltage spikes pushing displacement current through its middle junction capacitance ($C_{J2}\\,\\mathrm{d}V/\\mathrm{d}t$), and its turn-on plasma spreads laterally at finite speed, creating $\\mathrm{d}I/\\mathrm{d}t$ hot-spot limits.",
+    "principle": [
+     "The Silicon Controlled Rectifier (SCR, or thyristor) consists of four alternating layers $P_1\\text{-}N_1\\text{-}P_2\\text{-}N_2$ forming three $PN$ junctions ($J_1, J_2, J_3$) with Anode (A), Cathode (K), and Gate (G) terminals. Under reverse bias ($V_{AK} < 0$), both $J_1$ and $J_3$ are reverse-biased and the wide, lightly doped $N_1$ base blocks full reverse voltage, giving symmetrical forward and reverse blocking ratings. Under forward blocking ($V_{AK} > 0, I_G = 0$), $J_1$ and $J_3$ are forward-biased while the middle junction $J_2$ is reverse-biased and supports nearly the entire applied voltage with only microampere leakage.",
+     "The classic two-transistor model splits the four-layer stack across $N_1\\text{-}P_2$ into a coupled $P_1\\text{-}N_1\\text{-}P_2$ PNP (common-base gain $\\alpha_1$) and $N_1\\text{-}P_2\\text{-}N_2$ NPN (gain $\\alpha_2$), each feeding the other's base. Neglecting avalanche multiplication, anode current obeys $I_A = (\\alpha_2 I_G + I_{CBO})/[1 - (\\alpha_1 + \\alpha_2)]$. At microampere leakage levels, space-charge recombination suppresses $\\alpha_1$ and $\\alpha_2$ so $\\alpha_1 + \\alpha_2 \\ll 1$ and the device remains firmly off.",
+     "Injecting a short gate pulse $I_G$ (or raising $V_{AK}$ toward breakover $V_{BO}$ where avalanche multiplication $M$ rises, or applying steep $\\mathrm{d}V/\\mathrm{d}t$ across $C_{J2}$) increases emitter currents, pushing the current-dependent gains upward until $\\alpha_1 + \\alpha_2 \\to 1$. At that point the denominator vanishes and regenerative positive feedback takes over: middle junction $J_2$ flips into forward bias, electron-hole plasma floods the central $N_1\\text{-}P_2$ region (PIN-like conductivity modulation), and $V_{AK}$ snaps back to $1\\text{–}1.5\\text{ V}$ with current limited only by the external load. Nudging the gate-current knob past threshold in the interactive plot reveals $\\alpha_1 + \\alpha_2$ crossing unity and the characteristic S-shaped negative-resistance snap-back.",
+     "Once latched above its latching current $I_L$, a conventional SCR stays on after $I_G$ is removed and cannot be turned off via the gate; external commutation (such as AC line zero-crossing) must force $I_A$ below the holding current $I_H$ (typically $I_L \\approx 2\\text{–}3 I_H$) long enough for stored plasma to recombine (turn-off time $t_q \\sim 10\\text{–}400\\,\\mu\\text{s}$). Practical SCRs incorporate distributed cathode shorts to shunt small $\\mathrm{d}V/\\mathrm{d}t$ displacement and thermal leakage currents past $J_3$ without triggering, and use amplifying/interdigitated gates to survive high $\\mathrm{d}I/\\mathrm{d}t$ while the turned-on plasma spreads laterally across the wafer at $\\sim 50\\text{–}100\\,\\mu\\text{m}/\\mu\\text{s}$."
+    ],
+    "equations": [
+     {
+      "name": "Two-Transistor Anode Current Equation",
+      "tex": "I_A = \\frac{\\alpha_2 I_G + I_{CBO}}{1 - (\\alpha_1 + \\alpha_2)}",
+      "meaning": "Forward-blocking anode current neglecting avalanche multiplication ($M = 1$); shows how gate injection raises current and $\\alpha_1(I), \\alpha_2(I)$ until the denominator collapses.",
+      "vars": [
+       [
+        "I_A",
+        "Anode current",
+        "\\text{A}"
+       ],
+       [
+        "I_G",
+        "Gate trigger current",
+        "\\text{A}"
+       ],
+       [
+        "I_{CBO}",
+        "Total reverse leakage current of middle junction $J_2$",
+        "\\text{A}"
+       ],
+       [
+        "\\alpha_1, \\alpha_2",
+        "DC common-base current gains of the coupled PNP and NPN",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Regenerative Latching / Breakover Condition",
+      "tex": "\\alpha_1 + \\alpha_2 = 1 \\quad \\bigl(\\text{with avalanche: } M(\\alpha_1 + \\alpha_2) = 1\\bigr)",
+      "meaning": "Threshold for regenerative switching from forward blocking to low-impedance conduction (strictly $\\tilde{\\alpha}_1 + \\tilde{\\alpha}_2 = 1$ in terms of small-signal differential gains).",
+      "vars": [
+       [
+        "\\alpha_1, \\alpha_2",
+        "Common-base current gains of the coupled PNP and NPN",
+        "1"
+       ],
+       [
+        "M",
+        "Avalanche multiplication factor in the $J_2$ depletion layer",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "dV/dt Displacement-Current Trigger Limit",
+      "tex": "i_{\\text{disp}} = C_{J2} \\frac{\\mathrm{d}V_{AK}}{\\mathrm{d}t}, \\quad \\left(\\frac{\\mathrm{d}V}{\\mathrm{d}t}\\right)_{\\max} \\approx \\frac{I_{\\text{crit}}}{C_{J2}}",
+      "meaning": "Assuming constant effective junction capacitance $C_{J2}$, rapid anode voltage rise injects displacement current into $P_2$ just like a gate trigger; cathode shorts raise $I_{\\text{crit}}$ substantially.",
+      "vars": [
+       [
+        "i_{\\text{disp}}",
+        "Displacement current injected across $J_2$ into $P_2$",
+        "\\text{A}"
+       ],
+       [
+        "C_{J2}",
+        "Reverse-biased depletion capacitance of middle junction $J_2$",
+        "\\text{F}"
+       ],
+       [
+        "\\mathrm{d}V_{AK}/\\mathrm{d}t",
+        "Anode-to-cathode voltage slew rate",
+        "\\text{V/s}"
+       ],
+       [
+        "I_{\\text{crit}}",
+        "Critical base current required to forward-bias $J_3$ and trigger latching",
+        "\\text{A}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Partition the $P_1\\text{-}N_1\\text{-}P_2\\text{-}N_2$ stack into a PNP ($P_1\\text{-}N_1\\text{-}P_2$, gain $\\alpha_1$) and an NPN ($N_1\\text{-}P_2\\text{-}N_2$, gain $\\alpha_2$) sharing the reverse-biased middle junction $J_2$ as their common collector junction.",
+     "By Kirchhoff's current law, cathode current is $I_K = I_A + I_G$, while the two collector currents crossing $J_2$ are $I_{C1} = \\alpha_1 I_A + I_{CBO1}$ and $I_{C2} = \\alpha_2 I_K + I_{CBO2}$.",
+     "Because total anode current must cross $J_2$, $I_A = I_{C1} + I_{C2} = \\alpha_1 I_A + \\alpha_2 (I_A + I_G) + I_{CBO}$, where $I_{CBO} = I_{CBO1} + I_{CBO2}$.",
+     "Collecting $I_A$ terms gives $[1 - (\\alpha_1 + \\alpha_2)] I_A = \\alpha_2 I_G + I_{CBO}$, yielding $I_A = \\frac{\\alpha_2 I_G + I_{CBO}}{1 - (\\alpha_1 + \\alpha_2)}$.",
+     "Including avalanche multiplication $M$ across $J_2$ multiplies every carrier crossing $J_2$ by $M$, producing $I_A = \\frac{M(\\alpha_2 I_G + I_{CBO})}{1 - M(\\alpha_1 + \\alpha_2)}$ and explaining voltage breakover at $M(\\alpha_1 + \\alpha_2) = 1$ even when $I_G = 0$.",
+     "Once latched in heavy saturation, $J_2$ becomes forward-biased in the opposite polarity to $J_1$ and $J_3$, so the three junction drops partially cancel ($V_{J1} - V_{J2} + V_{J3} + V_{\\text{drift}} \\approx 1.0\\text{–}1.5\\text{ V}$), matching a single conductivity-modulated PIN diode."
+    ],
+    "example": "Consider a Si SCR at $300\\text{ K}$ with $I_{CBO} = 10\\,\\mu\\text{A}$. (1) Forward blocking ($I_G = 0$): at microampere current $\\alpha_1 = 0.30$ and $\\alpha_2 = 0.20$, so $I_A = \\frac{10\\,\\mu\\text{A}}{1 - (0.30 + 0.20)} = 20\\,\\mu\\text{A}$—solidly off. (2) Gate trigger pulse $I_G = 5.0\\text{ mA}$: higher current lifts the gains to $\\alpha_1 = 0.35$ and $\\alpha_2 = 0.60$ ($\\alpha_1 + \\alpha_2 = 0.95$), giving $I_A = \\frac{0.60\\times 5.0\\text{ mA} + 0.01\\text{ mA}}{1 - 0.95} = 60.2\\text{ mA}$; this surge immediately drives $\\alpha_1 + \\alpha_2 \\ge 1$ and latches the SCR on. Across a $400\\text{ V}$ supply with $R_L = 4.0\\,\\Omega$ and $V_{\\text{on}} = 1.2\\text{ V}$, the external circuit sets $I_A = (400 - 1.2)/4.0 = 99.7\\text{ A}$. (3) $\\mathrm{d}V/\\mathrm{d}t$ limit: with $C_{J2} = 50\\text{ pF}$ and $I_{\\text{crit}} = 5.0\\text{ mA}$, the maximum safe slew rate is $(\\mathrm{d}V/\\mathrm{d}t)_{\\max} = \\frac{5.0\\times 10^{-3}}{50\\times 10^{-12}} = 1.0\\times 10^8\\text{ V/s} = 100\\text{ V}/\\mu\\text{s}$.",
+    "numbers": "Single-wafer press-pack HVDC thyristors ($100\\text{–}150\\text{ mm}$ diameter) reach $BV = 8.5\\text{ kV}$ and $6\\text{ kA}$ per device, with $V_T \\approx 1.2\\text{–}2.5\\text{ V}$, turn-off time $t_q \\sim 10\\text{–}400\\,\\mu\\text{s}$, and operating frequencies from $50/60\\text{ Hz}$ up to a few kilohertz.",
+    "history": "William Shockley first conceived the four-layer $p\\text{-}n\\text{-}p\\text{-}n$ switch in 1950, and John L. Moll, M. Tanenbaum, J. M. Goldey, and Nick Holonyak Jr. at Bell Labs demonstrated and analyzed it in 1956. In 1957–1958, Gordon Hall and Frank W. Gutzwiller's team at General Electric commercialized it as the Silicon Controlled Rectifier (SCR), launching modern solid-state power electronics.",
+    "applications": "Dominates ultra-high-voltage DC (HVDC) transmission converter valves, mega-ampere industrial rectifiers, motor soft-starters, static VAR compensators (SVC), pulsed-power crowbars, and derivative families such as TRIACs, GTOs, and IGCTs.",
+    "misconceptions": [
+     "Misconception: \"Removing the gate current immediately turns off a conducting SCR just like a transistor.\" Correction: A standard SCR is a latching semi-controlled switch; once current exceeds $I_L$, it stays latched without gate drive until external commutation drops $I_A$ below $I_H$.",
+     "Misconception: \"Because an SCR has three $PN$ junctions in series, its on-state drop must exceed $3 \\times 0.7\\text{ V} = 2.1\\text{ V}$.\" Correction: In saturation the middle junction $J_2$ is forward-biased in the opposite polarity, so the junction drops subtract ($V_{J1} - V_{J2} + V_{J3} \\approx 0.7\\text{–}1.0\\text{ V}$), keeping total on-state drop near $1.0\\text{–}1.5\\text{ V}$.",
+     "Misconception: \"As long as static voltage stays below the rated breakover voltage, an off-state SCR cannot turn on accidentally.\" Correction: Excessive $\\mathrm{d}V/\\mathrm{d}t$ injects displacement current $C_{J2}\\,\\mathrm{d}V/\\mathrm{d}t$ into $P_2$ and can trigger the SCR well below its static voltage rating, as can elevated junction temperature."
+    ],
+    "quiz": [
+     {
+      "q": "In the two-transistor model (neglecting avalanche multiplication), what is the critical condition for regenerative latching of an SCR?",
+      "options": [
+       "$\\alpha_1 = \\alpha_2$",
+       "$\\alpha_1 + \\alpha_2 = 1$",
+       "$\\alpha_1 \\cdot \\alpha_2 = 1$",
+       "$\\alpha_1 + \\alpha_2 = 0$"
+      ],
+      "answer": 1,
+      "explain": "In $I_A = (\\alpha_2 I_G + I_{CBO})/[1 - (\\alpha_1 + \\alpha_2)]$, the denominator goes to zero as $\\alpha_1 + \\alpha_2 \\to 1$, initiating regenerative positive feedback into full conduction."
+     },
+     {
+      "q": "Why are distributed cathode shorts built into practical power thyristors?",
+      "options": [
+       "To reduce maximum on-state anode current",
+       "To shunt small $\\mathrm{d}V/\\mathrm{d}t$ displacement and thermal leakage currents directly to the cathode without forward-biasing $J_3$",
+       "To allow a positive gate pulse to turn the SCR off",
+       "To lower reverse blocking voltage"
+      ],
+      "answer": 1,
+      "explain": "Cathode shorts bypass small lateral $P_2$ currents directly to the cathode metallization before they can forward-bias the $P_2\\text{-}N_2$ junction, raising both $\\mathrm{d}V/\\mathrm{d}t$ immunity and high-temperature blocking stability."
+     },
+     {
+      "q": "How is a latched conventional SCR reliably turned off?",
+      "options": [
+       "Simply by setting gate current $I_G$ to zero",
+       "By external commutation or AC zero-crossing that holds $I_A$ below the holding current $I_H$ for longer than turn-off time $t_q$",
+       "By applying a stronger positive gate pulse",
+       "By slightly increasing the forward anode voltage"
+      ],
+      "answer": 1,
+      "explain": "A standard SCR cannot be commutated via the gate once latched; the external circuit must drop $I_A$ below $I_H$ (so $\\alpha_1 + \\alpha_2 < 1$) and allow stored drift plasma to recombine over $t_q$."
+     }
+    ]
+   }
+  }
+ },
+ "cat": {
+  "power": {
+   "zh": "功率与宽禁带器件专为驾驭数十伏至万伏级高电压、安培至千安级大电流而设计，其核心物理命题是在雪崩耐压、低导通损耗与高速开关损耗之间寻求极限平衡。本专题从电导调制与穿通电场出发，串联 PIN 二极管、VDMOS/沟槽栅/超结功率 MOSFET、RESURF LDMOS、IGBT 与晶闸管，揭示结构创新与碳化硅（SiC）、氮化镓（GaN）等宽禁带材料如何一步步突破传统一维硅极限。",
+   "en": "Power and wide-bandgap semiconductor devices are engineered to switch tens of volts to over $10\\text{ kV}$ and amperes to kiloamperes while minimizing both conduction and switching losses. Tracing the fundamental trade-offs between avalanche blocking, on-state resistance, and switching speed, this section connects PIN diodes, VDMOS/Trench/Superjunction MOSFETs, RESURF LDMOS, IGBTs, and thyristors—showing how 2D/3D field shaping and wide-bandgap semiconductors (SiC, GaN) surpass the classical 1D silicon limit."
+  }
+ }
+}

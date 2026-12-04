@@ -1,0 +1,1676 @@
+{
+ "topic": {
+  "eot": {
+   "zh": {
+    "summary": "高介电常数（High-$\\kappa$）栅介质通过等效氧化层厚度（EOT）在保持强栅控电容的同时大幅增厚物理膜层以抑制隧穿漏电，但强反型层的量子限域效应会将载流子质心推离界面，使实际电容等效厚度（CET）不可避免地厚于 EOT。",
+    "analogy": "把栅介质想象成隔开两个带电平板的弹簧垫：换用更硬的“高 $\\kappa$ 材料”相当于换上介电弹性更强的垫子，即使垫子本身做得更厚（防止电流漏穿），也能传递同样的电场力（同样的 EOT）。但硅表面反型层里的电子不是贴在墙面上的钢珠，而是像被挤在窄盒里的琴弦驻波——墙面处振幅必须为零，波峰只能落在硅内部约 $1\\text{ nm}$ 处，仿佛在界面和电子之间又多垫了一层隐形硅片。不过这个类比会忽略电子在不同能谷（$\\Delta_2$ 与 $\\Delta_4$）之间的分立子带重分布以及栅压变化导致的波函数压缩。",
+    "principle": [
+     "随着传统 MOSFET 按比例缩小，为了维持足够的栅控电容 $C_{\\text{ox}} = \\varepsilon_0 \\varepsilon_{\\text{ox}} / t_{\\text{ox}}$ 以抑制短沟道效应，$\\text{SiO}_2$ 栅氧被减薄至 $1.2\\text{ nm}$ 以下（仅约 4–5 层原子）。此时直接量子隧穿漏电流随厚度指数级飙升，静态功耗失控。引入 $\\text{HfO}_2$（$\\varepsilon_{\\text{hk}} \\approx 20\\text{--}25$）等高 $\\kappa$ 介质后，可以用物理厚度大几倍的薄膜获得与超薄 $\\text{SiO}_2$ 相同的电容，这就是等效氧化层厚度（EOT）的核心思想。实际工艺中，高 $\\kappa$ 膜与硅衬底之间往往还保留一层约 $0.5\\text{ nm}$ 的界面 $\\text{SiO}_x$ 层（IL）以保证低界面态密度，两者电容串联共同决定总 EOT。",
+     "然而，在强反型的高垂直界面电场 $\\mathcal{E}_s$（典型值 $0.5\\text{--}1.5\\text{ MV/cm}$）下，硅表面导带剧烈向下弯曲，与高势垒的氧化层界面共同构成一个极窄的近似三角形量子势阱。在有效质量近似与三角形势阱近似下求解一维薛定谔方程，电子在垂直界面方向（$z$ 方向）的能量分裂为分立子带 $E_0, E_1, \\dots$，且波函数在界面处满足硬壁边界条件 $\\psi(0)=0$。因此，反型层电子概率密度 $|\\psi(z)|^2$ 并不像经典泊松–玻尔兹曼模型那样紧贴 $z=0$ 界面，而是向硅体内部偏移，形成厚度约 $1.0\\text{--}1.5\\text{ nm}$ 的量子“暗区”（charge centroid $z_{\\text{av}}$）。",
+     "这种电荷质心内移等效于在栅介质电容 $C_{\\text{ox}}$ 下方串联了一层反型层电容 $C_{\\text{inv}} = \\varepsilon_0 \\varepsilon_{\\text{Si}} / z_{\\text{av}}$（若仍使用多晶硅栅，还会串联多晶硅耗尽电容 $C_{\\text{poly}}$，金属栅则消除了这一项）。折算成 $\\text{SiO}_2$ 厚度后，总电容等效厚度（CET 或 $T_{\\text{inv}}$）比 EOT 多出 $\\Delta t_{\\text{QM}} = (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}}) z_{\\text{av}} \\approx z_{\\text{av}}/3$，典型增量达 $0.3\\text{--}0.45\\text{ nm}$。同时，基态子带能级 $E_0$ 上移还使阈值电压 $V_{\\text{th}}$ 较经典预测额外抬高约 $0.1\\text{--}0.2\\text{ V}$。",
+     "在交互动画中，当你增大介质介电常数 $\\varepsilon_{\\text{hk}}$ 并保持 EOT 不变时，可以看到物理栅介质明显变厚、直接隧穿漏电急剧下降；当你调高栅压 $V_G$ 或衬底掺杂以增大表面电场 $\\mathcal{E}_s$ 时，会看到三角形势阱变陡、基态能级 $E_0$ 抬升、波函数峰 $|\\psi(z)|^2$ 略微向界面压缩（$z_{\\text{av}} \\propto \\mathcal{E}_s^{-1/3}$），但始终无法贴合到 $z=0$，因此总电容曲线始终低于理想 $C_{\\text{ox}}$ 上限。"
+    ],
+    "equations": [
+     {
+      "name": "含界面层的等效氧化层厚度（EOT）",
+      "tex": "\\text{EOT} = t_{\\text{IL}} + t_{\\text{hk}} \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{hk}}}",
+      "meaning": "给出高 $\\kappa$ 介质与界面层叠层的等效 $\\text{SiO}_2$ 厚度，对应纯介电串联电容；适用于平面平行板近似且界面电荷可忽略时。",
+      "vars": [
+       [
+        "\\text{EOT}",
+        "等效氧化层厚度",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\text{IL}}",
+        "界面 $\\text{SiO}_2$ 层物理厚度",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\text{hk}}",
+        "高 $\\kappa$ 介质物理厚度",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_{\\text{ox}}",
+        "$\\text{SiO}_2$ 相对介电常数（$\\approx 3.9$）",
+        "1"
+       ],
+       [
+        "\\varepsilon_{\\text{hk}}",
+        "高 $\\kappa$ 介质相对介电常数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "三角形势阱基态子带能级",
+      "tex": "E_0 \\approx a_0 \\left(\\frac{\\hbar^2 q^2 \\mathcal{E}_s^2}{2 m_z^*}\\right)^{1/3}",
+      "meaning": "在一维硬壁三角形势阱与有效质量近似下给出最低反型子带能级（$a_0 \\approx 2.338$ 为艾里函数第一零点）；对 (100) 硅，垂直有效质量较大的 $\\Delta_2$ 谷（$m_z^* = m_l^* = 0.916\\,m_0$）能级最低，优先被电子占据。",
+      "vars": [
+       [
+        "E_0",
+        "基态子带相对导带底的能量抬升",
+        "\\text{J} \\text{ 或 } \\text{eV}"
+       ],
+       [
+        "a_0",
+        "艾里函数 $\\text{Ai}(-x)$ 第一零点（$\\approx 2.338$）",
+        "1"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数（$1.055 \\times 10^{-34}$）",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "q",
+        "元电荷（$1.602 \\times 10^{-19}$）",
+        "\\text{C}"
+       ],
+       [
+        "\\mathcal{E}_s",
+        "硅表面有效垂直电场",
+        "\\text{V/m}"
+       ],
+       [
+        "m_z^*",
+        "垂直界面方向的电子有效质量",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "量子化反型层电荷质心",
+      "tex": "z_{\\text{av}} = \\frac{2 E_0}{3 q \\mathcal{E}_s} \\propto \\mathcal{E}_s^{-1/3}",
+      "meaning": "由线性势阱的维里定理导出，表示反型层电子分布距 $\\text{Si}/\\text{SiO}_2$ 界面的平均深度；在仅基态子带占主导的强反型（量子极限）近似下成立。",
+      "vars": [
+       [
+        "z_{\\text{av}}",
+        "反型层电荷平均深度（质心）",
+        "\\text{nm}"
+       ],
+       [
+        "E_0",
+        "基态子带能量",
+        "\\text{J}"
+       ],
+       [
+        "q",
+        "元电荷",
+        "\\text{C}"
+       ],
+       [
+        "\\mathcal{E}_s",
+        "硅表面有效垂直电场",
+        "\\text{V/m}"
+       ]
+      ]
+     },
+     {
+      "name": "电容等效厚度（CET）",
+      "tex": "\\text{CET} = \\text{EOT} + \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}}} z_{\\text{av}} + \\Delta t_{\\text{poly}}",
+      "meaning": "包含栅介质、量子化反型层（及多晶硅栅耗尽）串联效应后的实际电学氧化层厚度，决定强反型总栅电容 $C_{\\text{eff}} = \\varepsilon_0 \\varepsilon_{\\text{ox}} / \\text{CET}$；采用金属栅时 $\\Delta t_{\\text{poly}} = 0$。",
+      "vars": [
+       [
+        "\\text{CET}",
+        "电容等效厚度",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}}",
+        "硅的相对介电常数（$11.7$）",
+        "1"
+       ],
+       [
+        "z_{\\text{av}}",
+        "反型层电荷质心深度",
+        "\\text{nm}"
+       ],
+       [
+        "\\Delta t_{\\text{poly}}",
+        "多晶硅栅耗尽贡献的等效厚度",
+        "\\text{nm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "将界面层（$t_{\\text{IL}}, \\varepsilon_{\\text{ox}}$）与高 $\\kappa$ 层（$t_{\\text{hk}}, \\varepsilon_{\\text{hk}}$）视为串联平板电容器：$\\frac{1}{C_{\\text{ox}}} = \\frac{t_{\\text{IL}}}{\\varepsilon_0 \\varepsilon_{\\text{ox}}} + \\frac{t_{\\text{hk}}}{\\varepsilon_0 \\varepsilon_{\\text{hk}}}$，令 $C_{\\text{ox}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{ox}}}{\\text{EOT}}$ 即得 $\\text{EOT} = t_{\\text{IL}} + t_{\\text{hk}} (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{hk}})$。",
+     "在硅表面强反型区，用线性势能 $V(z) = q \\mathcal{E}_s z$（$z > 0$）及界面无限高势垒 $V(z \\le 0) = \\infty$ 近似势阱，写出沿 $z$ 方向的一维有效质量薛定谔方程：$-\\frac{\\hbar^2}{2 m_z^*} \\frac{d^2 \\psi}{dz^2} + q \\mathcal{E}_s z \\psi = E \\psi$。",
+     "引入无量纲坐标 $\\xi = \\left(\\frac{2 m_z^* q \\mathcal{E}_s}{\\hbar^2}\\right)^{1/3} \\left(z - \\frac{E}{q \\mathcal{E}_s}\\right)$，方程化为艾里方程 $\\frac{d^2\\psi}{d\\xi^2} - \\xi \\psi = 0$，其衰减解为艾里函数 $\\psi(z) \\propto \\text{Ai}(\\xi)$。",
+     "由硬壁边界条件 $\\psi(0) = 0$ 得 $\\text{Ai}\\left(-\\left(\\frac{2 m_z^*}{\\hbar^2 q^2 \\mathcal{E}_s^2}\\right)^{1/3} E_i\\right) = 0$；取第一零点 $a_0 \\approx 2.338$，解得基态能量 $E_0 = a_0 \\left(\\frac{\\hbar^2 q^2 \\mathcal{E}_s^2}{2 m_z^*}\\right)^{1/3}$。",
+     "对一维线性势 $V(z) \\propto z^1$，维里定理给出平均动能与平均势能满足 $\\langle T \\rangle = \\frac{1}{2} \\langle V \\rangle$，故 $E_0 = \\langle T \\rangle + \\langle V \\rangle = \\frac{3}{2} q \\mathcal{E}_s \\langle z \\rangle$，由此直接得到电荷质心 $z_{\\text{av}} = \\langle z \\rangle = \\frac{2 E_0}{3 q \\mathcal{E}_s}$。",
+     "反型层电荷位于距界面 $z_{\\text{av}}$ 处，等效为在介电常数 $\\varepsilon_{\\text{Si}}$ 的硅中串联电容 $C_{\\text{inv}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{Si}}}{z_{\\text{av}}}$；将其与 $C_{\\text{ox}}$（以及多晶硅耗尽电容 $C_{\\text{poly}}$）串联，并折算为 $\\text{SiO}_2$ 厚度，即得 $\\text{CET} = \\text{EOT} + (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}}) z_{\\text{av}} + \\Delta t_{\\text{poly}}$。"
+    ],
+    "example": "考虑 (100) 硅上的金属栅高 $\\kappa$（HKMG）栅叠层：$t_{\\text{IL}} = 0.5\\text{ nm}$（$\\varepsilon_{\\text{ox}} = 3.9$），$\\text{HfO}_2$ 厚度 $t_{\\text{hk}} = 2.0\\text{ nm}$（$\\varepsilon_{\\text{hk}} = 20$），金属栅使 $\\Delta t_{\\text{poly}} = 0$。第一步求 EOT：$\\text{EOT} = 0.5 + 2.0 \\times (3.9/20) = 0.5 + 0.39 = 0.89\\text{ nm}$（物理总厚 $2.5\\text{ nm}$，大幅抑制隧穿）。第二步，在强反型表面电场 $\\mathcal{E}_s = 1.0\\text{ MV/cm} = 1.0 \\times 10^8\\text{ V/m}$ 下，(100) 硅最低子带取 $m_z^* = m_l^* = 0.916\\,m_0 = 8.34 \\times 10^{-31}\\text{ kg}$，代入得 $E_0 = 2.338 \\left[\\frac{(1.055 \\times 10^{-34})^2 (1.602 \\times 10^{-19})^2 (10^8)^2}{2 \\times 8.34 \\times 10^{-31}}\\right]^{1/3} = 2.338 \\times (1.71 \\times 10^{-60})^{1/3} = 2.80 \\times 10^{-20}\\text{ J} \\approx 0.175\\text{ eV}$。第三步求质心：$q \\mathcal{E}_s = 0.10\\text{ eV/nm}$，故 $z_{\\text{av}} = \\frac{2 \\times 0.175}{3 \\times 0.10} \\approx 1.16\\text{ nm}$。第四步求量子等效厚度增量：$\\Delta t_{\\text{QM}} = \\frac{3.9}{11.7} \\times 1.16 \\approx 0.39\\text{ nm}$，因此 $\\text{CET} = 0.89 + 0.39 = 1.28\\text{ nm}$。强反型有效电容由理想值 $C_{\\text{ox}} = \\frac{8.854 \\times 10^{-14} \\times 3.9}{0.89 \\times 10^{-7}} = 3.88\\ \\mu\\text{F/cm}^2$ 降至 $C_{\\text{eff}} = 2.70\\ \\mu\\text{F/cm}^2$，衰减约 $30\\%$。",
+    "numbers": "先进 CMOS 中：$\\text{HfO}_2$ 的 $\\varepsilon_{\\text{hk}} \\approx 20\\text{--}25$，物理厚度 $1.5\\text{--}2.5\\text{ nm}$；EOT 约 $0.6\\text{--}1.0\\text{ nm}$；量子暗区 $z_{\\text{av}} \\approx 1.0\\text{--}1.5\\text{ nm}$，带来 $\\Delta t_{\\text{QM}} \\approx 0.3\\text{--}0.45\\text{ nm}$ 的厚度惩罚，使 CET 约为 $1.0\\text{--}1.4\\text{ nm}$。",
+    "history": "20 世纪 60 年代末 Stern 与 Howard 首次从理论上预言并求解了硅反型层的二维量子化子带，但在微米级器件时代氧化层厚达数十纳米，量子效应可忽略。2000 年前后栅氧缩至 $1.5\\text{ nm}$ 以下时，量子暗区与多晶硅耗尽使有效电容损失超过 $30\\%$，迫使产业界放弃纯 $\\text{SiO}_2$/多晶硅栅体系，最终由 Intel 在 2007 年 45 nm 节点率先量产基于 $\\text{HfO}_2$ 的高 $\\kappa$/金属栅（HKMG）技术。",
+    "applications": "高 $\\kappa$/金属栅与 EOT/CET 协同优化是 45 nm 至今所有 FinFET 与 GAA 纳米片逻辑工艺以及先进 DRAM 电容的基石，直接决定了器件的栅控能力、阈值电压设定与栅极漏电预算。",
+    "misconceptions": [
+     "误区：“高 $\\kappa$ 介质的 EOT 等于 $0.8\\text{ nm}$，所以它的栅漏电也和 $0.8\\text{ nm}$ 的 $\\text{SiO}_2$ 一样大。”纠正：EOT 只代表电容等效，直接隧穿概率由物理厚度 $t_{\\text{hk}}$ 和导带势垒高度共同决定；$2\\text{ nm}$ 的 $\\text{HfO}_2$ 尽管 EOT 仅约 $0.4\\text{ nm}$，隧穿漏电却比同等 EOT 的 $\\text{SiO}_2$ 低数个数量级。",
+     "误区：“只要不断把 EOT 缩向零，栅电容就能无限增大。”纠正：反型层量子化造成的 $\\Delta t_{\\text{QM}} \\approx 0.35\\text{--}0.4\\text{ nm}$ 电容厚度惩罚来自硅本身，即使 EOT 趋近于零，CET 仍存在下限，这也是栅介质缩微出现边际收益递减的根本原因。",
+     "误区：“反型层量子化只是让电容变小，对阈值电压没有影响。”纠正：量子限域将最低可用导带子带抬高了 $E_0 \\approx 0.1\\text{--}0.2\\text{ eV}$，需要更大的表面势才能达到同样反型电荷密度，因此会显著提高 $V_{\\text{th}}$。"
+    ],
+    "quiz": [
+     {
+      "q": "在 (100) 硅 nMOS 强反型层中，为什么是垂直有效质量较大（$m_z^* = 0.916\\,m_0$）的 $\\Delta_2$ 能谷成为能量最低的基态子带？",
+      "options": [
+       "因为三角形势阱基态能级 $E_0 \\propto (m_z^*)^{-1/3}$，垂直有效质量越大，量子限域零点能抬升越小",
+       "因为 $\\Delta_2$ 能谷的简并度高于 $\\Delta_4$ 能谷",
+       "因为高 $\\kappa$ 介质只与 $\\Delta_2$ 能谷耦合",
+       "因为 $m_z^*$ 越大，电子越容易隧穿进入氧化层"
+      ],
+      "answer": 0,
+      "explain": "由 $E_0 \\propto (m_z^*)^{-1/3}$ 可知，沿限域方向有效质量越大的能谷，其零点能抬升越小；(100) 面垂直方向上 $\\Delta_2$ 的 $m_z^* = m_l^* = 0.916\\,m_0$ 远大于 $\\Delta_4$ 的 $0.19\\,m_0$，故 $\\Delta_2$ 成为最低子带。"
+     },
+     {
+      "q": "某 HKMG 器件中界面 $\\text{SiO}_2$ 层厚 $0.6\\text{ nm}$，$\\text{HfO}_2$（$\\varepsilon_{\\text{hk}} = 20$）厚 $2.0\\text{ nm}$，若强反型量子质心 $z_{\\text{av}} = 1.2\\text{ nm}$（$\\varepsilon_{\\text{ox}} = 3.9, \\varepsilon_{\\text{Si}} = 11.7$），则其 CET 最接近多少？",
+      "options": [
+       "$0.99\\text{ nm}$",
+       "$1.39\\text{ nm}$",
+       "$2.19\\text{ nm}$",
+       "$3.80\\text{ nm}$"
+      ],
+      "answer": 1,
+      "explain": "$\\text{EOT} = 0.6 + 2.0 \\times (3.9/20) = 0.99\\text{ nm}$；量子厚度增量 $\\Delta t_{\\text{QM}} = (3.9/11.7) \\times 1.2 = 0.40\\text{ nm}$；金属栅无多晶耗尽，故 $\\text{CET} = 0.99 + 0.40 = 1.39\\text{ nm}$。"
+     },
+     {
+      "q": "将多晶硅栅替换为金属栅（HKMG）对 CET 的直接贡献是什么？",
+      "options": [
+       "使硅的相对介电常数 $\\varepsilon_{\\text{Si}}$ 增大",
+       "消除栅极界面处的多晶硅耗尽层，令 $\\Delta t_{\\text{poly}} \\to 0$",
+       "消除硅反型层的量子限域效应，令 $z_{\\text{av}} \\to 0$",
+       "使界面 $\\text{SiO}_2$ 层的物理厚度降为零"
+      ],
+      "answer": 1,
+      "explain": "金属的自由电子密度极高（屏蔽长度小于 $0.1\\text{ nm}$），不会像多晶硅栅那样在强反型偏置下形成耗尽层，从而消除了 $\\Delta t_{\\text{poly}}$（典型值 $0.3\\text{--}0.5\\text{ nm}$）；硅侧的反型层量子化依然存在。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "High-$\\kappa$ dielectrics reduce Equivalent Oxide Thickness (EOT) while staying physically thick enough to block direct tunneling, yet quantum confinement pushes the inversion-layer charge centroid into the silicon, making the actual Capacitance Equivalent Thickness (CET) unavoidably thicker than EOT.",
+    "analogy": "Picture the gate dielectric as a springy pad separating two charged plates: switching to a high-$\\kappa$ material is like using a far more polarizable pad that transmits the same electric force (same EOT) even when made much thicker to stop current from leaking through. However, electrons in the silicon inversion layer do not behave like classical marbles pressed flat against the wall; they behave like standing waves on a guitar string pinned to zero at the interface, so their peak density sits about $1\\text{ nm}$ inside the silicon—adding an invisible slice of silicon in series with the gate stack. The analogy breaks down because it misses subband splitting between silicon's inequivalent valleys ($\\Delta_2$ vs. $\\Delta_4$) and the field-dependent compression of the wave function under changing gate bias.",
+    "principle": [
+     "As planar MOSFETs scaled down, maintaining strong gate capacitance $C_{\\text{ox}} = \\varepsilon_0 \\varepsilon_{\\text{ox}} / t_{\\text{ox}}$ to control short-channel effects pushed $\\text{SiO}_2$ gate oxides below $1.2\\text{ nm}$ (barely 4–5 atomic layers), where direct quantum tunneling current explodes exponentially. Replacing $\\text{SiO}_2$ ($\\varepsilon_{\\text{ox}} = 3.9$) with a high-$\\kappa$ dielectric such as $\\text{HfO}_2$ ($\\varepsilon_{\\text{hk}} \\approx 20\\text{--}25$) delivers the same capacitance per unit area from a physically much thicker film. Equivalent Oxide Thickness (EOT) expresses that capacitance in terms of the $\\text{SiO}_2$ thickness that would match it; in practice, a thin $\\sim 0.5\\text{ nm}$ interfacial $\\text{SiO}_x$ layer (IL) sits between the silicon and the high-$\\kappa$ film to preserve low interface trap density, and both layers act in series.",
+     "Under strong inversion, the high vertical surface electric field $\\mathcal{E}_s$ (typically $0.5\\text{--}1.5\\text{ MV/cm}$) bends the silicon conduction band sharply downward against the tall oxide barrier, forming a narrow, roughly triangular potential well. Within the effective-mass and triangular-well approximations, the 1D Schrödinger equation quantizes motion perpendicular to the interface ($z$) into discrete subbands $E_0, E_1, \\dots$, with wave functions forced to zero at the hard wall $\\psi(0) = 0$. Consequently, the electron density $|\\psi(z)|^2$ does not peak at $z = 0$ as classical Poisson–Boltzmann theory predicts; instead, its mean depth (charge centroid $z_{\\text{av}}$) sits $1.0\\text{--}1.5\\text{ nm}$ inside the silicon, creating a quantum-mechanical 'dark space.'",
+     "This displaced charge sheet acts as an inversion-layer capacitance $C_{\\text{inv}} = \\varepsilon_0 \\varepsilon_{\\text{Si}} / z_{\\text{av}}$ in series with $C_{\\text{ox}}$ (plus a polysilicon depletion capacitance $C_{\\text{poly}}$ if a poly-Si gate is used, which metal gates eliminate). Converted to equivalent $\\text{SiO}_2$ thickness, the Capacitance Equivalent Thickness (CET, or $T_{\\text{inv}}$) exceeds EOT by $\\Delta t_{\\text{QM}} = (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}}) z_{\\text{av}} \\approx z_{\\text{av}}/3$, adding an unavoidable $0.3\\text{--}0.45\\text{ nm}$ electrical penalty. Raising the lowest allowed electron energy by $E_0$ also increases the threshold voltage $V_{\\text{th}}$ by roughly $0.1\\text{--}0.2\\text{ V}$ above the classical value.",
+     "In the interactive animation, increasing $\\varepsilon_{\\text{hk}}$ at fixed EOT visibly thickens the physical gate stack while crushing tunneling leakage. Raising gate bias $V_G$ or substrate doping increases $\\mathcal{E}_s$, steepening the triangular well: watch $E_0$ climb and the $|\\psi(z)|^2$ peak squeeze slightly closer to the interface ($z_{\\text{av}} \\propto \\mathcal{E}_s^{-1/3}$), yet never touch $z = 0$, keeping the net inversion capacitance noticeably below the classical $C_{\\text{ox}}$ ceiling."
+    ],
+    "equations": [
+     {
+      "name": "Equivalent Oxide Thickness (EOT) with Interfacial Layer",
+      "tex": "\\text{EOT} = t_{\\text{IL}} + t_{\\text{hk}} \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{hk}}}",
+      "meaning": "Gives the capacitance-equivalent $\\text{SiO}_2$ thickness of a series stack of interfacial oxide and high-$\\kappa$ dielectric; assumes uniform planar layers and negligible fixed-charge capacitance.",
+      "vars": [
+       [
+        "\\text{EOT}",
+        "Equivalent oxide thickness",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\text{IL}}",
+        "Physical thickness of interfacial $\\text{SiO}_2$",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\text{hk}}",
+        "Physical thickness of high-$\\kappa$ layer",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_{\\text{ox}}",
+        "Relative permittivity of $\\text{SiO}_2$ ($\\approx 3.9$)",
+        "1"
+       ],
+       [
+        "\\varepsilon_{\\text{hk}}",
+        "Relative permittivity of high-$\\kappa$ dielectric",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Ground-State Subband Energy (Triangular Well)",
+      "tex": "E_0 \\approx a_0 \\left(\\frac{\\hbar^2 q^2 \\mathcal{E}_s^2}{2 m_z^*}\\right)^{1/3}",
+      "meaning": "Lowest quantized subband energy under the 1D hard-wall triangular-well and effective-mass approximations ($a_0 \\approx 2.338$ is the first zero of the Airy function); on (100) Si, the $\\Delta_2$ valleys have the largest perpendicular mass ($m_z^* = m_l^* = 0.916\\,m_0$) and therefore sit lowest in energy.",
+      "vars": [
+       [
+        "E_0",
+        "Ground-state subband energy above band edge",
+        "\\text{J} \\text{ or } \\text{eV}"
+       ],
+       [
+        "a_0",
+        "First root of Airy function $\\text{Ai}(-x)$ ($\\approx 2.338$)",
+        "1"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant ($1.055 \\times 10^{-34}$)",
+        "\\text{J}\\cdot\\text{s}"
+       ],
+       [
+        "q",
+        "Elementary charge ($1.602 \\times 10^{-19}$)",
+        "\\text{C}"
+       ],
+       [
+        "\\mathcal{E}_s",
+        "Effective vertical surface electric field",
+        "\\text{V/m}"
+       ],
+       [
+        "m_z^*",
+        "Confinement effective mass perpendicular to interface",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "Inversion-Layer Charge Centroid",
+      "tex": "z_{\\text{av}} = \\frac{2 E_0}{3 q \\mathcal{E}_s} \\propto \\mathcal{E}_s^{-1/3}",
+      "meaning": "Average depth of the inversion charge inside the silicon derived from the virial theorem; valid in the electric quantum limit where the ground subband $E_0$ carries most of the carriers.",
+      "vars": [
+       [
+        "z_{\\text{av}}",
+        "Average inversion-charge depth from interface",
+        "\\text{nm}"
+       ],
+       [
+        "E_0",
+        "Ground-state subband energy",
+        "\\text{J}"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "\\text{C}"
+       ],
+       [
+        "\\mathcal{E}_s",
+        "Effective vertical surface electric field",
+        "\\text{V/m}"
+       ]
+      ]
+     },
+     {
+      "name": "Capacitance Equivalent Thickness (CET)",
+      "tex": "\\text{CET} = \\text{EOT} + \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}}} z_{\\text{av}} + \\Delta t_{\\text{poly}}",
+      "meaning": "Total electrical oxide thickness determining the strong-inversion gate capacitance $C_{\\text{eff}} = \\varepsilon_0 \\varepsilon_{\\text{ox}} / \\text{CET}$; $\\Delta t_{\\text{poly}} = 0$ for metal gates.",
+      "vars": [
+       [
+        "\\text{CET}",
+        "Capacitance equivalent thickness",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}}",
+        "Relative permittivity of silicon ($11.7$)",
+        "1"
+       ],
+       [
+        "z_{\\text{av}}",
+        "Inversion-layer charge centroid",
+        "\\text{nm}"
+       ],
+       [
+        "\\Delta t_{\\text{poly}}",
+        "Poly-Si gate depletion equivalent thickness",
+        "\\text{nm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Model the interfacial oxide ($t_{\\text{IL}}, \\varepsilon_{\\text{ox}}$) and high-$\\kappa$ film ($t_{\\text{hk}}, \\varepsilon_{\\text{hk}}$) as series parallel-plate capacitors: $\\frac{1}{C_{\\text{ox}}} = \\frac{t_{\\text{IL}}}{\\varepsilon_0 \\varepsilon_{\\text{ox}}} + \\frac{t_{\\text{hk}}}{\\varepsilon_0 \\varepsilon_{\\text{hk}}}$. Defining $C_{\\text{ox}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{ox}}}{\\text{EOT}}$ yields $\\text{EOT} = t_{\\text{IL}} + t_{\\text{hk}} (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{hk}})$.",
+     "Approximate the strongly inverted silicon surface potential as a linear well $V(z) = q \\mathcal{E}_s z$ for $z > 0$ with an infinite barrier at $z \\le 0$, giving the 1D effective-mass Schrödinger equation $-\\frac{\\hbar^2}{2 m_z^*} \\frac{d^2\\psi}{dz^2} + q \\mathcal{E}_s z \\psi = E \\psi$.",
+     "Transform to the dimensionless variable $\\xi = \\left(\\frac{2 m_z^* q \\mathcal{E}_s}{\\hbar^2}\\right)^{1/3} \\left(z - \\frac{E}{q \\mathcal{E}_s}\\right)$, reducing the equation to Airy's equation $\\frac{d^2\\psi}{d\\xi^2} - \\xi \\psi = 0$, whose normalizable solution is $\\psi(z) \\propto \\text{Ai}(\\xi)$.",
+     "Enforce the hard-wall boundary condition $\\psi(0) = 0$, requiring $-\\left(\\frac{2 m_z^*}{\\hbar^2 q^2 \\mathcal{E}_s^2}\\right)^{1/3} E_i = -a_i$; using the first Airy zero $a_0 \\approx 2.338$ gives $E_0 = a_0 \\left(\\frac{\\hbar^2 q^2 \\mathcal{E}_s^2}{2 m_z^*}\\right)^{1/3}$.",
+     "Apply the virial theorem to the linear potential $V(z) \\propto z^1$: $\\langle T \\rangle = \\frac{1}{2} \\langle V \\rangle$, so $E_0 = \\frac{3}{2} q \\mathcal{E}_s \\langle z \\rangle$, yielding the charge centroid $z_{\\text{av}} = \\frac{2 E_0}{3 q \\mathcal{E}_s}$.",
+     "Because the inversion charge sits at depth $z_{\\text{av}}$ inside silicon of permittivity $\\varepsilon_{\\text{Si}}$, it adds a series capacitance $C_{\\text{inv}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{Si}}}{z_{\\text{av}}}$. Combining $C_{\\text{ox}}$, $C_{\\text{inv}}$, and any poly-depletion capacitance $C_{\\text{poly}}$ in series and expressing the total as an equivalent $\\text{SiO}_2$ thickness gives $\\text{CET} = \\text{EOT} + (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}}) z_{\\text{av}} + \\Delta t_{\\text{poly}}$."
+    ],
+    "example": "Consider a high-$\\kappa$/metal-gate (HKMG) stack on (100) Si with a $t_{\\text{IL}} = 0.5\\text{ nm}$ interfacial $\\text{SiO}_2$ layer ($\\varepsilon_{\\text{ox}} = 3.9$) and $t_{\\text{hk}} = 2.0\\text{ nm}$ of $\\text{HfO}_2$ ($\\varepsilon_{\\text{hk}} = 20$), with $\\Delta t_{\\text{poly}} = 0$. First, compute EOT: $\\text{EOT} = 0.5 + 2.0 \\times (3.9/20) = 0.5 + 0.39 = 0.89\\text{ nm}$, even though the physical stack is $2.5\\text{ nm}$ thick. Second, at a strong-inversion surface field $\\mathcal{E}_s = 1.0\\text{ MV/cm} = 1.0 \\times 10^8\\text{ V/m}$, the lowest (100) subband has $m_z^* = m_l^* = 0.916\\,m_0 = 8.34 \\times 10^{-31}\\text{ kg}$, yielding $E_0 = 2.338 \\left[\\frac{(1.055 \\times 10^{-34})^2 (1.602 \\times 10^{-19})^2 (10^8)^2}{2 \\times 8.34 \\times 10^{-31}}\\right]^{1/3} = 2.338 \\times (1.71 \\times 10^{-60})^{1/3} = 2.80 \\times 10^{-20}\\text{ J} \\approx 0.175\\text{ eV}$. Third, since $q \\mathcal{E}_s = 0.10\\text{ eV/nm}$, the charge centroid is $z_{\\text{av}} = \\frac{2 \\times 0.175}{3 \\times 0.10} \\approx 1.16\\text{ nm}$. Fourth, the quantum thickness penalty is $\\Delta t_{\\text{QM}} = \\frac{3.9}{11.7} \\times 1.16 \\approx 0.39\\text{ nm}$, giving $\\text{CET} = 0.89 + 0.39 = 1.28\\text{ nm}$. Thus the effective gate capacitance drops from the classical $C_{\\text{ox}} = \\frac{8.854 \\times 10^{-14} \\times 3.9}{0.89 \\times 10^{-7}} = 3.88\\ \\mu\\text{F/cm}^2$ down to $C_{\\text{eff}} = 2.70\\ \\mu\\text{F/cm}^2$—a $30\\%$ reduction.",
+    "numbers": "Modern CMOS HKMG stacks use $\\text{HfO}_2$ ($\\varepsilon_{\\text{hk}} \\approx 20\\text{--}25$) at $1.5\\text{--}2.5\\text{ nm}$ physical thickness for $\\text{EOT} \\approx 0.6\\text{--}1.0\\text{ nm}$; inversion-layer quantization sets $z_{\\text{av}} \\approx 1.0\\text{--}1.5\\text{ nm}$ ($\\Delta t_{\\text{QM}} \\approx 0.3\\text{--}0.45\\text{ nm}$), resulting in $\\text{CET} \\approx 1.0\\text{--}1.4\\text{ nm}$.",
+    "history": "Stern and Howard first solved the 2D quantized subband problem for silicon inversion layers in the late 1960s, but the effect remained negligible while gate oxides were tens of nanometers thick. Around 2000, as $\\text{SiO}_2$ thinned below $1.5\\text{ nm}$, quantum dark space and polysilicon depletion eroded over $30\\%$ of gate capacitance while tunneling surged—prompting the industry's shift to $\\text{HfO}_2$-based HKMG, first commercialized by Intel at the 45 nm node in 2007.",
+    "applications": "EOT/CET engineering with high-$\\kappa$/metal-gate stacks underpins every advanced CMOS logic node (planar 45/32 nm, FinFET, and GAA nanosheets) as well as high-density DRAM storage capacitors.",
+    "misconceptions": [
+     "Misconception: 'A high-$\\kappa$ dielectric with $0.8\\text{ nm}$ EOT leaks just as much as $0.8\\text{ nm}$ of $\\text{SiO}_2$.' Correction: EOT equates capacitance, not tunneling; direct tunneling decays exponentially with physical thickness $t_{\\text{hk}}$, so a $2\\text{ nm}$ $\\text{HfO}_2$ film cuts gate leakage by orders of magnitude at the same EOT.",
+     "Misconception: 'Shrinking EOT toward zero makes gate capacitance arbitrarily large.' Correction: Silicon's own quantum dark space adds an irreducible $\\Delta t_{\\text{QM}} \\approx 0.35\\text{--}0.4\\text{ nm}$ to CET, creating diminishing returns on gate-oxide scaling.",
+     "Misconception: 'Inversion-layer quantization only lowers gate capacitance and leaves $V_{\\text{th}}$ unchanged.' Correction: Raising the lowest allowed conduction subband by $E_0 \\approx 0.1\\text{--}0.2\\text{ eV}$ requires extra band bending to invert the surface, directly increasing $V_{\\text{th}}$."
+    ],
+    "quiz": [
+     {
+      "q": "In a (100)-silicon nMOS inversion layer, why do the $\\Delta_2$ valleys (with large perpendicular mass $m_z^* = 0.916\\,m_0$) form the lowest quantized subband?",
+      "options": [
+       "Because $E_0 \\propto (m_z^*)^{-1/3}$, so a larger confinement mass yields a smaller zero-point energy shift",
+       "Because $\\Delta_2$ valleys have a higher degeneracy than $\\Delta_4$ valleys",
+       "Because high-$\\kappa$ dielectrics couple selectively to $\\Delta_2$ states",
+       "Because heavier electrons tunnel more easily into the oxide"
+      ],
+      "answer": 0,
+      "explain": "In a triangular well, $E_0 \\propto (m_z^*)^{-1/3}$. Because the $\\Delta_2$ valleys have $m_z^* = m_l^* = 0.916\\,m_0$ perpendicular to the (100) surface—much heavier than $0.19\\,m_0$ for $\\Delta_4$—their ground subband lies lowest in energy."
+     },
+     {
+      "q": "An HKMG stack consists of $0.6\\text{ nm}$ interfacial $\\text{SiO}_2$ and $2.0\\text{ nm}$ $\\text{HfO}_2$ ($\\varepsilon_{\\text{hk}} = 20$). If strong-inversion quantization places the charge centroid at $z_{\\text{av}} = 1.2\\text{ nm}$ ($\\varepsilon_{\\text{ox}} = 3.9, \\varepsilon_{\\text{Si}} = 11.7$), what is the CET?",
+      "options": [
+       "$0.99\\text{ nm}$",
+       "$1.39\\text{ nm}$",
+       "$2.19\\text{ nm}$",
+       "$3.80\\text{ nm}$"
+      ],
+      "answer": 1,
+      "explain": "$\\text{EOT} = 0.6 + 2.0 \\times (3.9/20) = 0.99\\text{ nm}$, and the quantum penalty is $\\Delta t_{\\text{QM}} = (3.9/11.7) \\times 1.2 = 0.40\\text{ nm}$. With a metal gate ($\\Delta t_{\\text{poly}} = 0$), $\\text{CET} = 0.99 + 0.40 = 1.39\\text{ nm}$."
+     },
+     {
+      "q": "What is the primary impact of replacing a polysilicon gate with a metal gate on CET?",
+      "options": [
+       "It increases the permittivity $\\varepsilon_{\\text{Si}}$ of the silicon channel",
+       "It eliminates polysilicon gate depletion, driving $\\Delta t_{\\text{poly}} \\to 0$",
+       "It eliminates inversion-layer quantization, driving $z_{\\text{av}} \\to 0$",
+       "It eliminates the interfacial $\\text{SiO}_2$ layer completely"
+      ],
+      "answer": 1,
+      "explain": "A metal gate has an ultra-short Thomas–Fermi screening length ($< 0.1\\text{ nm}$), eliminating the $0.3\\text{--}0.5\\text{ nm}$ poly-depletion penalty $\\Delta t_{\\text{poly}}$, whereas quantum confinement on the silicon side remains."
+     }
+    ]
+   }
+  },
+  "gidl": {
+   "zh": {
+    "summary": "栅致漏极漏电（GIDL）发生在 MOSFET 关断态（$V_{GS} \\le 0$、高 $V_{DS}$）的栅–漏交叠区：强纵向电场使重掺杂漏区表面剧烈耗尽并弯曲超过禁带宽度，引发价带到导带的带间隧穿（BTBT），导致关态漏电随栅压变负反常增大。",
+    "analogy": "把关断的 MOSFET 想象成一座紧闭的水闸：你以为把闸门压得越低（$V_{GS}$ 越负），拦水效果就越好。可闸门边缘恰好压在高压储水池（漏区）的薄堤岸上方，往下压得越狠，堤岸表面的局部压强差（$V_{DG}$）反而越大，最终把堤岸压出一道直通地下排水沟（衬底）的渗水缝——结果闸门越往负方向拧，漏水反而越凶。这个类比无法体现背后的量子机制：载流子并非越过势垒“翻墙”，而是通过极窄的禁带势垒直接量子隧穿，而且必须满足能带弯曲大于 $E_g$ 的阈值条件。",
+    "principle": [
+     "在现代自对准工艺中，栅极与重掺杂 $n^+$ 漏区（或轻掺杂漏极延伸区 LDD）不可避免地存在一定交叠。当 nMOS 处于关断态（$V_{GS} \\le 0$）且漏极接高正压（$V_{DS} > 0$）时，漏栅压差 $V_{DG} = V_{DS} - V_{GS}$ 很大，负向栅压排斥 $n^+$ 漏区表面的多数载流子（电子），在其表面形成一个极薄的高场耗尽区。",
+     "这里存在一个关键的物理细节：该耗尽表面并不会像普通 MOS 电容那样积聚起稳定的空穴反型层来屏蔽栅极电场。因为只要表面产生空穴，它们就会被横向电场立刻扫入低电位的 $p$ 型衬底，于是漏区交叠面维持在“深度耗尽”状态。当表面能带向上弯曲超过硅的禁带宽度（$q \\psi_s > E_g \\approx 1.12\\text{ eV}$）时，表面价带顶高于内部导带底，价带电子得以通过极窄的三角形禁带势垒直接隧穿进入漏区导带（带间隧穿，BTBT）。",
+     "隧穿产生的电子流入漏极，留下的空穴则流入衬底，形成一条与沟道开关无关的漏–衬底漏电通路 $I_{\\text{GIDL}}$。由于驱动隧穿的是漏栅压差 $V_{DG} = V_{DS} - V_{GS}$，在薄栅氧与高漏压下，把 $V_{GS}$ 调得更负不仅不能进一步关断器件，反而会指数级放大 $I_{\\text{GIDL}}$。因此在对数坐标的转移特性曲线（$\\log I_D\\text{--}V_{GS}$）上，漏电流在亚阈值区下降到谷值后，会在负栅压区再度翘起，呈现典型的“V 形”关态漏电特征。",
+     "在较低电场（$\\mathcal{E}_s < 0.8\\text{ MV/cm}$）下，界面态或体缺陷还会充当跳板，引发陷阱辅助隧穿（TAT），使漏电提前出现并表现出较明显的温度依赖性；而高场下的纯带间隧穿对温度很不敏感（仅因 $E_g(T)$ 随升温略微变窄而轻微增大）。在交互动画中，尝试把 $V_{GS}$ 从正往负拖动，你会看到沟道电子消失后，漏区交叠面能带越弯越陡、带间隧穿距离骤缩，左侧 $\\log I_D$ 曲线突然上扬；增大 $V_{DS}$ 或减薄 $t_{\\text{ox}}$ 会让这一上扬拐点明显右移并抬高。"
+    ],
+    "equations": [
+     {
+      "name": "栅–漏交叠区表面垂直电场（一维耗尽近似）",
+      "tex": "\\mathcal{E}_s \\approx \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}}} \\frac{V_{DG} - V_{FB} - \\Delta\\psi_{\\min}}{t_{\\text{ox}}} \\approx \\frac{V_{DS} - V_{GS} - 1.2\\text{ V}}{3 t_{\\text{ox}}}",
+      "meaning": "在一维高斯定律与忽略横向场耦合的近似下估算漏区交叠表面峰值电场；右侧简化式假设 $n^+$ 多晶栅配 $n^+$ 漏（$V_{FB} \\approx 0$）、带间交叠所需最小能带弯曲 $\\Delta\\psi_{\\min} \\approx 1.2\\text{ V}$（略大于 $E_g/q = 1.12\\text{ V}$）且 $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3$。",
+      "vars": [
+       [
+        "\\mathcal{E}_s",
+        "漏区表面垂直电场强度",
+        "\\text{V/cm}"
+       ],
+       [
+        "V_{DG}",
+        "漏极相对栅极的电压（$V_{DS} - V_{GS}$）",
+        "\\text{V}"
+       ],
+       [
+        "V_{FB}",
+        "栅–漏交叠区平带电压",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta\\psi_{\\min}",
+        "开启带间隧穿所需的最小表面势（$\\approx 1.2\\text{ V}$）",
+        "\\text{V}"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "栅氧化层等效厚度",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "GIDL 带间隧穿电流（Kane/Chen 模型）",
+      "tex": "\\frac{I_{\\text{GIDL}}}{W} = A \\mathcal{E}_s \\exp\\left(-\\frac{B}{\\mathcal{E}_s}\\right)",
+      "meaning": "描述单位沟道宽度上的纯 BTBT GIDL 电流随表面电场的指数增长关系；适用于表面能带弯曲已超过 $E_g$ 且横向场可并入有效场的强场区。",
+      "vars": [
+       [
+        "I_{\\text{GIDL}}/W",
+        "单位沟道宽度的 GIDL 电流",
+        "\\text{A/cm}"
+       ],
+       [
+        "A",
+        "与材料态密度及隧穿体积相关的指前系数",
+        "\\text{A/V}"
+       ],
+       [
+        "\\mathcal{E}_s",
+        "漏区交叠表面有效电场",
+        "\\text{V/cm}"
+       ],
+       [
+        "B",
+        "带间隧穿特征场参数（硅中典型值 $\\approx 21.3\\text{ MV/cm}$）",
+        "\\text{V/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "带间隧穿特征场 $B$",
+      "tex": "B = \\frac{\\pi \\sqrt{m_r^*} E_g^{3/2}}{2\\sqrt{2}\\, q \\hbar}",
+      "meaning": "来自 Kane 带间隧穿理论，体现禁带宽度 $E_g$ 与电子–空穴约化有效质量 $m_r^*$ 对隧穿势垒的决定性影响；对硅（$E_g = 1.12\\text{ eV}, m_r^* \\approx 0.20\\,m_0$）给出 $B \\approx 21.3\\text{ MV/cm}$。",
+      "vars": [
+       [
+        "B",
+        "隧穿特征电场",
+        "\\text{V/m}"
+       ],
+       [
+        "m_r^*",
+        "电子–空穴约化隧穿有效质量",
+        "\\text{kg}"
+       ],
+       [
+        "E_g",
+        "半导体禁带宽度（硅 300 K 为 $1.12\\text{ eV}$）",
+        "\\text{J}"
+       ],
+       [
+        "q",
+        "元电荷",
+        "\\text{C}"
+       ],
+       [
+        "\\hbar",
+        "约化普朗克常数",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在栅–漏交叠面处应用垂直方向电位移连续条件：$\\varepsilon_{\\text{ox}} \\mathcal{E}_{\\text{ox}} = \\varepsilon_{\\text{Si}} \\mathcal{E}_s$。",
+     "漏栅总电压降分配在氧化层压降 $V_{\\text{ox}} = \\mathcal{E}_{\\text{ox}} t_{\\text{ox}}$、平带电压 $V_{FB}$ 与硅表面弯曲 $\\psi_s$ 上：$V_{DG} = V_{\\text{ox}} + V_{FB} + \\psi_s$。",
+     "由于带间隧穿要求价带顶至少弯曲到与导带底齐平，需先扣除临界能带弯曲 $\\psi_s \\ge \\Delta\\psi_{\\min} \\approx 1.2\\text{ V}$（在硅间接带隙中计入声子辅助与费米简并微调），从而得氧化层压降近似为 $V_{DG} - V_{FB} - 1.2\\text{ V}$。",
+     "将 $\\mathcal{E}_{\\text{ox}} = (V_{DG} - V_{FB} - 1.2\\text{ V}) / t_{\\text{ox}}$ 代入连续条件，且在 Si/$\\text{SiO}_2$ 中 $\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}} = 3.9/11.7 = 1/3$，当 $V_{FB} \\approx 0$ 时即得 $\\mathcal{E}_s \\approx \\frac{V_{DG} - 1.2\\text{ V}}{3 t_{\\text{ox}}}$。",
+     "在 WKB / Kane 均匀场近似下，电子穿过禁带宽度为 $E_g$、斜率为 $q \\mathcal{E}_s$ 的势垒时，隧穿几率呈指数形式 $T_{\\text{BTBT}} \\propto \\exp(-B/\\mathcal{E}_s)$，其中 $B = \\frac{\\pi \\sqrt{m_r^*} E_g^{3/2}}{2\\sqrt{2}\\, q \\hbar}$。",
+     "对交叠区有效高场体积积分电子–空穴对的带间隧穿产生率，并收集全部空穴至衬底，最终得到单位宽度的 GIDL 电流表达式 $I_{\\text{GIDL}}/W = A \\mathcal{E}_s \\exp(-B/\\mathcal{E}_s)$。"
+    ],
+    "example": "某 nMOS 器件的等效栅氧厚度 $t_{\\text{ox}} = 2.0\\text{ nm} = 2.0 \\times 10^{-7}\\text{ cm}$，漏压 $V_{DS} = 2.4\\text{ V}$，设 $V_{FB} = 0\\text{ V}$、$\\Delta\\psi_{\\min} = 1.2\\text{ V}$、硅的 $B = 21.3\\text{ MV/cm}$、指前系数 $A = 1.0 \\times 10^{-7}\\text{ A/V}$。首先计算 $V_{GS} = 0\\text{ V}$ 时：$V_{DG} = 2.4\\text{ V}$，表面场 $\\mathcal{E}_{s1} = \\frac{2.4 - 1.2}{3 \\times 2.0 \\times 10^{-7}} = 2.00 \\times 10^6\\text{ V/cm} = 2.00\\text{ MV/cm}$，指数项 $\\exp(-21.3/2.00) = \\exp(-10.65) = 2.37 \\times 10^{-5}$，得 $I_{\\text{GIDL},1}/W = 1.0 \\times 10^{-7} \\times 2.00 \\times 10^6 \\times 2.37 \\times 10^{-5} = 4.74 \\times 10^{-6}\\text{ A/cm} = 0.47\\text{ nA}/\\mu\\text{m}$。接着把栅压拉负至 $V_{GS} = -0.6\\text{ V}$：$V_{DG} = 3.0\\text{ V}$，表面场增至 $\\mathcal{E}_{s2} = \\frac{3.0 - 1.2}{6.0 \\times 10^{-7}} = 3.00\\text{ MV/cm}$，指数项跃升为 $\\exp(-21.3/3.00) = \\exp(-7.10) = 8.25 \\times 10^{-4}$，此时 $I_{\\text{GIDL},2}/W = 1.0 \\times 10^{-7} \\times 3.00 \\times 10^6 \\times 8.25 \\times 10^{-4} = 2.48 \\times 10^{-4}\\text{ A/cm} = 24.8\\text{ nA}/\\mu\\text{m}$。仅将 $V_{GS}$ 调负 $0.6\\text{ V}$，关态 GIDL 漏电就暴增了 $52.2$ 倍！",
+    "numbers": "硅中 $B \\approx 21.3\\text{ MV/cm}$（考虑陷阱辅助时表观 $B$ 可降至 $15\\text{--}18\\text{ MV/cm}$）；当漏区表面场 $\\mathcal{E}_s$ 超过 $1.0\\text{--}1.5\\text{ MV/cm}$ 时 GIDL 显著显现，在 $2\\text{--}3\\text{ MV/cm}$ 下可达 $0.5\\text{--}30\\text{ nA}/\\mu\\text{m}$。",
+    "history": "1987 年，胡正明（Chenming Hu）团队的 J. Chen、T. Y. Chan 等人在 IEEE Electron Device Letters 上首次系统报道并建模了薄栅氧 MOSFET 中的栅致漏极漏电（GIDL）现象。随着栅氧厚度缩至 $10\\text{ nm}$ 以下，GIDL 成为限制工作电压、待机功耗以及 DRAM 单元保持时间的关键关态漏电机制之一。",
+    "applications": "在 DRAM 存取晶体管（常采用负字线关断电压）、超低功耗 SRAM 及闪存高压外围电路中，工艺上通过采用轻掺杂漏极（LDD）缓变结、优化侧墙（spacer）与减小栅–漏交叠面积来专门抑制 GIDL。",
+    "misconceptions": [
+     "误区：“为了把 nMOS 关得更彻底，把关态栅压 $V_{GS}$ 加得越负越好。”纠正：虽然负 $V_{GS}$ 能抑制沟道亚阈值漏电，但它会增大 $V_{DG}$ 并指数级激发 GIDL，因此实际 DRAM 负字线电压存在最佳值，过负反而导致保持时间恶化。",
+     "误区：“GIDL 电流是从漏极穿过栅氧化层流向栅极的。”纠正：GIDL 主要是漏区硅表面带间隧穿产生的空穴流向衬底（形成漏–衬底电流），栅极只是提供高电场，流进栅极的电流并非 GIDL 主体。",
+     "误区：“温度升高时 GIDL 一定像普通热发射漏电那样每升高 $10\\ ^\\circ\\text{C}$ 翻倍。”纠正：纯 BTBT 属于量子隧穿，对温度远不如热激发（$n_i$）敏感，仅随 $E_g(T)$ 轻微收缩而缓慢增加；只有当低场陷阱辅助隧穿占主导时才会出现明显温升依赖。"
+    ],
+    "quiz": [
+     {
+      "q": "在 nMOS 关断态（$V_{DS} = 2\\text{ V}$）测试 $\\log I_D\\text{--}V_{GS}$ 曲线时，发现 $V_{GS}$ 从 $0\\text{ V}$ 降到 $-0.8\\text{ V}$ 时漏电流反而急剧上升，且衬底电流 $I_B$ 同步增大而栅电流 $I_G$ 极小。这一现象的主导机制是？",
+      "options": [
+       "亚阈值热电子扩散电流",
+       "栅氧化层直接隧穿漏电",
+       "栅致漏极漏电（GIDL）引起的带间隧穿",
+       "漏源穿通（Punch-through）"
+      ],
+      "answer": 2,
+      "explain": "$V_{GS}$ 越负使 $V_{DG}$ 越大，漏区表面发生带间隧穿，电子回流漏极、空穴被扫入衬底，因而表现为 $I_D$ 与 $I_B$ 同步剧增而 $I_G$ 很小，这正是 GIDL 的典型电学特征。"
+     },
+     {
+      "q": "以下哪项工艺或偏置改动最能有效降低 MOSFET 的 GIDL？",
+      "options": [
+       "将栅氧 $t_{\\text{ox}}$ 做得更薄",
+       "提高漏区交叠边缘的掺杂梯度，使结更陡峭",
+       "采用缓变轻掺杂漏极（LDD）并减小栅–漏交叠与 $V_{DG}$",
+       "在关断态施加更负的 $V_{GS}$"
+      ],
+      "answer": 2,
+      "explain": "LDD 缓变掺杂可展宽耗尽区、降低漏区表面峰值电场 $\\mathcal{E}_s$，配合控制交叠和降低 $V_{DG}$ 能指数级削弱带间隧穿；其余选项均会增大 $\\mathcal{E}_s$，加剧 GIDL。"
+     },
+     {
+      "q": "为什么在 $n^+$ 漏区交叠面处于负栅压时，不会形成稳定的空穴反型层来屏蔽栅极电场？",
+      "options": [
+       "因为硅中空穴不能在表面存在",
+       "因为生成的空穴会被横向电场迅速扫入低电位的 $p$ 型衬底，无法在漏区表面积聚",
+       "因为空穴全部通过氧化层隧穿进了栅极",
+       "因为 $n^+$ 区的禁带宽度大于 $5\\text{ eV}$"
+      ],
+      "answer": 1,
+      "explain": "$p$ 型衬底电位低于 $n^+$ 漏区，表面由带间隧穿生成的空穴一出现就会流向衬底，使漏区表面持续处于深度耗尽状态，栅压得以持续转化为极高的表面电场。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Gate-Induced Drain Leakage (GIDL) occurs in the gate-to-drain overlap of an off-state MOSFET ($V_{GS} \\le 0$, high $V_{DS}$), where a high vertical field drives the drain surface into deep depletion beyond the bandgap and triggers band-to-band tunneling (BTBT), causing off-current to surge as $V_{GS}$ goes more negative.",
+    "analogy": "Imagine an off-state MOSFET as a closed floodgate holding back a high-pressure reservoir (the drain). You might assume pushing the gate even harder downward (making $V_{GS}$ more negative) seals it tighter—yet the gate's lip overlaps the thin embankment of the reservoir, so pushing harder increases the local pressure difference ($V_{DG}$) until a leak bursts straight through the bank into the ground drain (the substrate). The analogy breaks down because carriers do not spill over a barrier; they quantum-tunnel horizontally across the forbidden bandgap once band bending exceeds $E_g$.",
+    "principle": [
+     "In self-aligned CMOS fabrication, the gate inevitably overlaps the edge of the heavily doped $n^+$ drain (or lightly doped drain extension, LDD). When an nMOS device is turned off ($V_{GS} \\le 0$) while the drain sits at a high positive bias ($V_{DS} > 0$), the large drain-to-gate voltage $V_{DG} = V_{DS} - V_{GS}$ repels electrons from the $n^+$ drain surface beneath the gate, creating a thin, high-field depletion region.",
+     "Crucially, this depleted $n^+$ surface cannot build up a steady hole inversion layer to screen the gate field. Any holes generated at the drain surface are immediately swept laterally into the lower-potential $p$-type substrate, keeping the overlap region in deep depletion. Once surface band bending exceeds the silicon bandgap ($q\\psi_s > E_g \\approx 1.12\\text{ eV}$), the valence band at the surface rises above the conduction band inside the drain, allowing valence electrons to tunnel directly into the drain conduction band—a mechanism known as Band-to-Band Tunneling (BTBT).",
+     "Tunneling electrons exit through the drain contact while the accompanying holes flow into the substrate, creating a drain-to-substrate leakage current $I_{\\text{GIDL}}$ completely independent of channel inversion. Because $V_{DG} = V_{DS} - V_{GS}$ drives the surface field, making $V_{GS}$ more negative actually increases $I_{\\text{GIDL}}$ exponentially. On a $\\log I_D$ vs. $V_{GS}$ transfer plot, the current drops through subthreshold, hits a minimum near $V_{GS} \\approx 0$, and then swings upward again for $V_{GS} < 0$, forming the signature 'V-shaped' off-state leakage floor.",
+     "At lower fields ($\\mathcal{E}_s < 0.8\\text{ MV/cm}$), interface or bulk defects can assist carriers in two-step Trap-Assisted Tunneling (TAT), lowering the apparent barrier and introducing noticeable temperature sensitivity; pure high-field BTBT, by contrast, is only weakly temperature-dependent (via the slight narrowing of $E_g(T)$). In the interactive animation, sweep $V_{GS}$ negative to watch the overlap bands bend past $E_g$, the tunneling distance shrink, and the left arm of the $\\log I_D$ curve kick sharply upward; raising $V_{DS}$ or thinning $t_{\\text{ox}}$ shifts that upturn higher and to the right."
+    ],
+    "equations": [
+     {
+      "name": "Overlap Surface Field (1D Depletion Approximation)",
+      "tex": "\\mathcal{E}_s \\approx \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}}} \\frac{V_{DG} - V_{FB} - \\Delta\\psi_{\\min}}{t_{\\text{ox}}} \\approx \\frac{V_{DS} - V_{GS} - 1.2\\text{ V}}{3 t_{\\text{ox}}}",
+      "meaning": "Estimates the vertical electric field at the $n^+$ drain overlap surface from 1D Gauss's law (neglecting 2D lateral field enhancement); the simplified form assumes an $n^+$-poly gate over an $n^+$ drain ($V_{FB} \\approx 0$), minimum band bending $\\Delta\\psi_{\\min} \\approx 1.2\\text{ V}$ ($\\approx E_g/q$), and $\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}} = 3$.",
+      "vars": [
+       [
+        "\\mathcal{E}_s",
+        "Vertical electric field at the drain surface",
+        "\\text{V/cm}"
+       ],
+       [
+        "V_{DG}",
+        "Drain-to-gate voltage ($V_{DS} - V_{GS}$)",
+        "\\text{V}"
+       ],
+       [
+        "V_{FB}",
+        "Flatband voltage of the gate–drain overlap",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta\\psi_{\\min}",
+        "Minimum surface band bending for BTBT ($\\approx 1.2\\text{ V}$)",
+        "\\text{V}"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "Equivalent gate oxide thickness",
+        "\\text{cm}"
+       ]
+      ]
+     },
+     {
+      "name": "GIDL Band-to-Band Tunneling Current",
+      "tex": "\\frac{I_{\\text{GIDL}}}{W} = A \\mathcal{E}_s \\exp\\left(-\\frac{B}{\\mathcal{E}_s}\\right)",
+      "meaning": "Gives GIDL current per unit channel width in the high-field BTBT regime once surface band bending exceeds $E_g$.",
+      "vars": [
+       [
+        "I_{\\text{GIDL}}/W",
+        "GIDL current per unit device width",
+        "\\text{A/cm}"
+       ],
+       [
+        "A",
+        "Prefactor depending on density of states and overlap geometry",
+        "\\text{A/V}"
+       ],
+       [
+        "\\mathcal{E}_s",
+        "Effective surface electric field in the overlap",
+        "\\text{V/cm}"
+       ],
+       [
+        "B",
+        "Characteristic BTBT field ($\\approx 21.3\\text{ MV/cm}$ in Si)",
+        "\\text{V/cm}"
+       ]
+      ]
+     },
+     {
+      "name": "Characteristic BTBT Field $B$",
+      "tex": "B = \\frac{\\pi \\sqrt{m_r^*} E_g^{3/2}}{2\\sqrt{2}\\, q \\hbar}",
+      "meaning": "From Kane's band-to-band tunneling theory, capturing the exponential sensitivity to bandgap $E_g$ and reduced tunneling effective mass $m_r^*$; for Si ($E_g = 1.12\\text{ eV}$, $m_r^* \\approx 0.20\\,m_0$), $B \\approx 21.3\\text{ MV/cm}$.",
+      "vars": [
+       [
+        "B",
+        "Characteristic tunneling field",
+        "\\text{V/m}"
+       ],
+       [
+        "m_r^*",
+        "Reduced electron–hole tunneling effective mass",
+        "\\text{kg}"
+       ],
+       [
+        "E_g",
+        "Semiconductor bandgap ($1.12\\text{ eV}$ for Si at 300 K)",
+        "\\text{J}"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "\\text{C}"
+       ],
+       [
+        "\\hbar",
+        "Reduced Planck constant",
+        "\\text{J}\\cdot\\text{s}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Apply displacement-field continuity across the Si/$\\text{SiO}_2$ interface in the gate–drain overlap: $\\varepsilon_{\\text{ox}} \\mathcal{E}_{\\text{ox}} = \\varepsilon_{\\text{Si}} \\mathcal{E}_s$.",
+     "Partition the drain-to-gate bias across the oxide drop $V_{\\text{ox}} = \\mathcal{E}_{\\text{ox}} t_{\\text{ox}}$, flatband voltage $V_{FB}$, and silicon surface band bending $\\psi_s$: $V_{DG} = V_{\\text{ox}} + V_{FB} + \\psi_s$.",
+     "Band-to-band tunneling requires the surface valence band to align with or rise above the drain conduction band, setting a threshold bending $\\psi_s \\ge \\Delta\\psi_{\\min} \\approx 1.2\\text{ V}$ (accounting for $E_g/q = 1.12\\text{ V}$ plus indirect-gap phonon/degeneracy offset).",
+     "Substitute $\\mathcal{E}_{\\text{ox}} = (V_{DG} - V_{FB} - 1.2\\text{ V})/t_{\\text{ox}}$ into Gauss's law; using $\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}} = 3.9/11.7 = 1/3$ and $V_{FB} \\approx 0$ yields $\\mathcal{E}_s \\approx \\frac{V_{DG} - 1.2\\text{ V}}{3 t_{\\text{ox}}}$.",
+     "Under Kane's uniform-field WKB tunneling treatment across a forbidden gap $E_g$ tilted at slope $q \\mathcal{E}_s$, the tunneling probability scales as $T_{\\text{BTBT}} \\propto \\exp(-B/\\mathcal{E}_s)$ with $B = \\frac{\\pi \\sqrt{m_r^*} E_g^{3/2}}{2\\sqrt{2}\\, q \\hbar}$.",
+     "Integrating the BTBT generation rate over the active high-field overlap volume and collecting all generated holes at the substrate yields $I_{\\text{GIDL}}/W = A \\mathcal{E}_s \\exp(-B/\\mathcal{E}_s)$."
+    ],
+    "example": "Take an nMOSFET with $t_{\\text{ox}} = 2.0\\text{ nm} = 2.0 \\times 10^{-7}\\text{ cm}$, $V_{DS} = 2.4\\text{ V}$, $V_{FB} = 0\\text{ V}$, $\\Delta\\psi_{\\min} = 1.2\\text{ V}$, $B = 21.3\\text{ MV/cm}$, and $A = 1.0 \\times 10^{-7}\\text{ A/V}$. At $V_{GS} = 0\\text{ V}$, $V_{DG} = 2.4\\text{ V}$, so $\\mathcal{E}_{s1} = \\frac{2.4 - 1.2}{3 \\times 2.0 \\times 10^{-7}} = 2.00 \\times 10^6\\text{ V/cm} = 2.00\\text{ MV/cm}$. Then $\\exp(-21.3/2.00) = \\exp(-10.65) = 2.37 \\times 10^{-5}$, giving $I_{\\text{GIDL},1}/W = 1.0 \\times 10^{-7} \\times 2.00 \\times 10^6 \\times 2.37 \\times 10^{-5} = 4.74 \\times 10^{-6}\\text{ A/cm} = 0.47\\text{ nA}/\\mu\\text{m}$. Now pull the gate negative to $V_{GS} = -0.6\\text{ V}$: $V_{DG} = 3.0\\text{ V}$, boosting the field to $\\mathcal{E}_{s2} = \\frac{3.0 - 1.2}{6.0 \\times 10^{-7}} = 3.00\\text{ MV/cm}$, where $\\exp(-21.3/3.00) = \\exp(-7.10) = 8.25 \\times 10^{-4}$. The leakage jumps to $I_{\\text{GIDL},2}/W = 1.0 \\times 10^{-7} \\times 3.00 \\times 10^6 \\times 8.25 \\times 10^{-4} = 2.48 \\times 10^{-4}\\text{ A/cm} = 24.8\\text{ nA}/\\mu\\text{m}$—a $52.2\\times$ surge from just a $-0.6\\text{ V}$ gate shift.",
+    "numbers": "For Si, $B \\approx 21.3\\text{ MV/cm}$ (apparent $B \\approx 15\\text{--}18\\text{ MV/cm}$ with trap assistance); GIDL becomes prominent above $\\mathcal{E}_s \\approx 1.0\\text{--}1.5\\text{ MV/cm}$ and reaches $0.5\\text{--}30\\text{ nA}/\\mu\\text{m}$ at $2\\text{--}3\\text{ MV/cm}$.",
+    "history": "In 1987, J. Chen, T. Y. Chan, and colleagues in Chenming Hu's group at UC Berkeley first characterized and modeled Gate-Induced Drain Leakage in thin-oxide MOSFETs. As gate oxides scaled below $10\\text{ nm}$, GIDL emerged as a primary limiter of off-state standby power, maximum supply voltage, and DRAM cell retention time.",
+    "applications": "Suppressing GIDL via graded lightly doped drains (LDD), optimized spacer widths, and limited negative word-line voltages is critical in DRAM access transistors, ultra-low-power SRAM, and high-voltage I/O devices.",
+    "misconceptions": [
+     "Misconception: 'Applying a more negative $V_{GS}$ always turns an nMOSFET further off.' Correction: While negative $V_{GS}$ crushes channel subthreshold conduction, it increases $V_{DG}$ and exponentially amplifies GIDL, creating an optimal negative word-line bias in DRAM beyond which retention degrades.",
+     "Misconception: 'GIDL current flows through the gate oxide into the gate electrode.' Correction: GIDL is primarily a drain-to-substrate current carried by holes swept into the body; the gate only supplies the electric field, while actual gate current remains tiny.",
+     "Misconception: 'GIDL doubles every $10\\ ^\\circ\\text{C}$ like thermally generated junction leakage.' Correction: Pure BTBT is a quantum tunneling process with weak temperature dependence (tracking only the slight shrinkage of $E_g(T)$); strong temperature sensitivity indicates trap-assisted tunneling at lower fields."
+    ],
+    "quiz": [
+     {
+      "q": "While sweeping $V_{GS}$ from $0\\text{ V}$ to $-0.8\\text{ V}$ on an nMOSFET at $V_{DS} = 2\\text{ V}$, drain current rises sharply, substrate current $I_B$ matches that rise, and gate current $I_G$ stays negligible. What is the dominant mechanism?",
+      "options": [
+       "Subthreshold thermal diffusion",
+       "Direct gate-oxide tunneling",
+       "Band-to-band tunneling from Gate-Induced Drain Leakage (GIDL)",
+       "Drain-to-source punch-through"
+      ],
+      "answer": 2,
+      "explain": "Making $V_{GS}$ more negative increases $V_{DG}$, driving BTBT at the drain overlap where generated holes sweep into the substrate—producing rising $I_D$ and $I_B$ with negligible $I_G$."
+     },
+     {
+      "q": "Which design or bias change most effectively reduces GIDL?",
+      "options": [
+       "Thinning the gate oxide $t_{\\text{ox}}$",
+       "Making the drain doping profile more abrupt under the gate",
+       "Using a graded lightly doped drain (LDD) and reducing $V_{DG}$",
+       "Using a more negative off-state gate voltage"
+      ],
+      "answer": 2,
+      "explain": "A graded LDD spreads out the depletion region and lowers the peak surface field $\\mathcal{E}_s$, exponentially suppressing BTBT; all other choices raise $\\mathcal{E}_s$."
+     },
+     {
+      "q": "Why doesn't a steady hole inversion layer form at the $n^+$ drain surface under negative $V_{GS}$ to screen the gate field?",
+      "options": [
+       "Holes cannot exist near a silicon surface",
+       "Generated holes are immediately swept laterally into the lower-potential $p$-type substrate",
+       "All holes tunnel straight through the oxide into the gate",
+       "The bandgap of heavily doped $n^+$ silicon exceeds $5\\text{ eV}$"
+      ],
+      "answer": 1,
+      "explain": "Because the $p$-substrate sits at a lower potential than the biased $n^+$ drain, holes generated at the surface are swept away before they can accumulate, locking the overlap in deep depletion."
+     }
+    ]
+   }
+  },
+  "scaling_rules": {
+   "zh": {
+    "summary": "Dennard 恒定电场缩放定律通过将尺寸与电压同步缩小 $\\kappa$ 倍，实现了晶体管密度提升 $\\kappa^2$ 倍、速度提升 $\\kappa$ 倍且单位面积功耗不变的黄金三十年；但受限于室温下 $60\\text{ mV/dec}$ 的亚阈值摆幅热力学底线，工作电压无法继续下探，引发了固定电压缩放下的功耗墙危机。",
+    "analogy": "可以把 Dennard 缩放想象成按比例把城市里的所有汽车缩小一半，同时把每辆车的排量也降为四分之一、把车速翻倍：同样一块土地上能跑 4 倍多的车，运输效率飙升，但整条街的尾气排放总量却纹丝不动。然而，当发动机怠速油耗撞上一道“无论怎么缩缸都无法再降”的物理底线（玻尔兹曼热漏电底线）后，排量再也降不下去了——继续往街上塞 4 倍多的车，整座城市瞬间就会被滚烫的尾气和热量吞没，这就是功耗墙。这个类比未体现静态漏电功耗与动态开关功耗的共同叠加，也略过了互联导线 RC 延迟随微缩不降反升的现实约束。",
+    "principle": [
+     "1974 年 Robert Dennard 等人提出恒定电场（Constant-Field）缩放原则：如果把 MOSFET 的全部几何尺寸（沟道长度 $L$、宽度 $W$、栅氧厚度 $t_{\\text{ox}}$、结深 $x_j$）同比例除以缩放因子 $\\kappa > 1$，同时把电源电压 $V_{DD}$ 和阈值电压 $V_{\\text{th}}$ 也除以 $\\kappa$，并将衬底掺杂浓度 $N_A$ 乘以 $\\kappa$（使耗尽层宽度 $W_d \\propto \\sqrt{V/N_A}$ 同样缩小 $1/\\kappa$），那么器件内部各处的电场强度便保持恒定。",
+     "在长沟道平方律（或速度饱和）近似下，这种缩放呈现出惊人的协同收益：栅电容 $C_g = (\\varepsilon_{\\text{ox}}/t_{\\text{ox}}) W L$ 缩小为 $1/\\kappa$；驱动电流 $I_D$ 缩小为 $1/\\kappa$；门电路开关延迟 $\\tau \\sim C_g V_{DD} / I_D$ 缩小为 $1/\\kappa$（主频 $f$ 可提高 $\\kappa$ 倍）；单个晶体管的动态开关功耗 $P_{\\text{dyn}} = \\alpha C_g V_{DD}^2 f$ 缩小为 $(1/\\kappa)(1/\\kappa)^2 \\kappa = 1/\\kappa^2$。恰好单位面积内可容纳的晶体管数量增加 $\\kappa^2$ 倍，两者相乘使得芯片功率密度 $P_{\\text{dyn}}/A$ 保持常数！",
+     "然而大约在 2005 年（90 nm/65 nm 节点）前后，Dennard 缩放走向终结。症结在于热载流子遵循玻尔兹曼分布，导致室温（300 K）下 MOSFET 的亚阈值摆幅存在不可逾越的物理下限 $S \\ge \\frac{k_B T}{q} \\ln 10 \\approx 60\\text{ mV/dec}$。由于关态漏电流 $I_{\\text{off}} \\propto 10^{-V_{\\text{th}}/S}$，$V_{\\text{th}}$ 每降低 $60\\text{--}80\\text{ mV}$，静态漏电便暴增 $10$ 倍！因此 $V_{\\text{th}}$ 被迫停滞在约 $0.25\\text{--}0.35\\text{ V}$，进而把 $V_{DD}$ 锁死在 $0.7\\text{--}1.0\\text{ V}$ 附近以保证足够的过驱动电压与噪声容限。",
+     "当 $V_{DD}$ 不再随尺寸同步缩小时（进入固定电压/后 Dennard 时代），同样面积内塞入 $\\kappa^2$ 倍晶体管后，即使主频保持不变（$f \\propto 1$），功率密度 $P_{\\text{dyn}}/A \\propto (C_g/A) V_{DD}^2 f$ 也会按 $\\kappa$ 倍上升；若仍试图把主频提高 $\\kappa$ 倍，功率密度更会按 $\\kappa^2$ 飙升，迅速撞上风冷硅片约 $100\\text{ W/cm}^2$ 的散热极限——即“功耗墙”（Power Wall）。在交互动画中，分别在“理想 Dennard”与“固定 $V_{DD}$”两种模式下拖动缩放因子 $\\kappa$ 滑块：前者功率密度柱始终平稳，但你会看到下方 $I_{\\text{off}}$ 随 $V_{\\text{th}}$ 下降呈指数级红警暴涨；切换到固定 $V_{DD}$ 后，漏电受控，但功率密度柱会迅速冲破 $100\\text{ W/cm}^2$ 的散热红线。"
+    ],
+    "equations": [
+     {
+      "name": "理想 Dennard 缩放后的单管动态功耗",
+      "tex": "P_{\\text{dyn}} = \\alpha C_g V_{DD}^2 f \\propto \\left(\\frac{1}{\\kappa}\\right)\\left(\\frac{1}{\\kappa}\\right)^2 (\\kappa) = \\frac{1}{\\kappa^2}",
+      "meaning": "恒定电场缩放下，单个晶体管动态功耗按 $1/\\kappa^2$ 下降，正好抵消 $\\kappa^2$ 倍的晶体管密度增长，使单位面积功率密度不变；前提是 $V_{DD}$ 与 $V_{\\text{th}}$ 均可按 $1/\\kappa$ 缩放。",
+      "vars": [
+       [
+        "P_{\\text{dyn}}",
+        "单个逻辑门动态开关功耗",
+        "\\text{W}"
+       ],
+       [
+        "\\alpha",
+        "开关活动因子（$0 \\le \\alpha \\le 1$）",
+        "1"
+       ],
+       [
+        "C_g",
+        "等效负载/栅极电容",
+        "\\text{F}"
+       ],
+       [
+        "V_{DD}",
+        "电源电压",
+        "\\text{V}"
+       ],
+       [
+        "f",
+        "时钟频率",
+        "\\text{Hz}"
+       ],
+       [
+        "\\kappa",
+        "几何与电压缩放因子（$\\kappa > 1$）",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "亚阈值摆幅热力学极限与关态漏电",
+      "tex": "S = \\frac{k_B T}{q} \\ln(10) \\left(1 + \\frac{C_d}{C_{\\text{ox}}}\\right) \\ge 59.5\\text{ mV/dec}, \\quad I_{\\text{off}} = I_{\\text{th}} \\cdot 10^{-V_{\\text{th}}/S}",
+      "meaning": "在 300 K 玻尔兹曼统计下，$S$ 不能低于约 $60\\text{ mV/dec}$（“玻尔兹曼暴政”），限制了 $V_{\\text{th}}$ 与 $V_{DD}$ 的继续缩放；适用于经典热发射导通的 MOSFET。",
+      "vars": [
+       [
+        "S",
+        "亚阈值摆幅",
+        "\\text{mV/dec}"
+       ],
+       [
+        "k_B T/q",
+        "300 K 热电压（$25.85\\text{ mV}$）",
+        "\\text{V}"
+       ],
+       [
+        "C_d",
+        "沟道耗尽层电容",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "栅氧化层电容",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "I_{\\text{off}}",
+        "$V_{GS}=0$ 时的亚阈值关态漏电流",
+        "\\text{A}"
+       ],
+       [
+        "V_{\\text{th}}",
+        "阈值电压",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "后 Dennard 固定电压缩放下的功率密度",
+      "tex": "\\frac{P_{\\text{dyn}}}{A} = \\frac{\\alpha C_g V_{DD}^2 f}{A} \\propto \\frac{1/\\kappa}{1/\\kappa^2} \\cdot 1^2 \\cdot \\frac{f}{f_0} = \\kappa \\frac{f}{f_0}",
+      "meaning": "当 $V_{DD}$ 无法继续缩小而停滞在常数时，即便频率不提高（$f = f_0$），芯片功率密度仍随微缩因子 $\\kappa$ 线性增长；若频率同步提速 $\\kappa$ 倍，功率密度则按 $\\kappa^2$ 激增，触发功耗墙。",
+      "vars": [
+       [
+        "P_{\\text{dyn}}/A",
+        "单位芯片面积的动态功率密度",
+        "\\text{W/cm}^2"
+       ],
+       [
+        "A",
+        "单个晶体管所占芯片面积（$\\propto 1/\\kappa^2$）",
+        "\\text{cm}^2"
+       ],
+       [
+        "f/f_0",
+        "时钟频率相对缩放前的倍数",
+        "1"
+       ],
+       [
+        "\\kappa",
+        "线性尺寸缩放因子",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "令所有横向与纵向尺寸 $L, W, t_{\\text{ox}} \\to L/\\kappa, W/\\kappa, t_{\\text{ox}}/\\kappa$，则单位面积栅电容 $C_{\\text{ox}} = \\varepsilon_{\\text{ox}}/t_{\\text{ox}} \\to \\kappa C_{\\text{ox}}$，单个晶体管总栅电容 $C_g = C_{\\text{ox}} W L \\to \\kappa (1/\\kappa)(1/\\kappa) C_g = C_g / \\kappa$。",
+     "在长沟道饱和近似下，驱动电流 $I_D = \\frac{1}{2} \\mu C_{\\text{ox}} \\frac{W}{L} (V_{DD} - V_{\\text{th}})^2$；当 $V_{DD}, V_{\\text{th}}$ 缩小 $1/\\kappa$ 时，$I_D \\to \\kappa \\cdot 1 \\cdot (1/\\kappa)^2 I_D = I_D / \\kappa$（速度饱和模型 $I_D \\propto C_{\\text{ox}} W (V_{DD}-V_{\\text{th}}) v_{\\text{sat}}$ 同样给出 $1/\\kappa$）。",
+     "本征门延迟 $\\tau \\approx \\frac{C_g V_{DD}}{I_D} \\to \\frac{(1/\\kappa)(1/\\kappa)}{1/\\kappa} \\tau = \\tau/\\kappa$，因此最高时钟频率 $f \\propto 1/\\tau$ 可按 $\\kappa$ 倍提升。",
+     "单管动态功耗 $P_{\\text{dyn}} = \\alpha C_g V_{DD}^2 f \\to (1/\\kappa)(1/\\kappa)^2 (\\kappa) P_{\\text{dyn}} = P_{\\text{dyn}}/\\kappa^2$；而面积 $A \\propto W L \\to A/\\kappa^2$，两者比值 $P_{\\text{dyn}}/A$ 严格不变。",
+     "然而因 $S \\ge 60\\text{ mV/dec}$ 不可缩放，若强行将 $V_{\\text{th}}$ 减半，静漏电流 $I_{\\text{off}} \\propto 10^{-V_{\\text{th}}/S}$ 将呈数量级暴涨，迫使 $V_{\\text{th}}$ 与 $V_{DD}$ 维持近似恒定。",
+     "在 $V_{DD}$ 恒定、尺寸仍缩 $1/\\kappa$ 的条件下重算功率密度：$\\frac{P_{\\text{dyn}}}{A} \\propto \\frac{(C_g/\\kappa) V_{DD}^2 f}{A/\\kappa^2} = \\kappa \\frac{C_g V_{DD}^2 f}{A}$，功率密度随 $\\kappa$ 与频率 $f$ 剧烈攀升，最终撞上芯片散热上限。"
+    ],
+    "example": "设一块 $1\\text{ cm}^2$ 的基准芯片在 $V_{DD0} = 1.0\\text{ V}$、$V_{\\text{th}0} = 0.30\\text{ V}$、$f_0 = 2.0\\text{ GHz}$ 下动态功耗为 $50\\text{ W}$（功率密度 $50\\text{ W/cm}^2$），亚阈值摆幅 $S = 75\\text{ mV/dec}$。现将线宽缩小 $\\kappa = 2$ 倍（同面积晶体管数变为 $4$ 倍，单管电容 $C_g$ 减半）：（1）理想 Dennard 缩放下，$V_{DD} = 0.5\\text{ V}$、$V_{\\text{th}} = 0.15\\text{ V}$、$f = 4.0\\text{ GHz}$，单管动态功耗变为 $(1/2)(1/2)^2 \\times 2 = 1/4$，$4$ 倍晶体管总功率密度仍为 $50\\text{ W/cm}^2$；但 $V_{\\text{th}}$ 降低 $150\\text{ mV}$ 会让单管亚阈值漏电至少暴增 $10^{150/75} = 100$ 倍（计入 $C_{\\text{ox}}$ 翻倍后增幅更大），静态功耗彻底失控。（2）改用固定电压 $V_{DD} = 1.0\\text{ V}$ 缩放：若仍尝试把主频提至 $4.0\\text{ GHz}$，功率密度将飙升至 $4 \\times (1/2) \\times 1^2 \\times 2 \\times 50 = 200\\text{ W/cm}^2$，远超约 $100\\text{ W/cm}^2$ 的风冷散热极限；即便把主频冻结在 $2.0\\text{ GHz}$，功率密度仍翻倍到 $100\\text{ W/cm}^2$，正好顶在功耗墙上。",
+    "numbers": "1974–2004 年 $V_{DD}$ 从 $5\\text{ V}$ 降至约 $1.0\\text{ V}$、CPU 主频从数 MHz 飙升至 $\\sim 3.8\\text{ GHz}$；2005 年后 $V_{DD}$ 停滞在 $0.65\\text{--}1.0\\text{ V}$，单核主频长期徘徊在 $3\\text{--}5\\text{ GHz}$，风冷芯片功耗墙约 $80\\text{--}120\\text{ W/cm}^2$。",
+    "history": "1974 年，IBM 的 Robert Dennard 等人在 IEEE JSSC 发表里程碑论文，建立了恒定电场 MOSFET 缩放理论，为半导体产业三十年的高速演进提供了路线图。2005 年前后，随着 90 nm/65 nm 节点漏电剧增与散热触顶，处理器厂商被迫放弃单核冲频，全面转向多核并行架构。",
+    "applications": "理解功耗墙解释了现代芯片为何广泛采用多核与异构计算、动态调压调频（DVFS）、FinFET/GAA 低摆幅器件、近阈值计算以及只让部分模块同时工作的“暗硅”（Dark Silicon）设计策略。",
+    "misconceptions": [
+     "误区：“Dennard 缩放失效就意味着摩尔定律也同时结束了。”纠正：摩尔定律说的是单位面积晶体管集成度每约两年翻倍，此后仍延续了十余年；失效的是“缩小同时免费提频且功耗密度不变”的 Dennard 红利。",
+     "误区：“功耗墙完全是动态开关功耗造成的，静态漏电无关紧要。”纠正：恰恰是因为静态亚阈值漏电受 $60\\text{ mV/dec}$ 下限约束、阻止了 $V_{\\text{th}}$ 和 $V_{DD}$ 继续下降，才间接引发了动态功率密度失控，且现代先进芯片中静态漏电本身也占总功耗的 $20\\%\\text{--}40\\%$。",
+     "误区：“只要改进散热器，就能恢复 Dennard 缩放并无限提高主频。”纠正：更好的液冷能把散热红线从 $100\\text{ W/cm}^2$ 提高到数倍，但固定电压下按 $\\kappa^2$ 增长的功率密度仍会在一两代工艺内再次撞墙，无法替代器件能效与架构创新。"
+    ],
+    "quiz": [
+     {
+      "q": "在理想 Dennard 恒定电场缩放（缩放因子 $\\kappa > 1$）中，芯片的晶体管密度、时钟频率和单位面积功率密度分别如何变化？",
+      "options": [
+       "$\\kappa^2$、$\\kappa$、$1$（不变）",
+       "$\\kappa^2$、$\\kappa^2$、$\\kappa$",
+       "$\\kappa$、$\\kappa$、$1/\\kappa$",
+       "$\\kappa^2$、$1$、$1/\\kappa^2$"
+      ],
+      "answer": 0,
+      "explain": "器件面积缩为 $1/\\kappa^2$ 故密度增至 $\\kappa^2$ 倍，延迟缩为 $1/\\kappa$ 故频率增至 $\\kappa$ 倍，单管功耗降为 $1/\\kappa^2$，乘以 $\\kappa^2$ 倍晶体管后功率密度保持常数。"
+     },
+     {
+      "q": "根本上导致 $V_{DD}$ 和 $V_{\\text{th}}$ 在 2005 年前后停止按 Dennard 规律缩小的物理原因是？",
+      "options": [
+       "铜互连电阻随微缩降为零",
+       "室温下亚阈值摆幅存在约 $60\\text{ mV/dec}$ 的热力学底线，继续降低 $V_{\\text{th}}$ 会令静态漏电指数级暴增",
+       "硅的禁带宽度随尺寸缩小而消失",
+       "光刻机无法刻出更小的电压"
+      ],
+      "answer": 1,
+      "explain": "由玻尔兹曼分布决定的 $S \\ge 60\\text{ mV/dec}$ 下限无法随器件微缩而同比降低，因此压低 $V_{\\text{th}}$ 会导致 $I_{\\text{off}} \\propto 10^{-V_{\\text{th}}/S}$ 失控，迫使 $V_{\\text{th}}$ 与 $V_{DD}$ 停滞。"
+     },
+     {
+      "q": "在后 Dennard 固定电压缩放时代，若尺寸缩小 $\\kappa = 2$ 倍且电源电压 $V_{DD}$ 不变，为了使同面积芯片的动态功率密度保持不变，时钟频率（或平均开关活动率）大约需要如何调整？",
+      "options": [
+       "提高到原来的 $2$ 倍",
+       "保持不变",
+       "降低到原来的 $1/2$",
+       "降低到原来的 $1/4$"
+      ],
+      "answer": 2,
+      "explain": "固定 $V_{DD}$ 时，功率密度 $P_{\\text{dyn}}/A \\propto \\kappa (f/f_0)$；当 $\\kappa = 2$ 时，必须将频率或活动因子（开启的芯片比例，即暗硅策略）降至原来的 $1/2$ 才能维持功率密度不变。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Dennard's constant-field scaling shrank MOSFET dimensions and voltages together by $\\kappa$, delivering $\\kappa^2$ density and $\\kappa$ clock speed at constant power density for three decades—until the $60\\text{ mV/dec}$ thermal subthreshold limit halted voltage scaling and triggered the Power Wall.",
+    "analogy": "Imagine shrinking every car in a city to half its length and width while cutting each engine's fuel burn to one-quarter and doubling its speed: the same road area now holds four times as many faster cars with zero increase in total exhaust. But once engine idling waste hits an unbreakable minimum (the Boltzmann leakage floor), fuel burn can no longer drop; packing four times as many full-burn cars onto the same street immediately overheats the city—the Power Wall. The analogy omits the interplay between static leakage and dynamic switching power, as well as interconnect RC delays that worsen rather than improve with scaling.",
+    "principle": [
+     "In 1974, Robert Dennard and colleagues formulated constant-field scaling: if all MOSFET dimensions ($L, W, t_{\\text{ox}}, x_j$) and voltages ($V_{DD}, V_{\\text{th}}$) are divided by a scaling factor $\\kappa > 1$, while substrate doping $N_A$ is multiplied by $\\kappa$ (so depletion widths $W_d \\propto \\sqrt{V/N_A}$ also shrink by $1/\\kappa$), internal electric fields remain constant everywhere.",
+     "Under both long-channel square-law and velocity-saturated approximations, the payoffs align seamlessly: gate capacitance $C_g = (\\varepsilon_{\\text{ox}}/t_{\\text{ox}}) W L$ drops by $1/\\kappa$, drive current $I_D$ drops by $1/\\kappa$, switching delay $\\tau \\sim C_g V_{DD}/I_D$ drops by $1/\\kappa$ (so clock frequency $f$ climbs by $\\kappa$), and dynamic power per transistor $P_{\\text{dyn}} = \\alpha C_g V_{DD}^2 f$ drops by $(1/\\kappa)(1/\\kappa)^2 \\kappa = 1/\\kappa^2$. Because transistor density grows by $\\kappa^2$, chip power density $P_{\\text{dyn}}/A$ stays completely flat.",
+     "Around 2005 (the 90 nm/65 nm era), Dennard scaling broke down because carrier thermal emission obeys Boltzmann statistics, imposing a hard room-temperature (300 K) floor on the subthreshold swing: $S \\ge \\frac{k_B T}{q} \\ln 10 \\approx 60\\text{ mV/dec}$. Since off-state leakage follows $I_{\\text{off}} \\propto 10^{-V_{\\text{th}}/S}$, cutting $V_{\\text{th}}$ by just $60\\text{--}80\\text{ mV}$ multiplies static leakage tenfold. Consequently, $V_{\\text{th}}$ stalled near $0.25\\text{--}0.35\\text{ V}$, pinning $V_{DD}$ near $0.7\\text{--}1.0\\text{ V}$ to preserve gate overdrive and noise margins.",
+     "With $V_{DD}$ stuck near a constant value while dimensions still shrink by $1/\\kappa$, power density $P_{\\text{dyn}}/A \\propto (C_g/A) V_{DD}^2 f$ rises as $\\kappa$ even at constant clock speed, and would explode as $\\kappa^2$ if frequency also scaled by $\\kappa$. Air-cooled silicon hits its thermal dissipation ceiling around $100\\text{ W/cm}^2$—the Power Wall. In the interactive animation, sweep the scaling factor $\\kappa$ in both 'Ideal Dennard' and 'Fixed $V_{DD}$' modes: under ideal scaling, the power-density bar stays flat while the $I_{\\text{off}}$ meter rockets into red as $V_{\\text{th}}$ drops; switch to fixed $V_{DD}$ and leakage stabilizes, but power density blasts straight through the $100\\text{ W/cm}^2$ thermal wall."
+    ],
+    "equations": [
+     {
+      "name": "Dynamic Power per Transistor (Ideal Dennard Scaling)",
+      "tex": "P_{\\text{dyn}} = \\alpha C_g V_{DD}^2 f \\propto \\left(\\frac{1}{\\kappa}\\right)\\left(\\frac{1}{\\kappa}\\right)^2 (\\kappa) = \\frac{1}{\\kappa^2}",
+      "meaning": "Under constant-field scaling, per-transistor dynamic power falls as $1/\\kappa^2$, exactly canceling the $\\kappa^2$ increase in transistor count per unit area; requires both $V_{DD}$ and $V_{\\text{th}}$ to scale as $1/\\kappa$.",
+      "vars": [
+       [
+        "P_{\\text{dyn}}",
+        "Dynamic switching power per transistor",
+        "\\text{W}"
+       ],
+       [
+        "\\alpha",
+        "Switching activity factor ($0 \\le \\alpha \\le 1$)",
+        "1"
+       ],
+       [
+        "C_g",
+        "Gate/load capacitance",
+        "\\text{F}"
+       ],
+       [
+        "V_{DD}",
+        "Supply voltage",
+        "\\text{V}"
+       ],
+       [
+        "f",
+        "Clock frequency",
+        "\\text{Hz}"
+       ],
+       [
+        "\\kappa",
+        "Dimension and voltage scaling factor ($\\kappa > 1$)",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Boltzmann Subthreshold Floor & Off-Current",
+      "tex": "S = \\frac{k_B T}{q} \\ln(10) \\left(1 + \\frac{C_d}{C_{\\text{ox}}}\\right) \\ge 59.5\\text{ mV/dec}, \\quad I_{\\text{off}} = I_{\\text{th}} \\cdot 10^{-V_{\\text{th}}/S}",
+      "meaning": "Thermal Boltzmann statistics prevent $S$ from falling below $\\approx 60\\text{ mV/dec}$ at 300 K ('Boltzmann tyranny'), blocking continued $V_{\\text{th}}$ and $V_{DD}$ scaling in conventional thermionic MOSFETs.",
+      "vars": [
+       [
+        "S",
+        "Subthreshold swing",
+        "\\text{mV/dec}"
+       ],
+       [
+        "k_B T/q",
+        "Thermal voltage at 300 K ($25.85\\text{ mV}$)",
+        "\\text{V}"
+       ],
+       [
+        "C_d",
+        "Channel depletion capacitance",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "Gate oxide capacitance",
+        "\\text{F/cm}^2"
+       ],
+       [
+        "I_{\\text{off}}",
+        "Subthreshold leakage at $V_{GS} = 0$",
+        "\\text{A}"
+       ],
+       [
+        "V_{\\text{th}}",
+        "Threshold voltage",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "Power Density Under Constant-Voltage Scaling",
+      "tex": "\\frac{P_{\\text{dyn}}}{A} = \\frac{\\alpha C_g V_{DD}^2 f}{A} \\propto \\frac{1/\\kappa}{1/\\kappa^2} \\cdot 1^2 \\cdot \\frac{f}{f_0} = \\kappa \\frac{f}{f_0}",
+      "meaning": "Once $V_{DD}$ stops scaling, dynamic power density grows linearly with $\\kappa$ even at constant frequency ($f = f_0$), and quadratically ($\\kappa^2$) if frequency scales with $\\kappa$.",
+      "vars": [
+       [
+        "P_{\\text{dyn}}/A",
+        "Dynamic power density",
+        "\\text{W/cm}^2"
+       ],
+       [
+        "A",
+        "Transistor footprint area ($\\propto 1/\\kappa^2$)",
+        "\\text{cm}^2"
+       ],
+       [
+        "f/f_0",
+        "Clock frequency relative to baseline",
+        "1"
+       ],
+       [
+        "\\kappa",
+        "Linear dimension scaling factor",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Scale all lengths $L, W, t_{\\text{ox}} \\to L/\\kappa, W/\\kappa, t_{\\text{ox}}/\\kappa$: oxide capacitance per area $C_{\\text{ox}} = \\varepsilon_{\\text{ox}}/t_{\\text{ox}}$ grows by $\\kappa$, so total gate capacitance $C_g = C_{\\text{ox}} W L$ scales by $\\kappa (1/\\kappa)^2 = 1/\\kappa$.",
+     "In the long-channel square-law regime, $I_D = \\frac{1}{2}\\mu C_{\\text{ox}} (W/L)(V_{DD} - V_{\\text{th}})^2$; scaling voltages by $1/\\kappa$ scales $I_D$ by $\\kappa \\cdot 1 \\cdot (1/\\kappa)^2 = 1/\\kappa$ (velocity saturation $I_D \\propto C_{\\text{ox}} W (V_{DD} - V_{\\text{th}}) v_{\\text{sat}}$ likewise scales as $1/\\kappa$).",
+     "Intrinsic switching delay $\\tau \\approx C_g V_{DD}/I_D$ scales as $(1/\\kappa)(1/\\kappa)/(1/\\kappa) = 1/\\kappa$, allowing clock frequency $f \\propto 1/\\tau$ to rise by $\\kappa$.",
+     "Per-transistor dynamic power $P_{\\text{dyn}} = \\alpha C_g V_{DD}^2 f$ scales as $(1/\\kappa)(1/\\kappa)^2 \\kappa = 1/\\kappa^2$; since device area $A \\propto W L$ also scales as $1/\\kappa^2$, power density $P_{\\text{dyn}}/A$ stays constant.",
+     "Because $S \\ge 60\\text{ mV/dec}$ does not scale with geometry, halving $V_{\\text{th}}$ drives $I_{\\text{off}} \\propto 10^{-V_{\\text{th}}/S}$ up by orders of magnitude, forcing $V_{\\text{th}}$ and $V_{DD}$ to plateau.",
+     "Re-evaluating power density at fixed $V_{DD}$ gives $P_{\\text{dyn}}/A \\propto \\frac{(C_g/\\kappa) V_{DD}^2 f}{A/\\kappa^2} = \\kappa \\frac{C_g V_{DD}^2 f}{A}$, pushing power density rapidly into the thermal cooling ceiling."
+    ],
+    "example": "Consider a $1\\text{ cm}^2$ baseline chip operating at $V_{DD0} = 1.0\\text{ V}$, $V_{\\text{th}0} = 0.30\\text{ V}$, $f_0 = 2.0\\text{ GHz}$, $S = 75\\text{ mV/dec}$, and dynamic power $50\\text{ W}$ ($50\\text{ W/cm}^2$). Now shrink linear dimensions by $\\kappa = 2$ ($4\\times$ as many transistors in $1\\text{ cm}^2$, each with $C_g/2$): (1) Under ideal Dennard scaling ($V_{DD} = 0.5\\text{ V}$, $V_{\\text{th}} = 0.15\\text{ V}$, $f = 4.0\\text{ GHz}$), each transistor burns $(1/2)(1/2)^2 \\times 2 = 1/4$ as much dynamic power, keeping total dynamic power density at $50\\text{ W/cm}^2$—but dropping $V_{\\text{th}}$ by $150\\text{ mV}$ boosts per-transistor leakage by at least $10^{150/75} = 100\\times$ (even more once the doubled $C_{\\text{ox}}$ is included), blowing up standby power. (2) Under fixed-voltage scaling ($V_{DD} = 1.0\\text{ V}$): attempting $f = 4.0\\text{ GHz}$ pushes power density to $4 \\times (1/2) \\times 1^2 \\times 2 \\times 50 = 200\\text{ W/cm}^2$, far beyond the $\\sim 100\\text{ W/cm}^2$ air-cooling wall; even freezing the clock at $2.0\\text{ GHz}$ doubles power density to $100\\text{ W/cm}^2$, hitting the thermal limit.",
+    "numbers": "From 1974 to 2004, $V_{DD}$ fell from $5\\text{ V}$ to $\\sim 1.0\\text{ V}$ while CPU clocks rose from a few MHz to $\\sim 3.8\\text{ GHz}$; since 2005, $V_{DD}$ has hovered at $0.65\\text{--}1.0\\text{ V}$, clocks plateaued near $3\\text{--}5\\text{ GHz}$, and practical air-cooled power density sits around $80\\text{--}120\\text{ W/cm}^2$.",
+    "history": "In 1974, Robert Dennard and coworkers at IBM published the constant-field MOSFET scaling laws in IEEE JSSC, providing the physics blueprint for three decades of exponential computing gains. Around 2005 (90/65 nm), surging leakage and thermal limits ended the single-core clock-speed race and forced the entire industry toward multicore processors.",
+    "applications": "The Power Wall directly drove the adoption of multicore and heterogeneous architectures, dynamic voltage and frequency scaling (DVFS), steep-slope FinFET/GAA transistors, domain-specific accelerators, and 'dark silicon' power gating.",
+    "misconceptions": [
+     "Misconception: 'The end of Dennard scaling meant the immediate end of Moore's Law.' Correction: Moore's Law tracks transistor density per chip, which continued scaling well past 2005; what ended was the free frequency-and-power-density dividend from constant-field voltage reduction.",
+     "Misconception: 'The Power Wall is purely a dynamic switching problem; leakage does not matter.' Correction: Static subthreshold leakage is precisely what prevented $V_{\\text{th}}$ and $V_{DD}$ from scaling further, indirectly causing dynamic power density to surge—and static leakage itself consumes $20\\%\\text{--}40\\%$ of modern chip power.",
+     "Misconception: 'Better liquid cooling can restore Dennard scaling and unlimited clock scaling.' Correction: Raising the cooling limit buys headroom, but $\\kappa^2$ power-density growth at fixed $V_{DD}$ overwhelms any cooling improvement within a couple of process generations."
+    ],
+    "quiz": [
+     {
+      "q": "Under ideal Dennard constant-field scaling by factor $\\kappa > 1$, how do transistor density, clock frequency, and power density scale?",
+      "options": [
+       "$\\kappa^2$, $\\kappa$, and $1$ (constant)",
+       "$\\kappa^2$, $\\kappa^2$, and $\\kappa$",
+       "$\\kappa$, $\\kappa$, and $1/\\kappa$",
+       "$\\kappa^2$, $1$, and $1/\\kappa^2$"
+      ],
+      "answer": 0,
+      "explain": "Footprint area scales as $1/\\kappa^2$ (density $\\propto \\kappa^2$), delay scales as $1/\\kappa$ (frequency $\\propto \\kappa$), and per-transistor dynamic power scales as $1/\\kappa^2$, leaving power density unchanged."
+     },
+     {
+      "q": "What fundamental physical constraint halted $V_{DD}$ and $V_{\\text{th}}$ scaling around 2005?",
+      "options": [
+       "Copper interconnect resistance dropped to zero",
+       "The $\\approx 60\\text{ mV/dec}$ room-temperature Boltzmann limit on subthreshold swing makes lower $V_{\\text{th}}$ cause exponential static leakage",
+       "Silicon's bandgap vanishes below 90 nm",
+       "Lithography cannot pattern lower voltages"
+      ],
+      "answer": 1,
+      "explain": "Because $S \\ge 60\\text{ mV/dec}$ at 300 K does not shrink with transistor dimensions, lowering $V_{\\text{th}}$ drives $I_{\\text{off}} \\propto 10^{-V_{\\text{th}}/S}$ exponentially higher, pinning both $V_{\\text{th}}$ and $V_{DD}$."
+     },
+     {
+      "q": "In post-Dennard fixed-$V_{DD}$ scaling with $\\kappa = 2$, how must clock frequency (or active chip fraction) change to keep dynamic power density constant on the same die area?",
+      "options": [
+       "Double ($2\\times$)",
+       "Stay unchanged ($1\\times$)",
+       "Drop by half ($1/2\\times$)",
+       "Drop to one-quarter ($1/4\\times$)"
+      ],
+      "answer": 2,
+      "explain": "At fixed $V_{DD}$, $P_{\\text{dyn}}/A \\propto \\kappa (f/f_0)$. For $\\kappa = 2$, halving the clock speed—or keeping half the transistors powered off ('dark silicon')—is required to maintain constant power density."
+     }
+    ]
+   }
+  },
+  "strain": {
+   "zh": {
+    "summary": "在硅沟道中引入精准定向的晶格应变（nMOS 施张应变、pMOS 施压应变），能够打破导带能谷与价带重/轻空穴带的简并，同时降低载流子输运有效质量并抑制能谷间/带间声子散射，从而大幅提升载流子迁移率与器件驱动电流。",
+    "analogy": "可以把无应变硅里的电子想象成挤在六条连通走廊里的通勤者：其中两条走廊地面光滑（有效质量小），另外四条粗糙难走（有效质量大），人们还老是在走廊之间互相碰撞换道（能谷间散射）。施加张应变就像把那四条粗糙走廊整体抬高到二楼——通勤者几乎全留在底楼光滑走廊里，既不用走烂路，也少了跨层换道的碰撞，通行速度自然飙升。这个类比无法展现 pMOS 价带在压应力下的能带翘曲（band warping）效应——空穴迁移率的大幅提升不仅来自能带分裂，还源于能带曲率本身发生重塑。",
+    "principle": [
+     "载流子迁移率由德鲁德关系 $\\mu = q \\tau / m_c^*$ 决定，其中 $m_c^*$ 为电导有效质量，$\\tau$ 为平均散射弛豫时间。当栅氧微缩接近物理极限、垂直电场增强又导致表面粗糙度散射加剧时，通过机械应力微调硅晶格间距（典型应变仅 $0.5\\%\\text{--}1.5\\%$），成了绕开几何尺寸瓶颈、直接改造硅本身能带结构的“性能助推器”。",
+     "对于 (100) 硅上的 nMOS（电子）：无应变硅的导带底有 6 个能量简并的 $\\Delta$ 能谷，每个能谷呈椭球形，纵向有效质量 $m_l^* = 0.916\\,m_0$、横向有效质量 $m_t^* = 0.19\\,m_0$，体硅平均电导有效质量 $m_{c,0}^* \\approx 0.26\\,m_0$。施加面内双轴张应变（如在弛豫 $\\text{Si}_{1-x}\\text{Ge}_x$ 衬底上外延硅）或沿 $\\langle 110 \\rangle$ 沟道方向的单轴张应变（如拉伸氮化硅应力覆膜 CESL）后，2 个垂直于晶面的 $\\Delta_2$ 能谷能量低于 4 个面内 $\\Delta_4$ 能谷（分裂量 $\\Delta E_c$ 可达 $100\\text{ meV}$ 以上）。电子几乎全部重新布居到 $\\Delta_2$ 能谷中：它们沿沟道面内运动时只感受到较轻的横向质量 $m_t^* = 0.19\\,m_0$，且当 $\\Delta E_c$ 大于光学声子能量（$\\hbar\\omega_{\\text{op}} \\approx 60\\text{ meV}$）时，$\\Delta_2$ 与 $\\Delta_4$ 之间的能谷间声子散射被强力抑制，双重作用使电子迁移率提升 $50\\%\\text{--}80\\%$ 以上。",
+     "对于 (100)/$\\langle 110 \\rangle$ 的 pMOS（空穴）：无应变硅的价带顶在 $\\Gamma$ 点存在重空穴带（HH）与轻空穴带（LH）简并。若沿沟道方向施加单轴压应力（例如在源漏区刻蚀后外延晶格常数更大的 $\\text{Si}_{1-x}\\text{Ge}_x$ 嵌入式源漏，向中间硅沟道施加约 $1\\text{ GPa}$ 的挤压），不仅会裂开 HH 与 LH 能带、大幅减少带间声子散射，更重要的是会使顶部价带发生显著翘曲，令沿 $\\langle 110 \\rangle$ 输运方向的有效质量急剧减小。因此，单轴压应变可让空穴迁移率提高 $50\\%\\text{--}100\\%$ 甚至翻倍；相反，张应变通常会削弱 pMOS 迁移率！",
+     "这就是现代 CMOS 采用“工艺致局部单轴双应力”架构的原因：给 nMOS 施加沟道张应力，给 pMOS 施加沟道压应力。在小至中等单轴应力（$|\\sigma| \\lesssim 0.5\\text{--}1\\text{ GPa}$）下，迁移率变化可用线性压阻系数 $\\pi_\\parallel$ 简洁估算。在交互动画中，切换 nMOS/pMOS 并左右拖动应力滑块（左为压应力、右为张应力）：在 nMOS 下向右拉张应力，你会看到 $\\Delta_2$ 谷下沉、$\\Delta_4$ 谷上浮，电子云汇入轻质量谷、迁移率攀升；切换到 pMOS 后必须向左拉压应力，才能看到顶价带变尖（有效质量变小）与空穴迁移率跃升，若施加反号应力，迁移率反而明显下降。"
+    ],
+    "equations": [
+     {
+      "name": "迁移率与有效质量/散射时间关系",
+      "tex": "\\mu = \\frac{q \\tau}{m_c^*}",
+      "meaning": "应变工程的物理落脚点：通过能带重布居与翘曲同时减小输运电导有效质量 $m_c^*$，并借能带分裂抑制谷间/带间声子散射以增大弛豫时间 $\\tau$。",
+      "vars": [
+       [
+        "\\mu",
+        "载流子迁移率",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "q",
+        "元电荷",
+        "\\text{C}"
+       ],
+       [
+        "\\tau",
+        "平均动量弛豫时间",
+        "\\text{s}"
+       ],
+       [
+        "m_c^*",
+        "沿沟道方向的电导有效质量",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "双轴张应变下硅导带能谷分裂",
+      "tex": "\\Delta E_c = E_{\\Delta_4} - E_{\\Delta_2} \\approx 0.67\\,x \\text{ (eV)}",
+      "meaning": "在弛豫 $\\text{Si}_{1-x}\\text{Ge}_x$ 虚拟衬底上共格外延 (100) 硅时（面内张应变 $\\varepsilon_\\parallel \\approx 0.042\\,x$），$\\Delta_4$ 与 $\\Delta_2$ 导带谷的能量劈裂；适用于线性形变势近似与 $x \\lesssim 0.4$。",
+      "vars": [
+       [
+        "\\Delta E_c",
+        "$\\Delta_4$ 与 $\\Delta_2$ 导带底能量差",
+        "\\text{eV}"
+       ],
+       [
+        "x",
+        "$\\text{Si}_{1-x}\\text{Ge}_x$ 衬底中的 Ge 摩尔分数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "玻尔兹曼统计下的导带谷电子布居比",
+      "tex": "\\frac{n_{\\Delta_4}}{n_{\\Delta_2}} = \\frac{4}{2} \\exp\\left(-\\frac{\\Delta E_c}{k_B T}\\right)",
+      "meaning": "在非简并玻尔兹曼统计与各能谷态密度有效质量近似相等的条件下，给出高能 $\\Delta_4$ 谷与低能 $\\Delta_2$ 谷的电子数之比；系数 $4/2$ 来自简并度之比。",
+      "vars": [
+       [
+        "n_{\\Delta_4}, n_{\\Delta_2}",
+        "分别占据 $\\Delta_4$ 与 $\\Delta_2$ 能谷的电子浓度",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\Delta E_c",
+        "导带谷分裂能量",
+        "\\text{eV}"
+       ],
+       [
+        "k_B T",
+        "热能（300 K 时约 $25.85\\text{ meV}$）",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "单轴应力下的线性压阻迁移率估算",
+      "tex": "\\frac{\\Delta \\mu}{\\mu_0} \\approx -\\pi_\\parallel \\sigma_\\parallel - \\pi_\\perp \\sigma_\\perp",
+      "meaning": "小至中等应力（$|\\sigma| \\lesssim 0.5\\text{--}1\\text{ GPa}$）下的微扰近似，约定张应力 $\\sigma > 0$、压应力 $\\sigma < 0$；对 (100)/$\\langle 110 \\rangle$ 硅，nMOS 的 $\\pi_\\parallel \\approx -31.2 \\times 10^{-11}\\text{ Pa}^{-1}$（张应力增益），pMOS 的 $\\pi_\\parallel \\approx +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$（压应力增益）。",
+      "vars": [
+       [
+        "\\Delta\\mu/\\mu_0",
+        "载流子迁移率相对变化率",
+        "1"
+       ],
+       [
+        "\\pi_\\parallel, \\pi_\\perp",
+        "沿沟道与垂直沟道方向的压阻系数",
+        "\\text{Pa}^{-1}"
+       ],
+       [
+        "\\sigma_\\parallel, \\sigma_\\perp",
+        "沿沟道与垂直沟道方向的机械应力（拉正压负）",
+        "\\text{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在无应变体硅中，6 个等价 $\\Delta$ 导带谷各占 $1/6$ 电子；沿任意主轴统计电导有效质量满足 $\\frac{1}{m_{c,0}^*} = \\frac{1}{3}\\left(\\frac{1}{m_l^*} + \\frac{2}{m_t^*}\\right)$，代入 $m_l^* = 0.916\\,m_0$、$m_t^* = 0.19\\,m_0$ 得 $m_{c,0}^* = 0.258\\,m_0$。",
+     "在 (100) 硅引入面内双轴张应变 $\\varepsilon_\\parallel > 0$（由泊松比产生垂直压缩 $\\varepsilon_\\perp = -\\frac{2 C_{12}}{C_{11}} \\varepsilon_\\parallel$），形变势理论给出 $\\Delta_4$ 与 $\\Delta_2$ 谷分裂为 $\\Delta E_c = \\Xi_u (\\varepsilon_\\parallel - \\varepsilon_\\perp) = \\Xi_u \\left(1 + \\frac{2 C_{12}}{C_{11}}\\right) \\varepsilon_\\parallel \\approx 0.67\\,x\\text{ eV}$。",
+     "由玻尔兹曼分布，电子在 $\\Delta_2$ 谷中的占比 $f_{\\Delta_2} = \\left[1 + 2 \\exp(-\\Delta E_c / k_B T)\\right]^{-1}$ 随 $\\Delta E_c$ 迅速趋近于 $1$。",
+     "由于 $\\Delta_2$ 谷的长轴垂直于晶面，其面内沟道方向的输运有效质量全为 $m_t^* = 0.19\\,m_0$，仅有效质量一项即可带来 $m_{c,0}^* / m_t^* = 0.258 / 0.19 \\approx 1.36$ 倍的迁移率提升。",
+     "当 $\\Delta E_c > \\hbar \\omega_{\\text{op}} \\approx 60\\text{ meV}$ 时，处于 $\\Delta_2$ 谷的电子难以吸收光学声子跃迁至 $\\Delta_4$ 谷，$f$ 型谷间散射率大幅下降，$\\tau$ 显著延长，与质量减小叠加后总迁移率增益可达 $70\\%\\text{--}80\\%$ 以上。",
+     "对单轴应力器件，由电阻率微扰关系 $\\frac{\\Delta \\rho}{\\rho_0} = \\pi_\\parallel \\sigma_\\parallel + \\pi_\\perp \\sigma_\\perp$ 及 $\\rho \\propto 1/\\mu$（载流子浓度近似不变），一阶展开即得 $\\frac{\\Delta \\mu}{\\mu_0} \\approx -\\pi_\\parallel \\sigma_\\parallel - \\pi_\\perp \\sigma_\\perp$。"
+    ],
+    "example": "先看 nMOS：将 (100) 硅外延生长在弛豫 $\\text{Si}_{0.80}\\text{Ge}_{0.20}$（$x = 0.20$）衬底上，面内张应变 $\\varepsilon_\\parallel \\approx 0.042 \\times 0.20 = 0.84\\%$，导带分裂 $\\Delta E_c \\approx 0.67 \\times 0.20 = 0.134\\text{ eV} = 134\\text{ meV}$。在 300 K（$k_B T = 25.85\\text{ meV}$）下，能谷布居比 $n_{\\Delta_4}/n_{\\Delta_2} = 2 \\exp(-134/25.85) = 2 \\times 0.00561 = 0.0112$，故 $\\Delta_2$ 谷占比高达 $f_{\\Delta_2} = 1/(1+0.0112) = 98.9\\%$（无应变体硅仅 $33.3\\%$）。电导有效质量由 $0.258\\,m_0$ 降至 $0.19\\,m_0$，仅质量项即贡献 $+36\\%$ 增益，叠加 $\\Delta E_c = 134\\text{ meV} > 60\\text{ meV}$ 带来的谷间散射抑制，电子迁移率总增幅约 $70\\%\\text{--}80\\%$。再看 (100)/$\\langle 110 \\rangle$ pMOS：通过嵌入式 SiGe 源漏施加单轴压应力 $\\sigma_\\parallel = -0.6\\text{ GPa} = -6.0 \\times 10^8\\text{ Pa}$，取 $\\pi_{\\parallel,p} = +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$，得 $\\frac{\\Delta \\mu_p}{\\mu_{p0}} \\approx -(71.8 \\times 10^{-11})(-6.0 \\times 10^8) = +43.1\\%$。",
+    "numbers": "先进 CMOS 沟道单轴应力典型值为 $0.5\\text{--}2.0\\text{ GPa}$（应变约 $0.3\\%\\text{--}1.5\\%$）；可实现 nMOS 电子迁移率提升 $30\\%\\text{--}80\\%$、pMOS 空穴迁移率提升 $50\\%\\text{--}120\\%$。",
+    "history": "1954 年 C. S. Smith 首次精确测量了硅和锗的压阻系数；20 世纪 90 年代起，科研界系统研究了双轴应变硅材料。2003 年，Intel 的 Scott Thompson 团队在 90 nm 逻辑节点率先大规模量产工艺致单轴应变硅（pMOS 嵌入式 SiGe 源漏 + nMOS 拉伸氮化硅应力覆膜），成为此后每一代 CMOS 延续性能增长的核心工艺手段。",
+    "applications": "嵌入式 SiGe 源漏、高应力接触孔刻蚀阻挡层（CESL）、应力记忆技术（SMT）以及 FinFET/GAA 纳米片中的沟道应变工程，是 90 nm 至今所有高性能 CPU、GPU 与移动 SoC 的标配。",
+    "misconceptions": [
+     "误区：“只要给晶体管施加张应变，nMOS 和 pMOS 的迁移率都能一起提高。”纠正：在工业标准的 (100)/$\\langle 110 \\rangle$ 晶向中，nMOS 需要沿沟道的张应力，而 pMOS 需要沿沟道的压应力；给 pMOS 施加单轴张应力反而会大幅降低空穴迁移率。",
+     "误区：“应变越大越好，迁移率会随应力一直线性暴涨。”纠正：当能带分裂远超 $k_B T$ 与光学声子能量后，载流子几乎已全部集中在最低子带中，迁移率增益趋于饱和；过大的应变还会引发位错滑移、结漏电增大以及阈值电压漂移。",
+     "误区：“应变提升迁移率纯粹是因为改变了晶格间距，和有效质量无关。”纠正：晶格形变改变原子轨道交叠，直接改变能带曲率与能谷简并度，从而既减小了输运有效质量 $m_c^*$，又延长了散射时间 $\\tau$。"
+    ],
+    "quiz": [
+     {
+      "q": "在 (100) 硅 nMOS 中施加面内双轴张应变，为什么会显著提升电子迁移率？",
+      "options": [
+       "使 $\\Delta_2$ 能谷能量低于 $\\Delta_4$ 能谷，电子集中到面内有效质量更轻（$0.19\\,m_0$）的 $\\Delta_2$ 谷，且抑制了谷间声子散射",
+       "使硅从间接带隙变为直接带隙，电子有效质量降为零",
+       "使氧化层介电常数 $\\varepsilon_{\\text{ox}}$ 翻倍",
+       "消除了所有杂质库仑散射"
+      ],
+      "answer": 0,
+      "explain": "双轴张应变将 2 个面内轻质量 $\\Delta_2$ 谷拉低到 4 个 $\\Delta_4$ 谷以下，电子几乎全布居在 $\\Delta_2$ 谷（降低 $m_c^*$），同时抑制 $\\Delta_2 \\leftrightarrow \\Delta_4$ 光学声子散射（增大 $\\tau$）。"
+     },
+     {
+      "q": "在标准 (100) 硅片、$\\langle 110 \\rangle$ 沟道方向的 CMOS 工艺中，为了同时提升 nMOS 和 pMOS 的驱动电流，源漏/覆膜工程应分别施加哪种沿沟道的单轴应力？",
+      "options": [
+       "nMOS 压应力，pMOS 张应力",
+       "nMOS 张应力，pMOS 压应力",
+       "两者均施加压应力",
+       "两者均施加张应力"
+      ],
+      "answer": 1,
+      "explain": "对 (100)/$\\langle 110 \\rangle$ 沟道，电子压阻系数 $\\pi_{\\parallel,n} < 0$（需张应力 $\\sigma > 0$），空穴压阻系数 $\\pi_{\\parallel,p} > 0$（需压应力 $\\sigma < 0$），因此需要双应力工程。"
+     },
+     {
+      "q": "已知 (100)/$\\langle 110 \\rangle$ pMOS 的纵向压阻系数 $\\pi_{\\parallel,p} \\approx +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$，若在其沟道中误施加了 $+0.5\\text{ GPa}$ 的单轴张应力，线性近似下空穴迁移率约如何变化？",
+      "options": [
+       "上升约 $36\\%$",
+       "下降约 $36\\%$",
+       "几乎不变",
+       "上升约 $72\\%$"
+      ],
+      "answer": 1,
+      "explain": "由 $\\Delta\\mu/\\mu_0 \\approx -\\pi_{\\parallel,p} \\sigma_\\parallel = -(71.8 \\times 10^{-11})(+5.0 \\times 10^8) \\approx -0.359$，即空穴迁移率反而下降约 $36\\%$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Applying tailored lattice strain to a silicon channel—tensile for nMOS and compressive for pMOS—splits conduction-band valleys and valence-band heavy/light-hole degeneracies, simultaneously lowering transport effective mass and suppressing phonon scattering to boost carrier mobility.",
+    "analogy": "Picture electrons in unstrained silicon as commuters moving through six connected corridors: two corridors have smooth floors (low effective mass), four have rough floors (high mass), and commuters constantly bump into each other switching lanes (intervalley scattering). Applying tensile strain lifts the four rough corridors up to a second floor—almost everyone stays on the smooth ground-floor lanes, moving faster both because the floor is smoother and because lane-changing collisions drop sharply. The analogy misses valence-band warping in strained pMOS, where compressive stress reshapes the band curvature itself in addition to splitting the bands.",
+    "principle": [
+     "Carrier mobility obeys the Drude relation $\\mu = q\\tau / m_c^*$, set by the conductivity effective mass $m_c^*$ and momentum relaxation time $\\tau$. As geometric scaling ran into high vertical fields and worsening surface-roughness scattering, introducing subtle mechanical lattice deformation (just $0.5\\%\\text{--}1.5\\%$ strain) became a way to engineer silicon's band structure directly rather than shrinking dimensions alone.",
+     "For nMOS electrons on (100) Si, unstrained silicon has six equivalent conduction-band $\\Delta$ valleys, each ellipsoidal with longitudinal mass $m_l^* = 0.916\\,m_0$ and transverse mass $m_t^* = 0.19\\,m_0$, averaging to an isotropic conductivity mass $m_{c,0}^* \\approx 0.26\\,m_0$. Under in-plane biaxial tensile strain (epitaxial Si on relaxed $\\text{Si}_{1-x}\\text{Ge}_x$) or uniaxial tensile stress along a $\\langle 110 \\rangle$ channel (e.g., a tensile $\\text{Si}_3\\text{N}_4$ contact-etch-stop liner), the two out-of-plane $\\Delta_2$ valleys drop below the four in-plane $\\Delta_4$ valleys by $\\Delta E_c$ (often $> 100\\text{ meV}$). Electrons repopulate into the $\\Delta_2$ valleys, where in-plane transport sees only the light mass $m_t^* = 0.19\\,m_0$; once $\\Delta E_c$ exceeds the optical phonon energy ($\\hbar\\omega_{\\text{op}} \\approx 60\\text{ meV}$), $\\Delta_2 \\leftrightarrow \\Delta_4$ intervalley phonon scattering is strongly suppressed as well, pushing total electron mobility up by $50\\%\\text{--}80\\%$.",
+     "For pMOS holes on (100)/$\\langle 110 \\rangle$ silicon, unstrained heavy-hole (HH) and light-hole (LH) bands are degenerate at $\\Gamma$. Applying uniaxial compressive stress along the $\\langle 110 \\rangle$ channel—classically via recessed epitaxial $\\text{Si}_{1-x}\\text{Ge}_x$ source/drain stressors pushing inward at $\\sim 1\\text{ GPa}$—splits the HH and LH bands (cutting interband scattering) and strongly warps the topmost valence band so that its curvature sharpens along the $\\langle 110 \\rangle$ transport axis, sharply reducing the hole transport effective mass. Uniaxial compression boosts hole mobility by $50\\%\\text{--}100\\%$ or more, whereas uniaxial tension degrades pMOS mobility.",
+     "This opposite sign preference explains why modern CMOS relies on process-induced local uniaxial dual-stress integration: tensile channels for nMOS and compressive channels for pMOS. At small-to-moderate uniaxial stress ($|\\sigma| \\lesssim 0.5\\text{--}1\\text{ GPa}$), mobility gain follows the linear piezoresistance relation. In the interactive animation, toggle between nMOS and pMOS and slide the stress knob left (compressive) or right (tensile): for nMOS, tensile stress drops the $\\Delta_2$ valleys and lifts mobility; for pMOS, only compressive stress sharpens the top valence band and raises mobility, while the wrong sign visibly degrades performance."
+    ],
+    "equations": [
+     {
+      "name": "Drude Carrier Mobility",
+      "tex": "\\mu = \\frac{q \\tau}{m_c^*}",
+      "meaning": "Captures the dual mechanism of strain engineering: lowering transport effective mass $m_c^*$ via band repopulation/warping while increasing scattering time $\\tau$ by suppressing intervalley or interband phonon transitions.",
+      "vars": [
+       [
+        "\\mu",
+        "Carrier mobility",
+        "\\text{cm}^2/(\\text{V}\\cdot\\text{s})"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "\\text{C}"
+       ],
+       [
+        "\\tau",
+        "Mean momentum scattering time",
+        "\\text{s}"
+       ],
+       [
+        "m_c^*",
+        "Conductivity effective mass along transport direction",
+        "\\text{kg}"
+       ]
+      ]
+     },
+     {
+      "name": "Conduction-Band Valley Splitting (Biaxial Tensile Si)",
+      "tex": "\\Delta E_c = E_{\\Delta_4} - E_{\\Delta_2} \\approx 0.67\\,x \\text{ (eV)}",
+      "meaning": "Energy splitting between the four in-plane $\\Delta_4$ and two out-of-plane $\\Delta_2$ valleys for (100) Si pseudomorphically strained on relaxed $\\text{Si}_{1-x}\\text{Ge}_x$ ($\\varepsilon_\\parallel \\approx 0.042\\,x$); valid under linear deformation-potential theory for $x \\lesssim 0.4$.",
+      "vars": [
+       [
+        "\\Delta E_c",
+        "Splitting between $\\Delta_4$ and $\\Delta_2$ valley minima",
+        "\\text{eV}"
+       ],
+       [
+        "x",
+        "Ge mole fraction in relaxed $\\text{Si}_{1-x}\\text{Ge}_x$",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Valley Occupancy Ratio (Boltzmann Statistics)",
+      "tex": "\\frac{n_{\\Delta_4}}{n_{\\Delta_2}} = \\frac{4}{2} \\exp\\left(-\\frac{\\Delta E_c}{k_B T}\\right)",
+      "meaning": "Ratio of electrons in $\\Delta_4$ to $\\Delta_2$ valleys under non-degenerate Boltzmann statistics with equal per-valley density-of-states prefactors; the $4/2$ factor reflects valley degeneracy.",
+      "vars": [
+       [
+        "n_{\\Delta_4}, n_{\\Delta_2}",
+        "Electron concentrations in $\\Delta_4$ and $\\Delta_2$ valleys",
+        "\\text{cm}^{-3}"
+       ],
+       [
+        "\\Delta E_c",
+        "Valley energy splitting",
+        "\\text{eV}"
+       ],
+       [
+        "k_B T",
+        "Thermal energy ($25.85\\text{ meV}$ at 300 K)",
+        "\\text{eV}"
+       ]
+      ]
+     },
+     {
+      "name": "Linear Piezoresistance Mobility Estimate",
+      "tex": "\\frac{\\Delta \\mu}{\\mu_0} \\approx -\\pi_\\parallel \\sigma_\\parallel - \\pi_\\perp \\sigma_\\perp",
+      "meaning": "Small-to-moderate stress approximation ($|\\sigma| \\lesssim 0.5\\text{--}1\\text{ GPa}$) with tensile $\\sigma > 0$ and compressive $\\sigma < 0$; for (100)/$\\langle 110 \\rangle$ Si, $\\pi_{\\parallel,n} \\approx -31.2 \\times 10^{-11}\\text{ Pa}^{-1}$ and $\\pi_{\\parallel,p} \\approx +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$.",
+      "vars": [
+       [
+        "\\Delta\\mu/\\mu_0",
+        "Fractional mobility enhancement",
+        "1"
+       ],
+       [
+        "\\pi_\\parallel, \\pi_\\perp",
+        "Longitudinal and transverse piezoresistance coefficients",
+        "\\text{Pa}^{-1}"
+       ],
+       [
+        "\\sigma_\\parallel, \\sigma_\\perp",
+        "Longitudinal and transverse stress (tensile $>0$, compressive $<0$)",
+        "\\text{Pa}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In unstrained bulk silicon, all six $\\Delta$ valleys are equally populated, yielding an isotropic conductivity effective mass $\\frac{1}{m_{c,0}^*} = \\frac{1}{3}\\left(\\frac{1}{m_l^*} + \\frac{2}{m_t^*}\\right)$; with $m_l^* = 0.916\\,m_0$ and $m_t^* = 0.19\\,m_0$, $m_{c,0}^* = 0.258\\,m_0$.",
+     "Applying in-plane biaxial tensile strain $\\varepsilon_\\parallel > 0$ on (100) Si induces perpendicular Poisson compression $\\varepsilon_\\perp = -(2 C_{12}/C_{11})\\varepsilon_\\parallel$; deformation-potential theory gives $\\Delta E_c = \\Xi_u (\\varepsilon_\\parallel - \\varepsilon_\\perp) = \\Xi_u (1 + 2 C_{12}/C_{11})\\varepsilon_\\parallel \\approx 0.67\\,x\\text{ eV}$ on $\\text{Si}_{1-x}\\text{Ge}_x$.",
+     "By Boltzmann statistics, the fraction of electrons in the lower $\\Delta_2$ valleys is $f_{\\Delta_2} = \\left[1 + 2\\exp(-\\Delta E_c / k_B T)\\right]^{-1}$, approaching unity once $\\Delta E_c \\gg k_B T$.",
+     "Because the $\\Delta_2$ ellipsoids have their heavy axis perpendicular to the wafer, in-plane transport mass drops from $0.258\\,m_0$ to $m_t^* = 0.19\\,m_0$, yielding a $0.258/0.19 \\approx 1.36\\times$ ($+36\\%$) mobility boost from mass alone.",
+     "Once $\\Delta E_c > \\hbar\\omega_{\\text{op}} \\approx 60\\text{ meV}$, electrons in $\\Delta_2$ can rarely absorb optical phonons to scatter into $\\Delta_4$ ($f$-type intervalley scattering), increasing $\\tau$ and raising total mobility gain to $\\sim 70\\%\\text{--}80\\%$.",
+     "For uniaxial stress, starting from the piezoresistance relation $\\frac{\\Delta\\rho}{\\rho_0} = \\pi_\\parallel \\sigma_\\parallel + \\pi_\\perp \\sigma_\\perp$ and $\\rho \\propto 1/\\mu$ at fixed carrier density, first-order expansion gives $\\frac{\\Delta\\mu}{\\mu_0} \\approx -\\pi_\\parallel \\sigma_\\parallel - \\pi_\\perp \\sigma_\\perp$."
+    ],
+    "example": "First, for nMOS on relaxed $\\text{Si}_{0.80}\\text{Ge}_{0.20}$ ($x = 0.20$), in-plane tensile strain is $\\varepsilon_\\parallel \\approx 0.042 \\times 0.20 = 0.84\\%$, giving $\\Delta E_c \\approx 0.67 \\times 0.20 = 0.134\\text{ eV} = 134\\text{ meV}$. At 300 K ($k_B T = 25.85\\text{ meV}$), the valley ratio is $n_{\\Delta_4}/n_{\\Delta_2} = 2\\exp(-134/25.85) = 2 \\times 0.00561 = 0.0112$, so $f_{\\Delta_2} = 1/(1 + 0.0112) = 98.9\\%$ of electrons occupy the light-in-plane $\\Delta_2$ valleys (vs. $33.3\\%$ in unstrained bulk Si). The mass drop ($0.258\\,m_0 \\to 0.19\\,m_0$) gives $+36\\%$ alone, and suppressed $\\Delta_2 \\leftrightarrow \\Delta_4$ phonon scattering ($\\Delta E_c = 134\\text{ meV} > 60\\text{ meV}$) brings total mobility gain to $\\sim 70\\%\\text{--}80\\%$. Second, for a (100)/$\\langle 110 \\rangle$ pMOS with embedded SiGe source/drain applying $\\sigma_\\parallel = -0.6\\text{ GPa} = -6.0 \\times 10^8\\text{ Pa}$ and $\\pi_{\\parallel,p} = +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$, $\\frac{\\Delta\\mu_p}{\\mu_{p0}} \\approx -(71.8 \\times 10^{-11})(-6.0 \\times 10^8) = +43.1\\%$.",
+    "numbers": "Typical CMOS channel stresses are $0.5\\text{--}2.0\\text{ GPa}$ ($0.3\\%\\text{--}1.5\\%$ strain), delivering $30\\%\\text{--}80\\%$ electron mobility enhancement in nMOS and $50\\%\\text{--}120\\%$ hole mobility enhancement in pMOS.",
+    "history": "C. S. Smith first measured the piezoresistance of silicon and germanium in 1954, and researchers explored biaxial strained-Si wafers throughout the 1990s. In 2003, Scott Thompson's team at Intel brought process-induced uniaxial strained silicon (embedded SiGe pMOS stressors and tensile nitride nMOS liners) into high-volume 90 nm manufacturing, launching a staple technology used in every advanced logic node since.",
+    "applications": "Embedded SiGe stressors, dual-stress contact-etch-stop liners (CESL), stress memorization techniques (SMT), and strained FinFET/nanosheet channels are standard across modern CPUs, GPUs, and mobile SoCs.",
+    "misconceptions": [
+     "Misconception: 'Tensile strain improves both nMOS and pMOS mobility equally.' Correction: On standard (100)/$\\langle 110 \\rangle$ silicon, nMOS benefits from longitudinal tension whereas pMOS requires longitudinal compression; uniaxial tension actually degrades pMOS hole mobility.",
+     "Misconception: 'Mobility keeps growing linearly without limit as you apply ever higher stress.' Correction: Once band splitting far exceeds $k_B T$ and optical-phonon energies, carrier repopulation saturates, and excessive stress risks dislocations, higher junction leakage, and threshold shifts.",
+     "Misconception: 'Strain only changes atom spacing and does not affect effective mass.' Correction: Lattice deformation alters orbital overlap and band curvature, directly reducing $m_c^*$ while also increasing $\\tau$."
+    ],
+    "quiz": [
+     {
+      "q": "Why does in-plane biaxial tensile strain boost electron mobility in a (100) silicon nMOSFET?",
+      "options": [
+       "It lowers the $\\Delta_2$ valleys below $\\Delta_4$, concentrating electrons in valleys with light in-plane mass ($0.19\\,m_0$) while suppressing intervalley phonon scattering",
+       "It turns silicon into a direct-bandgap semiconductor with zero effective mass",
+       "It doubles the relative permittivity of the gate oxide",
+       "It eliminates ionized-impurity scattering completely"
+      ],
+      "answer": 0,
+      "explain": "Biaxial tension splits $\\Delta_2$ below $\\Delta_4$, repopulating electrons into the light in-plane transverse mass ($0.19\\,m_0$) and suppressing $\\Delta_2 \\leftrightarrow \\Delta_4$ intervalley scattering."
+     },
+     {
+      "q": "On a standard (100) wafer with $\\langle 110 \\rangle$ channels, which longitudinal uniaxial stresses enhance drive current for nMOS and pMOS respectively?",
+      "options": [
+       "Compressive for nMOS, tensile for pMOS",
+       "Tensile for nMOS, compressive for pMOS",
+       "Compressive for both",
+       "Tensile for both"
+      ],
+      "answer": 1,
+      "explain": "Along $\\langle 110 \\rangle$, $\\pi_{\\parallel,n} < 0$ (requires tensile $\\sigma > 0$) while $\\pi_{\\parallel,p} > 0$ (requires compressive $\\sigma < 0$), necessitating dual-stress integration."
+     },
+     {
+      "q": "Given $\\pi_{\\parallel,p} \\approx +71.8 \\times 10^{-11}\\text{ Pa}^{-1}$ for a (100)/$\\langle 110 \\rangle$ pMOSFET, what happens in the linear approximation if $+0.5\\text{ GPa}$ of uniaxial tensile stress is mistakenly applied?",
+      "options": [
+       "Hole mobility increases by $\\sim 36\\%$",
+       "Hole mobility decreases by $\\sim 36\\%$",
+       "Hole mobility stays unchanged",
+       "Hole mobility increases by $\\sim 72\\%$"
+      ],
+      "answer": 1,
+      "explain": "$\\Delta\\mu/\\mu_0 \\approx -\\pi_{\\parallel,p}\\sigma_\\parallel = -(71.8 \\times 10^{-11})(+5.0 \\times 10^8) \\approx -0.359$, a $36\\%$ mobility degradation."
+     }
+    ]
+   }
+  },
+  "soi": {
+   "zh": {
+    "summary": "绝缘体上硅（SOI）通过埋氧层（BOX）将薄硅沟道与衬底电学隔离；当硅膜薄于最大耗尽宽度形成全耗尽 FD-SOI 时，可消除浮体效应与随机掺杂涨落，实现接近 $60\\text{ mV/dec}$ 的理想亚阈值摆幅、优异的短沟道抑制能力以及宽范围背栅阈值动态调节。",
+    "analogy": "把普通体硅 MOSFET 想象成建在松软泥地上的小桥，高压漏极的电场会从地底下绕道渗向源极（引起漏致势垒降低 DIBL），桥墩下方还有大片耗尽电容拖慢开关。SOI 相当于在桥面正下方铺了一层坚硬的绝缘石板（埋氧层 BOX），彻底截断了地底渗漏通道；而在超薄全耗尽 FD-SOI 中，石板上面的硅薄膜极薄且没有多余的自由电荷“积水”（浮体），你甚至还可以从石板下面施加静电压（背栅偏压），像调光旋钮一样实时微调晶体管的开启门槛。这个类比未体现石板的副作用：二氧化硅的导热率只有单晶硅的约 $1/100$，因此埋氧层同时像一条棉被，把芯片热量闷在沟道里（自热效应）。",
+    "principle": [
+     "绝缘体上硅（SOI）晶体管制作在位于埋氧层（Buried Oxide, BOX，通常为 $\\text{SiO}_2$）之上的单晶硅薄膜（厚度 $t_{\\text{Si}}$）中。由于源/漏结底部直接抵在绝缘埋氧层上，结电容大幅减小，且彻底消除了体硅 CMOS 中的寄生可控硅闩锁（latch-up）效应，抗辐射单粒子翻转能力也显著增强。",
+     "按硅膜厚度 $t_{\\text{Si}}$ 与最大耗尽层宽度 $W_{d,\\max}$ 的相对关系，SOI 分为部分耗尽（PD-SOI）与全耗尽（FD-SOI）两类。当 $t_{\\text{Si}} > W_{d,\\max}$（通常 $50\\text{--}150\\text{ nm}$）时，硅膜底部残留一层未被耗尽、又被 BOX 孤立的中性区，称为“浮体”（floating body）。漏端碰撞电离产生的空穴积聚在浮体中会抬高体电位、突然拉低 $V_{\\text{th}}$，在输出曲线饱和区引发标志性的“翘曲效应”（kink effect）和历史依赖漂移。而当硅膜减薄至 $t_{\\text{Si}} < W_{d,\\max}$ 时（现代超薄体与超薄埋氧 UTBB FD-SOI 中 $t_{\\text{Si}} \\approx 5\\text{--}7\\text{ nm}$，沟道近乎不掺杂 $N_A \\sim 10^{15}\\text{ cm}^{-3}$），整层硅在开启前即完全耗尽，浮体效应与高掺杂带来的随机掺杂涨落（RDF）双双消失。",
+     "全耗尽结构带来了三项关键静电优势：（1）耗尽后的薄硅电容 $C_{\\text{Si}} = \\varepsilon_0 \\varepsilon_{\\text{Si}}/t_{\\text{Si}}$ 与埋氧电容 $C_{\\text{BOX}} = \\varepsilon_0 \\varepsilon_{\\text{ox}}/t_{\\text{BOX}}$ 串联，因 $t_{\\text{BOX}} \\gg t_{\\text{ox}}$ 使等效衬底耦合电容 $C_{\\text{sub,eff}} \\ll C_{\\text{ox}}$，将亚阈值摆幅 $S$ 压近 300 K 的 $60\\text{ mV/dec}$ 理论极限（典型 $62\\text{--}66\\text{ mV/dec}$）；（2）静电自然特征长度 $\\lambda = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{Si}} t_{\\text{ox}}}$ 仅约 $5\\text{ nm}$，无需重掺杂沟道即可强力抑制 DIBL 与阈值滚降；（3）在薄 BOX（$10\\text{--}25\\text{ nm}$）下方构建接地/偏置阱区，便形成第二个控制端——背栅（back gate）。与体硅受限于 pn 结正向导通不同，绝缘 BOX 允许施加高达 $\\pm 2\\text{--}3\\text{ V}$ 的宽范围正/反背偏压 $V_{\\text{BG}}$，实时按需在“高性能加速”与“超低漏电休眠”模式间切换。",
+     "唯一需要权衡的是热学瓶颈：$\\text{SiO}_2$ 热导率（$\\approx 1.4\\text{ W/(m}\\cdot\\text{K)}$）远低于硅（$\\approx 148\\text{ W/(m}\\cdot\\text{K)}$），高功率工作时沟道易出现自热效应。在交互动画中，把硅膜厚度 $t_{\\text{Si}}$ 从厚调薄越过 $W_{d,\\max}$，可以看到浮体中性区消失、输出曲线上的 kink 翘曲被抚平、亚阈值斜率变陡；接着滑动背栅电压 $V_{\\text{BG}}$，你会看到转移曲线整体左右平移（正背偏降 $V_{\\text{th}}$ 提速，负背偏升 $V_{\\text{th}}$ 降漏电），同时减小 $t_{\\text{BOX}}$ 会放大这一调节灵敏度。"
+    ],
+    "equations": [
+     {
+      "name": "最大耗尽宽度与全耗尽判据",
+      "tex": "t_{\\text{Si}} < W_{d,\\max} = \\sqrt{\\frac{4 \\varepsilon_0 \\varepsilon_{\\text{Si}} \\phi_F}{q N_A}}, \\quad \\phi_F = \\frac{k_B T}{q} \\ln\\left(\\frac{N_A}{n_i}\\right)",
+      "meaning": "区分 FD-SOI 与 PD-SOI 的基本判据（耗尽近似、均匀掺杂）；当硅膜厚度小于 $W_{d,\\max}$ 时，整个沟道在达到阈值前即完全耗尽，无浮体中性区。",
+      "vars": [
+       [
+        "t_{\\text{Si}}",
+        "SOI 顶层硅膜厚度",
+        "\\text{cm}"
+       ],
+       [
+        "W_{d,\\max}",
+        "体硅强反型最大耗尽宽度",
+        "\\text{cm}"
+       ],
+       [
+        "\\phi_F",
+        "费米势（$n_i \\approx 1 \\times 10^{10}\\text{ cm}^{-3}$，精确值 $9.65 \\times 10^9\\text{ cm}^{-3}$）",
+        "\\text{V}"
+       ],
+       [
+        "N_A",
+        "硅膜受主掺杂浓度",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "FD-SOI 电容耦合因子与背栅调阈系数",
+      "tex": "\\gamma_{\\text{BG}} = \\frac{C_{\\text{Si}} C_{\\text{BOX}}}{C_{\\text{ox}} (C_{\\text{Si}} + C_{\\text{BOX}})} = \\frac{t_{\\text{ox}}}{t_{\\text{BOX}} + \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}}} t_{\\text{Si}}}, \\quad \\Delta V_{\\text{th}} \\approx -\\gamma_{\\text{BG}} \\Delta V_{\\text{BG}}",
+      "meaning": "由 Lim–Fossum 一维全耗尽模型导出，在背界面保持耗尽（未积累或反型）且忽略界面态时成立；$\\gamma_{\\text{BG}}$ 既给出背栅调节前栅阈值电压的灵敏度，也决定亚阈值摆幅因子。",
+      "vars": [
+       [
+        "\\gamma_{\\text{BG}}",
+        "背栅–前栅电容耦合系数（体偏置系数）",
+        "\\text{V/V}"
+       ],
+       [
+        "t_{\\text{ox}}, t_{\\text{BOX}}",
+        "前栅等效氧化层与埋氧层厚度",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\text{Si}}",
+        "顶层硅膜厚度",
+        "\\text{nm}"
+       ],
+       [
+        "\\Delta V_{\\text{th}}",
+        "前栅阈值电压偏移量",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta V_{\\text{BG}}",
+        "背栅（衬底阱）偏压变化量",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "FD-SOI 亚阈值摆幅",
+      "tex": "S = \\frac{k_B T}{q} \\ln(10) \\left(1 + \\gamma_{\\text{BG}}\\right)",
+      "meaning": "忽略界面态电容 $C_{\\text{it}}$ 时的理想长沟道 FD-SOI 亚阈值摆幅；由于 $\\gamma_{\\text{BG}} \\ll 1$，$S$ 极接近 300 K 的 $59.5\\text{ mV/dec}$ 下限，同时揭示了减小 $t_{\\text{BOX}}$ 在增强背偏调节与略微增大 $S$ 之间的权衡。",
+      "vars": [
+       [
+        "S",
+        "亚阈值摆幅",
+        "\\text{mV/dec}"
+       ],
+       [
+        "k_B T/q",
+        "300 K 热电压（$25.85\\text{ mV}$）",
+        "\\text{V}"
+       ],
+       [
+        "\\gamma_{\\text{BG}}",
+        "背栅–前栅电容耦合系数",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "FD-SOI 静电自然特征长度",
+      "tex": "\\lambda = \\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{\\varepsilon_{\\text{ox}}} t_{\\text{Si}} t_{\\text{ox}}}",
+      "meaning": "表征漏极电场横向渗入沟道的特征衰减尺度（厚 BOX 抛物线电势近似）；通常需满足栅长 $L_g \\gtrsim 4\\text{--}5\\,\\lambda$ 以有效抑制 DIBL 与短沟道效应。",
+      "vars": [
+       [
+        "\\lambda",
+        "静电自然特征长度",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}",
+        "硅与 $\\text{SiO}_2$ 介电常数之比（$11.7/3.9 = 3$）",
+        "1"
+       ],
+       [
+        "t_{\\text{Si}}",
+        "硅膜厚度",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "前栅等效氧化层厚度",
+        "\\text{nm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在全耗尽超薄硅膜中（忽略极低的沟道掺杂体电荷），沿垂直方向从前栅到背栅依次串联三个电容：前栅氧化层电容 $C_{\\text{ox}} = \\varepsilon_0 \\varepsilon_{\\text{ox}}/t_{\\text{ox}}$、全耗尽硅膜电容 $C_{\\text{Si}} = \\varepsilon_0 \\varepsilon_{\\text{Si}}/t_{\\text{Si}}$ 与埋氧电容 $C_{\\text{BOX}} = \\varepsilon_0 \\varepsilon_{\\text{ox}}/t_{\\text{BOX}}$。",
+     "硅膜与埋氧层的串联等效电容为 $C_{\\text{sub,eff}} = \\frac{C_{\\text{Si}} C_{\\text{BOX}}}{C_{\\text{Si}} + C_{\\text{BOX}}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{ox}}}{t_{\\text{BOX}} + (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}}) t_{\\text{Si}}}$。",
+     "由电容分压原理，前表面势 $\\psi_{s1}$ 随前栅压 $V_G$ 与背栅压 $V_{\\text{BG}}$ 的微小变化满足：$(C_{\\text{ox}} + C_{\\text{sub,eff}}) \\Delta \\psi_{s1} = C_{\\text{ox}} \\Delta V_G + C_{\\text{sub,eff}} \\Delta V_{\\text{BG}}$。",
+     "保持前表面势处于阈值条件（$\\Delta \\psi_{s1} = 0$），即得背栅偏压引起的前栅阈值漂移 $\\Delta V_{\\text{th}} = -\\frac{C_{\\text{sub,eff}}}{C_{\\text{ox}}} \\Delta V_{\\text{BG}} = -\\gamma_{\\text{BG}} \\Delta V_{\\text{BG}}$，其中 $\\gamma_{\\text{BG}} = \\frac{t_{\\text{ox}}}{t_{\\text{BOX}} + (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}}) t_{\\text{Si}}}$。",
+     "在亚阈值区固定背栅压（$\\Delta V_{\\text{BG}} = 0$），前栅压对表面势的控制效率为 $\\frac{\\partial V_G}{\\partial \\psi_{s1}} = 1 + \\frac{C_{\\text{sub,eff}}}{C_{\\text{ox}}} = 1 + \\gamma_{\\text{BG}}$，代入摆幅定义即得 $S = \\frac{k_B T}{q} \\ln(10)(1 + \\gamma_{\\text{BG}})$。",
+     "联立沟道二维泊松方程并对垂直方向作抛物线势分布近似（Yan 等，1992），沿沟道方向的静电势衰减满足特征长度 $\\lambda = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{Si}} t_{\\text{ox}}}$，直观说明减薄 $t_{\\text{Si}}$ 与 $t_{\\text{ox}}$ 是控制短沟道效应的关键。"
+    ],
+    "example": "考虑典型的 22 nm UTBB FD-SOI nMOS：前栅 $t_{\\text{ox}} = 1.5\\text{ nm}$、轻掺杂硅膜 $t_{\\text{Si}} = 6.0\\text{ nm}$（$N_A = 10^{15}\\text{ cm}^{-3}$）、埋氧层 $t_{\\text{BOX}} = 20\\text{ nm}$，300 K 下 $\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}} = 3.9/11.7 = 1/3$。第一步验证全耗尽：$\\phi_F = 0.02585 \\ln(10^{15}/10^{10}) = 0.298\\text{ V}$（采用精确 $n_i = 9.65 \\times 10^9\\text{ cm}^{-3}$ 时为 $0.299\\text{ V}$），$W_{d,\\max} = \\sqrt{\\frac{4 \\times 8.854 \\times 10^{-14} \\times 11.7 \\times 0.298}{1.602 \\times 10^{-19} \\times 10^{15}}} = 878\\text{ nm} \\gg 6.0\\text{ nm}$，完全耗尽。第二步求耦合系数：$\\gamma_{\\text{BG}} = \\frac{1.5}{20 + (1/3)(6.0)} = \\frac{1.5}{22.0} = 0.0682$（即 $68.2\\text{ mV/V}$）。第三步求理想亚阈值摆幅：$S = 59.5 \\times (1 + 0.0682) = 63.6\\text{ mV/dec}$。第四步看背栅动态调节：施加正向背偏 $\\Delta V_{\\text{BG}} = +2.0\\text{ V}$ 时，$\\Delta V_{\\text{th}} = -0.0682 \\times 2.0 = -136\\text{ mV}$（大幅提速）；改施反向背偏 $\\Delta V_{\\text{BG}} = -2.0\\text{ V}$ 使 $V_{\\text{th}}$ 抬高 $+136\\text{ mV}$，可将亚阈值漏电骤降 $10^{136/63.6} \\approx 138$ 倍！第五步自然特征长度 $\\lambda = \\sqrt{3 \\times 6.0 \\times 1.5} = 5.20\\text{ nm}$，保证在 $\\sim 20\\text{ nm}$ 栅长下仍具优良短沟道控制。",
+    "numbers": "现代 UTBB FD-SOI（如 22FDX）：$t_{\\text{Si}} \\approx 5\\text{--}7\\text{ nm}$，$t_{\\text{BOX}} \\approx 10\\text{--}25\\text{ nm}$，亚阈值摆幅 $S \\approx 63\\text{--}68\\text{ mV/dec}$，背偏调阈系数 $\\gamma_{\\text{BG}} \\approx 70\\text{--}85\\text{ mV/V}$，允许背偏范围达 $\\pm 2\\text{--}3\\text{ V}$。",
+    "history": "SOI 概念始于 20 世纪 60–70 年代的蓝宝石上硅（SOS），1995 年法国 Leti 的 Michel Bruel 发明氢离子注入剥离的 Smart Cut 晶圆键合技术后，低缺陷超薄 SOI 晶圆才走向大规模商业化。1998 年起 IBM 率先将 PD-SOI 用于 PowerPC 处理器，随后 STMicroelectronics 与 GlobalFoundries 发展出 28 nm/22 nm UTBB FD-SOI 平台，成为平面器件延续至超低功耗与射频时代的重要路线。",
+    "applications": "FD-SOI 广泛应用于超低功耗物联网（IoT）MCU、汽车电子微控制器、5G 毫米波射频前端（低寄生电容、高 $f_{\\max}$）以及抗辐射航天芯片；PD-SOI 亦广泛用于射频开关与硅光子集成平台。",
+    "misconceptions": [
+     "误区：“只要衬底是 SOI，就一定没有浮体效应（kink effect）。”纠正：只有全耗尽的 FD-SOI 才消除了中性浮体；硅膜较厚的 PD-SOI 反而存在典型的浮体充放电、kink 翘曲与历史效应。",
+     "误区：“FD-SOI 的埋氧层越厚越好，因为隔离更彻底。”纠正：过厚的 BOX 不仅会削弱背栅调阈能力，还会让漏极电力线穿过厚氧化层绕回沟道底部（增大 DIBL）并加剧自热效应，因此现代 FD-SOI 刻意采用超薄埋氧（UTBB, $10\\text{--}25\\text{ nm}$）。",
+     "误区：“FD-SOI 和体硅一样，只能施加很小的正向体偏压（$< 0.5\\text{ V}$），否则会烧毁器件。”纠正：体硅受限于体–源 pn 结在约 $0.6\\text{ V}$ 正向导通，而 FD-SOI 的背栅与沟道之间隔着绝缘埋氧层 BOX，不会产生体–源正向结电流，因此可安全施加高达 $2\\text{--}3\\text{ V}$ 的正背偏压。"
+    ],
+    "quiz": [
+     {
+      "q": "在 UTBB FD-SOI 晶体管中，将埋氧层厚度 $t_{\\text{BOX}}$ 从 $100\\text{ nm}$ 减薄到 $20\\text{ nm}$ 会带来什么主要效果？",
+      "options": [
+       "使器件退化为部分耗尽 PD-SOI 并诱发 kink 效应",
+       "显著增强背栅偏压调节前栅阈值电压的灵敏度 $\\gamma_{\\text{BG}}$，并改善对漏极穿通电场的底部屏蔽",
+       "完全消除亚阈值漏电，使摆幅降至 $30\\text{ mV/dec}$",
+       "使硅膜热导率降低为原来的五分之一"
+      ],
+      "answer": 1,
+      "explain": "由 $\\gamma_{\\text{BG}} = t_{\\text{ox}}/[t_{\\text{BOX}} + (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}}) t_{\\text{Si}}]$ 可知，减薄 $t_{\\text{BOX}}$ 能大幅提高背栅调阈效率，同时让接地背平面更贴近沟道以抑制漏极经 BOX 耦合的 DIBL，并减轻自热。"
+     },
+     {
+      "q": "相比体硅 MOSFET，为什么 UTBB FD-SOI 可以施加高达 $+2\\text{ V}$ 的正向背栅偏压来动态降低 $V_{\\text{th}}$？",
+      "options": [
+       "因为硅在薄膜中的开启电压高达 $3\\text{ V}$",
+       "因为埋氧层（BOX）将背栅与源/沟道完全电学隔离，不会发生正向 pn 结导通大电流",
+       "因为 FD-SOI 没有源极与漏极",
+       "因为正背偏压只在低温下有效"
+      ],
+      "answer": 1,
+      "explain": "体硅中正向体偏压超过 $\\sim 0.5\\text{--}0.6\\text{ V}$ 会令源–体 pn 结正向导通产生巨大漏电流甚至闩锁；FD-SOI 的绝缘 BOX 阻断了直流通道，允许宽范围正/反背偏压调控。"
+     },
+     {
+      "q": "关于 SOI 器件中存在的“自热效应”（Self-Heating），其主要物理根源是？",
+      "options": [
+       "埋氧层 $\\text{SiO}_2$ 的热导率比单晶硅低约两个数量级，阻碍沟道焦耳热向衬底散出",
+       "SOI 器件的静态漏电比体硅高 $1000$ 倍",
+       "超薄硅膜内的电子不能与晶格声子交换能量",
+       "埋氧层自身在直流偏置下大量发热"
+      ],
+      "answer": 0,
+      "explain": "$\\text{SiO}_2$ 热导率仅约 $1.4\\text{ W/(m}\\cdot\\text{K)}$，远低于单晶硅的 $\\approx 148\\text{ W/(m}\\cdot\\text{K)}$，导致沟道区产生的焦耳热难以向下传导，局部结温升高。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "Silicon-on-Insulator (SOI) isolates a thin silicon channel above a Buried Oxide (BOX); when the silicon film is thinner than the maximum depletion width (Fully Depleted FD-SOI), floating-body effects and random dopant fluctuations vanish, unlocking near-ideal $60\\text{ mV/dec}$ subthreshold swing, strong short-channel immunity, and wide-range back-gate $V_{\\text{th}}$ tuning.",
+    "analogy": "Picture a bulk MOSFET as a bridge built over soft mud: drain electric fields seep underground toward the source (causing DIBL), and a deep depletion layer slows down switching. SOI slides a rigid insulating slate (the Buried Oxide) right beneath the bridge, blocking subsurface leakage paths; in ultra-thin FD-SOI, the silicon film on top is so thin that no trapped pocket of neutral water (floating body) can pool, and you can even apply a voltage underneath the slate (back-gate bias) like a dimmer dial to adjust the transistor's threshold on the fly. The analogy leaves out a key thermal drawback: $\\text{SiO}_2$ conducts heat roughly $100\\times$ worse than silicon, so the insulating slate also acts like a blanket that traps channel heat (self-heating).",
+    "principle": [
+     "A Silicon-on-Insulator (SOI) MOSFET sits inside a thin single-crystal silicon film (thickness $t_{\\text{Si}}$) resting on an insulating Buried Oxide (BOX, typically $\\text{SiO}_2$) over a handle wafer. Because the source and drain junctions terminate directly on the BOX, junction capacitance drops sharply, CMOS latch-up disappears, and soft-error radiation immunity improves dramatically.",
+     "SOI devices split into two regimes depending on $t_{\\text{Si}}$ versus the maximum depletion width $W_{d,\\max}$. In Partially Depleted SOI (PD-SOI, $t_{\\text{Si}} > W_{d,\\max}$, typically $50\\text{--}150\\text{ nm}$), an undepleted quasi-neutral region remains at the bottom of the silicon film, isolated by the BOX as a 'floating body.' Impact-ionization holes near the drain accumulate in this floating body, raising its potential, abruptly lowering $V_{\\text{th}}$, and creating the signature saturation 'kink effect' and history-dependent threshold drift. In Fully Depleted SOI (FD-SOI, $t_{\\text{Si}} < W_{d,\\max}$—in modern UTBB FD-SOI, $t_{\\text{Si}} \\approx 5\\text{--}7\\text{ nm}$ with a nearly undoped channel $N_A \\sim 10^{15}\\text{ cm}^{-3}$), the entire silicon film depletes before threshold, eliminating both the floating-body kink and random dopant fluctuations (RDF).",
+     "Full depletion delivers three major electrostatic gains: (1) the depleted silicon capacitance $C_{\\text{Si}} = \\varepsilon_0 \\varepsilon_{\\text{Si}}/t_{\\text{Si}}$ sits in series with the much smaller BOX capacitance $C_{\\text{BOX}} = \\varepsilon_0 \\varepsilon_{\\text{ox}}/t_{\\text{BOX}}$, keeping the net substrate coupling $C_{\\text{sub,eff}} \\ll C_{\\text{ox}}$ and driving the subthreshold swing down to $\\sim 62\\text{--}66\\text{ mV/dec}$ (near the $60\\text{ mV/dec}$ 300 K floor); (2) the electrostatic natural length $\\lambda = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{Si}} t_{\\text{ox}}}$ shrinks to $\\sim 5\\text{ nm}$, suppressing DIBL and $V_{\\text{th}}$ roll-off without heavy channel doping; and (3) with an ultra-thin BOX ($10\\text{--}25\\text{ nm}$) above a doped back-plane well, the substrate becomes a second electrostatic gate. Because the BOX blocks forward-bias diode current, designers can apply $\\pm 2\\text{--}3\\text{ V}$ of forward or reverse back-gate bias $V_{\\text{BG}}$ to trade speed for ultra-low leakage dynamically.",
+     "The main trade-off is thermal: $\\text{SiO}_2$'s low thermal conductivity ($\\approx 1.4\\text{ W/(m}\\cdot\\text{K)}$ vs. $\\approx 148\\text{ W/(m}\\cdot\\text{K)}$ for Si) impedes heat removal, causing channel self-heating at high power. In the interactive animation, reduce $t_{\\text{Si}}$ across $W_{d,\\max}$ to watch the neutral floating body disappear, the output-curve kink flatten out, and the subthreshold slope steepen; then sweep $V_{\\text{BG}}$ to see the transfer curve slide left (forward boost) or right (leakage cutoff), with thinner $t_{\\text{BOX}}$ amplifying the tuning sensitivity."
+    ],
+    "equations": [
+     {
+      "name": "Full-Depletion Criterion & Maximum Depletion Width",
+      "tex": "t_{\\text{Si}} < W_{d,\\max} = \\sqrt{\\frac{4 \\varepsilon_0 \\varepsilon_{\\text{Si}} \\phi_F}{q N_A}}, \\quad \\phi_F = \\frac{k_B T}{q} \\ln\\left(\\frac{N_A}{n_i}\\right)",
+      "meaning": "Separates FD-SOI from PD-SOI under the uniform-doping depletion approximation; when $t_{\\text{Si}} < W_{d,\\max}$, the body fully depletes before threshold, removing any neutral floating body.",
+      "vars": [
+       [
+        "t_{\\text{Si}}",
+        "Top silicon film thickness",
+        "\\text{cm}"
+       ],
+       [
+        "W_{d,\\max}",
+        "Maximum bulk depletion width",
+        "\\text{cm}"
+       ],
+       [
+        "\\phi_F",
+        "Fermi potential ($n_i \\approx 1 \\times 10^{10}\\text{ cm}^{-3}$, modern $9.65 \\times 10^9\\text{ cm}^{-3}$)",
+        "\\text{V}"
+       ],
+       [
+        "N_A",
+        "Channel acceptor doping concentration",
+        "\\text{cm}^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "Back-Gate Coupling Factor & Threshold Shift",
+      "tex": "\\gamma_{\\text{BG}} = \\frac{C_{\\text{Si}} C_{\\text{BOX}}}{C_{\\text{ox}}(C_{\\text{Si}} + C_{\\text{BOX}})} = \\frac{t_{\\text{ox}}}{t_{\\text{BOX}} + \\frac{\\varepsilon_{\\text{ox}}}{\\varepsilon_{\\text{Si}}} t_{\\text{Si}}}, \\quad \\Delta V_{\\text{th}} \\approx -\\gamma_{\\text{BG}} \\Delta V_{\\text{BG}}",
+      "meaning": "From the 1D Lim–Fossum fully depleted model when the back interface remains depleted (neither accumulated nor inverted) and interface traps are negligible; $\\gamma_{\\text{BG}}$ sets both back-gate $V_{\\text{th}}$ tuning sensitivity and the subthreshold swing factor.",
+      "vars": [
+       [
+        "\\gamma_{\\text{BG}}",
+        "Back-gate body-bias coupling coefficient",
+        "\\text{V/V}"
+       ],
+       [
+        "t_{\\text{ox}}, t_{\\text{BOX}}",
+        "Front gate EOT and buried oxide thickness",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\text{Si}}",
+        "Top silicon body thickness",
+        "\\text{nm}"
+       ],
+       [
+        "\\Delta V_{\\text{th}}",
+        "Front-gate threshold voltage shift",
+        "\\text{V}"
+       ],
+       [
+        "\\Delta V_{\\text{BG}}",
+        "Applied back-gate bias change",
+        "\\text{V}"
+       ]
+      ]
+     },
+     {
+      "name": "FD-SOI Subthreshold Swing",
+      "tex": "S = \\frac{k_B T}{q} \\ln(10) \\left(1 + \\gamma_{\\text{BG}}\\right)",
+      "meaning": "Long-channel FD-SOI subthreshold swing neglecting interface trap capacitance ($C_{\\text{it}} = 0$); because $\\gamma_{\\text{BG}} \\ll 1$, $S$ sits close to $59.5\\text{ mV/dec}$ at 300 K, exposing the modest trade-off between thinning $t_{\\text{BOX}}$ for stronger back-biasing and slightly raising $S$.",
+      "vars": [
+       [
+        "S",
+        "Subthreshold swing",
+        "\\text{mV/dec}"
+       ],
+       [
+        "k_B T/q",
+        "Thermal voltage at 300 K ($25.85\\text{ mV}$)",
+        "\\text{V}"
+       ],
+       [
+        "\\gamma_{\\text{BG}}",
+        "Back-gate capacitive coupling factor",
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "Electrostatic Natural Length",
+      "tex": "\\lambda = \\sqrt{\\frac{\\varepsilon_{\\text{Si}}}{\\varepsilon_{\\text{ox}}} t_{\\text{Si}} t_{\\text{ox}}}",
+      "meaning": "Characteristic lateral decay length of drain fields into the channel (parabolic-potential approximation for thick BOX); maintaining $L_g \\gtrsim 4\\text{--}5\\,\\lambda$ keeps DIBL and $V_{\\text{th}}$ roll-off well controlled.",
+      "vars": [
+       [
+        "\\lambda",
+        "Electrostatic natural scaling length",
+        "\\text{nm}"
+       ],
+       [
+        "\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}",
+        "Permittivity ratio ($11.7/3.9 = 3$)",
+        "1"
+       ],
+       [
+        "t_{\\text{Si}}",
+        "Silicon film thickness",
+        "\\text{nm}"
+       ],
+       [
+        "t_{\\text{ox}}",
+        "Front-gate equivalent oxide thickness",
+        "\\text{nm}"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Across the fully depleted body (neglecting tiny channel dopant charge), three capacitances act in series between front gate and back plane: $C_{\\text{ox}} = \\varepsilon_0 \\varepsilon_{\\text{ox}}/t_{\\text{ox}}$, $C_{\\text{Si}} = \\varepsilon_0 \\varepsilon_{\\text{Si}}/t_{\\text{Si}}$, and $C_{\\text{BOX}} = \\varepsilon_0 \\varepsilon_{\\text{ox}}/t_{\\text{BOX}}$.",
+     "Combine the depleted silicon and BOX in series: $C_{\\text{sub,eff}} = \\frac{C_{\\text{Si}} C_{\\text{BOX}}}{C_{\\text{Si}} + C_{\\text{BOX}}} = \\frac{\\varepsilon_0 \\varepsilon_{\\text{ox}}}{t_{\\text{BOX}} + (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}}) t_{\\text{Si}}}$.",
+     "By capacitive division, small changes in front-surface potential $\\psi_{s1}$ satisfy $(C_{\\text{ox}} + C_{\\text{sub,eff}})\\Delta\\psi_{s1} = C_{\\text{ox}}\\Delta V_G + C_{\\text{sub,eff}}\\Delta V_{\\text{BG}}$.",
+     "Holding the front surface at threshold ($\\Delta\\psi_{s1} = 0$) gives the threshold shift with back-gate bias: $\\Delta V_{\\text{th}} = -\\frac{C_{\\text{sub,eff}}}{C_{\\text{ox}}}\\Delta V_{\\text{BG}} = -\\gamma_{\\text{BG}}\\Delta V_{\\text{BG}}$, where $\\gamma_{\\text{BG}} = \\frac{t_{\\text{ox}}}{t_{\\text{BOX}} + (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}}) t_{\\text{Si}}}$.",
+     "In subthreshold at fixed $V_{\\text{BG}}$ ($\\Delta V_{\\text{BG}} = 0$), $\\frac{\\partial V_G}{\\partial \\psi_{s1}} = 1 + \\frac{C_{\\text{sub,eff}}}{C_{\\text{ox}}} = 1 + \\gamma_{\\text{BG}}$, directly giving $S = \\frac{k_B T}{q}\\ln(10)(1 + \\gamma_{\\text{BG}})$.",
+     "Solving the 2D Poisson equation with a parabolic vertical potential approximation (Yan et al., 1992) yields the lateral potential decay length $\\lambda = \\sqrt{(\\varepsilon_{\\text{Si}}/\\varepsilon_{\\text{ox}}) t_{\\text{Si}} t_{\\text{ox}}}$, showing why thinning $t_{\\text{Si}}$ tightens short-channel control."
+    ],
+    "example": "Consider a 22 nm UTBB FD-SOI nMOSFET with front-gate $t_{\\text{ox}} = 1.5\\text{ nm}$, lightly doped body $t_{\\text{Si}} = 6.0\\text{ nm}$ ($N_A = 10^{15}\\text{ cm}^{-3}$), and $t_{\\text{BOX}} = 20\\text{ nm}$ at 300 K ($\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}} = 3.9/11.7 = 1/3$). First, verify full depletion: $\\phi_F = 0.02585\\ln(10^{15}/10^{10}) = 0.298\\text{ V}$ ($0.299\\text{ V}$ using $n_i = 9.65 \\times 10^9\\text{ cm}^{-3}$), giving $W_{d,\\max} = \\sqrt{\\frac{4 \\times 8.854 \\times 10^{-14} \\times 11.7 \\times 0.298}{1.602 \\times 10^{-19} \\times 10^{15}}} = 878\\text{ nm} \\gg 6.0\\text{ nm}$. Second, find the back-gate coupling factor: $\\gamma_{\\text{BG}} = \\frac{1.5}{20 + (1/3)(6.0)} = \\frac{1.5}{22.0} = 0.0682$ ($68.2\\text{ mV/V}$). Third, ideal subthreshold swing is $S = 59.5 \\times (1 + 0.0682) = 63.6\\text{ mV/dec}$. Fourth, applying forward back-bias $\\Delta V_{\\text{BG}} = +2.0\\text{ V}$ shifts $\\Delta V_{\\text{th}} = -0.0682 \\times 2.0 = -136\\text{ mV}$ for speed boost; reversing to $\\Delta V_{\\text{BG}} = -2.0\\text{ V}$ raises $V_{\\text{th}}$ by $+136\\text{ mV}$, cutting subthreshold leakage by $10^{136/63.6} \\approx 138\\times$. Fifth, natural length is $\\lambda = \\sqrt{3 \\times 6.0 \\times 1.5} = 5.20\\text{ nm}$, maintaining solid electrostatic control down to $L_g \\approx 20\\text{ nm}$.",
+    "numbers": "Modern UTBB FD-SOI (e.g., 22FDX): $t_{\\text{Si}} \\approx 5\\text{--}7\\text{ nm}$, $t_{\\text{BOX}} \\approx 10\\text{--}25\\text{ nm}$, $S \\approx 63\\text{--}68\\text{ mV/dec}$, back-bias factor $\\gamma_{\\text{BG}} \\approx 70\\text{--}85\\text{ mV/V}$ across $\\pm 2\\text{--}3\\text{ V}$.",
+    "history": "SOI began with silicon-on-sapphire in the 1960s–70s, but commercial thin-film SOI took off after Michel Bruel at CEA-Leti invented the hydrogen-implant Smart Cut wafer-transfer process in 1995. IBM deployed PD-SOI in PowerPC processors starting around 1998, while STMicroelectronics and GlobalFoundries later matured 28 nm/22 nm UTBB FD-SOI as a low-power, RF-capable planar alternative to FinFETs.",
+    "applications": "FD-SOI excels in ultra-low-power IoT microcontrollers, automotive MCUs, 5G mmWave RF front-ends (low parasitics, high $f_{\\max}$), and radiation-hardened aerospace electronics; PD-SOI also powers RF switches and silicon photonics.",
+    "misconceptions": [
+     "Misconception: 'Any SOI transistor is automatically free of the floating-body kink effect.' Correction: Only fully depleted FD-SOI eliminates the neutral floating body; thicker PD-SOI exhibits pronounced floating-body charging, output kinks, and history effects.",
+     "Misconception: 'Making the buried oxide as thick as possible is always better for FD-SOI.' Correction: A very thick BOX weakens back-gate tuning, lets drain electric fields fringe underneath the channel through the BOX (worsening DIBL), and aggravates self-heating—which is why modern FD-SOI uses ultra-thin BOX ($10\\text{--}25\\text{ nm}$).",
+     "Misconception: 'Like bulk CMOS, FD-SOI cannot tolerate forward body bias above $\\sim 0.5\\text{ V}$.' Correction: Bulk CMOS is limited by forward conduction of the body–source pn junction, whereas FD-SOI's insulating BOX blocks DC body current, enabling safe forward back-bias up to $2\\text{--}3\\text{ V}$."
+    ],
+    "quiz": [
+     {
+      "q": "In a UTBB FD-SOI MOSFET, what is the main benefit of thinning the buried oxide $t_{\\text{BOX}}$ from $100\\text{ nm}$ down to $20\\text{ nm}$?",
+      "options": [
+       "It converts the device into PD-SOI and introduces a beneficial kink effect",
+       "It strengthens back-gate $V_{\\text{th}}$ tuning sensitivity ($\\gamma_{\\text{BG}}$), improves bottom-side screening against drain DIBL, and eases self-heating",
+       "It lowers the subthreshold swing below the $60\\text{ mV/dec}$ thermal limit",
+       "It reduces the thermal conductivity of the silicon film fivefold"
+      ],
+      "answer": 1,
+      "explain": "Since $\\gamma_{\\text{BG}} = t_{\\text{ox}}/[t_{\\text{BOX}} + (\\varepsilon_{\\text{ox}}/\\varepsilon_{\\text{Si}})t_{\\text{Si}}]$, a thinner BOX boosts back-bias efficiency, keeps the grounded back plane close to screen drain fringing fields, and lowers thermal resistance."
+     },
+     {
+      "q": "Why can UTBB FD-SOI safely use $+2\\text{ V}$ of forward back-gate bias to lower $V_{\\text{th}}$, whereas bulk CMOS cannot?",
+      "options": [
+       "Thin silicon has a $3\\text{ V}$ diode turn-on voltage",
+       "The insulating BOX blocks DC current between the back gate and source/channel, preventing forward pn-junction conduction",
+       "FD-SOI transistors have no source or drain junctions",
+       "Forward back-bias only works at cryogenic temperatures"
+      ],
+      "answer": 1,
+      "explain": "In bulk CMOS, forward body bias above $\\sim 0.5\\text{--}0.6\\text{ V}$ turns on the source–body diode and risks latch-up; in FD-SOI, the BOX completely isolates the back plane electrostatically."
+     },
+     {
+      "q": "What is the primary physical cause of self-heating in SOI MOSFETs?",
+      "options": [
+       "The thermal conductivity of $\\text{SiO}_2$ is roughly $100\\times$ lower than that of crystalline silicon, impeding heat flow into the substrate",
+       "SOI static leakage is $1000\\times$ higher than bulk silicon",
+       "Electrons in thin silicon films cannot scatter with phonons",
+       "The buried oxide generates Joule heat under DC bias"
+      ],
+      "answer": 0,
+      "explain": "Because $\\text{SiO}_2$ conducts heat poorly ($\\approx 1.4\\text{ W/(m}\\cdot\\text{K)}$ vs. $\\approx 148\\text{ W/(m}\\cdot\\text{K)}$ for Si), Joule heat dissipated in the thin channel cannot escape easily downward, raising local channel temperature."
+     }
+    ]
+   }
+  }
+ }
+}
