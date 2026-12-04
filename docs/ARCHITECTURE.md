@@ -24,7 +24,7 @@ Never edit files owned by someone else; write findings into `docs/REVIEW-<who>.m
 交叉审查 / cross-review：Codex 用 `DevPhys` 数值核对 Antigravity 的公式与典型数值；Antigravity 审查动画字幕与物理表述；Claude 审查物理模型的适用范围与 UI。
 
 Script load order in `index.html`:
-`vendor/katex/katex.min.js`(optional), `data/catalog.js`, `data/text.zh.js`, `data/text.en.js`, `js/ui-strings.js`, `js/math.js`, `js/phys.js`, `js/anim/core.js`, `js/anim/plot.js`, `js/anim/labs-*.js`, `js/anim/api.js`, `js/app.js`.
+`vendor/katex/katex.min.js`(optional), `data/catalog.js`, `data/text.zh.js`, `data/text.en.js`, `js/ui-strings.js`, `js/math.js`, `js/phys.js`, `js/anim/core.js`, `js/anim/physx.js`, `js/anim/labs-*.js`, `js/anim/api.js`, `js/app.js`.
 
 ## 2. 单位与常数 / Units & constants (rigour rules)
 
@@ -82,6 +82,23 @@ lab.onCaption = (text) => {}                         // optional
 DevAnim.thumbnail(canvas, id)                        // static preview for the library grid
 ```
 每个 lab 自带参数滑块（掺杂、偏压、温度、栅长……），滑块驱动 `DevPhys` 实时重算并画能带图 / I–V / 剖面载流子动画等。容器宽度由 CSS 决定；lab 自己处理 devicePixelRatio 与 resize。
+
+| 文件 / File | 内容 / Contents |
+|---|---|
+| `core.js` → `DevLabs` | canvas 绘图助手（`panel`, `plot`, `bandDiagram`, 载流子/光子精灵, 自动换行 `text`）、配色 `COL`、滑块/选择控件、`DevLabs.define(id, spec)` 注册表。超出坐标轴的点/线/标签被夹到边缘并加箭头。 |
+| `physx.js` → `DevX` | labs 到 `DevPhys` 的薄适配层：DevPhys 签名变化只需改这里。 |
+| `labs-basics.js` | 能带、有效质量、载流子统计、漂移/扩散、霍尔效应等 |
+| `labs-pn.js` | pn 结平衡/偏置、结电容、击穿、齐纳、开关、肖特基 |
+| `labs-bjt.js` | BJT 工作原理、Early 效应、HBT 等 |
+| `labs-mos.js` | MOS 电容、MOSFET I–V、亚阈值、JFET/MESFET |
+| `labs-scaling.js` | 短沟道效应（速度饱和、V_T roll-off、DIBL、穿通、GIDL、栅漏电、EOT）、缩放规律、应变、SOI、FinFET/GAA/CFET、TFET、NCFET、2D FET |
+| `labs-power.js` | PIN、功率 MOSFET/超结、LDMOS、IGBT、晶闸管、宽禁带、SiC MOSFET、GaN HEMT |
+| `labs-opto.js` | 光吸收、光电二极管、APD、太阳能电池、LED、激光二极管、图像传感器 |
+| `labs-memory.js` | SRAM、DRAM、Flash、3D NAND、FeFET、RRAM/PCM、MRAM |
+| `labs-reliab.js` | 热载流子、BTI、TDDB、闩锁、ESD、自热、噪声 |
+| `api.js` → `DevAnim` | 对外 API（上面的代码块） |
+
+Lab spec: `DevLabs.define(id, { params, choices, resetOn, init(S,P,M), model(P), step(S,dt,P,M), draw(g,S,P,M), caption(P,M,S) })` — `model` 是纯函数（可被 `tests/anim.smoke.js` 校验），`caption` 每帧重算，读数必须与画面一致。
 
 ## 5. DevText (Antigravity) — `data/text.zh.js`, `data/text.en.js`
 
