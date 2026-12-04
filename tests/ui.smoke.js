@@ -92,7 +92,7 @@ async function browserCheck() {
           misconceptions: ['Current need not flow'], quiz: [{ q: 'Which is $1+1$?', options: ['1', '2'], answer: 1, explain: 'It is $2$.' }]
         } } }, zh: {}
       };
-      Object.defineProperty(window, 'DevText', { get: () => text, set: () => {} });
+      Object.defineProperty(window, 'DevText', { get: () => Object.freeze(text), set: () => {} });
       const anim = {
         has: id => id === 'pn_equilibrium',
         createLab(container, id, { lang }) {
