@@ -14,8 +14,11 @@
     choices: [{ k: 'mode', zh: '状态', en: 'Condition', opts: [['hold', '保持（WL = 0）', 'hold (WL = 0)'], ['read', '读（WL = 1，BL 预充电）', 'read (WL = 1, BLs precharged)']] }],
     model(P) {
       const Vt = 0.3, g = 0.08 * P.Vdd / 0.9;
-      // inverter VTC (logistic); in read mode the '0' level is lifted to Vread by the pass-gate/pull-down divider
-      const vread = P.mode === 'read' ? P.Vdd * 0.7 / (1 + P.beta) : 0;
+      // inverter VTC (logistic); in read mode the '0' node settles where the pass gate (saturated, V_GS = V_DS = V_DD − V)
+      // and the pull-down (linear, V_GS = V_DD) carry the same square-law current:
+      //   ½(V_DD − V − V_T)² = β[(V_DD − V_T)V − ½V²]   (β = W_PD/W_PG, equal V_T and k')
+      const readV = () => { const ov = Math.max(0, P.Vdd - Vt); let lo = 0, hi = ov; for (let i = 0; i < 60; i++) { const v = (lo + hi) / 2, d = 0.5 * (ov - v) ** 2 - P.beta * (ov * v - 0.5 * v * v); d > 0 ? (lo = v) : (hi = v); } return (lo + hi) / 2; };
+      const vread = P.mode === 'read' ? readV() : 0;
       const f = (vin, off) => vread + (P.Vdd - vread) * sig(-(vin - (P.Vdd / 2 + off)) / (g * 0.35));
       // SNM by Seevinck's method: rotate 45°, largest separation of the two curves in each lobe, divided by √2
       const snm = (o1, o2) => {
@@ -42,17 +45,17 @@
       inv(cx, cy - 36, false); inv(cx, cy + 36, true);
       g.line(cx + 24, cy - 36, cx + 70, cy - 36, COL.text, 2); g.line(cx + 70, cy - 36, cx + 70, cy + 36, COL.text, 2); g.line(cx + 70, cy + 36, cx + 20, cy + 36, COL.text, 2);
       g.line(cx - 24, cy + 36, cx - 70, cy + 36, COL.text, 2); g.line(cx - 70, cy + 36, cx - 70, cy - 36, COL.text, 2); g.line(cx - 70, cy - 36, cx - 20, cy - 36, COL.text, 2);
-      g.text('Q = 1', cx + 78, cy, { size: 12, color: COL.a1 }); g.text('Q̄ = 0', cx - 78, cy, { size: 12, color: COL.h, align: 'right' });
+      g.text('Q = 1', cx + 76, cy - 16, { size: 12, color: COL.a1 }); g.text('= 0', cx - 76, cy - 16, { size: 12, color: COL.h, align: 'right' }); g.text('Q', cx - 76 - g.ctx.measureText('= 0').width - 3, cy - 16, { size: 12, color: COL.h, align: 'right', bar: true });
       // pass gates & bitlines
       const xbl = cx + 140, xblb = cx - 140;
       g.line(xbl, r.y + 40, xbl, r.y + r.h - 90, COL.metal, 2); g.line(xblb, r.y + 40, xblb, r.y + r.h - 90, COL.metal, 2);
-      g.text('BL', xbl, r.y + 34, { align: 'center' }); g.text('BL̄', xblb, r.y + 34, { align: 'center' });
+      g.text('BL', xbl, r.y + 34, { align: 'center' }); g.text('BL', xblb, r.y + 34, { align: 'center', bar: true });
       g.line(r.x + 20, cy + 90, r.x + r.w - 20, cy + 90, read ? COL.ef : COL.dim, 2.5); g.text('WL', r.x + 24, cy + 82, { size: 11, color: read ? COL.ef : COL.dim });
       [[cx + 70, xbl], [cx - 70, xblb]].forEach(([a, b]) => { g.line(a, cy, (a + b) / 2 - 10, cy, COL.text, 2); g.rect((a + b) / 2 - 10, cy - 10, 20, 20, read ? 'rgba(255,209,102,0.3)' : 'rgba(135,150,168,0.15)', read ? COL.ef : COL.dim); g.line((a + b) / 2 + 10, cy, b, cy, COL.text, 2); g.line((a + b) / 2, cy + 10, (a + b) / 2, cy + 90, read ? COL.ef : COL.dim, 1, [2, 2]); });
       if (read) { const u = (S.t * 0.7) % 1; g.electron(xblb, r.y + 60 + u * 40, 3); g.electron(xblb + u * (cx - 70 - xblb) * 0.5, cy, 3); g.text(tr('BL̄ 经 PG→PD 放电：读出“0”', 'BL̄ discharges through PG→PD: read "0"'), cx, r.y + r.h - 70, { size: 11, align: 'center', color: COL.ef }); g.text(tr(`读干扰：Q̄ 节点被抬高到 ≈ ${(M.vread * 1000).toFixed(0)} mV（β 越大越低）`, `read disturb: Q̄ lifts to ≈ ${(M.vread * 1000).toFixed(0)} mV (lower for larger β)`), cx, r.y + r.h - 50, { size: 11, align: 'center', color: COL.h }); }
       void bit; void Q;
       g.text(tr(`静态噪声容限 SNM = ${(M.SNM * 1000).toFixed(0)} mV（无失配 ${(M.SNM0 * 1000).toFixed(0)} mV）`, `static noise margin SNM = ${(M.SNM * 1000).toFixed(0)} mV (no mismatch ${(M.SNM0 * 1000).toFixed(0)} mV)`), cx, r.y + r.h - 22, { size: 12.5, align: 'center', color: M.SNM > 0.05 * P.Vdd ? COL.a1 : COL.h });
-      const side = Math.min(w - lw - 8, hh - 12), Pb = g.plot({ x: lw + 2 + (w - lw - 8 - side) / 2, y: 6, w: side, h: side, margin: { l: 48, r: 48 - 38, t: 22, b: 30 + 8 } }, { x: [0, P.Vdd], y: [0, P.Vdd], title: tr('“蝴蝶曲线”：两条 VTC 互为镜像，内切最大正方形 = SNM', 'Butterfly curve: two mirrored VTCs; the largest inscribed square = SNM'), xl: 'V_Q (V)', yl: 'V_Q̄ (V)' });
+      const side = Math.min(w - lw - 8, hh - 12), Pb = g.plot({ x: lw + 2 + (w - lw - 8 - side) / 2, y: 6, w: side, h: side }, { margin: { l: 48, r: 10, t: 28, b: 30 }, x: [0, P.Vdd], y: [0, P.Vdd], title: tr('“蝴蝶曲线”：两条 VTC 互为镜像，内切最大正方形 = SNM', 'Butterfly curve: two mirrored VTCs; the largest inscribed square = SNM'), xl: 'V_Q (V)', yl: 'V_Q̄ (V)' });
       const o1 = -P.dvt * 1e-3 / 2, o2 = P.dvt * 1e-3 / 2;
       Pb.fn((x) => M.f(x, o1), COL.a4, 2.5);
       const ys = [], xs = []; for (let i = 0; i <= 200; i++) { const y = P.Vdd * i / 200; ys.push(y); xs.push(M.f(y, o2)); } Pb.curve(xs, ys, COL.a3, 2.5);

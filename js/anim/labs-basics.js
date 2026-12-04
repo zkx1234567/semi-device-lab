@@ -617,11 +617,11 @@
       g.text(tr('→ 霍尔电压符号直接告诉你多子是电子还是空穴', '→ the sign of V_H tells you whether carriers are electrons or holes'), r.x + r.w / 2, by + bh + 58, { size: 11, color: COL.dim, align: 'center' });
       // voltmeter
       const vm = M.VH * q;
-      g.text(`V_H = ${(vm * 1000).toFixed(2)} mV`, r.x + r.w / 2, r.y + 40, { size: 16, align: 'center', color: P.B > 0 ? (vm < 0 ? COL.e : COL.h) : COL.dim, bold: true });
+      g.text(tr(`电压表 V_H(t) = ${(vm * 1000).toFixed(2)} mV`, `meter V_H(t) = ${(vm * 1000).toFixed(2)} mV`), r.x + r.w / 2, r.y + 40, { size: 16, align: 'center', color: P.B > 0 ? (vm < 0 ? COL.e : COL.h) : COL.dim, bold: true });
       if (P.B === 0) g.text(tr('B = 0：无洛伦兹力，载流子直线通过，没有霍尔电压', 'B = 0: no Lorentz force, carriers go straight, no Hall voltage'), r.x + r.w / 2, r.y + 58, { size: 11, align: 'center', color: COL.dim });
       const rp = g.panel(lw + 2, 6, w - lw - 8, h - 12, tr('测量出的量', 'What you measure'));
       const RH = 1 / ((P.type === 'n' ? -1 : 1) * 1.602e-19 * P.n);
-      const rows = [['V_H = IB / (q n t)', (M.VH * 1000).toFixed(3) + ' mV'], ['R_H = ±1/(qn)', sci(RH, 2) + ' cm³/C'], ['t', (M.t * 1e4).toFixed(0) + ' µm'], [tr('符号 → 类型', 'sign → type'), P.B === 0 ? tr('B = 0：无法判断', 'B = 0: undetermined') : P.type === 'n' ? tr('负 → n 型', 'negative → n') : tr('正 → p 型', 'positive → p')], [tr('结合电阻率', 'with resistivity'), 'μ_H = |R_H| / ρ'], [tr('约定', 'convention'), tr('V_H ≡ V(下) − V(上)', 'V_H ≡ V(bottom) − V(top)')]];
+      const rows = [[tr('稳态 V_H = R_H I B / t', 'steady V_H = R_H I B / t'), (M.VH * 1000).toFixed(3) + ' mV'], [P.type === 'n' ? 'R_H = −1/(qn)' : 'R_H = +1/(qp)', sci(RH, 2) + ' cm³/C'], [tr('单位换算', 'units'), '1 T = 10⁻⁴ V·s/cm²'], ['t', (M.t * 1e4).toFixed(0) + ' µm'], [tr('符号 → 类型', 'sign → type'), P.B === 0 ? tr('B = 0：无法判断', 'B = 0: undetermined') : P.type === 'n' ? tr('负 → n 型', 'negative → n') : tr('正 → p 型', 'positive → p')], [tr('结合电阻率', 'with resistivity'), 'μ_H = |R_H| / ρ'], [tr('约定', 'convention'), tr('V_H ≡ V(下) − V(上)', 'V_H ≡ V(bottom) − V(top)')]];
       rows.forEach(([a, b], i) => { g.text(a, rp.x + 12, rp.y + 40 + i * 30, { color: COL.dim, size: 12 }); g.text(b, rp.x + rp.w - 12, rp.y + 40 + i * 30, { align: 'right', size: 12 }); });
     },
     caption(P, M) {

@@ -195,7 +195,7 @@ details[open] ol { margin-top: 8px; }
   .workspace { grid-template-columns: 235px minmax(0, 1fr); }
   .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 670px) {
+@media (max-width: 900px) {
   .workspace { grid-template-columns: minmax(0, 1fr); padding-top: 15px; }
   .library { position: static; max-height: 270px; }
   .context-grid { grid-template-columns: minmax(0, 1fr); }

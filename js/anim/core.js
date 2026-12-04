@@ -72,7 +72,13 @@
         if (cur) lines.push(cur);
         const lh = (o.size || 12) * 1.3; lines.forEach((ln, i) => ctx.fillText(ln, x, y + i * lh)); return lines.length;
       }
-      ctx.fillText(s, x, y); return 1;
+      ctx.fillText(s, x, y);
+      if (o.bar) {   // overline (complement / inverted signal); fonts render the combining U+0305 unreliably
+        const wd = ctx.measureText(s).width, x0 = ctx.textAlign === 'center' ? x - wd / 2 : ctx.textAlign === 'right' ? x - wd : x;
+        const sz = o.size || 12, yt = ctx.textBaseline === 'middle' ? y - sz * 0.55 : ctx.textBaseline === 'top' ? y - 1 : ctx.textBaseline === 'bottom' ? y - sz * 1.05 : y - sz * 0.85;
+        ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x0, yt); ctx.lineTo(x0 + wd, yt); ctx.stroke();
+      }
+      return 1;
     };
     g.line = (x1, y1, x2, y2, c, lw, dash) => {
       ctx.strokeStyle = c || COL.axis; ctx.lineWidth = lw || 1; ctx.setLineDash(dash || []);
@@ -196,12 +202,18 @@
     // markers & labels never leave the plot: off-scale values are pinned to the edge and drawn hollow / with an arrow
     const inX = (px) => px >= X0 - 0.5 && px <= X1 + 0.5, inY = (py) => py >= Y1 - 0.5 && py <= Y0 + 0.5;
     P.dot = (x, y, c, rr) => {
-      if (!isFinite(y) || !isFinite(x) || (ly && y <= 0) || (lx && x <= 0)) return;
-      const px = P.sx(x), py = P.sy(y), off = !inX(px) || !inY(py);
-      ctx.beginPath(); ctx.arc(clamp(px, X0, X1), clamp(py, Y1, Y0), rr || 4, 0, 7);
-      if (off) { ctx.strokeStyle = c || COL.ef; ctx.lineWidth = 2; ctx.stroke(); } else { ctx.fillStyle = c || COL.ef; ctx.fill(); }
+      if (!isFinite(y) || !isFinite(x)) return;
+      // a non-positive value on a log axis has no position: mark it at the low edge with a hollow dot and "≤0"
+      const ny = ly && y <= 0, nx = lx && x <= 0;
+      const px = nx ? X0 : P.sx(x), py = ny ? Y0 : P.sy(y), off = nx || ny || !inX(px) || !inY(py);
+      const cx = clamp(px, X0, X1), cy = clamp(py, Y1, Y0), col = c || COL.ef;
+      ctx.beginPath(); ctx.arc(cx, cy, rr || 4, 0, 7);
+      if (off) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); } else { ctx.fillStyle = col; ctx.fill(); }
+      if (nx || ny) { g.text('≤0', cx + 7, cy - 8, { size: 9, color: col }); return; }
+      // off-scale: same arrow as vline/hline, pointing where the true value lies
+      if (off) { const dx = px < X0 ? -1 : px > X1 ? 1 : 0, dy = py < Y1 ? -1 : py > Y0 ? 1 : 0, n = Math.hypot(dx, dy) || 1; edgeArrow(cx + (dx / n) * 6, cy + (dy / n) * 6, dx / n, dy / n, col); }
     };
-    const edgeArrow = (px, py, dx, dy, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(px + dx * 7, py + dy * 7); ctx.lineTo(px - dy * 5, py + dx * 5); ctx.lineTo(px + dy * 5, py - dx * 5); ctx.fill(); };
+    const edgeArrow =(px, py, dx, dy, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(px + dx * 7, py + dy * 7); ctx.lineTo(px - dy * 5, py + dx * 5); ctx.lineTo(px + dy * 5, py - dx * 5); ctx.fill(); };
     P.vline = (x, c, dash, lab) => {
       if (!isFinite(x) || (lx && x <= 0)) return;
       const px = P.sx(x);
@@ -295,8 +307,10 @@
         const row = el('label', 'dl-row', ctrl);
         el('span', 'dl-lbl', row, tr(p.zh, p.en));
         const inp = el('input', '', row); inp.type = 'range';
-        const toS = (v) => (p.log ? Math.log10(v) : v), fromS = (s) => (p.log ? Math.pow(10, s) : s);
-        inp.min = toS(p.min); inp.max = toS(p.max); inp.step = p.log ? (toS(p.max) - toS(p.min)) / 400 : (p.step || (p.max - p.min) / 200); inp.value = toS(P[p.k]);
+        // log sliders run on integer notches 0…N so keyboard Home/End and drag reach both endpoints exactly
+        const N = 400, l0 = p.log ? Math.log10(p.min) : 0, l1 = p.log ? Math.log10(p.max) : 0;
+        const toS = (v) => (p.log ? Math.round((N * (Math.log10(v) - l0)) / (l1 - l0)) : v), fromS = (s) => (p.log ? Math.pow(10, l0 + ((l1 - l0) * s) / N) : s);
+        inp.min = toS(p.min); inp.max = toS(p.max); inp.step = p.log ? 1 : (p.step || (p.max - p.min) / 200); inp.value = toS(P[p.k]);
         const val = el('span', 'dl-val', row, fmtVal(p, P[p.k]));
         inp.oninput = () => { let v = fromS(+inp.value); if (p.log && p.snap !== false) v = +v.toPrecision(2); const half = (+inp.step || 0) * 0.51; if (+inp.value >= +inp.max - half) v = p.max; if (+inp.value <= +inp.min + half) v = p.min; /* floating steps may stop one notch short */ P[p.k] = v; val.textContent = fmtVal(p, v); dirty = true; if (spec.resetOn && spec.resetOn.includes(p.k)) restart(); };
         inputs[p.k] = { inp, val, p };
@@ -317,11 +331,17 @@
     function restart() { S = { t: 0, R: rng(12345) }; T = 0; if (spec.init) spec.init(S, P, ensureModel()); }
     function ensureModel() { if (dirty || !M) { try { M = spec.model ? spec.model(P, S) : {}; } catch (e) { console.error('[DevAnim]', id, e); M = { error: e }; } dirty = false; } return M; }
 
-    let W = 0, H = 0, dpr = 1;
+    // Labs are laid out for a canvas of at least MIN_W logical px. A narrower canvas draws the same picture scaled by k < 1
+    // (and shrinks its CSS height to match), so nothing clips; text gets smaller instead.
+    const MIN_W = 940, H0 = spec.height || 460;
+    let W = 0, H = 0, dpr = 1, k = 1;
     function resize() {
       const r = cv.getBoundingClientRect(); dpr = Math.min(2, root.devicePixelRatio || 1);
-      W = Math.max(320, Math.round(r.width)); H = Math.round(r.height || spec.height || 460);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const cssW = Math.max(1, Math.round(r.width));
+      k = Math.min(1, cssW / MIN_W); W = Math.round(cssW / k); H = H0;
+      const cssH = Math.round(H0 * k);
+      if (cv.style.height !== cssH + 'px') cv.style.height = cssH + 'px';
+      cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
     }
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { resize(); }) : null;
     if (ro) ro.observe(cv);
@@ -336,7 +356,7 @@
       const m = ensureModel();
       if (prevDirty && spec.onModel) spec.onModel(S, P, m);
       if (playing) { T += dt * speed; S.t = T; if (spec.step && !m.error) spec.step(S, dt * speed, P, m); }
-      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr * k, 0, 0, dpr * k, 0, 0);
       const g = makeG(ctx, W, H, T);
       g.clear();
       if (m.error) { g.text('model error: ' + m.error.message, 12, 20, { color: COL.h }); return; }

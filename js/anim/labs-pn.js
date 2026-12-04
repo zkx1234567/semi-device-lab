@@ -323,13 +323,14 @@
         Pb.label(pw.x[Math.round(pw.x.length / 2)], hi + 0.08, tr(`隧穿距离 ≈ E_g/(qℰ) = ${(M.wt * 1e7).toFixed(1)} nm`, `tunnel distance ≈ E_g/(qℰ) = ${(M.wt * 1e7).toFixed(1)} nm`), COL.ef, { align: 'center', base: 'bottom' });
       } else Pb.label(pw.x[Math.round(pw.x.length / 2)], pw.Ec[0], hi > lo ? tr(`能带交叠但势垒太宽（W = ${(pw.W * 1e7).toFixed(0)} nm）：隧穿可忽略`, `bands overlap but the barrier is too wide (W = ${(pw.W * 1e7).toFixed(0)} nm): tunnelling negligible`) : tr('能带尚未交叠：无隧穿', 'bands not yet overlapping: no tunnelling'), COL.dim, { align: 'center' });
       const rp = g.panel(lw + 2, 6, w - lw - 8, h - 12, tr('齐纳 vs 雪崩', 'Zener vs avalanche'));
-      const rows = [['ℰ_max', sci(M.pw.Emax, 2) + ' V/cm'], [tr('W（耗尽宽度）', 'W (depletion)'), (M.pw.W * 1e7).toFixed(1) + ' nm'], [tr('WKB 隧穿因子', 'WKB tunnelling factor'), sci(M.T, 2)], [tr('计算的雪崩 BV', 'avalanche BV'), M.bd.BV.toFixed(2) + ' V'], [tr('击穿时的机制（预测）', 'mechanism at breakdown (predicted)'), M.bd.zener ? tr('齐纳（隧穿）', 'Zener (tunnelling)') : tr('雪崩', 'avalanche')], [tr('当前状态', 'present state'), P.Vr >= M.bd.BV ? tr('已击穿', 'in breakdown') : tr(`未击穿（V_R < BV）`, 'below breakdown (V_R < BV)')]];
+      const rows = [['ℰ_max', sci(M.pw.Emax, 2) + ' V/cm'], [tr('W（耗尽宽度）', 'W (depletion)'), (M.pw.W * 1e7).toFixed(1) + ' nm'], [tr('WKB 隧穿因子', 'WKB tunnelling factor'), sci(M.T, 2)], [tr('计算的雪崩 BV', 'avalanche BV'), M.bd.BV.toFixed(2) + ' V'], [tr('击穿时的机制（预测）', 'mechanism at breakdown (predicted)'), M.bd.zener ? tr('齐纳（隧穿）', 'Zener (tunnelling)') : tr('雪崩', 'avalanche')], [tr('相对雪崩阈值', 'vs avalanche threshold'), P.Vr >= M.bd.BV ? tr('V_R ≥ BV：雪崩倍增', 'V_R ≥ BV: avalanche multiplication') : tr('V_R < 计算的雪崩 BV', 'V_R < calculated avalanche BV')], [tr('此刻的隧穿电流', 'tunnelling current now'), M.T > 1e-20 ? tr('显著（齐纳电流）', 'significant (Zener current)') : tr('可忽略', 'negligible')]];
       rows.forEach(([a, b], i) => { g.text(a, rp.x + 12, rp.y + 40 + i * 26, { color: COL.dim, size: 12 }); g.text(b, rp.x + rp.w - 12, rp.y + 40 + i * 26, { align: 'right', size: 12 }); });
       const notes = [tr('经验：BV < 4E_g/q（≈4.5 V）→ 齐纳', 'Rule of thumb: BV < 4E_g/q (≈4.5 V) → Zener'), tr('BV > 6E_g/q（≈6.7 V）→ 雪崩', 'BV > 6E_g/q (≈6.7 V) → avalanche'), tr('齐纳：温度系数为负（E_g 随 T 减小）', 'Zener: negative TC (E_g shrinks with T)'), tr('雪崩：温度系数为正（声子散射增强）', 'Avalanche: positive TC (more phonon scattering)'), tr('≈5.6 V 的稳压管两者抵消，温漂最小', '≈5.6 V references cancel the two: minimal drift')];
-      notes.forEach((s, i) => g.text(s, rp.x + 12, rp.y + 206 + i * 22, { size: 11.5, color: i < 2 ? COL.text : COL.dim }));
+      notes.forEach((s, i) => g.text(s, rp.x + 12, rp.y + 232 + i * 22, { size: 11.5, color: i < 2 ? COL.text : COL.dim }));
     },
     caption(P, M) {
-      return [`两侧都重掺杂时耗尽区只有几到十几纳米，场强 > 10⁶ V/cm，价带电子可以“横穿”禁带直接隧穿到导带——齐纳击穿。当前 W = ${(M.pw.W * 1e7).toFixed(0)} nm、ℰ_max = ${sci(M.pw.Emax, 2)} V/cm，隧穿因子 ${sci(M.T, 1)}${M.T > 1e-20 ? '，隧穿显著' : '，隧穿可忽略'}。齐纳与雪崩是两种不同机制，稳压二极管（统称 Zener）按电压分别由两者主导。`, `With both sides heavily doped the depletion region is only a few to ~20 nm and the field exceeds 10⁶ V/cm, so valence electrons tunnel straight through the gap into the conduction band — Zener breakdown. Now W = ${(M.pw.W * 1e7).toFixed(0)} nm, ℰ_max = ${sci(M.pw.Emax, 2)} V/cm, tunnelling factor ${sci(M.T, 1)}${M.T > 1e-20 ? ' — significant' : ' — negligible'}. Zener and avalanche are different mechanisms; "Zener" reference diodes are dominated by one or the other depending on voltage.`];
+      const tun = M.T > 1e-20;
+      return [(tun ? '两侧都重掺杂时耗尽区只有几到十几纳米，场强 > 10⁶ V/cm，价带电子可以“横穿”禁带直接隧穿到导带——齐纳击穿。' : '齐纳隧穿需要两侧都重掺杂：耗尽区只有几到十几纳米、场强 > 10⁶ V/cm。此掺杂下耗尽区太宽，价带电子无法隧穿，击穿只能靠雪崩。') + `当前 W = ${(M.pw.W * 1e7).toFixed(0)} nm、ℰ_max = ${sci(M.pw.Emax, 2)} V/cm，隧穿因子 ${sci(M.T, 1)}${M.T > 1e-20 ? '，隧穿显著' : '，隧穿可忽略'}。齐纳与雪崩是两种不同机制，稳压二极管（统称 Zener）按电压分别由两者主导。`, (tun ? 'With both sides heavily doped the depletion region is only a few to ~20 nm and the field exceeds 10⁶ V/cm, so valence electrons tunnel straight through the gap into the conduction band — Zener breakdown. ' : 'Zener tunnelling needs both sides heavily doped: a depletion region of only a few to ~20 nm and a field above 10⁶ V/cm. At this doping the depletion region is too wide for valence electrons to tunnel, so breakdown can only be by avalanche. ') + `Now W = ${(M.pw.W * 1e7).toFixed(0)} nm, ℰ_max = ${sci(M.pw.Emax, 2)} V/cm, tunnelling factor ${sci(M.T, 1)}${M.T > 1e-20 ? ' — significant' : ' — negligible'}. Zener and avalanche are different mechanisms; "Zener" reference diodes are dominated by one or the other depending on voltage.`];
     },
   });
 
@@ -341,23 +342,32 @@
     ],
     resetOn: ['IR', 'tau'],
     init(S, P) {
-      const N = 80; S.N = N; S.dx = 6 / N; S.p = []; for (let i = 0; i <= N; i++) S.p.push(Math.exp(-i * S.dx)); // forward steady state, L = 1, I_F → slope −1
+      const N = 400; S.N = N; S.dx = 6 / N; S.p = []; for (let i = 0; i <= N; i++) S.p.push(Math.exp(-i * S.dx)); // forward steady state, L = 1, I_F → slope −1
       S.tt = 0; S.phase = 'fwd'; S.hist = []; S.ts = null;
     },
     step(S, dt, P) {
-      // dimensionless: x in L, t in τ, p in I_F·L/(qD). Explicit FTCS with sub-steps.
-      const sub = 40, h = Math.min(0.4 * S.dx * S.dx, (dt * 1.2) / sub);
-      for (let s = 0; s < sub; s++) {
+      // dimensionless: x in L, t in τ, p in I_F·L/(qD); ∂p/∂t = ∂²p/∂x² − p, current i = −∂p/∂x at x = 0.
+      // Backward Euler (unconditionally stable) with a Thomas solve; flux boundary via a ghost node (2nd order in x).
+      // Storage ends when p(0) reaches 0; the crossing time is interpolated within the step.
+      const H = 5e-4, n = S.N, dx2 = S.dx * S.dx, r = H / dx2;
+      let left = dt * 1.2;
+      const a_ = new Float64Array(n + 1), b_ = new Float64Array(n + 1), c_ = new Float64Array(n + 1), d_ = new Float64Array(n + 1);
+      while (left > 1e-12) {
+        const h = Math.min(H, left), rr = h / dx2; left -= h; void r;
+        if (S.phase === 'fwd' && S.tt + h > 1) S.phase = 'stor';
+        const flux = S.phase === 'fwd' ? 1 : -P.IR;          // i = −∂p/∂x imposed during forward and storage phases
+        for (let i = 0; i <= n; i++) { a_[i] = -rr; b_[i] = 1 + 2 * rr + h; c_[i] = -rr; d_[i] = S.p[i]; }
+        if (S.phase === 'rec') { b_[0] = 1; c_[0] = 0; d_[0] = 0; }
+        else { c_[0] = -2 * rr; d_[0] += 2 * rr * S.dx * flux; }   // ghost p₋₁ = p₁ + 2Δx·i
+        a_[n] = 0; b_[n] = 1; d_[n] = 0;
+        for (let i = 1; i <= n; i++) { const m = a_[i] / b_[i - 1]; b_[i] -= m * c_[i - 1]; d_[i] -= m * d_[i - 1]; }
+        const q = new Array(n + 1); q[n] = d_[n] / b_[n];
+        for (let i = n - 1; i >= 0; i--) q[i] = (d_[i] - c_[i] * q[i + 1]) / b_[i];
+        const p0 = S.p[0];
         S.tt += h;
-        if (S.phase === 'fwd' && S.tt > 1) S.phase = 'stor';
-        const q = S.p.slice();
-        for (let i = 1; i < S.N; i++) q[i] = S.p[i] + h * ((S.p[i + 1] - 2 * S.p[i] + S.p[i - 1]) / (S.dx * S.dx) - S.p[i]);
-        q[S.N] = 0;
-        let I;
-        if (S.phase === 'fwd') { q[0] = q[1] + S.dx * 1; I = 1; }
-        else if (S.phase === 'stor') { q[0] = q[1] - S.dx * P.IR; I = -P.IR; if (q[0] <= 0) { S.phase = 'rec'; S.ts = S.tt - 1; q[0] = 0; } }
-        else { q[0] = 0; I = -(q[1] - q[0]) / S.dx; }
-        S.p = q; S.I = I;
+        if (S.phase === 'stor' && q[0] <= 0) { S.phase = 'rec'; S.ts = S.tt - h * (q[0] / (q[0] - p0)) - 1; q[0] = 0; }
+        S.I = S.phase === 'rec' ? -(-3 * q[0] + 4 * q[1] - q[2]) / (2 * S.dx) : flux;
+        S.p = q;
       }
       S.hist.push([S.tt, S.I, S.p[0]]);
       if (S.tt > 5) { const p = P; S.p = []; for (let i = 0; i <= S.N; i++) S.p.push(Math.exp(-i * S.dx)); S.tt = 0; S.phase = 'fwd'; S.hist = []; S.ts = null; void p; }

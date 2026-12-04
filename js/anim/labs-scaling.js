@@ -61,7 +61,7 @@
       Pl.fn((Lm) => M.id(P.Vgs, Lm, 1e7) * 1e3, COL.a4, 2.5); Pl.fn((Lm) => M.id(P.Vgs, Lm, 1e14) * 1e3, COL.dim, 1.5, [5, 3]); Pl.dot(P.L, M.id(P.Vgs, P.L, 1e7) * 1e3, COL.ef);
     },
     caption(P, M) {
-      return ['电场超过约 ℰ_sat = v_sat/μ（~3×10⁴ V/cm）后，电子从电场获得的能量都通过发射光学声子损失掉，速度饱和在 v_sat ≈ 10⁷ cm/s。短沟道器件中 I_D 由 (V_GS − V_T)² 变为近似线性，且缩短 L 不再按比例增大电流——这就是为何业界转向提高 v_inj（应变、III-V）与减小寄生电阻。', 'Beyond ℰ_sat = v_sat/μ (~3×10⁴ V/cm) electrons dump the extra field energy into optical phonons and their velocity saturates near 10⁷ cm/s. In short devices I_D becomes roughly linear rather than quadratic in (V_GS − V_T), and shrinking L no longer raises current proportionally — hence the push to higher injection velocity (strain, III-V) and lower parasitic resistance.'];
+      return ['电场超过特征场 ℰ_c = v_sat/μ（~3×10⁴ V/cm）的量级后，电子从电场获得的能量都通过发射光学声子损失掉，速度饱和在 v_sat ≈ 10⁷ cm/s。短沟道器件中 I_D 由 (V_GS − V_T)² 变为近似线性，且缩短 L 不再按比例增大电流（右图 I–V 模型在 ℰ_sat = 2v_sat/μ ≈ 6.7×10⁴ V/cm 处由迁移率区接到饱和区）——这就是为何业界转向提高 v_inj（应变、III-V）与减小寄生电阻。', 'Once the field reaches the order of the critical field ℰ_c = v_sat/μ (~3×10⁴ V/cm), electrons dump the extra field energy into optical phonons and their velocity saturates near 10⁷ cm/s. In short devices I_D becomes roughly linear rather than quadratic in (V_GS − V_T), and shrinking L no longer raises current proportionally (the I–V model at right splices mobility to saturation at ℰ_sat = 2v_sat/μ ≈ 6.7×10⁴ V/cm) — hence the push to higher injection velocity (strain, III-V) and lower parasitic resistance.'];
     },
   });
 
@@ -192,8 +192,12 @@
     model(P) {
       const D_ = { sio2: { k: 3.9, phi: 3.1, m: 0.42 }, hfo2: { k: 22, phi: 1.5, m: 0.18 } }[P.diel];
       const tphys = P.eot * D_.k / 3.9;   // nm
-      const J = (eot, Vox, d) => { const t = eot * d.k / 3.9; const T = D().tunnel.wkb({ V0: d.phi, E: 0, width: t * 1e-7, m: d.m, V1: Math.max(0, d.phi - Vox) }); return 1e10 * T * Vox * Vox; };
-      return { D_, tphys, J, cur: J(P.eot, P.Vox, D_) };
+      // J = A·T_WKB·V_ox². A is fixed once so that SiO₂ at 1.5 nm, 1 V gives 10 A/cm² (order of measured direct-tunnelling data);
+      // the curve shape (slope per nm, bias and dielectric dependence) comes from the WKB transmission.
+      const T_ = (eot, Vox, d) => D().tunnel.wkb({ V0: d.phi, E: 0, width: eot * d.k / 3.9 * 1e-7, m: d.m, V1: Math.max(0, d.phi - Vox) });
+      const SIO2 = { k: 3.9, phi: 3.1, m: 0.42 }, A = 10 / T_(1.5, 1, SIO2);
+      const J = (eot, Vox, d) => A * T_(eot, Vox, d) * Vox * Vox;
+      return { D_, tphys, J, cur: J(P.eot, P.Vox, D_), j12: J(1.2, 1, SIO2), j15: 10 };
     },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.5);
@@ -209,8 +213,8 @@
       g.ctx.strokeStyle = COL.a4; g.ctx.lineWidth = 2; g.ctx.beginPath();
       for (let i = 0; i <= 300; i++) { const x = r.x + 20 + i * (r.w - 40) / 300; let a; if (x < xb) a = 1; else if (x < xe) a = Math.exp(-kap * (x - xb) / sc); else a = Math.exp(-kap * M.tphys); const y = yE(0.1) - 30 * a * Math.sin((x - r.x) * 0.15 - S.t * 6); i ? g.ctx.lineTo(x, y) : g.ctx.moveTo(x, y); }
       g.ctx.stroke();
-      g.text(tr(`穿透概率 ≈ ${sci(Math.exp(-2 * kap * M.tphys), 1)}（WKB）`, `penetration ≈ ${sci(Math.exp(-2 * kap * M.tphys), 1)} (WKB)`), r.x + r.w / 2, r.y + r.h - 40, { size: 12, align: 'center', color: COL.ef });
-      g.text(tr(`估算栅漏电 J_g ≈ ${sci(M.cur, 2)} A/cm²`, `estimated gate leakage J_g ≈ ${sci(M.cur, 2)} A/cm²`), r.x + r.w / 2, r.y + r.h - 18, { size: 12, align: 'center' });
+      g.text(tr(`零偏矩形势垒穿透 e^{−2κt} ≈ ${sci(Math.exp(-2 * kap * M.tphys), 1)}`, `zero-bias rectangular-barrier penetration e^{−2κt} ≈ ${sci(Math.exp(-2 * kap * M.tphys), 1)}`), r.x + r.w / 2, r.y + r.h - 40, { size: 12, align: 'center', color: COL.ef });
+      g.text(tr(`偏置梯形势垒下 J_g ≈ ${sci(M.cur, 2)} A/cm²（标定：1.5 nm SiO₂、1 V → 10）`, `biased (trapezoidal) barrier: J_g ≈ ${sci(M.cur, 2)} A/cm² (cal.: 1.5 nm SiO₂, 1 V → 10)`), r.x + r.w / 2, r.y + r.h - 18, { size: 12, align: 'center' });
       const Pj = g.plot({ x: lw + 2, y: 6, w: w - lw - 8, h: h - 12 }, { x: [0.6, 4], y: [1e-10, 1e6], logy: true, title: tr('直接隧穿漏电 vs EOT（V_ox 固定）', 'Direct-tunnelling leakage vs EOT (fixed V_ox)'), xl: 'EOT (nm)', yl: 'J_g (A/cm²)', ny: 6 });
       Pj.fn((e) => M.J(e, P.Vox, { k: 3.9, phi: 3.1, m: 0.42 }), COL.ox, 2.5); Pj.fn((e) => M.J(e, P.Vox, { k: 22, phi: 1.5, m: 0.18 }), COL.a1, 2.5);
       Pj.hline(1, COL.h, [3, 3], tr('~1 A/cm²：功耗上限（高性能）', '~1 A/cm²: power limit (high-perf.)'));
@@ -218,7 +222,7 @@
       g.legend(Pj.X0 + 8, Pj.Y1 + 10, [[COL.ox, 'SiO₂'], [COL.a1, 'HfO₂']]);
     },
     caption(P, M) {
-      return ['SiO₂ 薄到 ~1.2 nm（约 5 个原子层）时，直接隧穿电流已达 ~10 A/cm² 量级，栅氧无法再减薄。高 k 介质用更大的介电常数换取更厚的物理层：同样的 EOT（同样的栅控能力），物理厚度大 ~5 倍，隧穿指数项大幅下降——尽管 HfO₂ 的势垒更低。2007 年 Intel 45 nm 首次量产 HKMG。', 'At ~1.2 nm (about five atomic layers) SiO₂ leaks ~10 A/cm² by direct tunnelling and cannot thin further. High-k dielectrics trade permittivity for thickness: the same EOT (same gate control) with ~5× the physical thickness, collapsing the tunnelling exponent despite HfO₂\'s lower barrier. Intel first shipped HKMG at 45 nm in 2007.'];
+      return [`SiO₂ 每减薄 ~0.2 nm，直接隧穿电流约增大一个数量级：本模型（以 1.5 nm、1 V 约 10 A/cm² 标定）在 1.2 nm（约 5 个原子层）给出 ~${sci(M.j12, 1)} A/cm²，远超高性能器件 ~1 A/cm² 的上限，栅氧无法再减薄。` + '高 k 介质用更大的介电常数换取更厚的物理层：同样的 EOT（同样的栅控能力），物理厚度大 ~5 倍，隧穿指数项大幅下降——尽管 HfO₂ 的势垒更低。2007 年 Intel 45 nm 首次量产 HKMG。', `Direct-tunnelling current in SiO₂ rises about tenfold for every ~0.2 nm removed: this model (calibrated to ~10 A/cm² at 1.5 nm, 1 V) gives ~${sci(M.j12, 1)} A/cm² at 1.2 nm (about five atomic layers), far above the ~1 A/cm² high-performance limit, so the oxide cannot thin further.` + ' High-k dielectrics trade permittivity for thickness: the same EOT (same gate control) with ~5× the physical thickness, collapsing the tunnelling exponent despite HfO₂\'s lower barrier. Intel first shipped HKMG at 45 nm in 2007.'];
     },
   });
 
@@ -504,8 +508,8 @@
       Pd.fn((Lm) => sce('tg', Lm, 6, 1.0).dibl, COL.a4, 2); Pd.fn((Lm) => sce('gaa', Lm, 5, 1.0).dibl, COL.a1, 2.5); Pd.dot(P.L, M.gaa.dibl, COL.ef);
     },
     caption(P, M) {
-      return [`FinFET 的鳍底部仍连着衬底、栅只包三面；继续缩短栅长时控制力不足。GAA 把沟道做成悬空的薄片，栅四面环绕，λ 最小：L = ${P.L} nm 时 SS ≈ ${M.gaa.ss.toFixed(0)} mV/dec。多层堆叠提供驱动电流。三星 3 nm（2022）、台积电 N2（2025）、Intel 20A/18A 采用。`,
-        `A FinFET's fin still connects to the substrate and the gate covers three sides — not enough at shorter lengths. GAA makes the channel into suspended sheets surrounded on all four sides, the smallest λ: at L = ${P.L} nm SS ≈ ${M.gaa.ss.toFixed(0)} mV/dec. Stacking sheets supplies drive current. Used at Samsung 3 nm (2022), TSMC N2 (2025), Intel 20A/18A.`];
+      return [`FinFET 的鳍底部仍连着衬底、栅只包三面；继续缩短栅长时控制力不足。GAA 把沟道做成悬空的薄片，栅四面环绕，λ 最小：L = ${P.L} nm 时 SS ≈ ${M.gaa.ss.toFixed(0)} mV/dec。多层堆叠提供驱动电流。量产节点：三星 3 nm（2022）、台积电 N2（2025）、Intel 18A（Intel 20A 用于开发验证，未大规模量产）。`,
+        `A FinFET's fin still connects to the substrate and the gate covers three sides — not enough at shorter lengths. GAA makes the channel into suspended sheets surrounded on all four sides, the smallest λ: at L = ${P.L} nm SS ≈ ${M.gaa.ss.toFixed(0)} mV/dec. Stacking sheets supplies drive current. In production at Samsung 3 nm (2022), TSMC N2 (2025) and Intel 18A (Intel 20A served as a development node rather than a volume product).`];
     },
   });
 
@@ -513,26 +517,30 @@
   L.define('cfet', {
     params: [{ k: 'tr', zh: '标准单元高度（金属轨道数）', en: 'Std-cell height (metal tracks)', min: 3.5, max: 7.5, step: 0.5, def: 5, unit: 'T' }],
     choices: [{ k: 'arch', zh: '结构', en: 'Architecture', opts: [['side', '并排（FinFET/GAA）', 'side by side (FinFET/GAA)'], ['stack', '堆叠 CFET', 'stacked CFET']], def: 'stack' }],
-    model(P) { const area = P.arch === 'stack' ? 0.55 : 1; return { area }; },
+    // cell area ∝ cell height (tracks) at fixed width, relative to a 5T GAA cell. Side-by-side n/p needs ≳5T to fit the n–p space.
+    model(P) { const area = P.tr / 5, minT = P.arch === 'stack' ? 3.5 : 5; return { area, minT, fits: P.tr >= minT }; },
     draw(g, S, P, M) {
       const w = g.w, h = g.h, lw = Math.round(w * 0.55);
       const r = g.panel(6, 6, lw - 8, h - 12, P.arch === 'stack' ? tr('CFET：nFET 直接叠在 pFET 上方', 'CFET: the nFET sits directly on top of the pFET') : tr('传统：nFET 与 pFET 在平面内并排，中间需要 n/p 间距', 'Conventional: nFET and pFET side by side with an n-to-p space'));
-      const I = iso(g, r.x + r.w / 2 - 20, r.y + 200, 2.3), len = 100, sh = 5, gap = 8;
+      const I = iso(g, r.x + r.w / 2 - 20, r.y + 215, 2.1), len = 100, sh = 5, gap = 8;
       I.box(-30, -30, -10, len + 60, 120, 10, '#3b4757');
       const stackN = (y0, z0, col) => { for (let k = 0; k < 3; k++) I.box(0, y0, z0 + k * (sh + gap), len, 26, sh, col); };
       const lift = P.arch === 'stack' ? (Math.sin(S.t * 0.8) * 0.5 + 0.5) * 6 : 0;
       if (P.arch === 'stack') { stackN(20, 6, '#c27b7b'); stackN(20, 6 + 3 * (sh + gap) + 10 + lift, '#7b9cc2'); I.box(len / 2 - 8, 14, 0, 16, 38, 6 + 6 * (sh + gap) + 18, '#8a94a3', 0.5); }
       else { stackN(0, 6, '#c27b7b'); stackN(56, 6, '#7b9cc2'); I.box(len / 2 - 8, -6, 0, 16, 96, 6 + 3 * (sh + gap) + 8, '#8a94a3', 0.5); const [tx, ty] = I.P(len + 10, 44, 0); g.text(tr('n–p 间距', 'n–p space'), tx + 8, ty + 6, { size: 10, color: COL.dim }); }
-      const [nx, ny] = I.P(-6, 30, P.arch === 'stack' ? 50 : 20); g.text('pFET', nx - 30, ny, { size: 11, color: '#e8a0a0', align: 'right' });
-      const [px2, py2] = I.P(-6, P.arch === 'stack' ? 30 : 70, P.arch === 'stack' ? 90 : 20); g.text('nFET', px2 - 30, py2, { size: 11, color: '#a0c0e8', align: 'right' });
+      const [nx, ny] = I.P(-6, P.arch === 'stack' ? 33 : 13, 20); g.text('pFET', nx - 30, ny, { size: 11, color: '#e8a0a0', align: 'right' });
+      const [px2, py2] = I.P(-6, P.arch === 'stack' ? 33 : 69, P.arch === 'stack' ? 62 : 20); g.text('nFET', px2 - 30, py2, { size: 11, color: '#a0c0e8', align: 'right' });
       const rp = g.panel(lw + 2, 6, w - lw - 8, h - 12, tr('反相器单元面积（相对）', 'Inverter cell area (relative)'));
       const bars = [[tr('平面 / FinFET 7.5T', 'planar / FinFET 7.5T'), 1.5], ['FinFET 6T', 1.2], ['GAA 5T', 1.0], [tr('CFET 4T（预计）', 'CFET 4T (projected)'), 0.55]];
-      bars.forEach(([n, v], i) => { const y = rp.y + 50 + i * 50, bw = (rp.w - 40) * v / 1.6; g.rect(rp.x + 20, y, bw, 24, i === 3 ? COL.a1 : COL.a4); g.text(n, rp.x + 20, y - 10, { size: 11 }); g.text('×' + v, rp.x + 26 + bw, y + 12, { size: 11 }); });
+      bars.push([tr(`你的选择：${P.arch === 'stack' ? 'CFET' : '并排'} ${P.tr}T`, `your cell: ${P.arch === 'stack' ? 'CFET' : 'side-by-side'} ${P.tr}T`), +M.area.toFixed(2)]);
+      bars.forEach(([n, v], i) => { const y = rp.y + 46 + i * 46, bw = (rp.w - 40) * v / 1.6, sel = i === 4; g.rect(rp.x + 20, y, bw, 22, sel ? (M.fits ? COL.ef : COL.h) : i === 3 ? COL.a1 : COL.a4); g.text(n, rp.x + 20, y - 9, { size: 11, bold: sel }); g.text('×' + v, rp.x + 26 + bw, y + 11, { size: 11, bold: sel }); });
+      if (!M.fits) g.text(tr('并排 n/p 在约 5T 以下放不下 n–p 间距 → 需要 CFET 堆叠', 'side-by-side n/p cannot fit the n–p space below ~5T → needs CFET stacking'), rp.x + 14, rp.y + 46 + 5 * 46, { size: 11, color: COL.h, maxW: rp.w - 28 });
       g.text(tr('研究阶段：IMEC/Intel/TSMC 已演示单片 CFET；', 'research: monolithic CFETs shown by IMEC/Intel/TSMC;'), rp.x + 14, rp.y + rp.h - 60, { size: 11, color: COL.dim });
       g.text(tr('难点：上下器件分别掺杂/做功函数、竖直互连、散热', 'challenges: separate n/p work functions & doping, vertical wiring, heat'), rp.x + 14, rp.y + rp.h - 40, { size: 11, color: COL.dim });
     },
-    caption() {
-      return ['当单个晶体管已难再缩小，就把 CMOS 的一对 n/p 管“摞起来”。CFET 消除了 n–p 间距，使标准单元高度从 5T 降到 ~4T，逻辑密度再提高约 1.5–2 倍（属于预测，尚未量产）。路线图上被视为 GAA 之后的下一代（约 2030 年代）。', 'When single transistors barely shrink, stack the n/p pair of CMOS. A CFET removes the n-to-p space so the standard cell drops from 5T to ~4T, raising logic density another ~1.5–2× (a projection; not yet in production). Roadmaps place it after GAA, in the 2030s.'];
+    caption(P, M) {
+      const a = M.area.toFixed(2);
+      return [`当前：${P.tr}T 单元，面积为 5T GAA 单元的 ×${a}${M.fits ? '' : '（并排结构在此高度放不下 n–p 间距）'}。` + '当单个晶体管已难再缩小，就把 CMOS 的一对 n/p 管“摞起来”。CFET 消除了 n–p 间距，使标准单元高度从 5T 降到 ~4T，逻辑密度再提高约 1.5–2 倍（属于预测，尚未量产）。路线图上被视为 GAA 之后的下一代（约 2030 年代）。', `Selected: a ${P.tr}T cell, ×${a} the area of a 5T GAA cell${M.fits ? '' : ' (side-by-side cannot fit the n–p space at this height)'}. ` + 'When single transistors barely shrink, stack the n/p pair of CMOS. A CFET removes the n-to-p space so the standard cell drops from 5T to ~4T, raising logic density another ~1.5–2× (a projection; not yet in production). Roadmaps place it after GAA, in the 2030s.'];
     },
   });
 
