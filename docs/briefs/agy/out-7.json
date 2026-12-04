@@ -1,0 +1,810 @@
+{
+ "topic": {
+  "bjt_frequency": {
+   "zh": {
+    "summary": "双极结型晶体管（BJT）的高频性能由单位电流增益截止频率 $f_T$（受少子渡越与结电容充放电总延迟 $\\tau_{ec}$ 限制）和最高振荡频率 $f_{\\max}$（计入基区电阻 $R_B$ 后的单位功率增益频率）共同刻画。",
+    "analogy": "可以把 BJT 想象成一条多段串联的包裹分拣流水线：信号变化就像入口处改变包裹投放速率，包裹必须依次经过入口安检（发射结电容充放电 $\\tau_e$）、主传送带（基区扩散渡越 $\\tau_b$）、出口滑道（集电结耗尽区漂移 $\\tau_d$）和装车台（集电结充电 $\\tau_c$），总耗时 $\\tau_{ec}$ 决定了流水线最快能跟上多高频率的节拍（$f_T$）；而 $f_{\\max}$ 则还取决于控制闸门本身是否生锈费力（基区电阻 $R_B$ 消耗的驱动功率）。这个类比的局限在于：流水线上单个包裹速度恒定，但 BJT 中电子在基区靠随机扩散前进（耗时与基区宽度的平方成正比），且当“包裹流量”（集电极电流）过大时，出口滑道会被电荷堵住并把主传送带反向拉长（Kirk 效应），使高频速度不升反降。",
+    "principle": [
+     "在直流和低频下，共发射极 BJT 的小信号电流增益为 $\\beta_0 = g_m r_\\pi$。随着输入信号频率 $f$ 升高，基极电流不仅要提供维持基区复合的直流成分，还必须对发射结总电容 $C_\\pi = C_{je} + C_{de}$（势垒电容与扩散电容之和）以及集电结密勒电容 $C_\\mu = C_{jc}$ 进行充放电。在小信号混合 $\\pi$（hybrid-$\\pi$）模型和准静态电荷控制近似下，当集电极交流短路时，电流增益幅值在 $-3\\text{ dB}$ 拐点频率 $f_\\beta = [2\\pi r_\\pi (C_\\pi + C_\\mu)]^{-1}$ 之后以 $-20\\text{ dB/十倍频程}$ 下降，最终在截止频率 $f_T = \\beta_0 f_\\beta = g_m / [2\\pi (C_\\pi + C_\\mu)]$ 处跌至 $1$（$0\\text{ dB}$）。拖动交互动画中的频率滑块观察波特图时，你会看到 $|\\beta(f)|$ 在 $f_\\beta$ 之前平坦、越过 $f_\\beta$ 后沿固定斜率下滑，并与 $0\\text{ dB}$ 线相交于 $f_T$。",
+     "从载流子输运物理出发，总发射极-集电极信号延迟 $\\tau_{ec} = 1/(2\\pi f_T)$ 可分解为四个串联时间常数之和：发射结势垒充电延迟 $\\tau_e = (k_B T / q I_C)(C_{je} + C_{jc})$、中性基区少子渡越时间 $\\tau_b = W_B^2 / (\\eta D_n)$（均匀掺杂基区低注入下 $\\eta = 2$，存在内建漂移场时 $\\eta > 2$）、集电结空间电荷区（SCR）漂移延迟 $\\tau_d = W_{BC} / (2 v_{\\text{sat}})$（因子 $1/2$ 源于感应电流在耗尽区内的空间平均，假定载流子立即达到饱和速度 $v_{\\text{sat}} \\approx 1\\times 10^7\\text{ cm/s}$），以及集电区串联电阻充电延迟 $\\tau_c = (R_E + R_C) C_{jc}$。在 Si（$300\\text{ K}$）高速器件中，减小基区宽度 $W_B$ 对缩短 $\\tau_b$ 效果最剧烈，因为 $\\tau_b \\propto W_B^2$。",
+     "在交互界面中连续增大集电极电流 $I_C$（或 $V_{BE}$）时，你会看到经典的钟形 $f_T(I_C)$ 曲线。低电流段，$\\tau_e \\propto 1/I_C$ 占主导，增大 $I_C$ 提高了跨导 $g_m = q I_C / (k_B T)$，因此 $f_T$ 近乎线性攀升；中等电流段，$\\tau_e$ 变得可忽略，$f_T$ 逼近由固有渡越时间 $\\tau_f = \\tau_b + \\tau_d$ 与 $\\tau_c$ 决定的峰值平台；而当集电极电流密度 $J_C$ 超过临界 Kirk 电流密度 $J_K$ 时，穿越集电结的移动电子浓度 $n = J_C / (q v_{\\text{sat}})$ 抵消甚至超过轻掺杂外延集电区的施主浓度 $N_C$，导致基-集结电场向集电区内部塌缩，有效中性基区宽度 $W_B$ 被显著推宽（即 Kirk 效应或基区展宽效应），$\\tau_b \\propto W_B^2$ 急剧暴涨，引发 $f_T$ 断崖式下跌。",
+     "然而，$f_T$ 是在“理想电流源驱动、输出端交流短路”条件下定义的，完全看不见基区串联电阻 $R_B$ 的损耗；实际射频放大器与振荡器关心的是**功率增益**。当器件的单向功率增益 $U(f)$ 随频率滚降至 $1$（$0\\text{ dB}$）时对应的频率称为最高振荡频率 $f_{\\max} \\approx \\sqrt{f_T / (8\\pi R_B C_{jc})}$，它是器件能够提供功率放大的真正上限。拖动动画中的基区宽度 $W_B$ 与掺杂 $N_B$ 滑块，你可以直观看到硅同质结 BJT 的核心矛盾：压薄 $W_B$ 虽能大幅抬高 $f_T$，却会令基区薄层电阻 $R_{SB} \\propto (q \\mu_p N_B W_B)^{-1}$ 升高，反而拖累 $f_{\\max}$；提高 $V_{CB}$ 可加宽 $W_{BC}$、减小 $C_{jc}$ 并推迟 Kirk 效应（有利于 $f_{\\max}$），却会拉长 $\\tau_d$；升高温度 $T$ 则因声子散射加剧降低 $D_n$ 与 $v_{\\text{sat}}$，并增大热电压 $V_T$，使峰值 $f_T$ 下降。"
+    ],
+    "equations": [
+     {
+      "name": "特征频率与混合 π 模型关系",
+      "tex": "f_T = \\beta_0 f_\\beta = \\frac{g_m}{2\\pi (C_\\pi + C_\\mu)} = \\frac{1}{2\\pi \\tau_{ec}}",
+      "meaning": "给出共发射极单位电流增益截止频率 $f_T$ 与低频电流增益 $\\beta_0$、$-3\\text{ dB}$ 带宽 $f_\\beta$、跨导 $g_m$ 及总发射极-集电极延迟 $\\tau_{ec}$ 的关系；适用于准静态小信号混合 $\\pi$ 模型、低注入且频率远低于右半平面零点 $g_m / (2\\pi C_\\mu)$ 的正向放大区。",
+      "vars": [
+       [
+        "f_T",
+        "单位电流增益截止频率（特征频率）",
+        "Hz"
+       ],
+       [
+        "\\beta_0",
+        "低频共发射极小信号电流增益",
+        "无量纲"
+       ],
+       [
+        "f_\\beta",
+        "共发射极电流增益 -3 dB 截止频率",
+        "Hz"
+       ],
+       [
+        "g_m",
+        "小信号跨导，低注入下 g_m = q I_C / (k_B T)",
+        "S"
+       ],
+       [
+        "C_\\pi, C_\\mu",
+        "发射结总电容（C_je + C_de）与集电结势垒电容（C_jc）",
+        "F"
+       ],
+       [
+        "\\tau_{ec}",
+        "发射极到集电极总信号延迟时间",
+        "s"
+       ]
+      ]
+     },
+     {
+      "name": "总渡越与充放电延迟分解",
+      "tex": "\\tau_{ec} = \\tau_e + \\tau_b + \\tau_d + \\tau_c = \\frac{k_B T}{q I_C}(C_{je} + C_{jc}) + \\frac{W_B^2}{\\eta D_n} + \\frac{W_{BC}}{2 v_{\\text{sat}}} + (R_E + R_C) C_{jc}",
+      "meaning": "将总延迟拆分为发射结充电、中性基区渡越、集电结耗尽区漂移与集电区充电四项；假设一维低注入、忽略发射区少子存储与基区复合、集电结内载流子全程以饱和速度 $v_{\\text{sat}}$ 运动，且 $R_E$ 较小时部分教材简写 $\\tau_c \\approx R_C C_{jc}$。",
+      "vars": [
+       [
+        "\\tau_e, \\tau_b, \\tau_d, \\tau_c",
+        "发射结充电、基区渡越、耗尽区漂移与集电区充电延迟",
+        "s"
+       ],
+       [
+        "W_B",
+        "中性基区有效宽度",
+        "cm"
+       ],
+       [
+        "\\eta",
+        "基区电场加速因子（均匀基区为 2，缓变漂移基区大于 2）",
+        "无量纲"
+       ],
+       [
+        "D_n",
+        "基区少子电子扩散系数（NPN 管）",
+        "cm^2/s"
+       ],
+       [
+        "W_{BC}",
+        "基-集结空间电荷区（耗尽层）宽度",
+        "cm"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "载流子饱和漂移速度（300 K Si 中电子约 1×10^7）",
+        "cm/s"
+       ],
+       [
+        "R_E, R_C",
+        "发射区与集电区寄生串联电阻",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "Kirk 效应临界电流密度",
+      "tex": "J_K \\approx q v_{\\text{sat}} \\left( N_C + \\frac{2 \\varepsilon_s (V_{CB} + V_{bi})}{q W_{\\text{epi}}^2} \\right)",
+      "meaning": "当集电极电流密度 $J_C > J_K$ 时，移动载流子空间电荷反转并使基-集结处电场降为零，中性基区被推入外延集电区导致 $f_T$ 骤降；基于一维耗尽近似及载流子速度饱和假设，Si 在 $300\\text{ K}$ 时 $\\varepsilon_s = 11.7\\varepsilon_0$。",
+      "vars": [
+       [
+        "J_K",
+        "引发基区展宽（Kirk 效应）的临界集电极电流密度",
+        "A/cm^2"
+       ],
+       [
+        "N_C",
+        "外延集电区掺杂浓度",
+        "cm^{-3}"
+       ],
+       [
+        "W_{\\text{epi}}",
+        "轻掺杂外延集电层厚度",
+        "cm"
+       ],
+       [
+        "\\varepsilon_s",
+        "半导体介电常数（Si 为 11.7 ε_0）",
+        "F/cm"
+       ],
+       [
+        "V_{CB}",
+        "集电结反向偏置电压",
+        "V"
+       ],
+       [
+        "V_{bi}",
+        "基-集结内建电势",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "最高振荡频率",
+      "tex": "f_{\\max} = \\sqrt{\\frac{f_T}{8\\pi R_B C_{jc}}}",
+      "meaning": "单向功率增益降至 $1$（$0\\text{ dB}$）时的最高振荡频率，体现有源器件能够提供功率增益的极限频率；适用于忽略发射极寄生电感、以集总有效基区电阻 $R_B$ 与集电结电容 $C_{jc}$ 乘积表征反馈损耗的简化混合 $\\pi$ 模型。",
+      "vars": [
+       [
+        "f_{\\max}",
+        "最高振荡频率（单位功率增益频率）",
+        "Hz"
+       ],
+       [
+        "f_T",
+        "单位电流增益截止频率",
+        "Hz"
+       ],
+       [
+        "R_B",
+        "有效基区扩展与接触串联电阻",
+        "\\Omega"
+       ],
+       [
+        "C_{jc}",
+        "集电结势垒电容",
+        "F"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在正向放大区的小信号混合 $\\pi$ 等效电路中，将集电极交流短路（$v_{ce}=0$），输入端基极电流分流至 $r_\\pi$、$C_\\pi$ 和 $C_\\mu$，得 $i_b = v_\\pi [1/r_\\pi + j\\omega(C_\\pi + C_\\mu)]$。",
+     "输出端短路电流为 $i_c = (g_m - j\\omega C_\\mu) v_\\pi$。在常规工作频段（$\\omega \\ll g_m / C_\\mu$）忽略微弱的前馈电流 $j\\omega C_\\mu v_\\pi$，得到频率相关的电流增益 $\\beta(j\\omega) = \\frac{i_c}{i_b} \\approx \\frac{g_m r_\\pi}{1 + j\\omega r_\\pi (C_\\pi + C_\\mu)} = \\frac{\\beta_0}{1 + j f/f_\\beta}$。",
+     "由此读出 $-3\\text{ dB}$ 带宽 $f_\\beta = \\frac{1}{2\\pi r_\\pi (C_\\pi + C_\\mu)}$。当 $f \\gg f_\\beta$ 时，$|\\beta(f)| \\approx \\frac{\\beta_0 f_\\beta}{f}$；令 $|\\beta(f_T)| = 1$，立刻得到 $f_T = \\beta_0 f_\\beta = \\frac{g_m}{2\\pi (C_\\pi + C_\\mu)}$。",
+     "将 $C_\\pi$ 拆分为势垒电容 $C_{je}$ 与扩散电容 $C_{de} = \\frac{dQ_B}{dV_{BE}} = g_m \\tau_b$（其中均匀基区低注入下 $Q_B = \\frac{1}{2} q A W_B n_B(0)$ 且 $I_C = q A D_n n_B(0)/W_B$，故 $\\tau_b = Q_B / I_C = W_B^2 / (2 D_n)$），并把 $g_m = I_C / V_T$ 代入 $1/(2\\pi f_T) = (C_{je} + C_{de} + C_{jc})/g_m$，即显式分离出 $\\tau_e = (V_T/I_C)(C_{je}+C_{jc})$ 与 $\\tau_b$。",
+     "进一步计入集电结耗尽区载流子以 $v_{\\text{sat}}$ 穿越产生的位移电流延迟 $\\tau_d = W_{BC}/(2 v_{\\text{sat}})$，以及串联寄生电阻对 $C_{jc}$ 充放电的 $\\tau_c = (R_E + R_C) C_{jc}$，便得到完整的总延迟 $\\tau_{ec} = \\tau_e + \\tau_b + \\tau_d + \\tau_c$。",
+     "为求功率增益上限，在共发射极输入端串联基区电阻 $R_B$ 并计算高频共轭匹配下的单向功率增益（Mason 增益），在 $f_\\beta \\ll f \\lesssim f_T$ 频段可得 $U(f) \\approx \\frac{f_T}{8\\pi f^2 R_B C_{jc}}$；令 $U(f_{\\max}) = 1$，解得 $f_{\\max} = \\sqrt{\\frac{f_T}{8\\pi R_B C_{jc}}}$。"
+    ],
+    "example": "考虑一只 $300\\text{ K}$（$V_T = k_B T / q \\approx 26\\text{ mV}$）下的高速硅 NPN BJT，偏置在 $I_C = 2.6\\text{ mA}$，其参数为：均匀基区宽度 $W_B = 50\\text{ nm} = 5.0\\times 10^{-6}\\text{ cm}$，电子扩散系数 $D_n = 12.5\\text{ cm}^2/\\text{s}$，集电结耗尽层宽度 $W_{BC} = 160\\text{ nm} = 1.6\\times 10^{-5}\\text{ cm}$，$v_{\\text{sat}} = 1.0\\times 10^7\\text{ cm/s}$，$C_{je} = 40\\text{ fF}$，$C_{jc} = 20\\text{ fF}$，$R_E + R_C = 15\\ \\Omega$，$R_B = 25\\ \\Omega$，低频 $\\beta_0 = 100$。逐项计算延迟：(1) $r_e = V_T / I_C = 26\\text{ mV} / 2.6\\text{ mA} = 10\\ \\Omega$，故 $\\tau_e = 10\\ \\Omega \\times (40 + 20)\\text{ fF} = 0.60\\text{ ps}$；(2) $\\tau_b = W_B^2 / (2 D_n) = (5.0\\times 10^{-6})^2 / (2\\times 12.5) = 1.00\\text{ ps}$；(3) $\\tau_d = W_{BC} / (2 v_{\\text{sat}}) = 1.6\\times 10^{-5} / (2\\times 10^7) = 0.80\\text{ ps}$；(4) $\\tau_c = 15\\ \\Omega \\times 20\\text{ fF} = 0.30\\text{ ps}$。总延迟 $\\tau_{ec} = 0.60 + 1.00 + 0.80 + 0.30 = 2.70\\text{ ps}$。由此得特征频率 $f_T = 1 / (2\\pi \\times 2.70\\text{ ps}) \\approx 58.9\\text{ GHz}$，$-3\\text{ dB}$ 带宽 $f_\\beta = f_T / \\beta_0 \\approx 589\\text{ MHz}$；再算 $8\\pi R_B C_{jc} = 8\\pi \\times 25\\ \\Omega \\times 20\\text{ fF} \\approx 12.57\\text{ ps}$，从而最高振荡频率 $f_{\\max} = \\sqrt{58.95\\text{ GHz} / 12.57\\text{ ps}} \\approx 68.5\\text{ GHz}$。可见当 $R_B C_{jc}$ 足够小时，$f_{\\max}$ 可以高于 $f_T$。",
+    "numbers": "通用分立硅 BJT（如 2N2222）：$f_T \\approx 0.25\\text{–}0.5\\text{ GHz}$；高速自对准硅 BJT：$f_T \\approx 30\\text{–}70\\text{ GHz}$；先进 SiGe HBT：$f_T \\approx 300\\text{–}500\\text{ GHz}$、$f_{\\max} \\approx 500\\text{–}720\\text{ GHz}$；先进 InP HBT：$f_T > 500\\text{ GHz}$、$f_{\\max} > 1\\text{ THz}$（$\\tau_{ec} < 0.3\\text{ ps}$）。",
+    "history": "1954 年，J. M. Early 提出基区宽度调制与结电容对高频双极器件的制约，S. J. Mason 同期给出了单向功率增益不变量 $U$ 的严格定义；1955 年前后，R. L. Pritchard、H. Krömer 与 J. M. Early 等人完善了高频小信号模型，确立了 $f_T$、四项区域延迟分解及 $f_{\\max}$ 品质因数；1962 年 C. T. Kirk 揭示了高电流密度下的基区展宽效应，完整勾勒出 BJT 高频性能边界。",
+    "applications": "$f_T$ 与 $f_{\\max}$ 是射频低噪声放大器（LNA）、毫米波雷达（77 GHz 车载雷达）、高速光通信驱动器（>100 Gbaud）与太赫兹振荡器选型和工艺迭代的核心指标，决定放大电路的可用工作频段与最大增益带宽积。",
+    "misconceptions": [
+     "误区：“只要 $f < f_T$，BJT 放大器就能正常放大功率；而 $f_{\\max}$ 一定比 $f_T$ 小。”纠正：$f_T$ 仅衡量短路电流增益且不含 $R_B$；器件能否放大功率取决于 $f_{\\max}$。当 $8\\pi R_B C_{jc} < 1/f_T$（即基区电阻和集电结电容极小）时，$f_{\\max}$ 完全可以高于 $f_T$，此时即使在 $f > f_T$（电流增益小于 1）的频段仍可通过阻抗变换获得功率增益。",
+     "误区：“一直增大集电极电流 $I_C$ 可以让跨导 $g_m$ 无限提高，从而不断提升 $f_T$。”纠正：当 $J_C$ 超过 Kirk 临界电流密度 $J_K$ 时，集电结电场塌缩、有效基区宽度 $W_B$ 剧增，导致 $\\tau_b \\propto W_B^2$ 急剧恶化，$f_T$ 反而迅速下滑。",
+     "误区：“集电结耗尽区延迟就是载流子穿行时间 $W_{BC} / v_{\\text{sat}}$。”纠正：根据 Ramo-Shockley 定理，载流子在耗尽区匀速漂移期间，外电路在每一时刻都能即时感应到电流，对小信号相移求空间平均后会多出因子 $1/2$，即 $\\tau_d = W_{BC} / (2 v_{\\text{sat}})$。",
+     "误区：“为了同时大幅提升 $f_T$ 和 $f_{\\max}$，在硅同质结 BJT 中只要把基区做薄、把基区掺杂降低即可。”纠正：降低 $N_B$ 或减薄 $W_B$ 都会增大基区电阻 $R_B$，从而压低 $f_{\\max}$；而在同质结中盲目提高 $N_B$ 又会破坏发射极注入效率 $\\beta_0$，这一根本矛盾正是异质结双极晶体管（HBT）诞生的直接动因。"
+    ],
+    "quiz": [
+     {
+      "q": "在 $f_T(I_C)$ 曲线的高电流区域，$f_T$ 随集电极电流 $I_C$ 进一步增大而急剧下降，最主要的物理机制是：",
+      "options": [
+       "发射结势垒充电延迟 $\\tau_e$ 随 $I_C$ 线性增大",
+       "Kirk 效应导致基-集结电场塌缩、有效中性基区宽度 $W_B$ 展宽，使 $\\tau_b$ 暴增",
+       "基区电阻 $R_B$ 突然趋近于无穷大，切断了集电极电流",
+       "集电结势垒电容 $C_{jc}$ 随 $I_C$ 增大而按指数级增长"
+      ],
+      "answer": 1,
+      "explain": "高电流密度下，穿过集电结的移动电子浓度 $n = J_C / (q v_{\\text{sat}})$ 超过集电区掺杂 $N_C$，引发 Kirk 效应（基区展宽），有效 $W_B$ 大幅增加，由于 $\\tau_b \\propto W_B^2$，总延迟剧增、$f_T$ 骤降；而 $\\tau_e \\propto 1/I_C$ 在高电流下反而很小。"
+     },
+     {
+      "q": "若在工艺改动中，某 BJT 的基区电阻 $R_B$ 增大为原来的 $2$ 倍，而 $f_T$ 和集电结电容 $C_{jc}$ 保持不变，则 $f_T$ 与 $f_{\\max}$ 将如何变化？",
+      "options": [
+       "$f_T$ 减半，$f_{\\max}$ 减半",
+       "$f_T$ 不变，$f_{\\max}$ 减半",
+       "$f_T$ 不变，$f_{\\max}$ 降为原来的 $1/\\sqrt{2}$（约 $70.7\\%$）",
+       "$f_T$ 降为原来的 $1/\\sqrt{2}$，$f_{\\max}$ 不变"
+      ],
+      "answer": 2,
+      "explain": "一阶近似下 $f_T$ 由短路电流增益决定，不含 $R_B$，故保持不变；而 $f_{\\max} = \\sqrt{f_T / (8\\pi R_B C_{jc})} \\propto R_B^{-1/2}$，当 $R_B$ 翻倍时 $f_{\\max}$ 降至原来的 $1/\\sqrt{2} \\approx 70.7\\%$。"
+     },
+     {
+      "q": "某硅 NPN BJT 在最佳偏置点的总延迟 $\\tau_{ec} = 2.0\\text{ ps}$，低频电流增益 $\\beta_0 = 80$。其 $f_T$ 和 $-3\\text{ dB}$ 电流增益带宽 $f_\\beta$ 分别约为：",
+      "options": [
+       "$f_T \\approx 79.6\\text{ GHz}$，$f_\\beta \\approx 1.0\\text{ GHz}$",
+       "$f_T \\approx 500\\text{ GHz}$，$f_\\beta \\approx 6.25\\text{ GHz}$",
+       "$f_T \\approx 79.6\\text{ GHz}$，$f_\\beta \\approx 79.6\\text{ GHz}$",
+       "$f_T \\approx 39.8\\text{ GHz}$，$f_\\beta \\approx 0.50\\text{ GHz}$"
+      ],
+      "answer": 0,
+      "explain": "由 $f_T = 1/(2\\pi \\tau_{ec}) = 1/(2\\pi \\times 2.0\\times 10^{-12}\\text{ s}) \\approx 79.6\\text{ GHz}$，再由 $f_\\beta = f_T / \\beta_0 \\approx 79.6\\text{ GHz} / 80 \\approx 0.995\\text{ GHz} \\approx 1.0\\text{ GHz}$。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "High-frequency BJT performance is governed by the unity current-gain cutoff frequency $f_T$ (set by total emitter-to-collector transit and charging delay $\\tau_{ec}$) and the maximum oscillation frequency $f_{\\max}$ (where unilateral power gain drops to unity once base resistance $R_B$ is accounted for).",
+    "analogy": "Think of a BJT as a four-stage parcel sorting line: changing the input signal is like modulating the rate at which parcels enter, and each parcel must pass through an entrance scanner (emitter-junction charging $\\tau_e$), a main conveyor belt (base transit $\\tau_b$), an exit chute (collector depletion-region drift $\\tau_d$), and a loading dock (collector charging $\\tau_c$). The total lag $\\tau_{ec}$ sets how fast the line can track rate changes ($f_T$), while $f_{\\max}$ also accounts for friction in the control lever itself (input power lost in base resistance $R_B$). The picture breaks down in two ways: electrons cross a uniform base by random diffusion rather than steady belt motion (so $\\tau_b$ scales as $W_B^2$, not $W_B$), and at excessive traffic (high $I_C$) mobile charge clogs the exit chute and effectively lengthens the main conveyor (Kirk effect), making the line slower instead of faster.",
+    "principle": [
+     "At DC and low frequencies, a common-emitter BJT delivers small-signal current gain $\\beta_0 = g_m r_\\pi$. As signal frequency $f$ increases, base current must also charge and discharge the total emitter-base capacitance $C_\\pi = C_{je} + C_{de}$ (depletion plus diffusion capacitance) and the collector-base feedback capacitance $C_\\mu = C_{jc}$. Under the quasi-static charge-control and small-signal hybrid-$\\pi$ approximations with the collector AC-shorted, the current gain rolls off past its $-3\\text{ dB}$ corner frequency $f_\\beta = [2\\pi r_\\pi (C_\\pi + C_\\mu)]^{-1}$ at $-20\\text{ dB/decade}$, crossing unity ($0\\text{ dB}$) at the transition frequency $f_T = \\beta_0 f_\\beta = g_m / [2\\pi (C_\\pi + C_\\mu)]$. As you sweep the frequency knob on the Bode plot, you will see $|\\beta(f)|$ stay flat below $f_\\beta$, drop cleanly along the $-20\\text{ dB/decade}$ slope, and intercept $0\\text{ dB}$ at $f_T$.",
+     "Physically, the total emitter-to-collector delay $\\tau_{ec} = 1 / (2\\pi f_T)$ decomposes into four series time constants: emitter depletion-charging delay $\\tau_e = (k_B T / q I_C)(C_{je} + C_{jc})$, neutral-base transit time $\\tau_b = W_B^2 / (\\eta D_n)$ (with $\\eta = 2$ for a uniformly doped base under low-level injection and $\\eta > 2$ when a built-in drift field assists minority carriers), collector-base space-charge region (SCR) transit delay $\\tau_d = W_{BC} / (2 v_{\\text{sat}})$ (where the factor of $1/2$ arises from Ramo-Shockley averaging of induced current across the depletion width at saturated velocity $v_{\\text{sat}} \\approx 1\\times 10^7\\text{ cm/s}$ in Si at $300\\text{ K}$), and collector charging delay $\\tau_c = (R_E + R_C) C_{jc}$. Because $\\tau_b \\propto W_B^2$, scaling down the neutral base width $W_B$ is the strongest lever for pushing up intrinsic speed.",
+     "Sweeping the collector current $I_C$ (or $V_{BE}$) slider reveals the hallmark bell-shaped $f_T(I_C)$ curve. At low $I_C$, $\\tau_e \\propto 1/I_C$ dominates, so increasing $I_C$ boosts $g_m = q I_C / (k_B T)$ and drives $f_T$ sharply upward. At moderate $I_C$, $\\tau_e$ becomes negligible and $f_T$ approaches a peak plateau set by $\\tau_f = \\tau_b + \\tau_d$ plus $\\tau_c$. At high $I_C$, once the collector current density $J_C$ exceeds the critical Kirk current density $J_K$, the mobile electron density $n = J_C / (q v_{\\text{sat}})$ cancels and overwhelms the lightly doped collector epitaxial doping $N_C$. The electric field at the metallurgical base-collector junction collapses, pushing the effective neutral base width $W_B$ deep into the collector (the Kirk effect, or base pushout); $\\tau_b \\propto W_B^2$ explodes and $f_T$ plummets.",
+     "Because $f_T$ assumes an ideal current-source drive and an AC-shorted output, it is completely blind to base resistance $R_B$. Real RF amplifiers and oscillators require **power gain**, whose upper limit is the maximum oscillation frequency $f_{\\max} \\approx \\sqrt{f_T / (8\\pi R_B C_{jc})}$, where unilateral power gain $U(f)$ reaches unity ($0\\text{ dB}$). Moving the $W_B$ and $N_B$ sliders exposes the classic homojunction Si BJT dilemma: thinning $W_B$ lifts $f_T$, but raises base sheet resistance $R_{SB} \\propto (q \\mu_p N_B W_B)^{-1}$, inflating $R_B$ and capping $f_{\\max}$. Raising $V_{CB}$ widens $W_{BC}$—reducing $C_{jc}$ and delaying Kirk onset at the cost of a slightly longer $\\tau_d$—while raising temperature $T$ lowers $D_n$ and $v_{\\text{sat}}$ (via phonon scattering) and increases $V_T$, pulling peak $f_T$ downward."
+    ],
+    "equations": [
+     {
+      "name": "Cutoff Frequency in Hybrid-Pi Model",
+      "tex": "f_T = \\beta_0 f_\\beta = \\frac{g_m}{2\\pi (C_\\pi + C_\\mu)} = \\frac{1}{2\\pi \\tau_{ec}}",
+      "meaning": "Relates the short-circuit unity current-gain frequency $f_T$ to low-frequency gain $\\beta_0$, $-3\\text{ dB}$ bandwidth $f_\\beta$, transconductance $g_m$, and total delay $\\tau_{ec}$; valid in forward-active low-level injection under the quasi-static hybrid-$\\pi$ model well below the right-half-plane zero $g_m / (2\\pi C_\\mu)$.",
+      "vars": [
+       [
+        "f_T",
+        "Unity current-gain cutoff (transition) frequency",
+        "Hz"
+       ],
+       [
+        "\\beta_0",
+        "Low-frequency common-emitter small-signal current gain",
+        "dimensionless"
+       ],
+       [
+        "f_\\beta",
+        "Common-emitter -3 dB current-gain corner frequency",
+        "Hz"
+       ],
+       [
+        "g_m",
+        "Small-signal transconductance, q I_C / (k_B T) in low injection",
+        "S"
+       ],
+       [
+        "C_\\pi, C_\\mu",
+        "Emitter-base total capacitance (C_je + C_de) and collector-base capacitance (C_jc)",
+        "F"
+       ],
+       [
+        "\\tau_{ec}",
+        "Total emitter-to-collector signal delay time",
+        "s"
+       ]
+      ]
+     },
+     {
+      "name": "Regional Transit-Time Decomposition",
+      "tex": "\\tau_{ec} = \\tau_e + \\tau_b + \\tau_d + \\tau_c = \\frac{k_B T}{q I_C}(C_{je} + C_{jc}) + \\frac{W_B^2}{\\eta D_n} + \\frac{W_{BC}}{2 v_{\\text{sat}}} + (R_E + R_C) C_{jc}",
+      "meaning": "Splits total emitter-to-collector delay into emitter charging, base transit, collector depletion drift, and collector charging delays; assumes 1D low-level injection, negligible emitter charge storage and base recombination, constant saturation velocity $v_{\\text{sat}}$ across $W_{BC}$, and lumped series resistances (some texts write $\\tau_c \\approx R_C C_{jc}$ when $R_E$ is negligible).",
+      "vars": [
+       [
+        "\\tau_e, \\tau_b, \\tau_d, \\tau_c",
+        "Emitter charging, base transit, SCR drift, and collector charging delays",
+        "s"
+       ],
+       [
+        "W_B",
+        "Effective neutral base width",
+        "cm"
+       ],
+       [
+        "\\eta",
+        "Base field factor (2 for uniform base; > 2 with aiding drift field)",
+        "dimensionless"
+       ],
+       [
+        "D_n",
+        "Minority electron diffusivity in the p-type base (NPN)",
+        "cm^2/s"
+       ],
+       [
+        "W_{BC}",
+        "Base-collector space-charge region width",
+        "cm"
+       ],
+       [
+        "v_{\\text{sat}}",
+        "Carrier saturation velocity (~1×10^7 for electrons in 300 K Si)",
+        "cm/s"
+       ],
+       [
+        "R_E, R_C",
+        "Parasitic emitter and collector series resistances",
+        "\\Omega"
+       ]
+      ]
+     },
+     {
+      "name": "Kirk Effect Critical Current Density",
+      "tex": "J_K \\approx q v_{\\text{sat}} \\left( N_C + \\frac{2 \\varepsilon_s (V_{CB} + V_{bi})}{q W_{\\text{epi}}^2} \\right)",
+      "meaning": "Threshold collector current density above which mobile carrier space charge collapses the base-collector field and pushes the neutral base into the collector epi layer, causing $f_T$ to drop sharply; assumes 1D depletion approximation and velocity saturation ($\\varepsilon_s = 11.7\\varepsilon_0$ in Si at $300\\text{ K}$).",
+      "vars": [
+       [
+        "J_K",
+        "Critical collector current density for base pushout (Kirk effect)",
+        "A/cm^2"
+       ],
+       [
+        "N_C",
+        "Collector epitaxial doping concentration",
+        "cm^{-3}"
+       ],
+       [
+        "W_{\\text{epi}}",
+        "Lightly doped collector epitaxial layer thickness",
+        "cm"
+       ],
+       [
+        "\\varepsilon_s",
+        "Semiconductor permittivity (11.7 ε_0 for Si)",
+        "F/cm"
+       ],
+       [
+        "V_{CB}",
+        "Collector-base reverse bias voltage",
+        "V"
+       ],
+       [
+        "V_{bi}",
+        "Base-collector built-in potential",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Maximum Oscillation Frequency",
+      "tex": "f_{\\max} = \\sqrt{\\frac{f_T}{8\\pi R_B C_{jc}}}",
+      "meaning": "Frequency at which unilateral power gain $U(f)$ drops to $1$ ($0\\text{ dB}$), defining the upper limit for power amplification and oscillation; derived from the simplified hybrid-$\\pi$ model with lumped effective $R_B C_{jc}$ time constant and negligible emitter inductance.",
+      "vars": [
+       [
+        "f_{\\max}",
+        "Maximum oscillation (unity power-gain) frequency",
+        "Hz"
+       ],
+       [
+        "f_T",
+        "Unity current-gain cutoff frequency",
+        "Hz"
+       ],
+       [
+        "R_B",
+        "Effective base spreading and contact resistance",
+        "\\Omega"
+       ],
+       [
+        "C_{jc}",
+        "Collector-base depletion capacitance",
+        "F"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "In the forward-active hybrid-$\\pi$ small-signal circuit with an AC-shorted collector ($v_{ce} = 0$), Kirchhoff's current law at the base node yields $i_b = v_\\pi [1/r_\\pi + j\\omega (C_\\pi + C_\\mu)]$.",
+     "The short-circuit collector current is $i_c = (g_m - j\\omega C_\\mu) v_\\pi$. Well below the feedforward zero ($\\omega \\ll g_m / C_\\mu$), neglecting $j\\omega C_\\mu$ gives $\\beta(j\\omega) = \\frac{i_c}{i_b} \\approx \\frac{g_m r_\\pi}{1 + j\\omega r_\\pi (C_\\pi + C_\\mu)} = \\frac{\\beta_0}{1 + j f / f_\\beta}$.",
+     "Identifying $f_\\beta = \\frac{1}{2\\pi r_\\pi (C_\\pi + C_\\mu)}$, for $f \\gg f_\\beta$ we have $|\\beta(f)| \\approx \\frac{\\beta_0 f_\\beta}{f}$. Setting $|\\beta(f_T)| = 1$ yields $f_T = \\beta_0 f_\\beta = \\frac{g_m}{2\\pi (C_\\pi + C_\\mu)}$.",
+     "Write $C_\\pi = C_{je} + C_{de}$, where the base diffusion capacitance is $C_{de} = \\frac{dQ_B}{dV_{BE}} = g_m \\tau_b$. In a uniform low-injection base, stored minority charge is $Q_B = \\frac{1}{2} q A W_B n_B(0)$ while $I_C = q A D_n n_B(0)/W_B$, giving $\\tau_b = Q_B / I_C = W_B^2 / (2 D_n)$. Substituting into $1/(2\\pi f_T) = (C_{je} + C_{de} + C_{jc})/g_m$ with $g_m = I_C / V_T$ isolates $\\tau_e = (V_T / I_C)(C_{je} + C_{jc})$ and $\\tau_b$.",
+     "Adding the collector depletion-region transit delay $\\tau_d = W_{BC} / (2 v_{\\text{sat}})$ (averaged over the depletion width via Ramo-Shockley) and the parasitic RC charging delay $\\tau_c = (R_E + R_C) C_{jc}$ yields the complete delay $\\tau_{ec} = \\tau_e + \\tau_b + \\tau_d + \\tau_c$.",
+     "Including series base resistance $R_B$ and evaluating Mason's unilateral power gain $U(f)$ under conjugate matching for $f_\\beta \\ll f \\lesssim f_T$ gives $U(f) \\approx \\frac{f_T}{8\\pi f^2 R_B C_{jc}}$. Setting $U(f_{\\max}) = 1$ gives $f_{\\max} = \\sqrt{\\frac{f_T}{8\\pi R_B C_{jc}}}$."
+    ],
+    "example": "Consider a high-speed Si NPN BJT at $300\\text{ K}$ ($V_T = k_B T / q \\approx 26\\text{ mV}$) biased at $I_C = 2.6\\text{ mA}$ with uniform base width $W_B = 50\\text{ nm} = 5.0\\times 10^{-6}\\text{ cm}$, electron diffusivity $D_n = 12.5\\text{ cm}^2/\\text{s}$, collector depletion width $W_{BC} = 160\\text{ nm} = 1.6\\times 10^{-5}\\text{ cm}$, $v_{\\text{sat}} = 1.0\\times 10^7\\text{ cm/s}$, $C_{je} = 40\\text{ fF}$, $C_{jc} = 20\\text{ fF}$, $R_E + R_C = 15\\ \\Omega$, $R_B = 25\\ \\Omega$, and $\\beta_0 = 100$. Step by step: (1) $r_e = V_T / I_C = 26\\text{ mV} / 2.6\\text{ mA} = 10\\ \\Omega$, so $\\tau_e = 10\\ \\Omega \\times (40 + 20)\\text{ fF} = 0.60\\text{ ps}$; (2) $\\tau_b = W_B^2 / (2 D_n) = (5.0\\times 10^{-6})^2 / (2\\times 12.5) = 1.00\\text{ ps}$; (3) $\\tau_d = W_{BC} / (2 v_{\\text{sat}}) = 1.6\\times 10^{-5} / (2\\times 10^7) = 0.80\\text{ ps}$; (4) $\\tau_c = 15\\ \\Omega \\times 20\\text{ fF} = 0.30\\text{ ps}$. Total delay is $\\tau_{ec} = 0.60 + 1.00 + 0.80 + 0.30 = 2.70\\text{ ps}$. Therefore $f_T = 1 / (2\\pi \\times 2.70\\text{ ps}) \\approx 58.9\\text{ GHz}$ and $f_\\beta = f_T / \\beta_0 \\approx 589\\text{ MHz}$. With $8\\pi R_B C_{jc} = 8\\pi \\times 25\\ \\Omega \\times 20\\text{ fF} \\approx 12.57\\text{ ps}$, we obtain $f_{\\max} = \\sqrt{58.95\\text{ GHz} / 12.57\\text{ ps}} \\approx 68.5\\text{ GHz}$—demonstrating that $f_{\\max}$ can exceed $f_T$ when $R_B C_{jc}$ is sufficiently small.",
+    "numbers": "General-purpose discrete Si BJT (e.g., 2N2222): $f_T \\approx 0.25\\text{–}0.5\\text{ GHz}$; scaled self-aligned Si BJT: $f_T \\approx 30\\text{–}70\\text{ GHz}$; state-of-the-art SiGe HBT: $f_T \\approx 300\\text{–}500\\text{ GHz}$, $f_{\\max} \\approx 500\\text{–}720\\text{ GHz}$; state-of-the-art InP HBT: $f_T > 500\\text{ GHz}$, $f_{\\max} > 1\\text{ THz}$ ($\\tau_{ec} < 0.3\\text{ ps}$).",
+    "history": "In 1954, J. M. Early analyzed base-width modulation and junction-capacitance limits while S. J. Mason formalized the unilateral power-gain invariant $U$. Around 1955, R. L. Pritchard, H. Kroemer, and Early established the high-frequency hybrid-$\\pi$ theory, the regional delay breakdown for $f_T$, and the $f_{\\max}$ figure of merit; in 1962, C. T. Kirk explained high-current base pushout, completing the physical framework of BJT speed limits.",
+    "applications": "$f_T$ and $f_{\\max}$ are the primary figures of merit for RF low-noise amplifiers (LNAs), 77 GHz automotive radar transceivers, >100 Gbaud optical-communication drivers, and millimeter-wave/THz oscillators, dictating usable operating frequencies and gain-bandwidth budgets.",
+    "misconceptions": [
+     "Misconception: \"A BJT always has power gain up to $f_T$, and $f_{\\max}$ is always smaller than $f_T$.\" Correction: $f_T$ ignores $R_B$ and measures only short-circuit current gain. Power gain is governed by $f_{\\max}$; whenever $8\\pi R_B C_{jc} < 1/f_T$, $f_{\\max}$ exceeds $f_T$ and impedance-matched power amplification remains possible even where current gain is below unity.",
+     "Misconception: \"Increasing collector current $I_C$ indefinitely keeps raising $g_m$ and therefore $f_T$.\" Correction: Once $J_C$ exceeds the Kirk critical current density $J_K$, mobile electron space charge collapses the base-collector field and widens the effective base $W_B$, causing $\\tau_b \\propto W_B^2$ to surge and $f_T$ to roll off sharply.",
+     "Misconception: \"The collector depletion-region delay equals the full flight time $W_{BC} / v_{\\text{sat}}$.\" Correction: By the Ramo-Shockley theorem, a carrier induces terminal current throughout its transit across the depletion region; averaging the phase delay spatially yields a factor of $1/2$, so $\\tau_d = W_{BC} / (2 v_{\\text{sat}})$.",
+     "Misconception: \"In a homojunction Si BJT, thinning the base and lowering base doping simultaneously maximizes both $f_T$ and $f_{\\max}$.\" Correction: Reducing $W_B$ or $N_B$ raises base sheet resistance $R_B$, penalizing $f_{\\max}$; yet raising $N_B$ in a homojunction ruins emitter injection efficiency $\\beta_0$—the exact bottleneck that motivated the heterojunction bipolar transistor (HBT)."
+    ],
+    "quiz": [
+     {
+      "q": "In the high-current region of the $f_T(I_C)$ curve, why does $f_T$ drop sharply as $I_C$ increases further?",
+      "options": [
+       "Emitter charging delay $\\tau_e$ grows linearly with $I_C$",
+       "The Kirk effect collapses the base-collector field and widens effective $W_B$, making $\\tau_b$ surge",
+       "Base resistance $R_B$ diverges to infinity and pinches off collector current",
+       "Collector-base depletion capacitance $C_{jc}$ rises exponentially with $I_C$"
+      ],
+      "answer": 1,
+      "explain": "At high collector current density ($J_C > J_K$), mobile electrons ($n = J_C / q v_{\\text{sat}}$) overwhelm collector doping $N_C$, pushing the neutral base into the collector (Kirk effect). Because $\\tau_b \\propto W_B^2$, total delay jumps and $f_T$ plummets, whereas $\\tau_e \\propto 1/I_C$ shrinks at high $I_C$."
+     },
+     {
+      "q": "If a process change doubles base resistance $R_B$ while leaving $f_T$ and $C_{jc}$ unchanged, how do $f_T$ and $f_{\\max}$ change?",
+      "options": [
+       "Both $f_T$ and $f_{\\max}$ are halved",
+       "$f_T$ is unchanged and $f_{\\max}$ is halved",
+       "$f_T$ is unchanged and $f_{\\max}$ drops by a factor of $\\sqrt{2}$ (to $\\approx 70.7\\%$)",
+       "$f_T$ drops by a factor of $\\sqrt{2}$ and $f_{\\max}$ is unchanged"
+      ],
+      "answer": 2,
+      "explain": "To first order, $f_T$ is defined under short-circuit current drive and does not depend on $R_B$. Since $f_{\\max} = \\sqrt{f_T / (8\\pi R_B C_{jc})} \\propto R_B^{-1/2}$, doubling $R_B$ reduces $f_{\\max}$ to $1/\\sqrt{2} \\approx 70.7\\%$ of its original value."
+     },
+     {
+      "q": "A Si NPN BJT has total delay $\\tau_{ec} = 2.0\\text{ ps}$ at its peak-$f_T$ bias point and low-frequency current gain $\\beta_0 = 80$. What are $f_T$ and the $-3\\text{ dB}$ corner frequency $f_\\beta$?",
+      "options": [
+       "$f_T \\approx 79.6\\text{ GHz}$, $f_\\beta \\approx 1.0\\text{ GHz}$",
+       "$f_T \\approx 500\\text{ GHz}$, $f_\\beta \\approx 6.25\\text{ GHz}$",
+       "$f_T \\approx 79.6\\text{ GHz}$, $f_\\beta \\approx 79.6\\text{ GHz}$",
+       "$f_T \\approx 39.8\\text{ GHz}$, $f_\\beta \\approx 0.50\\text{ GHz}$"
+      ],
+      "answer": 0,
+      "explain": "Using $f_T = 1/(2\\pi \\tau_{ec}) = 1/(2\\pi \\times 2.0\\times 10^{-12}\\text{ s}) \\approx 79.6\\text{ GHz}$, and $f_\\beta = f_T / \\beta_0 \\approx 79.6\\text{ GHz} / 80 \\approx 0.995\\text{ GHz} \\approx 1.0\\text{ GHz}$."
+     }
+    ]
+   }
+  },
+  "hbt": {
+   "zh": {
+    "summary": "异质结双极晶体管（HBT）通过让发射区禁带宽度大于基区（$\\Delta E_g = E_{gE} - E_{gB} > 0$），在能带层面单向阻挡基区空穴向发射区反向注入，从而彻底解耦电流增益与基区重掺杂之间的矛盾，实现数百 GHz 乃至太赫兹级高频性能。",
+    "analogy": "传统硅 BJT 像一扇双向等高的旋转门：为了让从发射区冲进基区的电子远多于从基区倒灌回发射区的空穴，只能让发射区人数（掺杂 $N_E$）远高于基区（$N_B$），导致基区人手稀少、通道阻力大（$R_B$ 高）。HBT 则给这扇门装上了单向台阶——电子顺行几乎无障碍，而空穴逆行必须翻越一道高出 $\\Delta E_g$ 的能量高墙；于是基区可以放心挤满重掺杂载流子（$N_B \\gg N_E$）把通道阻力降到极低，甚至在 SiGe 缓变基区中把地面修成下坡滑梯加速电子冲刺。这个类比的局限在于：能带台阶在突变异质结（如 InP/InGaAs）的导带侧也可能顺带多出一个尖峰 $\\Delta E_c$，反而轻微阻碍电子通行；且台阶高度对热激发极其敏感（指数依赖 $\\Delta E_g / k_B T$），并非机械式的绝对单向阀。",
+    "principle": [
+     "在传统硅同质结 NPN BJT 中，发射极注入效率决定的理想电流增益近似为 $\\beta_0 \\approx (D_{nB} N_E W_E) / (D_{pE} N_B W_B)$（薄发射区、低注入、忽略基区复合近似）。为了获得高 $f_T$ 和高 $f_{\\max}$，必须把基区做得极薄（缩短 $\\tau_b \\propto W_B^2$）同时把基区掺杂 $N_B$ 做得极高（压低基区电阻 $R_B$ 并防止穿通）。但同质结中提高 $N_B$ 会直接拖垮 $\\beta_0$，而试图把 $N_E$ 推过 $10^{19}\\text{ cm}^{-3}$ 又会引发重掺杂禁带变窄效应（BGN），反而缩小 $E_{gE}$、恶化空穴反向注入。",
+     "HBT 采用宽禁带发射区与窄禁带基区构成发射结，使禁带宽度差 $\\Delta E_g = E_{gE} - E_{gB} > 0$。在缓变异质结或导带近乎齐平的应变 SiGe/Si 结中，空穴从基区反注入到发射区所面临的势垒比电子正向注入势垒高出 $\\Delta E_g$。根据玻尔兹曼统计（低注入假设），这一势垒差使发射极注入效率获得指数级放大因子 $\\exp(\\Delta E_g / k_B T)$：在 $300\\text{ K}$（$k_B T \\approx 25.85\\text{ meV}$）下，哪怕仅有 $\\Delta E_g = 0.15\\text{ eV}$，增益因子也高达 $\\exp(5.80) \\approx 330$。Herbert Kroemer 的核心洞见在于：器件设计师并不需要上万倍的直流 $\\beta$，而是把这笔指数级“增益红利”兑换成**倒置掺杂**——令 $N_B \\gg N_E$（例如 $N_B \\sim 10^{19}\\text{ cm}^{-3}$、$N_E \\sim 10^{18}\\text{ cm}^{-3}$），在维持实用 $\\beta \\sim 100\\text{–}500$ 的同时，把 $R_B$ 压低一个量级、大幅抬高 $f_{\\max}$ 与厄利电压 $V_A$，并因较低的 $N_E$ 减小了发射结电容 $C_{je}$。",
+     "目前量产与前沿研究聚焦于两大材料体系。首先是与硅 CMOS 工艺单片兼容的 **SiGe HBT**：在硅发射区（$E_g = 1.12\\text{ eV}$）与硅集电区之间，外延生长薄层压应变 $\\text{Si}_{1-x}\\text{Ge}_x$ 基区（Ge 组分通常 $x \\approx 0.10\\text{–}0.30$，厚度受 Matthews-Blakeslee 临界厚度约束以避免失配位错）。压应变使禁带宽度按 $\\Delta E_g(x) \\approx 0.75\\,x\\text{ eV}$（$x \\lesssim 0.25$）变窄，且几乎全部偏移落在价带（$\\Delta E_v \\approx \\Delta E_g,\\; \\Delta E_c \\approx 0$），天然没有导带尖峰。更精妙的是将 Ge 组分从发射结端 $x(0)$ 线性递增到集电结端 $x(W_B)$：你在交互动画中拖动 Ge 梯度滑块时，会看到中性基区的导带底向下倾斜成“滑梯”，产生内建准电场 $\\mathcal{E}_{\\text{drift}} = \\Delta E_{g,\\text{grade}} / (q W_B)$，强力拉动电子以漂移方式加速冲过基区，显著压缩基区存储电荷三角并使 $\\tau_b$ 成倍缩短，同时厄利电压 $V_A$ 也按 $\\exp(\\Delta E_{g,\\text{grade}} / k_B T)$ 显著提高。",
+     "另一大体系是 **III-V 族 HBT**（典型为 InP 发射区 / 晶格匹配 $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As}$ 基区，或 InGaP/GaAs）。InP（$E_g = 1.35\\text{ eV}$）与 InGaAs（$E_g = 0.74\\text{ eV}$）拥有高达 $\\Delta E_g \\approx 0.61\\text{ eV}$ 的禁带差（其中 $\\Delta E_v \\approx 0.36\\text{ eV}$、$\\Delta E_c \\approx 0.25\\text{ eV}$，突变结需注意导带尖峰对电子势垒的影响，常通过组分缓变消除），配合 InGaAs 极高的电子迁移率与速度过冲效应，可将 $f_{\\max}$ 推过 $1\\text{ THz}$；若集电区也换用宽禁带 InP 构成双异质结晶体管（DHBT），还能克服窄禁带 InGaAs 集电区击穿电压过低（$BV_{CEO} \\sim 1.5\\text{–}2\\text{ V}$）的短板。在动画中调低温度 $T$ 时，你会观察到 HBT 的标志性现象：由于 $\\exp(\\Delta E_g / k_B T)$ 随降温急剧放大，SiGe HBT 的电流增益 $\\beta$ 在低温下反而**上升**，与硅同质结 BJT 因发射区重掺杂禁带变窄而在低温下 $\\beta$ 崩塌截然相反。"
+    ],
+    "equations": [
+     {
+      "name": "HBT 发射极注入效率极限增益",
+      "tex": "\\beta_{\\max} \\approx \\frac{D_{nB} N_E W_E}{D_{pE} N_B W_B} \\frac{N_{cB} N_{vB}}{N_{cE} N_{vE}} \\exp\\left(\\frac{\\Delta E_g}{k_B T}\\right)",
+      "meaning": "展示禁带差 $\\Delta E_g = E_{gE} - E_{gB}$ 对电流增益的指数级增强作用，使重掺杂基区（$N_B \\gg N_E$）成为可能；适用于缓变异质结或 $\\Delta E_c \\approx 0$ 的结（若有未消除的导带尖峰 $\\Delta E_c$，指数分子应替换为 $\\Delta E_v = \\Delta E_g - \\Delta E_c$）、玻尔兹曼统计、低注入及薄透明发射区假设。",
+      "vars": [
+       [
+        "\\beta_{\\max}",
+        "发射极注入效率限制的最大直流电流增益",
+        "无量纲"
+       ],
+       [
+        "N_E, N_B",
+        "发射区与基区均匀有效掺杂浓度",
+        "cm^{-3}"
+       ],
+       [
+        "W_E, W_B",
+        "发射区与中性基区宽度",
+        "cm"
+       ],
+       [
+        "D_{nB}, D_{pE}",
+        "基区少子电子与发射区少子空穴扩散系数",
+        "cm^2/s"
+       ],
+       [
+        "N_{cB} N_{vB} / (N_{cE} N_{vE})",
+        "基区与发射区导带/价带有效状态密度乘积之比",
+        "无量纲"
+       ],
+       [
+        "\\Delta E_g",
+        "发射区与基区禁带宽度差 E_gE - E_gB",
+        "eV"
+       ],
+       [
+        "k_B T",
+        "热能（300 K 时约 0.02585 eV）",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "应变 SiGe 禁带变窄与缓变基区准电场",
+      "tex": "\\Delta E_g(x) \\approx 0.75\\, x \\;\\text{eV}, \\qquad \\mathcal{E}_{\\text{drift}} = \\frac{\\Delta E_{g,\\text{grade}}}{q W_B}",
+      "meaning": "分别给出 Si(100) 衬底上赝晶压应变 $\\text{Si}_{1-x}\\text{Ge}_x$ 层的禁带变窄经验关系（适用于 $x \\lesssim 0.25$），以及线性缓变 Ge 分布（$\\Delta E_{g,\\text{grade}} = E_g(0) - E_g(W_B)$）在中性基区导带产生的内建漂移准电场。",
+      "vars": [
+       [
+        "x",
+        "Si_{1-x}Ge_x 合金中的 Ge 摩尔分数",
+        "无量纲"
+       ],
+       [
+        "\\Delta E_g(x)",
+        "相对体硅（1.12 eV）的禁带变窄量",
+        "eV"
+       ],
+       [
+        "\\mathcal{E}_{\\text{drift}}",
+        "作用于基区少子电子的内建准电场强度",
+        "V/cm"
+       ],
+       [
+        "\\Delta E_{g,\\text{grade}}",
+        "横跨基区的禁带线性梯度总落差",
+        "eV"
+       ],
+       [
+        "W_B",
+        "中性基区宽度",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "梯形 Ge 分布 SiGe HBT 电流增益提升比",
+      "tex": "\\frac{\\beta_{\\text{SiGe}}}{\\beta_{\\text{Si}}} \\approx \\tilde{\\gamma}\\tilde{\\eta} \\frac{\\Delta E_{g,\\text{grade}}/(k_B T)}{1 - \\exp(-\\Delta E_{g,\\text{grade}}/(k_B T))} \\exp\\left(\\frac{\\Delta E_g(0)}{k_B T}\\right)",
+      "meaning": "定量比较相同几何与掺杂分布下，梯形 Ge 分布 SiGe HBT 相对硅 BJT 的集电极电流及增益提升倍数：发射结端 Ge 含量 $\\Delta E_g(0)$ 提供指数增益，基区梯度 $\\Delta E_{g,\\text{grade}}$ 提供额外线性因子；假设基极电流相同、低注入且无基区复合。",
+      "vars": [
+       [
+        "\\Delta E_g(0)",
+        "发射结边界（x=0）处的禁带变窄量",
+        "eV"
+       ],
+       [
+        "\\Delta E_{g,\\text{grade}}",
+        "基区从发射结到集电结的禁带变窄增量",
+        "eV"
+       ],
+       [
+        "\\tilde{\\gamma}",
+        "SiGe 与 Si 的有效状态密度乘积之比 (N_c N_v)_SiGe / (N_c N_v)_Si",
+        "无量纲"
+       ],
+       [
+        "\\tilde{\\eta}",
+        "SiGe 与 Si 基区少子扩散系数之比 D_n,SiGe / D_n,Si",
+        "无量纲"
+       ]
+      ]
+     },
+     {
+      "name": "缓变基区渡越时间缩减比",
+      "tex": "\\frac{\\tau_{b,\\text{SiGe}}}{\\tau_{b,\\text{Si}}} = \\frac{2}{\\tilde{\\eta}\\,\\zeta} \\left[ 1 - \\frac{1 - e^{-\\zeta}}{\\zeta} \\right], \\qquad \\zeta = \\frac{\\Delta E_{g,\\text{grade}}}{k_B T}",
+      "meaning": "描述线性禁带梯度产生的漂移准电场对中性基区渡越时间的加速效果；当 $\\zeta \\to 0$ 时比值退化为 $1/\\tilde{\\eta}$，而当 $\\zeta \\gg 1$ 时近似按 $2/(\\tilde{\\eta}\\zeta)$ 剧减；假设低注入、基区掺杂均匀、忽略复合且集电结边界少子浓度为零。",
+      "vars": [
+       [
+        "\\tau_{b,\\text{SiGe}}",
+        "缓变基区 SiGe HBT 的中性基区渡越时间",
+        "s"
+       ],
+       [
+        "\\tau_{b,\\text{Si}}",
+        "同宽度均匀基区硅 BJT 的渡越时间 W_B^2 / (2 D_n,Si)",
+        "s"
+       ],
+       [
+        "\\zeta",
+        "归一化基区禁带梯度 ΔE_g,grade / (k_B T)",
+        "无量纲"
+       ],
+       [
+        "\\tilde{\\eta}",
+        "基区少子电子扩散系数比 D_n,SiGe / D_n,Si",
+        "无量纲"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "在低注入和玻尔兹曼近似下，发射结正向偏置 $V_{BE}$ 时，注入窄禁带基区边界的电子浓度为 $n_B(0) = \\frac{n_{iB}^2}{N_B} e^{q V_{BE}/(k_B T)}$，而反向注入宽禁带发射区的空穴浓度为 $p_E(0) = \\frac{n_{iE}^2}{N_E} e^{q V_{BE}/(k_B T)}$。",
+     "由本征载流子浓度关系 $n_i^2 = N_c N_v e^{-E_g / (k_B T)}$，两区域本征浓度平方之比为 $\\frac{n_{iB}^2}{n_{iE}^2} = \\frac{N_{cB} N_{vB}}{N_{cE} N_{vE}} \\exp\\left(\\frac{E_{gE} - E_{gB}}{k_B T}\\right) = \\tilde{\\gamma} \\exp\\left(\\frac{\\Delta E_g}{k_B T}\\right)$。",
+     "对于均匀基区和薄透明发射区，电子与空穴扩散电流密度分别为 $J_n = q D_{nB} n_B(0)/W_B$ 与 $J_p = q D_{pE} p_E(0)/W_E$，取比值 $\\beta_{\\max} = J_n / J_p$ 即导出 HBT 指数增益公式。",
+     "针对线性缓变 Ge 基区，设归一化坐标 $u = x / W_B \\in [0, 1]$，归一化禁带落差 $\\zeta = \\Delta E_{g,\\text{grade}} / (k_B T)$，则内建准电场 $\\mathcal{E}_{\\text{drift}} = \\frac{k_B T}{q W_B}\\zeta$。一维稳态漂移-扩散方程（利用爱因斯坦关系 $\\mu_n = q D_n / k_B T$）写作 $-\\frac{dn}{du} + \\zeta n = \\frac{J_n W_B}{q D_{n,\\text{SiGe}}} \\equiv A$。",
+     "结合集电结边界条件 $n(1) = 0$ 求解该一阶线性微分方程，得到基区电子分布 $n(u) = \\frac{A}{\\zeta}\\left[1 - e^{-\\zeta(1-u)}\\right]$。令 $u = 0$，解出 $J_n = \\frac{q D_{n,\\text{SiGe}} n_B(0)}{W_B} \\frac{\\zeta}{1 - e^{-\\zeta}}$，与硅均匀基区电流对比即得增益提升公式。",
+     "最后对少子电荷积分求基区渡越时间：$\\tau_{b,\\text{SiGe}} = \\frac{q W_B \\int_0^1 n(u)\\,du}{J_n} = \\frac{W_B^2}{D_{n,\\text{SiGe}} \\zeta}\\left[1 - \\frac{1 - e^{-\\zeta}}{\\zeta}\\right]$。除以均匀硅基区渡越时间 $\\tau_{b,\\text{Si}} = \\frac{W_B^2}{2 D_{n,\\text{Si}}}$，便得到渡越时间缩减比公式。"
+    ],
+    "example": "在 $T = 300\\text{ K}$（$k_B T = 25.85\\text{ meV}$）下，设计一只中性基区宽度 $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$ 的梯形 Ge 分布 SiGe HBT，Ge 组分从发射结端 $x(0) = 0.08$（$8\\%$）线性增至集电结端 $x(W_B) = 0.22$（$22\\%$），取 $\\tilde{\\gamma}\\tilde{\\eta} \\approx 1$ 与 $D_n = 10\\text{ cm}^2/\\text{s}$ 做一阶估算。(1) 禁带变窄量：发射结端 $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$；跨基区梯度 $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$。(2) 归一化参数：$\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$（$e^{2.321} \\approx 10.19$），$\\zeta = 105 / 25.85 \\approx 4.062$（$e^{-\\zeta} \\approx 0.0172$）。(3) 增益提升比：$\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1$ 倍，这意味着即使把基区掺杂 $N_B$ 提高 $5$ 倍以压低 $R_B$，增益仍是同尺寸硅 BJT 的约 $8.4$ 倍。(4) 基区准电场与渡越时间：$\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$；同宽度硅 BJT 基区渡越时间为 $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$，而 SiGe HBT 缩减比为 $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$，故 $\\tau_{b,\\text{SiGe}} \\approx 0.30\\text{ ps}$（提速约 $2.7$ 倍）。",
+    "numbers": "商用 SiGe BiCMOS HBT：$W_B \\approx 15\\text{–}40\\text{ nm}$，$N_B \\sim 10^{19}\\text{ cm}^{-3}$，$f_T / f_{\\max} \\approx 250\\text{–}450\\text{ GHz} / 350\\text{–}700\\text{ GHz}$；InP/InGaAs DHBT：$f_T \\approx 400\\text{–}600\\text{ GHz}$、$f_{\\max} > 1\\text{ THz}$，$BV_{CEO} \\approx 3\\text{–}6\\text{ V}$；GaAs/InGaP 功放 HBT：$BV_{CEO} \\approx 12\\text{–}20\\text{ V}$。",
+    "history": "1951 年 W. Shockley 曾在专利中构想宽禁带发射区，1957 年 Herbert Kroemer 完整提出 HBT 理论与漂移基区思想（并因此与 Zhores Alferov 等共享 2000 年诺贝尔物理学奖）。受限于高质量外延生长技术，HBT 直到 1970–1980 年代分子束外延（MBE）与金属有机化学气相沉积（MOCVD）成熟后才在 GaAs/AlGaAs 上实用化；1987 年 IBM 团队演示首只 SiGe HBT 并推动其与硅 CMOS 融合，彻底改写了高频通信与雷达芯片格局。",
+    "applications": "GaAs/InGaP HBT 主导智能手机射频功率放大器（PA）；SiGe BiCMOS HBT 广泛用于 77 GHz 车载毫米波雷达、5G/6G 射频前端与高速光互连芯片；InP DHBT 则面向太赫兹成像、射电天文与超高速测试仪器等极限频段。",
+    "misconceptions": [
+     "误区：“HBT 的主要目的是把直流电流增益 $\\beta$ 做到几万倍。”纠正：电路设计通常只需要 $\\beta \\sim 100\\text{–}500$（过高的 $\\beta$ 反而降低击穿电压 $BV_{CEO} \\approx BV_{CBO} / \\beta^{1/n}$ 并增加失配敏感度）；HBT 真正精妙之处在于把指数级增益红利用来大幅提高基区掺杂 $N_B$、压薄 $W_B$，从而同时突破 $R_B$、$f_T$、$f_{\\max}$ 与 $V_A$ 瓶颈。",
+     "误区：“SiGe HBT 里 Ge 组分只要一直堆得越高（如 50% 以上），器件就越快越好。”纠正：Ge 晶格常数比 Si 大约 $4.2\\%$，过高的 Ge 组分或过厚的 SiGe 层会超过 Matthews-Blakeslee 临界厚度，引发应变弛豫和失配位错，导致基-射结漏电剧增与增益崩溃。",
+     "误区：“所有 HBT 只要 $\\Delta E_g$ 够大，电子注入就不会受任何界面阻碍。”纠正：在突变型 III-V 族 HBT（如 AlGaAs/GaAs 或 InP/InGaAs）中，导带不连续性 $\\Delta E_c$ 会在发射结界面形成尖峰势垒，既阻碍电子注入又削弱有效势垒差（从 $\\Delta E_g$ 退化为 $\\Delta E_v$），因此工程上常对界面进行组分缓变或采用 $\\delta$ 掺杂来抹平尖峰。",
+     "误区：“和普通硅 BJT 一样，SiGe HBT 在液氮低温（$77\\text{ K}$）下电流增益会大幅下降。”纠正：由于宽禁带发射区与窄禁带基区之间的 $\\Delta E_g > 0$，增益因子 $\\exp(\\Delta E_g / k_B T)$ 随温度降低而指数增大，SiGe HBT 不仅在低温下增益更高、速度更快，还是极低温量子计算读出电路的明星器件。"
+    ],
+    "quiz": [
+     {
+      "q": "相比传统硅 BJT，HBT 设计师利用禁带差 $\\Delta E_g$ 带来的指数级增益红利，最核心的器件结构改变是：",
+      "options": [
+       "把发射区掺杂提高到 $10^{21}\\text{ cm}^{-3}$ 以追求 $\\beta > 10^5$",
+       "大幅提高基区掺杂（使 $N_B \\gg N_E$）并压薄基区，从而显著降低 $R_B$、提升 $f_{\\max}$ 与厄利电压 $V_A$",
+       "将基区做厚以增加载流子存储时间",
+       "取消集电结反偏电压，使器件在饱和区工作"
+      ],
+      "answer": 1,
+      "explain": "HBT 并非为了盲目追求超高 $\\beta$，而是把 $\\exp(\\Delta E_g / k_B T)$ 提供的巨大注入效率余量用于倒置掺杂（$N_B \\gg N_E$）和极薄基区，直接压低基区电阻 $R_B$、防止穿通并提高 $f_T$、$f_{\\max}$ 与 $V_A$。"
+     },
+     {
+      "q": "在梯形 Ge 分布的 SiGe HBT 中，发射结边界 Ge 含量 $x(0)$ 与横跨基区的 Ge 梯度 $\\Delta x = x(W_B) - x(0)$ 分别主要起什么作用？",
+      "options": [
+       "$x(0)$ 主要缩短基区渡越时间 $\\tau_b$，$\\Delta x$ 主要提高击穿电压",
+       "$x(0)$ 主要通过 $\\exp(\\Delta E_g(0)/k_B T)$ 指数提升电流增益 $\\beta$，$\\Delta x$ 主要产生内建漂移准电场以缩短 $\\tau_b$（提高 $f_T$）并提升厄利电压 $V_A$",
+       "两者都只改变集电结电容 $C_{jc}$，不影响基区输运",
+       "$x(0)$ 必须严格为零，否则电子无法从发射区进入基区"
+      ],
+      "answer": 1,
+      "explain": "发射结处的禁带变窄 $\\Delta E_g(0)$ 直接抑制空穴反向注入，按指数提升 $\\beta$；而基区内的 Ge 递增梯度使导带底倾斜，产生加速电子的内建准电场，大幅缩短 $\\tau_b$ 并指数提高厄利电压 $V_A$。"
+     },
+     {
+      "q": "在低注入且界面复合可忽略的条件下，将一只 SiGe HBT 从室温 $300\\text{ K}$ 冷却至液氮温度 $77\\text{ K}$，其直流电流增益 $\\beta$ 的变化趋势通常是：",
+      "options": [
+       "急剧下降趋近于零，与重掺杂发射区硅 BJT 完全相同",
+       "基本保持严格不变，因为掺杂浓度比例 $N_E / N_B$ 未变",
+       "显著上升，因为异质结增益增强因子 $\\exp(\\Delta E_g / k_B T)$ 随温度降低而急剧增大",
+       "先变为负值，随后器件转变为二极管"
+      ],
+      "answer": 2,
+      "explain": "在硅同质结 BJT 中，重掺杂发射区的禁带变窄使有效 $\\Delta E_g < 0$，低温下 $\\beta$ 崩塌；而在 SiGe HBT 中基区禁带比发射区更窄（$\\Delta E_g > 0$），温度越低 $\\exp(\\Delta E_g / k_B T)$ 越大，因此 $\\beta$ 随降温显著提高。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A heterojunction bipolar transistor (HBT) uses a wider-bandgap emitter than base ($\\Delta E_g = E_{gE} - E_{gB} > 0$) to selectively block hole back-injection at the band-structure level, decoupling current gain from heavy base doping to unlock hundreds-of-GHz to THz operation.",
+    "analogy": "A conventional Si BJT is like a revolving door with equal step height on both sides: to keep electrons flowing from emitter to base far outnumbering holes leaking backward, the emitter crowd ($N_E$) must vastly outnumber the base crowd ($N_B$), leaving the base starved of carriers and high in resistance ($R_B$). An HBT builds a one-way ledge into the doorway: electrons enter easily while backward-moving holes face an extra energy wall of height $\\Delta E_g$. You can now pack the base heavily ($N_B \\gg N_E$) to slash resistance, and in a graded SiGe base you even tilt the floor into a downhill slide that accelerates electrons across. Where the analogy breaks down: in an abrupt III-V heterojunction (such as InP/InGaAs), a conduction-band spike $\\Delta E_c$ can also appear on the electron side and partially impede forward flow, and because the barrier acts via thermal activation ($\\exp(\\Delta E_g / k_B T)$), it is strongly temperature-dependent rather than a rigid mechanical one-way valve.",
+    "principle": [
+     "In a homojunction Si NPN BJT, emitter-injection-efficiency-limited current gain scales roughly as $\\beta_0 \\approx (D_{nB} N_E W_E) / (D_{pE} N_B W_B)$ (for a transparent emitter under low-level injection and negligible base recombination). Pushing both $f_T$ and $f_{\\max}$ simultaneously demands an ultra-thin base (shrinking $\\tau_b \\propto W_B^2$) combined with heavy base doping $N_B$ (to lower base resistance $R_B$ and prevent punchthrough). Yet raising $N_B$ in a homojunction directly crushes $\\beta_0$, while pushing $N_E$ above $10^{19}\\text{ cm}^{-3}$ triggers emitter bandgap narrowing (BGN), shrinking $E_{gE}$ and worsening hole back-injection.",
+     "An HBT breaks this deadlock by pairing a wide-bandgap emitter with a narrower-bandgap base ($\\Delta E_g = E_{gE} - E_{gB} > 0$). In a graded heterojunction—or in strained SiGe/Si where the band offset lies almost entirely in the valence band—holes diffusing back from base to emitter face an energy barrier higher by $\\Delta E_g$ than electrons injected forward. Under Boltzmann statistics and low injection, this boosts emitter injection efficiency by $\\exp(\\Delta E_g / k_B T)$: at $300\\text{ K}$ ($k_B T \\approx 25.85\\text{ meV}$), just $\\Delta E_g = 0.15\\text{ eV}$ yields an enhancement factor of $\\exp(5.80) \\approx 330$. Herbert Kroemer's crucial insight was not to chase $\\beta = 30{,}000$, but to spend that exponential headroom on **inverting the doping profile** ($N_B \\gg N_E$, e.g., $N_B \\sim 10^{19}\\text{ cm}^{-3}$ vs. $N_E \\sim 10^{18}\\text{ cm}^{-3}$): keeping a practical $\\beta \\sim 100\\text{–}500$ while slashing $R_B$ by an order of magnitude, boosting $f_{\\max}$ and Early voltage $V_A$, and reducing emitter-base capacitance $C_{je}$ through lighter $N_E$.",
+     "Two material platforms dominate modern HBTs. First is the CMOS-compatible **SiGe HBT**: a thin, pseudomorphically strained $\\text{Si}_{1-x}\\text{Ge}_x$ base (typically $x \\approx 0.10\\text{–}0.30$, kept below the Matthews-Blakeslee critical thickness to avoid misfit dislocations) sandwiched between a Si emitter ($E_g = 1.12\\text{ eV}$) and Si collector. Compressive strain narrows the SiGe bandgap by $\\Delta E_g(x) \\approx 0.75\\,x\\text{ eV}$ ($x \\lesssim 0.25$) almost wholly in the valence band ($\\Delta E_v \\approx \\Delta E_g,\\; \\Delta E_c \\approx 0$), avoiding a conduction-band spike. Even better, linearly grading the Ge mole fraction from $x(0)$ at the E-B edge to $x(W_B) > x(0)$ at the B-C edge tilts the base conduction band downward as you drag the Ge-grade slider in the animation—creating a built-in quasi-electric drift field $\\mathcal{E}_{\\text{drift}} = \\Delta E_{g,\\text{grade}} / (q W_B)$ that sweeps electrons rapidly across the base, collapses stored base charge to cut $\\tau_b$, and boosts Early voltage $V_A$ exponentially.",
+     "Second are **III-V HBTs**, led by InP/InGaAs and InGaP/GaAs. An InP emitter ($E_g = 1.35\\text{ eV}$) on a lattice-matched $\\text{In}_{0.53}\\text{Ga}_{0.47}\\text{As}$ base ($E_g = 0.74\\text{ eV}$) offers a huge $\\Delta E_g \\approx 0.61\\text{ eV}$ ($\\Delta E_v \\approx 0.36\\text{ eV}$, $\\Delta E_c \\approx 0.25\\text{ eV}$, often graded at the junction to remove the conduction-band spike), while InGaAs electron mobility and velocity overshoot push $f_{\\max}$ beyond $1\\text{ THz}$. Replacing the narrow-gap InGaAs collector with wide-gap InP forms a double HBT (DHBT) that raises breakdown voltage from $BV_{CEO} \\sim 1.5\\text{–}2\\text{ V}$ to $4\\text{–}6\\text{ V}$. Finally, sliding the temperature knob down reveals a signature HBT behavior: because $\\exp(\\Delta E_g / k_B T)$ grows as $T$ drops, SiGe HBT current gain **increases** at cryogenic temperatures—the exact opposite of a homojunction Si BJT, whose gain collapses at low $T$ due to emitter bandgap narrowing."
+    ],
+    "equations": [
+     {
+      "name": "HBT Injection-Limited Current Gain",
+      "tex": "\\beta_{\\max} \\approx \\frac{D_{nB} N_E W_E}{D_{pE} N_B W_B} \\frac{N_{cB} N_{vB}}{N_{cE} N_{vE}} \\exp\\left(\\frac{\\Delta E_g}{k_B T}\\right)",
+      "meaning": "Shows the exponential current-gain boost from the emitter-base bandgap offset $\\Delta E_g = E_{gE} - E_{gB}$, enabling $N_B \\gg N_E$; valid for graded junctions or $\\Delta E_c \\approx 0$ (for an ungraded abrupt junction with a conduction-band spike $\\Delta E_c$, replace $\\Delta E_g$ with $\\Delta E_v = \\Delta E_g - \\Delta E_c$), Boltzmann statistics, low injection, and a transparent emitter.",
+      "vars": [
+       [
+        "\\beta_{\\max}",
+        "Emitter-injection-efficiency-limited DC current gain",
+        "dimensionless"
+       ],
+       [
+        "N_E, N_B",
+        "Uniform emitter and base doping concentrations",
+        "cm^{-3}"
+       ],
+       [
+        "W_E, W_B",
+        "Emitter and neutral base widths",
+        "cm"
+       ],
+       [
+        "D_{nB}, D_{pE}",
+        "Minority electron (base) and hole (emitter) diffusivities",
+        "cm^2/s"
+       ],
+       [
+        "N_{cB} N_{vB} / (N_{cE} N_{vE})",
+        "Ratio of base-to-emitter effective density-of-states products",
+        "dimensionless"
+       ],
+       [
+        "\\Delta E_g",
+        "Emitter-to-base bandgap difference E_gE - E_gB",
+        "eV"
+       ],
+       [
+        "k_B T",
+        "Thermal energy (~0.02585 eV at 300 K)",
+        "eV"
+       ]
+      ]
+     },
+     {
+      "name": "Strained-SiGe Bandgap Narrowing & Drift Field",
+      "tex": "\\Delta E_g(x) \\approx 0.75\\, x \\;\\text{eV}, \\qquad \\mathcal{E}_{\\text{drift}} = \\frac{\\Delta E_{g,\\text{grade}}}{q W_B}",
+      "meaning": "Empirical bandgap narrowing of pseudomorphically strained $\\text{Si}_{1-x}\\text{Ge}_x$ on Si(100) (valid for $x \\lesssim 0.25$) and the resulting quasi-electric drift field in the neutral base produced by a linear bandgap grade $\\Delta E_{g,\\text{grade}} = E_g(0) - E_g(W_B)$.",
+      "vars": [
+       [
+        "x",
+        "Ge mole fraction in Si_{1-x}Ge_x",
+        "dimensionless"
+       ],
+       [
+        "\\Delta E_g(x)",
+        "Bandgap narrowing relative to bulk Si (1.12 eV)",
+        "eV"
+       ],
+       [
+        "\\mathcal{E}_{\\text{drift}}",
+        "Built-in quasi-electric drift field accelerating base electrons",
+        "V/cm"
+       ],
+       [
+        "\\Delta E_{g,\\text{grade}}",
+        "Total bandgap drop across the neutral base",
+        "eV"
+       ],
+       [
+        "W_B",
+        "Neutral base width",
+        "cm"
+       ]
+      ]
+     },
+     {
+      "name": "Trapezoidal-Ge SiGe HBT Gain Enhancement",
+      "tex": "\\frac{\\beta_{\\text{SiGe}}}{\\beta_{\\text{Si}}} \\approx \\tilde{\\gamma}\\tilde{\\eta} \\frac{\\Delta E_{g,\\text{grade}}/(k_B T)}{1 - \\exp(-\\Delta E_{g,\\text{grade}}/(k_B T))} \\exp\\left(\\frac{\\Delta E_g(0)}{k_B T}\\right)",
+      "meaning": "Quantifies collector-current and gain enhancement of a graded-base SiGe HBT over an identically doped Si BJT: E-B-edge Ge ($\\Delta E_g(0)$) gives exponential enhancement while the base grade ($\\Delta E_{g,\\text{grade}}$) adds a linear drift prefactor; assumes matched emitter-base doping (same $J_B$), low injection, and negligible base recombination.",
+      "vars": [
+       [
+        "\\Delta E_g(0)",
+        "Bandgap narrowing at the emitter-base edge (x = 0)",
+        "eV"
+       ],
+       [
+        "\\Delta E_{g,\\text{grade}}",
+        "Additional bandgap narrowing across the base",
+        "eV"
+       ],
+       [
+        "\\tilde{\\gamma}",
+        "Effective DOS product ratio (N_c N_v)_SiGe / (N_c N_v)_Si",
+        "dimensionless"
+       ],
+       [
+        "\\tilde{\\eta}",
+        "Base electron diffusivity ratio D_n,SiGe / D_n,Si",
+        "dimensionless"
+       ]
+      ]
+     },
+     {
+      "name": "Graded-Base Transit Time Reduction",
+      "tex": "\\frac{\\tau_{b,\\text{SiGe}}}{\\tau_{b,\\text{Si}}} = \\frac{2}{\\tilde{\\eta}\\,\\zeta} \\left[ 1 - \\frac{1 - e^{-\\zeta}}{\\zeta} \\right], \\qquad \\zeta = \\frac{\\Delta E_{g,\\text{grade}}}{k_B T}",
+      "meaning": "Gives the reduction in neutral-base transit time from a linear bandgap grade; approaches $1/\\tilde{\\eta}$ as $\\zeta \\to 0$ and scales down as $2 / (\\tilde{\\eta}\\zeta)$ for $\\zeta \\gg 1$; assumes low injection, uniform base doping, negligible recombination, and $n(W_B) = 0$.",
+      "vars": [
+       [
+        "\\tau_{b,\\text{SiGe}}",
+        "Neutral-base transit time of the graded SiGe HBT",
+        "s"
+       ],
+       [
+        "\\tau_{b,\\text{Si}}",
+        "Uniform-base Si BJT transit time W_B^2 / (2 D_n,Si)",
+        "s"
+       ],
+       [
+        "\\zeta",
+        "Normalized base bandgap grade ΔE_g,grade / (k_B T)",
+        "dimensionless"
+       ],
+       [
+        "\\tilde{\\eta}",
+        "Base electron diffusivity ratio D_n,SiGe / D_n,Si",
+        "dimensionless"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Under low-level injection and Boltzmann statistics at forward bias $V_{BE}$, the minority electron density injected into the narrower-gap base is $n_B(0) = \\frac{n_{iB}^2}{N_B} e^{q V_{BE}/(k_B T)}$, while the back-injected hole density in the wider-gap emitter is $p_E(0) = \\frac{n_{iE}^2}{N_E} e^{q V_{BE}/(k_B T)}$.",
+     "Using $n_i^2 = N_c N_v e^{-E_g / (k_B T)}$, the ratio of intrinsic carrier densities squared is $\\frac{n_{iB}^2}{n_{iE}^2} = \\frac{N_{cB} N_{vB}}{N_{cE} N_{vE}} \\exp\\left(\\frac{E_{gE} - E_{gB}}{k_B T}\\right) = \\tilde{\\gamma} \\exp\\left(\\frac{\\Delta E_g}{k_B T}\\right)$.",
+     "For a uniform base and transparent emitter, $J_n = q D_{nB} n_B(0)/W_B$ and $J_p = q D_{pE} p_E(0)/W_E$; taking $\\beta_{\\max} = J_n / J_p$ yields the exponential HBT current-gain equation.",
+     "For a linearly graded SiGe base, define normalized position $u = x / W_B \\in [0, 1]$ and normalized grade $\\zeta = \\Delta E_{g,\\text{grade}} / (k_B T)$, giving quasi-electric field $\\mathcal{E}_{\\text{drift}} = \\frac{k_B T}{q W_B}\\zeta$. Using the Einstein relation $\\mu_n = q D_n / (k_B T)$, steady-state 1D drift-diffusion becomes $-\\frac{dn}{du} + \\zeta n = \\frac{J_n W_B}{q D_{n,\\text{SiGe}}} \\equiv A$.",
+     "Solving with the collector-edge boundary condition $n(1) = 0$ yields $n(u) = \\frac{A}{\\zeta}\\left[1 - e^{-\\zeta(1-u)}\\right]$. Evaluating at $u = 0$ gives $J_n = \\frac{q D_{n,\\text{SiGe}} n_B(0)}{W_B} \\frac{\\zeta}{1 - e^{-\\zeta}}$, which divided by the uniform Si expression yields the gain-enhancement ratio.",
+     "Integrating stored minority charge gives $\\tau_{b,\\text{SiGe}} = \\frac{q W_B \\int_0^1 n(u)\\,du}{J_n} = \\frac{W_B^2}{D_{n,\\text{SiGe}} \\zeta}\\left[1 - \\frac{1 - e^{-\\zeta}}{\\zeta}\\right]$. Dividing by $\\tau_{b,\\text{Si}} = \\frac{W_B^2}{2 D_{n,\\text{Si}}}$ produces the transit-time reduction formula."
+    ],
+    "example": "At $T = 300\\text{ K}$ ($k_B T = 25.85\\text{ meV}$), design a trapezoidal-Ge SiGe HBT with neutral base width $W_B = 40\\text{ nm} = 4.0\\times 10^{-6}\\text{ cm}$, ramping Ge linearly from $x(0) = 0.08$ ($8\\%$) at the E-B edge to $x(W_B) = 0.22$ ($22\\%$) at the B-C edge, taking $\\tilde{\\gamma}\\tilde{\\eta} \\approx 1$ and $D_n = 10\\text{ cm}^2/\\text{s}$ for a first-order estimate. (1) Bandgap offsets: $\\Delta E_g(0) \\approx 0.75\\times 0.08 = 0.060\\text{ eV} = 60\\text{ meV}$, and $\\Delta E_{g,\\text{grade}} \\approx 0.75\\times (0.22 - 0.08) = 0.105\\text{ eV} = 105\\text{ meV}$. (2) Dimensionless factors: $\\Delta E_g(0)/(k_B T) = 60 / 25.85 \\approx 2.321$ ($e^{2.321} \\approx 10.19$), and $\\zeta = 105 / 25.85 \\approx 4.062$ ($e^{-\\zeta} \\approx 0.0172$). (3) Gain enhancement: $\\beta_{\\text{SiGe}} / \\beta_{\\text{Si}} \\approx \\frac{4.062}{1 - 0.0172} \\times 10.19 = 4.133 \\times 10.19 \\approx 42.1\\times$—so even after raising $N_B$ by $5\\times$ to slash $R_B$, $\\beta$ remains $\\approx 8.4\\times$ higher than an equivalent Si BJT. (4) Base drift field and transit time: $\\mathcal{E}_{\\text{drift}} = 0.105\\text{ V} / (4.0\\times 10^{-6}\\text{ cm}) = 26.3\\text{ kV/cm}$; compared with the uniform Si base $\\tau_{b,\\text{Si}} = (4.0\\times 10^{-6})^2 / (2\\times 10) = 0.80\\text{ ps}$, the reduction factor is $\\frac{2}{4.062}[1 - \\frac{0.9828}{4.062}] \\approx 0.4924 \\times 0.7580 \\approx 0.373$, cutting $\\tau_{b,\\text{SiGe}}$ to $\\approx 0.30\\text{ ps}$ (a $2.7\\times$ speedup).",
+    "numbers": "Production SiGe BiCMOS HBTs: $W_B \\approx 15\\text{–}40\\text{ nm}$, $N_B \\sim 10^{19}\\text{ cm}^{-3}$, $f_T / f_{\\max} \\approx 250\\text{–}450\\text{ GHz} / 350\\text{–}700\\text{ GHz}$; InP/InGaAs DHBTs: $f_T \\approx 400\\text{–}600\\text{ GHz}$, $f_{\\max} > 1\\text{ THz}$, $BV_{CEO} \\approx 3\\text{–}6\\text{ V}$; GaAs/InGaP PA HBTs: $BV_{CEO} \\approx 12\\text{–}20\\text{ V}$.",
+    "history": "After W. Shockley patented the wide-gap emitter concept in 1951, Herbert Kroemer formulated the full HBT and drift-base theory in 1957 (earning a share of the 2000 Nobel Prize in Physics alongside Zhores Alferov). Practical devices waited until MBE and MOCVD epitaxy matured in the 1970s–1980s for AlGaAs/GaAs, followed by IBM's 1987 demonstration of the SiGe HBT that brought heterojunction speed into mainstream Si BiCMOS manufacturing.",
+    "applications": "GaAs/InGaP HBTs dominate smartphone RF power amplifiers (PAs); SiGe BiCMOS HBTs power 77 GHz automotive radar, 5G/6G millimeter-wave front-ends, and high-speed optical transceivers; InP DHBTs enable THz imaging, radio astronomy, and ultra-high-bandwidth test instrumentation.",
+    "misconceptions": [
+     "Misconception: \"The main goal of an HBT is to achieve a massive DC current gain of $\\beta > 10{,}000$.\" Correction: Circuits typically prefer $\\beta \\sim 100\\text{–}500$ (excessive $\\beta$ degrades breakdown voltage $BV_{CEO} \\approx BV_{CBO} / \\beta^{1/n}$). The real win is trading the exponential $\\exp(\\Delta E_g / k_B T)$ margin for heavy base doping ($N_B \\gg N_E$) and a razor-thin base, simultaneously improving $R_B$, $f_T$, $f_{\\max}$, and $V_A$.",
+     "Misconception: \"In a SiGe HBT, packing ever more Ge (say $> 50\\%$) into a thick base always yields faster transistors.\" Correction: Because Ge has a $\\sim 4.2\\%$ larger lattice constant than Si, exceeding the Matthews-Blakeslee critical thickness causes strain relaxation via misfit dislocations, ruining junction leakage and current gain.",
+     "Misconception: \"Any wide-bandgap emitter lets electrons pass unimpeded as long as $\\Delta E_g$ is large.\" Correction: In abrupt III-V junctions (e.g., AlGaAs/GaAs or InP/InGaAs), a conduction-band offset $\\Delta E_c$ creates a barrier spike that impedes electron injection and reduces the effective barrier advantage from $\\Delta E_g$ to $\\Delta E_v$, so practical designs grade the interface or use delta-doping to smooth the spike.",
+     "Misconception: \"Just like a silicon BJT, a SiGe HBT loses its current gain when cooled to liquid-nitrogen temperature ($77\\text{ K}$).\" Correction: Because $\\Delta E_g > 0$ makes the base bandgap narrower than the emitter's, $\\exp(\\Delta E_g / k_B T)$ grows dramatically upon cooling, giving SiGe HBTs *higher* gain and speed at cryogenic temperatures—making them prime candidates for cryogenic quantum-computing readout electronics."
+    ],
+    "quiz": [
+     {
+      "q": "How do HBT designers primarily exploit the exponential emitter-injection-efficiency margin provided by $\\Delta E_g$?",
+      "options": [
+       "By pushing emitter doping to $10^{21}\\text{ cm}^{-3}$ to obtain $\\beta > 10^5$",
+       "By heavily doping the base ($N_B \\gg N_E$) and thinning $W_B$ to slash $R_B$ and boost $f_{\\max}$, $f_T$, and Early voltage $V_A$",
+       "By thickening the base to increase minority-carrier charge storage",
+       "By removing collector-base reverse bias so the transistor runs in saturation"
+      ],
+      "answer": 1,
+      "explain": "Rather than chasing extreme $\\beta$, HBT design invests the $\\exp(\\Delta E_g / k_B T)$ headroom in inverted doping ($N_B \\gg N_E$) and ultra-thin bases—slashing $R_B$, preventing punchthrough, and maximizing $f_T$, $f_{\\max}$, and $V_A$."
+     },
+     {
+      "q": "In a trapezoidal-Ge SiGe HBT, what are the distinct roles of the emitter-edge Ge fraction $x(0)$ and the Ge grade $\\Delta x = x(W_B) - x(0)$ across the base?",
+      "options": [
+       "$x(0)$ cuts base transit time $\\tau_b$, while $\\Delta x$ raises breakdown voltage",
+       "$x(0)$ boosts $\\beta$ exponentially via $\\exp(\\Delta E_g(0)/k_B T)$, while $\\Delta x$ creates a quasi-electric drift field that cuts $\\tau_b$ (raising $f_T$) and increases $V_A$",
+       "Both only modify collector capacitance $C_{jc}$ without affecting base transport",
+       "$x(0)$ must be zero or electrons cannot enter the base"
+      ],
+      "answer": 1,
+      "explain": "Ge at the E-B boundary sets $\\Delta E_g(0)$, exponentially blocking hole back-injection to boost $\\beta$, whereas grading Ge upward toward the collector tilts the base conduction band to create a drift field that cuts $\\tau_b$ and boosts Early voltage $V_A$."
+     },
+     {
+      "q": "Under low-level injection with negligible trap recombination, what happens to the DC current gain $\\beta$ of a SiGe HBT when cooled from $300\\text{ K}$ to $77\\text{ K}$?",
+      "options": [
+       "It collapses toward zero, just like a homojunction Si BJT",
+       "It stays strictly constant because the doping ratio $N_E / N_B$ is unchanged",
+       "It increases substantially because $\\exp(\\Delta E_g / k_B T)$ grows as $T$ drops",
+       "It turns negative as the device behaves like a diode"
+      ],
+      "answer": 2,
+      "explain": "Whereas emitter bandgap narrowing gives a homojunction Si BJT an effective $\\Delta E_g < 0$ (collapsing $\\beta$ at low $T$), a SiGe HBT has $\\Delta E_g > 0$, so lowering $T$ amplifies $\\exp(\\Delta E_g / k_B T)$ and increases $\\beta$."
+     }
+    ]
+   }
+  }
+ }
+}

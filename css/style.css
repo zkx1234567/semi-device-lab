@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: dark;
   --bg: #10151d;
   --panel: #171e28;
@@ -60,7 +60,7 @@ button:hover, select:hover { border-color: var(--muted); }
 .segmented button { border-color: transparent; background: transparent; color: var(--muted); font-size: .84rem; line-height: 1.2; min-height: 29px; }
 .segmented button[aria-pressed="true"] { color: var(--accent); background: #32302b; border-color: #5e5338; font-weight: 650; }
 .segmented button:hover { color: var(--ink); }
-.workspace { display: grid; grid-template-columns: minmax(235px, 294px) minmax(0, 1fr); gap: clamp(18px, 3vw, 44px); align-items: start; padding-block: 27px 40px; }
+.workspace { display: grid; grid-template-columns: minmax(235px, 276px) minmax(0, 1fr); gap: clamp(18px, 3vw, 44px); align-items: start; padding-block: 27px 40px; }
 .library {
   position: sticky; top: 16px; max-height: calc(100dvh - 32px);
   display: flex; flex-direction: column; min-height: 0;
@@ -122,11 +122,8 @@ main:focus:not(:focus-visible) { outline: none; }
 .topic-category { font-weight: 650; color: var(--topic-color); margin-bottom: 7px; }
 .topic-meta { margin-top: 12px; }
 .topic-meta .kind { font-size: .78rem; padding-inline: 7px; }
+.lab-section, .lab { min-width: 0; }
 .lab-section h2 { margin-bottom: 10px; }
-.lab {
-  min-height: 420px; min-width: 0; border: 1px solid var(--line); border-radius: var(--r);
-  background: #0f141b; overflow: hidden;
-}
 .lab-placeholder {
   min-height: 420px; display: grid; align-content: center; justify-items: center; gap: 15px;
   color: var(--muted);
@@ -136,16 +133,6 @@ main:focus:not(:focus-visible) { outline: none; }
 .lab-mark::before, .lab-mark::after { content: ''; position: absolute; height: 1px; background: var(--topic-color); left: 8px; right: 8px; }
 .lab-mark::before { top: 10px; transform: rotate(-8deg); }
 .lab-mark::after { bottom: 9px; transform: rotate(8deg); }
-.lab .dl-bar, .lab .dl-seg { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.lab .dl-bar, .lab .dl-cap, .lab .dl-ctrl { padding: 9px 12px; background: var(--panel); border-top: 1px solid var(--line); }
-.lab .dl-cap { background: var(--surface); }
-.lab .dl-ctrl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 7px 16px; }
-.lab .dl-row { display: grid; grid-template-columns: minmax(70px, auto) minmax(0, 1fr) auto; gap: 7px; align-items: center; }
-.lab .dl-choice { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); }
-.lab input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); }
-.lab .dl-note, .lab .dl-lbl, .lab .dl-val { color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
-.lab .dl-val { font-variant-numeric: tabular-nums; text-align: end; }
-.lab .dl-seg button.on { color: var(--accent); border-color: #5e5338; }
 
 .pending-note { color: var(--muted); }
 .summary { color: var(--ink); max-width: 80ch; font-size: 1.12rem; }
@@ -211,7 +198,6 @@ details[open] ol { margin-top: 8px; }
 @media (max-width: 670px) {
   .workspace { grid-template-columns: minmax(0, 1fr); padding-top: 15px; }
   .library { position: static; max-height: 270px; }
-  .lab, .lab-placeholder { min-height: 420px; }
   .context-grid { grid-template-columns: minmax(0, 1fr); }
 }
 

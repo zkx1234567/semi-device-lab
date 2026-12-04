@@ -1,0 +1,474 @@
+{
+ "topic": {
+  "tft": {
+   "zh": {
+    "summary": "薄膜晶体管（TFT）是一种在玻璃或柔性塑料等绝缘衬底上逐层沉积半导体与绝缘薄膜制成的绝缘栅场效应晶体管，主要以积累模式工作，是现代平板与柔性显示像素驱动的核心器件。",
+    "analogy": "可以把薄膜晶体管想象成一条铺满干燥海绵的浅水渠：栅极电压就像头顶的水龙头，源极到漏极的电压决定水往哪边流。刚打开水龙头时，大部分水先被海绵（半导体带隙中的局域陷阱态）吸干，水渠里几乎流不出水（亚阈值区）；只有把海绵基本吸饱后，多出来的水才形成连贯水流顺畅流向漏极（超过阈值电压导通）。换用不同的沟道材料（从非晶硅到金属氧化物或多晶硅），就像把又厚又密的海绵换成更少、更平滑的河床。这个比喻的局限在于：海绵吸水是机械过程且没有能量分布，而真实 TFT 中陷阱态按费米-狄拉克统计分布在带隙不同能级上，电子还会受热激发反复俘获与释放，而且高漏压下的沟道夹断源于静电场耗尽而非重力。",
+    "principle": [
+     "与制造在单晶硅衬底上、具有第四个衬底（体）电极的传统体硅 MOSFET 不同，薄膜晶体管（Thin-Film Transistor, TFT）是在玻璃、石英或聚酰亚胺等绝缘衬底上，通过低温沉积（通常低于 $350\\,^\\circ\\text{C}$ 至 $450\\,^\\circ\\text{C}$）依次制备栅电极、栅介质（如 $\\text{SiO}_2$ 或 $\\text{SiN}_x$，厚度约 $100\\text{--}300\\,\\text{nm}$）、半导体有源薄膜（厚度约 $10\\text{--}100\\,\\text{nm}$）以及源漏电极。最常见的结构包括底栅交错型（inverted staggered，广泛用于氢化非晶硅 $\\text{a-Si:H}$ 与非晶铟镓锌氧化物 $\\text{a-IGZO}$）和顶栅共面型（top-gate coplanar，广泛用于低温多晶硅 LTPS）。",
+     "由于没有体电极且源漏区通常采用欧姆接触（如 $\\text{a-Si:H}$ 中的 $n^+$ 接触层）而非 $p\\text{--}n$ 结，典型的 $n$ 沟道 TFT（$\\text{a-Si:H}$、$\\text{a-IGZO}$）并不像体硅 MOSFET 那样工作在反型（inversion）模式，而是工作在积累（accumulation）与全耗尽模式。当栅源电压 $V_{GS}$ 低于阈值电压 $V_{th}$ 时，极薄的半导体层被栅电场完全耗尽，几乎没有自由载流子，器件处于关断态；当 $V_{GS} > V_{th}$ 时，电子在栅介质与半导体界面附近积累形成导电沟道。在交互动画中拖动 $V_{GS}$ 滑块越过 $V_{th}$，可以看到界面处自由电子浓度骤增、转移特性曲线（$\\log I_D\\text{--}V_{GS}$）迅速抬升；继续增大漏源电压 $V_{DS}$ 时，起初 $I_D$ 随 $V_{DS}$ 近似线性上升，当 $V_{DS}$ 达到 $V_{GS}-V_{th}$ 时漏端积累层变薄并发生夹断，输出曲线（$I_D\\text{--}V_{DS}$）随即进入饱和平坦区。",
+     "非晶或多晶薄膜缺乏长程单晶周期性，带隙中存在大量带尾态（band-tail states）、深能级缺陷态以及界面态 $D_{it}$。栅极感应出的总电荷必须先填充这些局域陷阱态，才能推动费米能级靠近导带底并产生自由电子；即使导通后，电子在输运过程中也会在导带扩展态与浅带尾态之间反复被俘获与热释放（多重俘获-释放模型，MTR）。因此，器件的表观场效应迁移率 $\\mu_{\\text{FE}}$ 往往远低于扩展态的本征带迁移率 $\\mu_0$，且亚阈值摆幅 $SS$ 显著大于室温理论极限 $59.5\\,\\text{mV/dec}$。在动画中增大陷阱密度或界面态密度时，你会直观看到转移曲线向右平移（$V_{th}$ 增大）、亚阈值斜率变缓（$SS$ 变差）且开态电流下降。",
+     "三大主流 TFT 沟道材料展现出鲜明的性能权衡：$\\text{a-Si:H}$ 工艺成本最低、大面积均匀性极佳，但因共价 $sp^3$ 键角无序导致带尾态极多，$\\mu_{\\text{FE}}$ 仅约 $0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，且存在偏压应力阈值漂移；$\\text{a-IGZO}$ 的导带底由大半径、球对称的金属 $ns$（主要是 $\\text{In}\\,5s$）轨道构成，无定形态下轨道交叠仍不受键角畸变破坏，从而实现 $\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，同时其宽禁带（$E_g \\approx 3.0\\text{--}3.2\\,\\text{eV}$）使关态漏电流低至 $10^{-15}\\,\\text{A}$ 以下；LTPS 经准分子激光退火晶化，电子迁移率达 $50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ 且可制作 CMOS 互补电路，但晶界缺陷带来更高漏电流与大面积均匀性挑战。在动画中调高温度 $T$ 时，与单晶硅 MOSFET 因声子散射导致电流下降不同，陷阱主导的 $\\text{a-Si:H}$ TFT 会因热释放出更多受困电子而出现表观迁移率与开态电流上升，同时 $SS$ 变宽、关态漏电显著增加。"
+    ],
+    "equations": [
+     {
+      "name": "线性区漏极电流",
+      "tex": "I_D = \\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L} \\left[ (V_{GS} - V_{th}) V_{DS} - \\frac{1}{2} V_{DS}^2 \\right]",
+      "meaning": "描述 TFT 导通后在低漏压下的输出电流。成立条件：缓变沟道近似（长沟道 $L \\gg t_{\\text{ox}}, t_s$）、常数场效应迁移率 $\\mu_{\\text{FE}}$、忽略源漏接触电阻、强积累区（$V_{GS} > V_{th}$ 且 $0 < V_{DS} < V_{GS} - V_{th}$）。其中单位面积栅电容 $C_{\\text{ox}} = \\varepsilon_0 \\varepsilon_{\\text{ox}} / t_{\\text{ox}}$。",
+      "vars": [
+       [
+        "I_D",
+        "漏极电流",
+        "A"
+       ],
+       [
+        "\\mu_{\\text{FE}}",
+        "场效应迁移率",
+        "cm^2/(V·s)"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "单位面积栅介质电容",
+        "F/cm^2"
+       ],
+       [
+        "W, L",
+        "沟道宽度与沟道长度",
+        "cm"
+       ],
+       [
+        "V_{GS}",
+        "栅源电压",
+        "V"
+       ],
+       [
+        "V_{th}",
+        "阈值电压",
+        "V"
+       ],
+       [
+        "V_{DS}",
+        "漏源电压",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "饱和区漏极电流",
+      "tex": "I_{D,\\text{sat}} = \\frac{1}{2} \\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L} (V_{GS} - V_{th})^2",
+      "meaning": "当 $V_{DS} \\ge V_{GS} - V_{th}$ 时，漏端积累层发生夹断，理想长沟道下电流与 $V_{DS}$ 无关，呈平方律随过驱动电压 $(V_{GS}-V_{th})$ 增长。成立条件：缓变沟道近似、忽略沟道长度调制与自热效应、常数 $\\mu_{\\text{FE}}$。",
+      "vars": [
+       [
+        "I_{D,\\text{sat}}",
+        "饱和漏极电流",
+        "A"
+       ],
+       [
+        "\\mu_{\\text{FE}}",
+        "场效应迁移率",
+        "cm^2/(V·s)"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "单位面积栅介质电容",
+        "F/cm^2"
+       ],
+       [
+        "W, L",
+        "沟道宽度与沟道长度",
+        "cm"
+       ],
+       [
+        "V_{GS} - V_{th}",
+        "过驱动电压",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "线性区场效应迁移率提取式",
+      "tex": "\\mu_{\\text{FE}} = \\frac{L}{W C_{\\text{ox}} V_{DS}} \\frac{\\partial I_D}{\\partial V_{GS}}",
+      "meaning": "由极小漏压（$V_{DS} \\ll V_{GS} - V_{th}$）下的跨导 $g_m = \\partial I_D / \\partial V_{GS}$ 直接提取表观迁移率。若源漏串联接触电阻 $R_C$ 不可忽略，或 $\\mu_{\\text{FE}}$ 强依赖栅压，直接套用此式会低估本征沟道迁移率。",
+      "vars": [
+       [
+        "\\mu_{\\text{FE}}",
+        "线性区场效应迁移率",
+        "cm^2/(V·s)"
+       ],
+       [
+        "g_m = \\partial I_D / \\partial V_{GS}",
+        "跨导",
+        "S"
+       ],
+       [
+        "V_{DS}",
+        "小信号漏源测试偏压",
+        "V"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "单位面积栅介质电容",
+        "F/cm^2"
+       ]
+      ]
+     },
+     {
+      "name": "多重俘获有效迁移率",
+      "tex": "\\mu_{\\text{eff}} = \\mu_0 \\frac{n_{\\text{free}}}{n_{\\text{free}} + n_{\\text{trap}}}",
+      "meaning": "多重俘获-释放（MTR）模型的核心结论：只有处于导带扩展态的自由电子能以本征带迁移率 $\\mu_0$ 漂移，其余被局域态俘获的电子不贡献电流。成立条件：带尾态俘获与热释放达到局域准平衡，忽略陷阱间直接跳跃（hopping）导电。",
+      "vars": [
+       [
+        "\\mu_{\\text{eff}}",
+        "有效沟道迁移率",
+        "cm^2/(V·s)"
+       ],
+       [
+        "\\mu_0",
+        "导带扩展态本征迁移率",
+        "cm^2/(V·s)"
+       ],
+       [
+        "n_{\\text{free}}",
+        "自由电子面密度或体密度",
+        "cm^{-2} 或 cm^{-3}"
+       ],
+       [
+        "n_{\\text{trap}}",
+        "被局域态俘获的电子密度",
+        "cm^{-2} 或 cm^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "亚阈值摆幅",
+      "tex": "SS = \\left( \\frac{\\partial \\log_{10} I_D}{\\partial V_{GS}} \\right)^{-1} = \\frac{k_B T}{q} \\ln 10 \\left( 1 + \\frac{C_{\\text{semi}} + C_{it}}{C_{\\text{ox}}} \\right)",
+      "meaning": "使亚阈值电流变化一个数量级（10 倍）所需的栅压增量，直接衡量开关陡峭程度。在 $300\\,\\text{K}$ 下热力学极限 $\\frac{k_B T}{q}\\ln 10 \\approx 59.5\\,\\text{mV/dec}$；TFT 薄膜中的体陷阱电容 $C_{\\text{semi}}$ 与界面态电容 $C_{it}$（按每电子伏计，$C_{it} = q D_{it}$）会分走部分栅压，使 $SS$ 显著劣化。成立条件：亚阈值扩散主导输运、玻尔兹曼统计近似。",
+      "vars": [
+       [
+        "SS",
+        "亚阈值摆幅",
+        "V/dec 或 mV/dec"
+       ],
+       [
+        "k_B",
+        "玻尔兹曼常数",
+        "1.381\\times 10^{-23}\\,\\text{J/K}"
+       ],
+       [
+        "T",
+        "绝对温度",
+        "K"
+       ],
+       [
+        "q",
+        "元电荷",
+        "1.602\\times 10^{-19}\\,\\text{C}"
+       ],
+       [
+        "C_{\\text{semi}}",
+        "半导体薄膜耗尽与体陷阱等效电容",
+        "F/cm^2"
+       ],
+       [
+        "C_{it}",
+        "界面态等效电容",
+        "F/cm^2"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "单位面积栅介质电容",
+        "F/cm^2"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "假设器件满足缓变沟道近似（GCA）：沟道足够长（$L \\gg t_{\\text{ox}}, t_s$），纵向栅电场远大于横向漏电场，沿沟道坐标 $x$（从源端 $x=0$ 到漏端 $x=L$）的沟道电势 $V(x)$ 从 $0$ 平缓变化到 $V_{DS}$。",
+     "对栅介质应用高斯定律，位置 $x$ 处栅极在半导体侧感应出的负电荷面密度大小为 $Q_{\\text{ind}}(x) = C_{\\text{ox}}[V_{GS} - V_{FB} - \\psi_s(x)]$，其中 $C_{\\text{ox}} = \\varepsilon_0 \\varepsilon_{\\text{ox}} / t_{\\text{ox}}$，$V_{FB}$ 为平带电压，$\\psi_s(x)$ 为表面势。",
+     "因薄膜带隙存在局域陷阱态，感应电荷分为受困电荷与自由电荷：$Q_{\\text{ind}} = Q_{\\text{trap}} + Q_{\\text{free}}$。定义阈值电压 $V_{th}$ 为填满深陷阱并使费米能级移近导带底所需的栅压，则在强积累区（$V_{GS} > V_{th}$），超额感应电荷近似为 $Q_{\\text{ind,ex}}(x) \\approx C_{\\text{ox}}[V_{GS} - V_{th} - V(x)]$。",
+     "根据多重俘获-释放模型，其中仅有比例 $\\frac{n_{\\text{free}}}{n_{\\text{free}}+n_{\\text{trap}}}$ 的电荷可自由漂移，引入场效应迁移率 $\\mu_{\\text{FE}} = \\mu_0 \\frac{n_{\\text{free}}}{n_{\\text{free}}+n_{\\text{trap}}}$，可得局域漂移电流（阈值以上忽略扩散电流）：$I_D = W \\mu_0 Q_{\\text{free}}(x) \\frac{dV}{dx} = W \\mu_{\\text{FE}} C_{\\text{ox}}[V_{GS} - V_{th} - V(x)]\\frac{dV}{dx}$。",
+     "由电流连续性，$I_D$ 沿沟道为常数。假设 $\\mu_{\\text{FE}}$ 在工作偏压范围内近似恒定，将上式从 $x=0$（$V=0$）积分至 $x=L$（$V=V_{DS}$）：$I_D L = W \\mu_{\\text{FE}} C_{\\text{ox}} \\int_0^{V_{DS}} (V_{GS} - V_{th} - V)\\,dV$，即得线性区公式 $I_D = \\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L}\\left[(V_{GS}-V_{th})V_{DS} - \\frac{1}{2}V_{DS}^2\\right]$。",
+     "继续增大 $V_{DS}$ 至 $V_{DS,\\text{sat}} = V_{GS} - V_{th}$ 时，漏端有效栅压降至零（$Q_{\\text{free}}(L) \\to 0$），沟道夹断；将 $V_{DS} = V_{GS} - V_{th}$ 代入线性区公式，立即得到饱和区漏极电流 $I_{D,\\text{sat}} = \\frac{1}{2}\\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L}(V_{GS}-V_{th})^2$。"
+    ],
+    "example": "已知一台 $300\\,\\text{K}$ 下工作的 $n$ 沟道 $\\text{a-IGZO}$ 显示像素 TFT：沟道宽 $W = 20\\,\\mu\\text{m}$、长 $L = 10\\,\\mu\\text{m}$（$W/L = 2$）；栅介质为 $t_{\\text{ox}} = 100\\,\\text{nm} = 1.0\\times 10^{-5}\\,\\text{cm}$ 的 $\\text{SiO}_2$（$\\varepsilon_{\\text{ox}} = 3.9$，$\\varepsilon_0 = 8.854\\times 10^{-14}\\,\\text{F/cm}$）；实测 $\\mu_{\\text{FE}} = 15\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，$V_{th} = 1.0\\,\\text{V}$，等效半导体与界面陷阱总电容 $C_{\\text{semi}} + C_{it} = 6.9\\times 10^{-8}\\,\\text{F/cm}^2$（对应等效态密度约 $4.3\\times 10^{11}\\,\\text{cm}^{-2}\\text{eV}^{-1}$）。求 $V_{GS} = 5.0\\,\\text{V}$ 时：（1）$C_{\\text{ox}}$；（2）$V_{DS} = 0.5\\,\\text{V}$ 时的线性区电流 $I_D$；（3）$V_{DS} = 5.0\\,\\text{V}$ 时的饱和电流 $I_{D,\\text{sat}}$；（4）亚阈值摆幅 $SS$。\n解：（1）$C_{\\text{ox}} = \\frac{8.854\\times 10^{-14} \\times 3.9}{1.0\\times 10^{-5}} = 3.453\\times 10^{-8}\\,\\text{F/cm}^2 \\approx 34.5\\,\\text{nF/cm}^2$。\n（2）过驱动电压 $V_{GS} - V_{th} = 4.0\\,\\text{V}$，系数 $\\mu_{\\text{FE}} C_{\\text{ox}} (W/L) = 15 \\times 3.453\\times 10^{-8} \\times 2 = 1.036\\times 10^{-6}\\,\\text{A/V}^2$。因 $V_{DS} = 0.5\\,\\text{V} < 4.0\\,\\text{V}$，处于线性区：$I_D = 1.036\\times 10^{-6} \\times [4.0 \\times 0.5 - \\frac{1}{2}(0.5)^2] = 1.036\\times 10^{-6} \\times 1.875 \\approx 1.94\\,\\mu\\text{A}$。\n（3）当 $V_{DS} = 5.0\\,\\text{V} \\ge 4.0\\,\\text{V}$，进入饱和区：$I_{D,\\text{sat}} = \\frac{1}{2} \\times 1.036\\times 10^{-6} \\times (4.0)^2 \\approx 8.29\\,\\mu\\text{A}$（若换成同尺寸的 $\\text{a-Si:H}$ TFT，$\\mu_{\\text{FE}} \\approx 0.8\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，饱和电流仅约 $0.44\\,\\mu\\text{A}$，低近 $19$ 倍）。\n（4）在 $300\\,\\text{K}$ 下 $\\frac{k_B T}{q}\\ln 10 \\approx 59.5\\,\\text{mV/dec}$，电容比 $(C_{\\text{semi}}+C_{it})/C_{\\text{ox}} = 6.9\\times 10^{-8} / (3.453\\times 10^{-8}) \\approx 2.00$，故 $SS = 59.5 \\times (1 + 2.00) \\approx 179\\,\\text{mV/dec}$。",
+    "numbers": "典型参数（$300\\,\\text{K}$）：$\\text{a-Si:H}$：$\\mu_{\\text{FE}} \\approx 0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，$SS \\approx 0.5\\text{--}1\\,\\text{V/dec}$，$I_{\\text{off}} \\sim 10^{-12}\\,\\text{A}$；$\\text{a-IGZO}$：$\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$，$SS \\approx 0.1\\text{--}0.3\\,\\text{V/dec}$，$I_{\\text{off}} < 10^{-15}\\,\\text{A}$；LTPS：$\\mu_{\\text{FE}} \\approx 50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$（电子），$SS \\approx 0.2\\text{--}0.4\\,\\text{V/dec}$，$I_{\\text{off}} \\sim 10^{-11}\\,\\text{A}$。沟道厚度通常 $10\\text{--}100\\,\\text{nm}$，沟道长度 $L \\approx 2\\text{--}20\\,\\mu\\text{m}$。",
+    "history": "1962 年，美国 RCA 实验室的保罗·韦默（Paul K. Weimer）在玻璃衬底上用真空蒸镀的多晶硫化镉（CdS）制成了首个实用薄膜晶体管，将利林菲尔德早在 1925 年提出的绝缘栅场效应构想变为现实。1979 年，英国邓迪大学的勒孔贝尔（P. G. Le Comber）与斯皮尔（W. E. Spear）团队发明氢化非晶硅（$\\text{a-Si:H}$）TFT，使超大面积玻璃基板上的廉价制造成为可能，直接引爆了有源矩阵液晶显示（AMLCD）产业。2004 年，东京工业大学细野秀雄（Hideo Hosono）团队报道了室温制备的非晶氧化物（$\\text{a-IGZO}$）TFT，以高迁移率与超低漏电开启了高刷新率 OLED 与柔性电子时代。",
+    "applications": "TFT 是有源矩阵液晶显示器（AMLCD）、有机发光二极管（AMOLED）与 Micro-LED 背板中数百万至数千万像素的开关与恒流驱动核心，也广泛用于大面积 X 射线平板探测器、柔性可穿戴电子电路以及结合 LTPS 与氧化物的低功耗 LTPO 手机屏幕背板。",
+    "misconceptions": [
+     "误区：“TFT 就是把体硅 MOSFET 做薄，同样靠体衬底反型和源漏 $p\\text{--}n$ 结工作。” 纠正：绝大多数商用 TFT（如 $\\text{a-Si:H}$、$\\text{a-IGZO}$）构建在绝缘衬底上，没有体电极，也没有源漏 $p\\text{--}n$ 结，而是靠栅电场控制薄膜在“积累导通”与“全耗尽关断”之间切换。",
+     "误区：“温度越高，晶格声子散射越强，所以所有晶体管的迁移率都会随温度升高而下降。” 纠正：单晶硅 MOSFET 确实如此，但非晶 TFT（尤其是 $\\text{a-Si:H}$）的导电受带尾陷阱热释放限制，升高温度会释放出更多被俘获电子，因此表观场效应迁移率 $\\mu_{\\text{FE}}$ 与开态电流往往反而随温度升高而增大。",
+     "误区：“只要材料是非晶态、没有晶格长程有序，电子迁移率就一定极低（$\\sim 1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$）。” 纠正：这一规律适用于方向性强的共价键非晶硅（$sp^3$ 杂化轨道对键角畸变极敏感）；而 $\\text{a-IGZO}$ 等氧化物半导体的导带底由球对称的大半径金属 $ns$ 轨道组成，即使处于非晶态轨道交叠依然充分，迁移率可达 $10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$。"
+    ],
+    "quiz": [
+     {
+      "q": "与标准体硅 $n$ 沟道 MOSFET 相比，典型的 $\\text{a-Si:H}$ 或 $\\text{a-IGZO}$ 薄膜晶体管在结构与工作模式上最核心的区别是什么？",
+      "options": [
+       "工作在反型模式，且具有接地的单晶半导体衬底和源漏 $p\\text{--}n$ 结",
+       "制作在绝缘衬底上、无体电极与源漏 $p\\text{--}n$ 结，主要以积累与全耗尽模式工作",
+       "依靠重掺杂基区中的少子扩散实现双极型电流放大",
+       "依靠反向偏置齐纳结的量子隧穿效应实现导通"
+      ],
+      "answer": 1,
+      "explain": "传统 $\\text{a-Si:H}$ 和 $\\text{a-IGZO}$ TFT 沉积在玻璃或塑料绝缘衬底上，无体接触且源漏为欧姆接触而非 $p\\text{--}n$ 结，正栅压使电子积累导通，负栅压使极薄沟道全耗尽关断。"
+     },
+     {
+      "q": "在保持几何尺寸与栅介质不变的情况下，如果 TFT 沟道及界面处的局域陷阱态密度（$N_{\\text{bulk}}$、$D_{it}$）显著增加，转移特性曲线（$\\log I_D\\text{--}V_{GS}$）会发生什么变化？",
+      "options": [
+       "阈值电压 $V_{th}$ 降低，亚阈值摆幅 $SS$ 变小（更陡），$\\mu_{\\text{FE}}$ 升高",
+       "阈值电压 $V_{th}$ 升高，亚阈值摆幅 $SS$ 增大（更缓），表观迁移率 $\\mu_{\\text{FE}}$ 下降",
+       "$SS$ 始终锁定在 $59.5\\,\\text{mV/dec}$ 不变，仅击穿电压下降",
+       "输出特性完全失去饱和区"
+      ],
+      "answer": 1,
+      "explain": "更多陷阱态意味着需要更大的栅压才能填满局域态并抬升费米能级，导致 $V_{th}$ 正移、陷阱电容增大从而使 $SS$ 变大，同时被俘获电荷比例升高，降低了 $\\mu_{\\text{FE}}$。"
+     },
+     {
+      "q": "非晶氧化物 $\\text{a-IGZO}$ TFT 为何能在保持非晶结构的同时，兼顾比 $\\text{a-Si:H}$ 高一个数量级以上的迁移率与极低的关态漏电流（$< 10^{-15}\\,\\text{A}$）？",
+      "options": [
+       "因为 $\\text{a-IGZO}$ 是用直拉法生长的单晶硅片",
+       "因为 $\\text{a-IGZO}$ 必须经过高温准分子激光退火形成大晶粒多晶硅",
+       "因为球对称的金属 $ns$（主要是 $\\text{In}\\,5s$）轨道在无序态下仍保持良好交叠，且约 $3.0\\text{--}3.2\\,\\text{eV}$ 的宽禁带极大抑制了热生载流子漏电",
+       "因为 $\\text{a-IGZO}$ 的禁带宽度极窄（约 $0.67\\,\\text{eV}$），室温下本征载流子浓度极高"
+      ],
+      "answer": 2,
+      "explain": "球对称的 $\\text{In}\\,5s$ 轨道对键角畸变不敏感，使非晶态下电子仍具高迁移率；同时宽禁带（$E_g \\approx 3.0\\text{--}3.2\\,\\text{eV}$）使本征载流子浓度与空穴导电几乎为零，从而获得极低关态漏电。"
+     }
+    ]
+   },
+   "en": {
+    "summary": "A thin-film transistor (TFT) is an insulated-gate field-effect transistor built by depositing semiconductor and dielectric thin films onto an insulating substrate such as glass or flexible plastic, operating primarily in accumulation mode to drive pixels in modern displays.",
+    "analogy": "Picture a TFT as a shallow trough lined with dry sponges: the gate voltage controls an overhead shower, and the drain-to-source voltage tilts the trough. At first, the sponges (localized trap states inside the semiconductor band gap) soak up almost all the water so barely a trickle reaches the drain (subthreshold regime); only after the sponges are nearly saturated does a continuous layer of mobile water accumulate and flow smoothly ($V_{GS} > V_{th}$). Switching from amorphous silicon to an oxide semiconductor or polycrystalline silicon is like replacing thick sponges on a rough bed with fewer sponges on a smoother channel. The analogy breaks down because sponges have no energy distribution, whereas semiconductor traps obey Fermi-Dirac statistics across a band gap, electrons undergo thermal trapping and release, and high-$V_{DS}$ pinch-off is governed by electrostatics rather than gravity.",
+    "principle": [
+     "Unlike a bulk silicon MOSFET built inside a single-crystal wafer with a fourth body terminal, a thin-film transistor (TFT) is fabricated at low temperatures (typically below $350\\text{--}450\\,^\\circ\\text{C}$) by depositing stacked thin films—gate electrode, gate dielectric (e.g., $\\text{SiO}_2$ or $\\text{SiN}_x$, $\\sim 100\\text{--}300\\,\\text{nm}$), active semiconductor layer ($\\sim 10\\text{--}100\\,\\text{nm}$), and source/drain electrodes—onto an insulating substrate such as glass, quartz, or flexible polyimide. The two workhorse geometries are the bottom-gate inverted staggered structure (standard for hydrogenated amorphous silicon, $\\text{a-Si:H}$, and amorphous indium gallium zinc oxide, $\\text{a-IGZO}$) and the top-gate coplanar structure (standard for low-temperature polycrystalline silicon, LTPS).",
+     "Because a typical $n$-channel TFT ($\\text{a-Si:H}$ or $\\text{a-IGZO}$) lacks a body contact and uses ohmic source/drain contacts (such as $n^+$ contact layers) rather than $p\\text{--}n$ junctions, it operates in accumulation and full depletion rather than surface inversion. For $V_{GS} < V_{th}$, the ultra-thin semiconductor film is fully depleted of mobile electrons and the device stays off; once $V_{GS} > V_{th}$, electrons accumulate at the semiconductor/dielectric interface to form a conducting channel. In the interactive animation, dragging the $V_{GS}$ slider past $V_{th}$ fills the interface with mobile electrons and sends the transfer curve ($\\log I_D$ vs. $V_{GS}$) sharply upward. Sweeping $V_{DS}$ first produces a linear rise in $I_D$; once $V_{DS}$ reaches $V_{GS} - V_{th}$, the accumulation layer pinches off at the drain end and the output curve ($I_D$ vs. $V_{DS}$) flattens into saturation.",
+     "Amorphous and polycrystalline films lack single-crystal long-range order, introducing high densities of band-tail states, deep bulk defects, and interface traps ($D_{it}$) inside the band gap. Gate-induced charge must first fill these localized states before the Fermi level moves close to the conduction band edge; even in the on-state, electrons repeatedly drop into shallow traps and escape thermally (the multiple-trapping-and-release, or MTR, mechanism). Consequently, the measured field-effect mobility $\\mu_{\\text{FE}}$ is substantially lower than the intrinsic band mobility $\\mu_0$, and the subthreshold swing $SS$ exceeds the $300\\,\\text{K}$ thermal limit of $59.5\\,\\text{mV/dec}$. Increasing the trap-density slider in the simulation shifts $V_{th}$ positively, flattens the subthreshold slope (larger $SS$), and reduces on-current.",
+     "The three dominant TFT channel technologies span a clear engineering trade-off. $\\text{a-Si:H}$ is inexpensive and uniform over meter-scale glass panels, but distorted covalent $sp^3$ bonds create dense band-tail states that limit $\\mu_{\\text{FE}}$ to $\\sim 0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ and cause gate-bias-stress $V_{th}$ instability. In $\\text{a-IGZO}$, the conduction band minimum is formed by large, spherically symmetric metal $ns$ orbitals (mainly $\\text{In}\\,5s$) whose overlap survives bond-angle disorder, delivering $\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$, while its wide band gap ($E_g \\approx 3.0\\text{--}3.2\\,\\text{eV}$) suppresses off-state leakage below $10^{-15}\\,\\text{A}$. Excimer-laser-annealed LTPS reaches $\\mu_{\\text{FE}} \\approx 50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ for electrons and supports CMOS circuits, at the cost of grain-boundary leakage and higher manufacturing complexity. Raising the temperature slider $T$ reveals a key contrast with crystalline Si MOSFETs: whereas phonon scattering reduces current in crystalline Si, heating a trap-limited $\\text{a-Si:H}$ TFT thermally frees trapped electrons, often increasing $\\mu_{\\text{FE}}$ and on-current while broadening $SS$ and raising $I_{\\text{off}}$."
+    ],
+    "equations": [
+     {
+      "name": "Linear-Region Drain Current",
+      "tex": "I_D = \\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L} \\left[ (V_{GS} - V_{th}) V_{DS} - \\frac{1}{2} V_{DS}^2 \\right]",
+      "meaning": "Gives the drain current in the triode/linear regime ($V_{GS} > V_{th}$, $0 < V_{DS} < V_{GS} - V_{th}$). Validity conditions: gradual-channel approximation (long channel $L \\gg t_{\\text{ox}}, t_s$), constant effective mobility $\\mu_{\\text{FE}}$, negligible source/drain contact resistance, and drift-dominated transport above threshold, with $C_{\\text{ox}} = \\varepsilon_0 \\varepsilon_{\\text{ox}} / t_{\\text{ox}}$.",
+      "vars": [
+       [
+        "I_D",
+        "Drain current",
+        "A"
+       ],
+       [
+        "\\mu_{\\text{FE}}",
+        "Field-effect mobility",
+        "cm^2/(V·s)"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "Gate dielectric capacitance per unit area",
+        "F/cm^2"
+       ],
+       [
+        "W, L",
+        "Channel width and channel length",
+        "cm"
+       ],
+       [
+        "V_{GS}",
+        "Gate-to-source voltage",
+        "V"
+       ],
+       [
+        "V_{th}",
+        "Threshold voltage",
+        "V"
+       ],
+       [
+        "V_{DS}",
+        "Drain-to-source voltage",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Saturation-Region Drain Current",
+      "tex": "I_{D,\\text{sat}} = \\frac{1}{2} \\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L} (V_{GS} - V_{th})^2",
+      "meaning": "Gives the saturated drain current once the accumulation channel pinches off at the drain ($V_{DS} \\ge V_{GS} - V_{th}$). In an ideal long-channel TFT, $I_{D,\\text{sat}}$ is independent of $V_{DS}$ and scales quadratically with overdrive $(V_{GS} - V_{th})$. Validity conditions: gradual-channel approximation, constant $\\mu_{\\text{FE}}$, negligible channel-length modulation and self-heating.",
+      "vars": [
+       [
+        "I_{D,\\text{sat}}",
+        "Saturation drain current",
+        "A"
+       ],
+       [
+        "\\mu_{\\text{FE}}",
+        "Field-effect mobility",
+        "cm^2/(V·s)"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "Gate dielectric capacitance per unit area",
+        "F/cm^2"
+       ],
+       [
+        "W, L",
+        "Channel width and channel length",
+        "cm"
+       ],
+       [
+        "V_{GS} - V_{th}",
+        "Gate overdrive voltage",
+        "V"
+       ]
+      ]
+     },
+     {
+      "name": "Linear Field-Effect Mobility Extraction",
+      "tex": "\\mu_{\\text{FE}} = \\frac{L}{W C_{\\text{ox}} V_{DS}} \\frac{\\partial I_D}{\\partial V_{GS}}",
+      "meaning": "Extracts the apparent field-effect mobility from the linear-region transconductance $g_m = \\partial I_D / \\partial V_{GS}$ measured at small drain bias ($V_{DS} \\ll V_{GS} - V_{th}$). Significant source/drain contact resistance $R_C$ or strong gate-voltage dependence of mobility causes this simple formula to underestimate intrinsic channel mobility.",
+      "vars": [
+       [
+        "\\mu_{\\text{FE}}",
+        "Linear-region field-effect mobility",
+        "cm^2/(V·s)"
+       ],
+       [
+        "g_m = \\partial I_D / \\partial V_{GS}",
+        "Transconductance",
+        "S"
+       ],
+       [
+        "V_{DS}",
+        "Small drain-to-source bias",
+        "V"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "Gate dielectric capacitance per unit area",
+        "F/cm^2"
+       ]
+      ]
+     },
+     {
+      "name": "Multiple-Trapping Effective Mobility",
+      "tex": "\\mu_{\\text{eff}} = \\mu_0 \\frac{n_{\\text{free}}}{n_{\\text{free}} + n_{\\text{trap}}}",
+      "meaning": "Core result of the multiple-trapping-and-release (MTR) model: only free electrons in extended conduction-band states drift with intrinsic mobility $\\mu_0$, while trapped electrons remain immobile. Validity conditions: local quasi-equilibrium between extended and localized band-tail states, neglecting direct trap-to-trap hopping conduction.",
+      "vars": [
+       [
+        "\\mu_{\\text{eff}}",
+        "Effective channel mobility",
+        "cm^2/(V·s)"
+       ],
+       [
+        "\\mu_0",
+        "Extended-state band mobility",
+        "cm^2/(V·s)"
+       ],
+       [
+        "n_{\\text{free}}",
+        "Free electron density",
+        "cm^{-2} or cm^{-3}"
+       ],
+       [
+        "n_{\\text{trap}}",
+        "Trapped electron density",
+        "cm^{-2} or cm^{-3}"
+       ]
+      ]
+     },
+     {
+      "name": "Subthreshold Swing",
+      "tex": "SS = \\left( \\frac{\\partial \\log_{10} I_D}{\\partial V_{GS}} \\right)^{-1} = \\frac{k_B T}{q} \\ln 10 \\left( 1 + \\frac{C_{\\text{semi}} + C_{it}}{C_{\\text{ox}}} \\right)",
+      "meaning": "Gate-voltage change required to increase subthreshold drain current by one decade (10x). At $300\\,\\text{K}$, the ideal thermal limit is $\\frac{k_B T}{q}\\ln 10 \\approx 59.5\\,\\text{mV/dec}$; bulk trap/depletion capacitance $C_{\\text{semi}}$ and interface-trap capacitance $C_{it}$ (where $C_{it} = q D_{it}$ for $D_{it}$ in $\\text{cm}^{-2}\\text{eV}^{-1}$) absorb part of the gate voltage and degrade $SS$. Validity conditions: diffusion-dominated subthreshold transport under Boltzmann statistics.",
+      "vars": [
+       [
+        "SS",
+        "Subthreshold swing",
+        "V/dec or mV/dec"
+       ],
+       [
+        "k_B",
+        "Boltzmann constant",
+        "1.381\\times 10^{-23}\\,\\text{J/K}"
+       ],
+       [
+        "T",
+        "Absolute temperature",
+        "K"
+       ],
+       [
+        "q",
+        "Elementary charge",
+        "1.602\\times 10^{-19}\\,\\text{C}"
+       ],
+       [
+        "C_{\\text{semi}}",
+        "Semiconductor depletion and bulk-trap capacitance per unit area",
+        "F/cm^2"
+       ],
+       [
+        "C_{it}",
+        "Interface-trap capacitance per unit area",
+        "F/cm^2"
+       ],
+       [
+        "C_{\\text{ox}}",
+        "Gate dielectric capacitance per unit area",
+        "F/cm^2"
+       ]
+      ]
+     }
+    ],
+    "derivation": [
+     "Invoke the gradual-channel approximation (GCA): for a long channel ($L \\gg t_{\\text{ox}}, t_s$), the vertical gate field dominates over the lateral drain field, and the channel potential $V(x)$ varies smoothly from $V(0) = 0$ at the source to $V(L) = V_{DS}$ at the drain.",
+     "Apply Gauss's law across the gate insulator: the magnitude of total negative sheet charge induced in the semiconductor at position $x$ is $Q_{\\text{ind}}(x) = C_{\\text{ox}}[V_{GS} - V_{FB} - \\psi_s(x)]$, where $C_{\\text{ox}} = \\varepsilon_0 \\varepsilon_{\\text{ox}} / t_{\\text{ox}}$, $V_{FB}$ is the flat-band voltage, and $\\psi_s(x)$ is the surface potential.",
+     "Because disordered films contain localized gap states, induced charge splits into trapped and mobile components: $Q_{\\text{ind}} = Q_{\\text{trap}} + Q_{\\text{free}}$. Defining $V_{th}$ as the gate voltage needed to fill deep traps and bring the Fermi level near the conduction band edge, the excess induced sheet charge for $V_{GS} > V_{th}$ is $Q_{\\text{ind,ex}}(x) \\approx C_{\\text{ox}}[V_{GS} - V_{th} - V(x)]$.",
+     "Under multiple-trapping-and-release transport, only the fraction $\\frac{n_{\\text{free}}}{n_{\\text{free}} + n_{\\text{trap}}}$ of excess charge is mobile, defining $\\mu_{\\text{FE}} = \\mu_0 \\frac{n_{\\text{free}}}{n_{\\text{free}} + n_{\\text{trap}}}$. Neglecting diffusion above threshold, the local drift current is $I_D = W \\mu_0 Q_{\\text{free}}(x) \\frac{dV}{dx} = W \\mu_{\\text{FE}} C_{\\text{ox}}[V_{GS} - V_{th} - V(x)]\\frac{dV}{dx}$.",
+     "By current continuity, $I_D$ is constant along $x$. Assuming constant $\\mu_{\\text{FE}}$ over the bias window and integrating from $x=0$ ($V=0$) to $x=L$ ($V=V_{DS}$) gives $I_D L = W \\mu_{\\text{FE}} C_{\\text{ox}} \\int_0^{V_{DS}} (V_{GS} - V_{th} - V)\\,dV$, yielding the linear-region equation $I_D = \\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L}\\left[(V_{GS}-V_{th})V_{DS} - \\frac{1}{2}V_{DS}^2\\right]$.",
+     "When $V_{DS}$ reaches $V_{DS,\\text{sat}} = V_{GS} - V_{th}$, the mobile charge at the drain vanishes ($Q_{\\text{free}}(L) \\to 0$), pinching off the channel. Substituting $V_{DS} = V_{GS} - V_{th}$ into the linear equation yields the saturation current $I_{D,\\text{sat}} = \\frac{1}{2}\\mu_{\\text{FE}} C_{\\text{ox}} \\frac{W}{L}(V_{GS} - V_{th})^2$."
+    ],
+    "example": "Consider an $n$-channel $\\text{a-IGZO}$ display-pixel TFT at $300\\,\\text{K}$ with $W = 20\\,\\mu\\text{m}$, $L = 10\\,\\mu\\text{m}$ ($W/L = 2$), a $\\text{SiO}_2$ gate dielectric of thickness $t_{\\text{ox}} = 100\\,\\text{nm} = 1.0\\times 10^{-5}\\,\\text{cm}$ ($\\varepsilon_{\\text{ox}} = 3.9$, $\\varepsilon_0 = 8.854\\times 10^{-14}\\,\\text{F/cm}$), $\\mu_{\\text{FE}} = 15\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$, $V_{th} = 1.0\\,\\text{V}$, and combined semiconductor/interface trap capacitance $C_{\\text{semi}} + C_{it} = 6.9\\times 10^{-8}\\,\\text{F/cm}^2$ (equivalent trap density $\\approx 4.3\\times 10^{11}\\,\\text{cm}^{-2}\\text{eV}^{-1}$). At $V_{GS} = 5.0\\,\\text{V}$, find: (1) $C_{\\text{ox}}$; (2) linear-region $I_D$ at $V_{DS} = 0.5\\,\\text{V}$; (3) saturation current $I_{D,\\text{sat}}$ at $V_{DS} = 5.0\\,\\text{V}$; (4) subthreshold swing $SS$.\nSolution: (1) $C_{\\text{ox}} = \\frac{8.854\\times 10^{-14} \\times 3.9}{1.0\\times 10^{-5}} = 3.453\\times 10^{-8}\\,\\text{F/cm}^2 \\approx 34.5\\,\\text{nF/cm}^2$.\n(2) The overdrive is $V_{GS} - V_{th} = 4.0\\,\\text{V}$, and $\\mu_{\\text{FE}} C_{\\text{ox}} (W/L) = 15 \\times 3.453\\times 10^{-8} \\times 2 = 1.036\\times 10^{-6}\\,\\text{A/V}^2$. Since $V_{DS} = 0.5\\,\\text{V} < 4.0\\,\\text{V}$, the TFT is in the linear regime: $I_D = 1.036\\times 10^{-6} \\times [4.0 \\times 0.5 - \\frac{1}{2}(0.5)^2] = 1.036\\times 10^{-6} \\times 1.875 \\approx 1.94\\,\\mu\\text{A}$.\n(3) At $V_{DS} = 5.0\\,\\text{V} \\ge 4.0\\,\\text{V}$, the TFT saturates: $I_{D,\\text{sat}} = \\frac{1}{2} \\times 1.036\\times 10^{-6} \\times (4.0)^2 \\approx 8.29\\,\\mu\\text{A}$ (by comparison, an identical-geometry $\\text{a-Si:H}$ TFT with $\\mu_{\\text{FE}} \\approx 0.8\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ would deliver only $\\approx 0.44\\,\\mu\\text{A}$, nearly $19\\times$ less).\n(4) At $300\\,\\text{K}$, $\\frac{k_B T}{q}\\ln 10 \\approx 59.5\\,\\text{mV/dec}$ and $(C_{\\text{semi}} + C_{it})/C_{\\text{ox}} = 6.9\\times 10^{-8} / (3.453\\times 10^{-8}) \\approx 2.00$, giving $SS = 59.5 \\times (1 + 2.00) \\approx 179\\,\\text{mV/dec}$.",
+    "numbers": "Typical $300\\,\\text{K}$ metrics: $\\text{a-Si:H}$ has $\\mu_{\\text{FE}} \\approx 0.5\\text{--}1\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$, $SS \\approx 0.5\\text{--}1\\,\\text{V/dec}$, $I_{\\text{off}} \\sim 10^{-12}\\,\\text{A}$; $\\text{a-IGZO}$ has $\\mu_{\\text{FE}} \\approx 10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$, $SS \\approx 0.1\\text{--}0.3\\,\\text{V/dec}$, $I_{\\text{off}} < 10^{-15}\\,\\text{A}$; LTPS has $\\mu_{\\text{FE}} \\approx 50\\text{--}100\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$ (electrons), $SS \\approx 0.2\\text{--}0.4\\,\\text{V/dec}$, $I_{\\text{off}} \\sim 10^{-11}\\,\\text{A}$. Active film thickness $10\\text{--}100\\,\\text{nm}$; channel length $L \\approx 2\\text{--}20\\,\\mu\\text{m}$.",
+    "history": "In 1962, Paul K. Weimer at RCA Laboratories demonstrated the first practical thin-film transistor using vacuum-evaporated polycrystalline CdS on glass, realizing Julius Lilienfeld's 1925 insulated-gate field-effect concept in thin-film form. In 1979, P. G. Le Comber, W. E. Spear, and A. Ghaith at the University of Dundee invented the hydrogenated amorphous silicon ($\\text{a-Si:H}$) TFT, enabling low-temperature fabrication over huge glass sheets and launching the active-matrix LCD industry. In 2004, Hideo Hosono's group at Tokyo Institute of Technology introduced room-temperature-deposited amorphous IGZO TFTs, combining high electron mobility with ultra-low leakage for high-resolution OLED and flexible displays.",
+    "applications": "TFTs serve as the pixel-switching and current-driving backbone for millions of pixels in active-matrix LCD, AMOLED, and Micro-LED displays, including hybrid LTPO smartphone backplanes that pair LTPS with oxide TFTs for variable-refresh power savings. They are also widely used in large-area flat-panel X-ray imagers and flexible wearable electronics.",
+    "misconceptions": [
+     "Misconception: \"A TFT is just a thinned-down bulk MOSFET operating in inversion with a doped body and source/drain p-n junctions.\" Correction: Standard a-Si:H and a-IGZO TFTs sit on insulating substrates with no body electrode and no source/drain p-n junctions; they switch between electron accumulation (on) and full depletion of the thin film (off).",
+     "Misconception: \"Higher temperature always lowers transistor mobility because of stronger phonon scattering, just like in single-crystal silicon MOSFETs.\" Correction: In trap-dominated amorphous TFTs (especially a-Si:H), transport is gated by thermal release from band-tail traps, so raising temperature frees more electrons into extended states and typically increases $\\mu_{\\text{FE}}$ and on-current alongside higher off-state leakage.",
+     "Misconception: \"Any amorphous semiconductor is doomed to very low mobility (~1 cm^2/V·s) because it lacks crystal order.\" Correction: That holds for covalent amorphous silicon, whose directional $sp^3$ bonds localize electrons when bond angles distort. In oxide semiconductors like a-IGZO, large spherical metal $ns$ orbitals (mainly In $5s$) form the conduction band and maintain strong overlap despite structural disorder, achieving $10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$."
+    ],
+    "quiz": [
+     {
+      "q": "What is the primary structural and operational difference between a typical $n$-channel $\\text{a-Si:H}$ or $\\text{a-IGZO}$ TFT and a conventional bulk Si MOSFET?",
+      "options": [
+       "The TFT operates in surface inversion with a grounded crystalline body and $p\\text{--}n$ junction source/drain",
+       "The TFT is built on an insulating substrate with no body contact or $p\\text{--}n$ junction source/drain and operates in accumulation and full depletion",
+       "The TFT relies on minority-carrier diffusion across a heavily doped bipolar base",
+       "The TFT conducts via Zener band-to-band tunneling through a reverse-biased junction"
+      ],
+      "answer": 1,
+      "explain": "Typical a-Si:H and a-IGZO TFTs are fabricated on glass or plastic with ohmic source/drain contacts and no body terminal; positive gate bias accumulates electrons to turn the device on, while negative/low gate bias fully depletes the thin film."
+     },
+     {
+      "q": "With geometry and gate dielectric held fixed, how does a higher density of bulk and interface trap states ($N_{\\text{bulk}}$, $D_{it}$) affect a TFT's transfer curve ($\\log I_D$ vs. $V_{GS}$)?",
+      "options": [
+       "Lower $V_{th}$, steeper subthreshold swing (smaller $SS$), and higher $\\mu_{\\text{FE}}$",
+       "Higher $V_{th}$, larger (worse) $SS$, and lower apparent mobility $\\mu_{\\text{FE}}$",
+       "$SS$ stays pinned at $59.5\\,\\text{mV/dec}$ and only breakdown voltage drops",
+       "The output curve loses its saturation regime completely"
+      ],
+      "answer": 1,
+      "explain": "Extra localized states require more gate-induced charge to fill before mobile electrons accumulate, pushing $V_{th}$ upward, enlarging trap capacitance (worsening $SS$), and reducing the mobile-to-total charge ratio that sets $\\mu_{\\text{FE}}$."
+     },
+     {
+      "q": "Why do amorphous $\\text{a-IGZO}$ TFTs simultaneously achieve much higher electron mobility ($10\\text{--}30\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})$) and far lower off-state leakage ($< 10^{-15}\\,\\text{A}$) than $\\text{a-Si:H}$ TFTs?",
+      "options": [
+       "Because $\\text{a-IGZO}$ is grown as a single-crystal Czochralski wafer",
+       "Because $\\text{a-IGZO}$ requires excimer-laser annealing into large silicon grains",
+       "Because spherical metal $ns$ (mainly $\\text{In}\\,5s$) orbitals preserve conduction-band overlap despite disorder, and its wide band gap ($\\approx 3.0\\text{--}3.2\\,\\text{eV}$) suppresses thermal carrier generation",
+       "Because $\\text{a-IGZO}$ has a narrow band gap ($\\approx 0.67\\,\\text{eV}$) that boosts intrinsic carrier density"
+      ],
+      "answer": 2,
+      "explain": "Isotropic In $5s$ orbitals are insensitive to bond-angle disorder, enabling high electron mobility in an amorphous film, while the wide $\\approx 3.0\\text{--}3.2\\,\\text{eV}$ band gap keeps intrinsic carrier concentration and leakage extremely low."
+     }
+    ]
+   }
+  }
+ }
+}
